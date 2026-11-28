@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface SiteDictionary {
   meta: {
@@ -1427,6 +1428,106 @@ export const DICTIONARIES: Record<Locale, SiteDictionary> = {
   de,
 };
 
+const CA_DICTIONARY_OVERRIDES: Record<
+  Locale,
+  {
+    shippingNav: string;
+    callUs: string;
+    hsaToggleLabel: string;
+    hsaToggleHint: string;
+    heroBadge: string;
+    shippingTitle: string;
+    shippingSubtitle: string;
+    contactHeading: string;
+  }
+> = {
+  en: {
+    shippingNav: "Canada Shipping (CAD)",
+    callUs: "Canada & NA Support",
+    hsaToggleLabel: "Est. Extended Health / CRA -30%",
+    hsaToggleHint: "Preview est. net cost after Extended Health or CRA Line 33099 claim (with prescription)",
+    heroBadge: "30-Year Patented Methodology • CAD Pricing & All 13 Provinces",
+    shippingTitle: "Express & Workshop Direct Delivery Across All 13 Canadian Provinces",
+    shippingSubtitle: "In-stock CAD express courier or workshop direct dispatch with HS 9506.91.0030 customs paperwork and Extended Health / CRA Line 33099 receipts.",
+    contactHeading: "Canada Orders, Bilingual Support & North America Hub",
+  },
+  es: {
+    shippingNav: "Envío a Canadá (CAD)",
+    callUs: "Soporte Canadá y N.A.",
+    hsaToggleLabel: "Seguro Canadá / CRA -30%",
+    hsaToggleHint: "Calcula ahorro estimado con Extended Health o crédito fiscal CRA Línea 33099",
+    heroBadge: "Método Patentado (30 Años) • Precios en CAD y 13 Provincias",
+    shippingTitle: "Envíos Express y Directos a las 13 Provincias de Canadá (CAD)",
+    shippingSubtitle: "Envío en CAD con despacho aduanero HS 9506.91.0030 y recibo detallado para Extended Health o CRA Línea 33099.",
+    contactHeading: "Pedidos en Canadá y Soporte en Norteamérica",
+  },
+  fr: {
+    shippingNav: "Livraison Canada (CAD)",
+    callUs: "Service Client Canada",
+    hsaToggleLabel: "Assurance / ARC -30 %",
+    hsaToggleHint: "Estimez le coût net après remboursement Assurance Collective ou ARC Ligne 33099 (avec ordonnance)",
+    heroBadge: "Méthode Brevetée (30 Ans) • Prix en CAD • 13 Provinces",
+    shippingTitle: "Livraison Express et Directe dans les 13 Provinces du Canada",
+    shippingSubtitle: "Facturation en CAD avec documentation douanière SH 9506.91.0030 et reçus détaillés pour Assurance Collective ou ARC Ligne 33099.",
+    contactHeading: "Commandes Canada, Support Bilingue & Logistique",
+  },
+  uk: {
+    shippingNav: "Доставка по Канаді (CAD)",
+    callUs: "Підтримка Канада та Пн. Ам.",
+    hsaToggleLabel: "Extended Health / CRA -30%",
+    hsaToggleHint: "Орієнтовна чиста вартість після подачі в Extended Health або податкового кредиту CRA Line 33099",
+    heroBadge: "30-Річна Запатентована Методика • Ціни в CAD • Усі 13 Провінцій",
+    shippingTitle: "Експрес та Пряма Доставка по Всіх 13 Провінціях Канади",
+    shippingSubtitle: "Прозора оплата в CAD з митним кодом HS 9506.91.0030 та квитанціями для Extended Health чи CRA Line 33099.",
+    contactHeading: "Замовлення в Канаді та Служба Підтримки",
+  },
+  ru: {
+    shippingNav: "Доставка по Канаде (CAD)",
+    callUs: "Поддержка Канада и Сев. Ам.",
+    hsaToggleLabel: "Extended Health / CRA -30%",
+    hsaToggleHint: "Оцените итоговую стоимость с учётом страховки Extended Health или вычета CRA Line 33099",
+    heroBadge: "30-Летняя Запатентованная Методика • Цены в CAD • Все 13 Провинций",
+    shippingTitle: "Экспресс и Прямая Доставка во Все 13 Провинций Канады",
+    shippingSubtitle: "Заказы в CAD с таможенной классификацией HS 9506.91.0030 и документами для Extended Health и CRA Line 33099.",
+    contactHeading: "Заказы в Канаде и Служба Поддержки",
+  },
+  de: {
+    shippingNav: "Kanada-Versand (CAD)",
+    callUs: "Kanada-Support",
+    hsaToggleLabel: "Extended Health / CRA -30%",
+    hsaToggleHint: "Nettokosten nach Erstattung über Extended Health oder CRA Zeile 33099 schätzen",
+    heroBadge: "30 Jahre Patentierte Methodik • Preise in CAD • Alle 13 Provinzen",
+    shippingTitle: "Express- & Direktversand in alle 13 kanadischen Provinzen",
+    shippingSubtitle: "Abrechnung in CAD mit Zolldokumentation HS 9506.91.0030 sowie Belegen für Extended Health und CRA Zeile 33099.",
+    contactHeading: "Kanada-Bestellungen & Nordamerika-Support",
+  },
+};
+
 export function getDictionary(lang: Locale): SiteDictionary {
-  return DICTIONARIES[lang] || DICTIONARIES.en;
+  const base = DICTIONARIES[lang] || DICTIONARIES.en;
+  if (!IS_CANADA) return base;
+  const ov = CA_DICTIONARY_OVERRIDES[lang] || CA_DICTIONARY_OVERRIDES.en;
+  return {
+    ...base,
+    nav: {
+      ...base.nav,
+      shipping: ov.shippingNav,
+      callUs: ov.callUs,
+      hsaToggleLabel: ov.hsaToggleLabel,
+      hsaToggleHint: ov.hsaToggleHint,
+    },
+    hero: {
+      ...base.hero,
+      badge: ov.heroBadge,
+    },
+    sections: {
+      ...base.sections,
+      shippingTitle: ov.shippingTitle,
+      shippingSubtitle: ov.shippingSubtitle,
+    },
+    footer: {
+      ...base.footer,
+      contactHeading: ov.contactHeading,
+    },
+  };
 }

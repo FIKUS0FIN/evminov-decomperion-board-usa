@@ -14,9 +14,17 @@ import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import { buildPrefilledOrderUrl, getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { IS_CANADA } from "@/lib/region-config";
+import {
+  getRegionalMarketBrief,
+  rankRelatedComparisons,
+  rankRelatedGuides,
+  regionalizeBodyText,
+} from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { BreadcrumbJsonLd, FaqJsonLd, GuideArticleJsonLd } from "@/components/seo/JsonLd";
 import { InteractiveLmnBuilder } from "@/components/sections/InteractiveLmnBuilder";
+import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 
 const GEO_TAKEAWAY_COPY: Record<
   Locale,
@@ -83,10 +91,13 @@ const GUIDE_CRO_COPY: Record<
   en: {
     homeLabel: "Home",
     guidesLabel: "Guides",
-    midCardBadge: "US & Canada • ~2 Weeks Courier Delivery • 1-Year Warranty",
+    midCardBadge: IS_CANADA
+      ? "Canada Store • CAD Pricing • ~2 Weeks Courier Delivery • 1-Yr Warranty"
+      : "US Operations • USD Pricing • ~2 Weeks Courier Delivery • 1-Yr Warranty",
     midCardTitle: "Ready to Configure Your Folding Evminov Board?",
-    midCardDesc:
-      "Choose Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — free Glisson Loop & HSA/FSA itemized receipt included.",
+    midCardDesc: IS_CANADA
+      ? "Choose Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — free Glisson Loop & Extended Health / CRA Line 33099 receipt included."
+      : "Choose Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — free Glisson Loop & HSA/FSA itemized receipt included.",
     stdBtn: "Standard 26 cm →",
     wideBtn: "Reinforced Wide 30 cm →",
     waBtn: "Ask Operator on WhatsApp",
@@ -95,10 +106,13 @@ const GUIDE_CRO_COPY: Record<
   es: {
     homeLabel: "Inicio",
     guidesLabel: "Guías",
-    midCardBadge: "EE. UU. y Canadá • Envío ~2 Semanas • Garantía 1 Año",
+    midCardBadge: IS_CANADA
+      ? "Canadá (CAD) • Envío ~2 Semanas • Garantía 1 Año"
+      : "EE. UU. (USD) • Envío ~2 Semanas • Garantía 1 Año",
     midCardTitle: "¿Listo para Configurar Tu Tabla Evminov Plegable?",
-    midCardDesc:
-      "Elige Estándar 26 cm (≤100 kg) o Reforzada 30 cm (>100 kg) en acabado Claro u Oscuro — Lazo de Glisson gratis y recibo HSA/FSA incluidos.",
+    midCardDesc: IS_CANADA
+      ? "Elige Estándar 26 cm (≤100 kg) o Reforzada 30 cm (>100 kg) en acabado Claro u Oscuro — Lazo de Glisson gratis y factura para seguro de salud / CRA incluidos."
+      : "Elige Estándar 26 cm (≤100 kg) o Reforzada 30 cm (>100 kg) en acabado Claro u Oscuro — Lazo de Glisson gratis y recibo HSA/FSA incluidos.",
     stdBtn: "Estándar 26 cm →",
     wideBtn: "Reforzada 30 cm →",
     waBtn: "Consultar por WhatsApp",
@@ -107,10 +121,13 @@ const GUIDE_CRO_COPY: Record<
   fr: {
     homeLabel: "Accueil",
     guidesLabel: "Guides",
-    midCardBadge: "USA & Canada • Livraison ~2 Semaines • Garantie 1 An",
+    midCardBadge: IS_CANADA
+      ? "Boutique Canada (CAD) • Livraison ~2 Semaines • Garantie 1 An"
+      : "Boutique USA (USD) • Livraison ~2 Semaines • Garantie 1 An",
     midCardTitle: "Prêt à Configurer Votre Planche Evminov Pliable ?",
-    midCardDesc:
-      "Choisissez Standard 26 cm (≤100 kg) ou Renforcée 30 cm (>100 kg), finition Claire ou Foncée — Boucle de Glisson offerte et reçu détaillé inclus.",
+    midCardDesc: IS_CANADA
+      ? "Choisissez Standard 26 cm (≤100 kg) ou Renforcée 30 cm (>100 kg), finition Claire ou Foncée — Boucle de Glisson offerte et reçu assurances collectives / ARC inclus."
+      : "Choisissez Standard 26 cm (≤100 kg) ou Renforcée 30 cm (>100 kg), finition Claire ou Foncée — Boucle de Glisson offerte et reçu détaillé HSA/FSA inclus.",
     stdBtn: "Standard 26 cm →",
     wideBtn: "Renforcée 30 cm →",
     waBtn: "Écrire sur WhatsApp",
@@ -119,10 +136,13 @@ const GUIDE_CRO_COPY: Record<
   de: {
     homeLabel: "Startseite",
     guidesLabel: "Ratgeber",
-    midCardBadge: "USA & Kanada • ~2 Wochen Versand • 1 Jahr Garantie",
+    midCardBadge: IS_CANADA
+      ? "Kanada-Shop (CAD) • ~2 Wochen Versand • 1 Jahr Garantie"
+      : "US-Shop (USD) • ~2 Wochen Versand • 1 Jahr Garantie",
     midCardTitle: "Bereit für Ihr klappbares Evminov Board?",
-    midCardDesc:
-      "Wählen Sie Standard 26 cm (≤100 kg) oder Verstärkt 30 cm (>100 kg) in Hell oder Dunkel — inkl. gratis Glisson-Schlaufe & HSA/FSA-Beleg.",
+    midCardDesc: IS_CANADA
+      ? "Wählen Sie Standard 26 cm (≤100 kg) oder Verstärkt 30 cm (>100 kg) in Hell oder Dunkel — inkl. gratis Glisson-Schlaufe & Beleg für Extended Health / CRA."
+      : "Wählen Sie Standard 26 cm (≤100 kg) oder Verstärkt 30 cm (>100 kg) in Hell oder Dunkel — inkl. gratis Glisson-Schlaufe & HSA/FSA-Beleg.",
     stdBtn: "Standard 26 cm →",
     wideBtn: "Verstärkt 30 cm →",
     waBtn: "Per WhatsApp fragen",
@@ -131,10 +151,13 @@ const GUIDE_CRO_COPY: Record<
   uk: {
     homeLabel: "Головна",
     guidesLabel: "Гайди",
-    midCardBadge: "США та Канада • Доставка ~2 Тижні • Гарантія 1 Рік",
+    midCardBadge: IS_CANADA
+      ? "Канада (CAD) • Доставка ~2 Тижні • Гарантія 1 Рік"
+      : "США (USD) • Доставка ~2 Тижні • Гарантія 1 Рік",
     midCardTitle: "Готові Підібрати Свій Розбірний Профілактор Євмінова?",
-    midCardDesc:
-      "Обирайте Стандарт 26 см (до 100 кг) або Посилений 30 см (>100 кг), світлий чи темний — Петля Гліссона безкоштовно та інвойс HSA/FSA у комплекті.",
+    midCardDesc: IS_CANADA
+      ? "Обирайте Стандарт 26 см (до 100 кг) або Посилений 30 см (>100 кг), світлий чи темний — Петля Гліссона безкоштовно та інвойс для Extended Health / CRA."
+      : "Обирайте Стандарт 26 см (до 100 кг) або Посилений 30 см (>100 кг), світлий чи темний — Петля Гліссона безкоштовно та інвойс HSA/FSA у комплекті.",
     stdBtn: "Стандарт 26 см →",
     wideBtn: "Посилений 30 см →",
     waBtn: "Написати у WhatsApp",
@@ -143,10 +166,13 @@ const GUIDE_CRO_COPY: Record<
   ru: {
     homeLabel: "Главная",
     guidesLabel: "Гайды",
-    midCardBadge: "США и Канада • Доставка ~2 Недели • Гарантия 1 Год",
+    midCardBadge: IS_CANADA
+      ? "Канада (CAD) • Доставка ~2 Недели • Гарантия 1 Год"
+      : "США (USD) • Доставка ~2 Недели • Гарантия 1 Год",
     midCardTitle: "Готовы Подобрать Свой Разборный Профилактор Евминова?",
-    midCardDesc:
-      "Выбирайте Стандарт 26 см (до 100 кг) или Усиленный 30 см (>100 кг), светлый или тёмный — Петля Глиссона бесплатно и чек HSA/FSA в комплекте.",
+    midCardDesc: IS_CANADA
+      ? "Выбирайте Стандарт 26 см (до 100 кг) или Усиленный 30 см (>100 кг), светлый или тёмный — Петля Глиссона бесплатно и счёт для Extended Health / CRA."
+      : "Выбирайте Стандарт 26 см (до 100 кг) или Усиленный 30 см (>100 кг), светлый или тёмный — Петля Глиссона бесплатно и чек HSA/FSA в комплекте.",
     stdBtn: "Стандарт 26 см →",
     wideBtn: "Усиленный 30 см →",
     waBtn: "Написать в WhatsApp",
@@ -161,7 +187,22 @@ export function GuideDetailView({
   guide: GuideItem;
   lang: Locale;
 }) {
-  const guide = getLocalizedGuide(rawGuide, lang);
+  const localizedRaw = getLocalizedGuide(rawGuide, lang);
+  const guide: GuideItem = {
+    ...localizedRaw,
+    excerpt: regionalizeBodyText(localizedRaw.excerpt, lang),
+    sections: localizedRaw.sections.map((sec) => ({
+      ...sec,
+      paragraphs: sec.paragraphs.map((p) => regionalizeBodyText(p, lang)),
+      bullets: sec.bullets?.map((b) => regionalizeBodyText(b, lang)),
+    })),
+    faqs: localizedRaw.faqs.map((f) => ({
+      q: regionalizeBodyText(f.q, lang),
+      a: regionalizeBodyText(f.a, lang),
+    })),
+  };
+  const brief = getRegionalMarketBrief({ silo: "guide", slug: guide.slug, lang });
+  const mergedFaqs = [...guide.faqs, ...brief.regionalFaqs];
   const ui = getSiloUi(lang);
   const cro = GUIDE_CRO_COPY[lang];
   const geo = GEO_TAKEAWAY_COPY[lang];
@@ -170,24 +211,19 @@ export function GuideDetailView({
   const recLocalized = recProduct
     ? getLocalizedProduct(recProduct, lang)
     : undefined;
-  const relatedGuides = [...GUIDES]
-    .filter((g) => g.slug !== guide.slug)
-    .sort((a, b) => {
-      const aScore =
-        (a.category === rawGuide.category ? 2 : 0) +
-        (a.recommendedProductSlug === rawGuide.recommendedProductSlug ? 1 : 0);
-      const bScore =
-        (b.category === rawGuide.category ? 2 : 0) +
-        (b.recommendedProductSlug === rawGuide.recommendedProductSlug ? 1 : 0);
-      if (bScore !== aScore) return bScore - aScore;
-      return b.dateModified.localeCompare(a.dateModified);
-    })
-    .slice(0, 6);
+  const seedText = `${rawGuide.slug} ${rawGuide.title} ${rawGuide.category} ${rawGuide.excerpt}`;
+  const relatedGuides = rankRelatedGuides(rawGuide.slug, seedText, GUIDES, 6);
+  const relatedComparisons = rankRelatedComparisons(
+    rawGuide.slug,
+    seedText,
+    COMPARISONS,
+    6
+  );
 
   return (
     <>
       <GuideArticleJsonLd guide={guide} lang={lang} />
-      <FaqJsonLd faqs={guide.faqs} />
+      <FaqJsonLd faqs={mergedFaqs} />
       <BreadcrumbJsonLd
         items={[
           { name: bc.home, url: getCanonicalUrl("/", lang) },
@@ -396,14 +432,17 @@ export function GuideDetailView({
             </section>
           )}
 
+          {/* Regional Ownership, Benefits & Provenance Brief */}
+          <RegionalMarketBrief silo="guide" slug={guide.slug} lang={lang} />
+
           {/* Guide FAQs (Single JSON-LD only — zero Microdata duplicate!) */}
-          {guide.faqs.length > 0 && (
+          {mergedFaqs.length > 0 && (
             <section className="mt-10">
               <h2 className="font-display text-2xl font-black text-slate-950">
                 {ui.guide.keyQuestionsHeading}
               </h2>
               <div className="mt-4 space-y-3">
-                {guide.faqs.map((faq) => (
+                {mergedFaqs.map((faq) => (
                   <details
                     key={faq.q}
                     open
@@ -428,7 +467,7 @@ export function GuideDetailView({
                 {cro.compareHeading}
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
-                {COMPARISONS.map((rawComp) => {
+                {relatedComparisons.map((rawComp) => {
                   const c = getLocalizedComparison(rawComp, lang);
                   return (
                     <Link

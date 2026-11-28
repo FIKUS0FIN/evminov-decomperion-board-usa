@@ -14,8 +14,15 @@ import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import { buildPrefilledOrderUrl, getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  getRegionalMarketBrief,
+  rankRelatedComparisons,
+  rankRelatedGuides,
+  regionalizeBodyText,
+} from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { BreadcrumbJsonLd, ConditionArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
+import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 
 const CONDITION_GEO_BADGE: Record<Locale, string> = {
   en: "Quick Biomechanical Protocol",
@@ -33,7 +40,38 @@ export function ConditionDetailView({
   condition: ConditionPageData;
   lang: Locale;
 }) {
-  const condition = getLocalizedCondition(rawCondition, lang);
+  const localizedRaw = getLocalizedCondition(rawCondition, lang);
+  const condition: ConditionPageData = {
+    ...localizedRaw,
+    summary: regionalizeBodyText(localizedRaw.summary, lang),
+    mechanisms: localizedRaw.mechanisms.map((m) => ({
+      ...m,
+      detail: regionalizeBodyText(m.detail, lang),
+    })),
+    routineSteps: localizedRaw.routineSteps.map((s) => ({
+      ...s,
+      action: regionalizeBodyText(s.action, lang),
+    })),
+    safetyNote: regionalizeBodyText(localizedRaw.safetyNote, lang),
+    faqs: localizedRaw.faqs.map((f) => ({
+      q: regionalizeBodyText(f.q, lang),
+      a: regionalizeBodyText(f.a, lang),
+    })),
+  };
+  const brief = getRegionalMarketBrief({
+    silo: "condition",
+    slug: condition.slug,
+    lang,
+  });
+  const mergedFaqs = [...condition.faqs, ...brief.regionalFaqs];
+  const seedText = `${rawCondition.slug} ${rawCondition.title} ${rawCondition.summary}`;
+  const relatedGuides = rankRelatedGuides(rawCondition.slug, seedText, GUIDES, 6);
+  const relatedComparisons = rankRelatedComparisons(
+    rawCondition.slug,
+    seedText,
+    COMPARISONS,
+    5
+  );
   const ui = getSiloUi(lang);
   const bc = BREADCRUMB_COPY[lang];
   const recProduct = getProductBySlug(condition.recommendedProductSlug);
@@ -44,7 +82,7 @@ export function ConditionDetailView({
   return (
     <>
       <ConditionArticleJsonLd condition={condition} lang={lang} />
-      <FaqJsonLd faqs={condition.faqs} />
+      <FaqJsonLd faqs={mergedFaqs} />
       <BreadcrumbJsonLd
         items={[
           { name: bc.home, url: getCanonicalUrl("/", lang) },
@@ -225,14 +263,17 @@ export function ConditionDetailView({
           </div>
         )}
 
+        {/* Regional Ownership, Benefits & Provenance Brief */}
+        <RegionalMarketBrief silo="condition" slug={condition.slug} lang={lang} />
+
         {/* FAQs */}
-        {condition.faqs.length > 0 && (
+        {mergedFaqs.length > 0 && (
           <section className="mt-12">
             <h2 className="font-display text-2xl font-black text-slate-950">
               {ui.condition.qaHeading}
             </h2>
             <div className="mt-4 space-y-3">
-              {condition.faqs.map((f) => (
+              {mergedFaqs.map((f) => (
                 <details
                   key={f.q}
                   open
@@ -276,7 +317,7 @@ export function ConditionDetailView({
               {ui.comparison.moreComparisons}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {COMPARISONS.slice(0, 5).map((raw) => {
+              {relatedComparisons.map((raw) => {
                 const comp = getLocalizedComparison(raw, lang);
                 return (
                   <Link
@@ -296,20 +337,18 @@ export function ConditionDetailView({
               {ui.guide.relatedGuides}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {GUIDES.slice(-4)
-                .reverse()
-                .map((raw) => {
-                  const g = getLocalizedGuide(raw, lang);
-                  return (
-                    <Link
-                      key={g.slug}
-                      href={getLocalizedHref(`/guides/${g.slug}/`, lang)}
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-600 hover:text-teal-800"
-                    >
-                      {g.title} →
-                    </Link>
-                  );
-                })}
+              {relatedGuides.map((raw) => {
+                const g = getLocalizedGuide(raw, lang);
+                return (
+                  <Link
+                    key={g.slug}
+                    href={getLocalizedHref(`/guides/${g.slug}/`, lang)}
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-600 hover:text-teal-800"
+                  >
+                    {g.title} →
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

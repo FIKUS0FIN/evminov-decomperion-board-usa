@@ -97,15 +97,25 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
               },
             }),
         sameAs: [SITE_CONFIG.youtubeChannelUrl, `${US_ORIGIN}/`, `${CA_ORIGIN}/`],
-        knowsAbout: [
-          "Inclined Spine Decompression",
-          "Evminov Method",
-          "Inversion Table Alternatives",
-          "Glisson Cervical Traction Loop",
-          "Carpathian Pine Spine Conditioning Boards",
-          "16-Inch US Wood Stud Wall Mounting",
-          "HSA and FSA Pre-Tax Wellness Receipts",
-        ],
+        knowsAbout: IS_CANADA
+          ? [
+              "Inclined Spine Decompression",
+              "Evminov Method",
+              "Inversion Table Alternatives",
+              "Glisson Cervical Traction Loop",
+              "Carpathian Pine Spine Conditioning Boards",
+              "Canadian Condo Steel Stud and Free-Standing Mounting",
+              "Canadian Extended Health and CRA Line 33099 Receipts",
+            ]
+          : [
+              "Inclined Spine Decompression",
+              "Evminov Method",
+              "Inversion Table Alternatives",
+              "Glisson Cervical Traction Loop",
+              "Carpathian Pine Spine Conditioning Boards",
+              "16-Inch US Wood Stud Wall Mounting",
+              "HSA and FSA Pre-Tax Wellness Receipts",
+            ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Evminov Spine Decompression Boards & Accessories",
@@ -184,7 +194,7 @@ export function ProductJsonLd({
 
   const returnPolicy = {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: ["US", "CA"],
+    applicableCountry: IS_CANADA ? "CA" : "US",
     returnPolicyCategory:
       "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: SITE_CONFIG.compliance.trialDays,
@@ -207,7 +217,7 @@ export function ProductJsonLd({
     },
     shippingDestination: {
       "@type": "DefinedRegion",
-      addressCountry: ["US", "CA"],
+      addressCountry: IS_CANADA ? "CA" : "US",
     },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
@@ -235,7 +245,7 @@ export function ProductJsonLd({
     },
     shippingDestination: {
       "@type": "DefinedRegion",
-      addressCountry: ["US", "CA"],
+      addressCountry: IS_CANADA ? "CA" : "US",
     },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
@@ -309,7 +319,9 @@ export function ProductJsonLd({
     offers: [
       {
         "@type": "Offer",
-        name: "Standard 26 cm — Direct Workshop Delivery (~2 Weeks US & Canada)",
+        name: IS_CANADA
+          ? "Standard 26 cm — Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
+          : "Standard 26 cm — Direct Workshop Delivery (US USD, ~2 Weeks)",
         price: String(stdDirect),
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
@@ -322,7 +334,9 @@ export function ProductJsonLd({
       },
       {
         "@type": "Offer",
-        name: "Reinforced Wide 30 cm — Direct Workshop Delivery (~2 Weeks US & Canada)",
+        name: IS_CANADA
+          ? "Reinforced Wide 30 cm — Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
+          : "Reinforced Wide 30 cm — Direct Workshop Delivery (US USD, ~2 Weeks)",
         price: String(wideDirect),
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
@@ -335,7 +349,9 @@ export function ProductJsonLd({
       },
       {
         "@type": "Offer",
-        name: "Standard 26 cm — Express Fulfillment Option",
+        name: IS_CANADA
+          ? "Standard 26 cm — Canada Express Air Fulfillment (CAD)"
+          : "Standard 26 cm — California Express Fulfillment (USD)",
         price: String(stdExpress),
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
@@ -348,7 +364,9 @@ export function ProductJsonLd({
       },
       {
         "@type": "Offer",
-        name: "Reinforced Wide 30 cm — Express Fulfillment Option",
+        name: IS_CANADA
+          ? "Reinforced Wide 30 cm — Canada Express Air Fulfillment (CAD)"
+          : "Reinforced Wide 30 cm — California Express Fulfillment (USD)",
         price: String(wideExpress),
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
@@ -437,6 +455,11 @@ export function GuideArticleJsonLd({
       url: `${origin}/centers/`,
     },
     publisher: { "@id": `${origin}/#organization` },
+    citation: [
+      `${origin}/centers/`,
+      "Evminov Patented Inclined Spine Decompression Methodology (Kyiv, est. 1996)",
+      "Panjabi M.M. — The Stabilizing System of the Spine: Neutral Zone & Paraspinal Mechanics",
+    ],
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "#guide-geo-summary"],
@@ -502,9 +525,12 @@ export function HomepageRichSchemas({ lang }: { lang: Locale }) {
       {
         "@type": "HowTo",
         "@id": `${homeUrl}#howto-mount`,
-        name: "How to Mount and Use the Evminov Spine Board on 16-Inch US Wood Studs",
-        description:
-          "Install the Evminov inclined decompression board safely on a standard North American 16-inch wood stud wall in ~15 minutes and perform gentle 10-minute spine unloading.",
+        name: IS_CANADA
+          ? "How to Mount and Use the Evminov Spine Board in Canadian Homes & Condos"
+          : "How to Mount and Use the Evminov Spine Board on 16-Inch US Wood Studs",
+        description: IS_CANADA
+          ? "Install the Evminov inclined decompression board on standard Canadian 16-inch framing or use the drill-free Free-Standing Frame in Toronto, Vancouver, and Montreal condos for gentle 10-minute spine unloading."
+          : "Install the Evminov inclined decompression board safely on a standard North American 16-inch wood stud wall in ~15 minutes and perform gentle 10-minute spine unloading.",
         totalTime: "PT15M",
         supply: [
           { "@type": "HowToSupply", name: "Included 400+ lb rated steel wall mounting bracket & lag screws" },

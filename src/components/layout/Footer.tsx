@@ -29,7 +29,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { PRODUCTS } from "@/data/products";
 import { openCookieSettings } from "@/lib/consent";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
-import { FOOTER_CONTENT } from "@/i18n/locales/chrome";
+import { getFooterContent } from "@/i18n/locales/chrome";
 
 const REGION_SWITCHER_COPY: Record<
   Locale,
@@ -71,7 +71,7 @@ export function Footer({ lang }: { lang: Locale }) {
   const pathname = usePathname() || "/";
   const dict = getDictionary(lang);
   const f = dict.footer;
-  const fc = FOOTER_CONTENT[lang];
+  const fc = getFooterContent(lang);
   const rs = REGION_SWITCHER_COPY[lang];
   const usHref = getCrossRegionStoreUrl(pathname, lang, "US");
   const caHref = getCrossRegionStoreUrl(pathname, lang, "CA");
@@ -363,9 +363,156 @@ export function Footer({ lang }: { lang: Locale }) {
             </span>
           </div>
 
+          {/* 1-Click Crawl Strip for High-Opportunity 2026 Guides & Comparisons */}
+          <div className="mb-6 rounded-2xl border border-slate-800/80 bg-slate-900/50 p-4">
+            <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              {
+                {
+                  en: "Popular 2026 Guides & Comparisons",
+                  es: "Guías y Comparativas Populares 2026",
+                  fr: "Guides & Comparatifs Populaires 2026",
+                  de: "Beliebte Ratgeber & Vergleiche 2026",
+                  uk: "Популярні Гіди та Порівняння 2026",
+                  ru: "Популярные Гиды и Сравнения 2026",
+                }[lang]
+              }
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
+              {(
+                [
+                  {
+                    href: "/compare/evminov-vs-reverse-hyper-machine/",
+                    labels: {
+                      en: "Evminov vs Reverse Hyper",
+                      es: "Evminov vs Reverse Hyper",
+                      fr: "Evminov vs Reverse Hyper",
+                      de: "Evminov vs Reverse Hyper",
+                      uk: "Євмінов vs Гіперекстензія",
+                      ru: "Евминов vs Гиперэкстензия",
+                    },
+                  },
+                  {
+                    href: "/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/",
+                    labels: {
+                      en: "Y-Strap & Lumbar Belts",
+                      es: "Y-Strap y Cinturones",
+                      fr: "Y-Strap & Ceintures",
+                      de: "Y-Strap & Rückengurte",
+                      uk: "Y-Strap і Пояси",
+                      ru: "Y-Strap и Пояса",
+                    },
+                  },
+                  {
+                    href: "/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/",
+                    labels: {
+                      en: "Wall Pilates & Back Wheels",
+                      es: "Pilates de Pared y Ruedas",
+                      fr: "Pilates Mural & Roues",
+                      de: "Wand-Pilates & Rollen",
+                      uk: "Пілатес біля Стіни",
+                      ru: "Пилатес у Стены",
+                    },
+                  },
+                  {
+                    href: "/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/",
+                    labels: {
+                      en: "SI Joint vs Sciatica",
+                      es: "Articulación SI vs Ciática",
+                      fr: "Articulation SI vs Sciatique",
+                      de: "ISG vs Ischias",
+                      uk: "КПС vs Ішіас",
+                      ru: "КПС vs Ишиас",
+                    },
+                  },
+                  {
+                    href: "/guides/bulging-disc-vs-herniated-disc-mri-guide/",
+                    labels: {
+                      en: "Bulging vs Herniated Disc",
+                      es: "Protrusión vs Hernia MRI",
+                      fr: "Bombement vs Hernie IRM",
+                      de: "Vorwölbung vs Vorfall",
+                      uk: "Протрузія vs Грижа",
+                      ru: "Протрузия vs Грыжа",
+                    },
+                  },
+                  {
+                    href: "/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/",
+                    labels: {
+                      en: "Anterior Pelvic Tilt & Psoas",
+                      es: "Inclinación Pélvica y Psoas",
+                      fr: "Bascule Pelvienne & Psoas",
+                      de: "Beckenvorkippung & Psoas",
+                      uk: "Нахил Таза та Псоас",
+                      ru: "Наклон Таза и Поясничная",
+                    },
+                  },
+                  {
+                    href: "/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/",
+                    labels: {
+                      en: "Neck Hump Posture",
+                      es: "Joroba Cervical",
+                      fr: "Bosse de Bison",
+                      de: "Witwenbuckel Haltung",
+                      uk: "Холка на Шиї",
+                      ru: "Холка на Шее",
+                    },
+                  },
+                  {
+                    href: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
+                    labels: {
+                      en: "DRX9000 Clinic Cost vs Home",
+                      es: "Costo DRX9000 vs Casa",
+                      fr: "Coût DRX9000 vs Maison",
+                      de: "DRX9000 Kosten vs Zuhause",
+                      uk: "Ціна DRX9000 vs Дім",
+                      ru: "Цена DRX9000 vs Дом",
+                    },
+                  },
+                  {
+                    href: "/conditions/cdl-truck-drivers-spine-decompression/",
+                    labels: {
+                      en: "Truck Drivers Protocol",
+                      es: "Protocolo Camioneros CDL",
+                      fr: "Protocole Chauffeurs",
+                      de: "LKW-Fahrer Protokoll",
+                      uk: "Протокол для Далекобійників",
+                      ru: "Протокол для Дальнобойщиков",
+                    },
+                  },
+                  {
+                    href: "/conditions/software-engineers-it-neck-back-protocol/",
+                    labels: {
+                      en: "IT & Desk Spine Protocol",
+                      es: "Protocolo IT y Oficina",
+                      fr: "Protocole IT & Bureau",
+                      de: "IT- & Büro-Protokoll",
+                      uk: "Протокол для IT",
+                      ru: "Протокол для IT",
+                    },
+                  },
+                ] as const
+              ).map((item) => (
+                <Link
+                  key={item.href}
+                  href={getLocalizedHref(item.href, lang)}
+                  className="underline decoration-slate-700 underline-offset-4 transition-colors hover:text-emerald-400"
+                >
+                  {item.labels[lang]}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
             <span>{fc.acceptedLabel}</span>
-            {["HSA / FSA", "Visa", "Mastercard", "AMEX", "Apple Pay", "Klarna 4×"].map(
+            {[
+              IS_CANADA ? "Extended Health / CRA" : "HSA / FSA",
+              "Visa",
+              "Mastercard",
+              "AMEX",
+              "Apple Pay",
+              "Klarna 4×",
+            ].map(
               (badge) => (
                 <span
                   key={badge}

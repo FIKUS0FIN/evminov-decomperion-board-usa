@@ -1,6 +1,7 @@
 import { Locale } from "@/i18n/types";
 import { FaqItem, GLOBAL_FAQS } from "@/data/faq";
 import { EXERCISE_PROTOCOLS, ExerciseProtocolItem } from "@/data/heritage";
+import { IS_CANADA } from "@/lib/region-config";
 
 const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   es: [
@@ -315,9 +316,146 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   ],
 };
 
+const CA_FAQ_OVERRIDES: Record<Locale, Record<number, FaqItem>> = {
+  en: {
+    0: {
+      question: "How is the Evminov board mounted in Canadian homes & condos (16\" framing, steel studs, or concrete)?",
+      answer:
+        "Most Canadian single-family homes use 16-inch stud centers and include our >400 lb heavy-duty bracket and wood lag screws (~15-minute install). For Toronto, Vancouver, and Montreal high-rise condos with metal studs, concrete walls, or strict landlord rules, add the 4-piece Free-Standing Frame ($275 USD / CAD equivalent) — zero drilling into walls.",
+    },
+    1: {
+      question: "Can I claim the Evminov board with Canadian Extended Health insurance or CRA Line 33099?",
+      answer:
+        "Yes — many Canadian owners submit their itemized CAD general wellness receipt (HS 9506.91.0030) alongside a written practitioner prescription from an MD, chiropractor, or physiotherapist to Sun Life, Manulife, Canada Life, Desjardins, or Blue Cross, or claim the unreimbursed balance on CRA Line 33099 (Medical Expense Tax Credit) / Revenu Québec where eligible.",
+    },
+    8: {
+      question: "What is your 60-Day Canadian Home Trial and 1-Year Warranty?",
+      answer:
+        "Every Evminov board delivered to Canada includes a 60-day home trial and 1-year structural warranty backed directly by support@evminovcanada.com and +1 (747) 306-0140 — including bilingual English/French assistance.",
+    },
+    9: {
+      question: "How fast is tracked CAD delivery across all 13 Canadian provinces & territories?",
+      answer:
+        "Workshop Direct CAD delivery arrives in 10–16 days across Ontario, British Columbia, Quebec, Alberta, Manitoba, Saskatchewan, Atlantic Canada, and Northern territories, while Express Air dispatch arrives in 1–5 business days after customs clearance under HS 9506.91.0030.",
+    },
+  },
+  es: {
+    0: {
+      question: "¿Cómo se instala la tabla Evminov en casas y condominios de Canadá (montantes de acero, concreto o 16\")?",
+      answer:
+        "En viviendas canadienses estándar con vigas de madera cada 16\", el soporte incluido (>400 lb) se fija en ~15 minutos. Si vives en un condo en Toronto, Vancouver o Montreal con montantes de acero o sin permiso para taladrar, añade el Soporte Independiente de 4 piezas sin perforaciones.",
+    },
+    1: {
+      question: "¿Puedo reembolsarla mediante Extended Health en Canadá o CRA Línea 33099?",
+      answer:
+        "Muchos usuarios en Canadá presentan su factura detallada en CAD (HS 9506.91.0030) y receta de su médico, quiropráctico o fisioterapeuta ante Sun Life, Manulife, Canada Life o Desjardins, o declaran el saldo no reembolsado en CRA Línea 33099 si su plan y asesor lo aprueban.",
+    },
+    8: {
+      question: "¿Cómo funciona la prueba de 60 días y garantía de 1 año en Canadá?",
+      answer:
+        "Todas las tablas enviadas a Canadá cuentan con 60 días de prueba en casa y 1 año de garantía estructural con atención directa en support@evminovcanada.com y +1 (747) 306-0140.",
+    },
+    9: {
+      question: "¿Cuánto tarda el envío en CAD a las 13 provincias y territorios canadienses?",
+      answer:
+        "La entrega directa en CAD tarda 10–16 días en Ontario, Columbia Británica, Quebec, Alberta y resto de provincias; la opción Express aérea entrega en 1–5 días hábiles tras despacho aduanero HS 9506.91.0030.",
+    },
+  },
+  fr: {
+    0: {
+      question: "Comment fixer la planche Evminov dans une maison ou un condo canadien (montants 16\", acier ou béton) ?",
+      answer:
+        "Les résidences canadiennes à ossature bois de 16 pouces utilisent le support en acier inclus (>400 lb, installation en ~15 min). Pour les tours à condos à Montréal, Toronto ou Vancouver (montants métalliques, béton ou bail strict), ajoutez le Support Autoportant 4 pièces sans aucun perçage.",
+    },
+    1: {
+      question: "Puis-je réclamer la planche via une assurance collective canadienne ou la ligne 33099 de l'ARC ?",
+      answer:
+        "De nombreux clients canadiens soumettent leur facture détaillée en CAD (code SH 9506.91.0030) avec une ordonnance médicale ou de physiothérapeute/chiropraticien à Sun Life, Manulife, Canada Vie, Desjardins ou Croix Bleue, ou déduisent la portion non remboursée à la ligne 33099 de l'ARC et à Revenu Québec selon l'admissibilité.",
+    },
+    8: {
+      question: "Quelle est la garantie 1 an et l'essai à domicile de 60 jours au Canada ?",
+      answer:
+        "Chaque planche livrée au Canada bénéficie d'un essai de 60 jours et d'une garantie structurelle d'un an avec service bilingue français/anglais via support@evminovcanada.com et +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Quels sont les délais de livraison en CAD dans les 13 provinces et territoires ?",
+      answer:
+        "L'envoi direct en CAD prend 10 à 16 jours au Québec, en Ontario, en Colombie-Britannique, en Alberta et dans les autres provinces/territoires; l'option Express aérienne livre en 1 à 5 jours ouvrables après dédouanement SH 9506.91.0030.",
+    },
+  },
+  de: {
+    0: {
+      question: "Wie wird das Evminov-Board in kanadischen Häusern & Condos (Holz-, Stahlständer oder Beton) montiert?",
+      answer:
+        "In kanadischen Häusern mit 16-Zoll-Holzständern genügt die mitgelieferte Stahlhalterung (>400 lb). Für Hochhaus-Condos in Toronto, Vancouver oder Montréal mit Metallständern, Betonwänden oder Mietvertragsverbot gibt es den bohrfreien 4-teiligen Standfuß.",
+    },
+    1: {
+      question: "Kann ich das Board in Kanada über Extended Health oder CRA Line 33099 geltend machen?",
+      answer:
+        "Viele Kunden in Kanada reichen die detaillierte CAD-Rechnung (HS 9506.91.0030) samt ärztlichem oder physiotherapeutischem Attest bei Sun Life, Manulife, Canada Life oder Desjardins ein oder machen den nicht erstatteten Restbetrag gemäß CRA Line 33099 steuerlich geltend.",
+    },
+    8: {
+      question: "Wie funktionieren 60 Tage Heimtest und 1 Jahr Garantie in Kanada?",
+      answer:
+        "Jede Lieferung nach Kanada beinhaltet 60 Tage Testzeitraum und 1 Jahr Strukturgarantie mit direktem Support über support@evminovcanada.com sowie +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Wie schnell erfolgt der CAD-Versand in alle 13 kanadischen Provinzen & Territorien?",
+      answer:
+        "Der Direktversand in CAD dauert 10–16 Tage in Ontario, British Columbia, Québec, Alberta und allen übrigen Regionen; per Express-Luftfracht beträgt die Laufzeit 1–5 Werktage nach HS-9506.91.0030-Zollabfertigung.",
+    },
+  },
+  uk: {
+    0: {
+      question: "Як кріпиться Профілактор Євмінова у канадських будинках і кондо (брус 16\", сталевий профіль, бетон)?",
+      answer:
+        "Для канадських каркасних будинків із кроком 16 дюймів у комплекті вже є сталевий кронштейн (>180 кг, монтаж за ~15 хв). Якщо ви орендуєте або мешкаєте в кондо в Торонто, Ванкувері чи Монреалі зі сталевим профілем чи бетоном — додайте 4-секційну автономну Стійку без жодного свердління стін.",
+    },
+    1: {
+      question: "Чи можна компенсувати вартість через канадський Extended Health або CRA Line 33099?",
+      answer:
+        "Так — багато власників у Канаді подають деталізовану квитанцію в CAD (код HS 9506.91.0030) разом із призначенням лікаря, фізіотерапевта або хіропрактика до Sun Life, Manulife, Canada Life чи Desjardins, або включають невідшкодований залишок до податкового кредиту CRA Line 33099 / Revenu Québec.",
+    },
+    8: {
+      question: "Які умови 60-денного тесту вдома та 1-річної гарантії в Канаді?",
+      answer:
+        "Кожне замовлення в Канаді має 60 днів домашнього тестування та 1 рік офіційної гарантії з прямою підтримкою через support@evminovcanada.com і +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Скільки триває доставка в CAD по всіх 13 провінціях і територіях Канади?",
+      answer:
+        "Пряма відправка в CAD займає 10–16 днів до Онтаріо, Британської Колумбії, Квебеку, Альберти й решти провінцій, а Авіа-Експрес доставляється за 1–5 робочих днів після митного оформлення за кодом HS 9506.91.0030.",
+    },
+  },
+  ru: {
+    0: {
+      question: "Как крепится Профилактор Евминова в домах и кондо Канады (стойка 16\", стальной профиль или бетон)?",
+      answer:
+        "В большинстве канадских домов используется шаг стоек 16 дюймов — стальной кронштейн (>180 кг) входит в комплект (~15 минут монтажа). Для кондоминиумов в Торонто, Ванкувере и Монреале со стальным профилем или запретом на сверление выбирайте отдельно стоящую 4-секционную Стойку без отверстий в стене.",
+    },
+    1: {
+      question: "Можно ли вернуть часть стоимости через Extended Health в Канаде или вычет CRA Line 33099?",
+      answer:
+        "Многие владельцы в Канаде подают детализированный чек в CAD (код HS 9506.91.0030) вместе с направлением врача, физиотерапевта или хиропрактика в Sun Life, Manulife, Canada Life, Desjardins, либо списывают невозмещённый остаток через CRA Line 33099 / Revenu Québec.",
+    },
+    8: {
+      question: "Как работают 60 дней домашнего теста и 1 год гарантии в Канаде?",
+      answer:
+        "Все заказы по Канаде включают 60 дней теста дома и 1 год гарантии на раму с прямой поддержкой по support@evminovcanada.com и +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Сколько занимает доставка в CAD по всем 13 провинциям и территориям Канады?",
+      answer:
+        "Прямая доставка в CAD занимает 10–16 дней по Онтарио, Британской Колумбии, Квебеку, Альберте и другим провинциям; авиа-экспресс приходит за 1–5 рабочих дней после таможенного оформления (HS 9506.91.0030).",
+    },
+  },
+};
+
 export function getLocalizedFaqs(lang: Locale): FaqItem[] {
-  if (lang === "en") return GLOBAL_FAQS;
-  return LOCALIZED_FAQS[lang] || GLOBAL_FAQS;
+  const base = lang === "en" ? GLOBAL_FAQS : LOCALIZED_FAQS[lang] || GLOBAL_FAQS;
+  if (!IS_CANADA) return base;
+  const overrides = CA_FAQ_OVERRIDES[lang] ?? CA_FAQ_OVERRIDES.en;
+  return base.map((item, idx) => overrides[idx] ?? item);
 }
 
 export interface ExerciseGalleryUi {

@@ -35,6 +35,8 @@ import {
   getLocalizedProduct,
   PRODUCT_DETAIL_COPY,
 } from "@/i18n/locales/catalog";
+import { getRegionalMarketBrief } from "@/lib/regional-content";
+import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 
 const PDP_CRO_EXTRA: Record<
   Locale,
@@ -301,11 +303,17 @@ export function ProductDetailView({
   const shownPrice = applyHsaSavings ? calculateHsaPrice(activePrice) : activePrice;
 
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const regionalBrief = getRegionalMarketBrief({
+    silo: "product",
+    slug: product.slug,
+    lang,
+  });
+  const mergedFaqs = [...lp.faqs, ...regionalBrief.regionalFaqs];
 
   return (
     <>
       <ProductJsonLd product={product} lang={lang} />
-      <FaqJsonLd faqs={lp.faqs} />
+      <FaqJsonLd faqs={mergedFaqs} />
       <VideoObjectJsonLd />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:py-14">
@@ -718,14 +726,16 @@ export function ProductDetailView({
           <VerifiedReviewsSection lang={lang} productSlug={product.slug} />
         </div>
 
+        <RegionalMarketBrief silo="product" slug={product.slug} lang={lang} />
+
         {/* Product FAQs */}
-        {lp.faqs.length > 0 && (
+        {mergedFaqs.length > 0 && (
           <section className="mt-12">
             <h2 className="font-display text-2xl font-black text-slate-950">
               {pd.faqsHeading}
             </h2>
             <div className="mt-4 space-y-3">
-              {lp.faqs.map((faq) => (
+              {mergedFaqs.map((faq) => (
                 <details
                   key={faq.q}
                   open

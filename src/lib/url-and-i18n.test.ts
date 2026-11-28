@@ -139,4 +139,55 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(serialized).not.toMatch(/FDA Listed/i);
     expect(serialized).not.toMatch(/HIPAA-Compliant/i);
   });
+
+  it("produces unique US vs Canada regional market briefs and semantic cross-links", async () => {
+    const {
+      getRegionalMarketBrief,
+      rankRelatedGuides,
+      rankRelatedComparisons,
+      regionalizeBodyText,
+    } = await import("@/lib/regional-content");
+    const { IS_CANADA } = await import("@/lib/region-config");
+
+    for (const loc of LOCALES) {
+      const brief = getRegionalMarketBrief({
+        silo: "guide",
+        slug: "drx9000-spinal-decompression-therapy-cost-vs-home-board-guide",
+        lang: loc,
+      });
+      expect(brief.heading.length).toBeGreaterThan(8);
+      expect(brief.bullets.length).toBeGreaterThanOrEqual(2);
+      expect(brief.regionalFaqs.length).toBeGreaterThanOrEqual(1);
+      if (IS_CANADA) {
+        expect(brief.heading + " " + brief.bullets.join(" ")).toMatch(/CAD|CRA|Sun Life|Manulife/i);
+      } else {
+        expect(brief.heading + " " + brief.bullets.join(" ")).toMatch(/HSA|FSA|USD|502|US/i);
+      }
+    }
+
+    const relatedGuides = rankRelatedGuides(
+      "si-joint-pain-vs-sciatica-self-check-and-unloading",
+      "sciatica disc SI joint lower back pain decompression",
+      GUIDES,
+      4
+    );
+    expect(relatedGuides).toHaveLength(4);
+    expect(relatedGuides.some((g) => g.slug === "si-joint-pain-vs-sciatica-self-check-and-unloading")).toBe(false);
+
+    const relatedComparisons = rankRelatedComparisons(
+      "evminov-vs-reverse-hyper-machine",
+      "reverse hyper herniated disc lumbar decompression",
+      COMPARISONS,
+      4
+    );
+    expect(relatedComparisons).toHaveLength(4);
+    expect(relatedComparisons.some((c) => c.slug === "evminov-vs-reverse-hyper-machine")).toBe(false);
+
+    const regText = regionalizeBodyText("Use HSA/FSA pre-tax receipts from Glendale, CA.", "en");
+    if (IS_CANADA) {
+      expect(regText).not.toContain("HSA/FSA");
+    } else {
+      expect(regText).toContain("HSA/FSA");
+    }
+  });
 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { US_DELIVERY_COPY } from "@/i18n/locales/home-part2";
+import { CA_DELIVERY_COPY, US_DELIVERY_COPY } from "@/i18n/locales/home-part2";
 import { localizeCarrier, localizeTransitDays } from "@/i18n/locales/chrome";
 import { getLocalizedHref } from "@/lib/url";
 import { US_STATES } from "@/data/us-states";
@@ -25,7 +25,7 @@ export function InteractiveUsDeliverySection({
   title: string;
   subtitle: string;
 }) {
-  const c = US_DELIVERY_COPY[lang];
+  const c = IS_CANADA ? CA_DELIVERY_COPY[lang] : US_DELIVERY_COPY[lang];
   const allLocations = IS_CANADA ? CA_PROVINCES : US_STATES;
   const [selectedSlug, setSelectedSlug] = useState(
     IS_CANADA ? "ontario" : "california"
@@ -111,7 +111,9 @@ export function InteractiveUsDeliverySection({
               <p className="text-xs text-slate-600">
                 {c.dispatchedFrom}{" "}
                 <strong className="text-slate-900">
-                  {SITE_CONFIG.address.city}, CA
+                  {IS_CANADA
+                    ? "UPS / Canada Post (HS 9506.91)"
+                    : `${SITE_CONFIG.address.city}, CA`}
                 </strong>
               </p>
               <Link

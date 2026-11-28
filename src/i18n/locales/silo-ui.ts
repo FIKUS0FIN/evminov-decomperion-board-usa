@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface SiloUiStrings {
   common: {
@@ -418,6 +419,23 @@ export const SILO_UI: Record<Locale, SiloUiStrings> = {
   },
 };
 
+const CA_HSA_BADGE_OVERRIDE: Record<Locale, string> = {
+  en: "Extended Health & CRA Line 33099 Receipts",
+  es: "Recibos Seguro Canadiense y CRA Línea 33099",
+  fr: "Reçus Assurance Collective & ARC Ligne 33099",
+  de: "Kanadische Zusatzversicherung & CRA Zeile 33099",
+  uk: "Квитанції для Extended Health та CRA Line 33099",
+  ru: "Квитанции для Extended Health и CRA Line 33099",
+};
+
 export function getSiloUi(lang: Locale): SiloUiStrings {
-  return SILO_UI[lang] ?? SILO_UI.en;
+  const base = SILO_UI[lang] ?? SILO_UI.en;
+  if (!IS_CANADA) return base;
+  return {
+    ...base,
+    common: {
+      ...base.common,
+      hsaFsaReceiptBadge: CA_HSA_BADGE_OVERRIDE[lang] ?? CA_HSA_BADGE_OVERRIDE.en,
+    },
+  };
 }

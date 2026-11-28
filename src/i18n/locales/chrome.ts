@@ -1,5 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface HeaderExtraStrings {
   heritageBarAria: string;
@@ -520,6 +521,104 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     sitemapLabel: "Sitemap",
   },
 };
+
+const CA_FOOTER_OVERRIDES: Record<
+  Locale,
+  {
+    usHubLabel: string;
+    shipping50Link: string;
+    trustCardExtHealth: FooterTrustCardCopy;
+    securityPrivacy: string;
+    securityShipping: string;
+  }
+> = {
+  en: {
+    usHubLabel: "Fulfillment & Dispatch Hub:",
+    shipping50Link: "All 13 Provinces & Territories (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Line 33099",
+      tag: "Tax Credit",
+    },
+    securityPrivacy: "PIPEDA & Law 25 Privacy Protected",
+    securityShipping: "Tracked Courier Across All 13 Provinces",
+  },
+  es: {
+    usHubLabel: "Centro Logístico Norteamérica:",
+    shipping50Link: "Las 13 Provincias y Territorios (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Línea 33099",
+      tag: "Crédito Fiscal",
+    },
+    securityPrivacy: "Privacidad PIPEDA y Ley 25 de Quebec",
+    securityShipping: "Mensajería con Seguimiento a 13 Provincias",
+  },
+  fr: {
+    usHubLabel: "Logistique Nord-Américaine :",
+    shipping50Link: "13 Provinces & Territoires (CAD)",
+    trustCardExtHealth: {
+      title: "Assurance / ARC",
+      sub: "Sun Life • Manulife • Ligne 33099",
+      tag: "Crédit d'impôt",
+    },
+    securityPrivacy: "Confidentialité LPRPDE & Loi 25",
+    securityShipping: "Colis Suivi dans les 13 Provinces",
+  },
+  uk: {
+    usHubLabel: "Логістичний Хаб (Пн. Америка):",
+    shipping50Link: "Усі 13 Провінцій і Територій (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Line 33099",
+      tag: "Податковий чек",
+    },
+    securityPrivacy: "Захист приватності PIPEDA & Law 25",
+    securityShipping: "Застрахована Доставка по 13 Провінціях",
+  },
+  ru: {
+    usHubLabel: "Логистический Хаб (Сев. Америка):",
+    shipping50Link: "Все 13 Провинций и Территорий (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Line 33099",
+      tag: "Налоговый чек",
+    },
+    securityPrivacy: "Защита данных PIPEDA и Закон 25",
+    securityShipping: "Отправка с Трекингом по 13 Провинциям",
+  },
+  de: {
+    usHubLabel: "Nordamerika-Logistikzentrum:",
+    shipping50Link: "Alle 13 Provinzen & Territorien (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Zeile 33099",
+      tag: "Steuerabzug",
+    },
+    securityPrivacy: "PIPEDA- & Law-25-Datenschutz",
+    securityShipping: "Paketversand in alle 13 Provinzen",
+  },
+};
+
+export function getFooterContent(lang: Locale): FooterContent {
+  const base = FOOTER_CONTENT[lang] ?? FOOTER_CONTENT.en;
+  if (!IS_CANADA) return base;
+  const ov = CA_FOOTER_OVERRIDES[lang] ?? CA_FOOTER_OVERRIDES.en;
+  const trustCards = base.trustCards.map((card) =>
+    /HSA|FSA/i.test(card.title) || /HSA|FSA/i.test(card.sub)
+      ? ov.trustCardExtHealth
+      : card
+  ) as FooterContent["trustCards"];
+
+  return {
+    ...base,
+    usHubLabel: ov.usHubLabel,
+    shipping50Link: ov.shipping50Link,
+    trustCards,
+    securityPrivacy: ov.securityPrivacy,
+    securityShipping: ov.securityShipping,
+  };
+}
 
 export interface MobileDockExtra {
   navAria: string;

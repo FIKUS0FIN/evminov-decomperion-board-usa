@@ -12,8 +12,14 @@ import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import { buildPrefilledOrderUrl, getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  getRegionalMarketBrief,
+  rankRelatedGuides,
+  regionalizeBodyText,
+} from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { BreadcrumbJsonLd, ComparisonArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
+import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 
 export function ComparisonDetailView({
   comparison: rawComparison,
@@ -22,7 +28,37 @@ export function ComparisonDetailView({
   comparison: ComparisonPageData;
   lang: Locale;
 }) {
-  const comparison = getLocalizedComparison(rawComparison, lang);
+  const localizedRaw = getLocalizedComparison(rawComparison, lang);
+  const comparison: ComparisonPageData = {
+    ...localizedRaw,
+    summary: regionalizeBodyText(localizedRaw.summary, lang),
+    keyTakeaways: localizedRaw.keyTakeaways.map((k) => regionalizeBodyText(k, lang)),
+    rows: localizedRaw.rows.map((r) => ({
+      ...r,
+      evminov: regionalizeBodyText(r.evminov, lang),
+      alternative: regionalizeBodyText(r.alternative, lang),
+    })),
+    deepDiveSections: localizedRaw.deepDiveSections.map((sec) => ({
+      ...sec,
+      body: regionalizeBodyText(sec.body, lang),
+    })),
+    faqs: localizedRaw.faqs.map((f) => ({
+      q: regionalizeBodyText(f.q, lang),
+      a: regionalizeBodyText(f.a, lang),
+    })),
+  };
+  const brief = getRegionalMarketBrief({
+    silo: "comparison",
+    slug: comparison.slug,
+    lang,
+  });
+  const mergedFaqs = [...comparison.faqs, ...brief.regionalFaqs];
+  const relatedGuides = rankRelatedGuides(
+    comparison.slug,
+    `${rawComparison.slug} ${rawComparison.title} ${rawComparison.summary} ${rawComparison.competitorName}`,
+    GUIDES,
+    6
+  );
   const ui = getSiloUi(lang);
   const bc = BREADCRUMB_COPY[lang];
   const recProduct = getProductBySlug(comparison.recommendedProductSlug);
@@ -33,7 +69,7 @@ export function ComparisonDetailView({
   return (
     <>
       <ComparisonArticleJsonLd comparison={comparison} lang={lang} />
-      <FaqJsonLd faqs={comparison.faqs} />
+      <FaqJsonLd faqs={mergedFaqs} />
       <BreadcrumbJsonLd
         items={[
           { name: bc.home, url: getCanonicalUrl("/", lang) },
@@ -175,14 +211,17 @@ export function ComparisonDetailView({
           </div>
         )}
 
+        {/* Regional Ownership, Benefits & Provenance Brief */}
+        <RegionalMarketBrief silo="comparison" slug={comparison.slug} lang={lang} />
+
         {/* FAQs */}
-        {comparison.faqs.length > 0 && (
+        {mergedFaqs.length > 0 && (
           <section className="mt-12">
             <h2 className="font-display text-2xl font-black text-slate-950">
               {ui.comparison.faqHeading}
             </h2>
             <div className="mt-4 space-y-3">
-              {comparison.faqs.map((f) => (
+              {mergedFaqs.map((f) => (
                 <details
                   key={f.q}
                   open
@@ -227,20 +266,18 @@ export function ComparisonDetailView({
               {ui.guide.relatedGuides}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {GUIDES.slice(-5)
-                .reverse()
-                .map((raw) => {
-                  const g = getLocalizedGuide(raw, lang);
-                  return (
-                    <Link
-                      key={g.slug}
-                      href={getLocalizedHref(`/guides/${g.slug}/`, lang)}
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-600 hover:text-teal-800"
-                    >
-                      {g.title} →
-                    </Link>
-                  );
-                })}
+              {relatedGuides.map((raw) => {
+                const g = getLocalizedGuide(raw, lang);
+                return (
+                  <Link
+                    key={g.slug}
+                    href={getLocalizedHref(`/guides/${g.slug}/`, lang)}
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-600 hover:text-teal-800"
+                  >
+                    {g.title} →
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export type ReviewSegment = "drivers-tactical" | "it-medical" | "athletes-family";
 
@@ -514,5 +515,13 @@ export function getReviewsForProduct(
   slug: "3-piece-travel-board" | "2-piece-folding-board" | string
 ): VerifiedReviewItem[] {
   const filtered = VERIFIED_REVIEWS.filter((r) => r.productSlug === slug);
-  return filtered.length > 0 ? filtered : VERIFIED_REVIEWS;
+  const pool = filtered.length > 0 ? filtered : VERIFIED_REVIEWS;
+  if (!IS_CANADA) return pool;
+
+  const caPriorityIds = new Set(["rev-dentist-toronto", "rev-family-montreal"]);
+  return [...pool].sort((a, b) => {
+    const aCa = caPriorityIds.has(a.id) ? 0 : 1;
+    const bCa = caPriorityIds.has(b.id) ? 0 : 1;
+    return aCa - bCa;
+  });
 }
