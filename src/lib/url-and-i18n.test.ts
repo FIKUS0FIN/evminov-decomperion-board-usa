@@ -13,6 +13,8 @@ import { PRODUCTS } from "@/data/products";
 import { GUIDES } from "@/data/guides";
 import { GLOBAL_FAQS } from "@/data/faq";
 import { CENTERS } from "@/data/heritage";
+import { CONDITIONS } from "@/data/conditions";
+import { VERIFIED_REVIEWS } from "@/data/reviews";
 import { US_STATES } from "@/data/us-states";
 
 describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
@@ -82,10 +84,19 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     }
   });
 
-  it("has all 50 US states and 6 verified products without legacy bugs", () => {
+  it("has all 50 US states, 12 conditions, 8 reviews, and 2 verified products without legacy bugs", () => {
     expect(US_STATES).toHaveLength(50);
     expect(PRODUCTS).toHaveLength(2);
-    const serialized = JSON.stringify({ PRODUCTS, GUIDES, GLOBAL_FAQS, CENTERS });
+    expect(CONDITIONS).toHaveLength(12);
+    expect(VERIFIED_REVIEWS).toHaveLength(8);
+    const serialized = JSON.stringify({
+      PRODUCTS,
+      GUIDES,
+      GLOBAL_FAQS,
+      CENTERS,
+      CONDITIONS,
+      VERIFIED_REVIEWS,
+    });
     expect(serialized).not.toMatch(/backbrush/i);
     expect(serialized).not.toMatch(/dQw4w9WgXcQ/i);
     expect(serialized).not.toMatch(/555-7746|555-SPINE|555-38-89/);

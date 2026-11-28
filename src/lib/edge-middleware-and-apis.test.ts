@@ -143,6 +143,26 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     );
     expect(lmnEn.topic).toBe("hsa_fsa_lmn_reimbursement");
     expect(lmnEn.guideUrl.endsWith("#lmn-builder")).toBe(true);
+
+    const cdlEn = queryEvminovKnowledge(
+      "long-haul CDL truck driver lower back compression",
+      "en",
+      "https://evminovusa.com"
+    );
+    expect(cdlEn.topic).toBe("cdl_truck_driver_spine");
+    expect(cdlEn.guideUrl).toBe(
+      "https://evminovusa.com/conditions/cdl-truck-drivers-spine-decompression/"
+    );
+
+    const dentistUk = queryEvminovKnowledge(
+      "стоматолог біль у шиї після бінокулярів",
+      "uk",
+      "https://evminovcanada.com"
+    );
+    expect(dentistUk.topic).toBe("dentists_surgeons_loupe_neck");
+    expect(dentistUk.guideUrl).toBe(
+      "https://evminovcanada.com/uk/conditions/dentists-surgeons-loupe-neck-posture/"
+    );
   });
 
   it("escapes XSS payloads in order confirmation email HTML", () => {

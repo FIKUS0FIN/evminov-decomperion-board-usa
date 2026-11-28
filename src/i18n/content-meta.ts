@@ -553,6 +553,134 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Gleichen Sie 8+ Stunden Sitzen, verkürzte Hüftbeuger und Laptop-Haltung in 10 Minuten abends aus — auf einem flachen 6-cm-Kiefernholzboard.",
     },
   },
+  "cdl-truck-drivers-spine-decompression": {
+    en: {
+      title: "CDL Truck Driver Spine Decompression & Back Relief",
+      description:
+        "Reverse 11 hours of whole-body cab vibration and L4–S1 seated load. The 3-Piece Evminov Board packs under 120 cm in two bags for truck or home recovery.",
+    },
+    es: {
+      title: "Descompresión Espinal para Conductores CDL y Transporte",
+      description:
+        "Alivia 11 horas de vibración vial en cabina. El modelo Evminov de 3 piezas empaca bajo 120 cm en dos bolsas para descomprimir L4–S1 en casa o en ruta.",
+    },
+    fr: {
+      title: "Décompression Dos pour Chauffeurs Lourds (CDL / Classe 1)",
+      description:
+        "Effacez 11h de vibrations autoroutières : notre planche 3 pièces démontable passe sous 120 cm dans 2 housses pour soulager L4–S1 tête en haut.",
+    },
+    uk: {
+      title: "Профілактор Євмінова для Далекобійників (CDL): Розбірна 3-х Частин",
+      description:
+        "Знімайте навантаження після 11 годин за кермом: модель з 3-х частин у двох сумках має довжину до 120 см і розвантажує поперек L4–S1 за 12 хвилин.",
+    },
+    ru: {
+      title: "Доска Евминова для Дальнобойщиков (CDL): Компактная 3-х Частей",
+      description:
+        "Снимайте напряжение после 11 часов за рулём: разборная модель из 3 частей в двух чехлах длиной до 120 см мягко разгружает поясницу за 12 минут.",
+    },
+    de: {
+      title: "Wirbelsäulen-Entlastung für Lkw-Fahrer (CDL) | Evminov",
+      description:
+        "Lösen Sie 11 Stunden Fahrbahnvibration und L4–S1 Sitzdruck: Das 3-teilige Evminov Board misst unter 120 cm im 2-Taschen-Set für Tour oder Zuhause.",
+    },
+  },
+  "software-engineers-it-neck-back-protocol": {
+    en: {
+      title: "Software Engineer & IT Neck, Posture & Back Protocol",
+      description:
+        "Undo 9+ hours of multi-monitor coding strain in 8 minutes between meetings with the included Glisson Loop and drill-free 4-Piece Ladder Stand option.",
+    },
+    es: {
+      title: "Protocolo de Cuello y Espalda para Programadores y IT",
+      description:
+        "Compensa 9+ horas frente a monitores en 8 minutos con el Lazo de Glisson incluido y opción de soporte de escalera sin taladrar paredes.",
+    },
+    fr: {
+      title: "Posture Développeur IT & Nuque : Protocole 8 Minutes",
+      description:
+        "Libérez la nuque C5–C7 et le bas du dos après 9h de code en 8 minutes grâce à la Boucle de Glisson incluse et l'option support sans perçage.",
+    },
+    uk: {
+      title: "Спина та Шия для ІТ-Спеціалістів і Розробників (8 Хвилин)",
+      description:
+        "Знімайте втому від 9 годин перед моніторами за 8 хвилин із петлею Гліссона та розбірною стійкою-драбинкою без свердління стін.",
+    },
+    ru: {
+      title: "Спина и Шея для ИТ-Специалистов и Программистов (8 Минут)",
+      description:
+        "Снимайте напряжение после 9 часов за мониторами за 8 минут с петлёй Глиссона и разборной стойкой-лесенкой без сверления стен.",
+    },
+    de: {
+      title: "Nacken- & Rücken-Reset für Software-Ingenieure & IT",
+      description:
+        "Gleichen Sie 9+ Stunden Bildschirmarbeit in 8 Minuten mit Glisson-Schlaufe und dem bohrungsfreien 4-teiligen Leiterständer aus.",
+    },
+  },
+  "dentists-surgeons-loupe-neck-posture": {
+    en: {
+      title: "Dentist & Surgeon Loupe Neck & Upper-Back Relief",
+      description:
+        "Protect career longevity from 30°–45° optical loupe flexion and chairside rotation with calibrated 8°–14° Glisson cervical and thoracic unwinding.",
+    },
+    es: {
+      title: "Alivio de Cuello con Lupas para Dentistas y Cirujanos",
+      description:
+        "Contrarresta horas de flexión bajo lupas ópticas y rotación unilateral con 10 minutos nocturnos de descarga cervical suave a 8°–14°.",
+    },
+    fr: {
+      title: "Soulagement Nuque & Dos pour Dentistes et Chirurgiens",
+      description:
+        "Compensez la flexion prolongée sous loupes optiques avec 10 minutes le soir sur bois symétrique et décharge cervicale douce à 8°–14°.",
+    },
+    uk: {
+      title: "Розвантаження Шиї для Стоматологів і Хірургів (Бінокуляри)",
+      description:
+        "Захистіть професійне довголіття при нахилі в бінокулярах 30°–45° за допомогою вечірнього витяжіння з петлею Гліссона під кутом 8°–14°.",
+    },
+    ru: {
+      title: "Разгрузка Шеи для Стоматологов и Хирургов (Бинокуляры)",
+      description:
+        "Защитите здоровье позвоночника при работе в оптических лупах с помощью деликатной вечерней разгрузки петлёй Глиссона под углом 8°–14°.",
+    },
+    de: {
+      title: "Nacken- & Rücken-Ausgleich für Zahnärzte & Chirurgen",
+      description:
+        "Gleichen Sie stundenlange Lupenbrillen-Beugung mit 10 Minuten abends auf ebenem Karpatenholz und sanfter 8°–14° Glisson-Entlastung aus.",
+    },
+  },
+  "veterans-first-responders-tactical-spine": {
+    en: {
+      title: "Veterans, Firefighters & Tactical Spine Recovery (330 lbs)",
+      description:
+        "Reinforced Wide 30 cm Evminov Board (330 lbs) for tactical operators, police, firefighters, and veterans recovering from plate carriers—zero ankle clamp pain.",
+    },
+    es: {
+      title: "Recuperación Espinal para Veteranos, Bomberos y Policía",
+      description:
+        "Modelo Reforzado 30 cm (hasta 330 lbs) diseñado para veteranos, bomberos y policías que cargan equipo pesado, sin presión en tobillos ni cabeza.",
+    },
+    fr: {
+      title: "Récupération Dos Vétérans, Pompiers & Police (330 lbs)",
+      description:
+        "Planche Large Renforcée 30 cm (jusqu'à 330 lbs) adaptée aux secouristes, pompiers et vétérans pour décompresser tête en haut sans pince aux chevilles.",
+    },
+    uk: {
+      title: "Відновлення Хребта для Ветеранів, Пожежників і Поліції (150 кг)",
+      description:
+        "Посилений Профілактор Євмінова 30 см (до 150 кг) для військових ветеранів і рятувальників після навантажень — без болю в щиколотках чи колінах.",
+    },
+    ru: {
+      title: "Восстановление Спины для Ветеранов, Пожарных и Полиции (150 кг)",
+      description:
+        "Усиленная широкая Доска Евминова 30 см (до 150 кг) для ветеранов и спасателей после тяжёлого снаряжения — без зажима лодыжек и давления в голове.",
+    },
+    de: {
+      title: "Rücken-Regeneration für Veteranen, Feuerwehr & Polizei (150 kg)",
+      description:
+        "Verstärktes 30 cm Wide Evminov Board (bis 150 kg) für Einsatzkräfte & Veteranen nach schwerer Schutzausrüstung — komplett ohne Fußklemmen.",
+    },
+  },
 };
 
 const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {

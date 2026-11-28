@@ -32,6 +32,7 @@ import { PatentsLightboxSection } from "@/components/sections/PatentsLightboxSec
 import { ExerciseGallerySection } from "@/components/sections/ExerciseGallerySection";
 import { InteractiveUsDeliverySection } from "@/components/sections/InteractiveUsDeliverySection";
 import { OwnerScenariosAndReviewsSection } from "@/components/sections/OwnerScenariosAndReviewsSection";
+import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
 import { YearEndLeadMagnetSection } from "@/components/sections/YearEndLeadMagnetSection";
 import {
   FaqJsonLd,
@@ -377,6 +378,9 @@ export function HomePageContent({ lang }: { lang: Locale }) {
 
       {/* 16. REAL OWNER SCENARIOS */}
       <OwnerScenariosAndReviewsSection lang={lang} />
+
+      {/* 16B. 30-YEAR VERIFIED OWNER REVIEWS (4.9/5 HERITAGE) */}
+      <VerifiedReviewsSection lang={lang} />
 
       {/* 17. KNOWLEDGE GUIDES */}
       <section className="bg-slate-50 py-16">

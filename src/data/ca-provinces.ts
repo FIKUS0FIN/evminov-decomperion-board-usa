@@ -18,7 +18,7 @@ const RAW_PROVINCES: Array<Omit<CaProvinceShippingData, "slug">> = [
     carrier: "UPS Canada / Canada Post Tracked",
     majorCities: ["Toronto", "Ottawa", "Mississauga", "Hamilton", "London"],
     housingNote:
-      "2-Piece Folding Board includes the dedicated Support Stand — ideal for Toronto condos and Ontario homes with zero wall drilling required.",
+      "Every board includes a free wall-mounting kit & Glisson Loop; add the optional 4-Piece Demountable Ladder Stand for Toronto condos and Ontario rentals with zero wall drilling.",
   },
   {
     code: "QC",

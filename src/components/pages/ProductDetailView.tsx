@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck, Star, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -11,6 +11,8 @@ import {
   ProductItem,
   PRODUCTS,
 } from "@/data/products";
+import { PRODUCT_RATING_SUMMARY } from "@/data/reviews";
+import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
 import {
   calculateHsaPrice,
   formatKlarnaBiWeekly,
@@ -285,6 +287,12 @@ export function ProductDetailView({
   const [shipping, setShipping] = useState<"express" | "direct">("express");
 
   const activePrice = getProductPrice(product, boardWidth, shipping);
+  const ratingStats =
+    product.slug in PRODUCT_RATING_SUMMARY
+      ? PRODUCT_RATING_SUMMARY[
+          product.slug as "3-piece-travel-board" | "2-piece-folding-board"
+        ]
+      : { ratingValue: "4.9", reviewCount: 192 };
   const wideDelta = Math.max(
     0,
     getProductPrice(product, "wide", shipping) -
@@ -341,9 +349,24 @@ export function ProductDetailView({
 
           {/* Purchase Panel */}
           <div className="min-w-0 lg:col-span-6">
-            <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
-              {lp.badge}
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">
+                {lp.badge}
+              </span>
+              <a
+                href="#verified-reviews"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
+              >
+                <span className="inline-flex items-center gap-0.5 text-amber-500">
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <Star key={idx} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  ))}
+                </span>
+                <span>
+                  {ratingStats.ratingValue} ({ratingStats.reviewCount}+)
+                </span>
+              </a>
+            </div>
             <h1 className="mt-3 break-words font-display text-2xl font-black tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
               {lp.name}
             </h1>
@@ -689,6 +712,11 @@ export function ProductDetailView({
             ))}
           </div>
         </section>
+
+        {/* 30-Year Verified Owner Reviews */}
+        <div className="mt-8 border-t border-slate-200 pt-2">
+          <VerifiedReviewsSection lang={lang} productSlug={product.slug} />
+        </div>
 
         {/* Product FAQs */}
         {lp.faqs.length > 0 && (

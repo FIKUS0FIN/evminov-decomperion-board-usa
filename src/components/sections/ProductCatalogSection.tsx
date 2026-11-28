@@ -9,10 +9,12 @@ import {
   ChevronRight,
   Gift,
   ShieldCheck,
+  Star,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { OFFICIAL_ACCESSORIES, PRODUCTS, ProductItem } from "@/data/products";
+import { PRODUCT_RATING_SUMMARY } from "@/data/reviews";
 import {
   calculateHsaPrice,
   formatKlarnaBiWeekly,
@@ -55,6 +57,15 @@ const ARIA_NEXT_PHOTO: Record<Locale, string> = {
   de: "Nächstes Foto",
   uk: "Наступне фото",
   ru: "Следующее фото",
+};
+
+const RATING_SUFFIX: Record<Locale, string> = {
+  en: "reviews • 30-yr method",
+  es: "reseñas • 30 años",
+  fr: "avis • méthode 30 ans",
+  de: "Bewertungen • seit 1996",
+  uk: "відгуків • 30 років",
+  ru: "отзывов • 30 лет",
 };
 
 export function ProductCard({
@@ -173,6 +184,31 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-6">
+        {product.slug in PRODUCT_RATING_SUMMARY && (
+          <div className="mb-1.5 flex items-center gap-1.5 text-xs">
+            <span className="inline-flex items-center gap-0.5 text-amber-500">
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <Star key={idx} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              ))}
+            </span>
+            <span className="font-black text-slate-950">
+              {
+                PRODUCT_RATING_SUMMARY[
+                  product.slug as "3-piece-travel-board" | "2-piece-folding-board"
+                ].ratingValue
+              }
+            </span>
+            <span className="font-semibold text-slate-500">
+              (
+              {
+                PRODUCT_RATING_SUMMARY[
+                  product.slug as "3-piece-travel-board" | "2-piece-folding-board"
+                ].reviewCount
+              }{" "}
+              {RATING_SUFFIX[lang]})
+            </span>
+          </div>
+        )}
         <h3 className="font-display text-lg font-extrabold text-slate-950">
           <Link
             href={getLocalizedHref(`/products/${product.slug}/`, lang)}

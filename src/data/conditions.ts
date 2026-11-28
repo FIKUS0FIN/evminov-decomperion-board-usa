@@ -345,6 +345,238 @@ export const CONDITIONS: ConditionPageData[] = [
       },
     ],
   },
+  {
+    slug: "cdl-truck-drivers-spine-decompression",
+    goalKey: "sciatica",
+    shortTitle: "CDL Truck Drivers & Long-Haul",
+    title: "CDL Truck Driver Spine Decompression: Reverse 11-Hour Whole-Body Cab Vibration",
+    metaTitle: "CDL Truck Driver Back Pain & Spine Decompression | Evminov 3-Piece",
+    metaDescription:
+      "Relieve highway lumbar compression and sciatic hip tightness for long-haul CDL operators. 3-Piece Evminov Board packs under 120 cm in two bags for sleeper berth or home use.",
+    eyebrow: "Commercial Drivers & Fleet • Compact 3-Piece Travel Format",
+    summary:
+      "Long-haul CDL operators absorb 8–11 hours of sustained seated compression combined with 4–6 Hz highway road shock and repetitive clutch/pedal asymmetry. Our 3-Piece Demountable Evminov Board packs under 120 cm inside two carry bags and unloads L4–S1 discs calmly head-up in 12 minutes.",
+    recommendedAngle: "12° – 20° Post-Route Incline",
+    dailyDuration: "10–15 min after route",
+    targetZone: "L4–S1, Hip Flexors & Sciatic Pathway",
+    recommendedProductSlug: "3-piece-travel-board",
+    heroImage: "/images/gallery/lumbar-axial-extension.jpg",
+    mechanisms: [
+      {
+        title: "Packs Under 120 cm for Truck or Home",
+        detail:
+          "Unlike rigid full-length beams or bulky steel inversion frames, the 3-Piece model splits into sections under 120 cm in a tailored 2-Bag Carry Case Set.",
+      },
+      {
+        title: "Zero Head Rush After Exhausting Shifts",
+        detail:
+          "Head-up inclined unloading at 12°–20° releases tight iliopsoas muscles and compressed lumbar segments without blood rush to the eyes or head.",
+      },
+    ],
+    routineSteps: [
+      {
+        phase: "1. Post-Shift Decompress",
+        angle: "12° – 15°",
+        action: "Lie supine with knees gently bent and breathe diaphragmatically for 4 minutes to calm lumbar guarding.",
+      },
+      {
+        phase: "2. Pedal-Hip Release",
+        angle: "14° – 18°",
+        action: "Perform slow alternating leg slides and gentle ankle pumps to unwind right-side clutch/throttle asymmetry.",
+      },
+      {
+        phase: "3. Shoulder & Neck Reset",
+        angle: "10° – 12°",
+        action: "Add 3 minutes with the overhead carriage grip or Glisson Loop to release steering-wheel shoulder tension.",
+      },
+    ],
+    safetyNote:
+      "Drivers over 100 kg (220 lbs) should choose the Reinforced Wide 30 cm deck (rated up to 150 kg / 330 lbs). Consult a clinician if acute leg numbness develops.",
+    faqs: [
+      {
+        q: "Can a CDL driver store the Evminov Board cleanly between runs?",
+        a: "Yes. The 3-Piece Folding model breaks down under 120 cm inside our tailored 2-Bag Case Set, fitting easily in a garage closet, RV compartment, or sleeper storage.",
+      },
+      {
+        q: "How does it help compared to stretching in a truck stop parking lot?",
+        a: "Forward bending in a parking lot actually spikes lumbar disc pressure. The inclined board removes gravity load first so deep paraspinal muscles relax safely.",
+      },
+    ],
+  },
+  {
+    slug: "software-engineers-it-neck-back-protocol",
+    goalKey: "posture",
+    shortTitle: "Software Engineers & IT Teams",
+    title: "Software Engineer & Remote IT Spine Protocol: 8-Minute Deep-Work Neck & Lumbar Reset",
+    metaTitle: "IT & Software Engineer Neck, Wrist-Shoulder & Back Protocol | Evminov",
+    metaDescription:
+      "Undo 9+ hours of multi-monitor coding posture and C5–C7 forward-head strain in 8 minutes between standups. Drill-free 4-Piece Ladder Stand ideal for rented apartments.",
+    eyebrow: "Tech & Multi-Monitor Ergonomics • Renters & Remote Offices",
+    summary:
+      "Focused coding sprints lock the head forward over multiple monitors—placing up to 49 lbs of effective lever force on C5–C7—while keeping hip flexors and lower discs compressed for 9+ hours. Eight calibrated minutes with the included Glisson Loop and overhead carriage reach restores balanced alignment without drilling apartment walls.",
+    recommendedAngle: "10° – 18° Office Reset",
+    dailyDuration: "8 min between work blocks",
+    targetZone: "Cervical C5–C7, Upper Back & Lumbar",
+    recommendedProductSlug: "2-piece-folding-board",
+    heroImage: "/images/gallery/latissimus-girdle-traction.jpg",
+    mechanisms: [
+      {
+        title: "Glisson Cervical & Thoracic Counter-Pull",
+        detail:
+          "Combines gentle padded Glisson Loop unloading at 8°–12° with overhead carriage grips to open keyboard-rounded pectoral and shoulder posture.",
+      },
+      {
+        title: "Zero-Drill Renter Ladder Stand Option",
+        detail:
+          "Pairs seamlessly with the freestanding 4-Piece Demountable Ladder Stand (+275) for high-rise condos and leased home offices.",
+      },
+    ],
+    routineSteps: [
+      {
+        phase: "1. Glisson Neck Unwind",
+        angle: "8° – 12°",
+        action: "Rest 3 minutes with slow nasal breathing in the padded Glisson Loop to decompress C5–C7 desk stiffness.",
+      },
+      {
+        phase: "2. Overhead Lat & Chest Opening",
+        angle: "14° – 18°",
+        action: "Grip the elevated carriage handles and elongate shoulders for 3 minutes of smooth thoracic extension.",
+      },
+      {
+        phase: "3. Hip Flexor Micro-Pedals",
+        angle: "14° – 16°",
+        action: "Alternate gentle bent-knee slides for 2 minutes before returning to your standing or seated desk.",
+      },
+    ],
+    safetyNote:
+      "HSA/FSA pre-tax funds in the US or Canadian Health Spending Accounts may reimburse equipment (~25%–35% tax savings) with a provider Letter of Medical Necessity.",
+    faqs: [
+      {
+        q: "Can I use the 2-Piece Folding Board in a rented apartment without wall bolts?",
+        a: "Yes. Simply add the optional 4-Piece Demountable Ladder Stand (max 123 cm, under 3.5 sq ft floor footprint) with Mounting Hooks—zero holes in drywall.",
+      },
+      {
+        q: "Why pair the Evminov Board with an ergonomic chair and standing desk?",
+        a: "Even the best ergonomic chair keeps axial gravity on your discs. An 8-minute midday inclined break is the only part of the day your spine actively unloads.",
+      },
+    ],
+  },
+  {
+    slug: "dentists-surgeons-loupe-neck-posture",
+    goalKey: "posture",
+    shortTitle: "Dentists, Surgeons & Hygienists",
+    title: "Dentists & Surgeons Spine Longevity: Reverse Optical Loupe Flexion & Side-Bend Strain",
+    metaTitle: "Dentist & Surgeon Loupe Neck Pain Decompression | Evminov Board",
+    metaDescription:
+      "Protect clinical career longevity against 30°–45° surgical loupe neck flexion and unilateral chairside rotation using calibrated 8°–14° Glisson cervical & thoracic unwinding.",
+    eyebrow: "Clinical Longevity • Dentists, Endodontists & Surgeons",
+    summary:
+      "Dentists, hygienists, micro-surgeons, and sonographers spend 7–10 hours daily tilted 30°–45° over patients under optical loupes with sustained unilateral shoulder elevation. Ten evening minutes on a flat, symmetrical Carpathian pine plane counterbalances neck shear, mid-back fatigue, and rotational muscle asymmetry.",
+    recommendedAngle: "8° – 14° Precision Cervical",
+    dailyDuration: "8–10 min post-clinic",
+    targetZone: "Cervical C4–C7, Traps & Asymmetric Rotators",
+    recommendedProductSlug: "2-piece-folding-board",
+    heroImage: "/images/gallery/cervical-traction-incline.jpg",
+    mechanisms: [
+      {
+        title: "Calibrated Symmetrical Proprioception",
+        detail:
+          "Lying centered on flat laminated timber re-educates left-right shoulder balance after hours of operating strictly from one side of the chair.",
+      },
+      {
+        title: "Low-Force Loupe Neck Counterbalance",
+        detail:
+          "The cotton-lined Glisson Loop delivers light 6–12 lb cervical unloading at 8°–12°, easing upper trapezius trigger tension safely.",
+      },
+    ],
+    routineSteps: [
+      {
+        phase: "1. Loupe Neck Release",
+        angle: "8° – 10°",
+        action: "4 minutes calm supine Glisson cervical support with shoulder blades dropped evenly toward the board.",
+      },
+      {
+        phase: "2. Symmetrical Reach & Open",
+        angle: "12° – 14°",
+        action: "3 minutes overhead carriage glides focusing on equal left/right ribcage expansion.",
+      },
+      {
+        phase: "3. Deep Rotator Stabilization",
+        angle: "12°",
+        action: "2 minutes gentle micro-amplitude isometric presses to lock in upright thoracic endurance.",
+      },
+    ],
+    safetyNote:
+      "Practice owners equipping staff recovery bays or clinical rehab rooms can access 5%–15% multi-station partner pricing on our Clinics & Studios portal.",
+    faqs: [
+      {
+        q: "Can a dental or surgical practice install one station in a staff wellness room?",
+        a: "Yes. The 2-Piece or 3-Piece board mounts on one standard 16\" wood stud—closing flat to 2.4\" against the staff lounge wall or standing on a 4-Piece Ladder Stand.",
+      },
+      {
+        q: "Is 8°–12° safe after neck stiffness from heavy magnification loupes?",
+        a: "Yes, ultra-low 8°–12° head-up angles start with gentle ~10%–14% bodyweight unloading and never turn the practitioner upside down.",
+      },
+    ],
+  },
+  {
+    slug: "veterans-first-responders-tactical-spine",
+    goalKey: "athlete",
+    shortTitle: "Veterans & First Responders",
+    title: "Veterans, Firefighters & Law Enforcement: Heavy-Duty Spine Recovery (Up to 330 lbs)",
+    metaTitle: "Veterans, Firefighters & Tactical Back Decompression | Evminov 30 cm Wide",
+    metaDescription:
+      "Designed for tactical operators, police, firefighters, and military veterans recovering from plate carriers, duty belts, and rucks. Reinforced Wide 30 cm board, zero ankle torque.",
+    eyebrow: "Veterans & First Responders • Reinforced Wide 30 cm (330 lbs)",
+    summary:
+      "Years of carrying 30–65 lb plate carriers, duty belts, SCBA gear, helicopter/humvee vibration, and airborne impact compress L4–S1 discs while wearing down knees and ankles. Our Reinforced Wide 30 cm Evminov Board (rated to 330 lbs) delivers calm head-up decompression with zero ankle-clamp joint stress.",
+    recommendedAngle: "14° – 24° Heavy-Duty Incline",
+    dailyDuration: "10–15 min daily",
+    targetZone: "L4–S1, Thoracic & Hip Flexors",
+    recommendedProductSlug: "3-piece-travel-board",
+    heroImage: "/images/authentic/exercise-reverse-traction.jpg",
+    mechanisms: [
+      {
+        title: "Zero Ankle or Knee Clamp Pain",
+        detail:
+          "Unlike inversion tables that yank worn ankle joints, ACLs, and hips upside down, hands-on overhead grips keep ankles completely unloaded.",
+      },
+      {
+        title: "30 cm Reinforced Heavy-Duty Deck",
+        detail:
+          "Built for broad shoulders and frames up to 330 lbs (6'9\" height), providing full lateral support for firehouse stations or home garages.",
+      },
+    ],
+    routineSteps: [
+      {
+        phase: "1. Gear-Load Unloading",
+        angle: "14° – 16°",
+        action: "5 minutes relaxed supine unloading holding overhead handles after shifts or weighted rucks.",
+      },
+      {
+        phase: "2. Hip & Posterior Chain De-Guard",
+        angle: "18° – 22°",
+        action: "5 minutes smooth bent-knee traction and gentle pelvic tilts to unwind duty-belt hip tightness.",
+      },
+      {
+        phase: "3. Zero-Compression Core",
+        angle: "20° – 24°",
+        action: "4 minutes controlled core holds to stabilize lumbar segments for tactical readiness.",
+      },
+    ],
+    safetyNote:
+      "Veterans with prior spinal fusion, hardware, or radiculopathy should obtain physician clearance and begin conservatively at 8°–12°.",
+    faqs: [
+      {
+        q: "Why do firefighters and veterans prefer the 30 cm Wide Evminov Board over inversion tables?",
+        a: "Inversion clamps aggressively pull knees and ankles while spiking blood pressure in the head. The Evminov Wide 30 cm deck supports full broad-shouldered weight gently head-up.",
+      },
+      {
+        q: "Are multi-station volume tiers available for firehouses or police department gyms?",
+        a: "Yes. Departments and first-responder gyms qualify for 5%–15% partner volume tiers and itemized W-9 commercial invoices via our Clinics & Studios hub.",
+      },
+    ],
+  },
 ];
 
 export function getConditionBySlug(slug: string): ConditionPageData | undefined {

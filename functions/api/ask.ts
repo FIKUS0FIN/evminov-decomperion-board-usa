@@ -260,6 +260,25 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
     recommended = products[0]; // 3-Piece 230-245 cm + Reinforced Wide 30 cm (330 lbs)
     recommendedWidth = "wide";
     guideUrl = `${cfg.origin}${localePrefix}/clinics/`;
+  } else if (/cdl|truck\s*driver|trucker|long[\s-]*haul|semi\s*truck|sleeper\s*cab|далекобійн|дальнобой/.test(q)) {
+    topic = "cdl_truck_driver_spine";
+    recommended = products[0]; // 3-Piece packs <120 cm
+    upsell = accessories[2]; // 2-Bag Case Set
+    guideUrl = `${cfg.origin}${localePrefix}/conditions/cdl-truck-drivers-spine-decompression/`;
+  } else if (/dentist|dental|endodont|hygienist|surgeon|loupe|стоматолог|хірург|хирург/.test(q)) {
+    topic = "dentists_surgeons_loupe_neck";
+    recommended = products[1]; // 2-Piece compact
+    guideUrl = `${cfg.origin}${localePrefix}/conditions/dentists-surgeons-loupe-neck-posture/`;
+  } else if (/veteran|firefighter|police|tactical|plate\s*carrier|duty\s*belt|ems|ветеран|пожежн|пожарн|військов/.test(q)) {
+    topic = "veterans_first_responders_spine";
+    recommended = products[0]; // 3-Piece + Reinforced Wide 30 cm
+    recommendedWidth = "wide";
+    guideUrl = `${cfg.origin}${localePrefix}/conditions/veterans-first-responders-tactical-spine/`;
+  } else if (/software\s*engineer|developer|programmer|coding|multi[\s-]*monitor|програміст|программист|розробник/.test(q)) {
+    topic = "software_engineers_it_protocol";
+    recommended = products[1]; // 2-Piece + optional Ladder Stand
+    upsell = accessories[0];
+    guideUrl = `${cfg.origin}${localePrefix}/conditions/software-engineers-it-neck-back-protocol/`;
   } else if (/neck\s*hump|dowager|forward\s*head|kyphosis|холка|вдовий|горб/.test(q)) {
     topic = "neck_hump_forward_head_posture";
     recommended = products[1]; // 2-Piece Folding

@@ -1,5 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { ConditionPageData } from "@/data/conditions";
+import { OCCUPATION_CONDITION_TRANSLATIONS } from "@/i18n/locales/occupations-i18n";
 
 type ConditionPatch = Pick<
   ConditionPageData,
@@ -1971,6 +1972,7 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
   },
+  ...OCCUPATION_CONDITION_TRANSLATIONS,
 };
 
 export function getLocalizedCondition(

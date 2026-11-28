@@ -88,17 +88,74 @@ export function CompareHubView({ lang }: { lang: Locale }) {
   );
 }
 
+const OCCUPATION_SLUGS = new Set([
+  "cdl-truck-drivers-spine-decompression",
+  "software-engineers-it-neck-back-protocol",
+  "dentists-surgeons-loupe-neck-posture",
+  "veterans-first-responders-tactical-spine",
+]);
+
+const CONDITIONS_HUB_GROUPS: Record<
+  Locale,
+  { coreTitle: string; profTitle: string; profSub: string }
+> = {
+  en: {
+    coreTitle: "Clinical Spine & Posture Programs",
+    profTitle: "High-Load Professions & Occupational Protocols",
+    profSub:
+      "Tailored protocols for CDL drivers, software engineers, dentists/surgeons under optical loupes, and veterans/first responders.",
+  },
+  es: {
+    coreTitle: "Programas Clínicos y Posturales",
+    profTitle: "Protocolos por Profesión de Alta Carga Espinal",
+    profSub:
+      "Rutinas específicas para conductores CDL, programadores IT, dentistas/cirujanos y veteranos o bomberos.",
+  },
+  fr: {
+    coreTitle: "Programmes Cliniques & Posturaux",
+    profTitle: "Protocoles par Métier à Forte Charge Vertébrale",
+    profSub:
+      "Routines ciblées pour chauffeurs longue distance, développeurs IT, dentistes/chirurgiens et vétérans ou pompiers.",
+  },
+  de: {
+    coreTitle: "Klinische Rücken- & Haltungsprogramme",
+    profTitle: "Berufsspezifische Dekompressions-Protokolle",
+    profSub:
+      "Maßgeschneiderte Routinen für Lkw-Fahrer (CDL), Software-Ingenieure, Zahnärzte/Chirurgen sowie Veteranen & Einsatzkräfte.",
+  },
+  uk: {
+    coreTitle: "Основні програми для спини та постави",
+    profTitle: "Професійні протоколи для високих навантажень",
+    profSub:
+      "Спеціалізовані програми для далекобійників, ІТ-спеціалістів, стоматологів і хірургів, а також ветеранів і рятувальників.",
+  },
+  ru: {
+    coreTitle: "Основные программы для спины и осанки",
+    profTitle: "Профессиональные протоколы для высоких нагрузок",
+    profSub:
+      "Специальные программы для дальнобойщиков, ИТ-инженеров, стоматологов и хирургов, а также ветеранов и спасателей.",
+  },
+};
+
 export function ConditionsHubView({ lang }: { lang: Locale }) {
   const s = getDictionary(lang).sections;
   const hub = HUB_VIEWS_COPY[lang];
+  const groups = CONDITIONS_HUB_GROUPS[lang];
+  const coreConditions = CONDITIONS.filter((c) => !OCCUPATION_SLUGS.has(c.slug));
+  const profConditions = CONDITIONS.filter((c) => OCCUPATION_SLUGS.has(c.slug));
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:py-10 md:py-12">
       <h1 className="break-words font-display text-[1.75rem] font-black leading-[1.15] tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
         {s.conditionsTitle}
       </h1>
       <p className="mt-2.5 max-w-3xl text-sm text-slate-600 sm:mt-3 sm:text-base">{s.conditionsSubtitle}</p>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {CONDITIONS.map((raw) => {
+
+      <h2 className="mt-8 font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+        {groups.coreTitle}
+      </h2>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        {coreConditions.map((raw) => {
           const c = getLocalizedCondition(raw, lang);
           return (
             <Link
@@ -109,11 +166,39 @@ export function ConditionsHubView({ lang }: { lang: Locale }) {
               <span className="text-xs font-bold uppercase text-teal-700">
                 {c.recommendedAngle} • {c.dailyDuration}
               </span>
-              <h2 className="mt-2 font-display text-xl font-black text-slate-950">
+              <h3 className="mt-2 font-display text-xl font-black text-slate-950">
                 {c.title}
-              </h2>
+              </h3>
               <p className="mt-2 flex-1 text-sm text-slate-600">{c.summary}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-teal-700">
+                {hub.conditionsCta} <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+
+      <h2 className="mt-12 font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+        {groups.profTitle}
+      </h2>
+      <p className="mt-1 max-w-3xl text-sm text-slate-600">{groups.profSub}</p>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        {profConditions.map((raw) => {
+          const c = getLocalizedCondition(raw, lang);
+          return (
+            <Link
+              key={c.slug}
+              href={getLocalizedHref(`/conditions/${c.slug}/`, lang)}
+              className="flex flex-col rounded-3xl border border-emerald-200 bg-emerald-50/40 p-6 shadow-sm transition hover:border-teal-700 hover:shadow-lg"
+            >
+              <span className="text-xs font-bold uppercase text-emerald-800">
+                {c.recommendedAngle} • {c.dailyDuration}
+              </span>
+              <h3 className="mt-2 font-display text-xl font-black text-slate-950">
+                {c.title}
+              </h3>
+              <p className="mt-2 flex-1 text-sm text-slate-600">{c.summary}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-teal-800">
                 {hub.conditionsCta} <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>

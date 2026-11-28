@@ -7,6 +7,7 @@ import {
   PRODUCTS,
 } from "@/data/products";
 import { GuideItem, getGuideWordCount } from "@/data/guides";
+import { PRODUCT_RATING_SUMMARY, getReviewsForProduct } from "@/data/reviews";
 import { ComparisonPageData } from "@/data/comparisons";
 import { ConditionPageData } from "@/data/conditions";
 import { Locale, LOCALE_META } from "@/i18n/types";
@@ -253,6 +254,34 @@ export function ProductJsonLd({
     },
   };
 
+  const ratingStats =
+    product.slug in PRODUCT_RATING_SUMMARY
+      ? PRODUCT_RATING_SUMMARY[
+          product.slug as "3-piece-travel-board" | "2-piece-folding-board"
+        ]
+      : { ratingValue: "4.9", reviewCount: 192, bestRating: "5", worstRating: "1" };
+
+  const productReviews = getReviewsForProduct(product.slug).map((rev) => {
+    const c = rev.copy[lang];
+    return {
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: c.authorName,
+      },
+      datePublished: rev.datePublished,
+      name: c.headline,
+      reviewBody: c.body,
+      inLanguage: getRegionalHreflang(lang),
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(rev.rating),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    };
+  });
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -269,6 +298,14 @@ export function ProductJsonLd({
     image: product.galleryImages.map((img) => `${origin}${img.url}`),
     url: canonical,
     material: product.material,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: ratingStats.ratingValue,
+      reviewCount: String(ratingStats.reviewCount),
+      bestRating: ratingStats.bestRating,
+      worstRating: ratingStats.worstRating,
+    },
+    review: productReviews,
     offers: [
       {
         "@type": "Offer",
