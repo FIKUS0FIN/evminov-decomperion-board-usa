@@ -1,5 +1,6 @@
 import { ComparisonPageData } from "@/data/comparisons";
 import { Locale } from "@/i18n/types";
+import { TRENDS_2026_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/trends-2026-comparisons-i18n";
 
 export type ComparisonItem = ComparisonPageData;
 
@@ -2121,6 +2122,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       ],
     },
   },
+  ...TRENDS_2026_COMPARISONS_TRANSLATIONS,
 };
 
 export function getLocalizedComparison(

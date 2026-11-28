@@ -3,17 +3,27 @@ import fs from "fs";
 import https from "https";
 import path from "path";
 
-const HOST = "evminovusa.com";
+const args = process.argv.slice(2);
+const hostArgIdx = args.indexOf("--host");
+const HOST = (
+  (hostArgIdx !== -1 && args[hostArgIdx + 1]) ||
+  process.env.INDEXNOW_HOST ||
+  "evminovusa.com"
+)
+  .trim()
+  .toLowerCase();
+const USE_LIVE = args.includes("--live");
 const DEFAULT_KEY = "e7f4b29c1a8345d0b6e9c2f1a8d7304b";
 const API_KEY = process.env.INDEXNOW_API_KEY || DEFAULT_KEY;
 const KEY_LOCATION = `https://${HOST}/${API_KEY}.txt`;
 const SITEMAP_URL = `https://${HOST}/sitemap.xml`;
 const LOCAL_SITEMAP_PATH = path.resolve(process.cwd(), "out/sitemap.xml");
 
-export function isIndexablePageUrl(rawUrl) {
+export function isIndexablePageUrl(rawUrl, expectedHost) {
+  const targetHost = typeof expectedHost === "string" ? expectedHost : HOST;
   try {
     const u = new URL(rawUrl);
-    if (u.hostname !== HOST || u.protocol !== "https:") return false;
+    if (u.hostname !== targetHost || u.protocol !== "https:") return false;
     if (!u.pathname.endsWith("/")) return false;
     if (u.hash) return false;
     if (/\.[a-z0-9]{2,5}\/?$/i.test(u.pathname)) return false;
@@ -27,8 +37,11 @@ export function isIndexablePageUrl(rawUrl) {
 }
 
 async function getSitemapXml() {
-  if (fs.existsSync(LOCAL_SITEMAP_PATH)) {
-    return fs.readFileSync(LOCAL_SITEMAP_PATH, "utf8");
+  if (!USE_LIVE && fs.existsSync(LOCAL_SITEMAP_PATH)) {
+    const localXml = fs.readFileSync(LOCAL_SITEMAP_PATH, "utf8");
+    if (localXml.includes(`https://${HOST}/`)) {
+      return localXml;
+    }
   }
   return new Promise((resolve, reject) => {
     https.get(SITEMAP_URL, (res) => {

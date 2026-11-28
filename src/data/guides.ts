@@ -1275,6 +1275,278 @@ export const GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    id: "si-joint-vs-sciatica",
+    slug: "si-joint-pain-vs-sciatica-self-check-and-unloading",
+    title: "SI Joint Pain (Sacroiliac) vs. Sciatica: Self-Check Clues & Symmetrical Unloading",
+    metaTitle: "SI Joint Pain vs. Sciatica: Self-Check & Safe Home Unloading (2026)",
+    metaDescription:
+      "Learn how sacroiliac (SI) joint dysfunction mimics L4–S1 sciatica, key positional differences, why 90° ankle clamps torque the pelvis, and safe 8°–14° unloading.",
+    category: "Sciatica & Piriformis",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Pelvic & Lumbar Ergonomics Research",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/gallery/lumbar-single-leg-lift.jpg",
+    excerpt:
+      "One-sided low-back and glute tightness near the sacral dimple is often mistaken for herniated-disc sciatica. Here is how to tell SI joint stress apart and decompress symmetrically without ankle-clamp pelvic twist.",
+    recommendedProductSlug: "3-piece-travel-board",
+    sections: [
+      {
+        id: "location-and-pattern",
+        heading: "1. Where It Hurts: PSIS Sacral Dimple vs. Below-the-Knee Nerve Path",
+        paragraphs: [
+          "True lumbar disc sciatica (L4–L5 or L5–S1) irritates a spinal nerve root and commonly travels in a distinct line down the back or side of the thigh past the knee into the calf, shin, or foot, sometimes aggravated by coughing or forward slumping.",
+          "Sacroiliac (SI) joint irritation sits strictly around the small bony dimple (PSIS) just off-center above the tailbone (Fortin finger sign). It frequently aches when rolling over in bed, rising from a low chair, stepping off a curb, or climbing stairs—and rarely travels past the knee.",
+        ],
+        bullets: [
+          "SI Joint Clue: Pain localized right over one sacral dimple when standing up on one leg.",
+          "Disc Sciatica Clue: Electric or aching line radiating past the knee toward calf, ankle, or toes.",
+        ],
+      },
+      {
+        id: "why-ankle-clamps-aggravate-si",
+        heading: "2. Why 90° Inversion Ankle Locks Can Torque the SI Joint",
+        paragraphs: [
+          "Hanging upside down locks both ankles and suspends your entire body weight upward across the sacroiliac ligaments. If one hip flexor or hamstring is tighter than the other, heavy ankle pulling can yank unevenly across the sacral joint.",
+          "Lying head-up at 8°–14° on the flexing Carpathian pine Evminov Board supports the entire pelvis evenly on natural wood while overhead hand grips distribute pull symmetrically through the upper spine—keeping both knees softly bent to quiet SI joint shear.",
+        ],
+      },
+      {
+        id: "symmetrical-si-reset",
+        heading: "3. Gentle 8°–14° Symmetrical Pelvic Settling Protocol",
+        paragraphs: [
+          "Keep sessions calm, symmetrical, and strictly pain-free. Avoid deep twisted lunges or asymmetrical stretches during SI joint sensitivity.",
+        ],
+        bullets: [
+          "Bent-Knee Neutral Lie (4 min at 8°–12°): Place both feet flat or rest calves over a soft bolster so the sacrum settles evenly against warm timber.",
+          "Bilateral Gentle Knee Squeeze (2 min at 10°): Hold a soft yoga block lightly between knees for 5-second rhythmic squeezes to balance pubic/SI symmetry.",
+          "Log-Roll Side Exit: Always slide feet flat and roll smoothly to your side before standing.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Fortin JD, Falco FJ. The Fortin finger test: an indicator of sacroiliac pain. Am J Orthop. 1997;26(7):477-480.", source: "PubMed" },
+      { citation: "Cohen SP et al. Sacroiliac joint pain: a comprehensive review of epidemiology, diagnosis and treatment. Expert Rev Neurother. 2013.", source: "NIH / PubMed" },
+    ],
+    faqs: [
+      {
+        q: "Can SI joint tightness coexist with L5–S1 disc bulging?",
+        a: "Yes — altered walking mechanics from an irritated L5–S1 disc often overload the adjacent SI joint. Symmetrical bent-knee 8°–14° unloading supports comfort for both without twisting the pelvis.",
+      },
+      {
+        q: "Should I avoid steep 25°–35° angles if my SI joint feels unstable?",
+        a: "Yes — keep your incline gentle (8°–14°), focus on symmetrical bent-knee posture and calm isometric hip alignment, and confirm any suspected joint laxity with a physical therapist.",
+      },
+      {
+        q: "Does an Evminov Board diagnose SI joint dysfunction?",
+        a: "No — Evminov Boards are General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) for comfortable daily mobility alongside professional clinical evaluation.",
+      },
+    ],
+  },
+  {
+    id: "bulging-vs-herniated-mri",
+    slug: "bulging-disc-vs-herniated-disc-mri-guide",
+    title: "Bulging Disc vs. Herniated Disc (Protrusion vs. Extrusion): MRI Terms & Safe Home Angles",
+    metaTitle: "Bulging Disc vs. Herniated Disc (MRI Guide & Safe Angles 2026)",
+    metaDescription:
+      "Plain-English guide to MRI lumbar disc terms: broad-based disc bulge vs. focal herniation or extrusion, neurological red flags, and gentle 8°–16° home unloading.",
+    category: "Lumbar Biomechanics",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    readTime: "8 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Vertebral Wellness & Equipment Research",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/gallery/supine-spinal-elongation.jpg",
+    excerpt:
+      "Seeing 'broad-based disc bulge', 'protrusion', or 'extrusion' on an MRI report can sound intimidating. Understand what these common structural terms mean in plain English and how safe conservative load management works.",
+    recommendedProductSlug: "3-piece-travel-board",
+    sections: [
+      {
+        id: "mri-terminology-plain-english",
+        heading: "1. Broad-Based Bulge vs. Focal Protrusion & Extrusion",
+        paragraphs: [
+          "According to standardized North American spine radiology nomenclature, a 'disc bulge' usually refers to broad, circumferential tissue extending beyond the vertebral edge while the outer fibrous ring (annulus fibrosus) remains intact—extremely common even in pain-free adults over 35.",
+          "A 'herniated disc' (classified as either a localized protrusion or an extrusion where inner gel material pushes through outer fibers) is more focal. Importantly, MRI findings alone never tell the whole story—many focal protrusions settle conservatively over weeks when mechanical compression is respected.",
+        ],
+        bullets: [
+          "Disc Bulge (Broad-Based): Generalized outward flattening around >25% of disc circumference; intact outer ring.",
+          "Disc Protrusion / Focal Herniation: Localized outward pocket under <25% of circumference; neck wider than pocket.",
+          "Extrusion / Sequestration: Gel extends further through annular layers—always review directly with a spine physician before starting any routine.",
+        ],
+      },
+      {
+        id: "osmotic-unloading-biomechanics",
+        heading: "2. How Calm 8°–16° Unloading Supports Disc Comfort",
+        paragraphs: [
+          "Sitting upright slumps lumbar discs backward under heavy pressure. Gentle supine lying on a 230–245 cm Evminov Board at 8°–16° takes roughly 20–45 lbs of axial gravity off L4–S1 while keeping your head elevated above your heart.",
+          "Because the multi-layer Carpathian pine deck supports your full torso symmetrically, muscles relax without aggressive twisting—allowing calm breathing and light ankle pumps to support daily hydration comfort.",
+        ],
+      },
+      {
+        id: "clinical-red-flags",
+        heading: "3. Neurological Red Flags Requiring Prompt Physician Evaluation",
+        paragraphs: [
+          "Never use home wellness equipment in place of urgent medical evaluation. Seek immediate care if an MRI report coincides with progressive foot drop (toe slapping the ground), spreading numbness in the inner thighs/saddle area, or any change in bladder or bowel control.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Fardon DF et al. Lumbar disc nomenclature: version 2.0. Recommendations of NASS, ASSR, and ASNR. Spine J. 2014;14(11):2525-2545.", source: "PubMed / Spine Journal" },
+      { citation: "Brinjikji W et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR. 2015.", source: "NIH / PMC" },
+    ],
+    faqs: [
+      {
+        q: "Can a bulging or mildly herniated disc calm down without surgery?",
+        a: "Yes — peer-reviewed spine studies observe that the majority of non-emergency lumbar disc bulges and protrusions improve substantially with conservative physical therapy, posture hygiene, walking, and gentle load management.",
+      },
+      {
+        q: "Should I start at a steep angle like 30° if my MRI shows a protrusion?",
+        a: "No — always begin mildly at 8°–12° for 6–8 minutes with bent knees once cleared by your physician, focusing purely on calm pain-free unloading.",
+      },
+      {
+        q: "Why choose the 3-Piece 230–245 cm Evminov Board for lumbar disc routines?",
+        a: "Its full 230–245 cm length supports legs, hips, and shoulders continuously in neutral alignment and ships compactly under 120 cm (~2 weeks US & Canada delivery).",
+      },
+    ],
+  },
+  {
+    id: "anterior-pelvic-tilt-psoas",
+    slug: "anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide",
+    title: "Anterior Pelvic Tilt & Tight Hip Flexors (Psoas): How Sitting Arches Your Lower Back",
+    metaTitle: "Anterior Pelvic Tilt & Tight Psoas Back Relief Guide (2026)",
+    metaDescription:
+      "Learn why tight psoas hip flexors from desk work pull lumbar discs into an excessive arch, why passive floor stretches backfire, and a 10-minute 10°–18° inclined reset.",
+    category: "Desk Ergonomics",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Desk Ergonomics & Posture Research",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/gallery/lordosis-passive-traction.jpg",
+    excerpt:
+      "Tight hip flexors don't just live in your hips—the psoas muscle anchors directly onto your T12–L5 lumbar vertebrae. Releasing it gently while the spine is unloaded stops lower-back jamming.",
+    recommendedProductSlug: "2-piece-folding-board",
+    sections: [
+      {
+        id: "psoas-lumbar-anatomy",
+        heading: "1. The Psoas Connection: Why Desk Sitting Jams Lower-Back Facets",
+        paragraphs: [
+          "The psoas major attaches directly along the sides of your T12 through L5 vertebrae and discs, crossing the front of the hip joint to the femur. After 8–10 hours seated at a desk or in a truck cab, the hip flexors adaptively shorten.",
+          "When you finally stand up, shortened psoas cables pull the pelvis forward (anterior pelvic tilt) and crank the lumbar spine into hyperlordosis—jamming posterior facet joints together while weakening the deep lower abdominals and glutes.",
+        ],
+        bullets: [
+          "Standing Low-Back Ache After Sitting: Classic signature of shortened hip flexors tugging on L3–L5.",
+          "Why Aggressive Lunges Sometimes Pinch: Forcing a deep hip lunge with a weak core simply hyper-extends the lower back instead of lengthening the psoas.",
+        ],
+      },
+      {
+        id: "inclined-psoas-protocol",
+        heading: "2. 10-Minute 10°–18° Inclined Pelvic Tilt & Psoas Reset",
+        paragraphs: [
+          "Lying head-up on the Evminov Board removes vertical compression first so your pelvis can flatten neutrally against flexing wood—unlocking the psoas without lumbar pinching.",
+        ],
+        bullets: [
+          "Posterior Pelvic Flatten (3 min at 10°–14°): Gripping carriage handles lightly, exhale slowly and soften your lower back flush onto the warm pine deck.",
+          "Single-Leg Slide Release (4 min at 12°–18°): Slide one heel gently down the wood plank while keeping the opposite knee bent and lumbar neutral—never let the low back pop up.",
+          "Supported Glute & Core Activation (3 min at 12°–16°): Perform small unloaded pelvic tilts to awaken glutes and transverse abdominis.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Bogduk N, Pearcy M, Hadfield G. Anatomy and biomechanics of psoas major. Clin Biomech. 1992;7(2):109-119.", source: "Clinical Biomechanics" },
+      { citation: "Sajko S, Stuber K. Psoas Major: a case report and review of its anatomy, biomechanics, and clinical implications. J Can Chiropr Assoc. 2009.", source: "NIH / PMC" },
+    ],
+    faqs: [
+      {
+        q: "Why does stretching my hip flexors on the floor hurt my lower back?",
+        a: "Without rib-cage and core anchoring, pulling the leg backward arches L4–S1 and compresses facet joints. Supporting your torso on an inclined plane keeps your lower back quiet while the leg glides smoothly.",
+      },
+      {
+        q: "How does the 2-Piece Folding Evminov Board fit home office workflows?",
+        a: "It stores upright behind a closet door (2.4\" thick) or slips onto a no-drill 4-Piece Ladder Stand so you can run a 10-minute reset right after logging off.",
+      },
+      {
+        q: "How often should desk workers run this reset?",
+        a: "Daily 8–10 minute evening sessions consistently deliver the best relief for seated anterior pelvic tilt and morning stiffness.",
+      },
+    ],
+  },
+  {
+    id: "thoracic-knots-mobility",
+    slug: "thoracic-spine-stiffness-upper-back-knots-mobility-guide",
+    title: "Thoracic Spine Stiffness & Upper Back Knots: Opening Between Shoulder Blades Safely",
+    metaTitle: "Thoracic Spine Stiffness & Upper Back Knots Relief Guide (2026)",
+    metaDescription:
+      "Relieve nagging upper-back tightness between the shoulder blades (T1–T12) caused by rounded shoulders. Compare focal back wheels vs. full-length pine elongation.",
+    category: "Preventive Spine Hygiene",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Thoracic Mobility & Posture Research",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/authentic/hero-carriage-traction-detail.jpg",
+    excerpt:
+      "Stubborn 'knots' between your shoulder blades usually come from tight pectorals pulling thoracic vertebrae forward while overworked rhomboids cling on for dear life. Learn why axial elongation works better than digging a ball into sore muscles.",
+    recommendedProductSlug: "2-piece-folding-board",
+    sections: [
+      {
+        id: "rhomboid-knot-myth",
+        heading: "1. Why Tight Rhomboid 'Knots' Are Over-Stretched, Not Shortened",
+        paragraphs: [
+          "Most people experiencing nagging ache between their shoulder blades assume the upper-back muscles need hard crushing on a plastic wheel or lacrosse ball. Biomechanically, the opposite is usually true: tight front chest muscles (pectoralis minor) and heavy arms pull the thoracic spine (T1–T12) into a rounded slump, locking rhomboids and middle traps in painful over-stretch.",
+          "Smashing sore muscles between hard plastic and the floor can feel temporarily soothing for 10 minutes, but it never restores vertical length across rib-cage segments or cervical alignment.",
+        ],
+        bullets: [
+          "True Cause: Rounded shoulders (kyphotic slump) locking mid-back joints stiff.",
+          "Better Strategy: Axial elongation + overhead chest opening + gentle C7–T1 Glisson traction.",
+        ],
+      },
+      {
+        id: "thoracic-pine-opening-routine",
+        heading: "2. Full-Length 10°–18° Thoracic Unwinding & Glisson Routine",
+        paragraphs: [
+          "Using an Evminov Board lets your mid-back rest against warm, flexing pine while arms reach comfortably upward onto the carriage grips—opening tight lats and rib-cage spaces without bruising spinous processes.",
+        ],
+        bullets: [
+          "Overhead Arm Elongation (4 min at 10°–16°): Grip the carriage smoothly overhead, exhale deeply through the ribs, and let shoulder blades glide downward toward the pelvis.",
+          "Gentle Supine Snow-Angels (3 min at 10°–14°): Slowly sweep wide elbows along the plane to open stiff pectoral fascia.",
+          "Optional Free Glisson Loop Pairing (3 min at 8°–12°): Add the included cervical sling to smooth out C7–T1 stiffness at the base of the neck.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Heneghan NR et al. Thoracic spine mobility and posture in sedentary populations. BMJ Open Sport Exerc Med. 2018.", source: "NIH / PMC" },
+      { citation: "Joshi S et al. Thoracic mobility, kyphosis, and shoulder/neck mechanics. Int J Sports Phys Ther. 2019.", source: "PubMed" },
+    ],
+    faqs: [
+      {
+        q: "Why does my mid-back feel stiff even after cracking it over a foam roller?",
+        a: "Audible joint pops over a roller give brief neurological relief, but only daily axial unloading plus strengthening mid-back stabilizers changes habitual rounded posture.",
+      },
+      {
+        q: "Can I relieve both upper-back knots and lower-back tightness in one session?",
+        a: "Yes — because the Evminov Board aligns from sacrum to occiput (with the Glisson Loop included free), a single 10-minute session addresses lumbar, thoracic, and cervical tension together.",
+      },
+      {
+        q: "Does the 2-Piece 'Spine Toothbrush' work well for thoracic and shoulder posture?",
+        a: "Yes — it is our bestselling compact daily posture station for homes, apartments, and home offices.",
+      },
+    ],
+  },
 ];
 
 export function getGuideWordCount(guide: GuideItem): number {

@@ -212,8 +212,8 @@ export function ConditionsHubView({ lang }: { lang: Locale }) {
 function classifyGuideTopic(slug: string, category: string): GuideCardViewModel["topicBucket"] {
   const s = slug.toLowerCase();
   const c = category.toLowerCase();
-  if (s.includes("sciatica") || s.includes("piriformis") || s.includes("nerve-flossing")) return "sciatica";
-  if (s.includes("neck") || s.includes("glisson") || s.includes("desk") || c.includes("cervical")) return "neck";
+  if (s.includes("sciatica") || s.includes("piriformis") || s.includes("nerve-flossing") || s.includes("si-joint")) return "sciatica";
+  if (s.includes("neck") || s.includes("glisson") || s.includes("desk") || s.includes("pelvic-tilt") || s.includes("thoracic") || c.includes("cervical")) return "neck";
   if (s.includes("inversion") || s.includes("high-blood-pressure") || s.includes("best-home-spinal")) return "compare";
   if (s.includes("hsa-fsa") || s.includes("buy-evminov") || s.includes("drx9000")) return "buying";
   if (s.includes("lifter") || s.includes("pediatric") || s.includes("toothbrush")) return "family";

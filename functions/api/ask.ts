@@ -279,6 +279,34 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
     recommended = products[1]; // 2-Piece + optional Ladder Stand
     upsell = accessories[0];
     guideUrl = `${cfg.origin}${localePrefix}/conditions/software-engineers-it-neck-back-protocol/`;
+  } else if (/reverse[\s-]*hyper|pendulum\s*bench/.test(q)) {
+    topic = "reverse_hyper_comparison";
+    recommended = products[0];
+    guideUrl = `${cfg.origin}${localePrefix}/compare/evminov-vs-reverse-hyper-machine/`;
+  } else if (/y[\s-]*strap|ring\s*dinger|decompression\s*belt|inflatable\s*belt|lumbar\s*belt|надувн.*пояс/.test(q)) {
+    topic = "y_strap_ring_dinger_belts_comparison";
+    recommended = products[0];
+    guideUrl = `${cfg.origin}${localePrefix}/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/`;
+  } else if (/wall\s*pilates|reformer\s*pilates|back\s*wheel|yoga\s*wheel|пілатес|пилатес/.test(q)) {
+    topic = "wall_pilates_reformer_comparison";
+    recommended = products[1];
+    guideUrl = `${cfg.origin}${localePrefix}/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/`;
+  } else if (/\bsi\s*joint|sacroiliac|sacroile|isg[\s-]*blockade|крижово|крестцово/.test(q)) {
+    topic = "si_joint_vs_sciatica";
+    recommended = products[0];
+    guideUrl = `${cfg.origin}${localePrefix}/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/`;
+  } else if (/bulging\s*vs|protrusion\s*vs|extrusion|mri\s*report|протрузі[яї]|протрузи[яи]/.test(q)) {
+    topic = "bulging_vs_herniated_mri";
+    recommended = products[0];
+    guideUrl = `${cfg.origin}${localePrefix}/guides/bulging-disc-vs-herniated-disc-mri-guide/`;
+  } else if (/pelvic\s*tilt|psoas|hip\s*flexor|hyperlordosis|гіперлордоз|гиперлордоз|клубово/.test(q)) {
+    topic = "anterior_pelvic_tilt_psoas";
+    recommended = products[1];
+    guideUrl = `${cfg.origin}${localePrefix}/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/`;
+  } else if (/thoracic|upper\s*back\s*knot|shoulder\s*blade|rhomboid|між\s*лопатк|между\s*лопатк/.test(q)) {
+    topic = "thoracic_upper_back_knots";
+    recommended = products[1];
+    guideUrl = `${cfg.origin}${localePrefix}/guides/thoracic-spine-stiffness-upper-back-knots-mobility-guide/`;
   } else if (/neck\s*hump|dowager|forward\s*head|kyphosis|холка|вдовий|горб/.test(q)) {
     topic = "neck_hump_forward_head_posture";
     recommended = products[1]; // 2-Piece Folding
@@ -290,7 +318,7 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
   } else if (/l4[\s-]*l5\s*vs|shin\s*vs\s*calf|dermatome/.test(q)) {
     topic = "l4_l5_vs_l5_s1_symptoms";
     guideUrl = `${cfg.origin}${localePrefix}/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/`;
-  } else if (/drx\s*9000|decompression\s*cost|clinic\s*cost|session\s*cost|вартість\s*лікування|стоимость\s*лечения/.test(q)) {
+  } else if (/drx\s*9000|spinemed|neurovert[eé]brale|decompression\s*cost|clinic\s*cost|session\s*cost|вартість\s*лікування|стоимость\s*лечения/.test(q)) {
     topic = "drx9000_cost_vs_home_board";
     guideUrl = `${cfg.origin}${localePrefix}/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/`;
   } else if (/piriformis|deep\s*gluteal|buttock|glute|піріформ|грушоподіб|грушевидн/.test(q)) {
@@ -305,7 +333,7 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
   } else if (/dead\s*hang|pull[\s-]*up|mckenzie|cobra|турнік|турник|маккенз/.test(q)) {
     topic = "dead_hang_and_mckenzie_comparison";
     guideUrl = `${cfg.origin}${localePrefix}/compare/evminov-vs-pull-up-bar-dead-hang-and-mckenzie/`;
-  } else if (/nubax|saunders|comfortrac|decompression\s*belt/.test(q)) {
+  } else if (/nubax|saunders|comfortrac/.test(q)) {
     topic = "non_inverted_traction_comparison";
     guideUrl = `${cfg.origin}${localePrefix}/compare/evminov-vs-nubax-saunders-traction/`;
   } else if (/chirp|posture\s*pump|wheel|foam\s*roller/.test(q)) {
@@ -340,7 +368,7 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
     topic = "cervical_glisson_traction";
     recommended = products[1];
     guideUrl = `${cfg.origin}${localePrefix}/guides/glisson-loop-cervical-traction-neck-relief-guide/`;
-  } else if (/sciatica|hernia|l4|l5|s1|disc|bulg|гриж|грыж|ішіас|ишиас/.test(q)) {
+  } else if (/sciatica|hernia|l4|l5|s1|disc|bulg|остеохондр|osteochondros|discopath|bandscheib|гриж|грыж|ішіас|ишиас/.test(q)) {
     topic = "lumbar_disc_sciatica";
     recommended = products[0];
     guideUrl = `${cfg.origin}${localePrefix}/conditions/herniated-disc-l4-l5/`;

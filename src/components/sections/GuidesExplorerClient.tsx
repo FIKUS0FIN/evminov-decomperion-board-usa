@@ -34,7 +34,7 @@ const EXPLORER_UI: Record<
   }
 > = {
   en: {
-    searchPlaceholder: "Search topic (e.g., L4-L5, piriformis, neck hump, HSA, Teeter)…",
+    searchPlaceholder: "Search topic (e.g., L4-L5, SI joint, bulging disc, psoas, neck hump, HSA)…",
     searchAria: "Search clinical spine guides",
     all: "All Guides",
     lumbar: "Lumbar & Discs",
@@ -47,7 +47,7 @@ const EXPLORER_UI: Record<
     resetBtn: "Show All Guides",
   },
   es: {
-    searchPlaceholder: "Buscar tema (ej. L4-L5, piriforme, joroba cuello, HSA, Teeter)…",
+    searchPlaceholder: "Buscar tema (ej. L4-L5, hernia, sacroilíaco, psoas, joroba, HSA)…",
     searchAria: "Buscar guías clínicas",
     all: "Todas las Guías",
     lumbar: "Lumbar y Discos",
@@ -60,7 +60,7 @@ const EXPLORER_UI: Record<
     resetBtn: "Ver Todas las Guías",
   },
   fr: {
-    searchPlaceholder: "Rechercher (ex : L4-L5, piriforme, bosse cou, HSA, Teeter)…",
+    searchPlaceholder: "Rechercher (ex : hernie, protrusion, sacro-iliaque, SpineMED, psoas)…",
     searchAria: "Rechercher parmi les guides cliniques",
     all: "Tous les Guides",
     lumbar: "Lombaires & Disques",
@@ -73,7 +73,7 @@ const EXPLORER_UI: Record<
     resetBtn: "Afficher Tous les Guides",
   },
   de: {
-    searchPlaceholder: "Thema suchen (z. B. L4-L5, Piriformis, Nackenbuckel, HSA)…",
+    searchPlaceholder: "Thema suchen (z. B. Bandscheibenvorfall, ISG-Blockade, Protrusion, Psoas)…",
     searchAria: "Klinische Ratgeber durchsuchen",
     all: "Alle Ratgeber",
     lumbar: "Lenden & Bandscheibe",
@@ -86,7 +86,7 @@ const EXPLORER_UI: Record<
     resetBtn: "Alle Ratgeber anzeigen",
   },
   uk: {
-    searchPlaceholder: "Пошук теми (напр., L4-L5, ішіас, холка на шиї, ціна, HSA)…",
+    searchPlaceholder: "Пошук теми (напр., протрузія, грижа L4-L5, остеохондроз, ККС, лопатки)…",
     searchAria: "Пошук клінічних гайдів",
     all: "Усі Гайди",
     lumbar: "Поперек і Диски",
@@ -99,7 +99,7 @@ const EXPLORER_UI: Record<
     resetBtn: "Показати Усі Гайди",
   },
   ru: {
-    searchPlaceholder: "Поиск темы (напр., L4-L5, ишиас, холка, стоимость, HSA)…",
+    searchPlaceholder: "Поиск темы (напр., протрузия, грыжа L4-L5, остеохондроз, КПС, лопатки)…",
     searchAria: "Поиск клинических гайдов",
     all: "Все Гайды",
     lumbar: "Поясница и Диски",

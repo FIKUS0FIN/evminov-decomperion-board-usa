@@ -24,14 +24,14 @@ export const CONDITIONS: ConditionPageData[] = [
   {
     slug: "herniated-disc-l4-l5",
     goalKey: "hernia",
-    shortTitle: "L4–L5 & L5–S1 Disc Comfort",
-    title: "Home Spine Unloading for L4–L5 & L5–S1 Disc Comfort",
-    metaTitle: "L4–L5 & L5–S1 Home Spine Decompression Routine | Evminov Board",
+    shortTitle: "Herniated & Bulging Discs (L4–L5 / L5–S1)",
+    title: "Home Spine Unloading for Herniated & Bulging Discs (L4–L5 & L5–S1)",
+    metaTitle: "Herniated & Bulging Disc (L4–L5 & L5–S1) Home Unloading | Evminov",
     metaDescription:
-      "Learn how low-angle 10°–20° inclined traction on the Evminov Carpathian pine board eases lumbar compression and supports deep core stability at home.",
+      "Safe 10°–18° inclined unloading routine for herniated & bulging lumbar discs (L4–L5 & L5–S1) on flexing Carpathian pine — zero upside-down inversion.",
     eyebrow: "Lumbar Wellness Funnel • L4–S1 Focus",
     summary:
-      "The lower lumbar discs (L4–L5 and L5–S1) absorb over 60% of upper-body axial load. Controlled low-angle traction removes gravitational compression while gentle micro-movements activate deep stabilizing muscles.",
+      "The lower lumbar discs (L4–L5 and L5–S1) absorb over 60% of upper-body axial load and are the most common sites of disc bulges and herniations. Controlled low-angle traction removes gravitational compression while gentle micro-movements activate deep stabilizing muscles.",
     recommendedAngle: "10° – 18° Low Incline",
     dailyDuration: "10–12 min, 1–2× daily",
     targetZone: "Lumbar L4–L5 & L5–S1",
@@ -112,11 +112,11 @@ export const CONDITIONS: ConditionPageData[] = [
   {
     slug: "degenerative-disc-disease",
     goalKey: "hernia",
-    shortTitle: "Disc Hydration & Stiffness",
-    title: "Daily Spine Hydration & Mobility for Age-Related Disc Stiffness",
-    metaTitle: "Home Spine Mobility for Stiff & Compressed Discs | Evminov",
+    shortTitle: "Degenerative Disc Hydration & Stiffness",
+    title: "Daily Degenerative Disc Mobility & Hydration Routine at Home",
+    metaTitle: "Degenerative Disc Stiffness & Daily Spine Hydration | Evminov",
     metaDescription:
-      "Support daily intervertebral disc mobility and morning back comfort with gentle 8°–15° inclined unloading on lightweight Alder or Carpathian pine.",
+      "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine or Alder unloading.",
     eyebrow: "Active Longevity • Morning Stiffness Relief",
     summary:
       "Adult intervertebral discs lack direct blood vessels and depend on regular cycles of unloading and gentle motion to stay supple. Five to ten minutes of low-angle decompression restores effortless daily movement.",

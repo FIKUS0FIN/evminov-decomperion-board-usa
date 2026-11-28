@@ -294,103 +294,199 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Vergleichen Sie liegende 8°–12°-HWS-Entlastung mit kostenloser Glisson-Schlaufe gegen Tür-Zugsysteme und aufblasbare Nackenstrecker.",
     },
   },
+  "evminov-vs-reverse-hyper-machine": {
+    en: {
+      title: "Evminov Board vs. Reverse Hyperextension Machine (2026)",
+      description:
+        "Compare the 2.4\" folding Carpathian pine Evminov Board vs. bulky 200+ lb Reverse Hyper benches: neck-to-sacrum decompression, acute comfort, and home space.",
+    },
+    es: {
+      title: "Tabla Evminov vs. Máquina Reverse Hyperextension (2026)",
+      description:
+        "Compara la tabla Evminov plegable de 6 cm frente a máquinas Reverse Hyper de 100 kg: alivio cervical + lumbar, suavidad y ahorro de espacio.",
+    },
+    fr: {
+      title: "Planche Evminov vs. Machine Reverse Hyper (Comparatif 2026)",
+      description:
+        "Comparez la planche Evminov pliable (6 cm) aux machines Reverse Hyper de 100 kg : nuque + lombaires, douceur dès 8°, encombrement réduit et coût.",
+    },
+    uk: {
+      title: "Дошка Євмінова проти тренажера Reverse Hyper (Порівняння 2026)",
+      description:
+        "Порівняйте складний Профілактор Євмінова (6 см біля стіни) з громіздким Reverse Hyper 100+ кг: розвантаження всього хребта, безпека й ціна.",
+    },
+    ru: {
+      title: "Доска Евминова против тренажёра Reverse Hyper (Сравнение 2026)",
+      description:
+        "Сравните складную Доску Евминова (6 см у стены) с громоздким Reverse Hyper 100+ кг: разгрузка всего позвоночника, безопасность и цена.",
+    },
+    de: {
+      title: "Evminov Board vs. Reverse Hyperextension Maschine (2026)",
+      description:
+        "Vergleich 2026: Flaches 6-cm-Evminov Holzboard vs. 100-kg Reverse Hyper Maschine — Ganzwirbelsäulen-Entlastung, Startwinkel ab 8° & Platzersparnis.",
+    },
+  },
+  "evminov-vs-y-strap-ring-dinger-and-lumbar-belts": {
+    en: {
+      title: "Evminov vs. 'Y-Strap', 'Ring Dinger' & Decompression Belts (2026)",
+      description:
+        "Compare calm 8°–12° Glisson Loop & inclined spine unloading against high-velocity 'Y-Strap'/'Ring Dinger' neck yanks and temporary air waist belts.",
+    },
+    es: {
+      title: "Evminov vs. 'Y-Strap', 'Ring Dinger' y Fajas de Aire (2026)",
+      description:
+        "Compara la tracción cervical suave Evminov (8°–12°) con Lazo de Glisson frente a tirones bruscos Y-Strap / Ring Dinger y fajas lumbares inflables.",
+    },
+    fr: {
+      title: "Evminov vs. 'Y-Strap', 'Ring Dinger' & Ceintures Air (2026)",
+      description:
+        "Comparez la boucle de Glisson douce Evminov (8°–12°) aux à-coups manuels 'Y-Strap' / 'Ring Dinger' et aux ceintures lombaires gonflables.",
+    },
+    uk: {
+      title: "Євмінов + Гліссон проти 'Y-Strap', 'Ring Dinger' і Надувних Поясів",
+      description:
+        "Порівняння спокійної Петлі Гліссона (8°–12°) на Дошці Євмінова з різкими ривками 'Y-Strap' / 'Ring Dinger' та надувними поясами для попереку.",
+    },
+    ru: {
+      title: "Евминов + Глиссон против 'Y-Strap', 'Ring Dinger' и Поясов (2026)",
+      description:
+        "Сравнение мягкой Петли Глиссона (8°–12°) на Доске Евминова с резкими рывками 'Y-Strap' / 'Ring Dinger' и надувными поясами для поясницы.",
+    },
+    de: {
+      title: "Evminov vs. 'Y-Strap', 'Ring Dinger' & Luft-Dekompressionsgurte",
+      description:
+        "Vergleich 2026: Sanfte 8°–12° Glisson-Nackentraktion & Schrägbrett vs. ruckartige 'Y-Strap'/'Ring Dinger'-Züge und drückende Luftgurte.",
+    },
+  },
+  "evminov-vs-wall-pilates-reformer-and-back-wheels": {
+    en: {
+      title: "Evminov vs. Wall Pilates, Reformers & Back Wheels (2026)",
+      description:
+        "Compare true 8°–35° gravity-assisted spinal elongation and core toning against Wall Pilates floor routines, $2,500+ Reformers, and plastic back wheels.",
+    },
+    es: {
+      title: "Evminov vs. Wall Pilates, Reformers y Ruedas de Espalda (2026)",
+      description:
+        "Compara la elongación axial real de 8°–35° en la tabla Evminov frente al Wall Pilates, Reformers de $2,500+ y ruedas plásticas dorsales.",
+    },
+    fr: {
+      title: "Evminov vs. Wall Pilates, Reformers & Roues Dorsales (2026)",
+      description:
+        "Comparez la vraie décompression axiale 8°–35° sur planche Evminov au Wall Pilates au sol, aux Reformers à 2 500 $+ et aux roues dorsales rigides.",
+    },
+    uk: {
+      title: "Євмінов проти Wall Pilates, Реформерів та Колес для Спини (2026)",
+      description:
+        "Порівняйте осьову декомпресію 8°–35° на Дошці Євмінова з Wall Pilates на підлозі, реформерами від $2,500 та пластиковими колесами.",
+    },
+    ru: {
+      title: "Евминов против Wall Pilates, Реформеров и Колёс для Спины (2026)",
+      description:
+        "Сравните осевую декомпрессию 8°–35° на Доске Евминова с Wall Pilates на полу, реформерами от $2,500 и пластиковыми колёсами.",
+    },
+    de: {
+      title: "Evminov vs. Wall Pilates, Reformer & Rücken-Wheels (2026)",
+      description:
+        "Vergleich 2026: Echte axiale 8°–35°-Streckung auf dem Evminov Board vs. Wall Pilates am Boden, 2.500-$+-Reformer und harte Rücken-Wheels.",
+    },
+  },
 };
 
 const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
   "herniated-disc-l4-l5": {
     en: {
-      title: "L4–L5 & L5–S1 Home Spine Decompression Routine",
+      title: "Herniated & Bulging Disc (L4–L5 & L5–S1) Home Unloading",
       description:
-        "Safe 12°–20° inclined unloading routine for lower-back L4–L5 & L5–S1 disc comfort on flexing Carpathian pine — zero upside-down inversion.",
+        "Safe 10°–18° inclined unloading routine for herniated & bulging lumbar discs (L4–L5 & L5–S1) on flexing Carpathian pine — zero upside-down inversion.",
     },
     es: {
-      title: "Rutina de Descompresión Lumbar L4–L5 y L5–S1 en Casa",
+      title: "Hernia y Protrusión Discal L4–L5 y L5–S1: Descarga en Casa",
       description:
-        "Protocolo suave a 12°–20° en tabla inclinada Evminov para confort lumbar L4–L5 y L5–S1 en casa sin colgarte boca abajo. Envío rápido en EE. UU.",
+        "Protocolo suave a 10°–18° en tabla inclinada Evminov para aliviar presión en hernia discal L4–L5 y L5–S1 sin cirugía ni colgarte boca abajo.",
     },
     fr: {
-      title: "Routine Décompression Lombaire L4–L5 & L5–S1 à Domicile",
+      title: "Hernie Discale L4–L5 & L5–S1 : Décompression Neurovertébrale Douce",
       description:
-        "Protocole doux à 12°–20° sur planche inclinée Evminov pour le confort lombaire L4–L5 et L5–S1 sans inversion tête en bas.",
+        "Protocole doux à 10°–18° sur planche inclinée Evminov pour hernie ou protrusion discale L4–L5 et L5–S1 à domicile, tête haute et sans chirurgie.",
     },
     uk: {
-      title: "Програма Розвантаження Попереку L4–L5 та L5–S1 Вдома",
+      title: "Міжхребцева Грижа та Протрузія L4–L5, L5–S1: Вправи Вдома",
       description:
-        "М'яка методика похилого витяжіння 12°–20° на Профілакторі Євмінова для комфорту поперекового відділу L4–L5 та L5–S1 без перевертання догори ногами.",
+        "М'яка методика похилого витяжіння 10°–18° на Профілакторі Євмінова при протрузіях і грижі L4–L5, L5–S1 без операції та висіння догори ногами.",
     },
     ru: {
-      title: "Программа Разгрузки Поясницы L4–L5 и L5–S1 Дома",
+      title: "Межпозвоночная Грыжа и Протрузия L4–L5, L5–S1: Разгрузка Дома",
       description:
-        "Мягкое наклонное вытяжение 12°–20° на Доске Евминова для комфорта поясничного отдела L4–L5 и L5–S1 без переворота вниз головой.",
+        "Мягкое наклонное вытяжение 10°–18° на Доске Евминова при протрузиях и грыже L4–L5, L5–S1 без переворота вниз головой и резких нагрузок.",
     },
     de: {
-      title: "L4–L5 & L5–S1 Wirbelsäulenentlastung: Heimroutine am Schrägbrett",
+      title: "Bandscheibenvorfall L4–L5 & L5–S1: Übungen & Entlastung Zuhause",
       description:
-        "Sanfte 12°–20°-Schrägentlastung für Lendenwirbel-Komfort bei L4–L5 und L5–S1 auf federnder Karpaten-Kiefer — ganz ohne Kopfüber-Inversion.",
+        "Sanfte 10°–18°-Schrägentlastung für Bandscheibenvorfall und Vorwölbung bei L4–L5 und L5–S1 auf federnder Karpaten-Kiefer — ganz ohne Kopfüber-Inversion.",
     },
   },
   "sciatica-relief": {
     en: {
-      title: "Sciatica Relief Equipment at Home — Low-Angle Traction",
+      title: "Sciatica & Pinched Nerve Relief at Home — Low-Angle Traction",
       description:
-        "Ease lower-back and sciatic tension with calm 12°–18° inclined lumbar unloading, single-leg glides, and gentle core stabilization at home.",
+        "Ease lower-back pinched nerve & sciatic leg tension with calm 10°–18° inclined lumbar unloading, single-leg glides, and gentle core stabilization at home.",
     },
     es: {
-      title: "Equipo para Alivio de Ciática en Casa — Tracción Suave",
+      title: "Alivio de Ciática y Nervio Ciático Inflamado en Casa (10°–18°)",
       description:
-        "Alivia la tensión lumbar y ciática en casa con descompresión inclinada a 12°–18°, deslizamientos suaves y activación del core sin inversión 90°.",
+        "Calma la tensión del nervio ciático inflamado en casa con descompresión inclinada a 10°–18°, deslizamientos suaves y activación lumbar sin inversión 90°.",
     },
     fr: {
-      title: "Équipement Sciatique à Domicile — Décompression Douce",
+      title: "Nerf Sciatique Coincé & Sciatalgie : Décompression à Domicile",
       description:
-        "Soulagez les tensions lombaires et sciatiques à domicile grâce à l'inclinaison douce 12°–18° sur planche Evminov en pin des Carpates.",
+        "Soulagez le nerf sciatique coincé et les tensions lombaires chez vous grâce à l'inclinaison douce 10°–18° sur planche Evminov sans pince aux chevilles.",
     },
     uk: {
-      title: "Полегшення при Ішіасі Вдома — М'яке Похиле Витяжіння",
+      title: "Защемлення Сідничного Нерва та Ішіас: М'яке Витяжіння Вдома",
       description:
-        "Знімайте поперекову та сідничну напругу вдома за допомогою спокійних занять під кутом 12°–18° на оригінальному Профілакторі Євмінова.",
+        "Знімайте дискомфорт при защемленні сідничного нерва та ішіасі вдома завдяки плавному витяжінню під кутом 10°–18° на Профілакторі Євмінова.",
     },
     ru: {
-      title: "Облегчение при Ишиасе Дома — Мягкая Наклонная Тракция",
+      title: "Защемление Седалищного Нерва и Ишиас: Мягкая Разгрузка Дома",
       description:
-        "Снимайте поясничное и седалищное напряжение дома с помощью спокойного вытяжения под углом 12°–18° на оригинальной Доске Евминова.",
+        "Снимайте напряжение при защемлении седалищного нерва и ишиасе дома с помощью спокойного вытяжения под углом 10°–18° на Доске Евминова.",
     },
     de: {
-      title: "Ischias-Entlastung zu Hause — Sanfte Traktion im flachen Winkel",
+      title: "Ischias & Eingeklemmter Nerv: Sanfte Entlastung Zuhause",
       description:
-        "Lösen Sie Lenden- und Ischiasspannungen zu Hause durch ruhige 12°–18°-Schrägentlastung, einbeinige Gleitübungen und sanfte Rumpfstabilisierung.",
+        "Lösen Sie Ischias- und Nervenreizungen im unteren Rücken zu Hause durch ruhige 10°–18°-Schrägentlastung, sanfte Beingleitübungen und Rumpfstabilisierung.",
     },
   },
   "degenerative-disc-disease": {
     en: {
-      title: "Home Spine Mobility for Stiff & Compressed Discs",
+      title: "Degenerative Disc Stiffness & Daily Spine Hydration at Home",
       description:
-        "Support daily disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine unloading and micro-movements.",
+        "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine or Alder unloading.",
     },
     es: {
-      title: "Movilidad Espinal en Casa para Discos Comprimidos",
+      title: "Desgaste de Discos Lumbares y Discopatía: Movilidad en Casa",
       description:
-        "Apoya la movilidad diaria de tu columna con 10 minutos de descarga inclinada suave en pino de los Cárpatos y micromovimientos controlados.",
+        "Apoya la hidratación y movilidad diaria ante desgaste de discos lumbares con 10 minutos de descarga inclinada suave y micromovimientos controlados.",
     },
     fr: {
-      title: "Mobilité Vertébrale à Domicile pour Disques Comprimés",
+      title: "Discopathie Dégénérative & Arthrose Lombaire : Mobilité Douce",
       description:
-        "Entretenez la souplesse de votre colonne avec 10 minutes par jour sur la planche inclinée Evminov en pin souple et micro-mouvements doux.",
+        "Entretenez la souplesse face à la discopathie et l'arthrose lombaire avec 10 minutes par jour sur la planche inclinée Evminov en bois léger.",
     },
     uk: {
-      title: "Мобільність Хребта та Комфорт Дисків Вдома",
+      title: "Остеохондроз та Вікова Скутість Дисків: Розвантаження Вдома",
       description:
-        "Підтримуйте щоденну рухливість хребта за допомогою 10-хвилинного похилого розвантаження на карпатській сосні та м'яких мікровправ.",
+        "Щоденна профілактика остеохондрозу та протрузій: 10 хвилин м'якого похилого розвантаження хребта на карпатській сосні чи вільсі без тиску.",
     },
     ru: {
-      title: "Подвижность Позвоночника и Комфорт Дисков Дома",
+      title: "Остеохондроз и Возрастная Скованность Дисков: Разгрузка Дома",
       description:
-        "Поддерживайте ежедневную подвижность спины с помощью 10 минут наклонной разгрузки на карпатской сосне и мягких микроупражнений.",
+        "Ежедневная поддержка при остеохондрозе и протрузиях: 10 минут мягкой наклонной разгрузки позвоночника на карпатской сосне или ольхе дома.",
     },
     de: {
-      title: "Wirbelsäulen-Mobilität zu Hause bei steifen Bandscheiben",
+      title: "Bandscheibenverschleiß & Osteochondrose: Sanfte Mobilität",
       description:
-        "Unterstützen Sie täglichen Bandscheibenkomfort und sanfte Beweglichkeit mit 10 Minuten flacher Entlastung auf Karpaten-Kiefer und Mikrobewegungen.",
+        "Unterstützen Sie Bandscheibendurchsaftung und Beweglichkeit bei Osteochondrose mit 10 Minuten flacher 8°–15°-Entlastung auf Karpaten-Kiefer oder Erle.",
     },
   },
   "lower-back-pain": {
@@ -464,29 +560,29 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Gentle 8°–12° cervical unloading using the padded Glisson Loop included FREE with every Evminov board — eases laptop hunch and neck tension.",
     },
     es: {
-      title: "Tracción Cervical y Alivio de Cuello con Lazo de Glisson",
+      title: "Rectificación Cervical y Tracción Suave (Lazo de Glisson)",
       description:
-        "Descarga cervical suave a 8°–12° con el Lazo de Glisson acolchado incluido GRATIS en cada tabla Evminov para aliviar la tensión del cuello.",
+        "Descarga cervical suave a 8°–12° con el Lazo de Glisson acolchado incluido GRATIS en cada tabla Evminov para rectificación cervical y tensión.",
     },
     fr: {
-      title: "Traction Cervicale & Nuque avec Sangle de Glisson Gratuite",
+      title: "Traction Cervicale & Nuque avec Boucle de Glisson Gratuite",
       description:
-        "Décompression cervicale douce à 8°–12° grâce à la sangle rembourrée de Glisson offerte avec chaque planche Evminov contre les tensions d'écran.",
+        "Décompression cervicale douce à 8°–12° grâce à la boucle rembourrée de Glisson offerte avec chaque planche Evminov contre les tensions d'écran.",
     },
     uk: {
-      title: "Витяжіння Шиї та Петля Гліссона (Входить Безкоштовно)",
+      title: "Шийний Остеохондроз і Витяжіння Шиї (Петля Гліссона)",
       description:
-        "Делікатне розвантаження шийного відділу під кутом 8°–12° з м'якою петлею Гліссона, яка входить БЕЗКОШТОВНО до кожної дошки Євмінова.",
+        "Делікатне розвантаження при шийному остеохондрозі під кутом 8°–12° із м'якою Петлею Гліссона, що входить БЕЗКОШТОВНО до кожної дошки.",
     },
     ru: {
-      title: "Вытяжение Шеи и Петля Глиссона (В Комплекте Бесплатно)",
+      title: "Шейный Остеохондроз и Вытяжение Шеи (Петля Глиссона)",
       description:
-        "Деликатная разгрузка шейного отдела под углом 8°–12° с мягкой петлёй Глиссона, входящей БЕСПЛАТНО в каждый комплект Доски Евминова.",
+        "Деликатная разгрузка при шейном остеохондрозе под углом 8°–12° с мягкой Петлёй Глиссона, входящей БЕСПЛАТНО в каждый комплект Доски Евминова.",
     },
     de: {
-      title: "Nacken-Traktion & Handynacken-Entlastung (Glisson-Schlinge)",
+      title: "HWS-Syndrom, Nackentraktion & Handynacken (Glisson-Schlinge)",
       description:
-        "Sanfte 8°–12°-Halswirbelentlastung mit der gepolsterten Glisson-Schlinge — GRATIS bei jedem Evminov Board enthalten, ideal gegen Bildschirm-Verspannungen.",
+        "Sanfte 8°–12°-HWS-Entlastung mit der gepolsterten Glisson-Schlinge — GRATIS bei jedem Evminov Board enthalten, ideal bei HWS-Spannungen.",
     },
   },
   "athlete-spine-recovery": {
@@ -718,34 +814,34 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
   },
   "how-to-decompress-herniated-disc-l4-l5-at-home": {
     en: {
-      title: "How to Unload L4–L5 & L5–S1 Lower Back Safely at Home",
+      title: "How to Unload Herniated Discs (L4–L5 & L5–S1) Safely at Home",
       description:
         "Step-by-step low-angle biomechanics guide: choosing 10°–18° starting inclines, calm breathing, and 3-phase home progression.",
     },
     es: {
-      title: "Cómo Descomprimir la Zona Lumbar L4–L5 y L5–S1 en Casa",
+      title: "Cómo Descomprimir Hernia Discal L4–L5 y L5–S1 en Casa",
       description:
         "Guía paso a paso de biomecánica en plano inclinado: ángulo inicial de 10°–18°, respiración relajada y progresión segura en 3 fases.",
     },
     fr: {
-      title: "Comment Décompresser L4–L5 et L5–S1 en Douceur Chez Soi",
+      title: "Comment Décompresser une Hernie Discale L4–L5 & L5–S1 Chez Soi",
       description:
         "Guide pratique étape par étape : choisir l'inclinaison 10°–18°, respiration calme et progression en 3 phases sur planche Evminov.",
     },
     uk: {
-      title: "Як Безпечно Розвантажити Поперек L4–L5 і L5–S1 Вдома",
+      title: "Грижа та Протрузія L4–L5 і L5–S1: Як Розвантажити Поперек Вдома",
       description:
-        "Покроковий біомеханічний гайд: вибір стартового кута 10°–18°, спокійне дихання та 3-етапна домашня прогресія на Профілакторі.",
+        "Покроковий біомеханічний гайд: вибір стартового кута 10°–18°, вправи при протрузіях і грижі та 3-етапна домашня прогресія на Профілакторі.",
     },
     ru: {
-      title: "Как Безопасно Разгрузить Поясницу L4–L5 и L5–S1 Дома",
+      title: "Грыжа и Протрузия L4–L5, L5–S1: Как Разгрузить Поясницу Дома",
       description:
-        "Пошаговый биомеханический гайд: выбор стартового угла 10°–18°, спокойное дыхание и 3-этапная домашняя программа на Доске Евминова.",
+        "Пошаговый биомеханический гайд: выбор стартового угла 10°–18°, упражнения при протрузиях и грыже и 3-этапная программа на Доске Евминова.",
     },
     de: {
-      title: "L4–L5 & L5–S1 sicher zu Hause entlasten: Schritt-für-Schritt-Guide",
+      title: "Bandscheibenvorfall L4–L5 & L5–S1 sicher zu Hause entlasten",
       description:
-        "Biomechanischer Leitfaden für flache Winkel: Startneigung 10°–18° wählen, ruhige Atmung und 3-Phasen-Heimprogression auf dem Evminov Board.",
+        "Biomechanischer Leitfaden für flache Winkel bei Bandscheibenvorfall: Startneigung 10°–18° wählen, ruhige Atmung und 3-Phasen-Heimprogression.",
     },
   },
   "the-lifters-guide-to-spinal-decompression": {
@@ -787,27 +883,27 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Discover low-amplitude heel slides, supine elongation, and side-roll exits designed to keep lower-back muscles calm and relaxed.",
     },
     es: {
-      title: "Ejercicios Suaves de Movilidad Ciática en Tabla Inclinada",
+      title: "Ejercicios Suaves para Nervio Ciático en Tabla Inclinada",
       description:
-        "Descubre deslizamientos de talón, elongación supina y salidas laterales diseñadas para relajar la espalda baja con suavidad.",
+        "Descubre deslizamientos de talón, elongación supina y salidas laterales diseñadas para relajar el nervio ciático y la espalda baja con suavidad.",
     },
     fr: {
-      title: "Exercices Doux Mobilité Sciatique sur Planche Inclinée",
+      title: "Exercices Doux Nerf Sciatique sur Planche Inclinée à Domicile",
       description:
-        "Découvrez les glissés de talon, l'élongation dorsale douce et les sorties latérales sur planche inclinée Evminov.",
+        "Découvrez les glissés de talon, l'élongation dorsale douce et les sorties latérales sur planche inclinée Evminov pour soulager le nerf sciatique.",
     },
     uk: {
-      title: "М'які Вправи для Мобільності при Ішіасі на Похилій Дошці",
+      title: "Вправи при Защемленні Сідничного Нерва та Ішіасі Вдома",
       description:
-        "Дізнайтеся про плавні ковзання п'ятами, розслаблене похиле витяжіння та правильний вихід через бік на Профілакторі Євмінова.",
+        "Плавні ковзання п'ятами, похиле витяжіння при ішіасі й защемленні сідничного нерва та правильний вихід через бік на Профілакторі Євмінова.",
     },
     ru: {
-      title: "Мягкие Упражнения при Ишиасе на Наклонной Доске",
+      title: "Упражнения при Защемлении Седалищного Нерва и Ишиасе Дома",
       description:
-        "Плавные скольжения пятками, расслабленное наклонное вытяжение и безопасный выход через бок на Профилакторе Евминова.",
+        "Плавные скольжения пятками, мягкое наклонное вытяжение при ишиасе и защемлении седалищного нерва и безопасный выход через бок.",
     },
     de: {
-      title: "Sanfte Ischias-Mobilitätsübungen auf dem Schrägbrett",
+      title: "Sanfte Ischias-Übungen Zuhause auf dem Schrägbrett",
       description:
         "Entdecken Sie sanfte Fersengleiter, entspannte Streckung in Rückenlage und sicheres seitliches Absteigen für eine ruhige Lendenmuskulatur.",
     },
@@ -1304,9 +1400,9 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Compara $2,400–$5,000+ en clínicas DRX9000 frente a la tabla Evminov propia ($475–$520 USD / $435–$500 CAD) para toda la familia y uso con HSA/FSA.",
     },
     fr: {
-      title: "Coût Décompression : Clinique DRX9000 vs. Planche Evminov (2026)",
+      title: "Prix Décompression Neurovertébrale Québec (SpineMED/DRX9000 vs. Maison)",
       description:
-        "Comparez 2 400 $–5 000 $+ de séances cliniques DRX9000 à l'achat unique d'une planche Evminov pliable (475 $–520 $ USD / 435 $–500 $ CAD).",
+        "Comparez 2 400 $–5 000 $+ (100 $–160 $/séance SpineMED/DRX9000 au Québec) à l'achat unique d'une planche Evminov pliable (435 $–500 $ CAD).",
     },
     uk: {
       title: "Ціна декомпресії спини: клініки DRX9000 проти Дошки Євмінова (2026)",
@@ -1322,6 +1418,134 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Kosten Wirbelsäulendekompression: DRX9000 vs. Heim-Board (2026)",
       description:
         "Vergleichen Sie $2,400–$5,000+ für DRX9000-Klinikpakete mit dem einmaligen Kauf eines Evminov Boards ($475–$520 USD / $435–$500 CAD).",
+    },
+  },
+  "si-joint-pain-vs-sciatica-self-check-and-unloading": {
+    en: {
+      title: "SI Joint Pain vs. Sciatica: Self-Check & Safe Home Unloading",
+      description:
+        "Learn how sacroiliac (SI) joint dysfunction mimics L4–S1 sciatica, key positional checks, why 90° ankle clamps torque the pelvis, and safe 8°–14° unloading.",
+    },
+    es: {
+      title: "Dolor Sacroilíaco (SI) vs. Ciática: Autoevaluación y Descarga",
+      description:
+        "Diferencia el dolor de articulación sacroilíaca (sacroileítis) de la ciática L4–S1, por qué evitar torsión de tobillos y protocolo simétrico a 8°–14°.",
+    },
+    fr: {
+      title: "Douleur Sacro-Iliaque (SI) vs. Sciatique : Auto-Tests et Décharge",
+      description:
+        "Distinguez une douleur sacro-iliaque d'une sciatique L4–S1, comprenez pourquoi les pinces de cheville tordent le bassin et décompressez à 8°–14°.",
+    },
+    uk: {
+      title: "Біль у Крижово-Клубовому Суглобі (ККС) чи Ішіас: Тест і Допомога",
+      description:
+        "Як відрізнити біль у крижово-клубовому суглобі (SI joint) від корінцевого ішіасу L4–S1 та безпечно розвантажити таз під кутом 8°–14°.",
+    },
+    ru: {
+      title: "Боль в Крестцово-Подвздошном Суставе (КПС) или Ишиас: Тест и Помощь",
+      description:
+        "Как отличить дисфункцию КПС (SI joint) от корешкового ишиаса L4–S1 и бережно разгрузить таз на Доске Евминова под углом 8°–14°.",
+    },
+    de: {
+      title: "ISG-Blockade lösen vs. Ischias: Selbsttest & Symmetrie-Guide",
+      description:
+        "Unterscheiden Sie eine ISG-Blockade von L4–S1-Ischias, vermeiden Sie Becken-Torsion durch Knöchelklemmen und entlasten Sie symmetrisch bei 8°–14°.",
+    },
+  },
+  "bulging-disc-vs-herniated-disc-mri-guide": {
+    en: {
+      title: "Bulging Disc vs. Herniated Disc: MRI Terms & Safe Angles",
+      description:
+        "Plain-English guide to MRI lumbar disc terms: broad-based disc bulge vs. focal protrusion/extrusion, neurological red flags, and gentle 8°–16° unloading.",
+    },
+    es: {
+      title: "Protrusión vs. Hernia Discal en Resonancia (IRM) y Ángulos Seguros",
+      description:
+        "Guía clara sobre abombamiento, protrusión y extrusión discal en tu resonancia magnética, señales de alerta y descarga inclinada suave de 8°–16°.",
+    },
+    fr: {
+      title: "Protrusion vs. Hernie Discale sur IRM : Termes & Angles Doux",
+      description:
+        "Décodage simple du compte rendu IRM : bombement diffus, protrusion focale ou extrusion, signes d'alerte et décompression douce 8°–16°.",
+    },
+    uk: {
+      title: "Протрузія чи Грижа Диска на МРТ: Розшифровка та Безпечні Кути",
+      description:
+        "Зрозуміле пояснення висновку МРТ: дифузне випинання, локальна протрузія чи екструзія, тривожні симптоми та м'яке витяжіння 8°–16°.",
+    },
+    ru: {
+      title: "Протрузия или Грыжа Диска на МРТ: Расшифровка и Безопасные Углы",
+      description:
+        "Понятный разбор заключения МРТ: диффузное выпячивание, локальная протрузия или экструзия, тревожные симптомы и мягкая разгрузка 8°–16°.",
+    },
+    de: {
+      title: "Bandscheibenvorwölbung vs. Bandscheibenvorfall: MRT-Guide (2026)",
+      description:
+        "Klare Erklärung von MRT-Begriffen (Bulge, Protrusion, Extrusion), neurologische Warnzeichen und sanfte 8°–16°-Schrägentlastung auf Kiefernholz.",
+    },
+  },
+  "anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide": {
+    en: {
+      title: "Anterior Pelvic Tilt & Tight Psoas: 10-Min Lower Back Reset",
+      description:
+        "Why tight hip flexors (psoas T12–L5) pull lumbar segments into a painful arch after sitting, and a 10-minute 10°–18° inclined supine reset routine.",
+    },
+    es: {
+      title: "Inclinación Pélvica Anterior y Psoas Tenso: Reset 10 Minutos",
+      description:
+        "Por qué un psoas acortado arquea tu zona lumbar tras horas sentado y cómo soltar la pelvis con suavidad a 10°–18° en la tabla Evminov.",
+    },
+    fr: {
+      title: "Antéversion du Bassin & Psoas Raide : Reset Dos 10 Minutes",
+      description:
+        "Pourquoi un psoas raccourci (T12–L5) creuse les lombaires au bureau et comment réaligner le bassin en douceur à 10°–18° sur planche Evminov.",
+    },
+    uk: {
+      title: "Гіперлордоз (Нахил Таза Вперед) і Спазм Psoas: Програма 10 Хв",
+      description:
+        "Чому скорочений попереково-клубовий м'яз після офісу прогинає поперек і як м'яко розслабити таз під кутом 10°–18° без затиску суглобів.",
+    },
+    ru: {
+      title: "Гиперлордоз (Наклон Таза Вперёд) и Спазм Псоаса: Сброс за 10 Мин",
+      description:
+        "Почему укороченный псоас (T12–L5) усиливает прогиб поясницы после офиса и как мягко выровнять таз на Доске Евминова под углом 10°–18°.",
+    },
+    de: {
+      title: "Hohlkreuz (Beckenvorkippung) & Psoas: 10-Minuten-Rücken-Reset",
+      description:
+        "Warum ein verkürzter Hüftbeuger (Psoas T12–L5) die Lende ins Hohlkreuz zieht und wie 10 Minuten bei 10°–18° Becken und Rücken sanft entlasten.",
+    },
+  },
+  "thoracic-spine-stiffness-upper-back-knots-mobility-guide": {
+    en: {
+      title: "Thoracic Spine Stiffness & Upper Back Knots Mobility Guide",
+      description:
+        "Ease stiff upper-back knots between the shoulder blades (T1–T12) caused by rounded shoulders — full-length pine elongation + free Glisson Loop.",
+    },
+    es: {
+      title: "Rigidez Dorsal y Nudos Entre Omóplatos (T1–T12): Guía Segura",
+      description:
+        "Alivia nudos persistentes entre los omóplatos por postura cerrada con elongación axial sobre madera de 10°–18° y Lazo de Glisson incluido.",
+    },
+    fr: {
+      title: "Raideur Thoracique & Nœuds Entre Omoplates (T1–T12) : Routine",
+      description:
+        "Libérez les tensions tenaces entre les omoplates grâce à l'ouverture thoracique sur pin à 10°–18° et à la Boucle de Glisson offerte.",
+    },
+    uk: {
+      title: "Скутість Грудного Відділу (T1–T12) та Біль Між Лопатками",
+      description:
+        "Як зняти затиски між лопатками від сутулості за допомогою осьового розкриття на сосні 10°–18° та безкоштовної Петлі Гліссона.",
+    },
+    ru: {
+      title: "Скованность Грудного Отдела (T1–T12) и Боль Между Лопатками",
+      description:
+        "Как убрать зажимы между лопатками от сутулости с помощью осевого раскрытия на сосне 10°–18° и бесплатной Петли Глиссона.",
+    },
+    de: {
+      title: "BWS-Steifheit & Schulterblatt-Knoten lösen: Mobilitäts-Guide",
+      description:
+        "Lösen Sie hartnäckige Spannungen zwischen den Schulterblättern (T1–T12) durch axiale Streckung bei 10°–18° und kostenlose Glisson-Schlaufe.",
     },
   },
 };

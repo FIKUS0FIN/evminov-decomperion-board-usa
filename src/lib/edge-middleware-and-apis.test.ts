@@ -163,6 +163,47 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(dentistUk.guideUrl).toBe(
       "https://evminovcanada.com/uk/conditions/dentists-surgeons-loupe-neck-posture/"
     );
+
+    const reverseHyperEn = queryEvminovKnowledge(
+      "Evminov board vs reverse hyperextension machine",
+      "en",
+      "https://evminovusa.com"
+    );
+    expect(reverseHyperEn.topic).toBe("reverse_hyper_comparison");
+    expect(reverseHyperEn.guideUrl).toBe(
+      "https://evminovusa.com/compare/evminov-vs-reverse-hyper-machine/"
+    );
+
+    const yStrapEn = queryEvminovKnowledge(
+      "Y-Strap neck traction vs inflatable decompression belt",
+      "en",
+      "https://evminovusa.com"
+    );
+    expect(yStrapEn.topic).toBe("y_strap_ring_dinger_belts_comparison");
+
+    const siDe = queryEvminovKnowledge(
+      "ISG-Blockade lösen oder Ischias Selbsttest",
+      "de",
+      "https://evminovusa.com"
+    );
+    expect(siDe.topic).toBe("si_joint_vs_sciatica");
+    expect(siDe.guideUrl).toBe(
+      "https://evminovusa.com/de/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/"
+    );
+
+    const protrusionUk = queryEvminovKnowledge(
+      "протрузія L4-L5 на МРТ чи грижа",
+      "uk",
+      "https://evminovcanada.com"
+    );
+    expect(protrusionUk.topic).toBe("bulging_vs_herniated_mri");
+
+    const psoasFr = queryEvminovKnowledge(
+      "tight psoas anterior pelvic tilt lower back",
+      "fr",
+      "https://evminovcanada.com"
+    );
+    expect(psoasFr.topic).toBe("anterior_pelvic_tilt_psoas");
   });
 
   it("escapes XSS payloads in order confirmation email HTML", () => {

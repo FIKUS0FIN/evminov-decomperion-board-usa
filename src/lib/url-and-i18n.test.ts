@@ -10,12 +10,18 @@ import {
   getRegionalHreflang,
 } from "@/lib/url";
 import { PRODUCTS } from "@/data/products";
+import { COMPARISONS } from "@/data/comparisons";
 import { GUIDES } from "@/data/guides";
 import { GLOBAL_FAQS } from "@/data/faq";
 import { CENTERS } from "@/data/heritage";
 import { CONDITIONS } from "@/data/conditions";
 import { VERIFIED_REVIEWS } from "@/data/reviews";
 import { US_STATES } from "@/data/us-states";
+import {
+  getLocalizedComparisonMeta,
+  getLocalizedConditionMeta,
+  getLocalizedGuideMeta,
+} from "@/i18n/content-meta";
 
 describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
   it("routes English to root `/` and non-default locales to `/<lang>/`", () => {
@@ -84,13 +90,42 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     }
   });
 
-  it("has all 50 US states, 12 conditions, 8 reviews, and 2 verified products without legacy bugs", () => {
+  it("has all 50 US states, 12 conditions, 12 comparisons, 24 guides, 8 reviews, and 2 verified products without legacy bugs", () => {
     expect(US_STATES).toHaveLength(50);
     expect(PRODUCTS).toHaveLength(2);
     expect(CONDITIONS).toHaveLength(12);
+    expect(COMPARISONS).toHaveLength(12);
+    expect(GUIDES).toHaveLength(24);
     expect(VERIFIED_REVIEWS).toHaveLength(8);
+
+    const validProductSlugs = new Set(PRODUCTS.map((p) => p.slug));
+    for (const c of COMPARISONS) {
+      expect(validProductSlugs.has(c.recommendedProductSlug)).toBe(true);
+      for (const loc of LOCALES) {
+        const meta = getLocalizedComparisonMeta(c.slug, loc, { title: "", description: "" });
+        expect(meta.title.length).toBeGreaterThan(10);
+        expect(meta.description.length).toBeGreaterThan(30);
+      }
+    }
+    for (const g of GUIDES) {
+      expect(validProductSlugs.has(g.recommendedProductSlug)).toBe(true);
+      for (const loc of LOCALES) {
+        const meta = getLocalizedGuideMeta(g.slug, loc, { title: "", description: "" });
+        expect(meta.title.length).toBeGreaterThan(10);
+        expect(meta.description.length).toBeGreaterThan(30);
+      }
+    }
+    for (const cond of CONDITIONS) {
+      for (const loc of LOCALES) {
+        const meta = getLocalizedConditionMeta(cond.slug, loc, { title: "", description: "" });
+        expect(meta.title.length).toBeGreaterThan(10);
+        expect(meta.description.length).toBeGreaterThan(30);
+      }
+    }
+
     const serialized = JSON.stringify({
       PRODUCTS,
+      COMPARISONS,
       GUIDES,
       GLOBAL_FAQS,
       CENTERS,

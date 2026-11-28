@@ -23,11 +23,11 @@ const CONDITION_TRANSLATIONS: Record<
 > = {
   "herniated-disc-l4-l5": {
     es: {
-      shortTitle: "Confort Discal L4–L5 y L5–S1",
-      title: "Descarga Espinal en Casa para el Confort Discal L4–L5 y L5–S1",
+      shortTitle: "Hernia Discal L4–L5 y L5–S1",
+      title: "Descarga Espinal en Casa para Hernia y Protrusión Discal L4–L5 y L5–S1",
       eyebrow: "Bienestar Lumbar • Enfoque L4–S1",
       summary:
-        "Los discos lumbares inferiores (L4–L5 y L5–S1) absorben más del 60% de la carga axial del tren superior. La tracción inclinada controlada a ángulo bajo alivia la compresión gravitatoria mientras micromovimientos suaves activan los músculos estabilizadores profundos.",
+        "Los discos lumbares inferiores (L4–L5 y L5–S1) absorben más del 60% de la carga axial del tren superior y concentran la mayoría de hernias y protrusiones discales. La tracción inclinada controlada a ángulo bajo alivia la compresión gravitatoria mientras micromovimientos suaves activan los músculos estabilizadores profundos.",
       recommendedAngle: "10° – 18° Inclinación Baja",
       dailyDuration: "10–12 min, 1–2× al día",
       targetZone: "Lumbar L4–L5 y L5–S1",
@@ -82,11 +82,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     fr: {
-      shortTitle: "Confort Discal L4–L5 et L5–S1",
-      title: "Décharge Vertébrale à Domicile pour le Confort Discal L4–L5 et L5–S1",
+      shortTitle: "Hernie Discale L4–L5 & L5–S1",
+      title: "Décompression Neurovertébrale à Domicile pour Hernie Discale L4–L5 et L5–S1",
       eyebrow: "Bien-être Lombaire • Focus L4–S1",
       summary:
-        "Les disques lombaires inférieurs (L4–L5 et L5–S1) absorbent plus de 60 % de la charge axiale du haut du corps. La traction inclinée contrôlée à faible angle réduit la compression tout en activant les muscles stabilisateurs profonds.",
+        "Les disques lombaires inférieurs (L4–L5 et L5–S1) absorbent plus de 60 % de la charge axiale et concentrent la majorité des protrusions et hernies discales. La traction inclinée contrôlée à faible angle réduit la compression tout en activant les muscles stabilisateurs profonds.",
       recommendedAngle: "10° – 18° Faible Inclinaison",
       dailyDuration: "10–12 min, 1–2×/jour",
       targetZone: "Lombaire L4–L5 & L5–S1",
@@ -141,11 +141,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     uk: {
-      shortTitle: "Комфорт Дисків L4–L5 та L5–S1",
-      title: "Домашнє Розвантаження Хребта для Комфорту Дисків L4–L5 та L5–S1",
+      shortTitle: "Грижа та Протрузія L4–L5, L5–S1",
+      title: "Домашнє Розвантаження Хребта при Протрузіях і Грижі L4–L5, L5–S1",
       eyebrow: "Поперекове Відновлення • Фокус L4–S1",
       summary:
-        "Нижні поперекові диски (L4–L5 та L5–S1) приймають понад 60% осьового навантаження верхньої частини тіла. Контрольована витяжка під малим кутом знімає гравітаційне стиснення, а мікрорухи активують глибокі м'язи-стабілізатори.",
+        "Нижні поперекові диски (L4–L5 та L5–S1) приймають понад 60% осьового навантаження та найчастіше зазнають протрузій і міжхребцевих гриж. Контрольована витяжка під малим кутом знімає гравітаційне стиснення, а мікрорухи активують глибокі м'язи-стабілізатори.",
       recommendedAngle: "10° – 18° Малий Нахил",
       dailyDuration: "10–12 хв, 1–2× на день",
       targetZone: "Поперек L4–L5 та L5–S1",
@@ -200,11 +200,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     ru: {
-      shortTitle: "Комфорт Дисков L4–L5 и L5–S1",
-      title: "Домашняя Разгрузка Позвоночника для Комфорта Дисков L4–L5 и L5–S1",
+      shortTitle: "Грыжа и Протрузия L4–L5, L5–S1",
+      title: "Домашняя Разгрузка Позвоночника при Протрузиях и Грыже L4–L5, L5–S1",
       eyebrow: "Поясничное Восстановление • Фокус L4–S1",
       summary:
-        "Нижние поясничные диски (L4–L5 и L5–S1) принимают более 60% осевой нагрузки верхней части тела. Контролируемая вытяжка под малым углом снимает компрессию, а микродвижения активируют глубокие стабилизаторы.",
+        "Нижние поясничные диски (L4–L5 и L5–S1) принимают более 60% осевой нагрузки и чаще всего испытывают протрузии и межпозвоночные грыжи. Контролируемая вытяжка под малым углом снимает компрессию, а микродвижения активируют глубокие стабилизаторы.",
       recommendedAngle: "10° – 18° Малый Наклон",
       dailyDuration: "10–12 мин, 1–2× в день",
       targetZone: "Поясница L4–L5 и L5–S1",
@@ -259,11 +259,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     de: {
-      shortTitle: "Bandscheiben-Komfort L4–L5 & L5–S1",
-      title: "Heim-Wirbelsäulenentlastung für Bandscheiben-Komfort bei L4–L5 & L5–S1",
+      shortTitle: "Bandscheibenvorfall L4–L5 & L5–S1",
+      title: "Heim-Wirbelsäulenentlastung bei Bandscheibenvorfall & Vorwölbung L4–L5 / L5–S1",
       eyebrow: "Lenden-Wellness • Fokus L4–S1",
       summary:
-        "Die unteren Lendenbandscheiben (L4–L5 und L5–S1) tragen über 60 % der axialen Oberkörperlast. Kontrollierte Flachwinkel-Traktion mindert die Schwerkraftkompression, während sanfte Mikrobewegungen tiefe Stabilisatoren aktivieren.",
+        "Die unteren Lendenbandscheiben (L4–L5 und L5–S1) tragen über 60 % der axialen Oberkörperlast und sind besonders oft von Vorwölbungen und Bandscheibenvorfällen betroffen. Kontrollierte Flachwinkel-Traktion mindert die Schwerkraftkompression, während sanfte Mikrobewegungen tiefe Stabilisatoren aktivieren.",
       recommendedAngle: "10° – 18° Flache Neigung",
       dailyDuration: "10–12 Min., 1–2× täglich",
       targetZone: "Lendenwirbelsäule L4–L5 & L5–S1",
@@ -320,11 +320,11 @@ const CONDITION_TRANSLATIONS: Record<
   },
   "sciatica-relief": {
     es: {
-      shortTitle: "Ciática y Nervio Pinzado",
-      title: "Tracción Inclinada Controlada para Alivio del Nervio Ciático y Zona Lumbar",
+      shortTitle: "Ciática y Nervio Ciático",
+      title: "Tracción Inclinada Controlada para Nervio Ciático Inflamado y Zona Lumbar",
       eyebrow: "Tensión Lumbar y de Pierna • Confort Ciático",
       summary:
-        "Las molestias irradiadas al glúteo y la pierna suelen agravarse al estar sentado mucho tiempo. La descarga suave en ángulo bajo con rodillas ligeramente flexionadas libera la tensión lumbar y piriforme sin estrés en los tobillos.",
+        "Las molestias irradiadas del nervio ciático inflamado hacia el glúteo y la pierna suelen agravarse al estar sentado mucho tiempo. La descarga suave en ángulo bajo con rodillas ligeramente flexionadas libera la tensión lumbar y piriforme sin estrés en los tobillos.",
       recommendedAngle: "10° – 18° Inclinación",
       dailyDuration: "10–12 min diarios",
       targetZone: "L4–S1 y Trayecto Ciático",
@@ -370,11 +370,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     fr: {
-      shortTitle: "Sciatique et Nerf Pincé",
-      title: "Traction Inclinée Contrôlée pour le Confort du Nerf Sciatique et des Lombaires",
+      shortTitle: "Nerf Sciatique Coincé",
+      title: "Décompression Douce à Domicile pour Nerf Sciatique Coincé et Lombaires",
       eyebrow: "Tension Lombaire & Jambe • Confort Sciatique",
       summary:
-        "Les gênes irradiant dans la fesse et la jambe sont souvent aggravées par la position assise prolongée. Une décharge douce à faible angle avec genoux fléchis relâche les tissus lombaires et piriformes.",
+        "Les gênes d'un nerf sciatique coincé irradiant dans la fesse et la jambe sont souvent aggravées par la position assise prolongée. Une décharge douce à faible angle avec genoux fléchis relâche les tissus lombaires et piriformes.",
       recommendedAngle: "10° – 18° Inclinaison",
       dailyDuration: "10–12 min/jour",
       targetZone: "L4–S1 & Trajet Sciatique",
@@ -420,11 +420,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     uk: {
-      shortTitle: "Ішіас та Защемлення Нерва",
-      title: "Контрольована Витяжка під Нахилом при Дискомфорті Сідничного Нерва",
-      eyebrow: "Поперек та Нога • Зняття Напруги Ішіасу",
+      shortTitle: "Защемлення Сідничного Нерва",
+      title: "Контрольована Похила Витяжка при Защемленні Сідничного Нерва та Ішіасі",
+      eyebrow: "Поперек та Нога • Комфорт при Ішіасі",
       summary:
-        "Дискомфорт, що віддає у сідницю чи ногу, часто посилюється від тривалого сидіння. М'яке розвантаження під малим кутом із злегка зігнутими колінами плавно знімає напругу попереку та грушоподібного м'яза.",
+        "Дискомфорт від защемлення сідничного нерва, що віддає у сідницю чи ногу, часто посилюється від тривалого сидіння. М'яке розвантаження під малим кутом із злегка зігнутими колінами плавно знімає напругу попереку та грушоподібного м'яза.",
       recommendedAngle: "10° – 18° Нахил",
       dailyDuration: "10–12 хв щодня",
       targetZone: "L4–S1 та Сідничний Нерв",
@@ -470,11 +470,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     ru: {
-      shortTitle: "Ишиас и Защемление Нерва",
-      title: "Контролируемая Вытяжка под Наклоном при Дискомфорте Седалищного Нерва",
+      shortTitle: "Защемление Седалищного Нерва",
+      title: "Контролируемая Наклонная Разгрузка при Защемлении Седалищного Нерва и Ишиасе",
       eyebrow: "Поясница и Нога • Снятие Напряжения Ишиаса",
       summary:
-        "Дискомфорт, отдающий в ягодицу или ногу, часто усиливается от длительного сидения. Мягкая разгрузка под малым углом со слегка согнутыми коленями плавно снимает напряжение поясницы и грушевидной мышцы.",
+        "Дискомфорт от защемления седалищного нерва, отдающий в ягодицу или ногу, часто усиливается от длительного сидения. Мягкая разгрузка под малым углом со слегка согнутыми коленями плавно снимает напряжение поясницы и грушевидной мышцы.",
       recommendedAngle: "10° – 18° Наклон",
       dailyDuration: "10–12 мин ежедневно",
       targetZone: "L4–S1 и Седалищный Нерв",
@@ -572,11 +572,11 @@ const CONDITION_TRANSLATIONS: Record<
   },
   "degenerative-disc-disease": {
     es: {
-      shortTitle: "Hidratación Discal y Rigidez",
-      title: "Hidratación y Movilidad Diaria para Rigidez Discal Asociada a la Edad",
+      shortTitle: "Desgaste Discal y Discopatía",
+      title: "Movilidad y Descarga Diaria ante Desgaste de Discos Lumbares",
       eyebrow: "Longevidad Activa • Alivio de Rigidez Matutina",
       summary:
-        "Los discos intervertebrales adultos carecen de vasos sanguíneos directos y dependen de ciclos regulares de descarga y movimiento suave. De 5 a 10 minutos diarios restauran la fluidez al moverse.",
+        "Los discos intervertebrales adultos carecen de vasos sanguíneos directos y con los años sufren desgaste y pérdida de hidratación. De 5 a 10 minutos diarios de descarga inclinada y micromovimientos suaves restauran la fluidez al moverse.",
       recommendedAngle: "8° – 15° Inclinación Suave",
       dailyDuration: "8–10 min diarios",
       targetZone: "Columna Lumbar y Torácica",
@@ -616,11 +616,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     fr: {
-      shortTitle: "Hydratation Discale & Raideur",
-      title: "Hydratation et Mobilité Quotidiennes contre la Raideur Discale",
+      shortTitle: "Discopathie & Arthrose Lombaire",
+      title: "Mobilité et Hydratation Discale face à la Discopathie Dégénérative",
       eyebrow: "Longévité Active • Soulagement Matinal",
       summary:
-        "Les disques intervertébraux adultes n'ont pas de vaisseaux sanguins directs et dépendent de cycles de décharge et de micro-mouvements doux. 5 à 10 minutes par jour redonnent de l'aisance.",
+        "Les disques intervertébraux adultes n'ont pas de vaisseaux sanguins directs et s'adaptent mieux avec des cycles réguliers de décharge et de micro-mouvements doux en cas de discopathie ou d'arthrose lombaire. 5 à 10 minutes par jour redonnent de l'aisance.",
       recommendedAngle: "8° – 15° Inclinaison Douce",
       dailyDuration: "8–10 min/jour",
       targetZone: "Colonne Lombaire & Thoracique",
@@ -660,11 +660,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     uk: {
-      shortTitle: "Живлення Дисків та Скутість",
-      title: "Щоденна Мобільність та Живлення Дисків при Віковій Скутості Спини",
-      eyebrow: "Активне Довголіття • Зняття Ранкової Скутості",
+      shortTitle: "Остеохондроз та Живлення Дисків",
+      title: "Щоденне Розвантаження та Рухливість при Остеохондрозі й Скутості Спини",
+      eyebrow: "Активне Довголіття • Профілактика Остеохондрозу",
       summary:
-        "Міжхребцеві диски дорослих не мають власних кровоносних судин і живляться завдяки циклам розвантаження та м'якого руху. 5–10 хвилин щодня повертають легкість рухів.",
+        "Міжхребцеві диски дорослих не мають власних кровоносних судин і при остеохондрозі чи віковому стисненні потребують циклів м'якого розвантаження й живлення. 5–10 хвилин щодня повертають легкість рухів.",
       recommendedAngle: "8° – 15° М'який Нахил",
       dailyDuration: "8–10 хв щодня",
       targetZone: "Поперековий та Грудний Відділи",
@@ -704,11 +704,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     ru: {
-      shortTitle: "Питание Дисков и Скованность",
-      title: "Ежедневная Подвижность и Питание Дисков при Возрастной Скованности",
-      eyebrow: "Активное Долголетие • Снятие Утренней Скованности",
+      shortTitle: "Остеохондроз и Питание Дисков",
+      title: "Ежедневная Разгрузка и Подвижность при Остеохондрозе и Скованности",
+      eyebrow: "Активное Долголетие • Профилактика Остеохондроза",
       summary:
-        "Межпозвоночные диски взрослых не имеют прямого кровоснабжения и питаются за счёт циклов разгрузки и мягкого движения. 5–10 минут в день возвращают лёгкость движений.",
+        "Межпозвоночные диски взрослых не имеют прямого кровоснабжения и при остеохондрозе или возрастном сжатии нуждаются в регулярных циклах разгрузки и мягкого движения. 5–10 минут в день возвращают лёгкость спине.",
       recommendedAngle: "8° – 15° Мягкий Наклон",
       dailyDuration: "8–10 мин ежедневно",
       targetZone: "Поясничный и Грудной Отделы",
@@ -748,11 +748,11 @@ const CONDITION_TRANSLATIONS: Record<
       ],
     },
     de: {
-      shortTitle: "Bandscheiben-Mobilität & Steifheit",
-      title: "Tägliche Versorgung & Beweglichkeit bei altersbedingter Rückensteifheit",
+      shortTitle: "Osteochondrose & Bandscheiben",
+      title: "Tägliche Versorgung & Beweglichkeit bei Osteochondrose & Steifheit",
       eyebrow: "Aktive Langlebigkeit • Gegen Morgensteifheit",
       summary:
-        "Bandscheiben Erwachsener besitzen keine direkten Blutgefäße und leben von regelmäßigen Zyklen aus Entlastung und sanfter Bewegung. 5 bis 10 Minuten täglich geben geschmeidige Beweglichkeit zurück.",
+        "Bandscheiben Erwachsener besitzen keine direkten Blutgefäße und profitieren bei Osteochondrose und altersbedingter Steifheit von regelmäßiger Entlastung und sanfter Bewegung. 5 bis 10 Minuten täglich geben geschmeidige Mobilität zurück.",
       recommendedAngle: "8° – 15° Sanfte Neigung",
       dailyDuration: "8–10 Min. täglich",
       targetZone: "Lenden- & Brustwirbelsäule",

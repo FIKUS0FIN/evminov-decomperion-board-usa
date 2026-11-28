@@ -934,6 +934,30 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     ru: "Взвешенный Подход • Сначала Неинвазивные Методы",
     de: "Fundierter Überblick • Nicht-invasiv zuerst",
   },
+  "evminov-vs-reverse-hyper-machine": {
+    en: "Strength & Gym Comparison • Reverse Hyper Alternative",
+    es: "Fuerza y Gimnasio • Alternativa a Reverse Hyper",
+    fr: "Force & Home-Gym • Alternative au Reverse Hyper",
+    uk: "Силовий спорт і дім • Альтернатива Reverse Hyper",
+    ru: "Силовой спорт и дом • Альтернатива Reverse Hyper",
+    de: "Kraftsport-Vergleich • Reverse-Hyper-Alternative",
+  },
+  "evminov-vs-y-strap-ring-dinger-and-lumbar-belts": {
+    en: "Safety & Trends Comparison • Neck Pulls & Air Belts",
+    es: "Seguridad y Tendencias • Tracción Cervical y Fajas",
+    fr: "Sécurité & Tendances • Traction & Ceintures",
+    uk: "Безпека та Тренди • Тракція шиї й Пояси",
+    ru: "Безопасность и Тренды • Тракция шеи и Пояса",
+    de: "Sicherheit & Trends • HWS-Zug & Stützgurte",
+  },
+  "evminov-vs-wall-pilates-reformer-and-back-wheels": {
+    en: "Pilates & Mobility Comparison • Posture & Elongation",
+    es: "Pilates y Movilidad • Elongación Espinal",
+    fr: "Pilates & Mobilité • Allongement Vertébral",
+    uk: "Пілатес і Мобільність • Подовження Хребта",
+    ru: "Пилатес и Мобильность • Вытяжение Позвоночника",
+    de: "Pilates & Mobilität • Sanfte Streckung",
+  },
 };
 
 export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {

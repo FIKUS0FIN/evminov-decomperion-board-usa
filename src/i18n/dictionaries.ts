@@ -182,8 +182,9 @@ const en: SiteDictionary = {
       "evminov board usa",
       "spinal decompression at home",
       "inversion table alternative",
-      "inclined spine traction board",
-      "back stretcher device for home",
+      "reverse hyper alternative",
+      "si joint pain vs sciatica",
+      "bulging disc vs herniated disc relief",
       "hsa fsa spine equipment",
     ],
   },
@@ -385,9 +386,10 @@ const es: SiteDictionary = {
       "Tablas Evminov originales de pino de los Cárpatos para descompresión espinal en casa (8°–35°). Alternativa segura a las mesas de inversión. Envío a los 50 estados de EE. UU. y garantía de 60 días.",
     keywords: [
       "tabla evminov estados unidos",
+      "hernia discal L4 L5 ejercicios en casa",
+      "nervio ciatico inflamado ejercicios",
       "descompresion espinal en casa",
       "alternativa a mesa de inversion",
-      "dolor de espalda baja ciatica",
       "equipo columna vertebral hsa fsa",
     ],
   },
@@ -592,10 +594,11 @@ const fr: SiteDictionary = {
     siteDescription:
       "Planches Evminov authentiques en pin des Carpates pour décompression vertébrale à domicile (8°–35°). Alternative sûre aux tables d'inversion. Livraison États-Unis, Canada et Europe.",
     keywords: [
-      "planche evminov canada",
-      "decompression vertebrale maison",
+      "planche evminov",
+      "decompression neurovertebrale maison",
+      "hernie discale L4 L5 soulager",
+      "nerf sciatique coince exercices",
       "alternative table inversion",
-      "soulagement dos sciatique",
       "equipement colonne vertebrale",
     ],
   },
@@ -800,11 +803,12 @@ const uk: SiteDictionary = {
     siteDescription:
       "Оригінальні запатентовані дошки (Профілактори) Євмінова з карпатської сосни та вільхи. Безпечна похила декомпресія хребта 8°–35° замість інверсійних столів. Доставка по всіх 50 штатах США, Канаді, ЄС та Україні.",
     keywords: [
-      "профілактор євмінова сша",
-      "дошка євмінова купити",
+      "профілактор євмінова купити сша",
+      "дошка євмінова сша канада",
+      "остеохондроз протрузія L4 L5 вправи вдома",
+      "защемлення сідничного нерва",
       "декомпресія хребта вдома",
       "альтернатива інверсійному столу",
-      "методика євмінова 1996",
     ],
   },
   nav: {
@@ -1008,11 +1012,12 @@ const ru: SiteDictionary = {
     siteDescription:
       "Оригинальные запатентованные доски Евминова из карпатской сосны и ольхи. Безопасная наклонная декомпрессия позвоночника 8°–35° вместо инверсионных столов. Доставка в 50 штатов США, Канаду и Европу.",
     keywords: [
-      "доска евминова сша",
-      "профилактор евминова купить",
+      "доска евминова купить сша",
+      "профилактор евминова сша канада",
+      "остеохондроз протрузия дисков упражнения дома",
+      "защемление седалищного нерва",
       "декомпрессия позвоночника дома",
       "альтернатива инверсионному столу",
-      "методика евминова 1996",
     ],
   },
   nav: {
@@ -1216,11 +1221,11 @@ const de: SiteDictionary = {
       "Authentische handgefertigte Evminov Wirbelsäulen-Dekompressionsboards aus Karpaten-Kiefer. Sichere Niedrigwinkel-Alternative zu Inversionsbänken (8°–35°). Lieferung in die USA, Kanada & EU, 60 Tage Heimtest.",
     keywords: [
       "evminov board kaufen",
-      "wirbelsäulen dekompression zuhause",
+      "bandscheibenvorfall l4 l5 uebungen zuhause",
+      "isg blockade loesen vs ischias",
+      "osteochondrose rueckentrainer",
       "alternative zur inversionsbank",
-      "geneigtes rückentrainer brett",
-      "rückendehner zuhause",
-      "evminov methode 1996",
+      "wirbelsäulen dekompression zuhause",
     ],
   },
   nav: {
