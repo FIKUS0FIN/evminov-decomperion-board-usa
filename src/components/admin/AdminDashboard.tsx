@@ -3,25 +3,39 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Building2,
+  Calculator,
   CheckCircle2,
+  Copy,
   Download,
+  ExternalLink,
   LogOut,
   Mail,
   MapPin,
+  MessageCircle,
   MessageSquare,
   Package,
   Plus,
+  Printer,
   RefreshCw,
   Search,
   Send,
   ShieldAlert,
   ShieldCheck,
+  Trash2,
   Truck,
   Users,
 } from "lucide-react";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { OrderRecord, useAuth } from "@/components/auth/useAuth";
-import { PRODUCTS } from "@/data/products";
+import {
+  getProductPrice,
+  OFFICIAL_ACCESSORIES,
+  OfficialAccessoryId,
+  PRODUCTS,
+} from "@/data/products";
+import { IS_CANADA } from "@/lib/region-config";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 interface AdminUserRow {
   id: string;
@@ -44,29 +58,25 @@ interface AdminUserRow {
   total_spent_usd: number;
 }
 
-interface StatusSummary {
-  status: string;
-  count: number;
-  revenue: number;
-}
+type AdminTab = "orders" | "leads" | "warranties" | "users";
+type OrderQuickChip = "all" | "new" | "needs_reply" | "paid" | "shipped";
+type LeadSubFilter = "all" | "b2b" | "calculator";
 
 const ORDER_STATUSES = [
-  { value: "new", label: "Нове замовлення (Order Received)", badge: "bg-sky-100 text-sky-900" },
-  {
-    value: "operator_review",
-    label: "Обробка оператором Evminov Spine Med",
-    badge: "bg-cyan-100 text-cyan-900",
-  },
-  {
-    value: "confirmed",
-    label: "Підтверджено оператором Evminov Spine Med",
-    badge: "bg-indigo-100 text-indigo-900",
-  },
-  { value: "paid", label: "Оплату підтверджено (Payment Verified)", badge: "bg-emerald-100 text-emerald-900" },
-  { value: "in_production", label: "Підготовка та перевірка якості", badge: "bg-amber-100 text-amber-900" },
-  { value: "shipped", label: "Відправлено — в дорозі (Shipped)", badge: "bg-purple-100 text-purple-900" },
-  { value: "delivered", label: "Доставлено (Delivered)", badge: "bg-teal-100 text-teal-900" },
-  { value: "cancelled", label: "Скасовано (Cancelled)", badge: "bg-rose-100 text-rose-900" },
+  { value: "new", label: "Нове замовлення", badge: "bg-sky-100 text-sky-900" },
+  { value: "operator_review", label: "Обробка оператором", badge: "bg-cyan-100 text-cyan-900" },
+  { value: "confirmed", label: "Підтверджено", badge: "bg-indigo-100 text-indigo-900" },
+  { value: "paid", label: "Оплачено", badge: "bg-emerald-100 text-emerald-900" },
+  { value: "in_production", label: "Підготовка / Склад", badge: "bg-amber-100 text-amber-900" },
+  { value: "shipped", label: "Відправлено", badge: "bg-purple-100 text-purple-900" },
+  { value: "delivered", label: "Доставлено", badge: "bg-teal-100 text-teal-900" },
+  { value: "cancelled", label: "Скасовано", badge: "bg-rose-100 text-rose-900" },
+];
+
+const FINISH_PRESETS = [
+  "Light Natural Pine",
+  "Dark Walnut Stain",
+  "Select Ukrainian Alder",
 ];
 
 const QUICK_TEMPLATES = [
@@ -82,7 +92,7 @@ Because international carriers enforce a 120 cm parcel limit, our US lineup ship
 https://evminovusa.com/products/3-piece-travel-board/
 • Standard Width (26 cm, up to 100 kg / 220 lbs) — $495 Direct / $635 Express
 • Reinforced Wide (30 cm, for >100 kg / up to 330 lbs) — $520 Direct / $660 Express
-• Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) finish
+• Light or Dark wood finish
 
 2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 sections only):
 https://evminovusa.com/products/2-piece-folding-board/
@@ -106,7 +116,7 @@ Kostiantyn
 Evminov Spine Systems Operations Team`,
   },
   {
-    label: "Канада (ціни CA + WhatsApp)",
+    label: "Канада (CAD + WhatsApp)",
     text: `Hello!
 
 My name is Kostiantyn, and I will help you finalize your Evminov Board delivery to Canada and customs paperwork.
@@ -115,25 +125,19 @@ Because international carriers enforce a 120 cm parcel limit, orders to Canada s
 
 1. 3-Piece Folding Evminov Board (230–245 cm):
 https://evminovcanada.com/products/3-piece-travel-board/
-• Standard Width (26 cm, up to 100 kg / 220 lbs) — $445 Direct / $545 Express
-• Reinforced Wide (30 cm, >100 kg / up to 330 lbs) — $500 Direct / $585 Express
+• Standard Width (26 cm, up to 100 kg / 220 lbs) — $445 Direct / $545 Express CAD
+• Reinforced Wide (30 cm, >100 kg / up to 330 lbs) — $500 Direct / $585 Express CAD
 • Light or Dark wood finish
 
 2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 sections only):
 https://evminovcanada.com/products/2-piece-folding-board/
-• Standard Width (26 cm) — $435 Direct / $540 Express
-• Reinforced Wide (30 cm) — $495 Direct / $580 Express
+• Standard Width (26 cm) — $435 Direct / $540 Express CAD
+• Reinforced Wide (30 cm) — $495 Direct / $580 Express CAD
 • Light or Dark wood finish
 
 Every board includes the Glisson Cervical Loop, wall mounting kit, illustrated manual, official product passport, and a 1-Year Warranty.
 
-Optional official accessories:
-• 4-Piece Demountable Ladder Stand (max height 123 cm, 26 cm & 30 cm) — $275
-• Mounting Hooks (Ladder Stand / Swedish Wall) — $35
-• 2-Bag Carry Case Set (3-Piece Board) — $105 / Single Carry Bag (2-Piece Board) — $105
-• 2-Piece Wall Protection Panel: Standard 26 cm ($155) or Reinforced Wide 30 cm ($175)
-
-For the fastest confirmation of all Canadian shipping, customs, and payment details, please message our operator directly on WhatsApp:
+For fastest confirmation, message us on WhatsApp:
 https://wa.me/17473060140 (+1 747 306-0140)
 
 Warm regards,
@@ -146,7 +150,7 @@ Evminov Spine Systems Canada Operations`,
   },
   {
     label: "Реквізити / оплата",
-    text: "Hello! Your order has been confirmed by our Evminov Spine Med operator. Please reply to confirm your preferred payment method (Card / Zelle / Wire) and we will send your itemized HSA/FSA-ready invoice right away.",
+    text: "Hello! Your order has been confirmed by our Evminov Spine Med operator. Please reply to confirm your preferred payment method (Card / Zelle / Wire) and we will send your itemized wellness invoice right away.",
   },
   {
     label: "Відправлено + трекінг",
@@ -180,17 +184,58 @@ function formatDateShort(iso: string): string {
   }
 }
 
+function needsOperatorReply(ord: OrderRecord): boolean {
+  if (ord.status === "cancelled") return false;
+  const events = ord.events || [];
+  if (events.length === 0) return false;
+  return events[events.length - 1]?.author_role === "customer";
+}
+
+function isB2bLead(ord: OrderRecord): boolean {
+  const hay = `${ord.product_name} ${ord.customer_notes} ${ord.product_slug}`.toLowerCase();
+  return /station|clinic|studio|b2b|wholesale|клінік|студі|partner/.test(hay);
+}
+
+function getWhatsAppUrl(phone: string): string | null {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (digits.length < 7) return null;
+  const normalized = digits.length === 10 ? `1${digits}` : digits;
+  return `https://wa.me/${normalized}`;
+}
+
+function computeBundlePricing(
+  productSlug: string,
+  width: "standard" | "wide",
+  shipping: "express" | "direct",
+  accessories: OfficialAccessoryId[]
+): { total: number; productLabel: string; notesLabel: string } {
+  const prod = PRODUCTS.find((p) => p.slug === productSlug) || PRODUCTS[0];
+  const basePrice = getProductPrice(prod, width, shipping);
+  const accItems = OFFICIAL_ACCESSORIES.filter((a) => accessories.includes(a.id));
+  const accTotal = accItems.reduce((sum, a) => sum + a.priceUsd, 0);
+  const widthLabel = width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm";
+  return {
+    total: basePrice + accTotal,
+    productLabel: `${prod.name} (${widthLabel})`,
+    notesLabel:
+      accItems.length > 0
+        ? `Accessories: ${accItems.map((a) => `${a.name.en} ($${a.priceUsd})`).join(", ")}`
+        : "",
+  };
+}
+
 export function AdminDashboard() {
   const { user, setUser, loading, googleOAuthEnabled, logout } = useAuth();
-  const [tab, setTab] = useState<"orders" | "leads" | "users">("orders");
+  const [tab, setTab] = useState<AdminTab>("orders");
 
   const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [summary, setSummary] = useState<StatusSummary[]>([]);
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [busy, setBusy] = useState(false);
 
   const [orderSearch, setOrderSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const [orderChip, setOrderChip] = useState<OrderQuickChip>("all");
+  const [leadSubFilter, setLeadSubFilter] = useState<LeadSubFilter>("all");
   const [userSearch, setUserSearch] = useState("");
   const [selectedUser, setSelectedUser] = useState<AdminUserRow | null>(null);
 
@@ -205,22 +250,32 @@ export function AdminDashboard() {
   const [editStateOrCountry, setEditStateOrCountry] = useState("");
   const [editAddress, setEditAddress] = useState("");
   const [editTotalUsd, setEditTotalUsd] = useState("0");
+  const [editProductSlug, setEditProductSlug] = useState<string>(PRODUCTS[0].slug);
+  const [editProductName, setEditProductName] = useState("");
+  const [editWidth, setEditWidth] = useState<"standard" | "wide">("standard");
+  const [editFinish, setEditFinish] = useState("Light Natural Pine");
+  const [editShippingMethod, setEditShippingMethod] = useState<"express" | "direct">("express");
+  const [editAccessories, setEditAccessories] = useState<OfficialAccessoryId[]>([]);
+  const [editCustomerNotes, setEditCustomerNotes] = useState("");
   const [notifyCustomer, setNotifyCustomer] = useState(true);
   const [savingOrder, setSavingOrder] = useState(false);
-  const [quickReplyText, setQuickReplyText] = useState("");
-  const [sendingQuickReply, setSendingQuickReply] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingOrder, setDeletingOrder] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Manual phone/WhatsApp order modal
+  // Manual / Convert Order modal
   const [showManualModal, setShowManualModal] = useState(false);
   const [mName, setMName] = useState("");
   const [mEmail, setMEmail] = useState("");
   const [mPhone, setMPhone] = useState("");
   const [mProduct, setMProduct] = useState(PRODUCTS[0].slug);
+  const [mWidth, setMWidth] = useState<"standard" | "wide">("standard");
   const [mFinish, setMFinish] = useState("Light Natural Pine");
   const [mShipping, setMShipping] = useState<"express" | "direct">("express");
-  const [mState, setMState] = useState("California (CA)");
+  const [mAccessories, setMAccessories] = useState<OfficialAccessoryId[]>([]);
+  const [mState, setMState] = useState(IS_CANADA ? "Ontario (ON)" : "California (CA)");
   const [mAddress, setMAddress] = useState("");
+  const [mNotes, setMNotes] = useState("");
   const [mTotal, setMTotal] = useState(String(PRODUCTS[0].expressPriceUsd));
   const [mNotify, setMNotify] = useState(true);
   const [creatingManual, setCreatingManual] = useState(false);
@@ -235,12 +290,8 @@ export function AdminDashboard() {
         credentials: "include",
       });
       if (res.ok) {
-        const data = (await res.json()) as {
-          orders?: OrderRecord[];
-          summary?: StatusSummary[];
-        };
+        const data = (await res.json()) as { orders?: OrderRecord[] };
         setOrders(data.orders || []);
-        setSummary(data.summary || []);
       }
     } finally {
       setBusy(false);
@@ -266,20 +317,52 @@ export function AdminDashboard() {
 
   useEffect(() => {
     if (user?.role === "admin") {
-      if (tab === "orders" || tab === "leads") void loadOrders();
-      else void loadUsers();
+      if (tab === "users") void loadUsers();
+      else void loadOrders();
     }
   }, [user, tab, loadOrders, loadUsers]);
 
   const realOrders = useMemo(
-    () => orders.filter((o) => o.mode !== "protocol_lead"),
+    () => orders.filter((o) => o.mode === "order_reservation"),
     [orders]
   );
   const planLeads = useMemo(
     () => orders.filter((o) => o.mode === "protocol_lead"),
     [orders]
   );
-  const visibleOrders = tab === "leads" ? planLeads : realOrders;
+  const warrantyRegs = useMemo(
+    () => orders.filter((o) => o.mode === "warranty_registration"),
+    [orders]
+  );
+
+  const needsReplyCount = useMemo(
+    () => realOrders.filter(needsOperatorReply).length,
+    [realOrders]
+  );
+
+  const visibleOrders = useMemo(() => {
+    if (tab === "warranties") return warrantyRegs;
+    if (tab === "leads") {
+      if (leadSubFilter === "b2b") return planLeads.filter(isB2bLead);
+      if (leadSubFilter === "calculator") return planLeads.filter((l) => !isB2bLead(l));
+      return planLeads;
+    }
+    if (orderChip === "new") {
+      return realOrders.filter((o) => o.status === "new" || o.status === "operator_review");
+    }
+    if (orderChip === "needs_reply") {
+      return realOrders.filter(needsOperatorReply);
+    }
+    if (orderChip === "paid") {
+      return realOrders.filter((o) =>
+        ["confirmed", "paid", "in_production"].includes(o.status)
+      );
+    }
+    if (orderChip === "shipped") {
+      return realOrders.filter((o) => ["shipped", "delivered"].includes(o.status));
+    }
+    return realOrders;
+  }, [tab, warrantyRegs, planLeads, realOrders, leadSubFilter, orderChip]);
 
   const kpis = useMemo(() => {
     const totalCount = realOrders.length;
@@ -301,61 +384,147 @@ export function AdminDashboard() {
     setEditTracking(ord.tracking_number || "");
     setEditNotes(ord.admin_notes || "");
     setEditCustomerMessage("");
-    setQuickReplyText("");
     setEditCustomerName(ord.customer_name || "");
     setEditCustomerPhone(ord.customer_phone || "");
     setEditStateOrCountry(ord.state_or_country || "");
     setEditAddress(ord.address || "");
     setEditTotalUsd(String(ord.total_usd ?? 0));
+    setEditProductSlug(
+      PRODUCTS.some((p) => p.slug === ord.product_slug)
+        ? ord.product_slug
+        : PRODUCTS[0].slug
+    );
+    setEditProductName(ord.product_name || "");
+    setEditWidth(/wide|30\s*cm/i.test(ord.product_name || "") ? "wide" : "standard");
+    setEditFinish(ord.finish || "Light Natural Pine");
+    setEditShippingMethod(ord.shipping_method === "direct" ? "direct" : "express");
+    const parsedAcc: OfficialAccessoryId[] = [];
+    if (ord.include_stand) parsedAcc.push("ladder-stand-4pc");
+    for (const acc of OFFICIAL_ACCESSORIES) {
+      if (
+        acc.id !== "ladder-stand-4pc" &&
+        (ord.customer_notes || "").toLowerCase().includes(acc.name.en.toLowerCase().slice(0, 12))
+      ) {
+        parsedAcc.push(acc.id);
+      }
+    }
+    setEditAccessories(parsedAcc);
+    setEditCustomerNotes(ord.customer_notes || "");
+    setConfirmDeleteId(null);
     setNotifyCustomer(true);
     setToast(null);
   };
 
+  const openManualModalFromPrefill = (prefill?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    state?: string;
+    address?: string;
+    productSlug?: string;
+    width?: "standard" | "wide";
+    shipping?: "express" | "direct";
+    notes?: string;
+  }) => {
+    const slug =
+      prefill?.productSlug && PRODUCTS.some((p) => p.slug === prefill.productSlug)
+        ? prefill.productSlug
+        : PRODUCTS[0].slug;
+    const width = prefill?.width || "standard";
+    const shipping = prefill?.shipping || "express";
+    const calc = computeBundlePricing(slug, width, shipping, []);
+
+    setMName(prefill?.name || "");
+    setMEmail(prefill?.email || "");
+    setMPhone(prefill?.phone || "");
+    setMState(prefill?.state || (IS_CANADA ? "Ontario (ON)" : "California (CA)"));
+    setMAddress(prefill?.address || "");
+    setMProduct(slug);
+    setMWidth(width);
+    setMFinish("Light Natural Pine");
+    setMShipping(shipping);
+    setMAccessories([]);
+    setMNotes(prefill?.notes || "Created by operator (Phone/WhatsApp)");
+    setMTotal(String(calc.total));
+    setMNotify(true);
+    setShowManualModal(true);
+  };
+
+  const handleRecalcSelectedOrder = () => {
+    const calc = computeBundlePricing(
+      editProductSlug,
+      editWidth,
+      editShippingMethod,
+      editAccessories
+    );
+    setEditProductName(calc.productLabel);
+    setEditTotalUsd(String(calc.total));
+    if (calc.notesLabel) {
+      setEditCustomerNotes((prev) => {
+        const cleaned = prev.replace(/Accessories:[^\n]*/gi, "").trim();
+        return cleaned ? `${cleaned}\n${calc.notesLabel}` : calc.notesLabel;
+      });
+    }
+    setToast(`Перераховано: $${calc.total} ${SITE_CONFIG.currency}`);
+  };
+
+  const submitOrderPatch = async (overrideMessage?: string) => {
+    if (!selectedOrder) return;
+    const msgToSend =
+      overrideMessage !== undefined ? overrideMessage : editCustomerMessage;
+    const res = await fetch("/api/admin/orders", {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: selectedOrder.id,
+        status: editStatus,
+        tracking_number: editTracking,
+        admin_notes: editNotes,
+        customer_message: msgToSend,
+        customer_name: editCustomerName,
+        customer_phone: editCustomerPhone,
+        state_or_country: editStateOrCountry,
+        address: editAddress,
+        total_usd: Number(editTotalUsd || 0),
+        product_slug: editProductSlug,
+        product_name: editProductName,
+        finish: editFinish,
+        shipping_method: editShippingMethod,
+        include_stand: editAccessories.includes("ladder-stand-4pc"),
+        customer_notes: editCustomerNotes,
+        notifyCustomer: overrideMessage ? true : notifyCustomer,
+      }),
+    });
+    const data = (await res.json()) as {
+      ok?: boolean;
+      order?: OrderRecord;
+      emailSent?: boolean;
+      error?: string;
+    };
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || "Помилка збереження");
+    }
+    if (data.order) {
+      setSelectedOrder(data.order);
+    }
+    if (msgToSend) {
+      setEditCustomerMessage("");
+    }
+    setToast(
+      data.emailSent
+        ? "Збережено та надіслано клієнту в Портал і Email-тред!"
+        : "Зміни замовлення збережено."
+    );
+    void loadOrders();
+  };
+
   const handleSaveOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedOrder) return;
     setSavingOrder(true);
     setToast(null);
     try {
-      const res = await fetch("/api/admin/orders", {
-        method: "PATCH",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: selectedOrder.id,
-          status: editStatus,
-          tracking_number: editTracking,
-          admin_notes: editNotes,
-          customer_message: editCustomerMessage,
-          customer_name: editCustomerName,
-          customer_phone: editCustomerPhone,
-          state_or_country: editStateOrCountry,
-          address: editAddress,
-          total_usd: Number(editTotalUsd || 0),
-          notifyCustomer,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        order?: OrderRecord;
-        emailSent?: boolean;
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Помилка збереження");
-      }
-      if (data.order) {
-        setSelectedOrder(data.order);
-      }
-      if (data.emailSent) {
-        setEditCustomerMessage("");
-      }
-      setToast(
-        data.emailSent
-          ? "Збережено і лист відправлено в тред замовлення!"
-          : "Дані та статус замовлення оновлено."
-      );
-      void loadOrders();
+      await submitOrderPatch();
     } catch (err) {
       setToast(err instanceof Error ? err.message : "Помилка збереження");
     } finally {
@@ -363,48 +532,39 @@ export function AdminDashboard() {
     }
   };
 
-  const handleQuickReply = async () => {
-    const msg = quickReplyText.trim();
-    if (!selectedOrder || !msg) return;
-    setSendingQuickReply(true);
+  const handleSendQuickMessage = async () => {
+    if (!editCustomerMessage.trim()) return;
+    setSavingOrder(true);
     setToast(null);
     try {
-      const res = await fetch("/api/admin/orders", {
-        method: "PATCH",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: selectedOrder.id,
-          status: selectedOrder.status,
-          tracking_number: editTracking,
-          admin_notes: editNotes,
-          customer_message: msg,
-          notifyCustomer: true,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        order?: OrderRecord;
-        emailSent?: boolean;
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Не вдалося надіслати відповідь");
-      }
-      if (data.order) {
-        setSelectedOrder(data.order);
-      }
-      setQuickReplyText("");
-      setToast(
-        data.emailSent
-          ? "Відповідь надіслано клієнту в Портал та Gmail-тред!"
-          : "Відповідь збережено в історії замовлення."
-      );
-      void loadOrders();
+      await submitOrderPatch(editCustomerMessage.trim());
     } catch (err) {
       setToast(err instanceof Error ? err.message : "Помилка відправки");
     } finally {
-      setSendingQuickReply(false);
+      setSavingOrder(false);
+    }
+  };
+
+  const handleDeleteOrder = async (orderId: string) => {
+    setDeletingOrder(true);
+    setToast(null);
+    try {
+      const res = await fetch(`/api/admin/orders?id=${encodeURIComponent(orderId)}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Не вдалося видалити");
+      }
+      setSelectedOrder(null);
+      setConfirmDeleteId(null);
+      setToast("Запис видалено.");
+      void loadOrders();
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Помилка видалення");
+    } finally {
+      setDeletingOrder(false);
     }
   };
 
@@ -412,7 +572,10 @@ export function AdminDashboard() {
     e.preventDefault();
     setCreatingManual(true);
     try {
-      const prod = PRODUCTS.find((p) => p.slug === mProduct) || PRODUCTS[0];
+      const calc = computeBundlePricing(mProduct, mWidth, mShipping, mAccessories);
+      const combinedNotes = [mNotes.trim(), calc.notesLabel]
+        .filter(Boolean)
+        .join(" | ");
       const res = await fetch("/api/admin/orders", {
         method: "POST",
         credentials: "include",
@@ -421,12 +584,14 @@ export function AdminDashboard() {
           customer_name: mName,
           customer_email: mEmail,
           customer_phone: mPhone,
-          product_slug: prod.slug,
-          product_name: prod.name,
+          product_slug: mProduct,
+          product_name: calc.productLabel,
           finish: mFinish,
           shipping_method: mShipping,
+          include_stand: mAccessories.includes("ladder-stand-4pc"),
           state_or_country: mState,
           address: mAddress,
+          customer_notes: combinedNotes || "Created by operator (Phone/WhatsApp)",
           total_usd: Number(mTotal || 0),
           status: "confirmed",
           notifyCustomer: mNotify,
@@ -434,10 +599,7 @@ export function AdminDashboard() {
       });
       if (res.ok) {
         setShowManualModal(false);
-        setMName("");
-        setMEmail("");
-        setMPhone("");
-        setMAddress("");
+        setTab("orders");
         void loadOrders();
       }
     } finally {
@@ -445,9 +607,54 @@ export function AdminDashboard() {
     }
   };
 
+  const handlePrintAdminInvoice = (ord: OrderRecord) => {
+    const w = window.open("", "_blank", "width=760,height=840");
+    if (!w) return;
+    w.document.write(`
+      <html><head><title>Packing Slip / Invoice ${ord.order_ref}</title>
+      <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:36px;color:#0f172a;max-width:680px;margin:0 auto;}
+      .hdr{border-bottom:2px solid #0b1f3a;padding-bottom:14px;margin-bottom:20px;}
+      table{width:100%;border-collapse:collapse;margin:16px 0;}td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:13px;}
+      </style></head><body>
+      <div class="hdr"><h1 style="margin:0;font-size:20px;">${SITE_CONFIG.legalName.toUpperCase()} — COMMERCIAL PACKING SLIP</h1>
+      <p style="margin:4px 0 0;font-size:12px;color:#475569;">Ref: ${ord.order_ref} • HS/HTS 9506.91.0030 (General Wellness Equipment)</p></div>
+      <table>
+        <tr><td><strong>Customer</strong></td><td>${editCustomerName || ord.customer_name} (${ord.customer_email})</td></tr>
+        <tr><td><strong>Phone</strong></td><td>${editCustomerPhone || ord.customer_phone || "—"}</td></tr>
+        <tr><td><strong>Shipping Address</strong></td><td>${editStateOrCountry || ord.state_or_country} • ${editAddress || ord.address}</td></tr>
+        <tr><td><strong>Equipment</strong></td><td>${editProductName || ord.product_name} (${editFinish || ord.finish})</td></tr>
+        ${editCustomerNotes ? `<tr><td><strong>Notes / Accessories</strong></td><td>${editCustomerNotes}</td></tr>` : ""}
+        <tr><td><strong>Shipping Method</strong></td><td>${editShippingMethod}</td></tr>
+        ${editTracking ? `<tr><td><strong>Tracking</strong></td><td>${editTracking}</td></tr>` : ""}
+        <tr><td><strong>Total (${SITE_CONFIG.currency})</strong></td><td><strong>$${editTotalUsd} ${SITE_CONFIG.currency}</strong></td></tr>
+      </table>
+      <p style="font-size:11px;color:#64748b;margin-top:24px;">${SITE_CONFIG.legalName} • ${SITE_CONFIG.address.full} • ${SITE_CONFIG.phoneDisplay}</p>
+      <script>window.print();</script></body></html>
+    `);
+    w.document.close();
+  };
+
+  const handleCopyAddress = async () => {
+    const text = [
+      editCustomerName,
+      editAddress,
+      editStateOrCountry,
+      editCustomerPhone ? `Tel: ${editCustomerPhone}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setToast("Адресу скопійовано в буфер!");
+    } catch {
+      setToast("Не вдалося скопіювати адресу.");
+    }
+  };
+
   const handleExportCsv = () => {
     const header = [
       "Order Ref",
+      "Mode",
       "Created At",
       "Status",
       "Customer Name",
@@ -456,16 +663,18 @@ export function AdminDashboard() {
       "Product",
       "Finish",
       "Shipping",
-      "Total USD",
+      `Total ${SITE_CONFIG.currency}`,
       "State/Country",
       "Address",
       "Tracking",
+      "Customer Notes",
       "Admin Notes",
     ];
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = orders.map((o) =>
       [
         o.order_ref,
+        o.mode,
         o.created_at,
         o.status,
         o.customer_name,
@@ -478,6 +687,7 @@ export function AdminDashboard() {
         o.state_or_country,
         o.address,
         o.tracking_number,
+        o.customer_notes || "",
         o.admin_notes || "",
       ]
         .map(esc)
@@ -564,6 +774,8 @@ export function AdminDashboard() {
     );
   }
 
+  const customerWaUrl = getWhatsAppUrl(editCustomerPhone);
+
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
       {/* Top Admin Header */}
@@ -572,15 +784,29 @@ export function AdminDashboard() {
           <div>
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
               <ShieldCheck className="h-4 w-4" />
-              <span>Evminov Spine Med Operations CRM</span>
+              <span>
+                Evminov Operations CRM ({IS_CANADA ? "Canada CAD" : "USA USD"})
+              </span>
             </div>
             <h1 className="mt-1 font-display text-2xl font-black">
-              Адмін-кабінет замовлень та клієнтів
+              Адмін-кабінет замовлень, лідів і гарантій
             </h1>
           </div>
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <Link
+              href="/portal/"
+              className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-bold text-slate-200 transition hover:bg-white/15"
+            >
+              Портал клієнта
+            </Link>
+            <Link
+              href="/"
+              className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-bold text-slate-200 transition hover:bg-white/15"
+            >
+              На сайт
+            </Link>
             <span className="rounded-xl bg-white/10 px-3 py-2 font-semibold text-slate-200">
-              {user.name || user.email} ({user.email})
+              {user.name || user.email}
             </span>
             <button
               type="button"
@@ -595,22 +821,31 @@ export function AdminDashboard() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-6">
-        {/* KPI Strip */}
+        {/* KPI Strip (Strict Real Purchase Orders Only) */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold uppercase text-slate-500">Усього заявок</p>
+            <p className="text-xs font-bold uppercase text-slate-500">Замовлень (покупки)</p>
             <p className="mt-1 text-3xl font-black text-slate-950">{kpis.totalCount}</p>
           </div>
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/50 p-5 shadow-sm">
-            <p className="text-xs font-bold uppercase text-sky-800">Нові / в обробці</p>
-            <p className="mt-1 text-3xl font-black text-sky-950">{kpis.newCount}</p>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 shadow-sm">
+            <p className="text-xs font-bold uppercase text-amber-900">Нові / Чекають відповіді</p>
+            <p className="mt-1 text-3xl font-black text-amber-950">
+              {kpis.newCount}{" "}
+              {needsReplyCount > 0 && (
+                <span className="text-sm font-extrabold text-amber-700">
+                  ({needsReplyCount} у чаті)
+                </span>
+              )}
+            </p>
           </div>
           <div className="rounded-2xl border border-teal-200 bg-teal-50/50 p-5 shadow-sm">
             <p className="text-xs font-bold uppercase text-teal-800">Відправлено / Доставлено</p>
             <p className="mt-1 text-3xl font-black text-teal-950">{kpis.shippedCount}</p>
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-sm">
-            <p className="text-xs font-bold uppercase text-emerald-800">Активна виручка</p>
+            <p className="text-xs font-bold uppercase text-emerald-800">
+              Активна виручка ({SITE_CONFIG.currency})
+            </p>
             <p className="mt-1 text-3xl font-black text-emerald-950">
               ${kpis.activeRevenue.toLocaleString("en-US")}
             </p>
@@ -619,7 +854,7 @@ export function AdminDashboard() {
 
         {/* Navigation Tabs & Action Buttons */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
+          <div className="inline-flex flex-wrap rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
             <button
               type="button"
               onClick={() => {
@@ -648,7 +883,22 @@ export function AdminDashboard() {
               }`}
             >
               <Mail className="h-4 w-4" />
-              <span>Запити на план ({planLeads.length})</span>
+              <span>Ліди та B2B ({planLeads.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTab("warranties");
+                setSelectedOrder(null);
+              }}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition ${
+                tab === "warranties"
+                  ? "bg-emerald-700 text-white"
+                  : "text-slate-600 hover:text-slate-950"
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4" />
+              <span>Гарантії ({warrantyRegs.length})</span>
             </button>
             <button
               type="button"
@@ -660,20 +910,20 @@ export function AdminDashboard() {
               }`}
             >
               <Users className="h-4 w-4" />
-              <span>Користувачі ({users.length})</span>
+              <span>Клієнти ({users.length})</span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setShowManualModal(true)}
+              onClick={() => openManualModalFromPrefill()}
               className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-teal-800"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Нове замовлення (Телефон/WhatsApp)</span>
+              <span>Нове замовлення (WhatsApp/Тел.)</span>
             </button>
-            {tab === "orders" && orders.length > 0 && (
+            {tab !== "users" && orders.length > 0 && (
               <button
                 type="button"
                 onClick={handleExportCsv}
@@ -685,9 +935,7 @@ export function AdminDashboard() {
             )}
             <button
               type="button"
-              onClick={() =>
-                tab === "orders" || tab === "leads" ? void loadOrders() : void loadUsers()
-              }
+              onClick={() => (tab === "users" ? void loadUsers() : void loadOrders())}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />
@@ -696,11 +944,73 @@ export function AdminDashboard() {
           </div>
         </div>
 
-        {/* ORDERS & CALCULATOR PLAN LEADS TABS */}
-        {(tab === "orders" || tab === "leads") && (
+        {/* ORDERS, LEADS & WARRANTIES TABS */}
+        {tab !== "users" && (
           <div className="mt-5 grid gap-6 lg:grid-cols-12">
             <div className={selectedOrder ? "lg:col-span-7" : "lg:col-span-12"}>
-              {/* Filters */}
+              {/* Quick Sub-filters */}
+              {tab === "orders" && (
+                <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
+                  {(
+                    [
+                      { id: "all", label: `Усі (${realOrders.length})` },
+                      { id: "new", label: `Нові (${kpis.newCount})` },
+                      {
+                        id: "needs_reply",
+                        label: `💬 Чекають відповіді (${needsReplyCount})`,
+                      },
+                      { id: "paid", label: "Оплачені / В роботі" },
+                      { id: "shipped", label: "Відправлені / Доставлені" },
+                    ] as const
+                  ).map((chip) => (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      onClick={() => setOrderChip(chip.id)}
+                      className={`rounded-full px-3 py-1 font-bold transition ${
+                        orderChip === chip.id
+                          ? "bg-slate-950 text-white"
+                          : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {tab === "leads" && (
+                <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
+                  {(
+                    [
+                      { id: "all", label: `Усі ліди (${planLeads.length})` },
+                      {
+                        id: "b2b",
+                        label: `🏢 B2B Клініки (${planLeads.filter(isB2bLead).length})`,
+                      },
+                      {
+                        id: "calculator",
+                        label: `📐 Калькулятор / LMN (${planLeads.filter((l) => !isB2bLead(l)).length})`,
+                      },
+                    ] as const
+                  ).map((chip) => (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      onClick={() => setLeadSubFilter(chip.id)}
+                      className={`rounded-full px-3 py-1 font-bold transition ${
+                        leadSubFilter === chip.id
+                          ? "bg-teal-700 text-white"
+                          : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Search & Status Dropdown */}
               <div className="mb-4 flex flex-wrap gap-3">
                 <div className="relative min-w-[220px] flex-1">
                   <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -734,24 +1044,28 @@ export function AdminDashboard() {
                       <th className="p-3.5 font-bold">Номер / Дата</th>
                       <th className="p-3.5 font-bold">Клієнт</th>
                       <th className="p-3.5 font-bold">
-                        {tab === "leads" ? "Рекомендація / Параметри калькулятора" : "Товар / Сума"}
+                        {tab === "leads"
+                          ? "Джерело / Параметри"
+                          : tab === "warranties"
+                            ? "Модель / Регіон"
+                            : "Склад / Сума"}
                       </th>
                       <th className="p-3.5 font-bold">Статус</th>
-                      <th className="p-3.5 font-bold text-right">Дія</th>
+                      <th className="p-3.5 text-right font-bold">Дія</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {visibleOrders.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="p-8 text-center text-slate-500">
-                          {tab === "leads"
-                            ? "Запитів на план із калькулятора поки немає."
-                            : "Замовлень поки немає."}
+                          Записів за цим фільтром поки немає.
                         </td>
                       </tr>
                     ) : (
                       visibleOrders.map((ord) => {
                         const active = selectedOrder?.id === ord.id;
+                        const replyWaiting = needsOperatorReply(ord);
+                        const b2b = tab === "leads" && isB2bLead(ord);
                         return (
                           <tr
                             key={ord.id}
@@ -780,12 +1094,18 @@ export function AdminDashboard() {
                               )}
                             </td>
                             <td className="p-3.5">
+                              {b2b && (
+                                <span className="mb-1 inline-flex items-center gap-1 rounded-md bg-indigo-100 px-2 py-0.5 text-[10px] font-extrabold text-indigo-900">
+                                  <Building2 className="h-3 w-3" />
+                                  B2B Клініка
+                                </span>
+                              )}
                               <div className="font-bold text-slate-900">
                                 {ord.product_name || ord.mode}
                               </div>
-                              {ord.mode === "protocol_lead" ? (
+                              {ord.mode === "protocol_lead" || ord.mode === "warranty_registration" ? (
                                 <div className="mt-0.5 line-clamp-2 text-[11px] text-teal-800">
-                                  {ord.customer_notes || "Запит на персональний план із калькулятора"}
+                                  {ord.customer_notes || ord.state_or_country || "—"}
                                 </div>
                               ) : (
                                 <>
@@ -795,7 +1115,7 @@ export function AdminDashboard() {
                                   </div>
                                   {ord.total_usd > 0 && (
                                     <div className="mt-0.5 font-extrabold text-teal-800">
-                                      ${ord.total_usd} USD
+                                      ${ord.total_usd} {SITE_CONFIG.currency}
                                     </div>
                                   )}
                                 </>
@@ -809,6 +1129,11 @@ export function AdminDashboard() {
                               >
                                 {getStatusLabel(ord.status)}
                               </span>
+                              {replyWaiting && (
+                                <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                                  💬 Відповідь клієнта
+                                </div>
+                              )}
                               {ord.tracking_number && (
                                 <div className="mt-1 flex items-center gap-1 font-mono text-[11px] text-slate-600">
                                   <Truck className="h-3 w-3" />
@@ -817,16 +1142,38 @@ export function AdminDashboard() {
                               )}
                             </td>
                             <td className="p-3.5 text-right">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  openOrderEditor(ord);
-                                }}
-                                className="rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-teal-700"
-                              >
-                                Редагувати
-                              </button>
+                              <div className="flex justify-end gap-1.5">
+                                {tab === "leads" && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openManualModalFromPrefill({
+                                        name: ord.customer_name,
+                                        email: ord.customer_email,
+                                        phone: ord.customer_phone,
+                                        state: ord.state_or_country,
+                                        address: ord.address,
+                                        productSlug: ord.product_slug,
+                                        notes: `Конвертовано з ліда ${ord.order_ref}`,
+                                      });
+                                    }}
+                                    className="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700"
+                                  >
+                                    + У замовлення
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    openOrderEditor(ord);
+                                  }}
+                                  className="rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-teal-700"
+                                >
+                                  Редагувати
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -837,23 +1184,24 @@ export function AdminDashboard() {
               </div>
             </div>
 
-            {/* Order Detail, Editable Address, Quick Templates & Event History Panel */}
+            {/* Sticky Scrollable Right-Hand Order Editor */}
             {selectedOrder && (
               <div className="lg:col-span-5">
                 <form
                   onSubmit={handleSaveOrder}
-                  className="sticky top-6 space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md"
+                  className="sticky top-4 max-h-[calc(100vh-2rem)] space-y-4 overflow-y-auto rounded-3xl border border-slate-200 bg-white p-5 shadow-md sm:p-6"
                 >
+                  {/* Editor Header & Quick Utility Strip */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-mono text-xs font-extrabold text-teal-700">
-                        {selectedOrder.order_ref}
+                        {selectedOrder.order_ref} • {selectedOrder.mode}
                       </p>
                       <h2 className="mt-0.5 font-display text-lg font-black text-slate-950">
                         {selectedOrder.product_name || selectedOrder.mode}
                       </h2>
                       <p className="text-xs text-slate-500">
-                        {selectedOrder.customer_email} • HSA/FSA:{" "}
+                        {selectedOrder.customer_email} • Benefits Doc:{" "}
                         {selectedOrder.include_hsa_doc ? "Так" : "Ні"}
                       </p>
                     </div>
@@ -866,7 +1214,81 @@ export function AdminDashboard() {
                     </button>
                   </div>
 
-                  {/* Editable Customer Contact & Shipping */}
+                  {/* Quick Actions Bar */}
+                  <div className="flex flex-wrap items-center gap-1.5 border-y border-slate-100 py-2.5 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => handlePrintAdminInvoice(selectedOrder)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-800 hover:bg-slate-100"
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      <span>Інвойс</span>
+                    </button>
+                    {customerWaUrl && (
+                      <a
+                        href={customerWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-emerald-900 hover:bg-emerald-100"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>WhatsApp</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyAddress()}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Копіювати адресу</span>
+                    </button>
+                    {selectedOrder.mode === "protocol_lead" && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openManualModalFromPrefill({
+                            name: selectedOrder.customer_name,
+                            email: selectedOrder.customer_email,
+                            phone: selectedOrder.customer_phone,
+                            state: selectedOrder.state_or_country,
+                            address: selectedOrder.address,
+                            productSlug: selectedOrder.product_slug,
+                            notes: `Конвертовано з ліда ${selectedOrder.order_ref}`,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-white hover:bg-emerald-700"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        <span>У замовлення</span>
+                      </button>
+                    )}
+                    <div className="ml-auto">
+                      {confirmDeleteId === selectedOrder.id ? (
+                        <button
+                          type="button"
+                          disabled={deletingOrder}
+                          onClick={() => void handleDeleteOrder(selectedOrder.id)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1.5 text-white hover:bg-rose-700 disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>{deletingOrder ? "..." : "Підтвердити?"}</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(selectedOrder.id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-rose-700 hover:bg-rose-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Видалити</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Customer Contact & Shipping */}
                   <div className="grid gap-2.5 rounded-2xl bg-slate-50 p-3.5 text-xs sm:grid-cols-2">
                     <div>
                       <label className="block text-[11px] font-bold text-slate-500">
@@ -893,7 +1315,7 @@ export function AdminDashboard() {
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-slate-500">
-                        Штат / Країна
+                        Штат / Провінція / Країна
                       </label>
                       <input
                         type="text"
@@ -904,7 +1326,7 @@ export function AdminDashboard() {
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-slate-500">
-                        Сума ($ USD)
+                        Сума ($ {SITE_CONFIG.currency})
                       </label>
                       <input
                         type="number"
@@ -926,15 +1348,159 @@ export function AdminDashboard() {
                         className="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900"
                       />
                     </div>
-                    {selectedOrder.customer_notes && (
-                      <p className="text-[11px] text-slate-500 sm:col-span-2">
-                        <strong>Примітка форми:</strong> {selectedOrder.customer_notes}
-                      </p>
-                    )}
+                  </div>
+
+                  {/* Full Order Composition Editor */}
+                  <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                        Склад замовлення
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleRecalcSelectedOrder}
+                        className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 hover:bg-teal-100"
+                      >
+                        <Calculator className="h-3 w-3" />
+                        <span>Перерахувати за прайсом</span>
+                      </button>
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500">
+                          Модель
+                        </label>
+                        <select
+                          value={editProductSlug}
+                          onChange={(e) => setEditProductSlug(e.target.value)}
+                          className="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs"
+                        >
+                          {PRODUCTS.map((p) => (
+                            <option key={p.slug} value={p.slug}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500">
+                          Ширина дошки
+                        </label>
+                        <select
+                          value={editWidth}
+                          onChange={(e) =>
+                            setEditWidth(e.target.value as "standard" | "wide")
+                          }
+                          className="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs"
+                        >
+                          <option value="standard">Standard 26 cm (до 220 lbs)</option>
+                          <option value="wide">Reinforced Wide 30 cm (до 330 lbs)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500">
+                          Колір / Порода
+                        </label>
+                        <select
+                          value={
+                            FINISH_PRESETS.includes(editFinish) ? editFinish : "__custom"
+                          }
+                          onChange={(e) => {
+                            if (e.target.value !== "__custom") {
+                              setEditFinish(e.target.value);
+                            }
+                          }}
+                          className="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs"
+                        >
+                          {FINISH_PRESETS.map((f) => (
+                            <option key={f} value={f}>
+                              {f}
+                            </option>
+                          ))}
+                          {!FINISH_PRESETS.includes(editFinish) && (
+                            <option value="__custom">{editFinish}</option>
+                          )}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-500">
+                          Спосіб доставки
+                        </label>
+                        <select
+                          value={editShippingMethod}
+                          onChange={(e) =>
+                            setEditShippingMethod(e.target.value as "express" | "direct")
+                          }
+                          className="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs"
+                        >
+                          <option value="express">
+                            {IS_CANADA ? "Canada Express Air" : "California Express"}
+                          </option>
+                          <option value="direct">Direct Workshop (~2 тижні)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500">
+                        Офіційні аксесуари
+                      </label>
+                      <div className="mt-1 grid gap-1.5 sm:grid-cols-2">
+                        {OFFICIAL_ACCESSORIES.map((acc) => {
+                          const checked = editAccessories.includes(acc.id);
+                          return (
+                            <label
+                              key={acc.id}
+                              className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1 text-[11px]"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() =>
+                                  setEditAccessories((prev) =>
+                                    checked
+                                      ? prev.filter((id) => id !== acc.id)
+                                      : [...prev, acc.id]
+                                  )
+                                }
+                                className="h-3.5 w-3.5 accent-teal-700"
+                              />
+                              <span className="truncate font-semibold text-slate-800">
+                                {acc.name.uk} (${acc.priceUsd})
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500">
+                        Назва в чеку клієнта
+                      </label>
+                      <input
+                        type="text"
+                        value={editProductName}
+                        onChange={(e) => setEditProductName(e.target.value)}
+                        className="mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-900"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-500">
+                        Примітка / Деталі для клієнта
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={editCustomerNotes}
+                        onChange={(e) => setEditCustomerNotes(e.target.value)}
+                        className="mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700"
+                      />
+                    </div>
                   </div>
 
                   {/* Status & Tracking */}
-                  <div className="space-y-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-bold text-slate-700">
                         Статус замовлення
@@ -951,10 +1517,9 @@ export function AdminDashboard() {
                         ))}
                       </select>
                     </div>
-
                     <div>
                       <label className="block text-xs font-bold text-slate-700">
-                        Трекінг-номер (UPS / FedEx / USPS)
+                        Трекінг (UPS / FedEx / CA Post / Meest)
                       </label>
                       <input
                         type="text"
@@ -964,99 +1529,45 @@ export function AdminDashboard() {
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs text-slate-900"
                       />
                     </div>
-
-                    {/* Customer Message + Quick Templates */}
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <label className="block text-xs font-bold text-teal-800">
-                          Повідомлення клієнту (у лист + Портал)
-                        </label>
-                        <span className="text-[10px] font-semibold text-slate-500">
-                          {editCustomerMessage.length.toLocaleString()} / 20 000 символів
-                        </span>
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {QUICK_TEMPLATES.map((tpl) => (
-                          <button
-                            key={tpl.label}
-                            type="button"
-                            onClick={() => setEditCustomerMessage(tpl.text)}
-                            className="rounded-lg border border-teal-200 bg-teal-50 px-2 py-1 text-[11px] font-bold text-teal-900 hover:bg-teal-100"
-                          >
-                            + {tpl.label}
-                          </button>
-                        ))}
-                      </div>
-                      <textarea
-                        rows={7}
-                        value={editCustomerMessage}
-                        onChange={(e) => setEditCustomerMessage(e.target.value)}
-                        placeholder="Текст повідомлення, який клієнт побачить у листі (в тому ж треді) та в Порталі — повний текст без обрізання..."
-                        className="mt-1.5 min-h-[140px] w-full resize-y rounded-xl border border-teal-300 bg-teal-50/30 px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-teal-600 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700">
-                        Внутрішні нотатки адміна (клієнт не бачить)
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={editNotes}
-                        onChange={(e) => setEditNotes(e.target.value)}
-                        placeholder="Оплата підтверджена, відправлено..."
-                        className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900"
-                      />
-                    </div>
-
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-teal-200 bg-teal-50/60 p-3 text-xs font-semibold text-teal-950">
-                      <input
-                        type="checkbox"
-                        checked={notifyCustomer}
-                        onChange={(e) => setNotifyCustomer(e.target.checked)}
-                        className="h-4 w-4 accent-teal-700"
-                      />
-                      <Mail className="h-4 w-4 shrink-0 text-teal-700" />
-                      <span>Надіслати клієнту email у тред замовлення (Resend)</span>
-                    </label>
-
-                    {toast && (
-                      <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-900">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>{toast}</span>
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={savingOrder}
-                      className="w-full rounded-2xl bg-slate-950 py-3 text-sm font-black text-white shadow transition hover:bg-teal-700 disabled:opacity-50"
-                    >
-                      {savingOrder ? "Збереження..." : "Зберегти зміни"}
-                    </button>
                   </div>
 
-                  {/* Full Order Event & Message History + Inline Quick Reply */}
-                  <div className="border-t border-slate-200 pt-4">
-                    <h3 className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                      <MessageSquare className="h-3.5 w-3.5 text-teal-700" />
-                      <span>
-                        Історія подій та переписки ({(selectedOrder.events || []).length})
+                  {/* Admin Internal Notes */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Внутрішні нотатки адміна (клієнт не бачить)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={editNotes}
+                      onChange={(e) => setEditNotes(e.target.value)}
+                      placeholder="Собівартість, перевірка оплати, коментар складу..."
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900"
+                    />
+                  </div>
+
+                  {/* Single Unified Customer Chat & Message Composer */}
+                  <div className="rounded-2xl border border-teal-200 bg-teal-50/30 p-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-900">
+                        <MessageSquare className="h-3.5 w-3.5 text-teal-700" />
+                        <span>
+                          Переписка з клієнтом ({(selectedOrder.events || []).length})
+                        </span>
+                      </h3>
+                      <span className="text-[10px] font-semibold text-slate-500">
+                        {editCustomerMessage.length.toLocaleString()} / 20 000
                       </span>
-                    </h3>
-                    {(selectedOrder.events || []).length === 0 ? (
-                      <p className="mt-2 text-[11px] text-slate-400">
-                        Повідомлень поки немає — напишіть клієнту нижче.
-                      </p>
-                    ) : (
-                      <div className="mt-2.5 max-h-56 space-y-2 overflow-y-auto pr-1">
+                    </div>
+
+                    {(selectedOrder.events || []).length > 0 && (
+                      <div className="mt-2.5 max-h-44 space-y-2 overflow-y-auto pr-1">
                         {(selectedOrder.events || []).map((ev) => (
                           <div
                             key={ev.id}
                             className={`rounded-xl px-3 py-2 text-[11px] ${
                               ev.author_role === "customer"
                                 ? "border border-amber-200 bg-amber-50 text-amber-950"
-                                : "border border-slate-200 bg-slate-50 text-slate-800"
+                                : "border border-slate-200 bg-white text-slate-800"
                             }`}
                           >
                             <div className="flex justify-between gap-2 text-[10px] text-slate-500">
@@ -1071,32 +1582,71 @@ export function AdminDashboard() {
                       </div>
                     )}
 
-                    {/* Inline Reply to Customer */}
-                    <div className="mt-3 flex items-end gap-2">
-                      <textarea
-                        rows={2}
-                        value={quickReplyText}
-                        onChange={(e) => setQuickReplyText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                            e.preventDefault();
-                            void handleQuickReply();
-                          }
-                        }}
-                        placeholder="Відповісти клієнту (у Портал + Gmail-тред)... Ctrl/Cmd+Enter для відправки"
-                        className="flex-1 resize-y rounded-xl border border-teal-300 bg-white px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-teal-600 focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        disabled={sendingQuickReply || !quickReplyText.trim()}
-                        onClick={() => void handleQuickReply()}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-extrabold text-white transition hover:bg-teal-800 disabled:opacity-50"
-                      >
-                        <Send className="h-3.5 w-3.5" />
-                        <span>{sendingQuickReply ? "..." : "Відповісти"}</span>
-                      </button>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {QUICK_TEMPLATES.map((tpl) => (
+                        <button
+                          key={tpl.label}
+                          type="button"
+                          onClick={() => setEditCustomerMessage(tpl.text)}
+                          className="rounded-lg border border-teal-200 bg-white px-2 py-1 text-[10px] font-bold text-teal-900 hover:bg-teal-100"
+                        >
+                          + {tpl.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <textarea
+                      rows={4}
+                      value={editCustomerMessage}
+                      onChange={(e) => setEditCustomerMessage(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                          e.preventDefault();
+                          void handleSendQuickMessage();
+                        }
+                      }}
+                      placeholder="Єдине поле відповіді: текст піде в Портал клієнта та Email-тред (Cmd/Ctrl+Enter)..."
+                      className="mt-2 w-full resize-y rounded-xl border border-teal-300 bg-white px-3 py-2 text-xs leading-relaxed text-slate-900 focus:border-teal-600 focus:outline-none"
+                    />
+
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <label className="flex cursor-pointer items-center gap-2 text-[11px] font-semibold text-teal-950">
+                        <input
+                          type="checkbox"
+                          checked={notifyCustomer}
+                          onChange={(e) => setNotifyCustomer(e.target.checked)}
+                          className="h-3.5 w-3.5 accent-teal-700"
+                        />
+                        <span>Дублювати на Email (Resend)</span>
+                      </label>
+                      {editCustomerMessage.trim() && (
+                        <button
+                          type="button"
+                          disabled={savingOrder}
+                          onClick={() => void handleSendQuickMessage()}
+                          className="inline-flex items-center gap-1 rounded-xl bg-teal-700 px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-teal-800 disabled:opacity-50"
+                        >
+                          <Send className="h-3 w-3" />
+                          <span>Надіслати зараз</span>
+                        </button>
+                      )}
                     </div>
                   </div>
+
+                  {toast && (
+                    <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-900">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                      <span>{toast}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={savingOrder}
+                    className="w-full rounded-2xl bg-slate-950 py-3 text-sm font-black text-white shadow transition hover:bg-teal-700 disabled:opacity-50"
+                  >
+                    {savingOrder ? "Збереження..." : "Зберегти всі зміни"}
+                  </button>
                 </form>
               </div>
             )}
@@ -1125,11 +1675,11 @@ export function AdminDashboard() {
                   <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase text-slate-500">
                     <tr>
                       <th className="p-3.5 font-bold">Користувач</th>
-                      <th className="p-3.5 font-bold">Спосіб входу</th>
+                      <th className="p-3.5 font-bold">Вхід</th>
                       <th className="p-3.5 font-bold">Замовлення</th>
                       <th className="p-3.5 font-bold">Реєстрація / Вхід</th>
                       <th className="p-3.5 font-bold">Роль</th>
-                      <th className="p-3.5 font-bold text-right">Дії</th>
+                      <th className="p-3.5 text-right font-bold">Дії</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -1175,7 +1725,7 @@ export function AdminDashboard() {
                             </div>
                             {u.total_spent_usd > 0 && (
                               <div className="text-[11px] font-bold text-teal-700">
-                                ${u.total_spent_usd} USD
+                                ${u.total_spent_usd} {SITE_CONFIG.currency}
                               </div>
                             )}
                           </td>
@@ -1197,7 +1747,29 @@ export function AdminDashboard() {
                             </span>
                           </td>
                           <td className="p-3.5 text-right">
-                            <div className="flex justify-end gap-2">
+                            <div className="flex justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openManualModalFromPrefill({
+                                    name: u.name,
+                                    email: u.email,
+                                    phone: u.phone,
+                                    state: u.shipping_state,
+                                    address: [
+                                      u.shipping_address,
+                                      u.shipping_city,
+                                      u.shipping_zip,
+                                    ]
+                                      .filter(Boolean)
+                                      .join(", "),
+                                  });
+                                }}
+                                className="rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+                              >
+                                + Замовлення
+                              </button>
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -1208,7 +1780,7 @@ export function AdminDashboard() {
                                 }}
                                 className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
                               >
-                                Замовлення
+                                Пошук
                               </button>
                               {u.id !== user.id && (
                                 <button
@@ -1219,7 +1791,7 @@ export function AdminDashboard() {
                                   }}
                                   className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-700"
                                 >
-                                  {u.role === "admin" ? "Зняти admin" : "Зробити admin"}
+                                  {u.role === "admin" ? "Зняти admin" : "Admin"}
                                 </button>
                               )}
                             </div>
@@ -1283,22 +1855,45 @@ export function AdminDashboard() {
                     <p>
                       <strong>Замовлень / LTV:</strong> {selectedUser.order_count} шт. •{" "}
                       <strong className="text-teal-800">
-                        ${selectedUser.total_spent_usd} USD
+                        ${selectedUser.total_spent_usd} {SITE_CONFIG.currency}
                       </strong>
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOrderSearch(selectedUser.email);
-                      setStatusFilter("");
-                      setTab("orders");
-                    }}
-                    className="mt-4 w-full rounded-xl bg-slate-950 py-2.5 text-xs font-extrabold text-white hover:bg-teal-700"
-                  >
-                    Переглянути замовлення клієнта
-                  </button>
+                  <div className="mt-4 grid gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openManualModalFromPrefill({
+                          name: selectedUser.name,
+                          email: selectedUser.email,
+                          phone: selectedUser.phone,
+                          state: selectedUser.shipping_state,
+                          address: [
+                            selectedUser.shipping_address,
+                            selectedUser.shipping_city,
+                            selectedUser.shipping_zip,
+                          ]
+                            .filter(Boolean)
+                            .join(", "),
+                        })
+                      }
+                      className="w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700"
+                    >
+                      + Створити замовлення для клієнта
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOrderSearch(selectedUser.email);
+                        setStatusFilter("");
+                        setTab("orders");
+                      }}
+                      className="w-full rounded-xl bg-slate-950 py-2.5 text-xs font-extrabold text-white hover:bg-teal-700"
+                    >
+                      Переглянути замовлення клієнта
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -1306,16 +1901,16 @@ export function AdminDashboard() {
         )}
       </div>
 
-      {/* MANUAL PHONE / WHATSAPP ORDER MODAL */}
+      {/* MANUAL / CONVERTED ORDER MODAL */}
       {showManualModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4">
           <form
             onSubmit={handleCreateManualOrder}
-            className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl"
+            className="my-auto w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-black text-slate-950">
-                Нове замовлення (Телефон / WhatsApp)
+                Нове замовлення ({SITE_CONFIG.currency})
               </h2>
               <button
                 type="button"
@@ -1361,14 +1956,11 @@ export function AdminDashboard() {
                 <select
                   value={mProduct}
                   onChange={(e) => {
-                    const slug = e.target.value;
-                    setMProduct(slug);
-                    const p = PRODUCTS.find((item) => item.slug === slug);
-                    if (p) {
-                      setMTotal(
-                        String(mShipping === "express" ? p.expressPriceUsd : p.directPriceUsd)
-                      );
-                    }
+                    const nextSlug = e.target.value;
+                    setMProduct(nextSlug);
+                    setMTotal(
+                      String(computeBundlePricing(nextSlug, mWidth, mShipping, mAccessories).total)
+                    );
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
                 >
@@ -1380,45 +1972,104 @@ export function AdminDashboard() {
                 </select>
               </div>
               <div>
+                <label className="block font-bold text-slate-700">Ширина дошки</label>
+                <select
+                  value={mWidth}
+                  onChange={(e) => {
+                    const nextW = e.target.value as "standard" | "wide";
+                    setMWidth(nextW);
+                    setMTotal(
+                      String(computeBundlePricing(mProduct, nextW, mShipping, mAccessories).total)
+                    );
+                  }}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
+                >
+                  <option value="standard">Standard 26 cm</option>
+                  <option value="wide">Reinforced Wide 30 cm</option>
+                </select>
+              </div>
+              <div>
                 <label className="block font-bold text-slate-700">Доставка</label>
                 <select
                   value={mShipping}
                   onChange={(e) => {
                     const nextShip = e.target.value as "express" | "direct";
                     setMShipping(nextShip);
-                    const p = PRODUCTS.find((item) => item.slug === mProduct);
-                    if (p) {
-                      setMTotal(
-                        String(nextShip === "express" ? p.expressPriceUsd : p.directPriceUsd)
-                      );
-                    }
+                    setMTotal(
+                      String(computeBundlePricing(mProduct, mWidth, nextShip, mAccessories).total)
+                    );
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
                 >
-                  <option value="express">CA Express</option>
+                  <option value="express">
+                    {IS_CANADA ? "Canada Express Air" : "California Express"}
+                  </option>
                   <option value="direct">Direct Workshop</option>
                 </select>
               </div>
               <div>
-                <label className="block font-bold text-slate-700">Сума ($ USD)</label>
+                <label className="block font-bold text-slate-700">Колір / Дерево</label>
+                <select
+                  value={mFinish}
+                  onChange={(e) => setMFinish(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
+                >
+                  {FINISH_PRESETS.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block font-bold text-slate-700">
+                  Сума ($ {SITE_CONFIG.currency})
+                </label>
                 <input
                   type="number"
                   value={mTotal}
                   onChange={(e) => setMTotal(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-bold"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-bold text-teal-800"
                 />
               </div>
-              <div>
-                <label className="block font-bold text-slate-700">Колір / Дерево</label>
-                <input
-                  type="text"
-                  value={mFinish}
-                  onChange={(e) => setMFinish(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"
-                />
+
+              <div className="sm:col-span-2">
+                <label className="block font-bold text-slate-700">Офіційні аксесуари</label>
+                <div className="mt-1 grid gap-1.5 sm:grid-cols-2">
+                  {OFFICIAL_ACCESSORIES.map((acc) => {
+                    const checked = mAccessories.includes(acc.id);
+                    return (
+                      <label
+                        key={acc.id}
+                        className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-1.5"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            const nextAcc = checked
+                              ? mAccessories.filter((id) => id !== acc.id)
+                              : [...mAccessories, acc.id];
+                            setMAccessories(nextAcc);
+                            setMTotal(
+                              String(
+                                computeBundlePricing(mProduct, mWidth, mShipping, nextAcc).total
+                              )
+                            );
+                          }}
+                          className="h-4 w-4 accent-teal-700"
+                        />
+                        <span className="font-semibold text-slate-800">
+                          {acc.name.uk} (${acc.priceUsd})
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
               </div>
+
               <div>
-                <label className="block font-bold text-slate-700">Штат / Країна</label>
+                <label className="block font-bold text-slate-700">Штат / Провінція / Країна</label>
                 <input
                   type="text"
                   value={mState}
@@ -1426,12 +2077,21 @@ export function AdminDashboard() {
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"
                 />
               </div>
-              <div className="sm:col-span-2">
+              <div>
                 <label className="block font-bold text-slate-700">Адреса доставки</label>
                 <input
                   type="text"
                   value={mAddress}
                   onChange={(e) => setMAddress(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block font-bold text-slate-700">Примітка замовлення</label>
+                <input
+                  type="text"
+                  value={mNotes}
+                  onChange={(e) => setMNotes(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2"
                 />
               </div>

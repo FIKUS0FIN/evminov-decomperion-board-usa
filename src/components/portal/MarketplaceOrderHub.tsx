@@ -6,14 +6,17 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Link2,
   Lock,
   MapPin,
   MessageSquare,
   Package,
   Printer,
+  RefreshCw,
   Save,
   Send,
   ShieldCheck,
+  Sparkles,
   Truck,
   User,
   XCircle,
@@ -21,6 +24,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthUser, OrderEvent, OrderRecord } from "@/components/auth/useAuth";
+import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 
@@ -35,8 +39,19 @@ const TIMELINE_STEPS = [
 ] as const;
 
 interface HubCopy {
-  ordersTab: string;
-  accountTab: string;
+  ordersHeading: string;
+  ordersSub: string;
+  refreshBtn: string;
+  linkOrderBtn: string;
+  linkOrderTitle: string;
+  linkOrderDesc: string;
+  linkRefPlaceholder: string;
+  linkVerifyPlaceholder: string;
+  linkSubmitBtn: string;
+  linkingBtn: string;
+  linkSuccessMsg: string;
+  operatorRepliedBadge: string;
+  lmnBuilderBtn: string;
   timelineHeading: string;
   historyHeading: string;
   noEventsYet: string;
@@ -74,31 +89,42 @@ interface HubCopy {
 
 const HUB_COPY: Record<Locale, HubCopy> = {
   en: {
-    ordersTab: "My Orders & Timeline",
-    accountTab: "My Profile & Address",
+    ordersHeading: "My Orders & Live Fulfillment Timeline",
+    ordersSub: "Track real-time status, message our specialist directly, or print your itemized wellness receipt.",
+    refreshBtn: "Refresh",
+    linkOrderBtn: "Link EV-... Order",
+    linkOrderTitle: "Link an Order Placed by Phone, WhatsApp, or Another Email",
+    linkOrderDesc: "Enter your EV-... reference and the email or last 4 phone digits on that order.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "Order email or last 4 phone digits",
+    linkSubmitBtn: "Verify & Link Order",
+    linkingBtn: "Linking...",
+    linkSuccessMsg: "Order linked to your portal!",
+    operatorRepliedBadge: "New Reply from Specialist",
+    lmnBuilderBtn: IS_CANADA ? "Benefits / CRA Guide" : "LMN Tax Builder",
     timelineHeading: "Live Order Progress",
-    historyHeading: "Updates & Operator Messages",
+    historyHeading: "Updates & Operator Chat",
     noEventsYet: "Order received — our Evminov Spine Med specialist will update you shortly.",
-    replyPlaceholder: "Write a message to your Evminov Spine Med operator (address update, questions)...",
-    sendReply: "Send Message",
+    replyPlaceholder: "Write a message to your specialist (address check, questions)...",
+    sendReply: "Send",
     sending: "Sending...",
-    printReceipt: "Print HSA/FSA Receipt",
-    showDetails: "Details & Messages",
-    hideDetails: "Hide Details",
+    printReceipt: IS_CANADA ? "Print CAD / CRA Receipt" : "Print HSA/FSA Receipt",
+    showDetails: "Chat & Updates",
+    hideDetails: "Hide Chat",
     cancelledBanner: "This order was cancelled.",
     shippingTo: "Shipping to",
     profileTitle: "Account Profile & Saved Shipping Address",
-    profileSub: "Your saved contact info and shipping address automatically prefill future orders.",
+    profileSub: "Saved contact details and shipping address automatically prefill orders and warranty forms.",
     personalSection: "Personal Details",
     addressSection: "Saved Shipping Address",
     securitySection: "Sign-In & Password",
     fullName: "Full Name",
     phone: "Phone Number",
     language: "Preferred Language",
-    stateCountry: "State / Country",
+    stateCountry: IS_CANADA ? "Province / Territory" : "State / Country",
     city: "City",
     street: "Street Address & Apt",
-    zip: "ZIP / Postal Code",
+    zip: IS_CANADA ? "Postal Code" : "ZIP / Postal Code",
     deliveryNotes: "Delivery Instructions (optional)",
     saveProfile: "Save Account Settings",
     savingProfile: "Saving...",
@@ -119,28 +145,39 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     },
   },
   es: {
-    ordersTab: "Mis Pedidos y Progreso",
-    accountTab: "Mi Perfil y Dirección",
+    ordersHeading: "Mis Pedidos y Seguimiento en Vivo",
+    ordersSub: "Sigue el estado en tiempo real, chatea con tu especialista o imprime tu factura.",
+    refreshBtn: "Actualizar",
+    linkOrderBtn: "Vincular EV-...",
+    linkOrderTitle: "Vincular un Pedido por Teléfono, WhatsApp u Otro Correo",
+    linkOrderDesc: "Ingresa tu código EV-... y el correo o los últimos 4 dígitos del teléfono del pedido.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "Correo o últimos 4 dígitos",
+    linkSubmitBtn: "Verificar y Vincular",
+    linkingBtn: "Vinculando...",
+    linkSuccessMsg: "¡Pedido vinculado a tu cuenta!",
+    operatorRepliedBadge: "Respuesta del Especialista",
+    lmnBuilderBtn: "Guía LMN / Seguro",
     timelineHeading: "Progreso del Pedido en Vivo",
-    historyHeading: "Actualizaciones y Mensajes del Operador",
+    historyHeading: "Actualizaciones y Chat",
     noEventsYet: "Pedido recibido — nuestro especialista Evminov Spine Med le actualizará pronto.",
-    replyPlaceholder: "Escriba un mensaje al operador de Evminov Spine Med...",
+    replyPlaceholder: "Escriba un mensaje al operador (dirección, preguntas)...",
     sendReply: "Enviar",
     sending: "Enviando...",
-    printReceipt: "Recibo HSA/FSA",
-    showDetails: "Detalles y Mensajes",
+    printReceipt: IS_CANADA ? "Recibo CAD / CRA" : "Recibo HSA/FSA",
+    showDetails: "Chat y Detalles",
     hideDetails: "Ocultar",
     cancelledBanner: "Este pedido fue cancelado.",
     shippingTo: "Envío a",
     profileTitle: "Perfil y Dirección de Envío Guardada",
-    profileSub: "Sus datos y dirección se completan automáticamente en futuros pedidos.",
+    profileSub: "Sus datos y dirección se completan automáticamente en futuros pedidos y garantías.",
     personalSection: "Datos Personales",
     addressSection: "Dirección de Envío",
     securitySection: "Acceso y Contraseña",
     fullName: "Nombre Completo",
     phone: "Teléfono",
     language: "Idioma Preferido",
-    stateCountry: "Estado / País",
+    stateCountry: "Estado / Provincia",
     city: "Ciudad",
     street: "Calle y Apartamento",
     zip: "Código Postal",
@@ -164,28 +201,39 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     },
   },
   fr: {
-    ordersTab: "Mes Commandes & Suivi",
-    accountTab: "Mon Profil & Adresse",
+    ordersHeading: "Mes Commandes & Suivi en Direct",
+    ordersSub: "Suivez l'expédition, échangez avec votre spécialiste ou imprimez votre facture.",
+    refreshBtn: "Actualiser",
+    linkOrderBtn: "Lier EV-...",
+    linkOrderTitle: "Lier une Commande Passée par Téléphone, WhatsApp ou Autre Courriel",
+    linkOrderDesc: "Entrez la référence EV-... et le courriel ou les 4 derniers chiffres du téléphone.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "Courriel ou 4 derniers chiffres",
+    linkSubmitBtn: "Vérifier & Lier",
+    linkingBtn: "Liaison...",
+    linkSuccessMsg: "Commande liée à votre compte !",
+    operatorRepliedBadge: "Réponse du Spécialiste",
+    lmnBuilderBtn: IS_CANADA ? "Guide Assurance / ARC" : "Assistant LMN",
     timelineHeading: "Suivi en Direct",
-    historyHeading: "Mises à Jour & Messages Opérateur",
+    historyHeading: "Mises à Jour & Messagerie",
     noEventsYet: "Commande reçue — notre spécialiste Evminov Spine Med vous répondra rapidement.",
-    replyPlaceholder: "Écrire un message à l'opérateur Evminov Spine Med...",
+    replyPlaceholder: "Écrire un message à l'opérateur (adresse, questions)...",
     sendReply: "Envoyer",
     sending: "Envoi...",
-    printReceipt: "Facture HSA/FSA",
-    showDetails: "Détails & Messages",
+    printReceipt: IS_CANADA ? "Facture CAD / ARC" : "Facture HSA/FSA",
+    showDetails: "Chat & Détails",
     hideDetails: "Masquer",
     cancelledBanner: "Cette commande a été annulée.",
     shippingTo: "Livraison",
     profileTitle: "Profil & Adresse de Livraison",
-    profileSub: "Vos informations pré-remplissent automatiquement vos prochaines commandes.",
+    profileSub: "Vos informations pré-remplissent automatiquement vos commandes et garanties.",
     personalSection: "Informations Personnelles",
     addressSection: "Adresse de Livraison",
     securitySection: "Connexion & Mot de Passe",
     fullName: "Nom Complet",
     phone: "Téléphone",
     language: "Langue Préférée",
-    stateCountry: "État / Pays",
+    stateCountry: "Province / État",
     city: "Ville",
     street: "Adresse & Appartement",
     zip: "Code Postal",
@@ -209,28 +257,39 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     },
   },
   de: {
-    ordersTab: "Meine Bestellungen & Verlauf",
-    accountTab: "Mein Profil & Adresse",
+    ordersHeading: "Meine Bestellungen & Live-Status",
+    ordersSub: "Verfolgen Sie Ihren Versand, schreiben Sie dem Berater oder drucken Sie den Beleg.",
+    refreshBtn: "Aktualisieren",
+    linkOrderBtn: "EV-... verknüpfen",
+    linkOrderTitle: "Telefon- oder WhatsApp-Bestellung verknüpfen",
+    linkOrderDesc: "Geben Sie Ihre EV-... Referenz sowie E-Mail oder die letzten 4 Telefonziffern ein.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "E-Mail oder letzte 4 Ziffern",
+    linkSubmitBtn: "Prüfen & verknüpfen",
+    linkingBtn: "Wird verknüpft...",
+    linkSuccessMsg: "Bestellung verknüpft!",
+    operatorRepliedBadge: "Neue Berater-Antwort",
+    lmnBuilderBtn: "LMN / Steuer-Guide",
     timelineHeading: "Live-Bestellstatus",
-    historyHeading: "Updates & Nachrichten vom Berater",
+    historyHeading: "Updates & Chat",
     noEventsYet: "Bestellung eingegangen — unser Evminov Spine Med Berater meldet sich in Kürze.",
-    replyPlaceholder: "Nachricht an Ihren Evminov Spine Med Berater schreiben...",
+    replyPlaceholder: "Nachricht an Ihren Berater schreiben...",
     sendReply: "Senden",
     sending: "Wird gesendet...",
-    printReceipt: "Rechnung / Beleg",
-    showDetails: "Details & Nachrichten",
+    printReceipt: IS_CANADA ? "CAD / CRA Beleg" : "Rechnung / Beleg",
+    showDetails: "Chat & Details",
     hideDetails: "Ausblenden",
     cancelledBanner: "Diese Bestellung wurde storniert.",
     shippingTo: "Lieferadresse",
     profileTitle: "Kundenprofil & Gespeicherte Lieferadresse",
-    profileSub: "Ihre gespeicherten Daten werden bei zukünftigen Bestellungen automatisch ausgefüllt.",
+    profileSub: "Ihre Daten werden bei neuen Bestellungen & Garantien automatisch vorausgefüllt.",
     personalSection: "Persönliche Daten",
     addressSection: "Lieferadresse",
     securitySection: "Anmeldung & Passwort",
     fullName: "Vollständiger Name",
     phone: "Telefonnummer",
     language: "Bevorzugte Sprache",
-    stateCountry: "Bundesland / Land",
+    stateCountry: "Bundesland / Provinz",
     city: "Stadt",
     street: "Straße & Hausnummer",
     zip: "Postleitzahl",
@@ -254,31 +313,42 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     },
   },
   uk: {
-    ordersTab: "Мої замовлення та таймлайн",
-    accountTab: "Мій профіль та адреса",
+    ordersHeading: "Мої замовлення та живий статус",
+    ordersSub: "Слідкуйте за доставкою, пишіть оператору напряму або друкуйте чек для страховки.",
+    refreshBtn: "Оновити",
+    linkOrderBtn: "Прив'язати EV-...",
+    linkOrderTitle: "Знайти й прив'язати замовлення (WhatsApp / Телефон / інший email)",
+    linkOrderDesc: "Введіть номер замовлення EV-... та email або останні 4 цифри телефону з заявки.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "Email або останні 4 цифри телефону",
+    linkSubmitBtn: "Перевірити і прив'язати",
+    linkingBtn: "Пошук...",
+    linkSuccessMsg: "Замовлення прив'язано до вашого кабінету!",
+    operatorRepliedBadge: "Нова відповідь оператора",
+    lmnBuilderBtn: IS_CANADA ? "Гід для CRA / страховки" : "Конструктор довідки LMN",
     timelineHeading: "Етапи виконання замовлення",
-    historyHeading: "Історія оновлень та повідомлення оператора",
+    historyHeading: "Оновлення та чат з оператором",
     noEventsYet: "Замовлення отримано — оператор Evminov Spine Med скоро зв'яжеться з вами.",
-    replyPlaceholder: "Написати оператору Evminov Spine Med (уточнення адреси, запитання)...",
+    replyPlaceholder: "Написати оператору (уточнення адреси, трекінгу, комплектації)...",
     sendReply: "Надіслати",
     sending: "Надсилаємо...",
-    printReceipt: "Друк квитанції (HSA/FSA)",
-    showDetails: "Деталі та переписка",
+    printReceipt: IS_CANADA ? "Друк чеку (CAD / CRA)" : "Друк квитанції (HSA/FSA)",
+    showDetails: "Чат і деталі",
     hideDetails: "Згорнути",
     cancelledBanner: "Це замовлення скасовано.",
     shippingTo: "Доставка",
-    profileTitle: "Особистий кабінет та адреса доставки",
-    profileSub: "Збережені контактні дані й адреса автоматично підставляються при оформленні замовлень.",
+    profileTitle: "Особистий профіль та адреса доставки",
+    profileSub: "Збережені контакти й адреса автоматично підставляються у замовлення та гарантію.",
     personalSection: "Особисті дані",
     addressSection: "Збережена адреса доставки",
     securitySection: "Вхід та пароль",
     fullName: "Ім'я та прізвище",
     phone: "Номер телефону",
     language: "Мова спілкування",
-    stateCountry: "Штат / Країна",
+    stateCountry: IS_CANADA ? "Провінція / Територія" : "Штат / Країна",
     city: "Місто",
     street: "Вулиця, будинок, квартира",
-    zip: "Поштовий індекс (ZIP)",
+    zip: IS_CANADA ? "Поштовий індекс (Postal Code)" : "Поштовий індекс (ZIP)",
     deliveryNotes: "Примітка для кур'єра (необов'язково)",
     saveProfile: "Зберегти профіль",
     savingProfile: "Збереження...",
@@ -299,31 +369,42 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     },
   },
   ru: {
-    ordersTab: "Мои заказы и таймлайн",
-    accountTab: "Мой профиль и адрес",
+    ordersHeading: "Мои заказы и живой статус",
+    ordersSub: "Отслеживайте доставку, пишите оператору или печатайте чек для страховки.",
+    refreshBtn: "Обновить",
+    linkOrderBtn: "Привязать EV-...",
+    linkOrderTitle: "Найти и привязать заказ (WhatsApp / Телефон / другой email)",
+    linkOrderDesc: "Введите номер EV-... и email или последние 4 цифры телефона из заказа.",
+    linkRefPlaceholder: "EV-XXXXXXXX",
+    linkVerifyPlaceholder: "Email или последние 4 цифры телефона",
+    linkSubmitBtn: "Проверить и привязать",
+    linkingBtn: "Поиск...",
+    linkSuccessMsg: "Заказ привязан к вашему кабинету!",
+    operatorRepliedBadge: "Новый ответ оператора",
+    lmnBuilderBtn: IS_CANADA ? "Гид для CRA / страховки" : "Конструктор справки LMN",
     timelineHeading: "Этапы выполнения заказа",
-    historyHeading: "История обновлений и сообщения оператора",
+    historyHeading: "Обновления и чат с оператором",
     noEventsYet: "Заказ получен — оператор Evminov Spine Med скоро свяжется с вами.",
-    replyPlaceholder: "Написать оператору Evminov Spine Med (уточнение адреса, вопросы)...",
+    replyPlaceholder: "Написать оператору (уточнение адреса, трекинга, комплектации)...",
     sendReply: "Отправить",
     sending: "Отправка...",
-    printReceipt: "Печать квитанции (HSA/FSA)",
-    showDetails: "Детали и переписка",
+    printReceipt: IS_CANADA ? "Печать чека (CAD / CRA)" : "Печать квитанции (HSA/FSA)",
+    showDetails: "Чат и детали",
     hideDetails: "Свернуть",
     cancelledBanner: "Этот заказ отменён.",
     shippingTo: "Доставка",
-    profileTitle: "Личный кабинет и адрес доставки",
-    profileSub: "Сохранённые контакты и адрес автоматически подставляются при оформлении заказов.",
+    profileTitle: "Личный профиль и адрес доставки",
+    profileSub: "Сохранённые контакты и адрес автоматически подставляются в заказы и гарантию.",
     personalSection: "Личные данные",
     addressSection: "Сохранённый адрес доставки",
     securitySection: "Вход и пароль",
     fullName: "Имя и фамилия",
     phone: "Номер телефона",
     language: "Язык общения",
-    stateCountry: "Штат / Страна",
+    stateCountry: IS_CANADA ? "Провинция / Территория" : "Штат / Страна",
     city: "Город",
     street: "Улица, дом, квартира",
-    zip: "Почтовый индекс (ZIP)",
+    zip: IS_CANADA ? "Почтовый индекс (Postal Code)" : "Почтовый индекс (ZIP)",
     deliveryNotes: "Примечание для курьера (необязательно)",
     saveProfile: "Сохранить профиль",
     savingProfile: "Сохранение...",
@@ -345,15 +426,48 @@ const HUB_COPY: Record<Locale, HubCopy> = {
   },
 };
 
-function getTrackingUrl(tracking: string): string {
+export function getTrackingInfo(tracking: string): { carrier: string; url: string } {
   const clean = tracking.trim();
   if (/^1Z/i.test(clean)) {
-    return `https://www.ups.com/track?tracknum=${encodeURIComponent(clean)}`;
+    return {
+      carrier: "UPS",
+      url: `https://www.ups.com/track?tracknum=${encodeURIComponent(clean)}`,
+    };
   }
-  if (/^\d{12,15}$/.test(clean)) {
-    return `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(clean)}`;
+  if (/^\d{12,15}$/.test(clean) || /^\d{20,22}$/.test(clean)) {
+    return {
+      carrier: "FedEx",
+      url: `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(clean)}`,
+    };
   }
-  return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(clean)}`;
+  if (/^[A-Z]{2}\d{9}CA$/i.test(clean) || /^\d{16}$/.test(clean)) {
+    return {
+      carrier: "Canada Post",
+      url: `https://www.canadapost-postescanada.ca/track-reperage/en#/search?searchFor=${encodeURIComponent(clean)}`,
+    };
+  }
+  if (/^(CV|MEEST|MGL)/i.test(clean)) {
+    return {
+      carrier: "Meest",
+      url: `https://t.meest-group.com/?track=${encodeURIComponent(clean)}`,
+    };
+  }
+  if (/^\d{10}$/.test(clean) || /^(JJD|GM|LX)/i.test(clean)) {
+    return {
+      carrier: "DHL",
+      url: `https://www.dhl.com/en/express/tracking.html?AWB=${encodeURIComponent(clean)}`,
+    };
+  }
+  if (/^(94|93|92|91|EC|EA|LZ)/i.test(clean)) {
+    return {
+      carrier: "USPS",
+      url: `https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(clean)}`,
+    };
+  }
+  return {
+    carrier: "Parcel",
+    url: `https://www.17track.net/en/track?nums=${encodeURIComponent(clean)}`,
+  };
 }
 
 function formatShortDate(iso: string): string {
@@ -373,29 +487,44 @@ function formatShortDate(iso: string): string {
 interface MarketplaceOrderHubProps {
   lang: Locale;
   user: AuthUser;
+  view?: "all" | "orders" | "profile";
   onUserUpdated: (user: AuthUser) => void;
   orders: OrderRecord[];
   ordersLoading: boolean;
+  onRefreshOrders?: () => void;
+  onOrderClaimed?: (order: OrderRecord) => void;
   onOrderEventAdded: (orderId: string, ev: OrderEvent) => void;
 }
 
 export function MarketplaceOrderHub({
   lang,
   user,
+  view = "all",
   onUserUpdated,
   orders,
   ordersLoading,
+  onRefreshOrders,
+  onOrderClaimed,
   onOrderEventAdded,
 }: MarketplaceOrderHubProps) {
   const authCopy = AUTH_UI_COPY[lang];
   const copy = HUB_COPY[lang];
 
-  const [hubTab, setHubTab] = useState<"orders" | "account">("orders");
+  const [internalTab, setInternalTab] = useState<"orders" | "account">("orders");
+  const activeView = view === "orders" ? "orders" : view === "profile" ? "account" : internalTab;
+
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(
     orders[0]?.id || null
   );
   const [replyText, setReplyText] = useState<Record<string, string>>({});
   const [sendingOrderId, setSendingOrderId] = useState<string | null>(null);
+
+  // Claim / Link EV-... Order state
+  const [showClaimForm, setShowClaimForm] = useState(false);
+  const [claimRef, setClaimRef] = useState("");
+  const [claimVerify, setClaimVerify] = useState("");
+  const [claiming, setClaiming] = useState(false);
+  const [claimMsg, setClaimMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   // Account profile form state
   const [name, setName] = useState(user.name || "");
@@ -429,6 +558,43 @@ export function MarketplaceOrderHub({
       }
     } finally {
       setSendingOrderId(null);
+    }
+  };
+
+  const handleClaimOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setClaiming(true);
+    setClaimMsg(null);
+    try {
+      const res = await fetch("/api/orders/claim", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderRef: claimRef.trim(),
+          verifyContact: claimVerify.trim(),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        order?: OrderRecord;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.order) {
+        throw new Error(data.error || "Could not link order.");
+      }
+      onOrderClaimed?.(data.order);
+      setExpandedOrderId(data.order.id);
+      setClaimRef("");
+      setClaimVerify("");
+      setClaimMsg({ ok: true, text: copy.linkSuccessMsg });
+    } catch (err) {
+      setClaimMsg({
+        ok: false,
+        text: err instanceof Error ? err.message : "Could not link order.",
+      });
+    } finally {
+      setClaiming(false);
     }
   };
 
@@ -475,6 +641,9 @@ export function MarketplaceOrderHub({
   const handlePrintReceipt = (ord: OrderRecord) => {
     const w = window.open("", "_blank", "width=760,height=840");
     if (!w) return;
+    const benefitNote = IS_CANADA
+      ? "Canadian Extended Health / CRA Line 33099: submit this itemized CAD wellness receipt (HS 9506.91.0030) alongside a written practitioner prescription where applicable."
+      : "US HSA / FSA Reimbursement: submit this itemized wellness receipt (HTS 9506.91.0030) alongside a Letter of Medical Necessity (LMN) from your healthcare provider.";
     w.document.write(`
       <html><head><title>Evminov Receipt ${ord.order_ref}</title>
       <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:36px;color:#0f172a;max-width:680px;margin:0 auto;}
@@ -482,68 +651,153 @@ export function MarketplaceOrderHub({
       table{width:100%;border-collapse:collapse;margin:16px 0;}td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:13px;}
       </style></head><body>
       <div class="hdr"><h1 style="margin:0;font-size:20px;">${SITE_CONFIG.legalName.toUpperCase()} — ITEMIZED WELLNESS RECEIPT</h1>
-      <p style="margin:4px 0 0;font-size:12px;color:#475569;">Reference: ${ord.order_ref} • HTS 9506.91.0030 (General Wellness &amp; Spine Conditioning Equipment)</p></div>
+      <p style="margin:4px 0 0;font-size:12px;color:#475569;">Reference: ${ord.order_ref} • HS/HTS 9506.91.0030 (General Wellness &amp; Spine Conditioning Equipment)</p></div>
       <table>
         <tr><td><strong>Customer</strong></td><td>${ord.customer_name || user.name} (${ord.customer_email})</td></tr>
         <tr><td><strong>Phone</strong></td><td>${ord.customer_phone || user.phone || "—"}</td></tr>
         <tr><td><strong>Shipping Destination</strong></td><td>${ord.state_or_country} ${ord.address}</td></tr>
-        <tr><td><strong>Equipment</strong></td><td>${ord.product_name} (${ord.finish})${ord.include_stand ? " + 4-Piece Ladder Stand" : ""}</td></tr>
+        <tr><td><strong>Equipment &amp; Configuration</strong></td><td>${ord.product_name}${ord.finish ? ` (${ord.finish})` : ""}${ord.include_stand ? " + 4-Piece Ladder Stand" : ""}</td></tr>
+        ${ord.customer_notes ? `<tr><td><strong>Details / Accessories</strong></td><td>${ord.customer_notes}</td></tr>` : ""}
         <tr><td><strong>Fulfillment</strong></td><td>${ord.shipping_method}</td></tr>
         <tr><td><strong>Status</strong></td><td>${authCopy.statuses[ord.status] || ord.status}</td></tr>
         ${ord.tracking_number ? `<tr><td><strong>Tracking</strong></td><td>${ord.tracking_number}</td></tr>` : ""}
         <tr><td><strong>Total (${SITE_CONFIG.currency})</strong></td><td><strong>$${ord.total_usd} ${SITE_CONFIG.currency}</strong></td></tr>
       </table>
       <p style="font-size:11px;color:#64748b;margin-top:24px;">${SITE_CONFIG.legalName} • WhatsApp: ${SITE_CONFIG.phoneDisplay} • ${SITE_CONFIG.supportEmail} • 1-Year Manufacturer Warranty<br/>
-      For US HSA/FSA or Canadian Extended Health / CRA reimbursement, submit this itemized receipt with a Letter of Medical Necessity (LMN) or prescription from your healthcare provider.</p>
+      ${benefitNote}</p>
       <script>window.print();</script></body></html>
     `);
     w.document.close();
   };
 
   return (
-    <section className="no-print mx-auto max-w-7xl px-4 pt-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        {/* Top Switcher Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div className="space-y-6">
+      {view === "all" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div className="inline-flex rounded-2xl bg-slate-100 p-1">
             <button
               type="button"
-              onClick={() => setHubTab("orders")}
+              onClick={() => setInternalTab("orders")}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition ${
-                hubTab === "orders"
+                activeView === "orders"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-600 hover:text-slate-950"
               }`}
             >
               <Package className="h-4 w-4" />
-              <span>
-                {copy.ordersTab} ({orders.length})
-              </span>
+              <span>Orders ({orders.length})</span>
             </button>
             <button
               type="button"
-              onClick={() => setHubTab("account")}
+              onClick={() => setInternalTab("account")}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition ${
-                hubTab === "account"
+                activeView === "account"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-600 hover:text-slate-950"
               }`}
             >
               <User className="h-4 w-4" />
-              <span>{copy.accountTab}</span>
+              <span>{copy.profileTitle}</span>
             </button>
           </div>
-
-          <Link
-            href={getLocalizedHref("/order/", lang)}
-            className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-teal-800"
-          >
-            {authCopy.placeFirstOrder}
-          </Link>
         </div>
+      )}
 
-        {/* ORDERS & HORIZONTAL TIMELINE TAB */}
-        {hubTab === "orders" && (
+      {/* ORDERS & LIVE TIMELINE */}
+      {activeView === "orders" && (
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 className="font-display text-xl font-black text-slate-950">
+                {copy.ordersHeading}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">{copy.ordersSub}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowClaimForm((v) => !v);
+                  setClaimMsg(null);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+              >
+                <Link2 className="h-3.5 w-3.5 text-teal-700" />
+                <span>{copy.linkOrderBtn}</span>
+              </button>
+              {onRefreshOrders && (
+                <button
+                  type="button"
+                  onClick={onRefreshOrders}
+                  disabled={ordersLoading}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${ordersLoading ? "animate-spin" : ""}`} />
+                  <span>{copy.refreshBtn}</span>
+                </button>
+              )}
+              <Link
+                href={getLocalizedHref("/order/", lang)}
+                className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-teal-800"
+              >
+                {authCopy.placeFirstOrder}
+              </Link>
+            </div>
+          </div>
+
+          {/* LINK / CLAIM EXISTING EV-... ORDER FORM */}
+          {(showClaimForm || (!ordersLoading && orders.length === 0)) && (
+            <form
+              onSubmit={handleClaimOrder}
+              className="mt-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-4 sm:p-5"
+            >
+              <div className="flex items-start gap-2.5">
+                <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                <div className="flex-1">
+                  <h3 className="text-sm font-extrabold text-slate-950">
+                    {copy.linkOrderTitle}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-600">{copy.linkOrderDesc}</p>
+                </div>
+              </div>
+
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-12">
+                <input
+                  type="text"
+                  required
+                  value={claimRef}
+                  onChange={(e) => setClaimRef(e.target.value.toUpperCase())}
+                  placeholder={copy.linkRefPlaceholder}
+                  className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 font-mono text-xs font-bold uppercase text-slate-950 focus:border-teal-600 focus:outline-none sm:col-span-4"
+                />
+                <input
+                  type="text"
+                  value={claimVerify}
+                  onChange={(e) => setClaimVerify(e.target.value)}
+                  placeholder={copy.linkVerifyPlaceholder}
+                  className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-950 focus:border-teal-600 focus:outline-none sm:col-span-5"
+                />
+                <button
+                  type="submit"
+                  disabled={claiming}
+                  className="rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-teal-800 disabled:opacity-50 sm:col-span-3"
+                >
+                  {claiming ? copy.linkingBtn : copy.linkSubmitBtn}
+                </button>
+              </div>
+
+              {claimMsg && (
+                <p
+                  className={`mt-2.5 text-xs font-bold ${
+                    claimMsg.ok ? "text-emerald-800" : "text-rose-700"
+                  }`}
+                >
+                  {claimMsg.text}
+                </p>
+              )}
+            </form>
+          )}
+
           <div className="mt-5">
             {ordersLoading ? (
               <p className="text-xs text-slate-500">{authCopy.loadingSession}</p>
@@ -561,6 +815,11 @@ export function MarketplaceOrderHub({
                   const activeStepIdx = currentIdx === -1 ? 0 : currentIdx;
                   const isExpanded = expandedOrderId === ord.id;
                   const events = ord.events || [];
+                  const lastEv = events[events.length - 1];
+                  const hasAdminReply = lastEv?.author_role === "admin";
+                  const trackInfo = ord.tracking_number
+                    ? getTrackingInfo(ord.tracking_number)
+                    : null;
 
                   return (
                     <div
@@ -583,6 +842,12 @@ export function MarketplaceOrderHub({
                             >
                               {authCopy.statuses[ord.status] || ord.status}
                             </span>
+                            {hasAdminReply && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">
+                                <Sparkles className="h-3 w-3" />
+                                {copy.operatorRepliedBadge}
+                              </span>
+                            )}
                           </div>
                           <p className="mt-1 text-sm font-bold text-slate-900">
                             {ord.product_name} {ord.finish ? `• ${ord.finish}` : ""}
@@ -592,7 +857,9 @@ export function MarketplaceOrderHub({
                             {ord.total_usd > 0 && (
                               <span>
                                 {authCopy.totalLabel}:{" "}
-                                <strong className="text-slate-950">${ord.total_usd} USD</strong>
+                                <strong className="text-slate-950">
+                                  ${ord.total_usd} {SITE_CONFIG.currency}
+                                </strong>
                               </span>
                             )}
                             {(ord.state_or_country || ord.address) && (
@@ -604,21 +871,33 @@ export function MarketplaceOrderHub({
                                 </strong>
                               </span>
                             )}
-                            {ord.tracking_number && (
+                            {trackInfo && (
                               <a
-                                href={getTrackingUrl(ord.tracking_number)}
+                                href={trackInfo.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-mono font-bold text-teal-700 underline hover:text-teal-900"
                               >
                                 <Truck className="h-3.5 w-3.5" />
-                                <span>{ord.tracking_number}</span>
+                                <span>
+                                  {trackInfo.carrier}: {ord.tracking_number}
+                                </span>
                               </a>
                             )}
                           </div>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
+                          <Link
+                            href={getLocalizedHref(
+                              "/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder",
+                              lang
+                            )}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                          >
+                            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                            <span>{copy.lmnBuilderBtn}</span>
+                          </Link>
                           <button
                             type="button"
                             onClick={() => handlePrintReceipt(ord)}
@@ -660,9 +939,7 @@ export function MarketplaceOrderHub({
                         ) : (
                           <div className="overflow-x-auto pb-1">
                             <div className="relative flex min-w-[560px] items-start justify-between">
-                              {/* Connecting background bar */}
                               <div className="absolute left-4 right-4 top-3.5 h-1 rounded-full bg-slate-200" />
-                              {/* Filled progress bar */}
                               <div
                                 className="absolute left-4 top-3.5 h-1 rounded-full bg-emerald-500 transition-all duration-500"
                                 style={{
@@ -789,11 +1066,13 @@ export function MarketplaceOrderHub({
               </div>
             )}
           </div>
-        )}
+        </div>
+      )}
 
-        {/* MY ACCOUNT / PROFILE & SAVED ADDRESS TAB */}
-        {hubTab === "account" && (
-          <form onSubmit={handleSaveProfile} className="mt-5 space-y-6">
+      {/* MY ACCOUNT / PROFILE & SAVED ADDRESS */}
+      {activeView === "account" && (
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          <form onSubmit={handleSaveProfile} className="space-y-6">
             <div>
               <h2 className="font-display text-lg font-black text-slate-950">
                 {copy.profileTitle}
@@ -802,7 +1081,6 @@ export function MarketplaceOrderHub({
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-              {/* Personal Info */}
               <div className="space-y-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
                 <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
                   <User className="h-4 w-4 text-teal-700" />
@@ -855,7 +1133,7 @@ export function MarketplaceOrderHub({
                       onChange={(e) => setPrefLocale(e.target.value)}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950"
                     >
-                      <option value="en">English (US)</option>
+                      <option value="en">{IS_CANADA ? "English (CA)" : "English (US)"}</option>
                       <option value="es">Español</option>
                       <option value="fr">Français</option>
                       <option value="de">Deutsch</option>
@@ -866,7 +1144,6 @@ export function MarketplaceOrderHub({
                 </div>
               </div>
 
-              {/* Saved Shipping Address */}
               <div className="space-y-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
                 <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
                   <MapPin className="h-4 w-4 text-teal-700" />
@@ -882,7 +1159,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingState}
                       onChange={(e) => setShippingState(e.target.value)}
-                      placeholder="California (CA) / Germany / Canada"
+                      placeholder={IS_CANADA ? "Ontario / Quebec / BC" : "California (CA) / Texas"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>
@@ -894,7 +1171,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingCity}
                       onChange={(e) => setShippingCity(e.target.value)}
-                      placeholder="Los Angeles / Berlin / Toronto"
+                      placeholder={IS_CANADA ? "Toronto / Montreal" : "Los Angeles / Chicago"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>
@@ -921,7 +1198,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingZip}
                       onChange={(e) => setShippingZip(e.target.value)}
-                      placeholder="91204"
+                      placeholder={IS_CANADA ? "M5V 2T6" : "91204"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>
@@ -935,14 +1212,13 @@ export function MarketplaceOrderHub({
                     type="text"
                     value={deliveryNotes}
                     onChange={(e) => setDeliveryNotes(e.target.value)}
-                    placeholder="Gate code, drop-off preference..."
+                    placeholder="Gate / buzzer code, drop-off preference..."
                     className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Security & Password */}
             <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-700">
@@ -1018,8 +1294,8 @@ export function MarketplaceOrderHub({
               <span>{savingProfile ? copy.savingProfile : copy.saveProfile}</span>
             </button>
           </form>
-        )}
-      </div>
-    </section>
+        </div>
+      )}
+    </div>
   );
 }

@@ -136,6 +136,11 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const totalUsd = Number(body.total_usd || 0);
     const stateOrCountry = String(body.state_or_country || "US").slice(0, 80);
     const address = String(body.address || "").trim().slice(0, 220);
+    const customerNotes = String(
+      body.customer_notes || "Created by operator (Phone/WhatsApp)"
+    )
+      .trim()
+      .slice(0, 5000);
     const adminNotes = String(body.admin_notes || "").trim().slice(0, 5000);
     const status = VALID_STATUSES.has(String(body.status || ""))
       ? String(body.status)
@@ -164,7 +169,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         include_stand, include_hsa_doc, total_usd,
         state_or_country, address, customer_notes, admin_notes, locale,
         created_at, updated_at
-      ) VALUES (?, ?, ?, 'order_reservation', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Created by operator (Phone/WhatsApp)', ?, 'en', ?, ?)`
+      ) VALUES (?, ?, ?, 'order_reservation', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'en', ?, ?)`
     )
       .bind(
         orderId,
@@ -183,6 +188,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         totalUsd,
         stateOrCountry,
         address,
+        customerNotes,
         adminNotes,
         nowIso,
         nowIso
@@ -324,6 +330,40 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
       body.total_usd !== undefined && Number.isFinite(Number(body.total_usd))
         ? Number(body.total_usd)
         : Number(existing.total_usd || 0);
+    const nextProductSlug =
+      body.product_slug !== undefined
+        ? String(body.product_slug).trim().slice(0, 80)
+        : String(existing.product_slug || "");
+    const nextProductName =
+      body.product_name !== undefined
+        ? String(body.product_name).trim().slice(0, 140)
+        : String(existing.product_name || "");
+    const nextFinish =
+      body.finish !== undefined
+        ? String(body.finish).trim().slice(0, 60)
+        : String(existing.finish || "");
+    const nextShippingMethod =
+      body.shipping_method !== undefined
+        ? String(body.shipping_method).trim().slice(0, 20)
+        : String(existing.shipping_method || "");
+    const nextIncludeStand =
+      body.include_stand !== undefined
+        ? body.include_stand
+          ? 1
+          : 0
+        : Number(existing.include_stand || 0);
+    const nextIncludeHsaDoc =
+      body.include_hsa_doc !== undefined
+        ? body.include_hsa_doc
+          ? 1
+          : 0
+        : existing.include_hsa_doc !== undefined
+          ? Number(existing.include_hsa_doc)
+          : 1;
+    const nextCustomerNotes =
+      body.customer_notes !== undefined
+        ? String(body.customer_notes).trim().slice(0, 5000)
+        : String(existing.customer_notes || "");
 
     const nowIso = new Date().toISOString();
 
@@ -331,7 +371,10 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
       `UPDATE orders
        SET status = ?, tracking_number = ?, admin_notes = ?,
            customer_name = ?, customer_phone = ?, state_or_country = ?,
-           address = ?, total_usd = ?, updated_at = ?
+           address = ?, total_usd = ?,
+           product_slug = ?, product_name = ?, finish = ?, shipping_method = ?,
+           include_stand = ?, include_hsa_doc = ?, customer_notes = ?,
+           updated_at = ?
        WHERE id = ?`
     )
       .bind(
@@ -343,6 +386,13 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
         nextState,
         nextAddress,
         nextTotal,
+        nextProductSlug,
+        nextProductName,
+        nextFinish,
+        nextShippingMethod,
+        nextIncludeStand,
+        nextIncludeHsaDoc,
+        nextCustomerNotes,
         nowIso,
         orderId
       )
@@ -482,5 +532,61 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     });
   } catch {
     return jsonResponse({ ok: false, error: "Failed to update order." }, 500);
+  }
+};
+
+export const onRequestDelete: PagesFunction<AuthEnv> = async ({ request, env }) => {
+  if (!env.DB) {
+    return jsonResponse({ ok: false, error: "Database not configured." }, 503);
+  }
+
+  const user = await getSessionUser(request, env);
+  if (!user) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+  if (user.role !== "admin") return jsonResponse({ ok: false, error: "Forbidden" }, 403);
+
+  try {
+    const url = new URL(request.url);
+    let orderId = String(url.searchParams.get("id") || "").trim();
+    if (!orderId) {
+      const contentType = request.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const body = (await request.json()) as Record<string, unknown>;
+        orderId = String(body.id || "").trim();
+      }
+    }
+
+    if (!orderId) {
+      return jsonResponse({ ok: false, error: "Order id is required." }, 400);
+    }
+
+    const existing = await env.DB.prepare(
+      "SELECT id, order_ref, mode, customer_email FROM orders WHERE id = ? LIMIT 1"
+    )
+      .bind(orderId)
+      .first<Record<string, unknown>>();
+
+    if (!existing) {
+      return jsonResponse({ ok: false, error: "Order not found." }, 404);
+    }
+
+    await env.DB.prepare("DELETE FROM order_events WHERE order_id = ?")
+      .bind(orderId)
+      .run();
+    await env.DB.prepare("DELETE FROM orders WHERE id = ?").bind(orderId).run();
+
+    const emailCfg = getRegionalEmailConfig(request, env);
+    await sendTelegramAdminAlert(
+      env,
+      [
+        `🗑️ Видалено запис (${emailCfg.isCanada ? "CA" : "US"}) — ${String(existing.order_ref || orderId)}`,
+        `Тип: ${String(existing.mode || "order_reservation")}`,
+        `Email: ${String(existing.customer_email || "—")}`,
+        `Адмін: ${user.name || user.email}`,
+      ].join("\n")
+    );
+
+    return jsonResponse({ ok: true, deletedId: orderId });
+  } catch {
+    return jsonResponse({ ok: false, error: "Failed to delete order." }, 500);
   }
 };

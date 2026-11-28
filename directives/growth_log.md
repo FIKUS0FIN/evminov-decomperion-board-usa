@@ -175,3 +175,21 @@
   - [src/lib/url-and-i18n.test.ts](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/lib/url-and-i18n.test.ts) — added regional brief, text regionalization, and semantic cross-link unit tests.
 
 
+---
+
+## Iteration #8 — 2026-11-29
+- **Direction:** Unified Customer & Patient Portal (`/portal/`), Order Claim (`EV-...`), and Upgraded Admin Operations CRM (`/admin/`)
+- **Why This Pillar Matters:** Eliminates the jarring duplicate hero banner, redundant `localStorage` owner-profile form, and duplicate board-buying calculator inside `/portal/`, unlocks self-service order linking for phone/WhatsApp orders (`POST /api/orders/claim`), and upgrades `/admin/` into a single-screen operations CRM with 4 separated tabs (`Orders`, `Leads & B2B`, `Warranties`, `Customers`), full bundle/accessory composition editing, test-order deletion, and single-composer chat.
+
+### What Was Built & Modified
+- **Order Claim API & Admin CRM Mutations:**
+  - [functions/api/orders/claim.ts](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/functions/api/orders/claim.ts) — added `POST /api/orders/claim` with `verifyOrderClaimAccess()` allowing signed-in customers to bind `EV-...` orders placed via WhatsApp/phone or alternate emails upon email or last-4-digit phone verification.
+  - [functions/api/admin/orders.ts](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/functions/api/admin/orders.ts) — extended `PATCH` with full order composition editing (`product_slug`, `product_name`, `finish`, `shipping_method`, `include_stand`, `include_hsa_doc`, `customer_notes`) and added `DELETE /api/admin/orders` for removing test/spam entries.
+- **Unified Regionalized Customer & Patient Portal (All 6 Locales):**
+  - [src/components/sections/PatientPortalDashboard.tsx](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/components/sections/PatientPortalDashboard.tsx), [src/components/portal/MarketplaceOrderHub.tsx](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/components/portal/MarketplaceOrderHub.tsx), [src/i18n/locales/portal.ts](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/i18n/locales/portal.ts) (`getPortalUiCopy`), [src/app/(default)/portal/page.tsx](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/app/(default)/portal/page.tsx), and [src/app/[lang]/portal/page.tsx](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/app/[lang]/portal/page.tsx) — merged into a single-header 5-tab workspace (`Orders & Chat`, `Training & Timer`, `Mounting & Tax Kit`, `Warranty & Support`, `Profile & Address`), expanded tracking auto-detection (`UPS`, `FedEx`, `USPS`, `DHL`, `Canada Post`, `Meest`), added active warranty status badges & pre-filled forms, and localized currency (`USD`/`CAD`) + benefits guides.
+- **Upgraded Admin CRM & API Test Coverage:**
+  - [src/components/admin/AdminDashboard.tsx](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/components/admin/AdminDashboard.tsx) — separated `Orders` / `Leads & B2B` / `Warranties` / `Customers`, added `"Needs Reply"` chat filter & row badge, B2B clinic badges, 1-click lead/user-to-order conversion modal, price/bundle recalculator with official accessories, 2-step delete confirmation, WhatsApp/copy-address/packing-slip actions, and a single unified chat composer.
+  - [src/lib/edge-middleware-and-apis.test.ts](file:///Users/dimasymonenko/Desktop/Apex_Root_LLC_Consultant/Apex_Root_Projects/Evminov-Board/src/lib/edge-middleware-and-apis.test.ts) — added unit tests covering carrier tracking detection, `verifyOrderClaimAccess`, and mocked D1 `PATCH`/`DELETE /api/admin/orders`.
+
+
+

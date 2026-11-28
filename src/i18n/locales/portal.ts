@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface ContraindicationsCopy {
   absolute: string[];
@@ -1072,3 +1073,175 @@ export const PORTAL_UI_COPY: Record<Locale, PortalUiCopy> = {
     wellnessNoticeText: "Dieses Besitzerportal bietet allgemeine Hinweise zu Heimfitness, Montage und biomechanischer Haltung und ersetzt keine individuelle Beratung durch einen approbierten Arzt.",
   },
 };
+
+const CA_PORTAL_OVERRIDES: Record<
+  Locale,
+  Pick<
+    PortalUiCopy,
+    | "heroPills"
+    | "kpiMountLink"
+    | "hsaHeading"
+    | "hsaNote"
+    | "hsaStepsTitle"
+    | "hsaSteps"
+    | "mountHeading"
+    | "warrantySub"
+    | "warrantySuccessNote"
+    | "warrantyNetError"
+    | "stateCountryLabel"
+    | "supportHeading"
+    | "supportSub"
+  >
+> = {
+  en: {
+    heroPills: ["Live Order & Chat Hub", "Guided Session Timer", "Extended Health / CRA Kit"],
+    kpiMountLink: "Open Condo & 16\" Mount Guide →",
+    hsaHeading: "Canadian Extended Health & CRA Line 33099 Receipt Guide",
+    hsaNote:
+      "Canadian owners may claim their Evminov Board through Extended Health plans (Sun Life, Manulife, Canada Life, Desjardins, Blue Cross) or the unreimbursed balance under CRA Line 33099 / Revenu Québec when accompanied by a practitioner prescription.",
+    hsaStepsTitle: "3 Steps to Submit for Canadian Benefits or Tax Credit:",
+    hsaSteps: [
+      "Obtain a brief prescription or Letter of Medical Necessity from your MD, physiotherapist, or chiropractor specifying home spinal decompression conditioning.",
+      "Print or download your itemized CAD invoice (HS 9506.91.0030) from My Orders or orders@evminovcanada.com.",
+      "Submit both to your Extended Health insurer or retain for your CRA Line 33099 / Revenu Québec Medical Expense Tax Credit filing.",
+    ],
+    mountHeading: "Canadian Home & Condo Mounting Safety Checklist (16\" Framing / Steel / Stand)",
+    warrantySub:
+      "Protect your Carpathian pine or select alder board with our 1-year structural warranty and direct Canadian parts support.",
+    warrantySuccessNote:
+      "Our North American operations team has logged your 1-year frame warranty and sent confirmation to your email.",
+    warrantyNetError:
+      "Network error — please email support@evminovcanada.com or call +1 (747) 306-0140.",
+    stateCountryLabel: "Canadian Province / Territory",
+    supportHeading: "Evminov Canada Direct Support",
+    supportSub:
+      "Questions about condo steel studs, 4-Piece No-Drill Stands, HS 9506.91.0030 customs paperwork, or CRA/insurance receipts? Message our bilingual team directly.",
+  },
+  es: {
+    heroPills: ["Pedidos y Chat en Vivo", "Temporizador Guiado", "Kit Extended Health / CRA"],
+    kpiMountLink: "Ver Guía Condo y 16\" →",
+    hsaHeading: "Guía para Seguro Extended Health en Canadá y CRA Línea 33099",
+    hsaNote:
+      "Los clientes en Canadá pueden presentar su recibo CAD ante Sun Life, Manulife, Canada Life o Desjardins, o deducir el saldo no reembolsado en CRA Línea 33099 con receta médica.",
+    hsaStepsTitle: "3 Pasos para Reembolso o Crédito Fiscal en Canadá:",
+    hsaSteps: [
+      "Solicite una receta breve o carta de necesidad médica a su médico, fisioterapeuta o quiropráctico.",
+      "Descargue o imprima su recibo detallado en CAD (HS 9506.91.0030) desde Mis Pedidos o orders@evminovcanada.com.",
+      "Envíe ambos documentos a su aseguradora o consérvelos para su declaración CRA Línea 33099.",
+    ],
+    mountHeading: "Lista de Montaje en Casas y Condos de Canadá (16\" / Acero / Soporte)",
+    warrantySub:
+      "Proteja su tabla con nuestra garantía estructural de 1 año y soporte directo en Canadá.",
+    warrantySuccessNote:
+      "Nuestro equipo registró su garantía de 1 año y envió confirmación a su correo.",
+    warrantyNetError:
+      "Error de red — escriba a support@evminovcanada.com o llame al +1 (747) 306-0140.",
+    stateCountryLabel: "Provincia / Territorio de Canadá",
+    supportHeading: "Soporte Directo Evminov Canadá",
+    supportSub:
+      "¿Dudas sobre montaje en condominios, Soporte Sin Taladro, aduana HS 9506.91.0030 o recibos CRA? Contáctenos directamente.",
+  },
+  fr: {
+    heroPills: ["Commandes & Chat Direct", "Minuteur de Séance", "Kit Assurance / ARC 33099"],
+    kpiMountLink: "Guide Condo & Montants 16\" →",
+    hsaHeading: "Guide Assurance Collective Canadienne & ARC Ligne 33099 / Revenu Québec",
+    hsaNote:
+      "Au Canada, soumettez votre facture en CAD à Sun Life, Manulife, Canada Vie, Desjardins ou Croix Bleue, ou déduisez la portion non remboursée à la ligne 33099 de l'ARC avec ordonnance.",
+    hsaStepsTitle: "3 Étapes pour Réclamation ou Crédit d'Impôt au Canada :",
+    hsaSteps: [
+      "Obtenez une ordonnance médicale, de physiothérapeute ou de chiropraticien recommandant une planche de décompression dorsale.",
+      "Téléchargez ou imprimez votre facture détaillée en CAD (code SH 9506.91.0030) depuis Mes Commandes ou orders@evminovcanada.com.",
+      "Transmettez les documents à votre assureur collectif ou conservez-les pour l'ARC Ligne 33099 / Revenu Québec.",
+    ],
+    mountHeading: "Liste de Montage Maisons & Condos au Canada (16\" / Acier / Support Autoportant)",
+    warrantySub:
+      "Protégez votre planche avec notre garantie structurelle de 1 an et notre support bilingue au Canada.",
+    warrantySuccessNote:
+      "Notre équipe a enregistré votre garantie 1 an et envoyé une confirmation par courriel.",
+    warrantyNetError:
+      "Erreur réseau — écrivez à support@evminovcanada.com ou appelez le +1 (747) 306-0140.",
+    stateCountryLabel: "Province / Territoire du Canada",
+    supportHeading: "Support Bilingue Evminov Canada",
+    supportSub:
+      "Questions sur les montants en acier de condo, le Support Autoportant sans perçage, le dédouanement ou les reçus ARC ? Écrivez-nous.",
+  },
+  de: {
+    heroPills: ["Bestellungen & Live-Chat", "Sitzungstimer", "Extended Health / CRA Kit"],
+    kpiMountLink: "Condo- & 16\"-Checkliste →",
+    hsaHeading: "Leitfaden für Kanadische Extended Health & CRA Line 33099",
+    hsaNote:
+      "Kunden in Kanada können den CAD-Beleg bei Sun Life, Manulife, Canada Life oder Desjardins einreichen oder den Restbetrag über CRA Line 33099 mit ärztlichem Attest absetzen.",
+    hsaStepsTitle: "3 Schritte zur Erstattung in Kanada:",
+    hsaSteps: [
+      "Holen Sie ein kurzes Rezept oder Attest von Arzt, Physiotherapeut oder Chiropraktiker ein.",
+      "Drucken Sie die detaillierte CAD-Rechnung (HS 9506.91.0030) unter Meine Bestellungen oder orders@evminovcanada.com aus.",
+      "Reichen Sie beides bei Ihrer Versicherung ein oder bewahren Sie es für CRA Line 33099 auf.",
+    ],
+    mountHeading: "Montage-Checkliste für Kanada (16\"-Rahmen / Stahlständer / Standfuß)",
+    warrantySub:
+      "Schützen Sie Ihr Board mit 1 Jahr Strukturgarantie und direktem Kanada-Support.",
+    warrantySuccessNote:
+      "Unser Team hat Ihre 1-Jahres-Garantie gespeichert und per E-Mail bestätigt.",
+    warrantyNetError:
+      "Netzwerkfehler — schreiben Sie an support@evminovcanada.com oder +1 (747) 306-0140.",
+    stateCountryLabel: "Kanadische Provinz / Territorium",
+    supportHeading: "Evminov Kanada Direkt-Support",
+    supportSub:
+      "Fragen zu Stahlständern im Condo, bohrfreiem Standfuß, HS 9506.91.0030 oder CRA-Belegen? Kontaktieren Sie uns direkt.",
+  },
+  uk: {
+    heroPills: ["Замовлення та Чат", "Таймер Занять", "Пакет Extended Health / CRA"],
+    kpiMountLink: "Чекліст Кондо і 16\" →",
+    hsaHeading: "Довідка для Extended Health у Канаді та CRA Line 33099",
+    hsaNote:
+      "Власники в Канаді можуть подати квитанцію в CAD у Sun Life, Manulife, Canada Life чи Desjardins або врахувати невідшкодований залишок у CRA Line 33099 / Revenu Québec за призначенням лікаря.",
+    hsaStepsTitle: "3 кроки для подачі в Канаді:",
+    hsaSteps: [
+      "Отримайте коротке призначення (prescription / LMN) від сімейного лікаря, фізіотерапевта або хіропрактика.",
+      "Роздрукуйте деталізовану квитанцію в CAD (HS 9506.91.0030) у вкладці «Мої замовлення» або з orders@evminovcanada.com.",
+      "Завантажте документи в портал страхування або збережіть для податкової декларації CRA Line 33099.",
+    ],
+    mountHeading: "Чекліст монтажу в будинках і кондо Канади (брус 16\" / сталь / стійка)",
+    warrantySub:
+      "Офіційна 1-річна гарантія на конструкцію та пряма підтримка клієнтів по всій Канаді.",
+    warrantySuccessNote:
+      "Команда Evminov Canada зареєструвала вашу 1-річну гарантію та надіслала підтвердження на email.",
+    warrantyNetError:
+      "Помилка мережі — напишіть на support@evminovcanada.com або зателефонуйте +1 (747) 306-0140.",
+    stateCountryLabel: "Провінція / Територія Канади",
+    supportHeading: "Пряма Підтримка Evminov Canada",
+    supportSub:
+      "Питання щодо монтажу в кондо, стійки без свердління, розмитнення HS 9506.91.0030 чи чеків CRA? Пишіть нашій команді напряму.",
+  },
+  ru: {
+    heroPills: ["Заказы и Живой Чат", "Таймер Занятий", "Пакет Extended Health / CRA"],
+    kpiMountLink: "Чек-лист Кондо и 16\" →",
+    hsaHeading: "Справка для Extended Health в Канаде и CRA Line 33099",
+    hsaNote:
+      "Владельцы в Канаде могут подать чек в CAD в Sun Life, Manulife, Canada Life или Desjardins либо списать невозмещённый остаток через CRA Line 33099 / Revenu Québec по рецепту врача.",
+    hsaStepsTitle: "3 шага для подачи в Канаде:",
+    hsaSteps: [
+      "Получите краткое направление (prescription / LMN) у семейного врача, физиотерапевта или хиропрактика.",
+      "Распечатайте детализированный чек в CAD (HS 9506.91.0030) во вкладке «Мои заказы» или из письма orders@evminovcanada.com.",
+      "Загрузите документы в страховую или сохраните для налогового вычета CRA Line 33099.",
+    ],
+    mountHeading: "Чек-лист монтажа в домах и кондо Канады (стойка 16\" / сталь / напольная стойка)",
+    warrantySub:
+      "Официальная 1-летняя гарантия на конструкцию и прямая поддержка клиентов по всей Канаде.",
+    warrantySuccessNote:
+      "Команда Evminov Canada зарегистрировала вашу 1-летнюю гарантию и отправила подтверждение на email.",
+    warrantyNetError:
+      "Ошибка сети — напишите на support@evminovcanada.com или позвоните +1 (747) 306-0140.",
+    stateCountryLabel: "Провинция / Территория Канады",
+    supportHeading: "Прямая Поддержка Evminov Canada",
+    supportSub:
+      "Вопросы по монтажу в кондо, стойке без сверления, таможне HS 9506.91.0030 или чекам CRA? Напишите нам напрямую.",
+  },
+};
+
+export function getPortalUiCopy(lang: Locale): PortalUiCopy {
+  const base = PORTAL_UI_COPY[lang] || PORTAL_UI_COPY.en;
+  if (!IS_CANADA) return base;
+  const ov = CA_PORTAL_OVERRIDES[lang] || CA_PORTAL_OVERRIDES.en;
+  return { ...base, ...ov };
+}

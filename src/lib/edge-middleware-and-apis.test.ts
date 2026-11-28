@@ -211,4 +211,148 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;"
     );
   });
+
+  it("verifies order claim ownership and enforces admin CRM permissions", async () => {
+    const { verifyOrderClaimAccess } = await import("../../functions/api/orders/claim");
+    const {
+      onRequestPatch: adminPatchOrder,
+      onRequestDelete: adminDeleteOrder,
+    } = await import("../../functions/api/admin/orders");
+    const { sha256Hex } = await import("../../functions/_lib/auth");
+    const { getTrackingInfo } = await import("@/components/portal/MarketplaceOrderHub");
+
+    // 1. Tracking URL detection across carriers
+    expect(getTrackingInfo("1Z999AA10123456784").carrier).toBe("UPS");
+    expect(getTrackingInfo("789456123012").carrier).toBe("FedEx");
+    expect(getTrackingInfo("AA123456789CA").carrier).toBe("Canada Post");
+    expect(getTrackingInfo("CV123456789US").carrier).toBe("Meest");
+    expect(getTrackingInfo("JJD0099887766").carrier).toBe("DHL");
+
+    // 2. Order claim verification helper
+    const baseOrder = {
+      id: "ord-1",
+      order_ref: "EV-AAA111",
+      user_id: null,
+      customer_email: "buyer@example.com",
+      customer_phone: "+1 (747) 306-0140",
+      status: "confirmed",
+    };
+    expect(
+      verifyOrderClaimAccess(baseOrder, "u-1", "buyer@example.com", "")
+    ).toEqual({ allowed: true });
+    expect(
+      verifyOrderClaimAccess(baseOrder, "u-2", "other@example.com", "0140")
+    ).toEqual({ allowed: true });
+    expect(
+      verifyOrderClaimAccess(baseOrder, "u-2", "other@example.com", "9999")
+    ).toMatchObject({ allowed: false, status: 403 });
+    expect(
+      verifyOrderClaimAccess({ ...baseOrder, user_id: "u-9" }, "u-2", "buyer@example.com", "")
+    ).toMatchObject({ allowed: false, status: 409 });
+
+    // 3. Admin PATCH / DELETE with mocked D1
+    const rawSession = "test-admin-token";
+    const sessionHash = await sha256Hex(rawSession);
+    const executedSql: string[] = [];
+
+    const createMockDb = (sessionRole: "admin" | "user") =>
+      ({
+        prepare(sql: string) {
+          return {
+            bind(...params: unknown[]) {
+              return {
+                async first() {
+                  if (sql.includes("FROM sessions s")) {
+                    if (params[0] !== sessionHash) return null;
+                    return {
+                      id: "u-session",
+                      email: sessionRole === "admin" ? "admin@evminovusa.com" : "user@example.com",
+                      name: "Session User",
+                      phone: "",
+                      password_hash: null,
+                      google_id: null,
+                      avatar_url: null,
+                      role: sessionRole,
+                      locale: "en",
+                      created_at: "2026-11-29T00:00:00Z",
+                      last_login_at: "2026-11-29T00:00:00Z",
+                    };
+                  }
+                  if (sql.includes("FROM orders WHERE id = ?")) {
+                    return {
+                      id: "ord-1",
+                      order_ref: "EV-AAA111",
+                      status: "new",
+                      customer_name: "John",
+                      customer_email: "buyer@example.com",
+                      customer_phone: "+17473060140",
+                      product_slug: "3-piece-travel-board",
+                      product_name: "3-Piece Folding Board",
+                      finish: "Light Natural Pine",
+                      shipping_method: "express",
+                      include_stand: 0,
+                      include_hsa_doc: 1,
+                      total_usd: 635,
+                      state_or_country: "CA",
+                      address: "123 Main St",
+                      customer_notes: "",
+                      admin_notes: "",
+                    };
+                  }
+                  return null;
+                },
+                async all() {
+                  return { results: [] };
+                },
+                async run() {
+                  executedSql.push(sql.trim());
+                  return { success: true };
+                },
+              };
+            },
+          };
+        },
+      }) as unknown as D1Database;
+
+    const patchRes = await adminPatchOrder({
+      request: new Request("https://evminovusa.com/api/admin/orders", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `evminov_session=${rawSession}`,
+        },
+        body: JSON.stringify({
+          id: "ord-1",
+          status: "paid",
+          product_name: "3-Piece Folding Board (Reinforced Wide 30 cm)",
+          finish: "Dark Walnut Stain",
+          include_stand: true,
+          total_usd: 935,
+          notifyCustomer: false,
+        }),
+      }),
+      env: { DB: createMockDb("admin") },
+    } as Parameters<typeof adminPatchOrder>[0]);
+    expect(patchRes.status).toBe(200);
+    expect(executedSql.some((s) => s.includes("product_name = ?"))).toBe(true);
+
+    const forbiddenDeleteRes = await adminDeleteOrder({
+      request: new Request("https://evminovusa.com/api/admin/orders?id=ord-1", {
+        method: "DELETE",
+        headers: { Cookie: `evminov_session=${rawSession}` },
+      }),
+      env: { DB: createMockDb("user") },
+    } as Parameters<typeof adminDeleteOrder>[0]);
+    expect(forbiddenDeleteRes.status).toBe(403);
+
+    const okDeleteRes = await adminDeleteOrder({
+      request: new Request("https://evminovusa.com/api/admin/orders?id=ord-1", {
+        method: "DELETE",
+        headers: { Cookie: `evminov_session=${rawSession}` },
+      }),
+      env: { DB: createMockDb("admin") },
+    } as Parameters<typeof adminDeleteOrder>[0]);
+    expect(okDeleteRes.status).toBe(200);
+    expect(executedSql.some((s) => s.startsWith("DELETE FROM orders"))).toBe(true);
+  });
 });

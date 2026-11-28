@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { IS_CANADA } from "@/lib/region-config";
 import { PatientPortalDashboard } from "@/components/sections/PatientPortalDashboard";
 
 export const dynamicParams = false;
@@ -10,34 +11,52 @@ export function generateStaticParams() {
 
 const PORTAL_META: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: "Patient & Owner Portal — 30-Day Routine, Timer & HSA/FSA Kit",
-    description:
-      "Evminov Patient & Owner Portal with guided session timer, 30-day tracker, 16-inch US stud mounting guide, printable HSA/FSA LMN kit, and 1-year warranty registration.",
+    title: IS_CANADA
+      ? "Customer & Patient Portal — Orders, Timer, CRA/Extended Health & Warranty"
+      : "Customer & Patient Portal — Orders, Timer, HSA/FSA & Warranty",
+    description: IS_CANADA
+      ? "Evminov Canada Customer & Patient Portal with live order tracking, EV-... linking, session timer, CAD Extended Health / CRA Line 33099 kit, and 1-year warranty."
+      : "Evminov Customer & Patient Portal with live order tracking, EV-... linking, session timer, 16-inch stud mounting guide, printable HSA/FSA LMN kit, and 1-year warranty.",
   },
   es: {
-    title: "Portal de Pacientes y Propietarios — Rutina 30 Días y Kit HSA/FSA",
-    description:
-      "Accede al Portal de Pacientes Evminov: temporizador guiado, seguimiento de 30 días, guía de montaje en vigas de 16 pulgadas, kit imprimible HSA/FSA y garantía de 1 año.",
+    title: IS_CANADA
+      ? "Portal de Cliente y Paciente Canadá — Pedidos, Temporizador y CRA"
+      : "Portal de Cliente y Paciente — Pedidos, Temporizador y HSA/FSA",
+    description: IS_CANADA
+      ? "Portal de Cliente Evminov Canadá: seguimiento de pedidos, enlace por código EV-..., temporizador guiado, recibos Extended Health / CRA y garantía de 1 año."
+      : "Portal de Cliente Evminov: seguimiento de pedidos en vivo, temporizador guiado, guía de montaje, kit HSA/FSA imprimible y garantía de 1 año.",
   },
   fr: {
-    title: "Portail Patient & Propriétaire — Routine 30 Jours & Kit HSA/FSA",
-    description:
-      "Accédez au Portail Patient Evminov : minuteur de séance, suivi 30 jours, guide de fixation murale 16 pouces, dossier HSA/FSA imprimable et garantie 1 an.",
+    title: IS_CANADA
+      ? "Portail Client & Patient Canada — Commandes, Minuteur & ARC"
+      : "Portail Client & Patient — Commandes, Minuteur & HSA/FSA",
+    description: IS_CANADA
+      ? "Portail Client Evminov Canada : suivi de commande en direct, liaison EV-..., minuteur de séance, dossier Assurance Collective / ARC Ligne 33099 et garantie 1 an."
+      : "Portail Client Evminov : suivi de commande en direct, minuteur de séance, guide de fixation murale, dossier HSA/FSA imprimable et garantie 1 an.",
   },
   de: {
-    title: "Patienten- & Eigentümerportal — 30-Tage-Plan, Timer & HSA/FSA-Kit",
-    description:
-      "Evminov Patientenportal mit geführtem Trainingstimer, 30-Tage-Tracker, Wandmontage-Anleitung, HSA/FSA-Unterlagen und 1-Jahres-Garantieregistrierung.",
+    title: IS_CANADA
+      ? "Kunden- & Patientenportal Kanada — Bestellungen, Timer & CRA"
+      : "Kunden- & Patientenportal — Bestellungen, Timer & HSA/FSA-Kit",
+    description: IS_CANADA
+      ? "Evminov Kanada Kundenportal: Live-Bestellstatus, EV-... Verknüpfung, Trainingstimer, Extended Health / CRA Unterlagen und 1-Jahres-Garantie."
+      : "Evminov Kundenportal: Live-Bestellstatus, Trainingstimer, Wandmontage-Anleitung, HSA/FSA-Unterlagen und 1-Jahres-Garantie.",
   },
   uk: {
-    title: "Кабінет Пацієнта та Власника — План 30 Днів, Таймер і HSA/FSA",
-    description:
-      "Кабінет власника Профілактора Євмінова: таймер занять, трекер на 30 днів, інструкція монтажу на стійки 16 дюймів (США), пакет HSA/FSA та реєстрація 1-річної гарантії.",
+    title: IS_CANADA
+      ? "Кабінет Клієнта і Пацієнта Канада — Замовлення, Таймер і CRA"
+      : "Кабінет Клієнта і Пацієнта — Замовлення, Таймер і HSA/FSA",
+    description: IS_CANADA
+      ? "Кабінет клієнта Evminov Канада: статус замовлень, прив'язка EV-..., таймер занять, пакет Extended Health / CRA Line 33099 та 1-річна гарантія."
+      : "Кабінет клієнта Профілактора Євмінова: статус замовлень, таймер занять, інструкція монтажу на стійки 16 дюймів, пакет HSA/FSA та 1-річна гарантія.",
   },
   ru: {
-    title: "Кабинет Пациента и Владельца — План 30 Дней, Таймер и HSA/FSA",
-    description:
-      "Кабинет владельца Профилактора Евминова: таймер тренировок, трекер на 30 дней, гид монтажа на стойки 16 дюймов (США), пакет HSA/FSA и регистрация 1-летней гарантии.",
+    title: IS_CANADA
+      ? "Кабинет Клиента и Пациента Канада — Заказы, Таймер и CRA"
+      : "Кабинет Клиента и Пациента — Заказы, Таймер и HSA/FSA",
+    description: IS_CANADA
+      ? "Кабинет клиента Evminov Канада: статус заказов, привязка EV-..., таймер тренировок, пакет Extended Health / CRA Line 33099 и 1-летняя гарантия."
+      : "Кабинет клиента Профилактора Евминова: статус заказов, таймер тренировок, гид монтажа, пакет HSA/FSA и регистрация 1-летней гарантии.",
   },
 };
 

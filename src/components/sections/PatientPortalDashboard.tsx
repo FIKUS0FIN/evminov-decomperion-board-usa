@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   Activity,
   Award,
-  BookOpen,
-  CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
   Clock,
@@ -23,8 +21,7 @@ import {
   ShieldCheck,
   Sliders,
   Sparkles,
-  UserCheck,
-  Wrench,
+  User,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
@@ -32,31 +29,24 @@ import { AuthCard } from "@/components/auth/AuthCard";
 import { OrderEvent, OrderRecord, useAuth } from "@/components/auth/useAuth";
 import { MarketplaceOrderHub } from "@/components/portal/MarketplaceOrderHub";
 import {
+  getPortalUiCopy,
   LOCALIZED_CONTRAINDICATIONS,
-  PORTAL_UI_COPY,
 } from "@/i18n/locales/portal";
 import {
   CALCULATOR_COPY,
-  getLocalizedBoardRecReason,
   getLocalizedProduct,
 } from "@/i18n/locales/catalog";
 import { getLocalizedExercises } from "@/i18n/locales/faq-and-exercises";
+import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
-import {
-  calculateTractionPhysics,
-  ConditionGoal,
-  inchesToFeet,
-  lbsToKg,
-  recommendBoardModel,
-  recommendIncline,
-} from "@/lib/physics";
+import { ConditionGoal, recommendIncline } from "@/lib/physics";
 import { PRODUCTS } from "@/data/products";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import { sendGTMEvent } from "@/lib/gtm";
 
-type PortalTab = "overview" | "routine" | "biometrics" | "documents" | "warranty";
+type PortalTab = "orders" | "routine" | "documents" | "warranty" | "profile";
 
 interface ComfortEntry {
   id: string;
@@ -68,10 +58,7 @@ interface ComfortEntry {
   note: string;
 }
 
-interface PortalSavedState {
-  ownerName: string;
-  ownerEmail: string;
-  orderRef: string;
+interface PortalTrainingState {
   completedDays: number[];
   mountChecklist: string[];
   comfortLog: ComfortEntry[];
@@ -80,27 +67,14 @@ interface PortalSavedState {
 const STORAGE_KEY = "evminov_portal_state_v1";
 const STORAGE_EVENT = "evminov-portal-storage-update";
 
-const DEFAULT_PORTAL_STATE: PortalSavedState = {
-  ownerName: "",
-  ownerEmail: "",
-  orderRef: "",
-  completedDays: [1, 2, 3],
-  mountChecklist: ["stud-finder"],
-  comfortLog: [
-    {
-      id: "starter-1",
-      dateLabel: "12° • 10 min",
-      angle: 12,
-      minutes: 10,
-      beforeScore: 6,
-      afterScore: 3,
-      note: "12° • 10 min",
-    },
-  ],
+const DEFAULT_TRAINING_STATE: PortalTrainingState = {
+  completedDays: [],
+  mountChecklist: [],
+  comfortLog: [],
 };
 
 function subscribePortalStore(callback: () => void) {
-  if (typeof window === "undefined") return () => { };
+  if (typeof window === "undefined") return () => {};
   const onStorage = (e: StorageEvent) => {
     if (!e.key || e.key === STORAGE_KEY) callback();
   };
@@ -125,13 +99,13 @@ function getServerPortalSnapshot(): string | null {
   return null;
 }
 
-function writePortalState(next: PortalSavedState) {
+function writeTrainingState(next: PortalTrainingState) {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     window.dispatchEvent(new Event(STORAGE_EVENT));
   } catch {
-    // ignore storage quota / private mode failures
+    // ignore private browsing quota limits
   }
 }
 
@@ -139,127 +113,134 @@ interface PortalCopy {
   badge: string;
   h1: string;
   subtitle: string;
-  ownerCardTitle: string;
-  ownerCardDesc: string;
-  signedInAs: string;
-  signOut: string;
-  activateBtn: string;
+  ordersCountLabel: string;
+  warrantyActiveLabel: string;
+  warrantyPendingLabel: string;
+  activeWarrantiesTitle: string;
+  activeWarrantiesEmpty: string;
+  lmnBuilderCta: string;
   tabs: Record<PortalTab, string>;
 }
 
 const PORTAL_COPY: Record<Locale, PortalCopy> = {
   en: {
-    badge: "ESTABLISHED 1996 • PATIENT & OWNER PORTAL",
-    h1: "Evminov Patient & Owner Portal",
-    subtitle:
-      "Your guided 30-day spinal decompression workspace: interactive session timer, traction biometrics, 16-inch US wood stud mounting guide, printable HSA/FSA LMN kit, and 1-year structural warranty registration.",
-    ownerCardTitle: "Personalize Your Owner Workspace",
-    ownerCardDesc:
-      "Enter your order reference & email to pre-fill your HSA/FSA documentation and 1-year warranty, or explore immediately in interactive preview mode.",
-    signedInAs: "Verified Owner Workspace Active",
-    signOut: "Switch Owner",
-    activateBtn: "Activate Owner Profile",
+    badge: "ESTABLISHED 1996 • CUSTOMER & PATIENT PORTAL",
+    h1: IS_CANADA ? "Evminov Canada Customer & Patient Portal" : "Evminov Customer & Patient Portal",
+    subtitle: IS_CANADA
+      ? "Track your order, chat with our specialist, link EV-... references, time your daily sessions, download Extended Health / CRA Line 33099 receipts, and manage your 1-year warranty."
+      : "Track your order, chat with our specialist, link EV-... references, time your daily sessions, download HSA/FSA tax documentation, and manage your 1-year warranty.",
+    ordersCountLabel: "Orders",
+    warrantyActiveLabel: "Warranty Covered",
+    warrantyPendingLabel: "Warranty Ready",
+    activeWarrantiesTitle: "Registered Warranties & Eligible Orders",
+    activeWarrantiesEmpty: "Register your 1-year structural warranty below using your order reference or serial number.",
+    lmnBuilderCta: IS_CANADA ? "Open CRA / Benefits Guide →" : "Open Interactive LMN Tax Builder →",
     tabs: {
-      overview: "Overview & 30-Day Plan",
-      routine: "Session Timer & Videos",
-      biometrics: "Biometrics & Comfort Log",
-      documents: "HSA/FSA & Mounting Kit",
+      orders: "Orders & Chat",
+      routine: "Training & Timer",
+      documents: IS_CANADA ? "Mounting & CRA Kit" : "Mounting & HSA Kit",
       warranty: "Warranty & Support",
+      profile: "Profile & Address",
     },
   },
   es: {
-    badge: "DESDE 1996 • PORTAL DE PACIENTES Y PROPIETARIOS",
-    h1: "Portal de Pacientes y Propietarios Evminov",
-    subtitle:
-      "Tu espacio guiado de 30 días para descompresión espinal: temporizador de sesiones, biomecánica de tracción, guía de montaje en vigas de 16 pulgadas, kit imprimible HSA/FSA y registro de garantía de 1 año.",
-    ownerCardTitle: "Personaliza Tu Espacio de Propietario",
-    ownerCardDesc:
-      "Ingresa tu referencia de pedido y correo para prellenar tu documentación HSA/FSA y garantía, o explora ahora mismo en modo interactivo.",
-    signedInAs: "Perfil de Propietario Activo",
-    signOut: "Cambiar Perfil",
-    activateBtn: "Activar Perfil",
+    badge: "DESDE 1996 • PORTAL DE CLIENTE Y PACIENTE",
+    h1: IS_CANADA ? "Portal Evminov Canadá" : "Portal de Cliente y Paciente Evminov",
+    subtitle: IS_CANADA
+      ? "Sigue tu pedido en vivo, chatea con un especialista, vincula tu código EV-..., usa el temporizador diario, imprime recibos Extended Health / CRA y registra tu garantía."
+      : "Sigue tu pedido en vivo, chatea con un especialista, vincula tu código EV-..., usa el temporizador diario, imprime documentos HSA/FSA y registra tu garantía.",
+    ordersCountLabel: "Pedidos",
+    warrantyActiveLabel: "Garantía Activa",
+    warrantyPendingLabel: "Garantía Lista",
+    activeWarrantiesTitle: "Garantías Registradas y Pedidos Cubiertos",
+    activeWarrantiesEmpty: "Registra tu garantía estructural de 1 año abajo con tu número de pedido.",
+    lmnBuilderCta: "Abrir Constructor de LMN →",
     tabs: {
-      overview: "Resumen y Plan 30 Días",
-      routine: "Temporizador y Videos",
-      biometrics: "Biometría y Registro",
-      documents: "Kit HSA/FSA y Montaje",
+      orders: "Pedidos y Chat",
+      routine: "Entrenamiento y Timer",
+      documents: IS_CANADA ? "Montaje y Kit CRA" : "Montaje y Kit HSA",
       warranty: "Garantía y Soporte",
+      profile: "Perfil y Dirección",
     },
   },
   fr: {
-    badge: "FONDÉ EN 1996 • PORTAIL PATIENT & PROPRIÉTAIRE",
-    h1: "Portail Patient & Propriétaire Evminov",
-    subtitle:
-      "Votre espace guidé sur 30 jours : minuteur de séance de décompression, biomécanique d'inclinaison, guide de fixation murale 16 pouces, dossier HSA/FSA imprimable et enregistrement de garantie 1 an.",
-    ownerCardTitle: "Personnalisez Votre Espace Propriétaire",
-    ownerCardDesc:
-      "Saisissez votre référence de commande et e-mail pour pré-remplir votre dossier HSA/FSA et votre garantie, ou explorez immédiatement l'espace interactif.",
-    signedInAs: "Espace Propriétaire Actif",
-    signOut: "Changer de Profil",
-    activateBtn: "Activer le Profil",
+    badge: "FONDÉ EN 1996 • PORTAIL CLIENT & PATIENT",
+    h1: IS_CANADA ? "Portail Client & Patient Evminov Canada" : "Portail Client & Patient Evminov",
+    subtitle: IS_CANADA
+      ? "Suivez vos commandes, discutez avec votre spécialiste, liez une référence EV-..., chronométrez vos séances, imprimez vos reçus Assurance / ARC et activez votre garantie 1 an."
+      : "Suivez vos commandes, discutez avec votre spécialiste, liez une référence EV-..., chronométrez vos séances, imprimez vos justificatifs HSA/FSA et activez votre garantie 1 an.",
+    ordersCountLabel: "Commandes",
+    warrantyActiveLabel: "Garantie Active",
+    warrantyPendingLabel: "Garantie Prête",
+    activeWarrantiesTitle: "Garanties Enregistrées & Commandes Couvertes",
+    activeWarrantiesEmpty: "Enregistrez votre garantie structurelle de 1 an ci-dessous avec votre référence.",
+    lmnBuilderCta: IS_CANADA ? "Ouvrir le Guide Assurance / ARC →" : "Ouvrir l'Assistant LMN →",
     tabs: {
-      overview: "Aperçu & Plan 30 Jours",
-      routine: "Minuteur & Vidéos",
-      biometrics: "Biométrie & Suivi",
-      documents: "Kit HSA/FSA & Montage",
+      orders: "Commandes & Chat",
+      routine: "Séances & Minuteur",
+      documents: IS_CANADA ? "Montage & Kit ARC" : "Montage & Kit HSA",
       warranty: "Garantie & Support",
-    },
-  },
-  uk: {
-    badge: "ЗАСНОВАНО 1996 • КАБІНЕТ ПАЦІЄНТА ТА ВЛАСНИКА",
-    h1: "Кабінет Пацієнта та Власника Євмінова",
-    subtitle:
-      "Ваш інтерактивний простір на 30 днів: таймер занять, біомеханічний калькулятор тяги, інструкція монтажу на стійки 16 дюймів (США), комплект HSA/FSA для друку та реєстрація 1-річної гарантії.",
-    ownerCardTitle: "Персоналізуйте Кабінет Власника",
-    ownerCardDesc:
-      "Введіть номер замовлення та email для автозаповнення документів HSA/FSA і гарантії — або користуйтеся інтерактивним режимом одразу.",
-    signedInAs: "Профіль Власника Активовано",
-    signOut: "Змінити Профіль",
-    activateBtn: "Активувати Профіль",
-    tabs: {
-      overview: "Огляд і План 30 Днів",
-      routine: "Таймер і Відео",
-      biometrics: "Біометрія і Щоденник",
-      documents: "HSA/FSA та Монтаж",
-      warranty: "Гарантія та Підтримка",
-    },
-  },
-  ru: {
-    badge: "ОСНОВАНО В 1996 • КАБИНЕТ ПАЦИЕНТА И ВЛАДЕЛЬЦА",
-    h1: "Кабинет Пациента и Владельца Евминова",
-    subtitle:
-      "Ваше интерактивное пространство на 30 дней: таймер тренировок, биомеханика вытяжения, гид монтажа на стойки 16 дюймов (США), пакет HSA/FSA для печати и регистрация 1-летней гарантии.",
-    ownerCardTitle: "Персонализируйте Кабинет Владельца",
-    ownerCardDesc:
-      "Введите номер заказа и email для автозаполнения документов HSA/FSA и гарантии — или пользуйтесь интерактивным режимом прямо сейчас.",
-    signedInAs: "Профиль Владельца Активен",
-    signOut: "Сменить Профиль",
-    activateBtn: "Активировать Профиль",
-    tabs: {
-      overview: "Обзор и План 30 Дней",
-      routine: "Таймер и Видео",
-      biometrics: "Биометрия и Дневник",
-      documents: "HSA/FSA и Монтаж",
-      warranty: "Гарантия и Поддержка",
+      profile: "Profil & Adresse",
     },
   },
   de: {
-    badge: "GEGRÜNDET 1996 • PATIENTEN- & BESITZERPORTAL",
-    h1: "Evminov Patienten- & Besitzerportal",
-    subtitle:
-      "Ihr geführter 30-Tage-Arbeitsbereich für die Wirbelsäulen-Dekompression: interaktiver Sitzungstimer, Traktions-Biometrie, 16-Zoll-Holzständer-Montageanleitung (USA), druckbares HSA/FSA-LMN-Kit und 1-Jahres-Rahmengarantie-Registrierung.",
-    ownerCardTitle: "Besitzerbereich personalisieren",
-    ownerCardDesc:
-      "Geben Sie Ihre Bestellreferenz und E-Mail-Adresse ein, um Ihre HSA/FSA-Unterlagen und die 1-Jahres-Garantie vorab auszufüllen – oder erkunden Sie sofort den interaktiven Vorschaumodus.",
-    signedInAs: "Verifizierter Besitzerbereich aktiv",
-    signOut: "Profil wechseln",
-    activateBtn: "Besitzerprofil aktivieren",
+    badge: "GEGRÜNDET 1996 • KUNDEN- & PATIENTENPORTAL",
+    h1: IS_CANADA ? "Evminov Kanada Kunden- & Patientenportal" : "Evminov Kunden- & Patientenportal",
+    subtitle: IS_CANADA
+      ? "Bestellungen verfolgen, mit Beratern chatten, EV-... verknüpfen, Training timen, Extended-Health-/CRA-Belege drucken und 1-Jahres-Garantie aktivieren."
+      : "Bestellungen verfolgen, mit Beratern chatten, EV-... verknüpfen, Training timen, HSA/FSA-Unterlagen drucken und 1-Jahres-Garantie aktivieren.",
+    ordersCountLabel: "Bestellungen",
+    warrantyActiveLabel: "Garantie Aktiv",
+    warrantyPendingLabel: "Garantie Bereit",
+    activeWarrantiesTitle: "Registrierte Garantien & Abgedeckte Bestellungen",
+    activeWarrantiesEmpty: "Registrieren Sie unten Ihre 1-Jahres-Garantie mit Ihrer Bestellreferenz.",
+    lmnBuilderCta: "Interaktiven LMN-Generator öffnen →",
     tabs: {
-      overview: "Übersicht & 30-Tage-Plan",
-      routine: "Sitzungstimer & Videos",
-      biometrics: "Biometrie & Komfortlog",
-      documents: "HSA/FSA & Montage-Kit",
+      orders: "Bestellungen & Chat",
+      routine: "Training & Timer",
+      documents: IS_CANADA ? "Montage & CRA-Kit" : "Montage & HSA-Kit",
       warranty: "Garantie & Support",
+      profile: "Profil & Adresse",
+    },
+  },
+  uk: {
+    badge: "ЗАСНОВАНО 1996 • КАБІНЕТ КЛІЄНТА ТА ПАЦІЄНТА",
+    h1: IS_CANADA ? "Кабінет Клієнта Evminov Канада" : "Кабінет Клієнта та Пацієнта Євмінова",
+    subtitle: IS_CANADA
+      ? "Відстежуйте замовлення, переписуйтеся з оператором, прив'язуйте код EV-..., запускайте таймер занять, друкуйте чеки Extended Health / CRA та керуйте гарантією."
+      : "Відстежуйте замовлення, переписуйтеся з оператором, прив'язуйте код EV-..., запускайте таймер занять, друкуйте пакет HSA/FSA та керуйте гарантією.",
+    ordersCountLabel: "Замовлення",
+    warrantyActiveLabel: "Гарантія активна",
+    warrantyPendingLabel: "Гарантія 1 рік",
+    activeWarrantiesTitle: "Зареєстровані гарантії та покриті замовлення",
+    activeWarrantiesEmpty: "Активуйте офіційну 1-річну гарантію нижче за номером вашого замовлення або серійним номером.",
+    lmnBuilderCta: IS_CANADA ? "Гід для CRA / страховки →" : "Відкрити конструктор довідки LMN →",
+    tabs: {
+      orders: "Замовлення та Чат",
+      routine: "Тренування і Таймер",
+      documents: IS_CANADA ? "Монтаж і CRA" : "Монтаж і HSA/FSA",
+      warranty: "Гарантія та Підтримка",
+      profile: "Профіль та Адреса",
+    },
+  },
+  ru: {
+    badge: "ОСНОВАНО В 1996 • КАБИНЕТ КЛИЕНТА И ПАЦИЕНТА",
+    h1: IS_CANADA ? "Кабинет Клиента Evminov Канада" : "Кабинет Клиента и Пациента Евминова",
+    subtitle: IS_CANADA
+      ? "Отслеживайте заказ, общайтесь с оператором, привязывайте код EV-..., запускайте таймер тренировок, печатайте чеки Extended Health / CRA и управляйте гарантией."
+      : "Отслеживайте заказ, общайтесь с оператором, привязывайте код EV-..., запускайте таймер тренировок, печатайте пакет HSA/FSA и управляйте гарантией.",
+    ordersCountLabel: "Заказы",
+    warrantyActiveLabel: "Гарантия активна",
+    warrantyPendingLabel: "Гарантия 1 год",
+    activeWarrantiesTitle: "Зарегистрированные гарантии и покрытые заказы",
+    activeWarrantiesEmpty: "Активируйте официальную 1-летнюю гарантию ниже по номеру заказа или серийному номеру.",
+    lmnBuilderCta: IS_CANADA ? "Гид для CRA / страховки →" : "Открыть конструктор справки LMN →",
+    tabs: {
+      orders: "Заказы и Чат",
+      routine: "Тренировки и Таймер",
+      documents: IS_CANADA ? "Монтаж и CRA" : "Монтаж и HSA/FSA",
+      warranty: "Гарантия и Поддержка",
+      profile: "Профиль и Адрес",
     },
   },
 };
@@ -274,7 +255,7 @@ const GOAL_KEYS: ConditionGoal[] = [
 
 export function PatientPortalDashboard({ lang }: { lang: Locale }) {
   const copy = PORTAL_COPY[lang];
-  const ui = PORTAL_UI_COPY[lang];
+  const ui = getPortalUiCopy(lang);
   const authCopy = AUTH_UI_COPY[lang];
   const calcCopy = CALCULATOR_COPY[lang];
   const contra = LOCALIZED_CONTRAINDICATIONS[lang];
@@ -283,32 +264,44 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
   const [myOrders, setMyOrders] = useState<OrderRecord[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
 
-  useEffect(() => {
+  const loadMyOrders = useCallback(async () => {
     if (!user) {
       setMyOrders([]);
       return;
     }
-    let cancelled = false;
     setOrdersLoading(true);
-    fetch("/api/orders/my", { credentials: "include" })
-      .then((res) =>
-        res.ok
-          ? (res.json() as Promise<{ orders?: OrderRecord[] }>)
-          : Promise.resolve({ orders: [] as OrderRecord[] })
-      )
-      .then((data) => {
-        if (!cancelled) setMyOrders(data.orders || []);
-      })
-      .catch(() => {
-        if (!cancelled) setMyOrders([]);
-      })
-      .finally(() => {
-        if (!cancelled) setOrdersLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+    try {
+      const res = await fetch("/api/orders/my", { credentials: "include" });
+      if (res.ok) {
+        const data = (await res.json()) as { orders?: OrderRecord[] };
+        setMyOrders(data.orders || []);
+      }
+    } catch {
+      // keep prior state on transient failure
+    } finally {
+      setOrdersLoading(false);
+    }
   }, [user]);
+
+  useEffect(() => {
+    void loadMyOrders();
+  }, [loadMyOrders]);
+
+  const purchaseOrders = useMemo(
+    () => myOrders.filter((o) => o.mode !== "warranty_registration"),
+    [myOrders]
+  );
+  const warrantyRecords = useMemo(
+    () => myOrders.filter((o) => o.mode === "warranty_registration"),
+    [myOrders]
+  );
+
+  const primaryOrder = purchaseOrders[0] || null;
+  const hasActiveWarrantyCoverage =
+    warrantyRecords.length > 0 ||
+    purchaseOrders.some((o) =>
+      ["paid", "in_production", "shipped", "delivered"].includes(o.status)
+    );
 
   const rawStored = useSyncExternalStore(
     subscribePortalStore,
@@ -316,69 +309,49 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
     getServerPortalSnapshot
   );
 
-  const savedState: PortalSavedState = useMemo(() => {
-    if (!rawStored) return DEFAULT_PORTAL_STATE;
+  const trainingState: PortalTrainingState = useMemo(() => {
+    if (!rawStored) return DEFAULT_TRAINING_STATE;
     try {
-      const parsed = JSON.parse(rawStored) as Partial<PortalSavedState>;
+      const parsed = JSON.parse(rawStored) as Partial<PortalTrainingState>;
       return {
-        ownerName: typeof parsed.ownerName === "string" ? parsed.ownerName : "",
-        ownerEmail: typeof parsed.ownerEmail === "string" ? parsed.ownerEmail : "",
-        orderRef: typeof parsed.orderRef === "string" ? parsed.orderRef : "",
-        completedDays: Array.isArray(parsed.completedDays)
-          ? parsed.completedDays
-          : DEFAULT_PORTAL_STATE.completedDays,
-        mountChecklist: Array.isArray(parsed.mountChecklist)
-          ? parsed.mountChecklist
-          : DEFAULT_PORTAL_STATE.mountChecklist,
-        comfortLog:
-          Array.isArray(parsed.comfortLog) && parsed.comfortLog.length > 0
-            ? parsed.comfortLog
-            : DEFAULT_PORTAL_STATE.comfortLog,
+        completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+        mountChecklist: Array.isArray(parsed.mountChecklist) ? parsed.mountChecklist : [],
+        comfortLog: Array.isArray(parsed.comfortLog) ? parsed.comfortLog : [],
       };
     } catch {
-      return DEFAULT_PORTAL_STATE;
+      return DEFAULT_TRAINING_STATE;
     }
   }, [rawStored]);
 
-  const [activeTab, setActiveTab] = useState<PortalTab>("overview");
+  const [activeTab, setActiveTab] = useState<PortalTab>("orders");
 
-  const [nameInput, setNameInput] = useState("");
-  const [emailInput, setEmailInput] = useState("");
-  const [orderInput, setOrderInput] = useState("");
-  const [profileNotice, setProfileNotice] = useState<string | null>(null);
-
+  // Training & Timer state
   const [presetMinutes, setPresetMinutes] = useState(10);
   const [secondsLeft, setSecondsLeft] = useState(600);
   const [timerRunning, setTimerRunning] = useState(false);
   const [sessionCompletedBanner, setSessionCompletedBanner] = useState(false);
-
   const [goal, setGoal] = useState<ConditionGoal>("hernia");
-  const [weightLbs, setWeightLbs] = useState(175);
-  const [heightIn, setHeightIn] = useState(70);
   const [angle, setAngle] = useState(15);
   const [beforeScore, setBeforeScore] = useState(6);
   const [afterScore, setAfterScore] = useState(3);
   const [comfortNote, setComfortNote] = useState("");
 
+  // Optional custom print overrides if user hasn't linked an order yet
+  const [customDocOrderRef, setCustomDocOrderRef] = useState("");
+
+  // Warranty form state
   const [warrantyModel, setWarrantyModel] = useState(PRODUCTS[0].slug);
   const [warrantyFinish, setWarrantyFinish] = useState("Light Natural Pine");
   const [warrantyName, setWarrantyName] = useState("");
   const [warrantyEmail, setWarrantyEmail] = useState("");
   const [warrantyOrderRef, setWarrantyOrderRef] = useState("");
-  const [warrantyState, setWarrantyState] = useState("California");
+  const [warrantyState, setWarrantyState] = useState("");
   const [warrantyBusy, setWarrantyBusy] = useState(false);
   const [warrantyRefResult, setWarrantyRefResult] = useState<string | null>(null);
   const [warrantyError, setWarrantyError] = useState<string | null>(null);
 
-  const physics = calculateTractionPhysics(weightLbs, angle);
   const inclineRec = recommendIncline(goal);
-  const boardRec = recommendBoardModel(weightLbs, heightIn, false);
-  const matchedProd =
-    PRODUCTS.find((p) => p.slug === boardRec.slug) || PRODUCTS[0];
-  const matchedProdLocalized = getLocalizedProduct(matchedProd, lang);
-
-  const isOwnerLinked = Boolean(savedState.ownerEmail || savedState.orderRef);
-  const completedCount = savedState.completedDays.length;
+  const completedCount = trainingState.completedDays.length;
   const progressPct = Math.min(100, Math.round((completedCount / 30) * 100));
 
   useEffect(() => {
@@ -403,56 +376,20 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
     setSecondsLeft(minutes * 60);
   };
 
-  const handleSaveOwnerProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmedEmail = emailInput.trim();
-    const trimmedOrder = orderInput.trim().toUpperCase();
-    const trimmedName = nameInput.trim();
-    if (!trimmedEmail && !trimmedOrder) {
-      setProfileNotice(ui.profileMissingMsg);
-      return;
-    }
-    const nextState: PortalSavedState = {
-      ...savedState,
-      ownerName: trimmedName || savedState.ownerName || ui.defaultOwnerName,
-      ownerEmail: trimmedEmail || savedState.ownerEmail,
-      orderRef: trimmedOrder || savedState.orderRef || "OWNER-VERIFIED",
-    };
-    writePortalState(nextState);
-    setWarrantyName(nextState.ownerName);
-    setWarrantyEmail(nextState.ownerEmail);
-    setWarrantyOrderRef(nextState.orderRef);
-    setProfileNotice(ui.profileSavedMsg);
-    sendGTMEvent("portal_profile_activated", { has_order_ref: Boolean(trimmedOrder) });
-  };
-
-  const handleClearOwnerProfile = () => {
-    writePortalState({
-      ...savedState,
-      ownerName: "",
-      ownerEmail: "",
-      orderRef: "",
-    });
-    setNameInput("");
-    setEmailInput("");
-    setOrderInput("");
-    setProfileNotice(null);
-  };
-
   const toggleDay = (day: number) => {
-    const exists = savedState.completedDays.includes(day);
+    const exists = trainingState.completedDays.includes(day);
     const nextDays = exists
-      ? savedState.completedDays.filter((d) => d !== day)
-      : [...savedState.completedDays, day].sort((a, b) => a - b);
-    writePortalState({ ...savedState, completedDays: nextDays });
+      ? trainingState.completedDays.filter((d) => d !== day)
+      : [...trainingState.completedDays, day].sort((a, b) => a - b);
+    writeTrainingState({ ...trainingState, completedDays: nextDays });
   };
 
   const markNextDayComplete = () => {
     for (let d = 1; d <= 30; d++) {
-      if (!savedState.completedDays.includes(d)) {
-        writePortalState({
-          ...savedState,
-          completedDays: [...savedState.completedDays, d].sort((a, b) => a - b),
+      if (!trainingState.completedDays.includes(d)) {
+        writeTrainingState({
+          ...trainingState,
+          completedDays: [...trainingState.completedDays, d].sort((a, b) => a - b),
         });
         setSessionCompletedBanner(false);
         return;
@@ -461,11 +398,11 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
   };
 
   const toggleMountStep = (id: string) => {
-    const exists = savedState.mountChecklist.includes(id);
+    const exists = trainingState.mountChecklist.includes(id);
     const next = exists
-      ? savedState.mountChecklist.filter((item) => item !== id)
-      : [...savedState.mountChecklist, id];
-    writePortalState({ ...savedState, mountChecklist: next });
+      ? trainingState.mountChecklist.filter((item) => item !== id)
+      : [...trainingState.mountChecklist, id];
+    writeTrainingState({ ...trainingState, mountChecklist: next });
   };
 
   const handleAddComfortLog = (e: React.FormEvent) => {
@@ -475,7 +412,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
       day: "numeric",
     });
     const entry: ComfortEntry = {
-      id: `log-${savedState.comfortLog.length + 1}-${angle}`,
+      id: `log-${trainingState.comfortLog.length + 1}-${angle}`,
       dateLabel,
       angle,
       minutes: presetMinutes,
@@ -483,21 +420,36 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
       afterScore,
       note: comfortNote.trim() || ui.defaultLogNote(presetMinutes, angle),
     };
-    writePortalState({
-      ...savedState,
-      comfortLog: [entry, ...savedState.comfortLog].slice(0, 12),
+    writeTrainingState({
+      ...trainingState,
+      comfortLog: [entry, ...trainingState.comfortLog].slice(0, 12),
     });
     setComfortNote("");
     sendGTMEvent("portal_comfort_logged", { angle, delta: beforeScore - afterScore });
   };
 
+  const effectiveWarrantyModel =
+    warrantyModel || primaryOrder?.product_slug || PRODUCTS[0].slug;
+  const effectiveWarrantyName = (warrantyName || user?.name || "").trim();
+  const effectiveWarrantyEmail = (warrantyEmail || user?.email || "").trim();
+  const effectiveWarrantyOrderRef = (
+    warrantyOrderRef ||
+    primaryOrder?.order_ref ||
+    ""
+  ).trim();
+  const effectiveWarrantyState = (
+    warrantyState ||
+    primaryOrder?.state_or_country ||
+    user?.shippingState ||
+    (IS_CANADA ? "Ontario, Canada" : "California, USA")
+  ).trim();
+
   const handleRegisterWarranty = async (e: React.FormEvent) => {
     e.preventDefault();
-    const finalEmail = (warrantyEmail || savedState.ownerEmail).trim();
-    const finalName = (warrantyName || savedState.ownerName).trim();
-    const finalOrder = (warrantyOrderRef || savedState.orderRef).trim();
-
-    if (!finalEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(finalEmail)) {
+    if (
+      !effectiveWarrantyEmail ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(effectiveWarrantyEmail)
+    ) {
       setWarrantyError(ui.warrantyInvalidEmail);
       return;
     }
@@ -505,7 +457,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
     setWarrantyBusy(true);
     setWarrantyError(null);
     const selectedProduct =
-      PRODUCTS.find((p) => p.slug === warrantyModel) || PRODUCTS[0];
+      PRODUCTS.find((p) => p.slug === effectiveWarrantyModel) || PRODUCTS[0];
 
     try {
       const res = await fetch("/api/submit-order", {
@@ -513,14 +465,15 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "warranty_registration",
-          name: finalName || ui.defaultOwnerName,
-          email: finalEmail,
+          name: effectiveWarrantyName || ui.defaultOwnerName,
+          email: effectiveWarrantyEmail,
           product: selectedProduct.slug,
           productName: selectedProduct.name,
           finish: warrantyFinish,
-          stateOrCountry: warrantyState,
-          notes: `1-Year Structural Frame Warranty Registration | Order/Serial Ref: ${finalOrder || "Pending Verification"
-            }`,
+          stateOrCountry: effectiveWarrantyState,
+          notes: `1-Year Structural Frame Warranty Registration | Order/Serial Ref: ${
+            effectiveWarrantyOrderRef || "Pending Verification"
+          }`,
           lang,
         }),
       });
@@ -534,10 +487,9 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
       }
       setWarrantyRefResult(json.orderRef || "EV-WARRANTY-OK");
       sendGTMEvent("warranty_registered", { product_slug: selectedProduct.slug });
+      void loadMyOrders();
     } catch (err) {
-      setWarrantyError(
-        err instanceof Error ? err.message : ui.warrantyNetError
-      );
+      setWarrantyError(err instanceof Error ? err.message : ui.warrantyNetError);
     } finally {
       setWarrantyBusy(false);
     }
@@ -545,17 +497,9 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
-
-  const tabItems: Array<{ id: PortalTab; label: string; icon: typeof Activity }> = [
-    { id: "overview", label: copy.tabs.overview, icon: CalendarCheck },
-    { id: "routine", label: copy.tabs.routine, icon: Clock },
-    { id: "biometrics", label: copy.tabs.biometrics, icon: Sliders },
-    { id: "documents", label: copy.tabs.documents, icon: FileText },
-    { id: "warranty", label: copy.tabs.warranty, icon: ShieldCheck },
-  ];
-
   const featuredExercises = getLocalizedExercises(lang).slice(0, 6);
 
+  // UNAUTHENTICATED GATE
   if (authLoading || !user) {
     return (
       <div className="bg-slate-50/70 pb-20">
@@ -610,1142 +554,960 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
     );
   }
 
+  const tabItems: Array<{
+    id: PortalTab;
+    label: string;
+    icon: typeof Activity;
+    badge?: number;
+  }> = [
+    {
+      id: "orders",
+      label: copy.tabs.orders,
+      icon: Package,
+      badge: purchaseOrders.length > 0 ? purchaseOrders.length : undefined,
+    },
+    { id: "routine", label: copy.tabs.routine, icon: Clock },
+    { id: "documents", label: copy.tabs.documents, icon: FileText },
+    { id: "warranty", label: copy.tabs.warranty, icon: ShieldCheck },
+    { id: "profile", label: copy.tabs.profile, icon: User },
+  ];
+
+  const documentOrderRef =
+    primaryOrder?.order_ref ||
+    customDocOrderRef.trim().toUpperCase() ||
+    "____________________________";
+
+  return (
+    <div className="bg-slate-50/70 pb-20">
+      {/* Unified Slim Workspace Header (Zero duplicate forms) */}
+      <section className="no-print border-b border-slate-200 bg-gradient-to-r from-[#0B1628] via-[#0B1F3A] to-[#0E2949] text-white">
+        <div className="mx-auto max-w-7xl px-4 py-6 md:py-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span>{copy.badge}</span>
+              </div>
+              <h1 className="mt-1 font-display text-2xl font-black tracking-tight sm:text-3xl">
+                {user.name || user.email}
+              </h1>
+              <p className="mt-0.5 text-xs text-slate-300">{user.email}</p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2">
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    {copy.ordersCountLabel}
+                  </span>
+                  <strong className="text-sm font-black text-white">
+                    {purchaseOrders.length}
+                  </strong>
+                </div>
+                <div className="h-6 w-px bg-white/15" />
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    30-Day
+                  </span>
+                  <strong className="text-sm font-black text-emerald-400">
+                    {completedCount}/30
+                  </strong>
+                </div>
+                <div className="h-6 w-px bg-white/15" />
+                <div>
+                  <span className="block text-[10px] uppercase text-slate-400">
+                    1-Yr Frame
+                  </span>
+                  <strong className="text-xs font-extrabold text-sky-300">
+                    {hasActiveWarrantyCoverage
+                      ? copy.warrantyActiveLabel
+                      : copy.warrantyPendingLabel}
+                  </strong>
+                </div>
+              </div>
+
+              {user.role === "admin" && (
+                <Link
+                  href="/admin/"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2.5 font-extrabold text-slate-950 transition hover:bg-amber-200"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>{authCopy.adminPanelBtn}</span>
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => void logout()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 font-bold text-white transition hover:bg-white/20"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>{authCopy.signOut}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky 5-Tab Navigation Bar */}
+      <div className="no-print sticky top-[62px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4">
+          <div
+            role="tablist"
+            aria-label={ui.tablistAria}
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-3"
+          >
+            {tabItems.map((tab) => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
               return (
-              <div className="bg-slate-50/70 pb-20">
-                {/* Authenticated Account Bar */}
-                <div className="no-print border-b border-slate-200 bg-white">
-                  <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
-                    <div className="flex items-center gap-2 text-slate-700">
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                      <span>{authCopy.signedInAs}:</span>
-                      <strong className="text-slate-950">{user.name || user.email}</strong>
-                      <span className="hidden text-slate-500 sm:inline">({user.email})</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {user.role === "admin" && (
-                        <Link
-                          href="/admin/"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-1.5 font-extrabold text-amber-950 transition hover:bg-amber-200"
-                        >
-                          <ShieldCheck className="h-3.5 w-3.5" />
-                          <span>{authCopy.adminPanelBtn}</span>
-                        </Link>
-                      )}
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                    active
+                      ? "bg-[#0B1F3A] text-white shadow-sm"
+                      : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-950"
+                  }`}
+                >
+                  <Icon
+                    className={`h-4 w-4 ${active ? "text-emerald-400" : "text-slate-500"}`}
+                  />
+                  <span>{tab.label}</span>
+                  {tab.badge !== undefined && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-black ${
+                        active
+                          ? "bg-emerald-400 text-slate-950"
+                          : "bg-slate-200 text-slate-800"
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Unified Workspace Body */}
+      <div className="mx-auto max-w-7xl px-4 pt-6">
+        {/* TAB 1: ORDERS, LINKING & LIVE CHAT */}
+        {activeTab === "orders" && (
+          <MarketplaceOrderHub
+            lang={lang}
+            user={user}
+            view="orders"
+            onUserUpdated={(nextUser) => setUser(nextUser)}
+            orders={purchaseOrders}
+            ordersLoading={ordersLoading}
+            onRefreshOrders={() => void loadMyOrders()}
+            onOrderClaimed={(claimedOrder) => {
+              setMyOrders((prev) => {
+                const exists = prev.some((o) => o.id === claimedOrder.id);
+                return exists
+                  ? prev.map((o) => (o.id === claimedOrder.id ? claimedOrder : o))
+                  : [claimedOrder, ...prev];
+              });
+            }}
+            onOrderEventAdded={(orderId: string, ev: OrderEvent) => {
+              setMyOrders((prev) =>
+                prev.map((ord) =>
+                  ord.id === orderId
+                    ? { ...ord, events: [...(ord.events || []), ev] }
+                    : ord
+                )
+              );
+            }}
+          />
+        )}
+
+        {/* TAB 2: TRAINING, TIMER, COMFORT LOG & 30-DAY TRACKER */}
+        {activeTab === "routine" && (
+          <div className="space-y-8">
+            <div className="grid gap-6 lg:grid-cols-12">
+              {/* Session Timer */}
+              <div className="rounded-3xl border border-slate-200 bg-[#0B1F3A] p-6 text-white shadow-lg md:p-8 lg:col-span-5">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                  {ui.timerEyebrow}
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-black">{ui.timerHeading}</h2>
+                <p className="mt-1 text-xs text-slate-300">
+                  {ui.timerSubPre} {angle}°, {ui.timerSubPost}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {[8, 10, 12, 15].map((min) => (
+                    <button
+                      key={min}
+                      type="button"
+                      onClick={() => selectTimerPreset(min)}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                        presetMinutes === min
+                          ? "bg-emerald-500 text-slate-950"
+                          : "bg-white/10 text-slate-200 hover:bg-white/20"
+                      }`}
+                    >
+                      {min} {ui.minUnit}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="my-7 flex items-center justify-center rounded-3xl border border-white/10 bg-black/30 py-8">
+                  <span className="font-mono text-6xl font-black tracking-tight text-white">
+                    {mm}:{ss}
+                  </span>
+                </div>
+
+                {sessionCompletedBanner && (
+                  <div className="mb-4 rounded-2xl border border-emerald-400/40 bg-emerald-500/20 p-3.5 text-xs text-emerald-100">
+                    <p className="font-bold">{ui.sessionCompleteMsg}</p>
+                    <button
+                      type="button"
+                      onClick={markNextDayComplete}
+                      className="mt-2 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-300"
+                    >
+                      {ui.logNextDayBtn}
+                    </button>
+                  </div>
+                )}
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setTimerRunning((prev) => !prev)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
+                  >
+                    {timerRunning ? (
+                      <>
+                        <Pause className="h-4 w-4" /> {ui.pauseBtn}
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-4 w-4 fill-current" />{" "}
+                        {secondsLeft === presetMinutes * 60
+                          ? ui.startSessionBtn
+                          : ui.resumeBtn}
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => selectTimerPreset(presetMinutes)}
+                    aria-label={ui.resetAria}
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white transition hover:bg-white/20"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Angle Calibration (Goal + Slider) & Comfort Log */}
+              <div className="space-y-6 lg:col-span-7">
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                    <Sliders className="h-4 w-4" />
+                    <span>{ui.bioHeading}</span>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {GOAL_KEYS.map((goalKey) => (
                       <button
+                        key={goalKey}
                         type="button"
-                        onClick={() => void logout()}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-bold text-slate-700 transition hover:bg-slate-100"
+                        onClick={() => {
+                          setGoal(goalKey);
+                          setAngle(recommendIncline(goalKey).startAngle);
+                        }}
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                          goal === goalKey
+                            ? "bg-[#0B1F3A] text-white"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
                       >
-                        <LogOut className="h-3.5 w-3.5" />
-                        <span>{authCopy.signOut}</span>
+                        {calcCopy.goals[goalKey]}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="mt-5">
+                    <div className="flex justify-between text-xs font-bold text-slate-700">
+                      <span>{ui.angleLabel}</span>
+                      <span className="text-emerald-700">
+                        {angle}° ({ui.recommendedWord}: {inclineRec.startAngle}°–
+                        {inclineRec.maxAngle}°)
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={8}
+                      max={30}
+                      value={angle}
+                      onChange={(e) => setAngle(Number(e.target.value))}
+                      aria-label={ui.angleLabel}
+                      className="mt-2 w-full accent-emerald-600"
+                    />
+                  </div>
+                </div>
+
+                {/* Before / After Comfort Log */}
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                    {ui.logEyebrow}
+                  </p>
+                  <h2 className="mt-1 font-display text-xl font-black text-slate-950">
+                    {ui.logHeading}
+                  </h2>
+
+                  <form onSubmit={handleAddComfortLog} className="mt-4 space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="rounded-2xl border border-slate-200 p-3.5">
+                        <div className="flex justify-between text-xs font-bold text-slate-700">
+                          <span>{ui.beforeLabel}</span>
+                          <span className="text-amber-600">{beforeScore} / 10</span>
+                        </div>
+                        <input
+                          type="range"
+                          min={1}
+                          max={10}
+                          value={beforeScore}
+                          onChange={(e) => setBeforeScore(Number(e.target.value))}
+                          aria-label={ui.beforeLabel}
+                          className="mt-2 w-full accent-amber-500"
+                        />
+                      </div>
+                      <div className="rounded-2xl border border-slate-200 p-3.5">
+                        <div className="flex justify-between text-xs font-bold text-slate-700">
+                          <span>{ui.afterLabel}</span>
+                          <span className="text-emerald-600">{afterScore} / 10</span>
+                        </div>
+                        <input
+                          type="range"
+                          min={1}
+                          max={10}
+                          value={afterScore}
+                          onChange={(e) => setAfterScore(Number(e.target.value))}
+                          aria-label={ui.afterLabel}
+                          className="mt-2 w-full accent-emerald-600"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="text"
+                        value={comfortNote}
+                        onChange={(e) => setComfortNote(e.target.value)}
+                        placeholder={ui.notePlaceholder}
+                        aria-label={ui.notePlaceholder}
+                        className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800"
+                      >
+                        <Activity className="h-4 w-4 text-emerald-400" />
+                        {ui.saveEntryBtn}
                       </button>
                     </div>
-                  </div>
-                </div>
+                  </form>
 
-                {/* Marketplace Order Timeline & Account Profile Hub */}
-                <MarketplaceOrderHub
-                  lang={lang}
-                  user={user}
-                  onUserUpdated={(nextUser) => setUser(nextUser)}
-                  orders={myOrders}
-                  ordersLoading={ordersLoading}
-                  onOrderEventAdded={(orderId: string, ev: OrderEvent) => {
-                    setMyOrders((prev) =>
-                      prev.map((ord) =>
-                        ord.id === orderId
-                          ? { ...ord, events: [...(ord.events || []), ev] }
-                          : ord
-                      )
-                    );
-                  }}
-                />
-
-                {/* Clinical Navy Hero + Inline Owner Access Card */}
-                <section className="no-print border-b border-slate-200 bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0E2949] text-white">
-                  <div className="mx-auto max-w-7xl px-4 py-10 md:py-14">
-                    <div className="grid items-center gap-8 lg:grid-cols-12">
-                      {/* Left Identity & Value Proposition */}
-                      <div className="lg:col-span-7">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
-                          <Sparkles className="h-3.5 w-3.5" />
-                          <span>{copy.badge}</span>
-                        </div>
-
-                        <h1 className="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-                          {copy.h1}
-                        </h1>
-
-                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                          {copy.subtitle}
-                        </p>
-
-                        <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-slate-200">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                            {ui.heroPills[0]}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-sky-400" />
-                            {ui.heroPills[1]}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-amber-300" />
-                            {ui.heroPills[2]}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Right Owner Personalization Card */}
-                      <div className="lg:col-span-5">
-                        <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md">
-                          {isOwnerLinked ? (
-                            <div className="space-y-4">
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="flex items-center gap-3">
-                                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300">
-                                    <UserCheck className="h-5 w-5" />
-                                  </span>
-                                  <div>
-                                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                                      {copy.signedInAs}
-                                    </p>
-                                    <p className="text-base font-extrabold text-white">
-                                      {savedState.ownerName || ui.defaultOwnerName}
-                                    </p>
-                                  </div>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={handleClearOwnerProfile}
-                                  className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
-                                >
-                                  {copy.signOut}
-                                </button>
-                              </div>
-
-                              <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-black/20 p-3.5 text-xs">
-                                <div>
-                                  <p className="text-slate-400">{ui.orderRefLabel}</p>
-                                  <p className="mt-0.5 font-mono font-bold text-white">
-                                    {savedState.orderRef || "EV-OWNER"}
-                                  </p>
-                                </div>
-                                <div>
-                                  <p className="text-slate-400">{ui.registeredEmailLabel}</p>
-                                  <p className="mt-0.5 truncate font-semibold text-white">
-                                    {savedState.ownerEmail || ui.previewModeValue}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <p className="text-xs text-slate-300">{ui.localSyncNote}</p>
-                            </div>
-                          ) : (
-                            <form onSubmit={handleSaveOwnerProfile} className="space-y-3">
-                              <div className="flex items-center justify-between">
-                                <h2 className="font-display text-base font-extrabold text-white">
-                                  {copy.ownerCardTitle}
-                                </h2>
-                                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
-                                  {ui.previewBadge}
-                                </span>
-                              </div>
-                              <p className="text-xs leading-relaxed text-slate-300">
-                                {copy.ownerCardDesc}
-                              </p>
-
-                              <div className="grid gap-2.5 sm:grid-cols-2">
-                                <input
-                                  type="text"
-                                  value={nameInput}
-                                  onChange={(e) => setNameInput(e.target.value)}
-                                  placeholder={ui.namePlaceholder}
-                                  aria-label={ui.namePlaceholder}
-                                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
-                                />
-                                <input
-                                  type="text"
-                                  value={orderInput}
-                                  onChange={(e) => setOrderInput(e.target.value)}
-                                  placeholder={ui.orderPlaceholder}
-                                  aria-label={ui.orderRefLabel}
-                                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
-                                />
-                              </div>
-                              <input
-                                type="email"
-                                value={emailInput}
-                                onChange={(e) => setEmailInput(e.target.value)}
-                                placeholder={ui.emailPlaceholder}
-                                aria-label={ui.registeredEmailLabel}
-                                className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
-                              />
-
-                              {profileNotice && (
-                                <p className="text-xs font-medium text-emerald-300">
-                                  {profileNotice}
-                                </p>
-                              )}
-
-                              <button
-                                type="submit"
-                                className="w-full rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400"
-                              >
-                                {copy.activateBtn}
-                              </button>
-                            </form>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* Sticky Sub-Navigation Tab Bar */}
-                <div className="no-print sticky top-[62px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-                  <div className="mx-auto max-w-7xl px-4">
-                    <div
-                      role="tablist"
-                      aria-label={ui.tablistAria}
-                      className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-3"
-                    >
-                      {tabItems.map((tab) => {
-                        const Icon = tab.icon;
-                        const active = activeTab === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={active}
-                            onClick={() => setActiveTab(tab.id)}
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${active
-                              ? "bg-[#0B1F3A] text-white shadow-sm"
-                              : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-950"
-                              }`}
-                          >
-                            <Icon
-                              className={`h-4 w-4 ${active ? "text-emerald-400" : "text-slate-500"}`}
-                            />
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Main Workspace Panels */}
-                <div className="mx-auto max-w-7xl px-4 pt-8">
-                  {/* TAB 1: OVERVIEW & 30-DAY PLAN */}
-                  {activeTab === "overview" && (
-                    <div className="space-y-8">
-                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                            {ui.kpiAngleLabel}
-                          </p>
-                          <p className="mt-2 font-display text-3xl font-black text-[#0B1F3A]">
-                            {angle}°
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-emerald-700">
-                            ~{physics.netTractionLbs} {ui.kpiAngleSubSuffix}
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                            {ui.kpiConsistencyLabel}
-                          </p>
-                          <p className="mt-2 font-display text-3xl font-black text-emerald-700">
-                            {completedCount} / 30
-                          </p>
-                          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div
-                              className="h-full rounded-full bg-emerald-500 transition-all"
-                              style={{ width: `${progressPct}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                            {ui.kpiMountLabel}
-                          </p>
-                          <p className="mt-2 font-display text-3xl font-black text-[#0B1F3A]">
-                            {savedState.mountChecklist.length} / {ui.mountSteps.length}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab("documents")}
-                            className="mt-1 text-xs font-bold text-teal-700 hover:underline"
-                          >
-                            {ui.kpiMountLink}
-                          </button>
-                        </div>
-
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                            {ui.kpiWarrantyLabel}
-                          </p>
-                          <p className="mt-2 font-display text-3xl font-black text-[#0B1F3A]">
-                            {ui.kpiWarrantyVal}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab("warranty")}
-                            className="mt-1 text-xs font-bold text-teal-700 hover:underline"
-                          >
-                            {ui.kpiWarrantyLink}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Interactive 30-Day Habit Tracker */}
-                      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                          <div>
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                              {ui.trackerEyebrow}
+                  {trainingState.comfortLog.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      {trainingState.comfortLog.slice(0, 4).map((entry) => (
+                        <div
+                          key={entry.id}
+                          className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 text-xs"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+                            <span>
+                              {entry.dateLabel} • {entry.angle}° • {entry.minutes}{" "}
+                              {ui.minUnit}
                             </span>
-                            <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
-                              {ui.trackerHeading}
-                            </h2>
-                            <p className="mt-1 text-sm text-slate-600">{ui.trackerSub}</p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab("routine")}
-                            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
-                          >
-                            <Play className="h-4 w-4 fill-current" />
-                            {ui.startTimerBtn}
-                          </button>
-                        </div>
-
-                        <div className="mt-6 grid gap-3 md:grid-cols-3">
-                          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-                            <p className="text-xs font-extrabold uppercase text-emerald-800">
-                              {ui.phases[0].badge}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-700">{ui.phases[0].text}</p>
-                          </div>
-                          <div className="rounded-2xl border border-sky-200 bg-sky-50/60 p-4">
-                            <p className="text-xs font-extrabold uppercase text-sky-900">
-                              {ui.phases[1].badge}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-700">{ui.phases[1].text}</p>
-                          </div>
-                          <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4">
-                            <p className="text-xs font-extrabold uppercase text-indigo-900">
-                              {ui.phases[2].badge}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-700">{ui.phases[2].text}</p>
-                          </div>
-                        </div>
-
-                        <div className="mt-6 grid grid-cols-5 gap-2.5 sm:grid-cols-6 md:grid-cols-10">
-                          {Array.from({ length: 30 }, (_, idx) => idx + 1).map((day) => {
-                            const done = savedState.completedDays.includes(day);
-                            return (
-                              <button
-                                key={day}
-                                type="button"
-                                onClick={() => toggleDay(day)}
-                                aria-pressed={done}
-                                className={`flex flex-col items-center justify-center rounded-2xl border py-3 text-xs font-bold transition ${done
-                                  ? "border-emerald-600 bg-emerald-600 text-white shadow-sm"
-                                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-500 hover:bg-white"
-                                  }`}
-                              >
-                                <span className="text-[10px] opacity-80">{ui.dayWord}</span>
-                                <span className="text-base font-black">{day}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Quick Links Grid */}
-                      <div className="grid gap-4 md:grid-cols-3">
-                        <Link
-                          href={getLocalizedHref("/calculator/", lang)}
-                          className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-teal-600 hover:shadow-md"
-                        >
-                          <Sliders className="h-6 w-6 text-teal-700" />
-                          <h3 className="mt-3 font-display text-base font-extrabold text-slate-950">
-                            {ui.quickLinks[0].title}
-                          </h3>
-                          <p className="mt-1 text-xs text-slate-600">
-                            {ui.quickLinks[0].desc}
-                          </p>
-                        </Link>
-                        <Link
-                          href={getLocalizedHref("/welcome/", lang)}
-                          className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-teal-600 hover:shadow-md"
-                        >
-                          <BookOpen className="h-6 w-6 text-emerald-700" />
-                          <h3 className="mt-3 font-display text-base font-extrabold text-slate-950">
-                            {ui.quickLinks[1].title}
-                          </h3>
-                          <p className="mt-1 text-xs text-slate-600">
-                            {ui.quickLinks[1].desc}
-                          </p>
-                        </Link>
-                        <Link
-                          href={getLocalizedHref(
-                            "/order/?product=2-piece-folding-board&step=1#order-form",
-                            lang
-                          )}
-                          className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-teal-600 hover:shadow-md"
-                        >
-                          <Wrench className="h-6 w-6 text-amber-600" />
-                          <h3 className="mt-3 font-display text-base font-extrabold text-slate-950">
-                            {ui.quickLinks[2].title}
-                          </h3>
-                          <p className="mt-1 text-xs text-slate-600">
-                            {ui.quickLinks[2].desc}
-                          </p>
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* TAB 2: SESSION TIMER & GUIDED ROUTINE */}
-                  {activeTab === "routine" && (
-                    <div className="space-y-8">
-                      <div className="grid gap-6 lg:grid-cols-12">
-                        <div className="rounded-3xl border border-slate-200 bg-[#0B1F3A] p-6 text-white shadow-lg lg:col-span-5 md:p-8">
-                          <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                            {ui.timerEyebrow}
-                          </p>
-                          <h2 className="mt-1 font-display text-2xl font-black">
-                            {ui.timerHeading}
-                          </h2>
-                          <p className="mt-1 text-xs text-slate-300">
-                            {ui.timerSubPre} {angle}°, {ui.timerSubPost}
-                          </p>
-
-                          <div className="mt-5 flex flex-wrap gap-2">
-                            {[8, 10, 12, 15].map((min) => (
-                              <button
-                                key={min}
-                                type="button"
-                                onClick={() => selectTimerPreset(min)}
-                                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${presetMinutes === min
-                                  ? "bg-emerald-500 text-slate-950"
-                                  : "bg-white/10 text-slate-200 hover:bg-white/20"
-                                  }`}
-                              >
-                                {min} {ui.minUnit}
-                              </button>
-                            ))}
-                          </div>
-
-                          <div className="my-7 flex items-center justify-center rounded-3xl border border-white/10 bg-black/30 py-8">
-                            <span className="font-mono text-6xl font-black tracking-tight text-white">
-                              {mm}:{ss}
+                            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
+                              {ui.tensionWord}: {entry.beforeScore} → {entry.afterScore}
                             </span>
                           </div>
-
-                          {sessionCompletedBanner && (
-                            <div className="mb-4 rounded-2xl border border-emerald-400/40 bg-emerald-500/20 p-3.5 text-xs text-emerald-100">
-                              <p className="font-bold">{ui.sessionCompleteMsg}</p>
-                              <button
-                                type="button"
-                                onClick={markNextDayComplete}
-                                className="mt-2 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-300"
-                              >
-                                {ui.logNextDayBtn}
-                              </button>
-                            </div>
-                          )}
-
-                          <div className="flex items-center gap-3">
-                            <button
-                              type="button"
-                              onClick={() => setTimerRunning((prev) => !prev)}
-                              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
-                            >
-                              {timerRunning ? (
-                                <>
-                                  <Pause className="h-4 w-4" /> {ui.pauseBtn}
-                                </>
-                              ) : (
-                                <>
-                                  <Play className="h-4 w-4 fill-current" />{" "}
-                                  {secondsLeft === presetMinutes * 60
-                                    ? ui.startSessionBtn
-                                    : ui.resumeBtn}
-                                </>
-                              )}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => selectTimerPreset(presetMinutes)}
-                              aria-label={ui.resetAria}
-                              className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-white transition hover:bg-white/20"
-                            >
-                              <RotateCcw className="h-4 w-4" />
-                            </button>
-                          </div>
+                          <p className="mt-1 text-slate-600">{entry.note}</p>
                         </div>
-
-                        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 md:p-8">
-                          <p className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                            {ui.flowEyebrow}
-                          </p>
-                          <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
-                            {ui.flowHeading}
-                          </h2>
-
-                          <div className="mt-6 space-y-4">
-                            {ui.flowSteps.map((st, idx) => (
-                              <div
-                                key={st.title}
-                                className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
-                              >
-                                <span
-                                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white ${idx === 0
-                                    ? "bg-teal-700"
-                                    : idx === 1
-                                      ? "bg-emerald-600"
-                                      : "bg-[#0B1F3A]"
-                                    }`}
-                                >
-                                  {idx + 1}
-                                </span>
-                                <div>
-                                  <h3 className="text-sm font-extrabold text-slate-950">
-                                    {st.title}
-                                  </h3>
-                                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    {st.desc}
-                                  </p>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="grid gap-6 md:grid-cols-2">
-                        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                          <h3 className="mb-3 font-display text-lg font-extrabold text-slate-950">
-                            {ui.video1Heading}
-                          </h3>
-                          <LiteYouTube
-                            videoId={SITE_CONFIG.videos.methodDemo.id}
-                            title={ui.video1Heading}
-                            thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
-                          />
-                        </div>
-                        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                          <h3 className="mb-3 font-display text-lg font-extrabold text-slate-950">
-                            {ui.video2Heading}
-                          </h3>
-                          <LiteYouTube
-                            videoId={SITE_CONFIG.videos.wallMounting.id}
-                            title={ui.video2Heading}
-                            thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <h2 className="font-display text-2xl font-black text-slate-950">
-                          {ui.libraryHeading}
-                        </h2>
-                        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                          {featuredExercises.map((ex) => (
-                            <article
-                              key={ex.id}
-                              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
-                            >
-                              <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase text-teal-700">
-                                <span>{ex.categoryLabel}</span>
-                                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800">
-                                  {ex.angle} • {ex.duration}
-                                </span>
-                              </div>
-                              <h3 className="mt-2 font-display text-base font-extrabold text-slate-950">
-                                {ex.title}
-                              </h3>
-                              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                                {ex.description}
-                              </p>
-                              <ol className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-700">
-                                {ex.steps.map((step, i) => (
-                                  <li key={step} className="flex gap-2">
-                                    <span className="font-bold text-teal-700">{i + 1}.</span>
-                                    <span>{step}</span>
-                                  </li>
-                                ))}
-                              </ol>
-                            </article>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* TAB 3: BIOMETRICS & COMFORT LOG */}
-                  {activeTab === "biometrics" && (
-                    <div className="grid gap-6 lg:grid-cols-12">
-                      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 md:p-8">
-                        <p className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                          {ui.bioEyebrow}
-                        </p>
-                        <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
-                          {ui.bioHeading}
-                        </h2>
-
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {GOAL_KEYS.map((goalKey) => (
-                            <button
-                              key={goalKey}
-                              type="button"
-                              onClick={() => {
-                                setGoal(goalKey);
-                                setAngle(recommendIncline(goalKey).startAngle);
-                              }}
-                              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${goal === goalKey
-                                ? "bg-[#0B1F3A] text-white"
-                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                                }`}
-                            >
-                              {calcCopy.goals[goalKey]}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="mt-6 space-y-5">
-                          <div>
-                            <div className="flex justify-between text-xs font-bold text-slate-700">
-                              <span>{ui.weightLabel}</span>
-                              <span>
-                                {weightLbs} {calcCopy.lbsUnit} ({lbsToKg(weightLbs)}{" "}
-                                {calcCopy.kgUnit})
-                              </span>
-                            </div>
-                            <input
-                              type="range"
-                              min={90}
-                              max={330}
-                              value={weightLbs}
-                              onChange={(e) => setWeightLbs(Number(e.target.value))}
-                              aria-label={ui.weightLabel}
-                              className="mt-2 w-full accent-teal-700"
-                            />
-                          </div>
-
-                          <div>
-                            <div className="flex justify-between text-xs font-bold text-slate-700">
-                              <span>{ui.heightLabel}</span>
-                              <span>{inchesToFeet(heightIn)}</span>
-                            </div>
-                            <input
-                              type="range"
-                              min={58}
-                              max={81}
-                              value={heightIn}
-                              onChange={(e) => setHeightIn(Number(e.target.value))}
-                              aria-label={ui.heightLabel}
-                              className="mt-2 w-full accent-teal-700"
-                            />
-                          </div>
-
-                          <div>
-                            <div className="flex justify-between text-xs font-bold text-slate-700">
-                              <span>{ui.angleLabel}</span>
-                              <span className="text-emerald-700">
-                                {angle}° ({ui.recommendedWord}: {inclineRec.startAngle}°–
-                                {inclineRec.maxAngle}°)
-                              </span>
-                            </div>
-                            <input
-                              type="range"
-                              min={8}
-                              max={35}
-                              value={angle}
-                              onChange={(e) => setAngle(Number(e.target.value))}
-                              aria-label={ui.angleLabel}
-                              className="mt-2 w-full accent-emerald-600"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-slate-950 p-4 text-center text-white">
-                          <div>
-                            <p className="text-[11px] text-slate-400">{ui.netPullLabel}</p>
-                            <p className="mt-1 text-xl font-black text-emerald-400">
-                              {physics.netTractionLbs} {calcCopy.pullUnit}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[11px] text-slate-400">{ui.pctBwLabel}</p>
-                            <p className="mt-1 text-xl font-black text-sky-400">
-                              {physics.percentBodyWeight}%
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[11px] text-slate-400">{ui.estUnloadLabel}</p>
-                            <p className="mt-1 text-xl font-black text-white">
-                              ~{physics.estimatedDiscUnloadingPct}%
-                            </p>
-                          </div>
-                        </div>
-
-                        <p className="mt-4 text-xs text-slate-600">
-                          <strong className="text-slate-900">{ui.matchedBoardLabel}</strong>{" "}
-                          {matchedProdLocalized.name} —{" "}
-                          {getLocalizedBoardRecReason(boardRec.slug, lang)}
-                        </p>
-                      </div>
-
-                      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-6 md:p-8">
-                        <p className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                          {ui.logEyebrow}
-                        </p>
-                        <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
-                          {ui.logHeading}
-                        </h2>
-
-                        <form onSubmit={handleAddComfortLog} className="mt-5 space-y-4">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="rounded-2xl border border-slate-200 p-3.5">
-                              <div className="flex justify-between text-xs font-bold text-slate-700">
-                                <span>{ui.beforeLabel}</span>
-                                <span className="text-amber-600">{beforeScore} / 10</span>
-                              </div>
-                              <input
-                                type="range"
-                                min={1}
-                                max={10}
-                                value={beforeScore}
-                                onChange={(e) => setBeforeScore(Number(e.target.value))}
-                                aria-label={ui.beforeLabel}
-                                className="mt-2 w-full accent-amber-500"
-                              />
-                            </div>
-                            <div className="rounded-2xl border border-slate-200 p-3.5">
-                              <div className="flex justify-between text-xs font-bold text-slate-700">
-                                <span>{ui.afterLabel}</span>
-                                <span className="text-emerald-600">{afterScore} / 10</span>
-                              </div>
-                              <input
-                                type="range"
-                                min={1}
-                                max={10}
-                                value={afterScore}
-                                onChange={(e) => setAfterScore(Number(e.target.value))}
-                                aria-label={ui.afterLabel}
-                                className="mt-2 w-full accent-emerald-600"
-                              />
-                            </div>
-                          </div>
-
-                          <input
-                            type="text"
-                            value={comfortNote}
-                            onChange={(e) => setComfortNote(e.target.value)}
-                            placeholder={ui.notePlaceholder}
-                            aria-label={ui.notePlaceholder}
-                            className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                          />
-
-                          <button
-                            type="submit"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800"
-                          >
-                            <Activity className="h-4 w-4 text-emerald-400" />
-                            {ui.saveEntryBtn}
-                          </button>
-                        </form>
-
-                        <div className="mt-6 space-y-2.5">
-                          {savedState.comfortLog.map((entry) => (
-                            <div
-                              key={entry.id}
-                              className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs"
-                            >
-                              <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
-                                <span>
-                                  {entry.dateLabel} • {entry.angle}° • {entry.minutes}{" "}
-                                  {ui.minUnit}
-                                </span>
-                                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
-                                  {ui.tensionWord}: {entry.beforeScore} → {entry.afterScore}
-                                </span>
-                              </div>
-                              <p className="mt-1 text-slate-600">{entry.note}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* TAB 4: HSA/FSA PRINTABLE KIT, 16" STUD MOUNTING & SAFETY */}
-                  {activeTab === "documents" && (
-                    <div className="space-y-8">
-                      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-                        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
-                          <div>
-                            <EvminovBrandLockup size={34} />
-                            <p className="mt-2 text-xs font-semibold text-slate-500">
-                              {SITE_CONFIG.address.full} • {SITE_CONFIG.phoneDisplay} •{" "}
-                              {SITE_CONFIG.supportEmail}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => window.print()}
-                            className="no-print inline-flex items-center gap-2 rounded-full bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-teal-800"
-                          >
-                            <Printer className="h-4 w-4 text-emerald-400" />
-                            {ui.printBtn}
-                          </button>
-                        </div>
-
-                        <div className="mt-6">
-                          <h2 className="font-display text-xl font-black text-slate-950">
-                            {ui.hsaHeading}
-                          </h2>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                            {ui.hsaNote}
-                          </p>
-
-                          <div className="mt-5 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-xs sm:grid-cols-2">
-                            <div>
-                              <p className="font-bold uppercase text-slate-500">
-                                {ui.ownerFieldLabel}
-                              </p>
-                              <p className="mt-0.5 text-sm font-extrabold text-slate-950">
-                                {savedState.ownerName || "____________________________"}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="font-bold uppercase text-slate-500">
-                                {ui.orderFieldLabel}
-                              </p>
-                              <p className="mt-0.5 font-mono text-sm font-extrabold text-slate-950">
-                                {savedState.orderRef || "____________________________"}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="font-bold uppercase text-slate-500">
-                                {ui.classFieldLabel}
-                              </p>
-                              <p className="mt-0.5 font-semibold text-slate-900">
-                                {SITE_CONFIG.compliance.classification}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="font-bold uppercase text-slate-500">
-                                {ui.patentFieldLabel}
-                              </p>
-                              <p className="mt-0.5 font-semibold text-slate-900">
-                                {SITE_CONFIG.compliance.patentsSummary}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="mt-5 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-xs leading-relaxed text-slate-700">
-                            <p className="font-extrabold text-sky-950">
-                              {ui.hsaStepsTitle}
-                            </p>
-                            <ol className="mt-2 list-decimal space-y-1 pl-4">
-                              {ui.hsaSteps.map((step) => (
-                                <li key={step}>{step}</li>
-                              ))}
-                            </ol>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="no-print rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-                        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                          <ClipboardCheck className="h-4 w-4" />
-                          <span>{ui.mountEyebrow}</span>
-                        </div>
-                        <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
-                          {ui.mountHeading}
-                        </h2>
-
-                        <div className="mt-5 space-y-3">
-                          {ui.mountSteps.map((step) => {
-                            const checked = savedState.mountChecklist.includes(step.id);
-                            return (
-                              <label
-                                key={step.id}
-                                className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition ${checked
-                                  ? "border-emerald-300 bg-emerald-50/60"
-                                  : "border-slate-200 bg-white hover:border-slate-300"
-                                  }`}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={() => toggleMountStep(step.id)}
-                                  className="mt-1 h-4 w-4 rounded accent-emerald-600"
-                                />
-                                <div>
-                                  <p className="text-sm font-extrabold text-slate-950">
-                                    {step.title}
-                                  </p>
-                                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                                    {step.detail}
-                                  </p>
-                                </div>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-6 md:p-8">
-                        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800">
-                          <ShieldAlert className="h-4 w-4" />
-                          <span>{ui.safetyEyebrow}</span>
-                        </div>
-                        <h2 className="mt-1 font-display text-xl font-black text-slate-950">
-                          {ui.safetyHeading}
-                        </h2>
-
-                        <div className="mt-4 grid gap-6 text-xs text-slate-700 md:grid-cols-2">
-                          <div>
-                            <p className="font-extrabold text-slate-950">
-                              {ui.doNotUseLabel}
-                            </p>
-                            <ul className="mt-2 list-disc space-y-1.5 pl-4">
-                              {contra.absolute.map((item) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <p className="font-extrabold text-slate-950">
-                              {ui.clearanceLabel}
-                            </p>
-                            <ul className="mt-2 list-disc space-y-1.5 pl-4">
-                              {contra.precautions.map((item) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                            <p className="mt-4 font-extrabold text-slate-950">
-                              {ui.dailyChecksLabel}
-                            </p>
-                            <ul className="mt-2 list-disc space-y-1.5 pl-4">
-                              {contra.safetyRules.map((item) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* TAB 5: 1-YEAR WARRANTY REGISTRATION & GLENDALE SUPPORT */}
-                  {activeTab === "warranty" && (
-                    <div className="grid gap-6 lg:grid-cols-12">
-                      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 md:p-8">
-                        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
-                          <Award className="h-3.5 w-3.5" />
-                          <span>{ui.warrantyBadge}</span>
-                        </div>
-                        <h2 className="mt-3 font-display text-2xl font-black text-slate-950">
-                          {ui.warrantyHeading}
-                        </h2>
-                        <p className="mt-1 text-sm text-slate-600">{ui.warrantySub}</p>
-
-                        {warrantyRefResult ? (
-                          <div className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-50 p-6">
-                            <CheckCircle2 className="h-8 w-8 text-emerald-600" />
-                            <h3 className="mt-3 font-display text-lg font-black text-emerald-950">
-                              {ui.warrantySuccessTitle}
-                            </h3>
-                            <p className="mt-1 text-sm text-emerald-900">
-                              {ui.warrantySuccessRef}{" "}
-                              <strong className="font-mono">{warrantyRefResult}</strong>
-                            </p>
-                            <p className="mt-2 text-xs text-emerald-800">
-                              {ui.warrantySuccessNote}
-                            </p>
-                          </div>
-                        ) : (
-                          <form onSubmit={handleRegisterWarranty} className="mt-6 space-y-4">
-                            <div className="grid gap-4 sm:grid-cols-2">
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.modelLabel}
-                                </label>
-                                <select
-                                  value={warrantyModel}
-                                  onChange={(e) => setWarrantyModel(e.target.value)}
-                                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                >
-                                  {PRODUCTS.map((p) => (
-                                    <option key={p.slug} value={p.slug}>
-                                      {getLocalizedProduct(p, lang).name}
-                                    </option>
-                                  ))}
-                                </select>
-                              </div>
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.finishLabel}
-                                </label>
-                                <select
-                                  value={warrantyFinish}
-                                  onChange={(e) => setWarrantyFinish(e.target.value)}
-                                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                >
-                                  {ui.finishOptions.map((opt) => (
-                                    <option key={opt.value} value={opt.value}>
-                                      {opt.label}
-                                    </option>
-                                  ))}
-                                </select>
-                              </div>
-                            </div>
-
-                            <div className="grid gap-4 sm:grid-cols-2">
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.fullNameLabel}
-                                </label>
-                                <input
-                                  type="text"
-                                  required
-                                  value={warrantyName || savedState.ownerName}
-                                  onChange={(e) => setWarrantyName(e.target.value)}
-                                  placeholder={ui.namePlaceholder}
-                                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                />
-                              </div>
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.emailFieldLabel}
-                                </label>
-                                <input
-                                  type="email"
-                                  required
-                                  value={warrantyEmail || savedState.ownerEmail}
-                                  onChange={(e) => setWarrantyEmail(e.target.value)}
-                                  placeholder={ui.emailPlaceholder}
-                                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                />
-                              </div>
-                            </div>
-
-                            <div className="grid gap-4 sm:grid-cols-2">
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.orderSerialLabel}
-                                </label>
-                                <input
-                                  type="text"
-                                  value={warrantyOrderRef || savedState.orderRef}
-                                  onChange={(e) => setWarrantyOrderRef(e.target.value)}
-                                  placeholder={ui.orderPlaceholder}
-                                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                />
-                              </div>
-                              <div>
-                                <label className="block text-xs font-bold text-slate-700">
-                                  {ui.stateCountryLabel}
-                                </label>
-                                <input
-                                  type="text"
-                                  value={warrantyState}
-                                  onChange={(e) => setWarrantyState(e.target.value)}
-                                  placeholder="California, USA"
-                                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
-                                />
-                              </div>
-                            </div>
-
-                            {warrantyError && (
-                              <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
-                                {warrantyError}
-                              </p>
-                            )}
-
-                            <button
-                              type="submit"
-                              disabled={warrantyBusy}
-                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60"
-                            >
-                              <ShieldCheck className="h-4 w-4" />
-                              {warrantyBusy ? ui.registeringBtn : ui.activateWarrantyBtn}
-                            </button>
-                          </form>
-                        )}
-                      </div>
-
-                      <div className="space-y-4 lg:col-span-5">
-                        <div className="rounded-3xl border border-slate-200 bg-[#0B1F3A] p-6 text-white shadow-sm md:p-8">
-                          <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                            {ui.supportEyebrow}
-                          </p>
-                          <h3 className="mt-2 font-display text-xl font-black">
-                            {ui.supportHeading}
-                          </h3>
-                          <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                            {ui.supportSub}
-                          </p>
-
-                          <div className="mt-5 space-y-3 text-sm">
-                            <a
-                              href={SITE_CONFIG.whatsappHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() =>
-                                sendGTMEvent("click_whatsapp", { location: "patient_portal" })
-                              }
-                              className="flex items-center gap-3 rounded-2xl border border-emerald-400/40 bg-[#16A34A] px-4 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
-                            >
-                              <Phone className="h-4 w-4 text-white" />
-                              <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
-                            </a>
-                            <a
-                              href={`mailto:${SITE_CONFIG.supportEmail}`}
-                              className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-semibold text-white transition hover:bg-white/15"
-                            >
-                              <Mail className="h-4 w-4 text-sky-400" />
-                              <span>{SITE_CONFIG.supportEmail}</span>
-                            </a>
-                          </div>
-
-                          <div className="mt-5 space-y-1 border-t border-white/10 pt-4 text-xs text-slate-300">
-                            <p>
-                              <strong className="text-white">{ui.addressWord}</strong>{" "}
-                              {SITE_CONFIG.address.full}
-                            </p>
-                            <p>
-                              <strong className="text-white">{ui.hoursWord}</strong>{" "}
-                              {SITE_CONFIG.hours}
-                            </p>
-                            <p>
-                              <strong className="text-white">{ui.languagesWord}</strong>{" "}
-                              English, Español, Français, Українська, Русский
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600">
-                          <strong className="text-slate-900">
-                            {ui.wellnessNoticeBold}
-                          </strong>{" "}
-                          {SITE_CONFIG.compliance.classification}. {ui.wellnessNoticeText}
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   )}
                 </div>
               </div>
-              );
+            </div>
+
+            {/* 30-Day Habit Tracker */}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                    {ui.trackerEyebrow}
+                  </span>
+                  <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
+                    {ui.trackerHeading}
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600">{ui.trackerSub}</p>
+                </div>
+                <div className="text-right">
+                  <span className="font-display text-2xl font-black text-emerald-700">
+                    {completedCount} / 30
+                  </span>
+                  <div className="mt-1 h-2 w-32 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-5 gap-2.5 sm:grid-cols-6 md:grid-cols-10">
+                {Array.from({ length: 30 }, (_, idx) => idx + 1).map((day) => {
+                  const done = trainingState.completedDays.includes(day);
+                  return (
+                    <button
+                      key={day}
+                      type="button"
+                      onClick={() => toggleDay(day)}
+                      aria-pressed={done}
+                      className={`flex flex-col items-center justify-center rounded-2xl border py-2.5 text-xs font-bold transition ${
+                        done
+                          ? "border-emerald-600 bg-emerald-600 text-white shadow-sm"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-500 hover:bg-white"
+                      }`}
+                    >
+                      <span className="text-[10px] opacity-80">{ui.dayWord}</span>
+                      <span className="text-base font-black">{day}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Method Video + Starter Exercises */}
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5">
+                <h3 className="mb-3 font-display text-lg font-extrabold text-slate-950">
+                  {ui.video1Heading}
+                </h3>
+                <LiteYouTube
+                  videoId={SITE_CONFIG.videos.methodDemo.id}
+                  title={ui.video1Heading}
+                  thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
+                />
+                <div className="mt-5 space-y-3">
+                  {ui.flowSteps.map((st, idx) => (
+                    <div
+                      key={st.title}
+                      className="flex gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5"
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-xs font-black text-white">
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <p className="text-xs font-extrabold text-slate-950">{st.title}</p>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+                          {st.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <h2 className="font-display text-xl font-black text-slate-950">
+                  {ui.libraryHeading}
+                </h2>
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {featuredExercises.map((ex) => (
+                    <article
+                      key={ex.id}
+                      className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase text-teal-700">
+                        <span>{ex.categoryLabel}</span>
+                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-800">
+                          {ex.angle} • {ex.duration}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-base font-extrabold text-slate-950">
+                        {ex.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        {ex.description}
+                      </p>
+                      <ol className="mt-3 space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-700">
+                        {ex.steps.map((step, i) => (
+                          <li key={step} className="flex gap-2">
+                            <span className="font-bold text-teal-700">{i + 1}.</span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: MOUNTING CHECKLIST, TAX / BENEFITS SHEET & SAFETY */}
+        {activeTab === "documents" && (
+          <div className="space-y-8">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
+                <div>
+                  <EvminovBrandLockup size={34} />
+                  <p className="mt-2 text-xs font-semibold text-slate-500">
+                    {SITE_CONFIG.address.full} • {SITE_CONFIG.phoneDisplay} •{" "}
+                    {SITE_CONFIG.supportEmail}
+                  </p>
+                </div>
+                <div className="no-print flex flex-wrap gap-2">
+                  <Link
+                    href={getLocalizedHref(
+                      "/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder",
+                      lang
+                    )}
+                    className="inline-flex items-center gap-2 rounded-full border border-teal-300 bg-teal-50 px-4 py-2 text-xs font-bold text-teal-900 transition hover:bg-teal-100"
+                  >
+                    <span>{copy.lmnBuilderCta}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0B1F3A] px-5 py-2 text-xs font-bold text-white transition hover:bg-teal-800"
+                  >
+                    <Printer className="h-4 w-4 text-emerald-400" />
+                    <span>{ui.printBtn}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <h2 className="font-display text-xl font-black text-slate-950">
+                  {ui.hsaHeading}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {ui.hsaNote}
+                </p>
+
+                {!primaryOrder && (
+                  <div className="no-print mt-4 max-w-sm">
+                    <input
+                      type="text"
+                      value={customDocOrderRef}
+                      onChange={(e) => setCustomDocOrderRef(e.target.value)}
+                      placeholder="Optional EV-... reference for printout"
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2 font-mono text-xs text-slate-950 focus:border-teal-600 focus:outline-none"
+                    />
+                  </div>
+                )}
+
+                <div className="mt-5 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-xs sm:grid-cols-2">
+                  <div>
+                    <p className="font-bold uppercase text-slate-500">
+                      {ui.ownerFieldLabel}
+                    </p>
+                    <p className="mt-0.5 text-sm font-extrabold text-slate-950">
+                      {user.name || user.email}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase text-slate-500">
+                      {ui.orderFieldLabel}
+                    </p>
+                    <p className="mt-0.5 font-mono text-sm font-extrabold text-slate-950">
+                      {documentOrderRef}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase text-slate-500">
+                      {ui.classFieldLabel}
+                    </p>
+                    <p className="mt-0.5 font-semibold text-slate-900">
+                      {SITE_CONFIG.compliance.classification}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase text-slate-500">
+                      {ui.patentFieldLabel}
+                    </p>
+                    <p className="mt-0.5 font-semibold text-slate-900">
+                      {SITE_CONFIG.compliance.patentsSummary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-xs leading-relaxed text-slate-700">
+                  <p className="font-extrabold text-sky-950">{ui.hsaStepsTitle}</p>
+                  <ol className="mt-2 list-decimal space-y-1 pl-4">
+                    {ui.hsaSteps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div className="no-print grid gap-6 lg:grid-cols-12">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-7">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                  <ClipboardCheck className="h-4 w-4" />
+                  <span>{ui.mountEyebrow}</span>
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-black text-slate-950">
+                  {ui.mountHeading}
+                </h2>
+
+                <div className="mt-5 space-y-3">
+                  {ui.mountSteps.map((step) => {
+                    const checked = trainingState.mountChecklist.includes(step.id);
+                    return (
+                      <label
+                        key={step.id}
+                        className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition ${
+                          checked
+                            ? "border-emerald-300 bg-emerald-50/60"
+                            : "border-slate-200 bg-white hover:border-slate-300"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleMountStep(step.id)}
+                          className="mt-1 h-4 w-4 rounded accent-emerald-600"
+                        />
+                        <div>
+                          <p className="text-sm font-extrabold text-slate-950">
+                            {step.title}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                            {step.detail}
+                          </p>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5">
+                <h3 className="mb-3 font-display text-lg font-extrabold text-slate-950">
+                  {ui.video2Heading}
+                </h3>
+                <LiteYouTube
+                  videoId={SITE_CONFIG.videos.wallMounting.id}
+                  title={ui.video2Heading}
+                  thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-6 md:p-8">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                <ShieldAlert className="h-4 w-4" />
+                <span>{ui.safetyEyebrow}</span>
+              </div>
+              <h2 className="mt-1 font-display text-xl font-black text-slate-950">
+                {ui.safetyHeading}
+              </h2>
+
+              <div className="mt-4 grid gap-6 text-xs text-slate-700 md:grid-cols-2">
+                <div>
+                  <p className="font-extrabold text-slate-950">{ui.doNotUseLabel}</p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4">
+                    {contra.absolute.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-extrabold text-slate-950">{ui.clearanceLabel}</p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4">
+                    {contra.precautions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 font-extrabold text-slate-950">{ui.dailyChecksLabel}</p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4">
+                    {contra.safetyRules.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: WARRANTY STATUS, REGISTRATION & SUPPORT */}
+        {activeTab === "warranty" && (
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              {/* Active / Registered Warranties Panel */}
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="font-display text-lg font-black text-slate-950">
+                  {copy.activeWarrantiesTitle}
+                </h2>
+                {warrantyRecords.length === 0 &&
+                !purchaseOrders.some((o) =>
+                  ["paid", "in_production", "shipped", "delivered"].includes(o.status)
+                ) ? (
+                  <p className="mt-2 text-xs text-slate-600">{copy.activeWarrantiesEmpty}</p>
+                ) : (
+                  <div className="mt-3 space-y-2.5">
+                    {warrantyRecords.map((w) => (
+                      <div
+                        key={w.id}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs"
+                      >
+                        <div>
+                          <span className="font-mono font-black text-emerald-950">
+                            {w.order_ref}
+                          </span>
+                          <p className="font-bold text-slate-900">
+                            {w.product_name} {w.finish ? `• ${w.finish}` : ""}
+                          </p>
+                        </div>
+                        <span className="rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-extrabold text-white">
+                          {copy.warrantyActiveLabel}
+                        </span>
+                      </div>
+                    ))}
+                    {purchaseOrders
+                      .filter((o) =>
+                        ["paid", "in_production", "shipped", "delivered"].includes(o.status)
+                      )
+                      .map((o) => (
+                        <div
+                          key={o.id}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200 bg-teal-50/50 px-4 py-3 text-xs"
+                        >
+                          <div>
+                            <span className="font-mono font-black text-slate-950">
+                              {o.order_ref}
+                            </span>
+                            <p className="font-bold text-slate-800">{o.product_name}</p>
+                          </div>
+                          <span className="rounded-full bg-teal-700 px-3 py-1 text-[11px] font-extrabold text-white">
+                            {copy.warrantyActiveLabel}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Registration Form */}
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                  <Award className="h-3.5 w-3.5" />
+                  <span>{ui.warrantyBadge}</span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-black text-slate-950">
+                  {ui.warrantyHeading}
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">{ui.warrantySub}</p>
+
+                {warrantyRefResult ? (
+                  <div className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-50 p-6">
+                    <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+                    <h3 className="mt-3 font-display text-lg font-black text-emerald-950">
+                      {ui.warrantySuccessTitle}
+                    </h3>
+                    <p className="mt-1 text-sm text-emerald-900">
+                      {ui.warrantySuccessRef}{" "}
+                      <strong className="font-mono">{warrantyRefResult}</strong>
+                    </p>
+                    <p className="mt-2 text-xs text-emerald-800">{ui.warrantySuccessNote}</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleRegisterWarranty} className="mt-6 space-y-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.modelLabel}
+                        </label>
+                        <select
+                          value={effectiveWarrantyModel}
+                          onChange={(e) => setWarrantyModel(e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        >
+                          {PRODUCTS.map((p) => (
+                            <option key={p.slug} value={p.slug}>
+                              {getLocalizedProduct(p, lang).name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.finishLabel}
+                        </label>
+                        <select
+                          value={warrantyFinish}
+                          onChange={(e) => setWarrantyFinish(e.target.value)}
+                          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        >
+                          {ui.finishOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.fullNameLabel}
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={effectiveWarrantyName}
+                          onChange={(e) => setWarrantyName(e.target.value)}
+                          placeholder={ui.namePlaceholder}
+                          className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.emailFieldLabel}
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={effectiveWarrantyEmail}
+                          onChange={(e) => setWarrantyEmail(e.target.value)}
+                          placeholder={ui.emailPlaceholder}
+                          className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.orderSerialLabel}
+                        </label>
+                        <input
+                          type="text"
+                          value={effectiveWarrantyOrderRef}
+                          onChange={(e) => setWarrantyOrderRef(e.target.value)}
+                          placeholder={ui.orderPlaceholder}
+                          className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700">
+                          {ui.stateCountryLabel}
+                        </label>
+                        <input
+                          type="text"
+                          value={effectiveWarrantyState}
+                          onChange={(e) => setWarrantyState(e.target.value)}
+                          placeholder={IS_CANADA ? "Ontario, Canada" : "California, USA"}
+                          className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {warrantyError && (
+                      <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
+                        {warrantyError}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={warrantyBusy}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      {warrantyBusy ? ui.registeringBtn : ui.activateWarrantyBtn}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:col-span-5">
+              <div className="rounded-3xl border border-slate-200 bg-[#0B1F3A] p-6 text-white shadow-sm md:p-8">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                  {ui.supportEyebrow}
+                </p>
+                <h3 className="mt-2 font-display text-xl font-black">{ui.supportHeading}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">{ui.supportSub}</p>
+
+                <div className="mt-5 space-y-3 text-sm">
+                  <a
+                    href={SITE_CONFIG.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      sendGTMEvent("click_whatsapp", { location: "patient_portal" })
+                    }
+                    className="flex items-center gap-3 rounded-2xl border border-emerald-400/40 bg-[#16A34A] px-4 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
+                  >
+                    <Phone className="h-4 w-4 text-white" />
+                    <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`mailto:${SITE_CONFIG.supportEmail}`}
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 font-semibold text-white transition hover:bg-white/15"
+                  >
+                    <Mail className="h-4 w-4 text-sky-400" />
+                    <span>{SITE_CONFIG.supportEmail}</span>
+                  </a>
+                </div>
+
+                <div className="mt-5 space-y-1 border-t border-white/10 pt-4 text-xs text-slate-300">
+                  <p>
+                    <strong className="text-white">{ui.addressWord}</strong>{" "}
+                    {SITE_CONFIG.address.full}
+                  </p>
+                  <p>
+                    <strong className="text-white">{ui.hoursWord}</strong>{" "}
+                    {SITE_CONFIG.hours}
+                  </p>
+                  <p>
+                    <strong className="text-white">{ui.languagesWord}</strong>{" "}
+                    English, Español, Français, Deutsch, Українська, Русский
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-600">
+                <strong className="text-slate-900">{ui.wellnessNoticeBold}</strong>{" "}
+                {SITE_CONFIG.compliance.classification}. {ui.wellnessNoticeText}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: PROFILE & SAVED ADDRESS */}
+        {activeTab === "profile" && (
+          <MarketplaceOrderHub
+            lang={lang}
+            user={user}
+            view="profile"
+            onUserUpdated={(nextUser) => setUser(nextUser)}
+            orders={purchaseOrders}
+            ordersLoading={ordersLoading}
+            onOrderEventAdded={() => {}}
+          />
+        )}
+      </div>
+    </div>
+  );
 }
