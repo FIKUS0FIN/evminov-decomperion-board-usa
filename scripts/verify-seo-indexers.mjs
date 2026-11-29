@@ -195,6 +195,18 @@ function auditJsonLdTree(node, relContext) {
         );
       }
     }
+    if (
+      typeof node.contentUrl === "string" &&
+      /(?:youtube\.com\/watch|youtu\.be\/)/i.test(node.contentUrl)
+    ) {
+      recordError(
+        relContext,
+        `VideoObject "contentUrl" must not point to a YouTube watch page HTML URL: "${node.contentUrl}"`
+      );
+    }
+    if (!node.embedUrl && !node.contentUrl) {
+      recordError(relContext, 'VideoObject schema must set "embedUrl" or "contentUrl"');
+    }
   }
 
   if (hasSchemaType(node, "Offer") && Number(node.price) > 0) {
@@ -498,6 +510,15 @@ async function runStaticAudit() {
   if (!fs.existsSync(sitemapPath)) return;
 
   const xml = fs.readFileSync(sitemapPath, "utf8");
+  if (!xml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"')) {
+    recordError("SitemapVideo", 'out/sitemap.xml is missing xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
+  }
+  if (!xml.includes("<video:player_loc>") || !xml.includes("<video:publication_date>2025-09-01T12:00:00+00:00</video:publication_date>")) {
+    recordError("SitemapVideo", "out/sitemap.xml is missing <video:player_loc> or <video:publication_date>2025-09-01T12:00:00+00:00</video:publication_date>");
+  }
+  if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(xml)) {
+    recordError("SitemapXml", "out/sitemap.xml contains unescaped '&' entity");
+  }
   const urls = extractLocsFromSitemapXml(xml);
 
   if (urls.length < 180) {

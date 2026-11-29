@@ -126,6 +126,16 @@ export function LiteYouTube({
           </div>
         </button>
       )}
+      {!activated && (
+        <noscript>
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube.com/embed/${videoId}`}
+            title={title}
+            allowFullScreen
+          />
+        </noscript>
+      )}
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
-import { LOCALES } from "@/i18n/types";
+import { LOCALES, type Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
+import { getLocalizedVideoEntries } from "@/components/seo/JsonLd";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { COMPARISONS } from "@/data/comparisons";
 import { CONDITIONS } from "@/data/conditions";
@@ -13,11 +14,31 @@ import { CA_PROVINCES } from "@/data/ca-provinces";
 
 export const dynamic = "force-static";
 
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function buildSitemapVideos(origin: string, lang: Locale) {
+  return getLocalizedVideoEntries(lang).map(({ v, title, desc }) => ({
+    title: escapeXml(title),
+    thumbnail_loc: `${origin}${v.thumbnail}`,
+    description: escapeXml(desc),
+    player_loc: `https://www.youtube.com/embed/${v.id}`,
+    duration: v.durationSeconds,
+    publication_date: v.uploadDate,
+    family_friendly: "yes" as const,
+  }));
+}
+
 interface RouteSpec {
   path: string;
   priority: number;
   changeFrequency: "weekly" | "monthly" | "yearly";
   images?: string[];
+  hasVideos?: boolean;
   lastModified?: Date;
 }
 
@@ -60,6 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       changeFrequency: "weekly",
       images: homeImages,
+      hasVideos: true,
     },
     {
       path: "/products/",
@@ -77,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       changeFrequency: "monthly",
       images: centerImages,
+      hasVideos: true,
     },
     {
       path: "/clinics/",
@@ -95,6 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: Array.from(
         new Set([`${origin}${p.image}`, ...p.galleryImages.map((g) => `${origin}${g.url}`)])
       ),
+      hasVideos: true,
     })),
     ...COMPARISONS.map((c) => ({
       path: `/compare/${c.slug}/`,
@@ -129,6 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: route.changeFrequency,
         priority: loc === "en" ? route.priority : Number((route.priority * 0.95).toFixed(2)),
         images: route.images,
+        ...(route.hasVideos ? { videos: buildSitemapVideos(origin, loc) } : {}),
         alternates: { languages },
       });
     }

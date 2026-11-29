@@ -645,7 +645,7 @@ export function GuideArticleJsonLd({
   return <JsonLdScript data={schema} />;
 }
 
-const VIDEO_LOCALIZED_CHAPTERS: Record<
+export const VIDEO_LOCALIZED_CHAPTERS: Record<
   Locale,
   {
     methodTitle: string;
@@ -754,10 +754,9 @@ const VIDEO_LOCALIZED_CHAPTERS: Record<
   },
 };
 
-export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
-  const origin = SITE_CONFIG.canonicalOrigin;
+export function getLocalizedVideoEntries(lang: Locale = "en") {
   const vc = VIDEO_LOCALIZED_CHAPTERS[lang];
-  const videoConfigs = [
+  return [
     {
       v: SITE_CONFIG.videos.methodDemo,
       title: vc.methodTitle,
@@ -779,6 +778,11 @@ export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
       ],
     },
   ];
+}
+
+export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const videoConfigs = getLocalizedVideoEntries(lang);
   const schema = {
     "@context": "https://schema.org",
     "@graph": videoConfigs.map(({ v, title, desc, clips }) => ({
@@ -786,11 +790,13 @@ export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
       name: title,
       description: desc,
       inLanguage: getRegionalHreflang(lang),
-      thumbnailUrl: `${origin}${v.thumbnail}`,
-      uploadDate: "2025-09-01T12:00:00Z",
+      thumbnailUrl: [
+        `${origin}${v.thumbnail}`,
+        `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+      ],
+      uploadDate: v.uploadDate,
       duration: v.duration,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-      contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+      embedUrl: `https://www.youtube.com/embed/${v.id}`,
       publisher: { "@id": `${origin}/#organization` },
       hasPart: clips.map((clip) => ({
         "@type": "Clip",

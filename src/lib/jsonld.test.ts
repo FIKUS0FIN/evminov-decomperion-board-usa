@@ -127,6 +127,13 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
         const ts = Date.parse(video.uploadDate as string);
         expect(Number.isFinite(ts)).toBe(true);
         expect(ts).toBeLessThanOrEqual(Date.now());
+        expect(typeof video.embedUrl).toBe("string");
+        expect(video.embedUrl as string).toMatch(
+          /^https:\/\/www\.youtube\.com\/embed\//
+        );
+        expect(video.contentUrl).toBeUndefined();
+        expect(Array.isArray(video.thumbnailUrl)).toBe(true);
+        expect((video.thumbnailUrl as unknown[]).length).toBeGreaterThanOrEqual(2);
         const clips = video.hasPart as Array<Record<string, unknown>>;
         expect(Array.isArray(clips)).toBe(true);
         expect(clips.length).toBeGreaterThanOrEqual(3);

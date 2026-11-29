@@ -28,6 +28,28 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
       expect(entry.url.includes("#")).toBe(false);
       expect(entry.url).not.toMatch(/\/(order|portal|welcome)\/$/);
     }
+
+    const expectedVideoUrls = [
+      "https://evminovusa.com/",
+      "https://evminovusa.com/fr/",
+      "https://evminovusa.com/centers/",
+      "https://evminovusa.com/products/2-piece-folding-board/",
+      "https://evminovusa.com/de/products/3-piece-travel-board/",
+    ];
+    for (const targetUrl of expectedVideoUrls) {
+      const entry = entries.find((e) => e.url === targetUrl);
+      expect(entry).toBeDefined();
+      expect(entry?.videos).toHaveLength(2);
+      for (const v of entry!.videos!) {
+        expect(v.player_loc).toMatch(/^https:\/\/www\.youtube\.com\/embed\//);
+        expect(v.content_loc).toBeUndefined();
+        expect(String(v.publication_date)).toMatch(
+          /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/
+        );
+        expect(v.title).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+        expect(v.description).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+      }
+    }
   });
 
   it("generates valid RSS 2.0 XML containing products and 2026 guides", () => {
