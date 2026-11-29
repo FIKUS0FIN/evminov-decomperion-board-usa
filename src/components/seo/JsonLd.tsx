@@ -147,6 +147,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
             target: SITE_CONFIG.whatsappHref,
           },
         ],
+        hasMerchantReturnPolicy: buildMerchantReturnPolicy(),
       },
       ...(!IS_CANADA
         ? [
@@ -259,6 +260,53 @@ function buildOfferShippingDetails(mode: "direct" | "express") {
   };
 }
 
+const VARIANT_LABELS: Record<
+  Locale,
+  {
+    stdSize: string;
+    wideSize: string;
+    lightColor: string;
+    darkColor: string;
+  }
+> = {
+  en: {
+    stdSize: "Standard 26 cm (up to 100 kg / 220 lbs)",
+    wideSize: "Reinforced Wide 30 cm (>100 kg / up to 330 lbs)",
+    lightColor: "Light Natural Warm Amber Alder",
+    darkColor: "Dark Walnut Pine",
+  },
+  es: {
+    stdSize: "Estándar 26 cm (hasta 100 kg / 220 lb)",
+    wideSize: "Reforzada Ancha 30 cm (>100 kg / hasta 150 kg)",
+    lightColor: "Aliso Claro Ámbar Natural",
+    darkColor: "Nogal Oscuro",
+  },
+  fr: {
+    stdSize: "Standard 26 cm (jusqu'à 100 kg / 220 lb)",
+    wideSize: "Renforcée Large 30 cm (>100 kg / jusqu'à 150 kg)",
+    lightColor: "Aulne Clair Ambre Naturel",
+    darkColor: "Pin Noyer Foncé",
+  },
+  de: {
+    stdSize: "Standard 26 cm (bis 100 kg / 220 lbs)",
+    wideSize: "Verstärkt Breit 30 cm (>100 kg / bis 150 kg)",
+    lightColor: "Helle Natur-Erle Warm-Bernstein",
+    darkColor: "Dunkler Nussbaum-Kiefer",
+  },
+  uk: {
+    stdSize: "Стандартна 26 см (до 100 кг)",
+    wideSize: "Посилена широка 30 см (понад 100 кг / до 150 кг)",
+    lightColor: "Світла натуральна вільха",
+    darkColor: "Темний горіх (сосна)",
+  },
+  ru: {
+    stdSize: "Стандартная 26 см (до 100 кг)",
+    wideSize: "Усиленная широкая 30 см (свыше 100 кг / до 150 кг)",
+    lightColor: "Светлая натуральная ольха",
+    darkColor: "Тёмный орех (сосна)",
+  },
+};
+
 export function ProductJsonLd({
   product,
   lang,
@@ -269,6 +317,7 @@ export function ProductJsonLd({
   const origin = SITE_CONFIG.canonicalOrigin;
   const canonical = getCanonicalUrl(`/products/${product.slug}/`, lang);
   const lp = getLocalizedProduct(product, lang);
+  const vLabels = VARIANT_LABELS[lang];
 
   const returnPolicy = buildMerchantReturnPolicy();
 
@@ -313,15 +362,127 @@ export function ProductJsonLd({
     };
   });
 
+  const variantSpecs: Array<{
+    widthKey: "standard" | "wide";
+    finishKey: "light" | "dark";
+    skuSuffix: string;
+    sizeLabel: string;
+    colorLabel: string;
+    directPrice: number;
+    expressPrice: number;
+  }> = [
+    {
+      widthKey: "standard",
+      finishKey: "light",
+      skuSuffix: "26CM-LIGHT",
+      sizeLabel: vLabels.stdSize,
+      colorLabel: vLabels.lightColor,
+      directPrice: stdDirect,
+      expressPrice: stdExpress,
+    },
+    {
+      widthKey: "standard",
+      finishKey: "dark",
+      skuSuffix: "26CM-DARK",
+      sizeLabel: vLabels.stdSize,
+      colorLabel: vLabels.darkColor,
+      directPrice: stdDirect,
+      expressPrice: stdExpress,
+    },
+    {
+      widthKey: "wide",
+      finishKey: "light",
+      skuSuffix: "30CM-LIGHT",
+      sizeLabel: vLabels.wideSize,
+      colorLabel: vLabels.lightColor,
+      directPrice: wideDirect,
+      expressPrice: wideExpress,
+    },
+    {
+      widthKey: "wide",
+      finishKey: "dark",
+      skuSuffix: "30CM-DARK",
+      sizeLabel: vLabels.wideSize,
+      colorLabel: vLabels.darkColor,
+      directPrice: wideDirect,
+      expressPrice: wideExpress,
+    },
+  ];
+
+  const hasVariant = variantSpecs.map((vs) => {
+    const variantSku = `${product.sku}-${vs.skuSuffix}`;
+    const variantUrl = `${canonical}?width=${vs.widthKey}&finish=${vs.finishKey}`;
+    const widthTag = vs.widthKey === "wide" ? "Wide 30 cm" : "Standard 26 cm";
+    const finishTag = vs.finishKey === "dark" ? "Dark" : "Light";
+    return {
+      "@type": "Product",
+      "@id": `${canonical}#variant-${vs.skuSuffix.toLowerCase()}`,
+      name: `${lp.name} — ${vs.sizeLabel} (${vs.colorLabel})`,
+      description: lp.subtitle,
+      inLanguage: getRegionalHreflang(lang),
+      sku: variantSku,
+      mpn: variantSku,
+      inProductGroupWithID: product.sku,
+      size: vs.sizeLabel,
+      color: vs.colorLabel,
+      material: lp.material,
+      category: "Sporting Goods > Exercise & Fitness > Spine Conditioning",
+      brand: {
+        "@type": "Brand",
+        name: SITE_CONFIG.brandName,
+      },
+      manufacturer: { "@id": `${origin}/#organization` },
+      image: [`${origin}${product.image}`],
+      url: variantUrl,
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: ratingStats.ratingValue,
+        reviewCount: String(ratingStats.reviewCount),
+        bestRating: ratingStats.bestRating,
+        worstRating: ratingStats.worstRating,
+      },
+      review: productReviews,
+      offers: [
+        {
+          "@type": "Offer",
+          name: `${widthTag} ${finishTag} — ${IS_CANADA ? "Direct Workshop Delivery (Canada CAD, ~2 Weeks)" : "Direct Workshop Delivery (US USD, ~2 Weeks)"}`,
+          price: String(vs.directPrice),
+          priceCurrency: SITE_CONFIG.currency,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          validFrom: "2026-01-01T00:00:00Z",
+          priceValidUntil: "2027-12-31",
+          url: variantUrl,
+          seller: { "@id": `${origin}/#organization` },
+          hasMerchantReturnPolicy: returnPolicy,
+          shippingDetails: directShipping,
+        },
+        {
+          "@type": "Offer",
+          name: `${widthTag} ${finishTag} — ${IS_CANADA ? "Canada Express Air Fulfillment (CAD)" : "California Express Fulfillment (USD)"}`,
+          price: String(vs.expressPrice),
+          priceCurrency: SITE_CONFIG.currency,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          validFrom: "2026-01-01T00:00:00Z",
+          priceValidUntil: "2027-12-31",
+          url: `${variantUrl}&shipping=express`,
+          seller: { "@id": `${origin}/#organization` },
+          hasMerchantReturnPolicy: returnPolicy,
+          shippingDetails: expressShipping,
+        },
+      ],
+    };
+  });
+
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${canonical}#product`,
+    "@type": "ProductGroup",
+    "@id": `${canonical}#product-group`,
+    productGroupID: product.sku,
     name: lp.name,
     description: lp.subtitle,
     inLanguage: getRegionalHreflang(lang),
-    sku: product.sku,
-    mpn: product.sku,
     category: "Sporting Goods > Exercise & Fitness > Spine Conditioning",
     brand: {
       "@type": "Brand",
@@ -331,6 +492,7 @@ export function ProductJsonLd({
     image: product.galleryImages.map((img) => `${origin}${img.url}`),
     url: canonical,
     material: lp.material,
+    variesBy: ["https://schema.org/size", "https://schema.org/color"],
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: ratingStats.ratingValue,
@@ -339,72 +501,7 @@ export function ProductJsonLd({
       worstRating: ratingStats.worstRating,
     },
     review: productReviews,
-    offers: [
-      {
-        "@type": "Offer",
-        name: IS_CANADA
-          ? "Standard 26 cm — Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
-          : "Standard 26 cm — Direct Workshop Delivery (US USD, ~2 Weeks)",
-        price: String(stdDirect),
-        priceCurrency: SITE_CONFIG.currency,
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        validFrom: "2026-01-01T00:00:00Z",
-        priceValidUntil: "2027-12-31",
-        url: canonical,
-        seller: { "@id": `${origin}/#organization` },
-        hasMerchantReturnPolicy: returnPolicy,
-        shippingDetails: directShipping,
-      },
-      {
-        "@type": "Offer",
-        name: IS_CANADA
-          ? "Reinforced Wide 30 cm — Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
-          : "Reinforced Wide 30 cm — Direct Workshop Delivery (US USD, ~2 Weeks)",
-        price: String(wideDirect),
-        priceCurrency: SITE_CONFIG.currency,
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        validFrom: "2026-01-01T00:00:00Z",
-        priceValidUntil: "2027-12-31",
-        url: `${canonical}?width=wide`,
-        seller: { "@id": `${origin}/#organization` },
-        hasMerchantReturnPolicy: returnPolicy,
-        shippingDetails: directShipping,
-      },
-      {
-        "@type": "Offer",
-        name: IS_CANADA
-          ? "Standard 26 cm — Canada Express Air Fulfillment (CAD)"
-          : "Standard 26 cm — California Express Fulfillment (USD)",
-        price: String(stdExpress),
-        priceCurrency: SITE_CONFIG.currency,
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        validFrom: "2026-01-01T00:00:00Z",
-        priceValidUntil: "2027-12-31",
-        url: canonical,
-        seller: { "@id": `${origin}/#organization` },
-        hasMerchantReturnPolicy: returnPolicy,
-        shippingDetails: expressShipping,
-      },
-      {
-        "@type": "Offer",
-        name: IS_CANADA
-          ? "Reinforced Wide 30 cm — Canada Express Air Fulfillment (CAD)"
-          : "Reinforced Wide 30 cm — California Express Fulfillment (USD)",
-        price: String(wideExpress),
-        priceCurrency: SITE_CONFIG.currency,
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        validFrom: "2026-01-01T00:00:00Z",
-        priceValidUntil: "2027-12-31",
-        url: `${canonical}?width=wide`,
-        seller: { "@id": `${origin}/#organization` },
-        hasMerchantReturnPolicy: returnPolicy,
-        shippingDetails: expressShipping,
-      },
-    ],
+    hasVariant,
   };
 
   return <JsonLdScript data={schema} />;
@@ -435,12 +532,64 @@ export function BreadcrumbJsonLd({
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    name: items.map((item) => item.name).join(" › "),
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
       item: item.url,
     })),
+  };
+  return <JsonLdScript data={schema} />;
+}
+
+export function buildLicensedImageObject(
+  imagePath: string,
+  caption: string,
+  lang: Locale
+) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const normalizedPath = imagePath.startsWith("http")
+    ? imagePath
+    : `${origin}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+  return {
+    "@type": "ImageObject",
+    contentUrl: normalizedPath,
+    url: normalizedPath,
+    name: caption,
+    caption,
+    creditText: SITE_CONFIG.brandName,
+    copyrightNotice: `© 2026 ${SITE_CONFIG.brandName} (${SITE_CONFIG.legalName})`,
+    creator: {
+      "@type": "Organization",
+      "@id": `${origin}/#organization`,
+      name: SITE_CONFIG.brandName,
+    },
+    license: `${getCanonicalUrl("/terms/", lang)}#image-license`,
+    acquireLicensePage: getCanonicalUrl("/clinics/", lang),
+  };
+}
+
+export function ImageLicenseJsonLd({
+  images,
+  lang,
+}: {
+  images: Array<{ url: string; caption: string }>;
+  lang: Locale;
+}) {
+  const seen = new Set<string>();
+  const uniqueImages = images.filter((img) => {
+    if (!img.url || seen.has(img.url)) return false;
+    seen.add(img.url);
+    return true;
+  });
+  if (uniqueImages.length === 0) return null;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": uniqueImages.map((img) =>
+      buildLicensedImageObject(img.url, img.caption, lang)
+    ),
   };
   return <JsonLdScript data={schema} />;
 }
@@ -496,21 +645,160 @@ export function GuideArticleJsonLd({
   return <JsonLdScript data={schema} />;
 }
 
-export function VideoObjectJsonLd() {
+const VIDEO_LOCALIZED_CHAPTERS: Record<
+  Locale,
+  {
+    methodTitle: string;
+    methodDesc: string;
+    methodClips: [string, string, string];
+    mountTitle: string;
+    mountDesc: string;
+    mountClips: [string, string, string];
+  }
+> = {
+  en: {
+    methodTitle: SITE_CONFIG.videos.methodDemo.title,
+    methodDesc: `${SITE_CONFIG.videos.methodDemo.title} — Official head-up inclined unloading demonstration by Evminov Spine Systems.`,
+    methodClips: [
+      "Low-angle 8°–15° inclined decompression setup",
+      "Controlled paraspinal unloading & slow micro-movements",
+      "Glisson cervical traction loop & upright neck relaxation",
+    ],
+    mountTitle: SITE_CONFIG.videos.wallMounting.title,
+    mountDesc: `${SITE_CONFIG.videos.wallMounting.title} — Official 16-inch stud wall & drill-free mounting guide by Evminov Spine Systems.`,
+    mountClips: [
+      "Locating a 16-inch load-bearing wall stud",
+      "Anchoring the steel wall bracket & braided support cable",
+      "Locking carriage height & setting safe starting angle",
+    ],
+  },
+  es: {
+    methodTitle: "Demostración Oficial del Método Evminov de Descompresión",
+    methodDesc: "Demostración oficial de ejercicios cabeza arriba y descarga inclinada suave por Evminov Spine Systems.",
+    methodClips: [
+      "Configuración inclinada suave de 8°–15°",
+      "Descarga paravertebral y micromovimientos lentos",
+      "Lazo cervical Glisson para descarga de cuello",
+    ],
+    mountTitle: "Guía de Instalación en Pared (Montantes de 16 Pulgadas) y Soporte",
+    mountDesc: "Guía oficial de montaje seguro en pared y acoplamiento de secciones desmontables Evminov.",
+    mountClips: [
+      "Ubicación del montante estructural de 16 pulgadas",
+      "Fijación del soporte de acero y cable trenzado",
+      "Bloqueo de altura y ángulo inicial seguro",
+    ],
+  },
+  fr: {
+    methodTitle: "Démonstration Officielle de Décompression Inclinée Evminov",
+    methodDesc: "Démonstration officielle d'exercices tête en haut et de traction douce par Evminov Spine Systems.",
+    methodClips: [
+      "Réglage incliné doux de 8° à 15°",
+      "Décharge paraspinale et micro-mouvements contrôlés",
+      "Boucle cervicale de Glisson sans surcharge de la nuque",
+    ],
+    mountTitle: "Guide d'Installation Murale (Montants 16 Pouces) & Support Autonome",
+    mountDesc: "Guide officiel de fixation murale et d'assemblage des sections démontables Evminov.",
+    mountClips: [
+      "Repérage d'un montant mural porteur de 16 pouces",
+      "Ancrage du support acier et câble tressé",
+      "Verrouillage du chariot et angle de départ",
+    ],
+  },
+  de: {
+    methodTitle: "Offizielle Evminov Wirbelsäulen-Dekompressions-Demonstration",
+    methodDesc: "Offizielle Demonstration der schonenden Schräglagerung mit Kopf nach oben von Evminov Spine Systems.",
+    methodClips: [
+      "Sanfte Neigungseinstellung von 8°–15°",
+      "Paravertebrale Entlastung & Mikrobewegungen",
+      "Glisson-Schlinge für die Halswirbelsäule",
+    ],
+    mountTitle: "Wandmontage-Anleitung (16-Zoll-Balken) & Freistehender Aufbau",
+    mountDesc: "Offizielle Montageanleitung für sichere Wandhalterung und zerlegbare Evminov-Boards.",
+    mountClips: [
+      "Auffinden eines tragenden Wandbalkens",
+      "Befestigung der Stahlhalterung & des Halteseils",
+      "Höhenarretierung des Schlittens & Winkelcheck",
+    ],
+  },
+  uk: {
+    methodTitle: "Офіційна демонстрація методики Євмінова для розвантаження хребта",
+    methodDesc: "Офіційне відео вправ головою вгору під м'яким нахилом 8°–35° від Evminov Spine Systems.",
+    methodClips: [
+      "Налаштування м'якого кута нахилу 8°–15°",
+      "Осьове розвантаження та глибокі паравертебральні вправи",
+      "Шийне розвантаження з петлею Гліссона",
+    ],
+    mountTitle: "Інструкція монтажу на стіну та встановлення на стійку-драбину",
+    mountDesc: "Офіційне керівництво зі встановлення розбірного Профілактора Євмінова вдома.",
+    mountClips: [
+      "Пошук несучої стійки або збірка стійки-драбини",
+      "Фіксація кронштейна та троса кріплення",
+      "Регулювання висоти каретки та безпечний старт",
+    ],
+  },
+  ru: {
+    methodTitle: "Официальная демонстрация методики Евминова для разгрузки позвоночника",
+    methodDesc: "Официальное видео упражнений головой вверх под мягким углом 8°–35° от Evminov Spine Systems.",
+    methodClips: [
+      "Настройка мягкого угла наклона 8°–15°",
+      "Осевая разгрузка и глубокие паравертебральные упражнения",
+      "Шейное вытяжение с петлёй Глиссона",
+    ],
+    mountTitle: "Инструкция по креплению к стене и установке на стойку-лесенку",
+    mountDesc: "Официальное руководство по безопасной установке разборного Профилактора Евминова дома.",
+    mountClips: [
+      "Поиск несущей стойки или сборка стойки-лесенки",
+      "Крепление стального кронштейна и троса",
+      "Фиксация каретки и выбор стартового угла",
+    ],
+  },
+};
+
+export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
   const origin = SITE_CONFIG.canonicalOrigin;
-  const videos = [SITE_CONFIG.videos.methodDemo, SITE_CONFIG.videos.wallMounting];
+  const vc = VIDEO_LOCALIZED_CHAPTERS[lang];
+  const videoConfigs = [
+    {
+      v: SITE_CONFIG.videos.methodDemo,
+      title: vc.methodTitle,
+      desc: vc.methodDesc,
+      clips: [
+        { name: vc.methodClips[0], startOffset: 0, endOffset: 60 },
+        { name: vc.methodClips[1], startOffset: 60, endOffset: 165 },
+        { name: vc.methodClips[2], startOffset: 165, endOffset: 255 },
+      ],
+    },
+    {
+      v: SITE_CONFIG.videos.wallMounting,
+      title: vc.mountTitle,
+      desc: vc.mountDesc,
+      clips: [
+        { name: vc.mountClips[0], startOffset: 0, endOffset: 55 },
+        { name: vc.mountClips[1], startOffset: 55, endOffset: 145 },
+        { name: vc.mountClips[2], startOffset: 145, endOffset: 220 },
+      ],
+    },
+  ];
   const schema = {
     "@context": "https://schema.org",
-    "@graph": videos.map((v) => ({
+    "@graph": videoConfigs.map(({ v, title, desc, clips }) => ({
       "@type": "VideoObject",
-      name: v.title,
-      description: `${v.title} — Official demonstration by Evminov Spine Systems.`,
+      name: title,
+      description: desc,
+      inLanguage: getRegionalHreflang(lang),
       thumbnailUrl: `${origin}${v.thumbnail}`,
       uploadDate: "2025-09-01T12:00:00Z",
       duration: v.duration,
       embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
       contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
       publisher: { "@id": `${origin}/#organization` },
+      hasPart: clips.map((clip) => ({
+        "@type": "Clip",
+        name: clip.name,
+        startOffset: clip.startOffset,
+        endOffset: clip.endOffset,
+        url: `https://www.youtube.com/watch?v=${v.id}&t=${clip.startOffset}`,
+      })),
     })),
   };
   return <JsonLdScript data={schema} />;
@@ -548,51 +836,6 @@ export function HomepageRichSchemas({ lang }: { lang: Locale }) {
           url: getCanonicalUrl(`/products/${p.slug}/`, lang),
           image: `${origin}${p.image}`,
         })),
-      },
-      {
-        "@type": "HowTo",
-        "@id": `${homeUrl}#howto-mount`,
-        name: IS_CANADA
-          ? "How to Mount and Use the Evminov Spine Board in Canadian Homes & Condos"
-          : "How to Mount and Use the Evminov Spine Board on 16-Inch US Wood Studs",
-        description: IS_CANADA
-          ? "Install the Evminov inclined decompression board on standard Canadian 16-inch framing or use the drill-free Free-Standing Frame in Toronto, Vancouver, and Montreal condos for gentle 10-minute spine unloading."
-          : "Install the Evminov inclined decompression board safely on a standard North American 16-inch wood stud wall in ~15 minutes and perform gentle 10-minute spine unloading.",
-        totalTime: "PT15M",
-        supply: [
-          { "@type": "HowToSupply", name: "Included 400+ lb rated steel wall mounting bracket & lag screws" },
-          { "@type": "HowToSupply", name: "3-Piece or 2-Piece Demountable Evminov Board (Natural Warm Amber Alder or Dark Walnut Pine) with free Glisson Loop" },
-        ],
-        tool: [
-          { "@type": "HowToTool", name: "Electronic wall stud finder (or optional 4-Piece Demountable Ladder Stand)" },
-          { "@type": "HowToTool", name: "Power drill with 3/16-inch pilot bit" },
-        ],
-        step: [
-          {
-            "@type": "HowToStep",
-            position: 1,
-            name: "Locate one solid 16-inch wood stud or assemble the 4-Piece Ladder Stand",
-            text: "Use an electronic stud finder to mark the center of a load-bearing 2x4 wood wall stud at 78 to 86 inches high (or choose the optional 4-Piece Demountable Ladder Stand up to 123 cm for zero wall drilling).",
-          },
-          {
-            "@type": "HowToStep",
-            position: 2,
-            name: "Assemble the demountable panels and anchor the steel wall bracket",
-            text: "Join the precision-coupled 2-piece or 3-piece timber sections, pre-drill pilot holes into the wood stud center, and tighten the heavy-duty lag bolts flush to the wall.",
-          },
-          {
-            "@type": "HowToStep",
-            position: 3,
-            name: "Hook the braided anchor cable and set a gentle 10°–15° incline",
-            text: "Clip the board anchor cable onto the bracket (or Ladder Stand Mounting Hooks), lock the sliding alloy carriage pin to your height, and test stability by hand.",
-          },
-          {
-            "@type": "HowToStep",
-            position: 4,
-            name: "Perform 10 minutes of calm inclined unloading and store neatly",
-            text: "Lie supine gripping the overhead handles for smooth axial traction with zero upside-down head rush, then unhook or store the compact demountable sections in their Carry Case Bag.",
-          },
-        ],
       },
     ],
   };
@@ -700,28 +943,103 @@ export function ConditionArticleJsonLd({
   return <JsonLdScript data={schema} />;
 }
 
+const DATASET_META_COPY: Record<Locale, { name: string; description: string }> = {
+  en: {
+    name: "Evminov Inclined Spine Decompression Axial Traction Reference Dataset (8°–35°)",
+    description:
+      "Open 90-row biomechanical reference dataset calculating net inclined axial spine traction force (Newtons and lbs) and percent bodyweight unloaded across 8°–35° incline angles and 50–150 kg user weights.",
+  },
+  es: {
+    name: "Conjunto de Datos Biomecánicos de Tracción Axial Evminov (8°–35°)",
+    description:
+      "Conjunto abierto de 90 filas que calcula la fuerza neta de tracción axial espinal (Newtons y libras) y el porcentaje de descarga corporal en ángulos de 8° a 35° para pesos de 50 a 150 kg.",
+  },
+  fr: {
+    name: "Jeu de Données Biomécaniques de Traction Axiale Evminov (8°–35°)",
+    description:
+      "Base de référence ouverte de 90 lignes calculant la force nette de traction spinale inclinée (Newtons et livres) et le pourcentage de décharge corporelle entre 8° et 35° pour un poids de 50 à 150 kg.",
+  },
+  de: {
+    name: "Evminov Biomechanischer Datensatz zur Axialtraktion (8°–35°)",
+    description:
+      "Offener 90-zeiliger Referenzdatensatz zur Berechnung der axialen Zugkraft (Newton und Pfund) und prozentualen Körperentlastung bei Neigungswinkeln von 8° bis 35° für 50–150 kg Körpergewicht.",
+  },
+  uk: {
+    name: "Біомеханічний набір даних осьової тракції Євмінова (8°–35°)",
+    description:
+      "Відкритий довідковий набір даних із 90 рядків із розрахунком чистої сили осьового розвантаження хребта (Ньютони й фунти) та відсотка знятого навантаження під кутом 8°–35° для ваги 50–150 кг.",
+  },
+  ru: {
+    name: "Биомеханический датасет осевой тракции Евминова (8°–35°)",
+    description:
+      "Открытый справочный набор данных из 90 строк с расчётом чистой силы осевой разгрузки позвоночника (Ньютоны и фунты) и процента разгрузки массы тела при наклоне 8°–35° для веса 50–150 кг.",
+  },
+};
+
 export function CalculatorWebAppJsonLd({ lang }: { lang: Locale }) {
   const origin = SITE_CONFIG.canonicalOrigin;
   const calcUrl = getCanonicalUrl("/calculator/", lang);
+  const ds = DATASET_META_COPY[lang];
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": `${calcUrl}#webapp`,
-    name: "Evminov Biomechanical Spine Angle & Board Sizing Calculator",
-    url: calcUrl,
-    applicationCategory: "HealthApplication",
-    operatingSystem: "Any (Web Browser)",
-    inLanguage: getRegionalHreflang(lang),
-    isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: SITE_CONFIG.currency,
-    },
-    description:
-      "Free interactive inclined-plane spine physics calculator estimating axial traction force, gentle starting incline angle (8°–35°), and optimal Evminov Carpathian pine board sizing.",
-    publisher: { "@id": `${origin}/#organization` },
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${calcUrl}#webapp`,
+        name: "Evminov Biomechanical Spine Angle & Board Sizing Calculator",
+        url: calcUrl,
+        applicationCategory: "HealthApplication",
+        operatingSystem: "Any (Web Browser)",
+        inLanguage: getRegionalHreflang(lang),
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: SITE_CONFIG.currency,
+        },
+        description:
+          "Free interactive inclined-plane spine physics calculator estimating axial traction force, gentle starting incline angle (8°–35°), and optimal Evminov Carpathian pine board sizing.",
+        publisher: { "@id": `${origin}/#organization` },
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${calcUrl}#traction-dataset`,
+        name: ds.name,
+        description: ds.description,
+        url: `${calcUrl}#traction-dataset`,
+        sameAs: `${origin}/datasets/evminov-axial-traction-biomechanics.json`,
+        inLanguage: getRegionalHreflang(lang),
+        isAccessibleForFree: true,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        creator: { "@id": `${origin}/#organization` },
+        keywords: [
+          "Evminov board biomechanics",
+          "inclined spinal decompression",
+          "axial traction physics",
+          "incline angle unloading chart",
+        ],
+        variableMeasured: [
+          "incline_angle_degrees",
+          "body_weight_kg",
+          "net_axial_traction_lbs",
+          "net_axial_traction_newtons",
+          "recommended_panel_width_cm",
+        ],
+        distribution: [
+          {
+            "@type": "DataDownload",
+            encodingFormat: "text/csv",
+            contentUrl: `${origin}/datasets/evminov-axial-traction-biomechanics.csv`,
+          },
+          {
+            "@type": "DataDownload",
+            encodingFormat: "application/json",
+            contentUrl: `${origin}/datasets/evminov-axial-traction-biomechanics.json`,
+          },
+        ],
+      },
+    ],
   };
 
   return <JsonLdScript data={schema} />;
@@ -926,20 +1244,54 @@ export function CentersNetworkJsonLd({ lang }: { lang: Locale }) {
             addressLocality: loc.city,
           },
           ...(center.googleMapsUrl ? { hasMap: center.googleMapsUrl } : {}),
-          ...(center.googleRating && center.googleReviewCount
-            ? {
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: String(center.googleRating),
-                  reviewCount: String(center.googleReviewCount),
-                  bestRating: "5",
-                  worstRating: "1",
-                },
-              }
-            : {}),
         },
       };
     }),
+  };
+
+  return <JsonLdScript data={schema} />;
+}
+
+export function FounderProfileJsonLd({
+  lang,
+  founderName,
+  founderSubtitle,
+  bioSummary,
+}: {
+  lang: Locale;
+  founderName: string;
+  founderSubtitle: string;
+  bioSummary: string;
+}) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const centersUrl = getCanonicalUrl("/centers/", lang);
+  const profileUrl = `${centersUrl}#founder-story`;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${centersUrl}#founder-profile`,
+    url: profileUrl,
+    name: `${founderName} — ${founderSubtitle}`,
+    inLanguage: getRegionalHreflang(lang),
+    dateCreated: "1996-01-01T00:00:00Z",
+    dateModified: "2026-11-29T00:00:00Z",
+    isPartOf: { "@id": `${origin}/#website` },
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${origin}/#vyacheslav-evminov`,
+      name: founderName,
+      alternateName: "Vyacheslav Evminov",
+      jobTitle: founderSubtitle,
+      description: bioSummary,
+      image: `${origin}/images/authentic/vyacheslav-evminov-founder.jpg`,
+      url: profileUrl,
+      worksFor: { "@id": `${origin}/#organization` },
+      sameAs: [
+        "https://patents.google.com/patent/US6869387B2/en",
+        "https://evminov.com/",
+      ],
+    },
   };
 
   return <JsonLdScript data={schema} />;

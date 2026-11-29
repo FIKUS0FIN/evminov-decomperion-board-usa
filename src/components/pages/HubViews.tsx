@@ -25,6 +25,7 @@ import { CONDITIONS } from "@/data/conditions";
 import { GUIDES } from "@/data/guides";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
+import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { IS_CANADA } from "@/lib/region-config";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { ProductCatalogSection } from "@/components/sections/ProductCatalogSection";
@@ -36,7 +37,11 @@ import {
 } from "@/components/sections/GuidesExplorerClient";
 import { OrderWizard } from "@/components/sections/OrderWizard";
 import { WelcomeReviewHub } from "@/components/sections/WelcomeReviewHub";
-import { CalculatorWebAppJsonLd, ProductsCatalogJsonLd } from "@/components/seo/JsonLd";
+import {
+  CalculatorWebAppJsonLd,
+  ImageLicenseJsonLd,
+  ProductsCatalogJsonLd,
+} from "@/components/seo/JsonLd";
 import { CentersHeritagePage } from "@/components/pages/CentersHeritagePage";
 import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
@@ -45,6 +50,19 @@ export function ProductsHubView({ lang }: { lang: Locale }) {
   return (
     <>
       <ProductsCatalogJsonLd lang={lang} />
+      <ImageLicenseJsonLd
+        lang={lang}
+        images={[
+          ...PRODUCTS.map((p) => ({
+            url: p.image,
+            caption: p.localizedNames[lang] || p.name,
+          })),
+          ...OFFICIAL_ACCESSORIES.map((acc) => ({
+            url: acc.image,
+            caption: `Evminov ${acc.name[lang] || acc.name.en}`,
+          })),
+        ]}
+      />
       <ProductCatalogSection lang={lang} headingLevel="h1" />
     </>
   );
@@ -322,8 +340,156 @@ export function CentersHeritageView({ lang }: { lang: Locale }) {
   return <CentersHeritagePage lang={lang} />;
 }
 
+const IMAGE_LICENSE_COPY: Record<
+  Locale,
+  { heading: string; copyright: string; body: string; ctaLabel: string }
+> = {
+  en: {
+    heading: "Media, Photography & Attribution License",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). All rights reserved.`,
+    body: "All product photography, factory passport scans, Carpathian wood workshop imagery, and clinical diagrams are proprietary visual assets of Evminov Spine Systems. Mandatory attribution credit: 'Evminov Spine Systems'. Editorial clinics, physiotherapists, and press outlets may request commercial media licensing below.",
+    ctaLabel: "Request Clinic or Press Media Licensing",
+  },
+  es: {
+    heading: "Licencia de Imágenes, Fotografía y Atribución",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Todos los derechos reservados.`,
+    body: "Todas las fotografías de productos, pasaportes de fábrica, imágenes del taller de madera de los Cárpatos y diagramas clínicos son activos visuales propios de Evminov Spine Systems. Crédito obligatorio: 'Evminov Spine Systems'. Clínicas y prensa pueden solicitar licencia comercial abajo.",
+    ctaLabel: "Solicitar Licencia Comercial para Clínicas o Prensa",
+  },
+  fr: {
+    heading: "Licence Médias, Photographies & Attribution",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Tous droits réservés.`,
+    body: "Toutes les photographies de produits, passeports d'usine, images de l'atelier des Carpates et schémas cliniques appartiennent à Evminov Spine Systems. Mention obligatoire : « Evminov Spine Systems ». Les cliniques et médias peuvent demander une licence commerciale ci-dessous.",
+    ctaLabel: "Demander une Licence Commerciale (Cliniques / Presse)",
+  },
+  de: {
+    heading: "Medien-, Foto- & Urheberrechtslizenz",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Alle Rechte vorbehalten.`,
+    body: "Alle Produktfotos, Werkspass-Scans, Aufnahmen aus der Karpaten-Holzwerkstatt und biomechanischen Grafiken sind Eigentum von Evminov Spine Systems. Pflichtangabe zur Quellenangabe: ‚Evminov Spine Systems‘. Praxen und Presse können unten eine Nutzungslizenz anfragen.",
+    ctaLabel: "Kommerzielle Bildlizenz für Praxen & Presse anfragen",
+  },
+  uk: {
+    heading: "Ліцензія на використання фотографій та медіаматеріалів",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Усі права захищено.`,
+    body: "Усі фотографії продукції, скани заводських паспортів, знімки виробництва з карпатської деревини та біомеханічні схеми є власністю Evminov Spine Systems. Обов'язкове зазначення авторства: «Evminov Spine Systems». Клініки та медіа можуть оформити дозвіл на комерційне використання за посиланням нижче.",
+    ctaLabel: "Запитати комерційну ліцензію для клінік і медіа",
+  },
+  ru: {
+    heading: "Лицензия на использование фотографий и медиаматериалов",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Все права защищены.`,
+    body: "Все фотографии продукции, сканы заводских паспортов, снимки производства из карпатской древесины и биомеханические схемы принадлежат Evminov Spine Systems. Обязательное указание авторства: «Evminov Spine Systems». Клиники и СМИ могут запросить разрешение на коммерческое использование ниже.",
+    ctaLabel: "Запросить коммерческую лицензию для клиник и СМИ",
+  },
+};
+
+const TRACTION_DATASET_COPY: Record<
+  Locale,
+  {
+    heading: string;
+    subtitle: string;
+    colAngle: string;
+    w60: string;
+    w80: string;
+    w100: string;
+    w120: string;
+    unitLbs: string;
+    csvLabel: string;
+    jsonLabel: string;
+  }
+> = {
+  en: {
+    heading: "Open Biomechanical Axial Traction Reference Dataset (8°–35°)",
+    subtitle:
+      "Reference table generated with the inclined-plane decompression formula F = W × sin(θ) − 0.08 × W × cos(θ) across 50–150 kg body weight (CC-BY-4.0). Users above 100 kg (220 lbs) require the Reinforced Wide 30 cm panel.",
+    colAngle: "Incline Angle",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Wide 30 cm",
+    unitLbs: "lbs axial traction",
+    csvLabel: "Download Full 90-Row CSV Dataset",
+    jsonLabel: "Download Structured JSON Dataset",
+  },
+  es: {
+    heading: "Conjunto de Datos Biomecánicos de Tracción Axial (8°–35°)",
+    subtitle:
+      "Tabla de referencia calculada mediante la fórmula F = W × sen(θ) − 0,08 × W × cos(θ) para pesos de 50 a 150 kg (CC-BY-4.0). Usuarios de más de 100 kg (220 lb) requieren el panel Reforzado Ancho de 30 cm.",
+    colAngle: "Ángulo",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Ancho 30 cm",
+    unitLbs: "lb tracción axial",
+    csvLabel: "Descargar Dataset Completo CSV (90 filas)",
+    jsonLabel: "Descargar Dataset JSON Estructurado",
+  },
+  fr: {
+    heading: "Jeu de Données Biomécaniques de Traction Axiale (8°–35°)",
+    subtitle:
+      "Tableau de référence établi avec la formule F = W × sin(θ) − 0,08 × W × cos(θ) pour 50 à 150 kg (CC-BY-4.0). Au-dessus de 100 kg (220 lb), la planche Renforcée Large 30 cm est recommandée.",
+    colAngle: "Inclinaison",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Large 30 cm",
+    unitLbs: "lb de traction",
+    csvLabel: "Télécharger le Jeu de Données CSV (90 lignes)",
+    jsonLabel: "Télécharger le Jeu de Données JSON",
+  },
+  de: {
+    heading: "Offener Biomechanik-Datensatz zur Axialtraktion (8°–35°)",
+    subtitle:
+      "Referenztabelle nach der Formel F = W × sin(θ) − 0,08 × W × cos(θ) für 50–150 kg Körpergewicht (CC-BY-4.0). Über 100 kg (220 lbs) empfehlen wir das verstärkte 30-cm-Wide-Board.",
+    colAngle: "Neigungswinkel",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Breit 30 cm",
+    unitLbs: "lb Axialzug",
+    csvLabel: "Vollständigen CSV-Datensatz laden (90 Zeilen)",
+    jsonLabel: "Strukturierten JSON-Datensatz laden",
+  },
+  uk: {
+    heading: "Відкритий біомеханічний набір даних осьової тракції (8°–35°)",
+    subtitle:
+      "Довідкова таблиця розрахунку розвантаження хребта за формулою F = W × sin(θ) − 0,08 × W × cos(θ) для ваги 50–150 кг (ліцензія CC-BY-4.0). Для ваги понад 100 кг потрібна посилена панель 30 см.",
+    colAngle: "Кут нахилу",
+    w60: "60 кг (132 фнт) • 26 см",
+    w80: "80 кг (176 фнт) • 26 см",
+    w100: "100 кг (220 фнт) • 26 см",
+    w120: "120 кг (265 фнт) • Шир. 30 см",
+    unitLbs: "фнт тяги",
+    csvLabel: "Завантажити повну таблицю CSV (90 рядків)",
+    jsonLabel: "Завантажити набір даних у JSON",
+  },
+  ru: {
+    heading: "Открытый биомеханический датасет осевой тракции (8°–35°)",
+    subtitle:
+      "Справочная таблица расчёта разгрузки позвоночника по формуле F = W × sin(θ) − 0,08 × W × cos(θ) для веса 50–150 кг (лицензия CC-BY-4.0). При весе свыше 100 кг рекомендуется усиленная панель 30 см.",
+    colAngle: "Угол наклона",
+    w60: "60 кг (132 фнт) • 26 см",
+    w80: "80 кг (176 фнт) • 26 см",
+    w100: "100 кг (220 фнт) • 26 см",
+    w120: "120 кг (265 фнт) • Шир. 30 см",
+    unitLbs: "фнт тяги",
+    csvLabel: "Скачать полную таблицу CSV (90 строк)",
+    jsonLabel: "Скачать датасет в JSON",
+  },
+};
+
+const DATASET_ANGLES = [10, 15, 20, 25, 30] as const;
+const DATASET_WEIGHTS_KG = [60, 80, 100, 120] as const;
+
+function calcNetLbs(weightKg: number, angleDeg: number): string {
+  const rad = (angleDeg * Math.PI) / 180;
+  const wLbs = weightKg * 2.20462;
+  const factor = Math.max(0, Math.sin(rad) - 0.08 * Math.cos(rad));
+  return `${(wLbs * factor).toFixed(1)} (${Math.round(factor * 100)}%)`;
+}
+
 export function CalculatorPageView({ lang }: { lang: Locale }) {
   const s = getDictionary(lang).sections;
+  const ds = TRACTION_DATASET_COPY[lang];
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10 md:py-12">
       <CalculatorWebAppJsonLd lang={lang} />
@@ -334,6 +500,60 @@ export function CalculatorPageView({ lang }: { lang: Locale }) {
       <div className="mt-5 sm:mt-8">
         <BiomechanicalCalculator lang={lang} />
       </div>
+
+      <section
+        id="traction-dataset"
+        className="mt-10 rounded-3xl border border-slate-200 bg-slate-50/80 p-5 sm:p-8"
+      >
+        <h2 className="font-display text-xl font-extrabold text-slate-950 sm:text-2xl">
+          {ds.heading}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          {ds.subtitle}
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table className="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+            <thead className="bg-slate-100 text-slate-900">
+              <tr>
+                <th className="px-4 py-3 font-bold">{ds.colAngle}</th>
+                <th className="px-4 py-3 font-bold">{ds.w60}</th>
+                <th className="px-4 py-3 font-bold">{ds.w80}</th>
+                <th className="px-4 py-3 font-bold">{ds.w100}</th>
+                <th className="px-4 py-3 font-bold">{ds.w120}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              {DATASET_ANGLES.map((angle) => (
+                <tr key={angle}>
+                  <td className="px-4 py-2.5 font-extrabold text-slate-950">{angle}°</td>
+                  {DATASET_WEIGHTS_KG.map((kg) => (
+                    <td key={kg} className="whitespace-nowrap px-4 py-2.5">
+                      {calcNetLbs(kg, angle)} {ds.unitLbs}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href="/datasets/evminov-axial-traction-biomechanics.csv"
+            download
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 sm:text-sm"
+          >
+            {ds.csvLabel}
+            <ArrowRight className="h-4 w-4" />
+          </a>
+          <a
+            href="/datasets/evminov-axial-traction-biomechanics.json"
+            download
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-900 transition hover:bg-slate-100 sm:text-sm"
+          >
+            {ds.jsonLabel}
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
@@ -383,6 +603,7 @@ export function LegalPageView({
 }) {
   const doc = LEGAL_PAGES_CONTENT[lang][type];
   const meta = LEGAL_META_LABELS[lang];
+  const imgLicense = IMAGE_LICENSE_COPY[lang];
   return (
     <article className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="font-display text-3xl font-black text-slate-950 md:text-4xl">
@@ -401,6 +622,37 @@ export function LegalPageView({
             <p className="mt-2 text-sm leading-relaxed text-slate-700">{sec.p}</p>
           </section>
         ))}
+        {type === "terms" && (
+          <section
+            id="image-license"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+          >
+            <h2 className="font-display text-xl font-bold text-slate-950">
+              {imgLicense.heading}
+            </h2>
+            <p className="mt-1 text-xs font-semibold text-slate-600">
+              {imgLicense.copyright}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              {imgLicense.body}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-bold">
+              <Link
+                href={getLocalizedHref("/clinics/", lang)}
+                className="inline-flex items-center gap-1.5 text-teal-800 hover:text-teal-950"
+              >
+                {imgLicense.ctaLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={`mailto:${SITE_CONFIG.supportEmail}`}
+                className="text-slate-700 underline hover:text-slate-950"
+              >
+                {SITE_CONFIG.supportEmail}
+              </a>
+            </div>
+          </section>
+        )}
       </div>
     </article>
   );

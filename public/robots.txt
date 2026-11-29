@@ -16,6 +16,7 @@ Allow: /openapi.json
 Allow: /auth.md
 Allow: /rss.xml
 Allow: /merchant-feed.xml
+Allow: /datasets/
 Disallow: /admin/
 Disallow: /api/auth/
 Disallow: /nextImageExportOptimizer/

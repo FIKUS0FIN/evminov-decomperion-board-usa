@@ -2,7 +2,12 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
+  BreadcrumbJsonLd,
+  CalculatorWebAppJsonLd,
+  CentersNetworkJsonLd,
   ClinicsB2bJsonLd,
+  FounderProfileJsonLd,
+  ImageLicenseJsonLd,
   OrganizationAndWebsiteSchema,
   ProductJsonLd,
   ProductsCatalogJsonLd,
@@ -52,14 +57,19 @@ function collectNodesByType(
 }
 
 describe("JSON-LD Google Search Console Rich Result Compliance", () => {
-  it("emits valid ProductJsonLd with Offer array, validFrom, and ReturnFeesCustomerResponsibility across all products and 6 locales", () => {
+  it("emits valid ProductJsonLd as ProductGroup with 4 localized variants and compliant Offers across all products and 6 locales", () => {
     for (const product of PRODUCTS) {
       for (const lang of LOCALES) {
         const schema = extractJsonLd(
           createElement(ProductJsonLd, { product, lang })
         );
 
-        expect(schema["@type"]).toBe("Product");
+        expect(schema["@type"]).toBe("ProductGroup");
+        expect(schema.productGroupID).toBe(product.sku);
+        expect(schema.variesBy).toEqual([
+          "https://schema.org/size",
+          "https://schema.org/color",
+        ]);
         expect(schema.aggregateRating).toBeDefined();
 
         const agg = schema.aggregateRating as Record<string, unknown>;
@@ -69,43 +79,63 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
         expect(Array.isArray(schema.review)).toBe(true);
         expect((schema.review as unknown[]).length).toBeGreaterThan(0);
 
-        expect(Array.isArray(schema.offers)).toBe(true);
-        const offers = schema.offers as Array<Record<string, unknown>>;
-        expect(offers.length).toBeGreaterThan(0);
+        const variants = schema.hasVariant as Array<Record<string, unknown>>;
+        expect(Array.isArray(variants)).toBe(true);
+        expect(variants).toHaveLength(4);
 
-        for (const offer of offers) {
-          expect(offer["@type"]).toBe("Offer");
-          expect(offer["@type"]).not.toBe("AggregateOffer");
-          expect(typeof offer.validFrom).toBe("string");
-          expect(offer.validFrom as string).toMatch(ISO_8601_DATETIME_TZ_RE);
-          expect(typeof offer.priceValidUntil).toBe("string");
-          expect((offer.priceValidUntil as string).length).toBeGreaterThan(0);
+        for (const variant of variants) {
+          expect(variant["@type"]).toBe("Product");
+          expect(variant.inProductGroupWithID).toBe(product.sku);
+          expect(typeof variant.size).toBe("string");
+          expect(typeof variant.color).toBe("string");
+          const offers = variant.offers as Array<Record<string, unknown>>;
+          expect(Array.isArray(offers)).toBe(true);
+          expect(offers).toHaveLength(2);
 
-          const returnPolicy = offer.hasMerchantReturnPolicy as Record<
-            string,
-            unknown
-          >;
-          expect(returnPolicy).toBeDefined();
-          expect(returnPolicy.returnFees).toBe(
-            "https://schema.org/ReturnFeesCustomerResponsibility"
-          );
-          expect(returnPolicy.returnShippingFeesAmount).toBeUndefined();
+          for (const offer of offers) {
+            expect(offer["@type"]).toBe("Offer");
+            expect(offer["@type"]).not.toBe("AggregateOffer");
+            expect(typeof offer.validFrom).toBe("string");
+            expect(offer.validFrom as string).toMatch(ISO_8601_DATETIME_TZ_RE);
+            expect(typeof offer.priceValidUntil).toBe("string");
+            expect((offer.priceValidUntil as string).length).toBeGreaterThan(0);
+
+            const returnPolicy = offer.hasMerchantReturnPolicy as Record<
+              string,
+              unknown
+            >;
+            expect(returnPolicy).toBeDefined();
+            expect(returnPolicy.returnFees).toBe(
+              "https://schema.org/ReturnFeesCustomerResponsibility"
+            );
+            expect(returnPolicy.returnShippingFeesAmount).toBeUndefined();
+          }
         }
       }
     }
   });
 
-  it("emits VideoObjectJsonLd with ISO 8601 uploadDate including timezone in the past", () => {
-    const schema = extractJsonLd(createElement(VideoObjectJsonLd));
-    const videos = collectNodesByType(schema, "VideoObject");
-    expect(videos.length).toBeGreaterThan(0);
+  it("emits VideoObjectJsonLd with ISO 8601 uploadDate and Clip Key Moments", () => {
+    for (const lang of LOCALES) {
+      const schema = extractJsonLd(createElement(VideoObjectJsonLd, { lang }));
+      const videos = collectNodesByType(schema, "VideoObject");
+      expect(videos).toHaveLength(2);
 
-    for (const video of videos) {
-      expect(typeof video.uploadDate).toBe("string");
-      expect(video.uploadDate as string).toMatch(ISO_8601_DATETIME_TZ_RE);
-      const ts = Date.parse(video.uploadDate as string);
-      expect(Number.isFinite(ts)).toBe(true);
-      expect(ts).toBeLessThanOrEqual(Date.now());
+      for (const video of videos) {
+        expect(typeof video.uploadDate).toBe("string");
+        expect(video.uploadDate as string).toMatch(ISO_8601_DATETIME_TZ_RE);
+        const ts = Date.parse(video.uploadDate as string);
+        expect(Number.isFinite(ts)).toBe(true);
+        expect(ts).toBeLessThanOrEqual(Date.now());
+        const clips = video.hasPart as Array<Record<string, unknown>>;
+        expect(Array.isArray(clips)).toBe(true);
+        expect(clips.length).toBeGreaterThanOrEqual(3);
+        for (const clip of clips) {
+          expect(clip["@type"]).toBe("Clip");
+          expect(typeof clip.startOffset).toBe("number");
+          expect(typeof clip.url).toBe("string");
+        }
+      }
     }
   });
 
@@ -173,6 +203,62 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
         expect(returnPolicy.returnFees).toBe(
           "https://schema.org/ReturnFeesCustomerResponsibility"
         );
+      }
+    }
+  });
+
+  it("emits valid ImageObject license, Dataset, ProfilePage, named BreadcrumbList, and non-self-serving Centers schema across 6 locales", () => {
+    for (const lang of LOCALES) {
+      const imgSchema = extractJsonLd(
+        createElement(ImageLicenseJsonLd, {
+          lang,
+          images: [{ url: "/images/authentic/hero-full-device-traction.jpg", caption: "Evminov Board" }],
+        })
+      );
+      const imgNodes = collectNodesByType(imgSchema, "ImageObject");
+      expect(imgNodes).toHaveLength(1);
+      expect(imgNodes[0].contentUrl).toBeTruthy();
+      expect(String(imgNodes[0].license)).toContain("#image-license");
+      expect(imgNodes[0].creditText).toBe("Evminov Spine Systems");
+
+      const calcSchema = extractJsonLd(createElement(CalculatorWebAppJsonLd, { lang }));
+      const dsNodes = collectNodesByType(calcSchema, "Dataset");
+      expect(dsNodes).toHaveLength(1);
+      expect(String(dsNodes[0].description).length).toBeGreaterThanOrEqual(50);
+      expect(String(dsNodes[0].description).length).toBeLessThanOrEqual(5000);
+      const dist = dsNodes[0].distribution as Array<Record<string, unknown>>;
+      expect(dist).toHaveLength(2);
+      expect(String(dist[0].contentUrl)).toContain(".csv");
+
+      const profSchema = extractJsonLd(
+        createElement(FounderProfileJsonLd, {
+          lang,
+          founderName: "Vyacheslav Evminov",
+          founderSubtitle: "Founder",
+          bioSummary: "Patented spine conditioning pioneer since 1996.",
+        })
+      );
+      expect(profSchema["@type"]).toBe("ProfilePage");
+      const mainEntity = profSchema.mainEntity as Record<string, unknown>;
+      expect(mainEntity["@type"]).toBe("Person");
+      expect(mainEntity.name).toBe("Vyacheslav Evminov");
+
+      const bcSchema = extractJsonLd(
+        createElement(BreadcrumbJsonLd, {
+          items: [
+            { name: "Home", url: "https://evminovusa.com/" },
+            { name: "Guides", url: "https://evminovusa.com/guides/" },
+          ],
+        })
+      );
+      expect(bcSchema["@type"]).toBe("BreadcrumbList");
+      expect(bcSchema.name).toBe("Home › Guides");
+
+      const centersSchema = extractJsonLd(createElement(CentersNetworkJsonLd, { lang }));
+      const gyms = collectNodesByType(centersSchema, "ExerciseGym");
+      expect(gyms.length).toBeGreaterThan(0);
+      for (const g of gyms) {
+        expect(g.aggregateRating).toBeUndefined();
       }
     }
   });

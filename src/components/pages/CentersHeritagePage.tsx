@@ -34,7 +34,12 @@ import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import { PatentsLightboxSection } from "@/components/sections/PatentsLightboxSection";
 import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
-import { CentersNetworkJsonLd } from "@/components/seo/JsonLd";
+import {
+  CentersNetworkJsonLd,
+  FounderProfileJsonLd,
+  ImageLicenseJsonLd,
+  VideoObjectJsonLd,
+} from "@/components/seo/JsonLd";
 
 const HERO_COPY: Record<Locale, { badge: string; h1: string; subtitle: string }> = {
   en: {
@@ -161,6 +166,30 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
   return (
     <div className="bg-white">
       <CentersNetworkJsonLd lang={lang} />
+      <FounderProfileJsonLd
+        lang={lang}
+        founderName={c.founderName}
+        founderSubtitle={c.founderSubtitle}
+        bioSummary={hero.subtitle}
+      />
+      <VideoObjectJsonLd lang={lang} />
+      <ImageLicenseJsonLd
+        lang={lang}
+        images={[
+          {
+            url: "/images/authentic/vyacheslav-evminov-founder.jpg",
+            caption: `${c.founderName} — ${c.founderSubtitle}`,
+          },
+          {
+            url: "/images/authentic/evminov-disc-injury-mri.jpg",
+            caption: c.mriBadge,
+          },
+          ...KYIV_IMAGES.map((url, idx) => ({
+            url,
+            caption: `Evminov Spine Center Kyiv Studio (${idx + 1})`,
+          })),
+        ]}
+      />
       {/* 1. EPIC CLINICAL NAVY HERO BANNER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0D3B46] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">

@@ -23,6 +23,22 @@ const SEGMENT_LABELS: Record<string, Record<Locale, string>> = {
   terms: { en: "Terms of Service", es: "Términos", fr: "Conditions", de: "AGB", uk: "Умови", ru: "Условия" },
   "shipping-returns": { en: "Shipping & Returns", es: "Envíos y Devoluciones", fr: "Livraison & Retours", de: "Versand & Rückgabe", uk: "Доставка і повернення", ru: "Доставка и возврат" },
   "wellness-disclaimer": { en: "Wellness Disclaimer", es: "Aviso de Bienestar", fr: "Avis Bien-Être", de: "Wellness-Hinweis", uk: "Застереження", ru: "Дисклеймер" },
+  "3-piece-travel-board": {
+    en: "3-Piece Folding Board",
+    es: "Tabla Plegable 3 Piezas",
+    fr: "Planche Pliable 3 Pièces",
+    de: "3-teiliges Klapp-Board",
+    uk: "Розбірна дошка з 3 частин",
+    ru: "Разборная доска из 3 частей",
+  },
+  "2-piece-folding-board": {
+    en: "2-Piece Folding Board",
+    es: "Tabla Compacta 2 Piezas",
+    fr: "Planche Compacte 2 Pièces",
+    de: "2-teiliges Kompakt-Board",
+    uk: "Компактна дошка з 2 частин",
+    ru: "Компактная дошка из 2 частей",
+  },
 };
 
 function formatSegment(segment: string, lang: Locale): string {
@@ -60,9 +76,17 @@ export function Breadcrumbs({ lang }: { lang: Locale }) {
     });
   }
 
+  // Detail & B2B views emit their own page-specific localized BreadcrumbJsonLd
+  const hasDetailBreadcrumbSchema =
+    segments[0] === "clinics" ||
+    (segments.length >= 2 &&
+      ["conditions", "guides", "compare", "shipping"].includes(segments[0]));
+
   return (
     <div className="border-b border-slate-100 bg-slate-50/70">
-      <BreadcrumbJsonLd items={crumbs.map((c) => ({ name: c.name, url: c.url }))} />
+      {!hasDetailBreadcrumbSchema && (
+        <BreadcrumbJsonLd items={crumbs.map((c) => ({ name: c.name, url: c.url }))} />
+      )}
       <nav
         aria-label={BREADCRUMB_COPY[lang].navAria}
         className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2.5 text-xs text-slate-600"

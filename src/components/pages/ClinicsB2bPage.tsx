@@ -32,6 +32,7 @@ import {
   BreadcrumbJsonLd,
   ClinicsB2bJsonLd,
   FaqJsonLd,
+  ImageLicenseJsonLd,
 } from "@/components/seo/JsonLd";
 
 const STAND_PLUS_HOOKS_PRICE = STAND_PRICE + HOOKS_PRICE; // 4-Piece Ladder Stand + Mounting Hooks
@@ -206,6 +207,19 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
         description={copy.metaDescription}
       />
       <FaqJsonLd faqs={copy.faqs} />
+      <ImageLicenseJsonLd
+        lang={lang}
+        images={[
+          {
+            url: "/images/authentic/clinic-rehab-center-1.jpg",
+            caption: copy.hero.badge,
+          },
+          {
+            url: "/images/centers/kyiv-center-room.png",
+            caption: "Multi-Station Evminov Rehabilitation Clinic & Pilates Studio Room",
+          },
+        ]}
+      />
 
       {/* 1. HERO & ANSWER-FIRST GEO SUMMARY */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0D3B46] text-white">

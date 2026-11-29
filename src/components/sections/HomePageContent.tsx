@@ -37,6 +37,7 @@ import { YearEndLeadMagnetSection } from "@/components/sections/YearEndLeadMagne
 import {
   FaqJsonLd,
   HomepageRichSchemas,
+  ImageLicenseJsonLd,
   VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
 
@@ -91,7 +92,24 @@ export function HomePageContent({ lang }: { lang: Locale }) {
     <>
       <HomepageRichSchemas lang={lang} />
       <FaqJsonLd faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
-      <VideoObjectJsonLd />
+      <VideoObjectJsonLd lang={lang} />
+      <ImageLicenseJsonLd
+        lang={lang}
+        images={[
+          ...PRODUCTS.map((p) => ({
+            url: p.image,
+            caption: p.localizedNames[lang] || p.name,
+          })),
+          {
+            url: "/images/authentic/hero-full-device-traction.jpg",
+            caption: h.title,
+          },
+          {
+            url: "/images/authentic/vyacheslav-evminov-founder.jpg",
+            caption: "Vyacheslav Evminov — Patented Inclined Spine Decompression Method Founder (1996)",
+          },
+        ]}
+      />
 
       {/* 1. HERO (Pre-rendered Static HTML + Interactive 6-Photo Gallery) */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0D3B46] text-white">

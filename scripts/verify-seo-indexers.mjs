@@ -123,6 +123,62 @@ function auditJsonLdTree(node, relContext) {
     return;
   }
 
+  if (hasSchemaType(node, "ProductGroup")) {
+    if (!node.productGroupID) {
+      recordError(relContext, 'ProductGroup schema is missing "productGroupID"');
+    }
+    if (!Array.isArray(node.variesBy) || node.variesBy.length === 0) {
+      recordError(relContext, 'ProductGroup schema is missing non-empty "variesBy"');
+    }
+    if (!Array.isArray(node.hasVariant) || node.hasVariant.length === 0) {
+      recordError(relContext, 'ProductGroup schema is missing non-empty "hasVariant"');
+    }
+  }
+
+  if (hasSchemaType(node, "ImageObject")) {
+    if (!node.contentUrl || !node.license || !node.creditText || !node.creator) {
+      recordError(
+        relContext,
+        'ImageObject schema must include "contentUrl", "license", "creditText", and "creator"'
+      );
+    }
+  }
+
+  if (hasSchemaType(node, "Dataset")) {
+    const descLen = typeof node.description === "string" ? node.description.length : 0;
+    if (!node.name || descLen < 50 || descLen > 5000) {
+      recordError(
+        relContext,
+        `Dataset schema requires "name" and "description" (50-5000 chars, got ${descLen})`
+      );
+    }
+    const dist = Array.isArray(node.distribution) ? node.distribution : [];
+    if (dist.length === 0 || dist.some((d) => !d?.contentUrl)) {
+      recordError(relContext, 'Dataset schema requires non-empty "distribution" with "contentUrl"');
+    }
+  }
+
+  if (hasSchemaType(node, "ProfilePage")) {
+    if (!node.mainEntity || !node.mainEntity.name) {
+      recordError(relContext, 'ProfilePage schema requires "mainEntity.name"');
+    }
+  }
+
+  if (hasSchemaType(node, "BreadcrumbList")) {
+    if (typeof node.name !== "string" || node.name.trim() === "") {
+      recordError(relContext, 'BreadcrumbList schema requires non-empty top-level "name"');
+    }
+  }
+
+  if (hasSchemaType(node, "ExerciseGym") || hasSchemaType(node, "LocalBusiness")) {
+    if (node.aggregateRating !== undefined || node.review !== undefined) {
+      recordError(
+        relContext,
+        "Self-serving aggregateRating/review on ExerciseGym/LocalBusiness violates Google review snippet policy"
+      );
+    }
+  }
+
   if (hasSchemaType(node, "VideoObject")) {
     const uploadDate = node.uploadDate;
     if (typeof uploadDate !== "string" || !ISO_8601_DATETIME_TZ_RE.test(uploadDate)) {
@@ -327,11 +383,13 @@ function auditHtml(html, expectedCanonical, relContext) {
   let m;
   let jsonLdCount = 0;
   let faqSchemaCount = 0;
+  let breadcrumbCount = 0;
   while ((m = jsonLdRegex.exec(html)) !== null) {
     jsonLdCount++;
     try {
       const parsedJson = JSON.parse(m[1].trim());
       if (parsedJson["@type"] === "FAQPage") faqSchemaCount++;
+      if (parsedJson["@type"] === "BreadcrumbList") breadcrumbCount++;
       auditJsonLdTree(parsedJson, relContext);
     } catch (err) {
       recordError(relContext, `Invalid JSON-LD: ${err.message}`);
@@ -340,6 +398,9 @@ function auditHtml(html, expectedCanonical, relContext) {
   if (jsonLdCount === 0) recordWarning(relContext, "No JSON-LD found");
   if (faqSchemaCount > 1) {
     recordError(relContext, `Duplicate FAQPage JSON-LD detected (${faqSchemaCount} blocks)`);
+  }
+  if (breadcrumbCount > 1) {
+    recordError(relContext, `Duplicate BreadcrumbList JSON-LD detected (${breadcrumbCount} blocks)`);
   }
   if (/itemType=["']https?:\/\/schema\.org\/FAQPage["']/i.test(html) && faqSchemaCount >= 1) {
     recordError(relContext, "Conflicting Microdata + JSON-LD FAQPage on same page");
@@ -504,6 +565,16 @@ async function runStaticAudit() {
       if (!fs.existsSync(asFile) && !fs.existsSync(asIndex)) {
         recordError(parsed.pathname, `Broken internal link href="${targetPath}"`);
       }
+    }
+  }
+
+  for (const dsFile of [
+    "datasets/evminov-axial-traction-biomechanics.csv",
+    "datasets/evminov-axial-traction-biomechanics.json",
+  ]) {
+    const dsPath = path.join(OUT_DIR, dsFile);
+    if (!fs.existsSync(dsPath)) {
+      recordError("Datasets", `Missing out/${dsFile}`);
     }
   }
 

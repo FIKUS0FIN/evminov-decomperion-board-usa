@@ -28,6 +28,7 @@ import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import {
   FaqJsonLd,
+  ImageLicenseJsonLd,
   ProductJsonLd,
   VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
@@ -316,7 +317,14 @@ export function ProductDetailView({
     <>
       <ProductJsonLd product={product} lang={lang} />
       <FaqJsonLd faqs={mergedFaqs} />
-      <VideoObjectJsonLd />
+      <VideoObjectJsonLd lang={lang} />
+      <ImageLicenseJsonLd
+        lang={lang}
+        images={product.galleryImages.map((g) => ({
+          url: g.url,
+          caption: `${lp.name} — ${g.label}`,
+        }))}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 md:py-14">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
