@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.evminovusa/mcp-server",
+  "title": "Evminov Spine Systems MCP Server",
+  "serverInfo": {
+    "name": "com.evminovusa/mcp-server",
+    "title": "Evminov Spine Systems MCP Server",
+    "version": "2.1.0"
+  },
+  "description": "6-language Evminov Spine Decompression Board & width sizing (26 cm Standard vs 30 cm Reinforced Wide), axial traction physics calculator, 6 official factory accessories, inversion table comparisons, and US/Canada checkout session tools.",
+  "websiteUrl": "https://evminovusa.com/",
+  "iconUrl": "https://evminovusa.com/icon-192x192.png",
+  "endpoint": "https://evminovusa.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://evminovusa.com/api/mcp"
+  },
+  "remotes": [
+    {
+      "transport": "streamable-http",
+      "url": "https://evminovusa.com/api/mcp",
+      "supportedProtocolVersions": ["2024-11-05", "2025-06-18"]
+    }
+  ],
+  "capabilities": {
+    "tools": {}
+  }
+}

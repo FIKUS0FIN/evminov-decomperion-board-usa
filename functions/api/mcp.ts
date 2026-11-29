@@ -7,8 +7,9 @@ import {
 } from "./ask";
 
 const SERVER_INFO = {
-  name: "evminov-spine-systems-mcp",
-  version: "2.0.0",
+  name: "com.evminovusa/mcp-server",
+  title: "Evminov Spine Systems MCP Server",
+  version: "2.1.0",
 };
 
 const TOOLS = [
@@ -78,6 +79,45 @@ const TOOLS = [
         lang: { type: "string", enum: ["en", "es", "fr", "de", "uk", "ru"] },
       },
       required: ["query"],
+    },
+  },
+  {
+    name: "create_evminov_checkout_session",
+    description:
+      "Create a structured ACP checkout quote and pre-filled 1-click order session URL for a 2-Piece or 3-Piece Evminov Spine Decompression Board (Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish, Direct or Express) plus optional official accessories in USD (US) or CAD (Canada).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        productSlug: {
+          type: "string",
+          enum: ["3-piece-travel-board", "2-piece-folding-board"],
+          description: "Folding Evminov board model",
+        },
+        width: {
+          type: "string",
+          enum: ["standard", "wide"],
+          description: "standard = 26 cm (up to 100 kg / 220 lbs); wide = 30 cm (>100 kg / up to 330 lbs)",
+        },
+        finish: {
+          type: "string",
+          enum: ["light", "dark"],
+          description: "Wood finish: light (Natural Warm Amber Alder) or dark (Dark Walnut Pine)",
+        },
+        shipping: {
+          type: "string",
+          enum: ["direct", "express"],
+          description: "direct (~2 weeks courier from Ukraine) or express (local North America hub)",
+        },
+        accessoryIds: {
+          type: "array",
+          items: { type: "string" },
+          description: "Optional official accessory slugs: ladder-stand-4pc, mounting-hooks, carry-case-2bag-3pc, carry-case-1bag-2pc, wall-panel-standard-2pc, wall-panel-wide-2pc",
+        },
+        lang: {
+          type: "string",
+          enum: ["en", "es", "fr", "de", "uk", "ru"],
+        },
+      },
     },
   },
 ];
@@ -215,6 +255,90 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
         String(args.lang || "en"),
         cfg.origin
       );
+
+    case "create_evminov_checkout_session": {
+      const slug =
+        args.productSlug === "2-piece-folding-board"
+          ? "2-piece-folding-board"
+          : "3-piece-travel-board";
+      const width: "standard" | "wide" = args.width === "wide" ? "wide" : "standard";
+      const finish: "light" | "dark" = args.finish === "dark" ? "dark" : "light";
+      const shipping: "direct" | "express" = args.shipping === "express" ? "express" : "direct";
+      const rawLang = String(args.lang || "en").toLowerCase().slice(0, 2);
+      const localePrefix =
+        rawLang !== "en" && (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(rawLang)
+          ? `/${rawLang}`
+          : "";
+
+      const board = products.find((p) => p.slug === slug) || products[0];
+      const boardPrice =
+        width === "wide"
+          ? shipping === "express"
+            ? board.wideExpressPrice
+            : board.wideDirectPrice
+          : shipping === "express"
+          ? board.expressPrice
+          : board.directPrice;
+
+      const lineItems = [
+        {
+          id: board.slug,
+          sku: width === "wide" ? `${board.sku}-30CM` : board.sku,
+          name: `${board.name} (${width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm"} • ${finish === "dark" ? "Dark Walnut" : "Light Alder"} • ${shipping === "express" ? "Express" : "Direct from Ukraine"})`,
+          quantity: 1,
+          unitPrice: boardPrice,
+          currency: cfg.currency,
+        },
+      ];
+
+      const rawAccIds = Array.isArray(args.accessoryIds) ? args.accessoryIds : [];
+      const validAccIds: string[] = [];
+      for (const rawId of rawAccIds) {
+        const key = String(rawId || "").trim().toLowerCase();
+        const foundAcc = accessories.find(
+          (a) => a.id.toLowerCase() === key || a.sku.toLowerCase() === key
+        );
+        if (foundAcc && !validAccIds.includes(foundAcc.id)) {
+          validAccIds.push(foundAcc.id);
+          lineItems.push({
+            id: foundAcc.id,
+            sku: foundAcc.sku,
+            name: foundAcc.name,
+            quantity: 1,
+            unitPrice: foundAcc.price,
+            currency: cfg.currency,
+          });
+        }
+      }
+
+      const totalAmount = lineItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+      const estimatedBenefitsNet = Math.round(totalAmount * 0.7);
+      const sessionId = `cs_evminov_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      const params = new URLSearchParams({
+        product: board.slug,
+        width,
+        finish,
+        shipping,
+        step: "1",
+        acp_session: sessionId,
+      });
+      if (validAccIds.length > 0) {
+        params.set("accessories", validAccIds.join(","));
+      }
+
+      return {
+        sessionId,
+        region: cfg.region,
+        currency: cfg.currency,
+        lineItems,
+        totalAmount,
+        estimatedBenefitsNet,
+        checkoutUrl: `${cfg.origin}${localePrefix}/order/?${params.toString()}#order-form`,
+        acpEndpoint: `${cfg.origin}/api/acp/checkout_sessions`,
+        submitOrderEndpoint: `${cfg.origin}/api/submit-order`,
+        compliance: `General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). ${cfg.benefitsNote}`,
+      };
+    }
 
     default:
       return null;

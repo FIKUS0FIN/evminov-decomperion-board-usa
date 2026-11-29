@@ -220,6 +220,19 @@ gtag('set', 'url_passthrough', true);
     <html lang={lang} className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
+        {(lang === "uk" || lang === "ru"
+          ? ["/fonts/21350d82a1f187e9-s.p.woff2", "/fonts/6961d055d00ff7ec-s.p.woff2"]
+          : ["/fonts/e4af272ccee01ff0-s.p.woff2", "/fonts/636a5ac981f94f8b-s.p.woff2"]
+        ).map((fontHref) => (
+          <link
+            key={fontHref}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={fontHref}
+            crossOrigin="anonymous"
+          />
+        ))}
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/icon-48x48.png" type="image/png" sizes="48x48" />
@@ -228,6 +241,19 @@ gtag('set', 'url_passthrough', true);
         <link rel="manifest" href="/manifest.json" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <link rel="api-catalog" href="/.well-known/api-catalog" />
+        <meta
+          name="agent:instructions"
+          content="Use this search API to find Evminov Spine Decompression Boards, regional USD/CAD pricing, sizing, accessories, and spine guides with keywords or natural-language queries instead of crawling individual pages. Results are returned in Markdown."
+        />
+        <meta
+          name="agent:endpoint"
+          content={`${SITE_CONFIG.canonicalOrigin}/.well-known/search?q={query}`}
+        />
+        <meta name="agent:method" content="GET" />
+        <meta
+          name="agent:documentation"
+          content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+        />
         <link
           rel="alternate"
           type="text/markdown"

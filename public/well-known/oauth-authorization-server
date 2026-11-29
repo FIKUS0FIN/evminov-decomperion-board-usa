@@ -1,0 +1,39 @@
+{
+  "issuer": "https://evminovusa.com",
+  "authorization_endpoint": "https://evminovusa.com/api/auth/google",
+  "token_endpoint": "https://evminovusa.com/api/auth/login",
+  "registration_endpoint": "https://evminovusa.com/api/auth/register",
+  "userinfo_endpoint": "https://evminovusa.com/api/auth/me",
+  "revocation_endpoint": "https://evminovusa.com/api/auth/logout",
+  "jwks_uri": "https://evminovusa.com/.well-known/jwks.json",
+  "response_types_supported": ["code", "token"],
+  "grant_types_supported": ["authorization_code", "client_credentials"],
+  "subject_types_supported": ["public"],
+  "id_token_signing_alg_values_supported": ["RS256", "EdDSA"],
+  "token_endpoint_auth_methods_supported": ["client_secret_post", "none"],
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "catalog:read",
+    "checkout:write",
+    "orders:read"
+  ],
+  "service_documentation": "https://evminovusa.com/auth.md",
+  "poppy_domains": ["evminovusa.com"],
+  "agent_auth": {
+    "skill": "https://evminovusa.com/auth.md",
+    "register_uri": "https://evminovusa.com/api/auth/register",
+    "revocation_uri": "https://evminovusa.com/api/auth/logout",
+    "identity_types_supported": ["anonymous", "verified_email"],
+    "anonymous": {
+      "credential_types_supported": ["bearer_token", "session_cookie"],
+      "claim_uri": "https://evminovusa.com/portal/"
+    },
+    "identity_assertion": {
+      "assertion_types_supported": ["verified_email"],
+      "credential_types_supported": ["bearer_token", "session_cookie"],
+      "claim_uri": "https://evminovusa.com/portal/"
+    }
+  }
+}

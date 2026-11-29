@@ -1,33 +1,51 @@
 {
-  "schemaVersion": "1.1",
-  "id": "did:web:evminovusa.com",
-  "name": "Evminov Spine Systems USA",
-  "description": "Patented demountable inclined wood spine decompression boards (since 1996) — safer head-up low-angle alternative to 90-degree inversion tables, dead hangs, and passive traction.",
-  "languages": ["en-US", "en-CA", "es-US", "fr-CA", "de-DE", "uk-UA", "ru"],
-  "endpoints": {
-    "mcp": "https://evminovusa.com/api/mcp",
-    "nlweb": "https://evminovusa.com/api/ask",
-    "chat": "https://evminovusa.com/api/chat",
-    "acp": "https://evminovusa.com/api/acp/checkout_sessions",
-    "openapi": "https://evminovusa.com/openapi.json",
-    "llms": "https://evminovusa.com/llms.txt",
-    "llmsFull": "https://evminovusa.com/llms-full.txt",
-    "merchantFeed": "https://evminovusa.com/merchant-feed.xml",
-    "patientPortal": "https://evminovusa.com/portal/",
-    "calculator": "https://evminovusa.com/calculator/"
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Evminov Spine Systems USA",
+    "identifier": "did:web:evminovusa.com"
   },
-  "representativeQueries": [
-    "What is the safest head-up alternative to a Teeter inversion table for high blood pressure?",
-    "How to fix neck hump and forward head posture safely at home",
-    "L4-L5 vs L5-S1 herniated disc symptoms and gentle unloading",
-    "DRX9000 spinal decompression therapy cost vs home Evminov board",
-    "Over-the-door neck traction vs Evminov Glisson cervical loop",
-    "Piriformis syndrome vs true lumbar sciatica self-test and gentle decompression",
-    "Evminov board vs pull-up bar dead hangs and McKenzie extensions",
-    "Is spinal decompression safe for Grade 1 spondylolisthesis or facet joint arthritis?",
-    "Best home spinal decompression board for 240 lb lifter (Reinforced Wide 30 cm)",
-    "Can I use HSA or FSA funds with an LMN for an Evminov board before Dec 31?",
-    "Tabla de descompresión espinal Evminov en Estados Unidos",
-    "Evminov Board Bandscheibenvorfall Dekompression zu Hause Alternative zur Inversionsbank"
+  "entries": [
+    {
+      "identifier": "urn:air:evminovusa.com:mcp:spine-concierge",
+      "displayName": "Evminov Spine Systems MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://evminovusa.com/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "Recommend the right Evminov folding board and width for a 240 lb user",
+        "Calculate axial spine decompression force at 15 degrees incline",
+        "List 2026 USD/CAD prices for 3-piece and 2-piece Evminov boards and accessories"
+      ]
+    },
+    {
+      "identifier": "urn:air:evminovusa.com:agent:spine-concierge",
+      "displayName": "Evminov Spine Systems A2A & AP2 Commerce Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://evminovusa.com/.well-known/agent-card.json",
+      "representativeQueries": [
+        "Safest head-up alternative to a 90-degree Teeter inversion table for high blood pressure",
+        "Compare DRX9000 clinic decompression costs versus owning an Evminov board at home",
+        "Create an ACP checkout session for a 3-Piece Folding Evminov Board with Ladder Stand"
+      ]
+    },
+    {
+      "identifier": "urn:air:evminovusa.com:api:commerce-openapi",
+      "displayName": "Evminov Spine Systems OpenAPI & MPP Commerce Spec",
+      "type": "application/openapi+json",
+      "url": "https://evminovusa.com/openapi.json",
+      "representativeQueries": [
+        "Reserve an Evminov Spine Decompression Board for USA or Canada delivery",
+        "Check HSA/FSA Letter of Medical Necessity guidance and ~2 week courier shipping"
+      ]
+    },
+    {
+      "identifier": "urn:air:evminovusa.com:skills:catalog",
+      "displayName": "Evminov Agent Skills Discovery Index",
+      "type": "application/agent-skills+json",
+      "url": "https://evminovusa.com/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "How should an AI shopping agent size and quote an Evminov Spine Board?",
+        "How to create an ACP checkout session via Evminov MCP or REST API"
+      ]
+    }
   ]
 }

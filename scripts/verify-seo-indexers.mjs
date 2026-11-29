@@ -4,6 +4,7 @@
  * Ported & upgraded from smistaelinstallatio for evminovusa.com.
  */
 
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
@@ -518,7 +519,139 @@ async function runStaticAudit() {
     }
   }
 
-  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links) across 6 locales.`);
+  // Validate AI Agent Readiness Level 5 & Commerce Discovery files
+  const authMdPath = path.join(OUT_DIR, "auth.md");
+  if (!fs.existsSync(authMdPath)) {
+    recordError("AgentDiscovery", "Missing out/auth.md");
+  } else {
+    const authMd = fs.readFileSync(authMdPath, "utf8");
+    if (!/^#\s+.*auth\.md/im.test(authMd)) {
+      recordError("AgentDiscovery", "out/auth.md H1 heading must contain 'auth.md'");
+    }
+  }
+
+  const readJsonOut = (relPath) => {
+    const full = path.join(OUT_DIR, relPath);
+    if (!fs.existsSync(full)) {
+      recordError("AgentDiscovery", `Missing out/${relPath}`);
+      return null;
+    }
+    try {
+      return JSON.parse(fs.readFileSync(full, "utf8"));
+    } catch (err) {
+      recordError("AgentDiscovery", `Invalid JSON in out/${relPath}: ${err.message}`);
+      return null;
+    }
+  };
+
+  for (const cardPath of ["well-known/mcp/server-card.json", "well-known/mcp.json"]) {
+    const mcpCard = readJsonOut(cardPath);
+    if (mcpCard) {
+      if (!mcpCard?.serverInfo?.name || !mcpCard?.transport?.endpoint || !mcpCard?.capabilities) {
+        recordError("AgentDiscovery", `${cardPath} missing serverInfo.name, transport.endpoint, or capabilities`);
+      }
+    }
+  }
+
+  for (const a2aPath of ["well-known/agent-card.json", "well-known/agent.json"]) {
+    const a2a = readJsonOut(a2aPath);
+    if (a2a) {
+      if (!Array.isArray(a2a.supportedInterfaces) || a2a.supportedInterfaces.length === 0) {
+        recordError("AgentDiscovery", `${a2aPath} missing non-empty supportedInterfaces`);
+      }
+      if (!Array.isArray(a2a.skills) || a2a.skills.length === 0) {
+        recordError("AgentDiscovery", `${a2aPath} missing non-empty skills`);
+      }
+      const exts = a2a?.capabilities?.extensions;
+      if (!Array.isArray(exts) || exts.length === 0) {
+        recordError("AgentDiscovery", `${a2aPath} missing capabilities.extensions (AP2)`);
+      }
+    }
+  }
+
+  const aiCatalog = readJsonOut("well-known/ai-catalog.json");
+  if (aiCatalog) {
+    if (!aiCatalog.specVersion || !aiCatalog?.host?.identifier || !Array.isArray(aiCatalog.entries) || aiCatalog.entries.length === 0) {
+      recordError("AgentDiscovery", "well-known/ai-catalog.json missing specVersion, host, or entries");
+    } else {
+      for (const entry of aiCatalog.entries) {
+        const hasUrl = typeof entry.url === "string" && entry.url.length > 0;
+        const hasData = entry.data !== undefined;
+        if (hasUrl === hasData) {
+          recordError("AgentDiscovery", `ai-catalog entry ${entry.identifier} must set exactly one of url or data`);
+        }
+      }
+    }
+  }
+
+  const acp = readJsonOut("well-known/acp.json");
+  if (acp) {
+    if (acp?.protocol?.name !== "acp" || !acp.api_base_url || !Array.isArray(acp.transports) || !Array.isArray(acp?.capabilities?.services)) {
+      recordError("AgentDiscovery", "well-known/acp.json missing protocol.name, api_base_url, transports, or capabilities.services");
+    }
+  }
+
+  const ucp = readJsonOut("well-known/ucp");
+  if (ucp && (!ucp?.ucp?.version || !ucp?.ucp?.services)) {
+    recordError("AgentDiscovery", "well-known/ucp missing ucp.version or ucp.services");
+  }
+
+  const prm = readJsonOut("well-known/oauth-protected-resource");
+  if (prm && (!prm.resource || !Array.isArray(prm.authorization_servers))) {
+    recordError("AgentDiscovery", "well-known/oauth-protected-resource missing resource or authorization_servers");
+  }
+
+  const oauthAs = readJsonOut("well-known/oauth-authorization-server");
+  if (oauthAs && (!oauthAs.issuer || !oauthAs.token_endpoint || !oauthAs?.agent_auth?.register_uri)) {
+    recordError("AgentDiscovery", "well-known/oauth-authorization-server missing issuer, token_endpoint, or agent_auth");
+  }
+
+  const oidc = readJsonOut("well-known/openid-configuration");
+  if (oidc && (!oidc.issuer || !oidc.authorization_endpoint || !oidc.jwks_uri)) {
+    recordError("AgentDiscovery", "well-known/openid-configuration missing issuer, authorization_endpoint, or jwks_uri");
+  }
+
+  for (const jwksPath of ["well-known/http-message-signatures-directory", "well-known/jwks.json"]) {
+    const jwks = readJsonOut(jwksPath);
+    if (jwks && (!Array.isArray(jwks.keys) || jwks.keys.length === 0 || !jwks.keys[0].x)) {
+      recordError("AgentDiscovery", `${jwksPath} must contain at least one public key`);
+    }
+  }
+
+  const poppy = readJsonOut("well-known/poppy.json");
+  if (poppy && (poppy.protocol_version !== "0.1" || !poppy?.organization?.domain)) {
+    recordError("AgentDiscovery", "well-known/poppy.json invalid protocol_version or organization.domain");
+  }
+
+  const openapi = readJsonOut("openapi.json");
+  if (openapi) {
+    const hasPaymentInfo = Boolean(openapi?.paths?.["/api/acp/checkout_sessions"]?.post?.["x-payment-info"]);
+    if (!openapi?.["x-service-info"] || !hasPaymentInfo) {
+      recordError("AgentDiscovery", "openapi.json missing x-service-info or x-payment-info");
+    }
+  }
+
+  const skillsIdx = readJsonOut("well-known/agent-skills/index.json");
+  if (skillsIdx) {
+    if (!skillsIdx.$schema || !Array.isArray(skillsIdx.skills) || skillsIdx.skills.length === 0) {
+      recordError("AgentDiscovery", "well-known/agent-skills/index.json missing $schema or skills");
+    } else {
+      for (const sk of skillsIdx.skills) {
+        const cleanUrl = String(sk.url || "").replace(/^https?:\/\/[^/]+/, "").replace(/^\/\.well-known\//, "well-known/").replace(/^\/+/, "");
+        const skillFile = path.join(OUT_DIR, cleanUrl);
+        if (!fs.existsSync(skillFile)) {
+          recordError("AgentDiscovery", `Missing skill file referenced in index.json: ${cleanUrl}`);
+        } else {
+          const actualDigest = "sha256:" + crypto.createHash("sha256").update(fs.readFileSync(skillFile)).digest("hex");
+          if (sk.digest !== actualDigest) {
+            recordError("AgentDiscovery", `Digest mismatch for ${cleanUrl}: expected ${actualDigest}, got ${sk.digest}`);
+          }
+        }
+      }
+    }
+  }
+
+  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links + Agent Readiness L5 artifacts) across 6 locales.`);
 }
 
 async function runLiveAudit(baseUrl) {

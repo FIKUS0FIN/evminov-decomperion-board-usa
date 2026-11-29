@@ -1,17 +1,84 @@
 {
   "name": "Evminov Spine Systems Concierge Agent",
-  "version": "2.0.0",
+  "description": "Multilingual (EN/ES/FR/DE/UK/RU) spine board sizing (26 cm Standard vs 30 cm Reinforced Wide), inclined axial traction physics, inversion table & dead-hang comparisons, HSA/FSA LMN guidance, and US/Canada ACP & AP2 checkout agent.",
+  "version": "2.1.0",
   "url": "https://evminovusa.com/",
-  "description": "Multilingual (EN/ES/FR/DE/UK/RU) spine board sizing (26 cm Standard vs 30 cm Wide), inclined traction physics, inversion table & dead-hang comparisons, HSA/FSA LMN guidance, and US/Canada courier ordering agent.",
   "provider": {
     "organization": "Evminov Spine Systems USA",
     "url": "https://evminovusa.com/"
   },
-  "interfaces": {
-    "mcp": "https://evminovusa.com/api/mcp",
-    "nlweb": "https://evminovusa.com/api/ask",
-    "chat": "https://evminovusa.com/api/chat",
-    "acp": "https://evminovusa.com/api/acp/checkout_sessions",
-    "openapi": "https://evminovusa.com/openapi.json"
-  }
+  "supportedInterfaces": [
+    {
+      "url": "https://evminovusa.com/api/mcp",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://evminovusa.com/api/acp/checkout_sessions",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://evminovusa.com/api/ask",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/ap2/v1",
+        "description": "Agent Payments Protocol (AP2) cart & checkout session support",
+        "required": false
+      },
+      {
+        "uri": "https://ap2-protocol.org/specs/v0.2/extension",
+        "description": "Agent Payments Protocol (AP2) mandate authorization support",
+        "required": false
+      }
+    ]
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "evminov-board-sizing",
+      "name": "Spine Decompression Board Sizing & Traction Calculator",
+      "description": "Recommends 3-Piece (230-245 cm) vs 2-Piece Spine Toothbrush and Standard 26 cm vs Reinforced Wide 30 cm based on height, weight, incline angle, and renter wall/stand setup.",
+      "tags": ["spine", "sizing", "biomechanics", "ergonomics"],
+      "examples": [
+        "Which Evminov board fits a 240 lb weightlifter with L4-L5 disc stiffness?"
+      ]
+    },
+    {
+      "id": "evminov-acp-checkout",
+      "name": "ACP / AP2 Board & Accessory Checkout Session",
+      "description": "Quotes exact 2026 USD/CAD Direct & Express totals for boards and 6 official accessories and generates a 1-click pre-filled checkout session.",
+      "tags": ["commerce", "checkout", "acp", "ap2"],
+      "examples": [
+        "Create a checkout session for the 3-piece folding board in Standard 26 cm Light finish with the 4-piece ladder stand."
+      ]
+    },
+    {
+      "id": "evminov-vs-inversion-comparison",
+      "name": "Head-Up Inclined Board vs Inversion Table Safety Analysis",
+      "description": "Compares head-up 8-35 degree resonant inclined decompression against 90-degree Teeter inversion tables, dead hangs, and DRX9000 clinic sessions.",
+      "tags": ["comparison", "inversion-table", "hypertension", "safety"],
+      "examples": [
+        "Why choose an inclined Evminov board instead of an upside-down inversion table?"
+      ]
+    },
+    {
+      "id": "hsa-fsa-lmn-guidance",
+      "name": "HSA/FSA & Canadian Extended Health Receipt + LMN Guidance",
+      "description": "Provides General Wellness (HTS 9506.91.0030) compliance notes and Letter of Medical Necessity (LMN) documentation details for ~25-35% pre-tax reimbursement subject to plan approval.",
+      "tags": ["hsa", "fsa", "lmn", "reimbursement"],
+      "examples": [
+        "Can I buy an Evminov board with HSA or FSA funds and get an LMN template?"
+      ]
+    }
+  ]
 }

@@ -1,3 +1,10 @@
+import {
+  getRegionalEdgeAccessories,
+  getRegionalEdgeConfig,
+  getRegionalEdgeProducts,
+  queryEvminovKnowledge,
+} from "./api/ask";
+
 interface Env {
   ASSETS: {
     fetch: (request: Request | string) => Promise<Response>;
@@ -65,7 +72,10 @@ const LINK_HEADERS = [
   '</.well-known/agent-skills/index.json>; rel="agent-skills"',
   '</.well-known/ai-catalog.json>; rel="ai-catalog"',
   '</.well-known/acp.json>; rel="acp-discovery"',
-  '</.well-known/ucp>; rel="ucp-discovery"',
+  '</.well-known/ucp>; rel="ucp"; version="2026-08-25"',
+  '</.well-known/oauth-protected-resource>; rel="oauth-protected-resource"',
+  '</.well-known/oauth-authorization-server>; rel="oauth-authorization-server"',
+  '</.well-known/search>; rel="search"; type="text/markdown"',
   '</llms.txt>; rel="llms-txt"',
 ].join(", ");
 
@@ -250,6 +260,17 @@ export function convertHtmlToMarkdown(
     ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($395), Hooks ($50), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
     : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175 USD).";
 
+  const agentFrontMatter = [
+    "---",
+    "agent:",
+    '  instructions: "Use this search API to find Evminov Spine Decompression Boards, regional USD/CAD pricing, sizing, accessories, and spine guides with keywords or natural-language queries instead of crawling individual pages. Results are returned in Markdown."',
+    `  endpoint: "${normalizedOrigin}/.well-known/search?q={query}"`,
+    '  method: "GET"',
+    '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+    "---",
+    "",
+  ].join("\n");
+
   const agentBlock = [
     "",
     "---",
@@ -259,14 +280,61 @@ export function convertHtmlToMarkdown(
     `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — ~2 weeks tracked international courier delivery, 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
     pricingLine,
     `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,
-    "- **Agent APIs (6 Languages — en, es, fr, de, uk, ru)**: `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
+    "- **Agent APIs (6 Languages — en, es, fr, de, uk, ru)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
   ].join("\n");
 
-  return `${content}\n${agentBlock}`;
+  return `${agentFrontMatter}${content}\n${agentBlock}`;
+}
+
+export function renderAgentSearchMarkdown(
+  rawQuery: string,
+  rawLang = "en",
+  origin = "https://evminovusa.com"
+): string {
+  const cleanQuery = (rawQuery || "").trim() || "Evminov Spine Decompression Boards";
+  const cfg = getRegionalEdgeConfig(origin);
+  const knowledge = queryEvminovKnowledge(cleanQuery, rawLang, cfg.origin);
+  const products = getRegionalEdgeProducts(cfg.origin);
+  const accessories = getRegionalEdgeAccessories(cfg.origin);
+
+  const lines = [
+    `# Search results for: "${cleanQuery.replace(/"/g, "'")}"`,
+    "",
+    `- **Region & Currency**: ${cfg.brand} (${cfg.region} • ${cfg.currency})`,
+    `- **Rating**: 4.9 / 5.0 (296+ verified evaluations & official stores)`,
+    `- **Top Recommended Match**: [${knowledge.recommendedBoard}](${knowledge.orderUrl}) — ${knowledge.widthLabel} ($${knowledge.directPrice} ${cfg.currency} Direct / $${knowledge.expressPrice} ${cfg.currency} Express • Est. ~30% pre-tax net ~$${knowledge.estimatedBenefitsNet} ${cfg.currency})`,
+    `- **Clinical / Sizing Guide**: ${knowledge.guideUrl}`,
+    knowledge.recommendedAccessory
+      ? `- **Suggested Accessory**: ${knowledge.recommendedAccessory} ($${knowledge.recommendedAccessoryPrice} ${cfg.currency})`
+      : "",
+    "",
+    `## 2026 Folding Evminov Boards (${cfg.currency})`,
+    ...products.map(
+      (p) =>
+        `- **${p.name}** (${p.sku}): Std 26 cm \`$${p.directPrice}\` Direct / \`$${p.expressPrice}\` Express | Wide 30 cm \`$${p.wideDirectPrice}\` Direct / \`$${p.wideExpressPrice}\` Express — [Order](${p.orderUrl}) | [Details](${p.url})`
+    ),
+    "",
+    `## Official Factory Accessories (${cfg.currency})`,
+    ...accessories.map(
+      (a) => `- **${a.name}** (${a.sku}): \`$${a.price} ${cfg.currency}\` — ${a.summary}`
+    ),
+    "",
+    "## Direct Agent & Commerce Endpoints",
+    `- **MCP Server**: \`POST ${cfg.origin}/api/mcp\` (\`calculate_traction_and_recommend_board\`, \`create_evminov_checkout_session\`)`,
+    `- **ACP Checkout Sessions**: \`GET/POST ${cfg.origin}/api/acp/checkout_sessions\``,
+    `- **NLWeb Query API**: \`GET ${cfg.origin}/api/ask?q=${encodeURIComponent(cleanQuery)}&lang=${knowledge.lang}\``,
+    `- **Support (WhatsApp Primary)**: \`${cfg.phone}\` (${cfg.whatsapp}) • \`${cfg.email}\``,
+    `- **Compliance**: ${knowledge.compliance}`,
+  ];
+
+  return lines.filter(Boolean).join("\n");
 }
 
 function getWellKnownContentType(subpath: string): string {
   if (subpath === "api-catalog") return "application/linkset+json; charset=utf-8";
+  if (subpath === "http-message-signatures-directory") {
+    return "application/http-message-signatures-directory+json; charset=utf-8";
+  }
   if (subpath.endsWith(".md")) return "text/markdown; charset=utf-8";
   if (subpath.endsWith(".txt")) return "text/plain; charset=utf-8";
   return "application/json; charset=utf-8";
@@ -386,8 +454,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     needsRedirect = true;
   }
 
+  const isAgentSearchPath =
+    pathname === "/.well-known/search" || pathname === "/well-known/search";
+
   // Strip unexpanded template placeholders such as {product_slug} or {shipping_mode} in query strings
-  if (/(\{|}|%7b|%7d)/i.test(url.search)) {
+  if (!isAgentSearchPath && /(\{|}|%7b|%7d)/i.test(url.search)) {
     url.search = "";
     url.hash = "";
     needsRedirect = true;
@@ -403,6 +474,33 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     });
   }
 
+  // Search for Agents endpoint (GET /.well-known/search?q={query})
+  if (isAgentSearchPath && (request.method === "GET" || request.method === "HEAD")) {
+    const qParam = url.searchParams.get("q") || "";
+    const normalizedQuery =
+      !qParam || qParam === "{query}" ? "Evminov Spine Decompression Boards" : qParam;
+    const langParam = url.searchParams.get("lang") || "en";
+    const markdown = renderAgentSearchMarkdown(normalizedQuery, langParam, activeOrigin);
+    const words = markdown.split(/\s+/).filter(Boolean).length;
+    const tokens = Math.ceil(words * 1.3);
+    const searchHeaders = new Headers({
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Accept-Query": "q",
+      "x-markdown-tokens": String(tokens),
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": "public, max-age=300",
+      "Content-Signal": "ai-train=yes, search=yes, ai-input=yes",
+      Link: LINK_HEADERS,
+    });
+    if (previewNoindex) {
+      searchHeaders.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    }
+    return new Response(request.method === "HEAD" ? null : markdown, {
+      status: 200,
+      headers: searchHeaders,
+    });
+  }
+
   // Serve /.well-known/* reliably from /well-known/* with dynamic US/Canada domain localization
   if (
     url.pathname.startsWith("/.well-known/") ||
@@ -415,7 +513,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const assetRes = await context.env.ASSETS.fetch(assetUrl);
     if (assetRes.ok) {
       const rawText = await assetRes.text();
-      const localized = localizeDiscoveryText(rawText, activeHost);
+      // Preserve byte-identical SHA-256 digests for agent-skills/*.md files across US and CA
+      const preserveSkillDigest =
+        subpath.startsWith("agent-skills/") && subpath.endsWith(".md");
+      const localized = preserveSkillDigest
+        ? rawText
+        : localizeDiscoveryText(rawText, activeHost);
       const headers = new Headers(assetRes.headers);
       headers.set("Content-Type", getWellKnownContentType(subpath));
       headers.set("Access-Control-Allow-Origin", "*");
@@ -435,7 +538,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const res = await next();
     if (res.ok) {
       const rawText = await res.text();
-      const localized = localizeDiscoveryText(rawText, activeHost);
+      let localized = localizeDiscoveryText(rawText, activeHost);
+      if (pathname === "/openapi.json" && activeHost === "evminovcanada.com") {
+        localized = localized
+          .replaceAll('"currency": "USD"', '"currency": "CAD"')
+          .replaceAll('"amount": "480.00"', '"amount": "635.00"');
+      }
       const headers = new Headers(res.headers);
       headers.set(
         "Content-Type",
@@ -559,7 +667,8 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   );
   if (
     url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/images/")
+    url.pathname.startsWith("/images/") ||
+    url.pathname.startsWith("/fonts/")
   ) {
     newHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
   }

@@ -1,0 +1,12 @@
+{
+  "resource": "https://evminovusa.com",
+  "authorization_servers": ["https://evminovusa.com"],
+  "scopes_supported": [
+    "catalog:read",
+    "checkout:write",
+    "orders:read",
+    "profile:read"
+  ],
+  "bearer_methods_supported": ["header"],
+  "resource_documentation": "https://evminovusa.com/auth.md"
+}

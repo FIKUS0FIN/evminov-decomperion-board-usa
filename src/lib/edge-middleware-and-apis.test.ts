@@ -5,6 +5,7 @@ import {
   isPreviewHost,
   localizeDiscoveryText,
   prefersMarkdown,
+  renderAgentSearchMarkdown,
   resolveRedirectHost,
   shouldNoindexHost,
 } from "../../functions/_middleware";
@@ -62,6 +63,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       `<html><body><header>NAV</header><main><h1>Evminov Board</h1><p>Safe <strong>low-angle</strong> traction &mdash; it&#x27;s head-up.</p><a href="/order/">Order</a><a href="#calc">Calc</a></main><footer>FOOT</footer></body></html>`,
       "https://evminovusa.com"
     );
+    expect(mdUs).toContain("endpoint: \"https://evminovusa.com/.well-known/search?q={query}\"");
     expect(mdUs).toContain("# Evminov Board");
     expect(mdUs).toContain("**low-angle**");
     expect(mdUs).toContain("it's head-up");
@@ -74,9 +76,21 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       `<main><h1>Evminov Canada</h1></main>`,
       "https://evminovcanada.com"
     );
+    expect(mdCa).toContain("endpoint: \"https://evminovcanada.com/.well-known/search?q={query}\"");
     expect(mdCa).toContain("https://evminovcanada.com/order/");
     expect(mdCa).toContain("support@evminovcanada.com");
     expect(mdCa).toContain("2026 Folding Models (CAD)");
+
+    const searchUs = renderAgentSearchMarkdown("l4-l5 hernia", "en", "https://evminovusa.com");
+    expect(searchUs.startsWith('# Search results for: "l4-l5 hernia"')).toBe(true);
+    expect(searchUs).toContain("$480");
+    expect(searchUs).toContain("https://evminovusa.com/order/");
+
+    const searchCa = renderAgentSearchMarkdown("ladder stand", "fr", "https://evminovcanada.com");
+    expect(searchCa.startsWith('# Search results for: "ladder stand"')).toBe(true);
+    expect(searchCa).toContain("CAD");
+    expect(searchCa).toContain("$635");
+    expect(searchCa).toContain("https://evminovcanada.com/fr/order/");
   });
 
   it("localizes static discovery files (robots.txt, .well-known/*) dynamically for evminovcanada.com", () => {
@@ -381,5 +395,77 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     } as Parameters<typeof adminDeleteOrder>[0]);
     expect(okDeleteRes.status).toBe(200);
     expect(executedSql.some((s) => s.startsWith("DELETE FROM orders"))).toBe(true);
+  });
+
+  it("creates accurate USD and CAD checkout session quotes via MCP create_evminov_checkout_session", async () => {
+    const { onRequestPost: mcpPost } = await import("../../functions/api/mcp");
+
+    const usRes = await mcpPost({
+      request: new Request("https://evminovusa.com/api/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 99,
+          method: "tools/call",
+          params: {
+            name: "create_evminov_checkout_session",
+            arguments: {
+              productSlug: "3-piece-travel-board",
+              width: "wide",
+              finish: "dark",
+              shipping: "direct",
+              accessoryIds: ["ladder-stand-4pc", "mounting-hooks"],
+              lang: "en",
+            },
+          },
+        }),
+      }),
+    } as Parameters<typeof mcpPost>[0]);
+    expect(usRes.status).toBe(200);
+    const usJson = (await usRes.json()) as { result: { content: Array<{ text: string }> } };
+    const usPayload = JSON.parse(usJson.result.content[0].text) as {
+      currency: string;
+      totalAmount: number;
+      checkoutUrl: string;
+      lineItems: Array<{ sku: string; unitPrice: number }>;
+    };
+    expect(usPayload.currency).toBe("USD");
+    expect(usPayload.totalAmount).toBe(510 + 275 + 35);
+    expect(usPayload.checkoutUrl).toContain("https://evminovusa.com/order/");
+    expect(usPayload.checkoutUrl).toContain("accessories=ladder-stand-4pc%2Cmounting-hooks");
+
+    const caRes = await mcpPost({
+      request: new Request("https://evminovcanada.com/api/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 100,
+          method: "tools/call",
+          params: {
+            name: "create_evminov_checkout_session",
+            arguments: {
+              productSlug: "2-piece-folding-board",
+              width: "standard",
+              finish: "light",
+              shipping: "express",
+              accessoryIds: ["carry-case-1bag-2pc"],
+              lang: "fr",
+            },
+          },
+        }),
+      }),
+    } as Parameters<typeof mcpPost>[0]);
+    expect(caRes.status).toBe(200);
+    const caJson = (await caRes.json()) as { result: { content: Array<{ text: string }> } };
+    const caPayload = JSON.parse(caJson.result.content[0].text) as {
+      currency: string;
+      totalAmount: number;
+      checkoutUrl: string;
+    };
+    expect(caPayload.currency).toBe("CAD");
+    expect(caPayload.totalAmount).toBe(770 + 150);
+    expect(caPayload.checkoutUrl).toContain("https://evminovcanada.com/fr/order/");
   });
 });
