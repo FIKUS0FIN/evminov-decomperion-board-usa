@@ -32,12 +32,18 @@
       {
         "uri": "https://github.com/google-agentic-commerce/ap2/v1",
         "description": "Agent Payments Protocol (AP2) cart & checkout session support",
-        "required": false
+        "required": false,
+        "params": {
+          "roles": ["merchant"]
+        }
       },
       {
         "uri": "https://ap2-protocol.org/specs/v0.2/extension",
         "description": "Agent Payments Protocol (AP2) mandate authorization support",
-        "required": false
+        "required": false,
+        "params": {
+          "roles": ["merchant"]
+        }
       }
     ]
   },

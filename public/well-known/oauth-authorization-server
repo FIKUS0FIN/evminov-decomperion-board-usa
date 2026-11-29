@@ -24,8 +24,9 @@
   "agent_auth": {
     "skill": "https://evminovusa.com/auth.md",
     "register_uri": "https://evminovusa.com/api/auth/register",
+    "claim_uri": "https://evminovusa.com/portal/",
     "revocation_uri": "https://evminovusa.com/api/auth/logout",
-    "identity_types_supported": ["anonymous", "verified_email"],
+    "identity_types_supported": ["anonymous", "identity_assertion"],
     "anonymous": {
       "credential_types_supported": ["bearer_token", "session_cookie"],
       "claim_uri": "https://evminovusa.com/portal/"

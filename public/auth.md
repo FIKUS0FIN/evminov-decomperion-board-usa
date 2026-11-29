@@ -16,9 +16,9 @@ This document describes authentication, registration, and public commerce API ac
 ## 2. Agent & Customer Registration / Authentication Flows
 When a buyer-authorized agent manages saved shipping profiles, views past orders, or claims an order in the Patient Portal, the service provides HTTP+JSON account endpoints and OAuth 2.0 discovery:
 
-- **Authorization Server Metadata (RFC 8414 / OIDC)**: `https://evminovusa.com/.well-known/oauth-authorization-server`
-- **Protected Resource Metadata (RFC 9728)**: `https://evminovusa.com/.well-known/oauth-protected-resource`
-- **JSON Web Key Set (JWKS)**: `https://evminovusa.com/.well-known/jwks.json`
+- **Authorization Server Metadata (RFC 8414 / OIDC)**: https://evminovusa.com/.well-known/oauth-authorization-server
+- **Protected Resource Metadata (RFC 9728)**: https://evminovusa.com/.well-known/oauth-protected-resource
+- **JSON Web Key Set (JWKS)**: https://evminovusa.com/.well-known/jwks.json
 - **Register Account**: `POST https://evminovusa.com/api/auth/register` with JSON `{ "email", "password", "name", "phone", "locale" }` (sets HttpOnly `evminov_session` cookie and returns JSON user profile).
 - **Email/Password Sign-In**: `POST https://evminovusa.com/api/auth/login` with JSON `{ "email", "password" }`.
 - **Google OAuth 2.0 Flow**: `GET https://evminovusa.com/api/auth/google` (user consent via browser).
