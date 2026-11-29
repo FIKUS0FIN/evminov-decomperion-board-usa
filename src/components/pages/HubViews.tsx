@@ -40,16 +40,7 @@ import { CalculatorWebAppJsonLd } from "@/components/seo/JsonLd";
 import { CentersHeritagePage } from "@/components/pages/CentersHeritagePage";
 
 export function ProductsHubView({ lang }: { lang: Locale }) {
-  return (
-    <div className="py-4 sm:py-6">
-      <div className="mx-auto max-w-7xl px-4 pt-4 sm:pt-6">
-        <h1 className="break-words font-display text-[1.75rem] font-black leading-[1.15] tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
-          {getDictionary(lang).sections.catalogTitle}
-        </h1>
-      </div>
-      <ProductCatalogSection lang={lang} />
-    </div>
-  );
+  return <ProductCatalogSection lang={lang} headingLevel="h1" />;
 }
 
 export function CompareHubView({ lang }: { lang: Locale }) {

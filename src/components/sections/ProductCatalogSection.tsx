@@ -71,10 +71,13 @@ const RATING_SUFFIX: Record<Locale, string> = {
 export function ProductCard({
   product,
   lang,
+  headingLevel = "h3",
 }: {
   product: ProductItem;
   lang: Locale;
+  headingLevel?: "h2" | "h3";
 }) {
+  const CardTitleTag = headingLevel;
   const ui = getDictionary(lang).productUi;
   const cc = CATALOG_SECTION_COPY[lang];
   const lp = getLocalizedProduct(product, lang);
@@ -209,14 +212,14 @@ export function ProductCard({
             </span>
           </div>
         )}
-        <h3 className="font-display text-lg font-extrabold text-slate-950">
+        <CardTitleTag className="font-display text-lg font-extrabold text-slate-950">
           <Link
             href={getLocalizedHref(`/products/${product.slug}/`, lang)}
             className="hover:text-teal-700"
           >
             {lp.name}
           </Link>
-        </h3>
+        </CardTitleTag>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           {lp.subtitle}
         </p>
@@ -328,7 +331,16 @@ export function ProductCard({
   );
 }
 
-export function ProductCatalogSection({ lang }: { lang: Locale }) {
+export function ProductCatalogSection({
+  lang,
+  headingLevel = "h2",
+}: {
+  lang: Locale;
+  headingLevel?: "h1" | "h2";
+}) {
+  const HeadingTag = headingLevel;
+  const SubHeadingTag = headingLevel === "h1" ? "h2" : "h3";
+  const ItemHeadingTag = headingLevel === "h1" ? "h3" : "h4";
   const dict = getDictionary(lang);
   const cc = CATALOG_SECTION_COPY[lang];
   const acc = ACCESSORIES_SECTION_COPY[lang];
@@ -348,15 +360,20 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
   };
 
   return (
-    <section id="catalog" className="mx-auto max-w-7xl px-4 py-16">
+    <section
+      id="catalog"
+      className={`mx-auto max-w-7xl px-4 ${
+        headingLevel === "h1" ? "py-7 sm:py-10 md:py-12" : "py-16"
+      }`}
+    >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
             {cc.eyebrow}
           </span>
-          <h2 className="mt-1 font-display text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+          <HeadingTag className="mt-1 break-words font-display text-[1.75rem] font-black leading-[1.15] tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
             {dict.sections.catalogTitle}
-          </h2>
+          </HeadingTag>
           <p className="mt-3 text-base text-slate-600">
             {dict.sections.catalogSubtitle}
           </p>
@@ -383,7 +400,12 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
 
       <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
         {PRODUCTS.map((product) => (
-          <ProductCard key={product.slug} product={product} lang={lang} />
+          <ProductCard
+            key={product.slug}
+            product={product}
+            lang={lang}
+            headingLevel={SubHeadingTag}
+          />
         ))}
       </div>
 
@@ -399,9 +421,9 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
           <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
             {acc.eyebrow}
           </span>
-          <h3 className="mt-1 font-display text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
+          <SubHeadingTag className="mt-1 font-display text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
             {acc.title}
-          </h3>
+          </SubHeadingTag>
           <p className="mt-2 text-sm text-slate-600">{acc.subtitle}</p>
         </div>
 
@@ -430,9 +452,9 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  <h4 className="font-display text-sm font-extrabold text-slate-950">
+                  <ItemHeadingTag className="font-display text-sm font-extrabold text-slate-950">
                     {item.name[lang]}
-                  </h4>
+                  </ItemHeadingTag>
                   <p className="mt-1 text-[11px] font-semibold text-teal-800">
                     {item.spec[lang]}
                   </p>
@@ -468,9 +490,9 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
             <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
               {cc.matrixEyebrow}
             </span>
-            <h3 className="mt-1 font-display text-2xl font-black text-slate-950">
+            <SubHeadingTag className="mt-1 font-display text-2xl font-black text-slate-950">
               {cc.matrixTitle}
-            </h3>
+            </SubHeadingTag>
           </div>
           <a
             href="#calculator"
@@ -532,9 +554,9 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
               <Gift className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="font-display text-base font-black text-slate-950 sm:text-lg">
+              <SubHeadingTag className="font-display text-base font-black text-slate-950 sm:text-lg">
                 {cc.boxTitle}
-              </h3>
+              </SubHeadingTag>
               <p className="text-xs text-slate-600">{cc.boxSubtitle}</p>
             </div>
           </div>
@@ -581,9 +603,9 @@ export function ProductCatalogSection({ lang }: { lang: Locale }) {
                 </span>
               </div>
               <div className="p-3.5">
-                <h4 className="font-display text-sm font-extrabold text-slate-950">
+                <ItemHeadingTag className="font-display text-sm font-extrabold text-slate-950">
                   {item.title}
-                </h4>
+                </ItemHeadingTag>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   {item.desc}
                 </p>
