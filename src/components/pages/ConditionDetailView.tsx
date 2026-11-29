@@ -23,6 +23,7 @@ import {
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { BreadcrumbJsonLd, ConditionArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
+import { ClinicalMethodologyReviewBar } from "@/components/sections/ClinicalMethodologyReviewBar";
 
 const CONDITION_GEO_BADGE: Record<Locale, string> = {
   en: "Quick Biomechanical Protocol",
@@ -151,6 +152,8 @@ export function ConditionDetailView({
             </div>
           </div>
         </div>
+
+        <ClinicalMethodologyReviewBar lang={lang} />
 
         <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-slate-200">
           <OptimizedImage

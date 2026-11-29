@@ -8,6 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Configure & Reserve Your Evminov Spine Board",
   description:
     "Choose your Evminov board model, wood finish, and Glendale CA express or direct delivery. Includes Glisson loop, 60-day trial, and HSA/FSA invoice.",
+  noIndex: true,
 });
 
 export default function OrderPage() {

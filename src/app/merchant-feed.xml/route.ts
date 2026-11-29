@@ -26,7 +26,6 @@ export async function GET(): Promise<Response> {
   const origin = SITE_CONFIG.canonicalOrigin;
   const currency = SITE_CONFIG.currency;
   const primaryCountry = IS_CANADA ? "CA" : "US";
-  const secondaryCountry = IS_CANADA ? "US" : "CA";
 
   const boardItemsXml = PRODUCTS.flatMap((p) => {
     const primaryImage = `${origin}${p.image}`;
@@ -52,7 +51,7 @@ export async function GET(): Promise<Response> {
         width: "wide" as const,
         skuSuffix: "30CM",
         titleSuffix: "— Reinforced Wide 30 cm (>100 kg / Up to 330 lbs)",
-        link: `${origin}/order/?product=${p.slug}&width=wide&step=1#order-form`,
+        link: `${origin}/products/${p.slug}/?width=wide`,
         sizeLabel: "30 cm Reinforced Wide",
       },
     ];
@@ -92,17 +91,12 @@ ${additionalImages}
         <g:service>Priority Express Fulfillment</g:service>
         <g:price>${expressDelta}.00 ${currency}</g:price>
       </g:shipping>
-      <g:shipping>
-        <g:country>${secondaryCountry}</g:country>
-        <g:service>Direct Tracked Air Delivery (~2 Weeks)</g:service>
-        <g:price>0.00 ${currency}</g:price>
-      </g:shipping>
     </item>`;
     });
   });
 
   const accessoryItemsXml = OFFICIAL_ACCESSORIES.map((acc) => {
-    const accUrl = `${origin}/order/?product=${acc.compatibleWith === "2-piece-folding-board" ? "2-piece-folding-board" : "3-piece-travel-board"}&step=1#order-form`;
+    const accUrl = `${origin}/products/`;
     const accImage = `${origin}${acc.image}`;
 
     return `    <item>

@@ -20,6 +20,7 @@ import {
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { BreadcrumbJsonLd, ComparisonArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
+import { ClinicalMethodologyReviewBar } from "@/components/sections/ClinicalMethodologyReviewBar";
 
 export function ComparisonDetailView({
   comparison: rawComparison,
@@ -102,6 +103,8 @@ export function ComparisonDetailView({
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
           {comparison.summary}
         </p>
+
+        <ClinicalMethodologyReviewBar lang={lang} />
 
         <div className="mt-8 grid gap-6 md:grid-cols-12">
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-slate-200 bg-[#F4F7F9] md:col-span-6">

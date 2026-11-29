@@ -79,11 +79,11 @@ Every board includes the patented cotton-padded Glisson Cervical Loop, wall moun
 - [Glisson Loop Cervical Traction Guide (8°–12°)](https://evminovusa.com/guides/glisson-loop-cervical-traction-neck-relief-guide/)
 
 ## 1-Click Pre-Filled Ordering & Agent APIs
-- **1-Click Order URL**: `https://evminovusa.com/order/?product={3-piece-travel-board|2-piece-folding-board}&width={standard|wide}&step=1#order-form`
+- **1-Click Order Examples**: `https://evminovusa.com/order/?product=3-piece-travel-board&width=standard&step=1` or `https://evminovusa.com/order/?product=2-piece-folding-board&width=wide&step=1`
 - **Direct WhatsApp Operator**: `https://wa.me/17473060140` (`+1 (747) 306-0140`)
 - **AI Biomechanics Concierge API (6 Languages)**: `POST https://evminovusa.com/api/chat`
 - **MCP JSON-RPC 2.0 Server**: `POST https://evminovusa.com/api/mcp`
-- **NLWeb AI Search API**: `GET https://evminovusa.com/api/ask?q={query}&lang={en|es|fr|de|uk|ru}`
+- **NLWeb AI Search API (`lang` supports `en`, `es`, `fr`, `de`, `uk`, `ru`)**: `GET https://evminovusa.com/api/ask?q=lumbar+disc&lang=en`
 - **ACP Commerce Sessions**: `GET/POST https://evminovusa.com/api/acp/checkout_sessions`
 - **Full Knowledge Base**: `https://evminovusa.com/llms-full.txt`
 - **Google Shopping / Merchant Feed**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA)

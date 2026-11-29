@@ -8,6 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Owner Setup Guide, Mounting Video & Review Hub",
   description:
     "Watch the official 16-inch US wood stud mounting video and starter exercise guide for your Evminov Spine Decompression Board.",
+  noIndex: true,
 });
 
 export default function WelcomePage() {

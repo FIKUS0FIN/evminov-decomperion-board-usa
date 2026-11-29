@@ -90,6 +90,10 @@ const EXACT_REDIRECTS: Record<string, string> = {
   "/wholesale": "/clinics/",
   "/b2b": "/clinics/",
   "/partners": "/clinics/",
+  "/about": "/centers/",
+  "/delivery": "/shipping/",
+  "/warranty": "/shipping-returns/",
+  "/catalog": "/products/",
   "/faq": "/#faq",
   "/guides/remote-worker-spine-hygiene-posture-stick":
     "/guides/remote-worker-spine-hygiene-posture-reset/",
@@ -140,7 +144,7 @@ export function canonicalizePathname(rawPathname: string): string {
     return EXACT_REDIRECTS[withoutSlash];
   }
 
-  // Legacy /blog/* -> /guides/* (single hop)
+  // Legacy /blog/* -> /guides/* and Tilda /tproduct/* or /catalog/* -> /products/ (single hop)
   if (withoutSlash.startsWith("/blog/")) {
     const slug = withoutSlash.slice("/blog/".length);
     const mapped =
@@ -148,6 +152,9 @@ export function canonicalizePathname(rawPathname: string): string {
         ? "remote-worker-spine-hygiene-posture-reset"
         : slug;
     return `/guides/${mapped}/`;
+  }
+  if (withoutSlash.startsWith("/tproduct/") || withoutSlash.startsWith("/catalog/")) {
+    return "/products/";
   }
 
   if (!path.endsWith("/")) {
@@ -251,8 +258,8 @@ export function convertHtmlToMarkdown(
     `- **Support (WhatsApp Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140) | **Email**: \`${isCanada ? "support@evminovcanada.com" : "support@evminovusa.com"}\``,
     `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — ~2 weeks tracked international courier delivery, 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
     pricingLine,
-    `- **1-Click Pre-Filled Order URL**: \`${normalizedOrigin}/order/?product={3-piece-travel-board|2-piece-folding-board}&width={standard|wide}&step=1#order-form\``,
-    "- **Agent APIs (6 Languages: EN/ES/FR/DE/UK/RU)**: `GET /api/ask?q=...&lang={en|es|fr|de|uk|ru}` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
+    `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,
+    "- **Agent APIs (6 Languages — en, es, fr, de, uk, ru)**: `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
   ].join("\n");
 
   return `${content}\n${agentBlock}`;
@@ -283,6 +290,13 @@ function getRobotsTag(lowerPath: string, rawPath: string): string | null {
     lowerPath.startsWith("/admin/")
   ) {
     return "noindex, nofollow, noarchive";
+  }
+  if (
+    /^\/(?:(?:es|fr|de|uk|ru)\/)?(?:order|portal|welcome)(?:\/|$)/i.test(
+      lowerPath
+    )
+  ) {
+    return "noindex, follow";
   }
   return null;
 }
@@ -369,6 +383,13 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     } else {
       url.pathname = canonicalPath;
     }
+    needsRedirect = true;
+  }
+
+  // Strip unexpanded template placeholders such as {product_slug} or {shipping_mode} in query strings
+  if (/(\{|}|%7b|%7d)/i.test(url.search)) {
+    url.search = "";
+    url.hash = "";
     needsRedirect = true;
   }
 

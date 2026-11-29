@@ -86,6 +86,16 @@ async function submitToIndexNow(urls) {
   });
 }
 
+async function warmUpKeyLocation() {
+  return new Promise((resolve) => {
+    const req = https.get(KEY_LOCATION, (res) => {
+      res.resume();
+      res.on("end", () => resolve(res.statusCode || 0));
+    });
+    req.on("error", () => resolve(0));
+  });
+}
+
 async function main() {
   const xml = await getSitemapXml();
   const urls = Array.from(
@@ -93,7 +103,14 @@ async function main() {
   );
   console.log(`Submitting ${urls.length} canonical URLs to IndexNow for ${HOST}...`);
   if (!urls.length) return;
-  const res = await submitToIndexNow(urls);
+  await warmUpKeyLocation();
+  let res = await submitToIndexNow(urls);
+  if (res.statusCode === 403 || res.statusCode === 429) {
+    console.log(`IndexNow warm-up retry after ${res.statusCode}...`);
+    await new Promise((r) => setTimeout(r, 4000));
+    await warmUpKeyLocation();
+    res = await submitToIndexNow(urls);
+  }
   console.log(`IndexNow response: ${res.statusCode} ${res.statusMessage}`);
 }
 

@@ -21,6 +21,7 @@ export async function generateMetadata({
     lang,
     title: o.pageTitle,
     description: o.pageSubtitle,
+    noIndex: true,
   });
 }
 

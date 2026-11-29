@@ -12,6 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: IS_CANADA
     ? "Access the Evminov Canada Customer & Patient Portal: live order tracking, link EV-... order references, session timer, CAD Extended Health / CRA Line 33099 receipt kit, and 1-year warranty."
     : "Access the Evminov Spine Systems Customer & Patient Portal: live order tracking, link EV-... order references, session timer, printable HSA/FSA LMN kit, and 1-year warranty.",
+  noIndex: true,
 });
 
 export default function PatientPortalPage() {

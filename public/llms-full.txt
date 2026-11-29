@@ -85,6 +85,6 @@ International air/parcel carriers serving the USA and Canada enforce a 120 cm pa
 - Markdown Content Negotiation: Send `Accept: text/markdown` to any page URL.
 - Live AI Biomechanics Concierge (Cloudflare Workers AI): `POST /api/chat`
 - MCP JSON-RPC 2.0 Server: `POST /api/mcp`
-- NLWeb Search API: `GET /api/ask?q=...&lang={en|es|fr|de|uk|ru}`
+- NLWeb Search API (`lang` supports `en`, `es`, `fr`, `de`, `uk`, `ru`): `GET /api/ask?q=lumbar+disc&lang=en`
 - ACP Commerce API: `GET/POST /api/acp/checkout_sessions`
 - Discovery Catalogs: `/.well-known/ai-catalog.json`, `/.well-known/agent-card.json`, `/.well-known/mcp/server-card.json`, `/.well-known/acp.json`, `/.well-known/ucp`, `/.well-known/api-catalog`, `/openapi.json`, `/merchant-feed.xml`, `/rss.xml`

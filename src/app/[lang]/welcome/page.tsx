@@ -21,6 +21,7 @@ export async function generateMetadata({
     lang,
     title: f.welcomeQr,
     description: "Evminov Spine Systems 16-inch US wood stud mounting video and verified owner feedback hub.",
+    noIndex: true,
   });
 }
 

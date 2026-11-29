@@ -200,7 +200,17 @@ function auditHtml(html, expectedCanonical, relContext) {
     }
   }
 
-  // 10. Forbidden regressions / legal risks / placeholder leaks
+  // 10. Ensure noindex is NOT present on any sitemap-listed page
+  const robotsMetaMatch = html.match(
+    /<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i
+  ) || html.match(
+    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']robots["']/i
+  );
+  if (robotsMetaMatch && /\bnoindex\b/i.test(robotsMetaMatch[1])) {
+    recordError(relContext, `Sitemap URL unexpectedly has robots="${robotsMetaMatch[1]}"`);
+  }
+
+  // 11. Forbidden regressions / legal risks / placeholder leaks
   for (const rule of FORBIDDEN_PATTERNS) {
     if (rule.regex.test(html)) {
       recordError(relContext, `Forbidden pattern found: ${rule.label}`);
@@ -338,7 +348,19 @@ async function runStaticAudit() {
     }
   }
 
-  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links) across 5 locales + 50 US states.`);
+  for (const utilPath of ["/order/", "/portal/", "/welcome/"]) {
+    const utilHtmlPath = pathnameToOutHtmlPath(utilPath);
+    if (!fs.existsSync(utilHtmlPath)) {
+      recordError("UtilityPages", `Missing static utility page: ${utilHtmlPath}`);
+    } else {
+      const utilHtml = fs.readFileSync(utilHtmlPath, "utf8");
+      if (!/noindex/i.test(utilHtml)) {
+        recordError("UtilityPages", `${utilPath} must emit robots noindex, follow`);
+      }
+    }
+  }
+
+  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links) across 6 locales.`);
 }
 
 async function runLiveAudit(baseUrl) {

@@ -96,7 +96,12 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
                 areaServed: { "@type": "Country", name: "Canada" },
               },
             }),
-        sameAs: [SITE_CONFIG.youtubeChannelUrl, `${US_ORIGIN}/`, `${CA_ORIGIN}/`],
+        sameAs: [
+          SITE_CONFIG.youtubeChannelUrl,
+          "https://evminov.com/",
+          `${US_ORIGIN}/`,
+          `${CA_ORIGIN}/`,
+        ],
         knowsAbout: IS_CANADA
           ? [
               "Inclined Spine Decompression",
@@ -131,7 +136,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
             ...OFFICIAL_ACCESSORIES.map((acc) => ({
               "@type": "Offer",
               name: acc.name[lang] || acc.name.en,
-              url: `${origin}/order/?accessories=${acc.id}&step=1#order-form`,
+              url: getCanonicalUrl("/products/", lang),
               price: String(acc.priceUsd),
               priceCurrency: SITE_CONFIG.currency,
               availability: "https://schema.org/InStock",
@@ -143,7 +148,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
             "@type": "OrderAction",
             target: {
               "@type": "EntryPoint",
-              urlTemplate: `${origin}/order/?product={product_slug}&shipping={shipping_mode}&step=1#order-form`,
+              urlTemplate: `${origin}/order/`,
               actionPlatform: [
                 "http://schema.org/DesktopWebPlatform",
                 "http://schema.org/MobileWebPlatform",
@@ -156,6 +161,47 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
           },
         ],
       },
+      ...(!IS_CANADA
+        ? [
+            {
+              "@type": "Store",
+              "@id": `${origin}/#glendale-hub`,
+              name: "Evminov Spine Systems — US Operations & Fulfillment Hub",
+              parentOrganization: { "@id": orgId },
+              url: `${origin}/shipping/california/`,
+              telephone: SITE_CONFIG.phoneDisplay,
+              email: SITE_CONFIG.supportEmail,
+              priceRange: "$$",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: SITE_CONFIG.address.street,
+                addressLocality: SITE_CONFIG.address.city,
+                addressRegion: SITE_CONFIG.address.state,
+                postalCode: SITE_CONFIG.address.postalCode,
+                addressCountry: SITE_CONFIG.address.country,
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: 34.1425,
+                longitude: -118.2551,
+              },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                  ],
+                  opens: "09:00",
+                  closes: "18:00",
+                },
+              ],
+            },
+          ]
+        : []),
       {
         "@type": "WebSite",
         "@id": siteId,
@@ -327,7 +373,7 @@ export function ProductJsonLd({
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         priceValidUntil: "2027-12-31",
-        url: `${origin}/order/?product=${product.slug}&width=standard&shipping=direct&step=2#order-form`,
+        url: canonical,
         seller: { "@id": `${origin}/#organization` },
         hasMerchantReturnPolicy: returnPolicy,
         shippingDetails: directShipping,
@@ -342,7 +388,7 @@ export function ProductJsonLd({
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         priceValidUntil: "2027-12-31",
-        url: `${origin}/order/?product=${product.slug}&width=wide&shipping=direct&step=2#order-form`,
+        url: `${canonical}?width=wide`,
         seller: { "@id": `${origin}/#organization` },
         hasMerchantReturnPolicy: returnPolicy,
         shippingDetails: directShipping,
@@ -357,7 +403,7 @@ export function ProductJsonLd({
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         priceValidUntil: "2027-12-31",
-        url: `${origin}/order/?product=${product.slug}&width=standard&shipping=express&step=2#order-form`,
+        url: canonical,
         seller: { "@id": `${origin}/#organization` },
         hasMerchantReturnPolicy: returnPolicy,
         shippingDetails: expressShipping,
@@ -372,7 +418,7 @@ export function ProductJsonLd({
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         priceValidUntil: "2027-12-31",
-        url: `${origin}/order/?product=${product.slug}&width=wide&shipping=express&step=2#order-form`,
+        url: `${canonical}?width=wide`,
         seller: { "@id": `${origin}/#organization` },
         hasMerchantReturnPolicy: returnPolicy,
         shippingDetails: expressShipping,
@@ -603,6 +649,16 @@ export function ComparisonArticleJsonLd({
       name: SITE_CONFIG.brandName,
       url: `${origin}/centers/`,
     },
+    reviewedBy: {
+      "@type": "Organization",
+      name: "Evminov Center Biomechanics & Spine Conditioning Board",
+      url: getCanonicalUrl("/centers/", lang),
+    },
+    citation: [
+      "US Patent 6,869,387 B2 — Inclined Prophylactic Spine Conditioning Device",
+      "European Patent EP 1 038 512 B1",
+      getCanonicalUrl("/centers/", lang),
+    ],
     publisher: { "@id": `${origin}/#organization` },
     speakable: {
       "@type": "SpeakableSpecification",
@@ -643,6 +699,16 @@ export function ConditionArticleJsonLd({
       name: SITE_CONFIG.brandName,
       url: `${origin}/centers/`,
     },
+    reviewedBy: {
+      "@type": "Organization",
+      name: "Evminov Center Biomechanics & Spine Conditioning Board",
+      url: getCanonicalUrl("/centers/", lang),
+    },
+    citation: [
+      "US Patent 6,869,387 B2 — Inclined Prophylactic Spine Conditioning Device",
+      "European Patent EP 1 038 512 B1",
+      getCanonicalUrl("/centers/", lang),
+    ],
     publisher: { "@id": `${origin}/#organization` },
     speakable: {
       "@type": "SpeakableSpecification",

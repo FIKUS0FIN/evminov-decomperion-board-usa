@@ -4,6 +4,9 @@ import sitemap from "@/app/sitemap";
 import { generateRssXml } from "@/lib/rss";
 import { GET as getMerchantFeed } from "@/app/merchant-feed.xml/route";
 import { getProductPrice, OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
+import { US_STATES } from "@/data/us-states";
+import { CA_PROVINCES } from "@/data/ca-provinces";
+import { getStateRegionalIntelligence } from "@/lib/state-shipping-enrichment";
 
 describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed", () => {
   it("grants analytics and ad storage unconditionally across all banner choices (Smista parity)", () => {
@@ -23,6 +26,7 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
       expect(entry.url.startsWith("https://evminovusa.com/")).toBe(true);
       expect(entry.url.endsWith("/")).toBe(true);
       expect(entry.url.includes("#")).toBe(false);
+      expect(entry.url).not.toMatch(/\/(order|portal|welcome)\/$/);
     }
   });
 
@@ -52,5 +56,35 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
     expect(getProductPrice(twoPiece, "standard", "direct")).toBe(475);
     expect(getProductPrice(twoPiece, "wide", "direct")).toBe(500);
     expect(OFFICIAL_ACCESSORIES).toHaveLength(6);
+  });
+
+  it("keeps Google Merchant feed links canonical (/products/) with single-country US shipping", async () => {
+    const res = await getMerchantFeed();
+    const xml = await res.text();
+    expect(xml).not.toContain("#order-form");
+    expect(xml).not.toContain("/order/?");
+    expect(xml).toContain("<g:country>US</g:country>");
+    expect(xml).not.toContain("<g:country>CA</g:country>");
+  });
+
+  it("produces unique anti-doorway logistics, tax, and housing intelligence for all 50 US states and 13 CA provinces", () => {
+    const usSummaries = new Set<string>();
+    for (const s of US_STATES) {
+      const intel = getStateRegionalIntelligence(s, false);
+      expect(intel.corridorSummary.length).toBeGreaterThan(80);
+      expect(intel.taxAndBenefitsSummary.length).toBeGreaterThan(80);
+      expect(intel.relevantProtocolLinks).toHaveLength(3);
+      usSummaries.add(intel.taxAndBenefitsSummary);
+    }
+    expect(usSummaries.size).toBe(50);
+
+    const caSummaries = new Set<string>();
+    for (const p of CA_PROVINCES) {
+      const intel = getStateRegionalIntelligence(p, true);
+      expect(intel.corridorSummary.length).toBeGreaterThan(80);
+      expect(intel.taxAndBenefitsSummary.length).toBeGreaterThan(80);
+      caSummaries.add(intel.taxAndBenefitsSummary);
+    }
+    expect(caSummaries.size).toBe(13);
   });
 });

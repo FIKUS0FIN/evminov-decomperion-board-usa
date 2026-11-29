@@ -431,9 +431,12 @@ const es: SiteDictionary = {
     calculatorTitle: "Calculadora Biomecánica de Ángulo y Tamaño de Tabla",
     calculatorSubtitle:
       "Ingresa tu peso, estatura y objetivo para calcular la fuerza de tracción exacta, el ángulo inicial seguro y el modelo Evminov ideal.",
-    catalogTitle: "Catálogo Oficial de Tablas Evminov",
-    catalogSubtitle:
-      "Cada tabla se fabrica en pino de los Cárpatos o aliso seleccionado e incluye arnés cervical Glisson, kit para vigas de madera de 16\" en EE. UU. y guía digital.",
+    catalogTitle: IS_CANADA
+      ? "Comprar Tabla de Descompresión Espinal Evminov en Canadá (CAD)"
+      : "Comprar Tabla de Descompresión Espinal Evminov en EE. UU. (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Cada tabla plegable se fabrica en pino de los Cárpatos o aliso seleccionado con arnés cervical Glisson gratis, recibo Extended Health / CRA y entrega asegurada en Canadá."
+      : "Cada tabla plegable se fabrica en pino de los Cárpatos o aliso seleccionado con arnés cervical Glisson gratis, kit para vigas de 16\" en EE. UU. y recibo HSA/FSA.",
     compareTitle: "Tabla Evminov vs. Mesas de Inversión, Estiradores y Clínicas",
     compareSubtitle:
       "Descubre por qué especialistas y atletas prefieren la tracción inclinada con soporte completo (8°–35°) en lugar de colgar boca abajo a 90°.",
@@ -449,9 +452,9 @@ const es: SiteDictionary = {
     patentsTitle: "30 Años de Trayectoria y Patentes Internacionales (Desde 1996)",
     patentsSubtitle:
       "Protegida en EE. UU., Unión Europea, WIPO y Ucrania — creada por Vyacheslav Evminov.",
-    shippingTitle: "Envío Asegurado a los 50 Estados de EE. UU. y Todo el Mundo",
+    shippingTitle: "Envío Asegurado de Tabla Evminov desde California a los 50 Estados",
     shippingSubtitle:
-      "Despacho rápido desde nuestro centro en Glendale, California (1–4 días hábiles) o envío directo desde taller a EE. UU., Canadá, Europa y Ucrania.",
+      "Despacho rastreado en secciones compactas (aprox. 2 semanas) desde nuestro centro en Glendale, California hacia Nueva York, Texas, Florida, Illinois, California y los 50 estados.",
     guidesTitle: "Guías Educativas Sobre Salud Espinal",
     guidesSubtitle:
       "Artículos profundos sobre seguridad de mesas de inversión, hidratación discal, recuperación de atletas e instalación doméstica.",
@@ -849,9 +852,12 @@ const uk: SiteDictionary = {
     calculatorTitle: "Інтерактивний калькулятор кута нахилу та ширини дошки",
     calculatorSubtitle:
       "Введіть вашу вагу, зріст і мету занять, щоб розрахувати силу осьового витягування, безпечний стартовий кут та потрібну модель Профілактора Євмінова.",
-    catalogTitle: "Офіційна лінійка розбірних Профілакторів Євмінова",
-    catalogSubtitle:
-      "Кожна дошка виготовляється з карпатської сосни чи відбірної вільхи, комплектується петлею Гліссона, кріпленням на американські балки 16\" та цифровим гідом.",
+    catalogTitle: IS_CANADA
+      ? "Купити Профілактор Євмінова в Канаді — Оригінальні Складні Моделі (CAD)"
+      : "Купити Профілактор Євмінова в США — Оригінальні Складні Моделі (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Оригінальні розбірні дошки з карпатської сосни або вільхи з петлею Гліссона в подарунок, митним пакетом HS 9506.91.0030 та квитанціями для Extended Health / CRA."
+      : "Оригінальні розбірні дошки з карпатської сосни або вільхи з петлею Гліссона в подарунок, кріпленням на американські балки 16\", гарантією 1 рік та пакетом під HSA/FSA.",
     compareTitle: "Дошка Євмінова vs інверсійні столи, тренажери та клініки",
     compareSubtitle:
       "Чому фахівці та спортсмени обирають кероване похиле розвантаження з опорою спини (8°–35°) замість висіння догори ногами під 90°.",
@@ -867,9 +873,9 @@ const uk: SiteDictionary = {
     patentsTitle: "30 років досвіду та міжнародні патенти (з 1996 року)",
     patentsSubtitle:
       "Запатентовано у США, Європі, WIPO та Україні — винахід В’ячеслава Євмінова для щоденної гігієни хребта.",
-    shippingTitle: "Застрахована доставка у 50 штатів США, Канаду та ЄС",
+    shippingTitle: "Доставка Профілактора Євмінова по США з Каліфорнії (50 Штатів)",
     shippingSubtitle:
-      "Відправка кур’єрами у компактних розбірних секціях (близько 2 тижнів) з гарантією цілісності по США та Канаді.",
+      "Оформлення та відправлення у компактних розбірних секціях (близько 2 тижнів) зі страховкою та трекінгом у Нью-Йорк, Каліфорнію, Іллінойс, Флориду, Техас і всі 50 штатів США.",
     guidesTitle: "Експертні статті та гайди про здоров’я спини",
     guidesSubtitle:
       "Біомеханіка дисків, ризики інверсійних столів, відновлення після тренувань, профілактика сутулості та домашній монтаж.",
@@ -1058,9 +1064,12 @@ const ru: SiteDictionary = {
     calculatorTitle: "Интерактивный калькулятор угла наклона и ширины доски",
     calculatorSubtitle:
       "Укажите ваш вес, рост и цель занятий, чтобы рассчитать силу осевого вытяжения, безопасный стартовый угол и нужную модель Профилактора Евминова.",
-    catalogTitle: "Официальная линейка разборных Профилакторов Евминова",
-    catalogSubtitle:
-      "Каждая доска изготовлена из карпатской сосны или отборной ольхи и включает петлю Глиссона, крепление на американские стойки 16\" и цифровое руководство.",
+    catalogTitle: IS_CANADA
+      ? "Купить Доску (Профилактор) Евминова в Канаде — Модели и Цены (CAD)"
+      : "Купить Доску (Профилактор) Евминова в США — Модели и Цены в USD",
+    catalogSubtitle: IS_CANADA
+      ? "Оригинальные разборные доски из карпатской сосны и ольхи с петлёй Глиссона в комплекте, кодом HS 9506.91.0030 и квитанциями для Extended Health / CRA."
+      : "Оригинальные разборные доски из карпатской сосны и ольхи с петлёй Глиссона в комплекте, креплением на стойки 16\" в США, гарантией 1 год и документами под HSA/FSA.",
     compareTitle: "Доска Евминова vs инверсионные столы, тренажёры и клиники",
     compareSubtitle:
       "Почему специалисты и спортсмены выбирают управляемую наклонную тракцию с полной опорой спины (8°–35°) вместо виса под 90°.",
@@ -1076,9 +1085,9 @@ const ru: SiteDictionary = {
     patentsTitle: "30 лет опыта и международные патенты (с 1996 года)",
     patentsSubtitle:
       "Запатентовано в США, Европе, WIPO и Украине — изобретение Вячеслава Евминова для ежедневной гигиены позвоночника.",
-    shippingTitle: "Застрахованная доставка в 50 штатов США, Канаду и Европу",
+    shippingTitle: "Доставка Доски Евминова по США из Калифорнии (Все 50 Штатов)",
     shippingSubtitle:
-      "Отправка курьерами в компактных разборных секциях (около 2 недель) со страховкой и трекингом по США и Канаде.",
+      "Застрахованная доставка компактными разборными секциями (около 2 недель) с трекингом в Нью-Йорк, Калифорнию, Иллинойс, Флориду, Техас и любой город США.",
     guidesTitle: "Экспертные статьи и руководства о здоровье спины",
     guidesSubtitle:
       "Биомеханика дисков, риски инверсионных столов, восстановление после тренировок, осанка детей и домашний монтаж.",

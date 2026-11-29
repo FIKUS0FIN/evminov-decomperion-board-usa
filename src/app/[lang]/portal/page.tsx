@@ -72,6 +72,7 @@ export async function generateMetadata({
     lang,
     title: meta.title,
     description: meta.description,
+    noIndex: true,
   });
 }
 

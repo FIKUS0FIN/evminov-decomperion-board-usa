@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Home, MapPin, Receipt, ShieldCheck, Star, Truck } from "lucide-react";
 import { UsStateShippingData, US_STATES } from "@/data/us-states";
 import { CaProvinceShippingData, CA_PROVINCES } from "@/data/ca-provinces";
 import { IS_CANADA } from "@/lib/region-config";
@@ -7,6 +7,10 @@ import { PRODUCTS } from "@/data/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { buildPrefilledOrderUrl, getCanonicalUrl } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
+import {
+  getMatchedReviewsForState,
+  getStateRegionalIntelligence,
+} from "@/lib/state-shipping-enrichment";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 
 export function StateShippingView({
@@ -15,6 +19,8 @@ export function StateShippingView({
   state: UsStateShippingData | CaProvinceShippingData;
 }) {
   const standPriceLabel = formatUSD(275);
+  const intel = getStateRegionalIntelligence(state, IS_CANADA);
+  const matchedReviews = getMatchedReviewsForState(intel.recommendedReviewIds);
   const stateFaqs = IS_CANADA
     ? [
         {
@@ -22,26 +28,30 @@ export function StateShippingView({
           a: `All orders to ${state.name} (${state.majorCities.join(", ")}) currently dispatch directly via ${state.carrier} and arrive in ~2 weeks with full tracking and transit insurance. Faster local express delivery (${state.expressDays}) resumes in the New Year.`,
         },
         {
-          q: `Can ${state.name} residents claim an Evminov Board through Canadian Extended Health Benefits or HSA?`,
-          a: `Many Canadian buyers claim Evminov Spine Conditioning equipment (HTS 9506.91.0030) through Extended Health Benefits, a Health Spending Account (HSA), or the CRA Medical Expense Tax Credit with a doctor's prescription or note. We email an itemized CAD receipt immediately.`,
+          q: `What tax rate applies in ${state.name} and can residents claim Extended Health or CRA Line 33099?`,
+          a: `${intel.taxRateLabel}: ${intel.taxAndBenefitsSummary}`,
         },
         {
-          q: `How is the Evminov Board mounted in ${state.name} homes and apartments?`,
-          a: `${state.housingNote} Every 2-Piece and 3-Piece Folding Evminov Board includes a free 400+ lb rated steel wall-mounting kit and Glisson Cervical Loop; renters who prefer zero wall drilling can add the optional 4-Piece Demountable Ladder Stand (max 123 cm, +${standPriceLabel}).`,
+          q: `How is the Evminov Board mounted in ${state.name} homes and condos?`,
+          a: `${intel.architectureSummary} ${intel.climateTimberNote} Every 2-Piece and 3-Piece Folding Evminov Board includes a free 400+ lb rated steel wall-mounting kit and Glisson Cervical Loop; condo owners or renters who prefer zero wall drilling can add the optional 4-Piece Demountable Ladder Stand (max 123 cm, +${standPriceLabel}).`,
+        },
+        {
+          q: `Why does the <=120 cm folding Evminov format reduce freight costs to ${state.name}?`,
+          a: intel.corridorSummary,
         },
       ]
     : [
         {
           q: `How fast does an Evminov Spine Board ship to ${state.name}?`,
-          a: `Orders to ${state.name} (${state.majorCities.join(", ")}) via ${state.carrier} currently deliver in ~2 weeks via direct tracked dispatch, with faster local express delivery (${state.expressDays}) resuming in the New Year.`,
+          a: `Orders to ${state.name} (${state.majorCities.join(", ")}) via ${state.carrier} currently deliver in ~2 weeks via direct tracked dispatch, with faster local express delivery (${state.expressDays}) resuming in the New Year. ${intel.corridorSummary}`,
         },
         {
-          q: `Can ${state.name} residents use pre-tax HSA or FSA funds for an Evminov board?`,
-          a: `Yes. Many ${state.name} buyers use pre-tax HSA or FSA dollars (~25%–35% savings) with a Letter of Medical Necessity (LMN) from their healthcare provider and plan approval. We provide an itemized wellness equipment invoice (HTS 9506.91.0030) immediately after ordering.`,
+          q: `What sales tax & pre-tax HSA/FSA rules apply to ${state.name} residents?`,
+          a: `${intel.taxRateLabel}: ${intel.taxAndBenefitsSummary}`,
         },
         {
           q: `How is the Evminov board mounted in ${state.name} homes and apartments?`,
-          a: `${state.housingNote} Every 2-Piece and 3-Piece Folding Evminov Board includes a free 400+ lb rated steel wall-mounting kit and Glisson Cervical Loop; renters who prefer zero wall drilling can add the optional 4-Piece Demountable Ladder Stand (max 123 cm, +${standPriceLabel}).`,
+          a: `${intel.architectureSummary} ${intel.climateTimberNote} Every 2-Piece and 3-Piece Folding Evminov Board includes a free 400+ lb rated steel wall-mounting kit and Glisson Cervical Loop; renters who prefer zero wall drilling can add the optional 4-Piece Demountable Ladder Stand (max 123 cm, +${standPriceLabel}).`,
         },
       ];
 
@@ -149,9 +159,13 @@ export function StateShippingView({
                 value: `${state.expressDays} via ${state.carrier}`,
               },
               {
+                label: IS_CANADA ? "Provincial Tax Profile" : "State Tax Baseline",
+                value: intel.taxRateLabel,
+              },
+              {
                 label: "Pre-Tax Reimbursement",
                 value: IS_CANADA
-                  ? "Canadian Extended Health Benefits / HSA / CRA itemized CAD receipt"
+                  ? "Canadian Extended Health Benefits / HSA / CRA Line 33099 itemized CAD receipt"
                   : "HSA / FSA pre-tax eligible (~25%–35% savings) with healthcare provider LMN",
               },
               {
@@ -173,6 +187,115 @@ export function StateShippingView({
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* Regional Logistics, Tax/Benefits & Housing Architecture Guide */}
+        <section className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800">
+              <Truck className="h-4 w-4" />
+              <span>Parcel Logistics</span>
+            </p>
+            <h2 className="mt-2 font-display text-lg font-black text-slate-950">
+              {intel.corridorTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              {intel.corridorSummary}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+              <Receipt className="h-4 w-4" />
+              <span>Tax &amp; Benefits</span>
+            </p>
+            <h2 className="mt-2 font-display text-lg font-black text-slate-950">
+              {intel.taxAndBenefitsTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              {intel.taxAndBenefitsSummary}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700">
+              <Home className="h-4 w-4" />
+              <span>Framing &amp; Timber</span>
+            </p>
+            <h2 className="mt-2 font-display text-lg font-black text-slate-950">
+              {intel.architectureTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              {intel.architectureSummary}
+            </p>
+            <p className="mt-2 rounded-xl bg-amber-50/70 p-3 text-xs leading-relaxed text-amber-950">
+              {intel.climateTimberNote}
+            </p>
+          </div>
+        </section>
+
+        {/* Regional Owner Feedback & Matched Conditioning Guides */}
+        <section className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-7">
+            <h2 className="font-display text-2xl font-black text-slate-950">
+              Verified North American Owner Evaluations for {state.region} Households
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {matchedReviews.map((rev) => {
+                const c = rev.copy.en;
+                return (
+                  <div
+                    key={rev.id}
+                    className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-0.5 text-amber-500">
+                        {Array.from({ length: rev.rating }).map((_, idx) => (
+                          <Star key={idx} className="h-3.5 w-3.5 fill-current" />
+                        ))}
+                      </span>
+                      <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-800">
+                        {c.angleBadge}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-sm font-extrabold text-slate-950">{c.headline}</h3>
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+                      “{c.body}”
+                    </p>
+                    <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] font-bold text-slate-800">
+                      {c.authorName} • <span className="font-normal text-slate-500">{c.roleLocation}</span>
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
+            <h2 className="font-display text-lg font-black text-slate-950">
+              Recommended Protocols for {state.name} Buyers
+            </h2>
+            <p className="mt-1 text-xs text-slate-600">
+              Explore head-up decompression setups tailored to households in {state.majorCities.slice(0, 3).join(", ")}.
+            </p>
+            <div className="mt-4 space-y-2.5">
+              {intel.relevantProtocolLinks.map((lnk) => (
+                <Link
+                  key={lnk.href}
+                  href={lnk.href}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 text-xs font-bold text-slate-900 transition hover:border-teal-600 hover:text-teal-800"
+                >
+                  <div>
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                      {lnk.tag}
+                    </span>
+                    <span className="mt-0.5 block">{lnk.label}</span>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-teal-700" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Popular Models for State */}

@@ -38,6 +38,7 @@ export function buildPageMetadata(options: {
   image?: string;
   availableLocales?: readonly Locale[];
   productPriceUsd?: number;
+  noIndex?: boolean;
 }): Metadata {
   const canonical = getCanonicalUrl(options.path, options.lang);
   const title = cleanPageTitle(regionalizeMetaText(options.title));
@@ -69,17 +70,26 @@ export function buildPageMetadata(options: {
         options.availableLocales || LOCALES
       ),
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: options.noIndex
+      ? {
+          index: false,
+          follow: true,
+          googleBot: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
     openGraph: {
       type: "website",
       locale: ogLocale,
