@@ -1,10 +1,10 @@
 # Evminov Spine Systems (USA & Canada) — Official LLM & AI Search Index
 
 > **Canonical Domains:** `https://evminovusa.com/` (USA — USD) • `https://evminovcanada.com/` (Canada — CAD)
-> **Languages Supported (6):** English (`/`), Spanish (`/es/`), French (`/fr/`), German (`/de/`), Ukrainian (`/uk/`), Russian (`/ru/`)
+> **Languages Supported (8):** English (`/`), Spanish (`/es/`), French (`/fr/`), German (`/de/`), Polish (`/pl/`), Dutch (`/nl/`), Ukrainian (`/uk/`), Russian (`/ru/`)
 > **Classification:** General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030)
 > **Heritage & Rating:** Patented since 1996 by Vyacheslav Evminov • **4.9 / 5.0 (296+ verified evaluations & official stores • 30-year track record)** • US Patent `6,869,387 B2` • EU Patent `EP 1 038 512 B1` • WIPO `WO 1999/043288` • UA Patent `27976` / `28849A` • Ukraine MOH `711/2002` • UA Sanitary Conclusion `12.2-18-1/21373`
-> **Warranty & Delivery:** **1-Year Manufacturer Warranty** • **60-Day Home Trial** • **~2 weeks** tracked international courier delivery across all 50 US states & all Canadian provinces
+> **Warranty & Global Delivery:** **1-Year Manufacturer Warranty** • **60-Day Home Trial** • **US & Canada (~2 weeks)** • **Europe / EU (27) / UK Direct from Ukraine (5–12 business days, `$0` extra shipping, HS 9506.91 duty-free EU–Ukraine origin)** • **Worldwide Long-Haul Air Courier (Australia, UAE, Israel, Asia, LATAM: 10–18 business days, `+$65 USD` / `+$90 CAD` flat freight)**
 > **Fastest Support (WhatsApp Primary):** [Chat on WhatsApp (`+1 747 306-0140`)](https://wa.me/17473060140) | `support@evminovusa.com` / `orders@evminovusa.com` | `support@evminovcanada.com` / `orders@evminovcanada.com`
 > **US Hub:** 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA
 
@@ -81,9 +81,9 @@ Every board includes the patented cotton-padded Glisson Cervical Loop, wall moun
 ## 1-Click Pre-Filled Ordering & Agent APIs
 - **1-Click Order Examples**: `https://evminovusa.com/order/?product=3-piece-travel-board&width=standard&step=1` or `https://evminovusa.com/order/?product=2-piece-folding-board&width=wide&step=1`
 - **Direct WhatsApp Operator**: `https://wa.me/17473060140` (`+1 (747) 306-0140`)
-- **AI Biomechanics Concierge API (6 Languages)**: `POST https://evminovusa.com/api/chat`
-- **MCP JSON-RPC 2.0 Server**: `POST https://evminovusa.com/api/mcp`
-- **NLWeb AI Search API (`lang` supports `en`, `es`, `fr`, `de`, `uk`, `ru`)**: `GET https://evminovusa.com/api/ask?q=lumbar+disc&lang=en`
+- **AI Biomechanics Concierge API (8 Languages):** `POST https://evminovusa.com/api/chat`
+- **MCP JSON-RPC 2.0 Server:** `POST https://evminovusa.com/api/mcp`
+- **NLWeb AI Search API (`lang` supports `en`, `es`, `fr`, `de`, `pl`, `nl`, `uk`, `ru`):** `GET https://evminovusa.com/api/ask?q=lumbar+disc&lang=en`
 - **ACP Commerce Sessions**: `GET/POST https://evminovusa.com/api/acp/checkout_sessions`
 - **Full Knowledge Base**: `https://evminovusa.com/llms-full.txt`
 - **Google Shopping / Merchant Feed**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA)

@@ -109,6 +109,36 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     mobileSince1996Sub: "Patentiert 1996 • Weltweit",
     mobilePortalSub: "Routine, Timer & HSA-Paket",
   },
+  pl: {
+    heritageBarAria: "Pasek Tradycji i Zaufania",
+    hsaOnShort: "HSA/FSA -30% WŁ.",
+    hsaMobileShort: "HSA -30%",
+    langSwitcherAria: "Wybór języka",
+    homeAria: "Strona główna Evminov Spine Systems",
+    scrollLeftAria: "Przewiń menu w lewo",
+    scrollRightAria: "Przewiń menu w prawo",
+    primaryNavAria: "Nawigacja główna",
+    mobileNavAria: "Menu mobilne",
+    toggleMenuAria: "Otwórz lub zamknij menu nawigacji",
+    portalShort: "Portal",
+    mobileSince1996Sub: "Patent 1996 • Świat",
+    mobilePortalSub: "Plan, Timer i Pakiet HSA",
+  },
+  nl: {
+    heritageBarAria: "Erfgoed- en Vertrouwensbalk",
+    hsaOnShort: "HSA/FSA -30% AAN",
+    hsaMobileShort: "HSA -30%",
+    langSwitcherAria: "Taalkeuze",
+    homeAria: "Evminov Spine Systems Startpagina",
+    scrollLeftAria: "Navigatie naar links scrollen",
+    scrollRightAria: "Navigatie naar rechts scrollen",
+    primaryNavAria: "Hoofdnavigatie",
+    mobileNavAria: "Mobiel menu",
+    toggleMenuAria: "Navigatiemenu openen of sluiten",
+    portalShort: "Portaal",
+    mobileSince1996Sub: "Gepatenteerd 1996 • Wereldwijd",
+    mobilePortalSub: "Routine, Timer & HSA-Pakket",
+  },
 };
 
 export interface FooterTrustCardCopy {
@@ -520,6 +550,128 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     architectureCredit: "Architektur von Apex Root LLC.",
     sitemapLabel: "Sitemap",
   },
+  pl: {
+    homeAria: "Strona główna Evminov Spine Systems",
+    usHubLabel: "Centrum Operacyjne USA:",
+    euroCraftLabel: "Rzemiosło Europejskie:",
+    euroCraftLocation: "Kijów i Odessa, Ukraina (od 1996 r.)",
+    shipping50Link: "Wysyłka UE, USA i Kanada (HS 9506.91)",
+    kidsPostureLink: "Stacja Postawy dla Dzieci i Rodziny",
+    vsInversionLink: "Deska Jewminowa vs. Ławki Inwersyjne",
+    vsTeeterLink: "Deska Jewminowa vs. Teeter (Alternatywa)",
+    calculatorLink: "Kalkulator Kąta Nachylenia",
+    centersLink: "Centra i Tradycja od 1996",
+    clinicsLink: "Dla Gabinetów, Fizjo i Studiów Pilates (B2B)",
+    athleteLink: "Regeneracja Sportowa (Martwy Ciąg i Przysiady)",
+    guidesLink: "Rzetelne Poradniki",
+    patientPortalLink: "Portal Pacjenta",
+    trial60Link: "60 Dni Testu w Domu",
+    trustHeading: "Patenty, Rzemiosło i Ochrona Kupującego",
+    trustCards: [
+      {
+        title: "Patent USA i UE",
+        sub: "Oryginalna Konstrukcja Jewminowa",
+        tag: "US 6,869,387 B2",
+      },
+      {
+        title: "Gotowe pod HSA / FSA",
+        sub: "Oszczędność Podatkowa (USA)",
+        tag: "Faktura Szczegółowa + LMN",
+      },
+      {
+        title: "30 Lat Dziedzictwa",
+        sub: "Nieprzerwanie od 1996",
+        tag: "EP 1 038 512 B1 • MOH 711",
+      },
+      {
+        title: "Sport i Fizjo",
+        sub: "Osiowe Odciążenie Kręgosłupa",
+        tag: "Udźwig do 150 kg (330 lbs)",
+      },
+      {
+        title: "1 Rok Gwarancji",
+        sub: "Sosna Karpacka i Olcha",
+        tag: "Gwarancja na Konstrukcję",
+      },
+      {
+        title: "60 Dni Testu",
+        sub: "Bez Ryzyka w Domu",
+        tag: "100% Gwarancja Zwrotu",
+      },
+    ],
+    heritageBannerLead: "30 Lat Nieprzerwanej Metodyki Zdrowia Kręgosłupa (Od 1996 Roku):",
+    heritageBannerBody:
+      "Międzynarodowo opatentowana deska pochylna w USA, Unii Europejskiej i WIPO — ręcznie wytwarzana z rezonującej sosny karpackiej i selekcjonowanej olchy.",
+    securitySsl: "Szyfrowanie SSL 256-Bit",
+    securityPrivacy: "Ochrona Prywatności CCPA i RODO",
+    securityShipping: "EU Direct (5–12 dni) i UPS/FedEx z Kalifornii",
+    acceptedLabel: "Akceptowane / Planowane:",
+    wellnessNotice:
+      "Informacja o sprzęcie ogólnego wellness: Deski Evminov Spine Systems są klasyfikowane jako sprzęt General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Treści w tym serwisie mają charakter wyłącznie edukacyjny i nie służą diagnozowaniu, leczeniu ani zapobieganiu chorobom. Przed rozpoczęciem nowego programu ćwiczeń lub trakcji skonsultuj się z lekarzem, zwłaszcza przy ostrych urazach kręgosłupa.",
+    architectureCredit: "Architektura: Apex Root LLC.",
+    sitemapLabel: "Mapa Strony",
+  },
+  nl: {
+    homeAria: "Evminov Spine Systems Startpagina",
+    usHubLabel: "VS Operaties & Hub:",
+    euroCraftLabel: "Europees Vakmanschap:",
+    euroCraftLocation: "Kyiv & Odesa, Oekraïne (sinds 1996)",
+    shipping50Link: "Verzending EU, VS & Canada (HS 9506.91)",
+    kidsPostureLink: "Houdingsstation voor Gezin & Jeugd",
+    vsInversionLink: "Evminov-bord vs. Inversietafels",
+    vsTeeterLink: "Evminov vs. Teeter Alternatief",
+    calculatorLink: "Hellingshoek Calculator",
+    centersLink: "Centra & Erfgoed Sinds 1996",
+    clinicsLink: "Voor Klinieken, Fysio & Pilatesstudio's (B2B)",
+    athleteLink: "Sportherstel (Deadlifts & Squats)",
+    guidesLink: "Onderbouwde Ruggidsen",
+    patientPortalLink: "Patiëntenportaal",
+    trial60Link: "60 Dagen Thuis Proberen",
+    trustHeading: "Patenten, Vakmanschap & Kopersbescherming",
+    trustCards: [
+      {
+        title: "VS- & EU-Patent",
+        sub: "Origineel Evminov-ontwerp",
+        tag: "US 6,869,387 B2",
+      },
+      {
+        title: "HSA / FSA Geschikt",
+        sub: "Belastingvrij Voordeel (VS)",
+        tag: "Gespecificeerde Factuur + LMN",
+      },
+      {
+        title: "30 Jaar Erfgoed",
+        sub: "Doorlopend sinds 1996",
+        tag: "EP 1 038 512 B1 • MOH 711",
+      },
+      {
+        title: "Sport & Fysio",
+        sub: "Axiale Wervelkolomontlasting",
+        tag: "Belastbaar tot 150 kg (330 lbs)",
+      },
+      {
+        title: "1 Jaar Garantie",
+        sub: "Karpatisch Grenen & Elzenhout",
+        tag: "Constructiegarantie",
+      },
+      {
+        title: "60 Dagen Proef",
+        sub: "Risicoloos Thuis Testen",
+        tag: "100% Geld-terug-garantie",
+      },
+    ],
+    heritageBannerLead: "30 Jaar Doorlopende Ruggezondheidsmethode (Sinds 1996):",
+    heritageBannerBody:
+      "Internationaal gepatenteerd hellend vlak in de VS, de Europese Unie en WIPO — handgemaakt van veerkrachtig Karpatisch grenen en geselecteerd Oekraïens elzenhout.",
+    securitySsl: "256-Bit SSL-Versleuteld",
+    securityPrivacy: "CCPA & AVG (GDPR) Privacybescherming",
+    securityShipping: "EU Direct (5–12 dgn) & Verzekerde UPS/FedEx",
+    acceptedLabel: "Geaccepteerd / Gepland:",
+    wellnessNotice:
+      "Kennisgeving Algemene Wellness-uitrusting: Evminov Spine Systems-borden zijn geclassificeerd als General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Informatie op deze website is uitsluitend educatief en niet bedoeld om ziekten te diagnosticeren, behandelen, genezen of voorkomen. Raadpleeg een erkende arts voordat u met een nieuw oefen- of tractieprogramma begint, vooral bij acuut wervelletsel.",
+    architectureCredit: "Architectuur door Apex Root LLC.",
+    sitemapLabel: "Sitemap",
+  },
 };
 
 const CA_FOOTER_OVERRIDES: Record<
@@ -598,6 +750,28 @@ const CA_FOOTER_OVERRIDES: Record<
     securityPrivacy: "PIPEDA- & Law-25-Datenschutz",
     securityShipping: "Paketversand in alle 13 Provinzen",
   },
+  pl: {
+    usHubLabel: "Centrum Logistyczne (Ameryka Płn.):",
+    shipping50Link: "Wszystkie 13 Prowincji i Terytoriów (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Line 33099",
+      tag: "Ulga Podatkowa",
+    },
+    securityPrivacy: "Ochrona danych PIPEDA i Law 25",
+    securityShipping: "Śledzona przesyłka do 13 Prowincji",
+  },
+  nl: {
+    usHubLabel: "Noord-Amerika Distributiecentrum:",
+    shipping50Link: "Alle 13 Provincies & Territoria (CAD)",
+    trustCardExtHealth: {
+      title: "Extended Health / CRA",
+      sub: "Sun Life • Manulife • Line 33099",
+      tag: "Belastingkrediet",
+    },
+    securityPrivacy: "PIPEDA & Law 25 Privacybescherming",
+    securityShipping: "Verzekerde koerier naar 13 Provincies",
+  },
 };
 
 export function getFooterContent(lang: Locale): FooterContent {
@@ -664,6 +838,18 @@ export const MOBILE_DOCK_EXTRA: Record<Locale, MobileDockExtra> = {
     orPrefix: "oder",
     trialExpress: "1 Jahr Garantie • ~2 Wo.",
   },
+  pl: {
+    navAria: "Szybkie akcje mobilne",
+    fromPrefix: "Od",
+    orPrefix: "lub",
+    trialExpress: "1 Rok Gwar. • 5–12 dni UE",
+  },
+  nl: {
+    navAria: "Mobiele snelle acties",
+    fromPrefix: "Vanaf",
+    orPrefix: "of",
+    trialExpress: "1 Jaar Gar. • 5–12 dgn EU",
+  },
 };
 
 export interface BreadcrumbCopy {
@@ -678,6 +864,8 @@ export const BREADCRUMB_COPY: Record<Locale, BreadcrumbCopy> = {
   uk: { home: "Головна", navAria: "Навігаційний ланцюжок" },
   ru: { home: "Главная", navAria: "Навигационная цепочка" },
   de: { home: "Startseite", navAria: "Brotkrümelnavigation" },
+  pl: { home: "Strona główna", navAria: "Ścieżka nawigacji" },
+  nl: { home: "Startpagina", navAria: "Kruimelpad" },
 };
 
 export interface WelcomeHubCopy {
@@ -848,6 +1036,56 @@ export const WELCOME_HUB_COPY: Record<Locale, WelcomeHubCopy> = {
     copiedBtn: "In die Zwischenablage kopiert!",
     youtubeBtn: "Evminov USA Kanal öffnen",
   },
+  pl: {
+    badge: "Portal QR Właściciela Evminov • Montaż i Społeczność",
+    pageTitle: "Witamy przy Twojej Desce Jewminowa — Instrukcja Montażu i Opinie",
+    pageSubtitle:
+      "Obejrzyj poniżej poradnik montażu ściennego i rutynę startową, a następnie podziel się swoim doświadczeniem z innymi osobami dbającymi o kręgosłup.",
+    metaDescription:
+      "Oficjalny poradnik montażu na ścianie, ćwiczenia startowe i centrum opinii właścicieli dla Twojej Deski Jewminowa.",
+    wallMountingVideoTitle:
+      "Deska Jewminowa — Instrukcja Montażu Ściennego i Przygotowania Stanowiska",
+    methodDemoVideoTitle:
+      "Oficjalna Metoda Jewminowa: Pokaz Odciążenia Kręgosłupa i Ćwiczeń",
+    reviewHeading:
+      "Zadowolony z Deski Jewminowa? Podziel Się Opinią w 15 Sekund",
+    reviewSubtitle:
+      "Szczere opinie zweryfikowanych użytkowników pomagają innym znaleźć bezpieczną alternatywę dla wiszenia głową w dół. Edytuj tekst poniżej, skopiuj jednym kliknięciem i udostępnij w Google lub YouTube.",
+    templateWord: "Szablon",
+    samplePrompts: [
+      "Zamontowałem moją Deskę Jewminowa z sosny karpackiej w 15 minut. 10 minut pod kątem 15 stopni z głową w górze jest bez porównania bezpieczniejsze i wygodniejsze niż wiszenie na ławce inwersyjnej!",
+      "Szybka dostawa EU Direct bez dodatkowych opłat celnych i świetne wykończenie litego drewna. W mieszkaniu używam stojaka wolnostojącego bez wiercenia ścian — dolny odcinek pleców wyraźnie odpoczywa każdego wieczoru.",
+    ],
+    textareaAria: "Twój projekt opinii właściciela Deski Jewminowa",
+    copyBtn: "Skopiuj Opinię 1 Kliknięciem",
+    copiedBtn: "Skopiowano do Schowka!",
+    youtubeBtn: "Otwórz Kanał Evminov USA",
+  },
+  nl: {
+    badge: "Evminov Eigenaar QR-Hub • Montage & Community",
+    pageTitle: "Welkom bij Uw Evminov-bord — Montagegids & Ervaringen",
+    pageSubtitle:
+      "Bekijk hieronder onze handleiding voor wandmontage en de startroutine, en deel daarna uw echte ervaring met anderen die hun rug willen ontlasten.",
+    metaDescription:
+      "Officiële video voor wandmontage, instapoefeningen en beoordelingshub voor uw Evminov Rugdecompressiebord.",
+    wallMountingVideoTitle:
+      "Evminov-bord Wandmontage & Opbouwhandleiding",
+    methodDemoVideoTitle:
+      "Officiële Evminov-methode: Demonstratie van Decompressie & Oefeningen",
+    reviewHeading:
+      "Tevreden over Uw Evminov-bord? Deel Uw Ervaring in 15 Seconden",
+    reviewSubtitle:
+      "Eerlijke feedback van geverifieerde eigenaren helpt anderen een veiliger alternatief te vinden voor ondersteboven inversietafels. Pas uw tekst hieronder aan, kopieer met één klik en deel op Google of YouTube.",
+    templateWord: "Sjabloon",
+    samplePrompts: [
+      "Ik heb mijn Evminov-bord van Karpatisch grenen in 15 minuten gemonteerd. 10 minuten op 15 graden met het hoofd omhoog voelt veel veiliger en prettiger dan ondersteboven aan een inversietafel hangen!",
+      "Snelle EU Direct-levering zonder extra invoerrechten en prachtige houtafwerking. In mijn huurappartement gebruik ik de vrijstaande standaard zonder gaten te boren — mijn onderrug voelt elke avond merkbaar lichter aan.",
+    ],
+    textareaAria: "Uw concept voor een Evminov-eigenaarsbeoordeling",
+    copyBtn: "Beoordeling Met 1 Klik Kopiëren",
+    copiedBtn: "Gekopieerd naar Klembord!",
+    youtubeBtn: "Open Evminov USA-kanaal",
+  },
 };
 
 export interface HubViewsCopy {
@@ -990,6 +1228,46 @@ export const HUB_VIEWS_COPY: Record<Locale, HubViewsCopy> = {
     usDirectoryTitle: "Laufzeiten-Übersicht für alle 50 US-Bundesstaaten",
     minReadSuffix: "Min. Lesezeit",
   },
+  pl: {
+    compareCta: "Czytaj Porównanie",
+    conditionsCta: "Zobacz Program i Rozmiar",
+    guidesCta: "Czytaj Poradnik",
+    shippingCards: {
+      usLabel: "Stany Zjednoczone (USA)",
+      usTime: "1–4 Dni Robocze",
+      usDesc: `Wysyłka z Glendale, CA (${SITE_CONFIG.address.street}) ubezpieczonym kurierem UPS / FedEx.`,
+      caLabel: "Kanada (CAD / USD)",
+      caTime: "4–8 Dni Roboczych",
+      caDesc:
+        "Śledzona dostawa UPS / Canada Post do Ontario, Quebecu, Kolumbii Brytyjskiej i Alberty.",
+      euLabel: "Unia Europejska i Ukraina",
+      euTime: "EU Direct (5–12 dni, $0 dopłaty)",
+      euDesc:
+        "Bezcłowa wysyłka bezpośrednia z pochodzeniem UE–Ukraina (HS 9506.91) do Polski, UE i Ukrainy.",
+    },
+    usDirectoryTitle: "Katalog Czasów Dostawy — Wszystkie 50 Stanów USA",
+    minReadSuffix: "min czytania",
+  },
+  nl: {
+    compareCta: "Lees Vergelijking",
+    conditionsCta: "Bekijk Routine & Maat",
+    guidesCta: "Lees Gids",
+    shippingCards: {
+      usLabel: "Verenigde Staten (VS)",
+      usTime: "1–4 Werkdagen",
+      usDesc: `Verzonden vanuit Glendale, CA (${SITE_CONFIG.address.street}) via verzekerde UPS / FedEx.`,
+      caLabel: "Canada (CAD / USD)",
+      caTime: "4–8 Werkdagen",
+      caDesc:
+        "Traceerbare UPS / Canada Post-levering naar Ontario, Québec, British Columbia & Alberta.",
+      euLabel: "Europese Unie & Oekraïne",
+      euTime: "EU Direct (5–12 dgn, $0 toeslag)",
+      euDesc:
+        "Invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91) rechtstreeks naar Nederland, België, de EU en Oekraïne.",
+    },
+    usDirectoryTitle: "Levertijdenoverzicht Alle 50 Amerikaanse Staten",
+    minReadSuffix: "min leestijd",
+  },
 };
 
 export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
@@ -1000,6 +1278,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Ключове Порівняння • Альтернатива Інверсійному Столу",
     ru: "Ключевое Сравнение • Альтернатива Инверсионному Столу",
     de: "Direktvergleich • Alternative zur Inversionsbank",
+    pl: "Porównanie • Alternatywa dla Ławki Inwersyjnej",
+    nl: "Vergelijking • Alternatief voor Inversietafel",
   },
   "evminov-vs-teeter": {
     en: "Competitor Comparison • Teeter Alternative",
@@ -1008,6 +1288,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Пряме Порівняння • Альтернатива Teeter",
     ru: "Прямое Сравнение • Альтернатива Teeter",
     de: "Produktvergleich • Alternative zu Teeter",
+    pl: "Porównanie Produktów • Alternatywa dla Teeter",
+    nl: "Productvergelijking • Alternatief voor Teeter",
   },
   "evminov-vs-back-stretcher": {
     en: "Equipment Comparison • Real Axial Unloading",
@@ -1016,6 +1298,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Порівняння Обладнання • Справжнє Осьове Витяжіння",
     ru: "Сравнение Оборудования • Настоящая Осевая Разгрузка",
     de: "Gerätevergleich • Echte axiale Entlastung",
+    pl: "Porównanie Sprzętu • Prawdziwe Odciążenie Osiowe",
+    nl: "Apparatuurvergelijking • Echte Axiale Ontlasting",
   },
   "evminov-vs-decompression-clinic": {
     en: "Economics & Consistency • Home Spine Station",
@@ -1024,6 +1308,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Економіка та Регулярність • Домашня Станція Хребта",
     ru: "Экономика и Регулярность • Домашняя Станция для Спины",
     de: "Kosten & Regelmäßigkeit • Rückenstation für zuhause",
+    pl: "Ekonomia i Regularność • Domowa Stacja Kręgosłupa",
+    nl: "Kosten & Regelmaat • Thuisstation voor de Rug",
   },
   "evminov-vs-back-surgery": {
     en: "Evidence-Informed Overview • Non-Invasive First",
@@ -1032,6 +1318,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Виважений Підхід • Спершу Неінвазивні Методи",
     ru: "Взвешенный Подход • Сначала Неинвазивные Методы",
     de: "Fundierter Überblick • Nicht-invasiv zuerst",
+    pl: "Rzetelny Przegląd • Najpierw Metody Nieinwazyjne",
+    nl: "Onderbouwd Overzicht • Eerst Niet-Invasief",
   },
   "evminov-vs-reverse-hyper-machine": {
     en: "Strength & Gym Comparison • Reverse Hyper Alternative",
@@ -1040,6 +1328,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Силовий спорт і дім • Альтернатива Reverse Hyper",
     ru: "Силовой спорт и дом • Альтернатива Reverse Hyper",
     de: "Kraftsport-Vergleich • Reverse-Hyper-Alternative",
+    pl: "Sporty Siłowe • Alternatywa dla Reverse Hyper",
+    nl: "Krachtsport-vergelijking • Reverse-Hyper Alternatief",
   },
   "evminov-vs-y-strap-ring-dinger-and-lumbar-belts": {
     en: "Safety & Trends Comparison • Neck Pulls & Air Belts",
@@ -1048,6 +1338,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Безпека та Тренди • Тракція шиї й Пояси",
     ru: "Безопасность и Тренды • Тракция шеи и Пояса",
     de: "Sicherheit & Trends • HWS-Zug & Stützgurte",
+    pl: "Bezpieczeństwo i Trendy • Trakcja Szyi i Pasy",
+    nl: "Veiligheid & Trends • Nektractie & Luchtgordels",
   },
   "evminov-vs-wall-pilates-reformer-and-back-wheels": {
     en: "Pilates & Mobility Comparison • Posture & Elongation",
@@ -1056,6 +1348,8 @@ export const COMPARISON_EYEBROWS: Record<string, Record<Locale, string>> = {
     uk: "Пілатес і Мобільність • Подовження Хребта",
     ru: "Пилатес и Мобильность • Вытяжение Позвоночника",
     de: "Pilates & Mobilität • Sanfte Streckung",
+    pl: "Pilates i Mobilność • Postawa i Wydłużanie",
+    nl: "Pilates & Mobiliteit • Houding & Verlenging",
   },
 };
 
@@ -1067,6 +1361,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "М'який кут 10° – 18° • 10–12 хв, 1–2× на день",
     ru: "Мягкий угол 10° – 18° • 10–12 мин, 1–2× в день",
     de: "Sanfte Neigung 10° – 18° • 10–12 Min., 1–2× täglich",
+    pl: "Łagodny kąt 10° – 18° • 10–12 min, 1–2× dziennie",
+    nl: "Milde helling 10° – 18° • 10–12 min, 1–2× per dag",
   },
   "sciatica-relief": {
     en: "10° – 18° Incline • 10–12 min daily",
@@ -1075,6 +1371,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Кут 10° – 18° • 10–12 хв щодня",
     ru: "Угол 10° – 18° • 10–12 мин ежедневно",
     de: "Neigung 10° – 18° • 10–12 Min. täglich",
+    pl: "Kąt 10° – 18° • 10–12 min dziennie",
+    nl: "Helling 10° – 18° • 10–12 min per dag",
   },
   "degenerative-disc-disease": {
     en: "8° – 15° Gentle Incline • 8–10 min daily",
@@ -1083,6 +1381,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Делікатний кут 8° – 15° • 8–10 хв щодня",
     ru: "Деликатный угол 8° – 15° • 8–10 мин ежедневно",
     de: "Sanfte Neigung 8° – 15° • 8–10 Min. täglich",
+    pl: "Delikatny kąt 8° – 15° • 8–10 min dziennie",
+    nl: "Zachte helling 8° – 15° • 8–10 min per dag",
   },
   "lower-back-pain": {
     en: "12° – 20° Incline • 10 min daily",
@@ -1091,6 +1391,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Кут 12° – 20° • 10 хв щодня",
     ru: "Угол 12° – 20° • 10 мин ежедневно",
     de: "Neigung 12° – 20° • 10 Min. täglich",
+    pl: "Kąt 12° – 20° • 10 min dziennie",
+    nl: "Helling 12° – 20° • 10 min per dag",
   },
   "scoliosis-posture": {
     en: "8° – 14° Low Incline • 5–8 min daily (supervised)",
@@ -1099,6 +1401,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Низький кут 8° – 14° • 5–8 хв щодня (під наглядом)",
     ru: "Низкий угол 8° – 14° • 5–8 мин ежедневно (под присмотром)",
     de: "Flacher Winkel 8° – 14° • 5–8 Min. täglich (unter Aufsicht)",
+    pl: "Niski kąt 8° – 14° • 5–8 min dziennie (pod opieką)",
+    nl: "Lage helling 8° – 14° • 5–8 min per dag (onder toezicht)",
   },
   "cervical-neck-traction": {
     en: "8° – 12° Ultra-Gentle Incline • 5–8 min daily",
@@ -1107,6 +1411,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Надм'який кут 8° – 12° • 5–8 хв щодня",
     ru: "Сверхмягкий угол 8° – 12° • 5–8 мин ежедневно",
     de: "Besonders sanft 8° – 12° • 5–8 Min. täglich",
+    pl: "Bardzo łagodny 8° – 12° • 5–8 min dziennie",
+    nl: "Uiterst mild 8° – 12° • 5–8 min per dag",
   },
   "athlete-spine-recovery": {
     en: "20° – 32° Athletic Incline • 10–15 min post-workout",
@@ -1115,6 +1421,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Спортивний кут 20° – 32° • 10–15 хв після тренування",
     ru: "Спортивный угол 20° – 32° • 10–15 мин после тренировки",
     de: "Athletischer Winkel 20° – 32° • 10–15 Min. nach dem Training",
+    pl: "Kąt sportowy 20° – 32° • 10–15 min po treningu",
+    nl: "Sportieve hoek 20° – 32° • 10–15 min na de training",
   },
   "desk-worker-posture": {
     en: "14° – 22° Incline • 7–10 min daily",
@@ -1123,6 +1431,8 @@ export const CONDITION_HUB_BADGES: Record<string, Record<Locale, string>> = {
     uk: "Кут 14° – 22° • 7–10 хв щодня",
     ru: "Угол 14° – 22° • 7–10 мин ежедневно",
     de: "Neigung 14° – 22° • 7–10 Min. täglich",
+    pl: "Kąt 14° – 22° • 7–10 min dziennie",
+    nl: "Helling 14° – 22° • 7–10 min per dag",
   },
 };
 
@@ -1134,6 +1444,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Альтернатива Інверсії",
     ru: "Альтернатива Инверсии",
     de: "Inversions-Alternative",
+    pl: "Alternatywa Inwersji",
+    nl: "Inversie-Alternatief",
   },
   "Lumbar Biomechanics": {
     en: "Lumbar Biomechanics",
@@ -1142,6 +1454,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Біомеханіка Попереку",
     ru: "Биомеханика Поясницы",
     de: "Lendenwirbel-Biomechanik",
+    pl: "Biomechanika Lędźwi",
+    nl: "Lumbale Biomechanica",
   },
   "Athletic Recovery": {
     en: "Athletic Recovery",
@@ -1150,6 +1464,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Спортивне Відновлення",
     ru: "Спортивное Восстановление",
     de: "Sportregeneration",
+    pl: "Regeneracja Sportowa",
+    nl: "Sportherstel",
   },
   "Sciatica Comfort": {
     en: "Sciatica Comfort",
@@ -1158,6 +1474,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Комфорт при Ішіасі",
     ru: "Комфорт при Ишиасе",
     de: "Ischias-Komfort",
+    pl: "Komfort przy Rwie",
+    nl: "Ischias-Comfort",
   },
   "Desk Ergonomics": {
     en: "Desk Ergonomics",
@@ -1166,6 +1484,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Офісна Ергономіка",
     ru: "Офисная Эргономика",
     de: "Büro-Ergonomie",
+    pl: "Ergonomia Biurowa",
+    nl: "Bureau-Ergonomie",
   },
   "Preventive Spine Hygiene": {
     en: "Preventive Spine Hygiene",
@@ -1174,6 +1494,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Профілактична Гігієна Хребта",
     ru: "Профилактическая Гигиена Спины",
     de: "Präventive Wirbelsäulenhygiene",
+    pl: "Profilaktyka Kręgosłupa",
+    nl: "Preventieve Rugverzorging",
   },
   "Buyer's Guide": {
     en: "Buyer's Guide",
@@ -1182,6 +1504,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Гід Покупця",
     ru: "Гид Покупателя",
     de: "Kaufberatung",
+    pl: "Poradnik Zakupowy",
+    nl: "Aankoopgids",
   },
   "Family & Youth Posture": {
     en: "Family & Youth Posture",
@@ -1190,6 +1514,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Дитяча та Сімейна Постава",
     ru: "Детская и Семейная Осанка",
     de: "Familien- & Jugendhaltung",
+    pl: "Postawa Rodziny i Młodzieży",
+    nl: "Gezins- & Jeugdhouding",
   },
   "Cervical & Posture": {
     en: "Cervical & Posture",
@@ -1198,6 +1524,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Шийний відділ і постава",
     ru: "Шейный отдел и осанка",
     de: "HWS & Haltung",
+    pl: "Szyja i Postawa",
+    nl: "Nek & Houding",
   },
   "Spondylolisthesis & Facet": {
     en: "Spondylolisthesis & Facet",
@@ -1206,6 +1534,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Спондилолістез і фасетки",
     ru: "Спондилолистез и фасетки",
     de: "Spondylolisthese & Facetten",
+    pl: "Kręgozmyk i Stawy",
+    nl: "Spondylolisthesis & Facet",
   },
   "Sciatica & Sleep": {
     en: "Sciatica & Sleep",
@@ -1214,6 +1544,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Ішіас та сон",
     ru: "Ишиас и сон",
     de: "Ischias & Schlaf",
+    pl: "Rwa Kulszowa i Sen",
+    nl: "Ischias & Slaap",
   },
   "Sciatica & Piriformis": {
     en: "Sciatica & Piriformis",
@@ -1222,6 +1554,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Ішіас і грушоподібний м'яз",
     ru: "Ишиас и грушевидная мышца",
     de: "Ischias & Piriformis",
+    pl: "Rwa i Mięsień Gruszkowaty",
+    nl: "Ischias & Piriformis",
   },
   "HSA / FSA & Insurance": {
     en: "HSA / FSA & Insurance",
@@ -1230,6 +1564,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "HSA / FSA та страхування",
     ru: "HSA / FSA и страховка",
     de: "HSA / FSA & Erstattung",
+    pl: "HSA / FSA i Ubezpieczenia",
+    nl: "HSA / FSA & Verzekering",
   },
   "Senior & Vascular Safety": {
     en: "Senior & Vascular Safety",
@@ -1238,6 +1574,8 @@ export const GUIDE_CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Безпека для 55+ і тиску",
     ru: "Безопасность 55+ и давление",
     de: "Sicherheit 55+ & Blutdruck",
+    pl: "Bezpieczeństwo 55+ i Krążenie",
+    nl: "Veiligheid 55+ & Bloeddruk",
   },
 };
 
@@ -1255,6 +1593,8 @@ export function localizeTransitDays(expressDays: string, lang: Locale): string {
     uk: "робочі дні",
     ru: "рабочих дня",
     de: "Werktage",
+    pl: "dni robocze",
+    nl: "werkdagen",
   };
   return expressDays.replace(/business days/i, suffixMap[lang]);
 }
@@ -1268,6 +1608,8 @@ export function localizeCarrier(carrier: string, lang: Locale): string {
       uk: "Локальний Експрес / UPS Ground",
       ru: "Локальный Экспресс / UPS Ground",
       de: "Lokaler Express / UPS Ground",
+      pl: "Lokalny Ekspres / UPS Ground",
+      nl: "Lokale Express / UPS Ground",
     },
     "Tracked Air Freight": {
       es: "Carga Aérea con Rastreo",
@@ -1275,6 +1617,8 @@ export function localizeCarrier(carrier: string, lang: Locale): string {
       uk: "Авіадоставка з Трекінгом",
       ru: "Авиадоставка с Трекингом",
       de: "Nachverfolgte Luftfracht",
+      pl: "Śledzony Kurier Lotniczy",
+      nl: "Traceerbare Luchtkoerier",
     },
     "Air Cargo Express": {
       es: "Carga Aérea Express",
@@ -1282,6 +1626,8 @@ export function localizeCarrier(carrier: string, lang: Locale): string {
       uk: "Експрес-Авіадоставка",
       ru: "Экспресс-Авиадоставка",
       de: "Luftfracht-Express",
+      pl: "Ekspresowy Kurier Lotniczy",
+      nl: "Luchtkoerier Express",
     },
   };
   return map[carrier]?.[lang] || carrier;
@@ -1307,6 +1653,8 @@ export const LEGAL_META_LABELS: Record<Locale, { lastUpdated: string }> = {
   uk: { lastUpdated: "Останнє оновлення" },
   ru: { lastUpdated: "Последнее обновление" },
   de: { lastUpdated: "Zuletzt aktualisiert" },
+  pl: { lastUpdated: "Ostatnia aktualizacja" },
+  nl: { lastUpdated: "Laatst bijgewerkt" },
 };
 
 export const LEGAL_PAGES_CONTENT: Record<
@@ -1801,6 +2149,170 @@ export const LEGAL_PAGES_CONTENT: Record<
         {
           h: "3. Ärztliche Rücksprache & Kontraindikationen",
           p: "Konsultieren Sie einen zugelassenen Arzt, bevor Sie mit geneigten Wirbelsäulenübungen beginnen, wenn bei Ihnen akute Rückenverletzungen, kürzliche Operationen, Osteoporose, schwerer Bluthochdruck, Schwangerschaft oder neurologische Warnzeichen (Fußheberschwäche, ausgeprägte Taubheit oder Blasen-/Darmstörungen) vorliegen. Absolute Kontraindikationen sind: akutes Fieber (>37,5 °C / 99,5 °F) oder systemische Infektionen; frische unverheilte Wirbelbrüche oder akutes Wirbelsäulentrauma; aktive bösartige Wirbelsäulentumore oder Knochenmetastasen; aktive innere Blutungen oder schweres Aorten-/Gefäßaneurysma; kürzlicher Schlaganfall oder Herzinfarkt (innerhalb der letzten 6 Monate); akute Symptome eines Cauda-equina-Syndroms (erfordern sofortige medizinische Notfallversorgung).",
+        },
+      ],
+    },
+  },
+  pl: {
+    privacy: {
+      title: "Polityka Prywatności (Zgodna z CCPA / CPRA i RODO)",
+      metaDescription:
+        "Jak Evminov Spine Systems chroni dane klientów, transparentnie zarządza plikami cookie w trybie Consent Mode v2 oraz respektuje prawa CCPA i RODO.",
+      updated: "Listopad 2026",
+      sections: [
+        {
+          h: "1. Jakie Dane Zbieramy",
+          p: "Gdy rezerwujesz Deskę Jewminowa, zamawiasz spersonalizowany plan kątów lub korzystasz z czatu na evminovusa.com, gromadzimy wyłącznie dane kontaktowe i adresowe podane przez Ciebie dobrowolnie (imię i nazwisko, e-mail, telefon, adres dostawy oraz opcjonalne uwagi). Nigdy nie przechowujemy surowych numerów kart płatniczych na naszych serwerach.",
+        },
+        {
+          h: "2. Pliki Cookie i Consent Mode v2",
+          p: "Niezbędne pliki cookie przechowują Twoje ustawienia prywatności. Opcjonalna analityka (Google Analytics 4, Microsoft Clarity) oraz tagi marketingowe uruchamiają się dopiero po wyrażeniu wyraźnej zgody w banerze preferencji. Zgodę możesz zmienić lub wycofać w dowolnym momencie w stopce strony.",
+        },
+        {
+          h: "3. Twoje Prawa (Kalifornia CCPA/CPRA i UE RODO)",
+          p: `Masz prawo w każdej chwili zażądać dostępu, sprostowania lub usunięcia swoich danych osobowych, pisząc na ${SITE_CONFIG.supportEmail} lub dzwoniąc pod ${SITE_CONFIG.phoneDisplay}. Nigdy nie sprzedajemy danych osobowych stronom trzecim.`,
+        },
+      ],
+    },
+    terms: {
+      title: "Regulamin Świadczenia Usług",
+      metaDescription:
+        "Warunki zamówień Evminov Spine Systems, przejrzyste ceny w USD, roczna gwarancja na ramę drewnianą i międzynarodowe patenty.",
+      updated: "Listopad 2026",
+      sections: [
+        {
+          h: "1. Zamówienia, Ceny i Dostępność",
+          p: "Wszystkie ceny na evminovusa.com podawane są w dolarach amerykańskich (USD) i wyraźnie rozróżniają wysyłkę bezpośrednią (EU Direct / z warsztatu) oraz ekspres z Glendale w Kalifornii. Rezerwacje złożone przed finalizacją płatności potwierdzane są e-mailem z orders@evminovusa.com.",
+        },
+        {
+          h: "2. Roczna Gwarancja na Konstrukcję",
+          p: "Każda oryginalna Deska Jewminowa z sosny karpackiej lub selekcjonowanej olchy objęta jest roczną gwarancją na wady konstrukcyjne przy normalnym użytkowaniu domowym lub w studiu w ramach dopuszczalnego obciążenia (95–100 kg / 210–220 lbs dla modeli Standard/Składanych/Olcha; 150 kg / 330 lbs dla wersji Wide Heavy-Duty).",
+        },
+        {
+          h: "3. Własność Intelektualna",
+          p: `Konstrukcje Evminov Spine Systems są chronione patentami międzynarodowymi (${SITE_CONFIG.compliance.patentsSummary}).`,
+        },
+      ],
+    },
+    "shipping-returns": {
+      title: "Wysyłka, 60-Dniowy Test w Domu i Zwroty",
+      metaDescription:
+        "Wysyłka EU Direct (5–12 dni roboczych, $0 dopłaty, bez cła HS 9506.91), Ekspres 1–4 dni z Glendale (CA) w USA, kurier lotniczy na świat i 60 dni testu w domu.",
+      updated: "Listopad 2026",
+      sections: [
+        {
+          h: "1. Dostawa do UE (EU Direct), USA i na Cały Świat",
+          p: `Wysyłka bezpośrednia do UE (EU Direct) dociera w 5–12 dni roboczych bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Zamówienia California Warehouse Express wysyłane są z ${SITE_CONFIG.address.full} ubezpieczonym kurierem UPS/FedEx (1–4 dni robocze w USA). Dostępny jest również światowy kurier lotniczy (+$65 USD / +$90 CAD).`,
+        },
+        {
+          h: "2. 60-Dniowy Test w Domu Bez Ryzyka",
+          p: `Od daty dostawy masz 60 dni kalendarzowych na spokojne przetestowanie Deski Jewminowa w domu. Aby zgłosić zwrot, napisz na ${SITE_CONFIG.supportEmail} z numerem zamówienia po instrukcję zwrotu. Zwrot środków następuje w ciągu 5–7 dni roboczych po weryfikacji przesyłki.`,
+        },
+        {
+          h: "3. Wymiana w Razie Uszkodzeń Transportowych",
+          p: `Każda przesyłka jest w 100% ubezpieczona. W razie uszkodzenia opakowania zrób zdjęcia pudełka i produktu w ciągu 48 godzin i wyślij je na ${SITE_CONFIG.supportEmail} — niezwłocznie zorganizujemy bezpłatną wymianę.`,
+        },
+      ],
+    },
+    "wellness-disclaimer": {
+      title: "Informacja o Sprzęcie Wellness i Bezpieczeństwie",
+      metaDescription:
+        "Klasyfikacja HTS 9506.91.0030 jako sprzętu General Wellness & Spine Conditioning Equipment, dokumenty HSA/FSA (LMN) i przeciwwskazania.",
+      updated: "Listopad 2026",
+      sections: [
+        {
+          h: "1. Klasyfikacja Produktu (Sprzęt Ogólnego Wellness i Kondycji Kręgosłupa)",
+          p: "Deski Evminov Spine Systems są klasyfikowane jako sprzęt ogólnego wellness i kondycjonowania kręgosłupa (General Wellness & Spine Conditioning Equipment, HTS 9506.91.0030). Treści na tej stronie nie były oceniane przez amerykańską agencję FDA. Sprzęt wspiera codzienny komfort pleców, postawę, elastyczność i regenerację sportową — nie służy diagnozowaniu, leczeniu ani zapobieganiu chorobom.",
+        },
+        {
+          h: "2. Zwroty HSA / FSA w USA",
+          p: "Wielu klientów w USA korzysta ze środków HSA/FSA przed opodatkowaniem na podstawie zaświadczenia Letter of Medical Necessity (LMN) od lekarza oraz akceptacji planu (~25%–35% oszczędności). Zaraz po zakupie dostarczamy szczegółową fakturę.",
+        },
+        {
+          h: "3. Konsultacja Lekarska i Przeciwwskazania",
+          p: "Skonsultuj się z lekarzem przed rozpoczęciem ćwiczeń na desce pochylnej przy ostrych urazach pleców, niedawnych operacjach, osteoporozie, ciężkim nadciśnieniu, ciąży lub objawach neurologicznych (opadanie stopy, silne drętwienie, zaburzenia zwieraczy). Bezwzględne przeciwwskazania obejmują: ostrą gorączkę (>37,5 °C) lub infekcję ogólnoustrojową; świeże niezrośnięte złamania kręgosłupa lub ostry uraz rdzenia; aktywne nowotwory złośliwe kręgosłupa lub przerzuty do kości; czynne krwawienie wewnętrzne lub ciężki tętniak aorty/naczyń; niedawny udar lub zawał serca (w ciągu ostatnich 6 miesięcy); ostre objawy zespołu ogona końskiego (wymagają pilnej pomocy medycznej).",
+        },
+      ],
+    },
+  },
+  nl: {
+    privacy: {
+      title: "Privacybeleid (Conform CCPA / CPRA & AVG/GDPR)",
+      metaDescription:
+        "Hoe Evminov Spine Systems klantgegevens beschermt, cookies eerlijk beheert onder Consent Mode v2 en uw rechten onder CCPA en de AVG (GDPR) respecteert.",
+      updated: "November 2026",
+      sections: [
+        {
+          h: "1. Welke Gegevens Wij Verzamelen",
+          p: "Wanneer u een Evminov-bord reserveert, een persoonlijk hoekplan aanvraagt of chat met onze adviseur op evminovusa.com, verzamelen wij uitsluitend de contact- en verzendgegevens die u vrijwillig invult (naam, e-mailadres, telefoonnummer, bezorgadres en optionele opmerkingen). Wij slaan nooit ruwe betaalkaartnummers op onze servers op.",
+        },
+        {
+          h: "2. Cookies & Consent Mode v2",
+          p: "Noodzakelijke cookies bewaren uw privacyvoorkeuren. Optionele analytics (Google Analytics 4, Microsoft Clarity) en marketingtags worden pas geactiveerd nadat u expliciet toestemming geeft in de cookiebanner. U kunt uw keuze altijd aanpassen of intrekken via de voettekst.",
+        },
+        {
+          h: "3. Uw Rechten (Californië CCPA/CPRA & EU-AVG/GDPR)",
+          p: `U heeft te allen tijde recht op inzage, correctie of verwijdering van uw persoonsgegevens via ${SITE_CONFIG.supportEmail} of telefonisch via ${SITE_CONFIG.phoneDisplay}. Wij verkopen nooit persoonsgegevens aan derden.`,
+        },
+      ],
+    },
+    terms: {
+      title: "Gebruiksvoorwaarden",
+      metaDescription:
+        "Bestelvoorwaarden van Evminov Spine Systems, transparante USD-prijzen, 1 jaar garantie op het houten frame en internationale patenten.",
+      updated: "November 2026",
+      sections: [
+        {
+          h: "1. Bestellingen, Prijzen & Beschikbaarheid",
+          p: "Alle prijzen op evminovusa.com zijn in Amerikaanse dollars (USD) en maken duidelijk onderscheid tussen EU Direct / directe werkplaatsverzending en expresverzending vanuit Glendale, Californië. Reserveringen vóór afronding van de betaling worden per e-mail bevestigd vanaf orders@evminovusa.com.",
+        },
+        {
+          h: "2. 1 Jaar Constructiegarantie",
+          p: "Elk origineel Evminov-bord van Karpatisch grenen of geselecteerd elzenhout heeft 1 jaar garantie op constructie- en fabricagefouten bij normaal thuis- of studiogebruik binnen de opgegeven belastingslimiet (95–100 kg / 210–220 lbs voor Standaard/Inklapbaar/Elzenhout; 150 kg / 330 lbs voor Breed Heavy-Duty).",
+        },
+        {
+          h: "3. Intellectueel Eigendom",
+          p: `De ontwerpen van Evminov Spine Systems zijn beschermd door internationale patenten (${SITE_CONFIG.compliance.patentsSummary}).`,
+        },
+      ],
+    },
+    "shipping-returns": {
+      title: "Verzending, 60 Dagen Thuisproef & Retourbeleid",
+      metaDescription:
+        "EU Direct levering (5–12 werkdagen, $0 toeslag, invoerrechtvrij HS 9506.91), 1–4 dagen VS Express vanuit Glendale (CA), wereldwijde luchtkoerier en 60 dagen thuisproef.",
+      updated: "November 2026",
+      sections: [
+        {
+          h: "1. Levering in de EU (EU Direct), VS & Wereldwijd",
+          p: `EU Direct levert binnen 5–12 werkdagen zonder extra kosten ($0 toeslag) onder de invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). Bestellingen via California Warehouse Express vertrekken verzekerd met UPS/FedEx vanaf ${SITE_CONFIG.address.full} (1–4 werkdagen in de VS). Wereldwijde luchtkoerier is beschikbaar als upgrade (+$65 USD / +$90 CAD).`,
+        },
+        {
+          h: "2. 60 Dagen Risicoloos Thuis Proberen",
+          p: `U heeft na levering 60 kalenderdagen de tijd om uw Evminov-bord rustig thuis te testen. Neem voor een retourzending contact op met ${SITE_CONFIG.supportEmail} onder vermelding van uw orderreferentie voor retourautorisatie en instructies. Terugbetaling vindt plaats binnen 5–7 werkdagen na inspectie van het geretourneerde product.`,
+        },
+        {
+          h: "3. Vervanging bij Transportschade",
+          p: `Elke zending is voor 100% verzekerd. Mocht een pakket beschadigd aankomen, maak dan binnen 48 uur foto's van doos en product en mail deze naar ${SITE_CONFIG.supportEmail} voor een snelle kosteloze vervanging.`,
+        },
+      ],
+    },
+    "wellness-disclaimer": {
+      title: "Wellness-uitrusting & Veiligheidsverklaring",
+      metaDescription:
+        "HTS 9506.91.0030 classificatie als General Wellness & Spine Conditioning Equipment, HSA/FSA LMN-richtlijnen en contra-indicaties.",
+      updated: "November 2026",
+      sections: [
+        {
+          h: "1. Productclassificatie (General Wellness & Spine Conditioning Equipment)",
+          p: "Evminov Spine Systems-borden zijn geclassificeerd als General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Uitspraken op deze website zijn niet beoordeeld door de Amerikaanse Food and Drug Administration (FDA). De apparatuur is bedoeld voor algemeen rugcomfort, houdingsondersteuning, flexibiliteit en sportherstel — niet voor diagnose, behandeling, genezing of preventie van ziekten.",
+        },
+        {
+          h: "2. Belastingvrije HSA- / FSA-Vergoeding (VS)",
+          p: "Veel klanten in de VS gebruiken belastingvrije HSA/FSA-middelen met een Letter of Medical Necessity (LMN) van een arts en goedkeuring van het plan (~25%–35% besparing). Direct na bestelling verstrekken wij een gespecificeerde wellness-factuur.",
+        },
+        {
+          h: "3. Medisch Advies & Contra-indicaties",
+          p: "Raadpleeg een erkende arts voordat u met hellende rugoefeningen begint bij acuut rugletsel, recente operaties, osteoporose, ernstige hypertensie, zwangerschap of neurologische alarmsignalen (klapvoet, uitgesproken gevoelloosheid of blaas-/darmstoornissen). Absolute contra-indicaties zijn: acute koorts (>37,5 °C) of systemische infectie; verse niet-geheelde wervelfracturen of acuut werveltrauma; actieve kwaadaardige werveltumoren of botmetastasen; actieve interne bloeding of ernstig aorta-/vaataneurysma; recente beroerte of hartinfarct (binnen de afgelopen 6 maanden); acute symptomen van het cauda-equinasyndroom (vereist onmiddellijke spoedhulp).",
         },
       ],
     },

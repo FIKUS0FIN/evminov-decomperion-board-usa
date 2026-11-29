@@ -89,7 +89,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const orderCurrency = isCanadaOrigin ? "CAD" : "USD";
     const stripeCurrency = isCanadaOrigin ? "cad" : "usd";
     const localePrefix =
-      lang === "es" || lang === "fr" || lang === "de" || lang === "uk" || lang === "ru"
+      lang === "es" ||
+      lang === "fr" ||
+      lang === "de" ||
+      lang === "pl" ||
+      lang === "nl" ||
+      lang === "uk" ||
+      lang === "ru"
         ? `/${lang}`
         : "";
 

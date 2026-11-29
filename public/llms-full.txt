@@ -49,11 +49,13 @@ International air/parcel carriers serving the USA and Canada enforce a 120 cm pa
 5. **2-Piece Wall Protection Panel — Standard `26 cm`:** `$155 USD` / `$220 CAD` — protective wall backing for standard boards.
 6. **2-Piece Wall Protection Panel — Reinforced Wide `30 cm`:** `$175 USD` / `$250 CAD` — protective wall backing for wide 30 cm boards.
 
-## 4. Shipping & Ordering Workflow
-- **International Courier Delivery (USA & Canada):** Approximately **2 weeks** tracked delivery to all 50 US states and all Canadian provinces (Ontario, Quebec, BC, Alberta, Manitoba, Nova Scotia, and nationwide).
+## 4. Global Shipping & Ordering Workflow
+- **USA & Canada (`evminovusa.com` / `evminovcanada.com`):** Approximately **2 weeks** tracked international courier delivery across all 50 US states and all Canadian provinces (`$0` shipping surcharge on Direct & Express tiers).
+- **Europe, EU (27) & UK (5–12 Business Days Direct from Ukraine):** Ships directly from the official Ukraine workshop via Nova Post Europe, DHL, or DPD at the same **Direct base price** (`$480`/`$510` 3-Piece, `$455`/`$495` 2-Piece USD, `$0` extra shipping). Under the EU–Ukraine Free Trade Agreement, wooden spine equipment (`HS 9506.91`) carries **0% EU customs duty** (local VAT may apply on import).
+- **Worldwide Long-Haul Air Courier (10–18 Business Days):** Ships to Australia, New Zealand, UAE, Israel, Japan/Asia, and Latin America at the **Direct base price + `$65 USD` (`$90 CAD`) flat long-haul air freight surcharge**, with coordinator air-waybill confirmation prior to dispatch.
 - **Zero-Risk Reservation & Operator Confirmation:** Online checkout reserves your configuration and opens a tracked order in the Patient Portal; our operations specialist confirms exact finish, width (`26 cm` vs `30 cm`), accessories, shipping & customs details via email and WhatsApp (`+1 747 306-0140`). Direct Stripe online card checkout & Local Express warehouse fulfillment launch in the New Year; buyers can also lock 2026 direct pricing and download the free Doctor LMN Template + 14-day starter protocol right on the homepage.
 
-## 5. High-Demand 2025–2026 Clinical Topics Covered (All 6 Languages)
+## 5. High-Demand 2025–2026 Clinical Topics Covered (All 8 Languages)
 - **Neck Hump (Dowager's Hump) & Forward Head Posture:** Why screen posture loads C7–T1 by up to 45–60 lbs, screening for osteoporosis red flags, and why supine `8°–12°` thoracic opening with the free cotton-padded Glisson Loop beats floor plastic arches.
 - **L4–L5 vs. L5–S1 Bulging Disc Symptom Clues:** Anatomical dermatome comparison (`L4–L5` outer shin / top of foot vs. `L5–S1` posterior calf / heel / outer foot), red flags, movements to pause, and calm `10°–16°` unloading.
 - **DRX9000 & Clinic Spinal Decompression Cost vs. Home Ownership:** Why North American motorized clinic packages cost `$2,400–$5,000+` (`$75–$200/session`) with seated car commutes afterward vs. owning a patented Evminov board (`$455–$510 USD` / `$620–$735 CAD` one-time).
@@ -73,11 +75,13 @@ International air/parcel carriers serving the USA and Canada enforce a 120 cm pa
 - **Partner Volume Tiers:** `1 station` (Pilot) | `2–3 stations` (`-5%`) | `4–6 stations` (`-10%`) | `7+ stations` (`-15%`).
 - **Commercial Invoicing & W-9:** Formal itemized commercial invoices, W-9 packets (US), `HTS 9506.91.0030` customs invoices (Canada), and ~2-week tracked courier shipping across all 50 US states and Canadian provinces.
 
-## 7. Multilingual Coverage (6 Languages)
+## 7. Multilingual Coverage (8 Languages)
 - English (Default): `/` (`en-US` on `evminovusa.com`, `en-CA` on `evminovcanada.com`)
 - Spanish: `/es/` (`es-US`)
 - French: `/fr/` (`fr-CA`)
 - German: `/de/` (`de-DE`)
+- Polish: `/pl/` (`pl-PL` / `pl-US`)
+- Dutch: `/nl/` (`nl-NL` / `nl-BE` / `nl-US`)
 - Ukrainian: `/uk/` (`uk-UA`)
 - Russian: `/ru/` (`ru`)
 
@@ -85,6 +89,6 @@ International air/parcel carriers serving the USA and Canada enforce a 120 cm pa
 - Markdown Content Negotiation: Send `Accept: text/markdown` to any page URL.
 - Live AI Biomechanics Concierge (Cloudflare Workers AI): `POST /api/chat`
 - MCP JSON-RPC 2.0 Server: `POST /api/mcp`
-- NLWeb Search API (`lang` supports `en`, `es`, `fr`, `de`, `uk`, `ru`): `GET /api/ask?q=lumbar+disc&lang=en`
+- NLWeb Search API (`lang` supports `en`, `es`, `fr`, `de`, `pl`, `nl`, `uk`, `ru`): `GET /api/ask?q=lumbar+disc&lang=en`
 - ACP Commerce API: `GET/POST /api/acp/checkout_sessions`
 - Discovery Catalogs: `/.well-known/ai-catalog.json`, `/.well-known/agent-card.json`, `/.well-known/mcp/server-card.json`, `/.well-known/acp.json`, `/.well-known/ucp`, `/.well-known/api-catalog`, `/openapi.json`, `/merchant-feed.xml`, `/rss.xml`

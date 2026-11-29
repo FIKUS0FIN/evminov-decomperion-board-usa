@@ -203,6 +203,46 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
       profile: "Profil & Adresse",
     },
   },
+  pl: {
+    badge: "OD 1996 ROKU • PORTAL KLIENTA I PACJENTA",
+    h1: IS_CANADA ? "Portal Klienta Evminov Kanada" : "Portal Klienta i Pacjenta Evminov",
+    subtitle: IS_CANADA
+      ? "Śledź zamówienie, pisz ze specjalistą, powiąż kod EV-..., mierz czas sesji, pobieraj rachunki Extended Health / CRA i zarządzaj 1-roczną gwarancją."
+      : "Śledź zamówienie, pisz ze specjalistą, powiąż kod EV-..., mierz czas sesji, pobieraj dokumenty HSA/FSA i zarządzaj 1-roczną gwarancją.",
+    ordersCountLabel: "Zamówienia",
+    warrantyActiveLabel: "Gwarancja Aktywna",
+    warrantyPendingLabel: "Gwarancja Gotowa",
+    activeWarrantiesTitle: "Zarejestrowane Gwarancje i Objęte Zamówienia",
+    activeWarrantiesEmpty: "Zarejestruj poniżej 1-roczną gwarancję konstrukcyjną za pomocą numeru zamówienia lub numeru seryjnego.",
+    lmnBuilderCta: IS_CANADA ? "Otwórz Przewodnik CRA / Ubezpieczenie →" : "Otwórz Generator Podatkowy LMN →",
+    tabs: {
+      orders: "Zamówienia i Czat",
+      routine: "Trening i Timer",
+      documents: IS_CANADA ? "Montaż i CRA" : "Montaż i HSA/FSA",
+      warranty: "Gwarancja i Pomoc",
+      profile: "Profil i Adres",
+    },
+  },
+  nl: {
+    badge: "SINDS 1996 • KLANTEN- & PATIËNTENPORTAAL",
+    h1: IS_CANADA ? "Evminov Canada Klanten- & Patiëntenportaal" : "Evminov Klanten- & Patiëntenportaal",
+    subtitle: IS_CANADA
+      ? "Volg uw bestelling, chat met onze specialist, koppel EV-..., time uw dagelijkse sessies, download Extended Health / CRA-bonnen en beheer uw 1-jaar garantie."
+      : "Volg uw bestelling, chat met onze specialist, koppel EV-..., time uw dagelijkse sessies, download HSA/FSA-documentatie en beheer uw 1-jaar garantie.",
+    ordersCountLabel: "Bestellingen",
+    warrantyActiveLabel: "Garantie Actief",
+    warrantyPendingLabel: "Garantie Gereed",
+    activeWarrantiesTitle: "Geregistreerde Garanties & Gedekte Bestellingen",
+    activeWarrantiesEmpty: "Registreer hieronder uw structurele garantie van 1 jaar met uw bestelreferentie of serienummer.",
+    lmnBuilderCta: IS_CANADA ? "Open CRA / Verzekeringsgids →" : "Open Interactieve LMN-Bouwer →",
+    tabs: {
+      orders: "Bestellingen & Chat",
+      routine: "Training & Timer",
+      documents: IS_CANADA ? "Montage & CRA-Kit" : "Montage & HSA-Kit",
+      warranty: "Garantie & Support",
+      profile: "Profiel & Adres",
+    },
+  },
   uk: {
     badge: "ЗАСНОВАНО 1996 • КАБІНЕТ КЛІЄНТА ТА ПАЦІЄНТА",
     h1: IS_CANADA ? "Кабінет Клієнта Evminov Канада" : "Кабінет Клієнта та Пацієнта Євмінова",
@@ -1482,7 +1522,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                   </p>
                   <p>
                     <strong className="text-white">{ui.languagesWord}</strong>{" "}
-                    English, Español, Français, Deutsch, Українська, Русский
+                    English, Español, Français, Deutsch, Polski, Nederlands, Українська, Русский
                   </p>
                 </div>
               </div>

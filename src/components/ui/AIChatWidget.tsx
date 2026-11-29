@@ -102,6 +102,36 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     closeAria: "KI-Chat schließen",
     liveBadge: "KI-Berater",
   },
+  pl: {
+    starters: [
+      "Jaki model i szerokość (26 vs 30 cm) wybrać?",
+      "Czy bezpieczne przy dysku L4–L5 lub nadciśnieniu?",
+      "Montaż ścienny vs Stojak bez wiercenia",
+      "Ceny i dostawa do Polski / UE (5–12 dni)",
+    ],
+    thinking: "Analizuję Twoje pytanie…",
+    photoReady: "Zdjęcie ściany dodane",
+    removePhoto: "Usuń",
+    photoPromptFallback: "Czy możesz doradzić montaż na tej ścianie na podstawie zdjęcia?",
+    whatsappHandoff: "Porozmawiaj ze specjalistą na WhatsApp",
+    closeAria: "Zamknij czat AI",
+    liveBadge: "Asystent AI",
+  },
+  nl: {
+    starters: [
+      "Welk board & breedte (26 vs 30 cm) past bij mij?",
+      "Veilig bij L4–L5 hernia of hoge bloeddruk?",
+      "Wandmontage vs Standaard zonder boren",
+      "Prijzen & levering naar Nederland / België (5–12d)",
+    ],
+    thinking: "Uw opstelling wordt geanalyseerd…",
+    photoReady: "Muurfoto bijgevoegd",
+    removePhoto: "Verwijderen",
+    photoPromptFallback: "Kunt u adviseren over wandmontage op basis van deze foto?",
+    whatsappHandoff: "Verder met live specialist op WhatsApp",
+    closeAria: "AI-chat sluiten",
+    liveBadge: "AI-Conciërge",
+  },
   uk: {
     starters: [
       "Яку модель і ширину (26 чи 30 см) обрати?",

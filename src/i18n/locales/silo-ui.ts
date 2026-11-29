@@ -417,6 +417,128 @@ export const SILO_UI: Record<Locale, SiloUiStrings> = {
         "Werkzeuglose Demontage in 3 Minuten, kratzfeste Gummifüße, belastbar bis 350 lbs (158 kg) — kompatibel mit jedem Evminov Board.",
     },
   },
+  pl: {
+    common: {
+      backToCompareHub: "Wszystkie Porównania",
+      backToConditionsHub: "Wszystkie Cele dla Kręgosłupa",
+      backToGuidesHub: "Wszystkie Poradniki",
+      configureAndOrder: "Skonfiguruj i Zamów",
+      orderBoard: "Zamów Deskę",
+      calculateExactAngle: "Oblicz Dokładny Kąt",
+      calculateSafeAngle: "Oblicz Bezpieczny Kąt",
+      startingFrom: "Już od",
+      fromLabel: "Od",
+      directLabel: "bezpośrednio",
+      caExpressLabel: "Ekspres CA",
+      homeTrialBadge: "60 Dni Testu w Domu",
+      glissonIncludedBadge: "Pętla Glissona w Zestawie",
+      hsaFsaReceiptBadge: "Faktura HSA/FSA",
+    },
+    comparison: {
+      keyTakeaways: "Najważniejsze Wnioski",
+      criteriaHeader: "Kryterium",
+      evminovBoardHeader: "Deska Jewminowa",
+      recommendedUpgrade: "Zalecany Wariant",
+      faqHeading: "Najczęściej Zadawane Pytania",
+      moreComparisons: "Więcej Porównań",
+    },
+    condition: {
+      suggestedAngle: "Zalecany Kąt",
+      dailySession: "Sesja Dzienna",
+      focusArea: "Strefa Pracy",
+      howItWorksHeading: "Jak Pomaga Kontrolowane Odciążenie pod Kątem",
+      starterRoutineHeading: "Stopniowy Plan Domowy",
+      safetyNoteLabel: "Wskazówka Bezpieczeństwa",
+      recommendedBoardLabel: "Najlepiej Dopasowana Deska Jewminowa",
+      qaHeading: "Pytania i Odpowiedzi",
+      otherSpineGoals: "Inne Cele dla Kręgosłupa",
+    },
+    guide: {
+      byAuthorPrefix: "Autor:",
+      updatedLabel: "Zaktualizowano",
+      tocAriaLabel: "Spis treści",
+      inThisGuide: "W Tym Poradniku",
+      referencesHeading: "Źródła Kliniczne i Biomechaniczne",
+      keyQuestionsHeading: "Odpowiedzi na Kluczowe Pytania",
+      featuredEquipment: "Polecany Sprzęt",
+      relatedGuides: "Powiązane Poradniki",
+    },
+    productKeyFeatures: {
+      "standard-pine-board":
+        "Wielowarstwowa płyta z sosny karpackiej z regulowaną karetką ze stopu lekkiego, darmową pętlą Glissona i uchwytem ściennym.",
+      "2-piece-folding-board":
+        "Precyzyjne stalowe łączenie bez luzów zachowuje sprężystość sosny karpackiej przy wygodnym przechowywaniu w mieszkaniu.",
+      "3-piece-travel-board":
+        "Składa się w mniej niż 60 sekund bez narzędzi do bagażnika sedana, SUV-a lub walizki podróżnej.",
+      "wide-heavy-duty-board":
+        "Maksymalny komfort barków i sztywność osiowa dla trójboistów, zawodników CrossFit oraz osób powyżej 95 kg lub 193 cm wzrostu.",
+      "select-alder-board":
+        "Łagodniejsza sprężystość i niska waga 8,6–9,5 kg — wybierana przez seniorów, do łagodnych ćwiczeń szyjnych i eleganckich wnętrz.",
+      "free-standing-stand":
+        "Montaż i demontaż w 3 minuty bez narzędzi, niebrudzące stopki gumowe, udźwig do 158 kg — pasuje do każdej Deski Jewminowa.",
+    },
+  },
+  nl: {
+    common: {
+      backToCompareHub: "Alle Vergelijkingen",
+      backToConditionsHub: "Alle Rugdoelen",
+      backToGuidesHub: "Alle Gidsen",
+      configureAndOrder: "Configureren & Bestellen",
+      orderBoard: "Bord Bestellen",
+      calculateExactAngle: "Exacte Hoek Berekenen",
+      calculateSafeAngle: "Veilige Hoek Berekenen",
+      startingFrom: "Vanaf",
+      fromLabel: "Vanaf",
+      directLabel: "direct",
+      caExpressLabel: "CA Express",
+      homeTrialBadge: "60 Dagen Thuis Proberen",
+      glissonIncludedBadge: "Glisson-neklus Inbegrepen",
+      hsaFsaReceiptBadge: "Gespecificeerde HSA/FSA-Factuur",
+    },
+    comparison: {
+      keyTakeaways: "Belangrijkste Inzichten",
+      criteriaHeader: "Criterium",
+      evminovBoardHeader: "Evminov Rugdecompressiebord",
+      recommendedUpgrade: "Aanbevolen Keuze",
+      faqHeading: "Veelgestelde Vragen",
+      moreComparisons: "Meer Vergelijkingen",
+    },
+    condition: {
+      suggestedAngle: "Aanbevolen Hoek",
+      dailySession: "Dagelijkse Sessie",
+      focusArea: "Doelgebied",
+      howItWorksHeading: "Hoe Gecontroleerde Hellende Decompressie Helpt",
+      starterRoutineHeading: "Opbouwende Thuisroutine",
+      safetyNoteLabel: "Veiligheidstip",
+      recommendedBoardLabel: "Best Passende Evminov-bord",
+      qaHeading: "Vragen & Antwoorden",
+      otherSpineGoals: "Andere Rugdoelen",
+    },
+    guide: {
+      byAuthorPrefix: "Door",
+      updatedLabel: "Bijgewerkt",
+      tocAriaLabel: "Inhoudsopgave",
+      inThisGuide: "In Deze Gids",
+      referencesHeading: "Klinische & Biomechanische Bronnen",
+      keyQuestionsHeading: "Belangrijkste Vragen Beantwoord",
+      featuredEquipment: "Aanbevolen Uitrusting",
+      relatedGuides: "Gerelateerde Gidsen",
+    },
+    productKeyFeatures: {
+      "standard-pine-board":
+        "Monolithische meerlaagse kern van Karpatisch grenen met verstelbare lichtmetalen slede, gratis Glisson-neklus en 16\" wandbeugel.",
+      "2-piece-folding-board":
+        "Spelingvrije stalen koppeling behoudt de authentieke veerkracht van Karpatisch grenen met maximaal opberggemak in een appartement.",
+      "3-piece-travel-board":
+        "Past zonder gereedschap in minder dan 60 seconden in elke kofferbak, SUV of ruimbagagekoffer.",
+      "wide-heavy-duty-board":
+        "Maximaal schoudercomfort en axiale stijfheid voor krachtsporters, CrossFitters en gebruikers boven 95 kg of 1,93 m.",
+      "select-alder-board":
+        "Extra zachte veerkracht en licht gewicht van 8,6–9,5 kg — geliefd bij senioren, zachte nekroutines en stijlvolle interieurs.",
+      "free-standing-stand":
+        "Demontage in 3 minuten zonder gereedschap, krasvrije rubberen doppen, belastbaar tot 158 kg — geschikt voor elk Evminov-bord.",
+    },
+  },
 };
 
 const CA_HSA_BADGE_OVERRIDE: Record<Locale, string> = {
@@ -424,6 +546,8 @@ const CA_HSA_BADGE_OVERRIDE: Record<Locale, string> = {
   es: "Recibos Seguro Canadiense y CRA Línea 33099",
   fr: "Reçus Assurance Collective & ARC Ligne 33099",
   de: "Kanadische Zusatzversicherung & CRA Zeile 33099",
+  pl: "Pokwitowania Extended Health i CRA Line 33099",
+  nl: "Canadese Extended Health & CRA Line 33099 Facturen",
   uk: "Квитанції для Extended Health та CRA Line 33099",
   ru: "Квитанции для Extended Health и CRA Line 33099",
 };

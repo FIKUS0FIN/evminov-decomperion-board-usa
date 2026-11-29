@@ -250,6 +250,104 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     wellnessDisclaimer:
       "Bildungs-Wellness-Tool (HTS 9506.91.0030) — keine medizinische Diagnose.",
   },
+  pl: {
+    badge: "Interaktywny Dobór w 60 Sekund",
+    title: "Znajdź Swój Bezpieczny Kąt i Najlepszą Ławkę Jewminowa",
+    subtitle:
+      "Wybierz swój główny cel, preferencje komfortu i budowę ciała — natychmiast otrzymasz kąt startowy, szerokość panelu (26 vs 30 cm) i dopasowany poradnik.",
+    q1Label: "1. Jaki jest Twój główny cel dla kręgosłupa?",
+    goals: {
+      lumbar: { label: "Odcinek Lędźwiowy L4–L5 / L5–S1", sub: "Nacisk na dyski i ból siedzący" },
+      sciatica: { label: "Rwa Kulszowa / Pośladek", sub: "Mrowienie nogi lub mięsień gruszkowaty" },
+      neck: { label: "Szyja, Praca Biurowa i Wdowi Garb", sub: "Napięcie C5–C7 i barków" },
+      athlete: { label: "Sportowcy i Siłownia", sub: "Martwy ciąg, przysiady i bieganie" },
+      family: { label: "Postawa Dzieci i Rodziny", sub: "Codzienna profilaktyka od 6. roku życia" },
+    },
+    q2Label: "2. Dodatkowe preferencje komfortu lub bezpieczeństwa?",
+    comforts: {
+      sitting: "Sztywność po długim siedzeniu lub rano",
+      extension: "Dyskomfort przy wygięciu w tył (Stenoza / Stawy)",
+      vascular: "Nadciśnienie, zawroty głowy lub wiek 55+ (Głowa w górze)",
+      general: "Ogólna profilaktyka i codzienna elastyczność",
+    },
+    q3Label: "3. Budowa ciała i sposób montażu w domu:",
+    bodies: {
+      standard: "Standardowa (≤ 100 kg / 220 lbs, ≤ 193 cm) → 26 cm",
+      wide: "Wzmocniona / Szeroka (> 100 kg lub > 193 cm) → 30 cm",
+    },
+    spaces: {
+      stud: "Uchwyt Ścienny (w zestawie) lub Drabinka",
+      stand: IS_CANADA
+        ? "Wynajem bez wiercenia (Stojak Drabinkowy +$395 CAD)"
+        : "Wynajem bez wiercenia (Stojak Drabinkowy +$275)",
+    },
+    resultBadge: "Twoja Dopasowana Konfiguracja Jewminowa",
+    angleLabel: "Kąt Startowy",
+    durationLabel: "Sesja Dzienna",
+    minUnit: "min",
+    boardLabel: "Najlepszy Model",
+    standNote: "Zawiera 4-częściowy składany Stojak Drabinkowy (zero wiercenia)",
+    hsaNote: "Szac. ~30% taniej w USA przez HSA/FSA (z LMN)",
+    ctaOrder: "Skonfiguruj Ten Zestaw",
+    ctaGuide: "Przeczytaj Dopasowany Poradnik",
+    ctaWa: "Potwierdź ze Specjalistą na WhatsApp",
+    emailHeading: "Wyślij 14-dniowy plan + szablon LMN na mój e-mail:",
+    emailPlaceholder: "Twój e-mail na plan + zestaw LMN",
+    emailBtn: "Wyślij Plan",
+    emailSending: "Wysyłanie…",
+    emailDone: "Wysłano! Sprawdź skrzynkę, aby odebrać spersonalizowany plan.",
+    wellnessDisclaimer:
+      "Edukacyjne narzędzie wellness (HS 9506.91.0030) — nie zastępuje diagnozy lekarskiej.",
+  },
+  nl: {
+    badge: "Interactieve Match in 60 Seconden",
+    title: "Vind Uw Veilige Hellingshoek & Beste Evminov Board",
+    subtitle:
+      "Kies uw doel, comfortvoorkeur en lichaamsbouw — ontvang direct uw starthoek, paneelbreedte (26 vs 30 cm) en bijpassende gids.",
+    q1Label: "1. Wat is uw belangrijkste doel voor uw rug?",
+    goals: {
+      lumbar: { label: "Onderrug L4–L5 / L5–S1", sub: "Tussenwerveldruk & zitpijn" },
+      sciatica: { label: "Ischias / Bilspierspanning", sub: "Uitstraling of piriformis" },
+      neck: { label: "Nek, Tech-Neck & Nekbult", sub: "C5–C7 spanning & schouders" },
+      athlete: { label: "Sporters & Krachttraining", sub: "Deadlifts, squats & hardlopen" },
+      family: { label: "Houding voor Jeugd & Gezin", sub: "Dagelijkse zorg vanaf 6 jaar" },
+    },
+    q2Label: "2. Speciale comfort- of veiligheidswensen?",
+    comforts: {
+      sitting: "Stijver na lang zitten of 's ochtends",
+      extension: "Gevoelig bij holle rug (Stenose / Facet)",
+      vascular: "Hoge bloeddruk, duizeligheid of 55+ (Hoofd omhoog)",
+      general: "Algemene preventie & dagelijkse soepelheid",
+    },
+    q3Label: "3. Lichaamsbouw & montage thuis:",
+    bodies: {
+      standard: "Standaard (≤ 100 kg / 220 lbs, ≤ 193 cm) → 26 cm",
+      wide: "Zwaar / Breed (> 100 kg of > 193 cm) → Breed 30 cm",
+    },
+    spaces: {
+      stud: "Muurbevestiging (hout/steen) of Wandrek",
+      stand: IS_CANADA
+        ? "Huurwoning zonder boren (Ladderstandaard +$395 CAD)"
+        : "Huurwoning zonder boren (Ladderstandaard +$275)",
+    },
+    resultBadge: "Uw Persoonlijke Evminov Match",
+    angleLabel: "Starthoek",
+    durationLabel: "Dagelijkse Sessie",
+    minUnit: "min",
+    boardLabel: "Meest Geschikte Board",
+    standNote: "Inclusief 4-delige demontabele ladderstandaard (geen boorgaten)",
+    hsaNote: "Gesch. ~30% HSA/FSA belastingvoordeel in VS met LMN",
+    ctaOrder: "Deze Exacte Set Samenstellen",
+    ctaGuide: "Lees Bijpassende Klinische Gids",
+    ctaWa: "Bevestig met Specialist op WhatsApp",
+    emailHeading: "Stuur dit 14-daagse plan + LMN-sjabloon naar mijn e-mail:",
+    emailPlaceholder: "Uw e-mail voor persoonlijk plan",
+    emailBtn: "Verstuur Plan",
+    emailSending: "Verzenden…",
+    emailDone: "Verzonden! Controleer uw inbox voor uw persoonlijke plan.",
+    wellnessDisclaimer:
+      "Educatieve wellnesstool (HS 9506.91.0030) — geen medische diagnose. Raadpleeg een arts bij acute uitval of ernstige pijn.",
+  },
   uk: {
     badge: "Інтерактивний підбір за 60 секунд",
     title: "Дізнайтесь свій безпечний кут і модель профілактора Євмінова",

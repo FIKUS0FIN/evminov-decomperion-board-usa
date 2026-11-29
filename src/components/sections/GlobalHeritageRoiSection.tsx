@@ -40,6 +40,18 @@ const NETWORK_STRIP_COPY: Record<
     allCentersCta: "Alle Zentren & Kiew",
     reviewsWord: "verifizierte Bewertungen & offizielle Standorte",
   },
+  pl: {
+    badge: "Oficjalne Sklepy i Sieć Centrów",
+    title: "Zweryfikowane Oceny i Oficjalne Centra Jewminowa (Sprawdź w Google Maps)",
+    allCentersCta: "Wszystkie Centra i Kijów",
+    reviewsWord: "zweryfikowanych ocen i oficjalnych sklepów",
+  },
+  nl: {
+    badge: "Officiële Winkels & Fysiek Netwerk",
+    title: "Geverifieerde Beoordelingen & Officiële Evminov Centra (Bekijk op Google Maps)",
+    allCentersCta: "Alle Centra & Kyiv HQ",
+    reviewsWord: "geverifieerde beoordelingen & officiële winkels",
+  },
   uk: {
     badge: "Офіційні представництва та мережа центрів",
     title: "Перевірені оцінки та офіційні Центри Євмінова (профілі в Google Maps)",

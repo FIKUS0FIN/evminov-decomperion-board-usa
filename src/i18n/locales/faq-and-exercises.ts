@@ -314,6 +314,130 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: "Ja. Evminov Boards sind Allgemeine Wellness- & Wirbelsäulen-Konditionierungsgeräte (HTS 9506.91.0030). Nicht verwenden bei akuten Wirbelfrakturen, Fieber/Infektionen, Wirbelsäulentumoren, schweren Herzkrisen, frischen Operationen ohne Freigabe oder Cauda-equina-Syndrom. Im Zweifel Arzt fragen.",
     },
   ],
+  pl: [
+    {
+      question: "Jak montuje się Deskę Jewminowa na standardowych ścianach (płyta g-k i belki 16\" lub ściany murowane)?",
+      answer: `W domach w USA i Kanadzie drewniane słupki są co 16 cali — w zestawie jest stalowy uchwyt (>400 lb / 180 kg) i wkręty, a w Europie także kołki do cegły i betonu (montaż ~15 min, złożenie na płasko do 6 cm). Najemcy mogą dodać Stojak Wolnostojący (${IS_CANADA ? "$395 CAD" : "$275"}) bez wiercenia.`,
+    },
+    {
+      question: "Czy w USA można skorzystać z funduszy HSA lub FSA przed opodatkowaniem?",
+      answer: "Wielu klientów w USA uzyskuje zwrot z HSA/FSA (~25%–35% oszczędności) na podstawie zaświadczenia Letter of Medical Necessity (LMN) od lekarza, chiropraktyka lub fizjoterapeuty. Po zamówieniu udostępniamy szczegółową fakturę i wzór LMN w Portalu Pacjenta.",
+    },
+    {
+      question: "Dlaczego Profilaktor Jewminowa jest bezpieczniejszy niż ławka inwersyjna Teeter?",
+      answer: "Ławki inwersyjne wymuszają wiszenie głową w dół pod kątem 60°–90°, co gwałtownie podnosi ciśnienie w głowie i oczach oraz uciska kostki. Deska Jewminowa umożliwia odciążenie kręgosłupa pod kątem 8°–35° z głową w górze na sprężystej sośnie karpackiej — zero napływu krwi i jednoczesne wzmocnienie mięśni głębokich.",
+    },
+    {
+      question: "Ile czasu i pieniędzy oszczędza domowa dekompresja względem wizyt w gabinetach?",
+      answer: `Dwie wizyty tygodniowo po $80–$120 to $3,500–$6,000+ rocznie i ponad 200 godzin dojazdów. Jednorazowy zakup Deski Jewminowa od ${IS_CANADA ? "$620 CAD" : "$455"} (z roczną gwarancją) zwraca się po 4–6 sesjach i służy całej rodzinie.`,
+    },
+    {
+      question: "Jak Deska Jewminowa pomaga osobom pracującym przy biurku ponad 8 godzin dziennie?",
+      answer: "Siedzenie generuje do 40% większy nacisk na krążki lędźwiowe niż stanie. 10 minut wieczorem pod kątem 12°–16° rozluźnia zginacze bioder, odciąża odcinek L4–S1 i aktywuje głębokie stabilizatory.",
+    },
+    {
+      question: "Jak pomaga pielęgniarkom, nauczycielom i osobom pracującym na stojąco?",
+      answer: "Po 10–12 godzinach na twardym podłożu spokojne leżenie pod kątem 10°–15° z delikatnymi ruchami stóp zdejmuje osiowy ucisk z lędźwi i przynosi ulgę nogom bez odwracania się głową w dół.",
+    },
+    {
+      question: "Czy dzieci i nastolatki mogą ćwiczyć na Desce Jewminowa dla lepszej postawy?",
+      answer: "Tak. Pod opieką dorosłych dzieci i młodzież (4–15 lat) mogą ćwiczyć 5–8 minut dziennie pod łagodnym kątem 6°–12° przy rytmicznej muzyce. Przy skoliozie strukturalnej należy skonsultować się z ortopedą dziecięcym.",
+    },
+    {
+      question: "Dlaczego metodę określa się jako «Szczoteczka do zębów dla kręgosłupa»?",
+      answer: `Codziennie myjemy 32 zęby, ale pomijamy 32–34 kręgi. Deska od ${IS_CANADA ? "$620 CAD" : "$455"} używana przez 20 lat przez 3-osobową rodzinę kosztuje zaledwie ok. ${IS_CANADA ? "$10.30 CAD" : "$7.60"} na osobę rocznie.`,
+    },
+    {
+      question: "Jak działa 60-dniowy test domowy i 1-roczna gwarancja?",
+      answer: "Testujesz deskę w domu przez 60 dni od dostawy. Jeśli nie spełni oczekiwań, napisz na support@evminovusa.com lub zadzwoń pod +1 (747) 306-0140, aby uzyskać pełny zwrot za produkt. Rama objęta jest roczną gwarancją.",
+    },
+    {
+      question: "Jak szybka jest wysyłka do UE (w tym Polski), wszystkich 50 stanów USA, Kanady i ponad 40 krajów?",
+      answer: "Wysyłka bezpośrednia do UE (EU Direct) trwa 5–12 dni roboczych bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Ekspres z Glendale, CA dociera w 1–4 dni robocze w USA, a kurier lotniczy na cały świat to opcja +$65 USD / +$90 CAD.",
+    },
+    {
+      question: "Który model wybrać przy wzroście ponad 193 cm lub wadze ponad 95 kg?",
+      answer: `Wybierz Wzmocnioną Szeroką Deskę 30 cm (${IS_CANADA ? "$705–$735 CAD bezpośrednio / $830–$835 CAD Ekspres" : "$495–$510 bezpośrednio / $595–$630 Ekspres"}), przystosowaną dla osób powyżej 100 kg (do 150 kg / 330 lb) i 206 cm wzrostu.`,
+    },
+    {
+      question: "Jaka jest różnica między sosną karpacką a selekcjonowaną olchą?",
+      answer: `Każdy składany model dostępny jest w wykończeniu Jasnym (ciepły bursztyn) lub Ciemnym (ciemny orzech) w tej samej cenie dla danego rozmiaru i szerokości (${IS_CANADA ? "$620–$735 CAD bezpośrednio / $770–$835 CAD Ekspres" : "$455–$510 bezpośrednio / $565–$630 Ekspres"}). Oba warianty zapewniają identyczną wielowarstwową sprężystość.`,
+    },
+    {
+      question: "Czy opatentowana pętla Glissona do szyi jest w zestawie?",
+      answer: "Tak! Miękka, wyściełana bawełną pętla Glissona jest dołączona GRATIS do każdej Deski Jewminowa do łagodnego odciążania szyi pod kątem 8°–12°.",
+    },
+    {
+      question: "Czy mogę zapłacić w 4 ratach lub zarezerwować deskę dzisiaj?",
+      answer: "Tak. Na etapie finalizacji bezpośredniej bramki płatniczej dla naszej spółki LLC w USA możesz zarezerwować deskę dziś bez przedpłaty ($0) i otrzymać bezpieczny link do płatności oraz fakturę w ciągu 1 dnia roboczego.",
+    },
+    {
+      question: "Jakie są przeciwwskazania i środki ostrożności?",
+      answer: "Sprzęt należy do kategorii General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Nie stosować przy świeżych złamaniach kręgosłupa, gorączce/infekcji, nowotworach kręgosłupa, ciężkich kryzysach sercowo-naczyniowych, świeżych operacjach bez zgody lekarza ani zespole ogona końskiego.",
+    },
+  ],
+  nl: [
+    {
+      question: "Hoe wordt het Evminov-bord gemonteerd op Amerikaanse wanden (16\"-balken) of Europese muren?",
+      answer: `Elke set bevat een stalen muurbeugel (>180 kg / 400+ lb) met houtdraadbouten voor 16"-stijlen én pluggen voor steen/beton (~15 min montage; klapt plat tot 6 cm tegen de muur). Huurders kunnen de Vrijstaande Ladderstandaard (${IS_CANADA ? "$395 CAD" : "$275"}) toevoegen zonder te boren.`,
+    },
+    {
+      question: "Kan ik in de VS belastingvoordeel via HSA of FSA gebruiken?",
+      answer: "Veel Amerikaanse klanten ontvangen HSA/FSA-vergoeding (~25%–35% belastingvoordeel) met een Letter of Medical Necessity (LMN) van hun arts, fysiotherapeut of chiropractor. Direct na bestelling ontvangt u een gespecificeerde factuur en LMN-gids in uw Patiëntenportaal.",
+    },
+    {
+      question: "Waarom is het Evminov-bord veiliger dan een Teeter-inversietafel?",
+      answer: "Inversietafels dwingen u ondersteboven op 60°–90°, wat hoofd- en oogdruk verhoogt en enkels belast. Het Evminov-bord biedt hellende wervelkolomdecompressie onder 8°–35° met het hoofd omhoog op veerkrachtig Karpatisch grenen — zonder bloedstuwing en mét actieve core-training.",
+    },
+    {
+      question: "Hoeveel tijd en kosten bespaart thuisdecompressie ten opzichte van klinieken?",
+      answer: `Twee kliniekbezoeken per week à $80–$120 kosten $3,500–$6,000+ per jaar plus ruim 200 uur reistijd. Een eenmalig Evminov-bord vanaf ${IS_CANADA ? "$620 CAD" : "$455"} (1 jaar garantie) verdient zich in 4–6 sessies terug voor het hele gezin.`,
+    },
+    {
+      question: "Hoe helpt het Evminov-bord bij meer dan 8 uur per dag zittend werk?",
+      answer: "Zitten geeft tot 40% meer druk op de lendenwervels dan staan. 10 minuten 's avonds op 12°–16° verlengt verkorte heupbuigers, ontlast L4–S1 en activeert diepe stabilisatoren.",
+    },
+    {
+      question: "Hoe helpt het verpleegkundigen, docenten en staande beroepen?",
+      answer: "Na 10–12 uur staan op harde vloeren ontlast rustig liggen op 10°–15° met zachte enkelbewegingen de onderrug en vermoeide benen — zonder ooit ondersteboven te hangen.",
+    },
+    {
+      question: "Mogen kinderen en tieners het Evminov-bord gebruiken voor hun houding?",
+      answer: "Ja. Onder toezicht van een volwassene kunnen kinderen en tieners (4–15 jaar) dagelijks 5–8 minuten op een milde hoek van 6°–12° oefenen op ritmische muziek. Raadpleeg bij structurele scoliose een kinderorthopeed.",
+    },
+    {
+      question: "Waarom heet de methode de «Tandenborstel voor de Wervelkolom»?",
+      answer: `We poetsen elke dag 32 tanden, maar vergeten 32–34 wervels. Een bord vanaf ${IS_CANADA ? "$620 CAD" : "$455"} dat 20 jaar meegaat voor een gezin van 3 kost ongeveer ${IS_CANADA ? "$10.30 CAD" : "$7.60"} per persoon per jaar.`,
+    },
+    {
+      question: "Hoe werken de 60 dagen thuisproef en 1 jaar garantie?",
+      answer: "Probeer het bord 60 dagen thuis vanaf levering. Niet tevreden? Neem contact op via support@evminovusa.com of +1 (747) 306-0140 voor volledige productrestitutie. Inclusief 1 jaar constructiegarantie.",
+    },
+    {
+      question: "Hoe snel is de levering in de EU (Nederland & België), alle 50 Amerikaanse staten, Canada en 40+ landen?",
+      answer: "EU Direct levert binnen 5–12 werkdagen zonder extra kosten ($0 toeslag) dankzij invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). CA Express levert in 1–4 werkdagen in de VS, en wereldwijde luchtkoerier is beschikbaar (+$65 USD / +$90 CAD).",
+    },
+    {
+      question: "Welk model kies ik boven 1,93 m lengte of boven 95 kg?",
+      answer: `Kies het Versterkte Brede Bord van 30 cm (${IS_CANADA ? "$705–$735 CAD direct / $830–$835 CAD Express" : "$495–$510 direct / $595–$630 Express"}), extra breed en geschikt boven 100 kg (tot 150 kg / 330 lb) en tot 2,06 m.`,
+    },
+    {
+      question: "Wat is het verschil tussen Karpatisch grenen en geselecteerd elzenhout?",
+      answer: `Elk inklapbaar model is verkrijgbaar in Licht (warm amber) of Donker (donker noten) tegen dezelfde prijs per formaat en breedte (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Beide bieden identieke meerlaagse biomechanische veerkracht.`,
+    },
+    {
+      question: "Wordt de gepatenteerde Glisson-neklus meegeleverd?",
+      answer: "Ja! De zacht gevoerde katoenen Glisson-neklus wordt GRATIS meegeleverd bij elk Evminov-bord voor milde nekontlasting op 8°–12°.",
+    },
+    {
+      question: "Kan ik in 4 termijnen betalen of vandaag reserveren?",
+      answer: "Ja. Terwijl de directe kaartbetaling voor onze Amerikaanse LLC wordt afgerond, kunt u vandaag zonder aanbetaling ($0) reserveren en ontvangt u binnen 1 werkdag uw beveiligde betaallink en factuur.",
+    },
+    {
+      question: "Zijn er contra-indicaties of veiligheidsregels?",
+      answer: "Dit is General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Niet gebruiken bij acute wervelfracturen, koorts/infecties, werveltumoren, ernstige cardiovasculaire crises, recente operaties zonder toestemming van uw arts of cauda-equinasyndroom.",
+    },
+  ],
 };
 
 const CA_FAQ_OVERRIDES: Record<Locale, Record<number, FaqItem>> = {
@@ -403,6 +527,50 @@ const CA_FAQ_OVERRIDES: Record<Locale, Record<number, FaqItem>> = {
       question: "Wie schnell erfolgt der CAD-Versand in alle 13 kanadischen Provinzen & Territorien?",
       answer:
         "Der Direktversand in CAD dauert 10–16 Tage in Ontario, British Columbia, Québec, Alberta und allen übrigen Regionen; per Express-Luftfracht beträgt die Laufzeit 1–5 Werktage nach HS-9506.91.0030-Zollabfertigung.",
+    },
+  },
+  pl: {
+    0: {
+      question: "Jak montuje się Deskę Jewminowa w kanadyjskich domach i mieszkaniach condo (stelaż 16\", profile stalowe, beton)?",
+      answer:
+        "W domach w Kanadzie o rozstawie belek 16\" wystarcza stalowy uchwyt z zestawu (>400 lb / 180 kg, montaż ok. 15 min). W wieżowcach condo w Toronto, Vancouver czy Montrealu ze stalowymi profilami lub betonem dodaj 4-częściowy stojak wolnostojący bez wiercenia ścian.",
+    },
+    1: {
+      question: "Czy w Kanadzie mogę rozliczyć Deskę Jewminowa przez Extended Health lub CRA Line 33099?",
+      answer:
+        "Wielu klientów w Kanadzie składa szczegółowy rachunek w CAD (HS 9506.91.0030) wraz z pisemnym zaleceniem lekarza, fizjoterapeuty lub chiropraktyka do Sun Life, Manulife, Canada Life lub Desjardins, a nierefundowaną część uwzględnia w uldze CRA Line 33099.",
+    },
+    8: {
+      question: "Jak działają 60-dniowy test domowy i 1-roczna gwarancja w Kanadzie?",
+      answer:
+        "Każde zamówienie dostarczone do Kanady obejmuje 60 dni testu w domu i 1 rok gwarancji na konstrukcję z bezpośrednim wsparciem przez support@evminovcanada.com oraz +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Jak szybka jest dostawa w CAD do wszystkich 13 kanadyjskich prowincji i terytoriów?",
+      answer:
+        "Wysyłka bezpośrednia w CAD dociera w 10–16 dni do Ontario, Kolumbii Brytyjskiej, Quebecu, Alberty i pozostałych regionów, a kurier lotniczy Express (+$90 CAD) dostarcza w 1–5 dni roboczych po odprawie HS 9506.91.0030.",
+    },
+  },
+  nl: {
+    0: {
+      question: "Hoe wordt het Evminov-bord gemonteerd in Canadese huizen en condos (16\" hout, staal of beton)?",
+      answer:
+        "In Canadese woningen met 16-inch houten stijlen gebruikt u de meegeleverde stalen beugel (>400 lb). Voor hoogbouw-condos in Toronto, Vancouver of Montréal met metalen stijlen of betonnen wanden kiest u de boorvrije 4-delige standaard.",
+    },
+    1: {
+      question: "Kan ik het Evminov-bord in Canada declareren via Extended Health of CRA Line 33099?",
+      answer:
+        "Veel kopers in Canada dienen hun gespecificeerde CAD-factuur (HS 9506.91.0030) met een schriftelijk voorschrift van een arts, fysiotherapeut of chiropractor in bij Sun Life, Manulife, Canada Life of Desjardins, en geven het onvergoede deel op bij CRA Line 33099.",
+    },
+    8: {
+      question: "Wat zijn de voorwaarden voor de 60 dagen thuisproef en 1 jaar garantie in Canada?",
+      answer:
+        "Elke bestelling naar Canada omvat 60 dagen thuis uitproberen en 1 jaar constructiegarantie met directe ondersteuning via support@evminovcanada.com en +1 (747) 306-0140.",
+    },
+    9: {
+      question: "Hoe snel is de levering in CAD naar alle 13 Canadese provincies en territoria?",
+      answer:
+        "Directe levering in CAD duurt 10–16 dagen naar Ontario, British Columbia, Québec, Alberta en overige provincies; luchtkoerier Express (+$90 CAD) levert in 1–5 werkdagen na inklaring onder HS 9506.91.0030.",
     },
   },
   uk: {
@@ -531,6 +699,28 @@ export const EXERCISE_GALLERY_UI: Record<Locale, ExerciseGalleryUi> = {
     },
     closeBtn: "Protokoll schließen",
   },
+  pl: {
+    tablistAria: "Kategorie ćwiczeń",
+    filters: {
+      all: "Wszystkie 20 Programów",
+      lumbar: "Ulga dla Lędźwi",
+      cervical: "Szyja i Odcinek Piersiowy",
+      core: "Sportowy Core",
+      family: "Rodzina i Młodzież",
+    },
+    closeBtn: "Zamknij Program",
+  },
+  nl: {
+    tablistAria: "Oefeningscategorieën",
+    filters: {
+      all: "Alle 20 Protocollen",
+      lumbar: "Onderrug Ontlasting",
+      cervical: "Nek & Bovenrug",
+      core: "Sportieve Core",
+      family: "Gezin & Jeugd",
+    },
+    closeBtn: "Protocol Sluiten",
+  },
 };
 
 type ExPatch = Pick<
@@ -648,6 +838,50 @@ const EXERCISE_PATCHES: Record<Exclude<Locale, "en">, Record<string, ExPatch>> =
     "family-home-lifestyle": { title: "Tägliche Mehrgenerationen-Station", categoryLabel: "Familie & Jugend", zone: "Ganze Familie (6–85+)", duration: "10 Min. täglich", benefit: "Ein einziges Gerät für jede Generation", description: "In 5 Sekunden anpassbar für Kinder, Eltern, Sportler und Großeltern.", steps: ["Schlittenstift auf die passende Körpergröße einstellen.", "Komfortablen Winkel wählen (8°–12° Kinder/Senioren, 15°–25° Erwachsene).", "10 ruhige Minuten für die Wirbelsäule genießen."] },
     "youth-paired-traction": { title: "Schulranzen- & Bildschirm-Reset", categoryLabel: "Familie & Jugend", zone: "Brustwirbel & Schultern", duration: "6–8 Min.", benefit: "Wirkt runden Schultern durch Ranzen entgegen", description: "Symmetrische Überkopf-Streckung nach Schule und Hausaufgaben.", steps: ["Beide Hände gleichmäßig an den Griffen platzieren.", "Wirbelsäule bei ruhiger Atmung sanft strecken.", "30–45 Sekunden halten, kurz pausieren und wiederholen."] },
     "spinal-alignment-supine": { title: "Symmetrische Körperachsen-Ausrichtung", categoryLabel: "Familie & Jugend", zone: "Haltungssymmetrie", duration: "5–8 Min.", benefit: "Schult das Gefühl für eine gerade Haltung", description: "Das gerade Kiefernholz dient als taktile Referenz gegen gewohntes Zusammensinken.", steps: ["Schultern, Hüften und Fersen gerade ausrichten.", "Neutrale Position 5 Minuten ruhig halten.", "Dieses gerade Gefühl anschließend ins Stehen mitnehmen."] },
+  },
+  pl: {
+    "supine-spinal-elongation": { title: "Pełne Rozciąganie w Leżeniu na Plecach", categoryLabel: "Ulga dla Lędźwi", zone: "Cały Kręgosłup (L1–S1)", duration: "8–12 min", benefit: "Podstawowe odciążenie osiowe i komfort krążków", description: "Podstawowa pozycja na Profilaktorze Jewminowa: leżenie na osi sprężystej sosny karpackiej z lekkim chwytem górnej karetki.", steps: ["Chwyć górne uchwyty z rozluźnionymi barkami.", "Wyprostuj spokojnie nogi wzdłuż osi deski.", "Oddychaj głęboko do dolnych żeber i poruszaj łagodnie stopami."] },
+    "lumbar-single-leg-lift": { title: "Naprzemienne Ślizgi Lędźwiowo-Kulszowe", categoryLabel: "Ulga dla Lędźwi", zone: "L4–L5, L5–S1", duration: "8–10 min", benefit: "Łagodne rozluźnienie lędźwi i mięśnia gruszkowatego", description: "Naprzemienne zginanie kolan rozluźnia tylną taśmę uda przy neutralnej miednicy.", steps: ["Połóż się na plecach, trzymając karetkę.", "Przesuń jedną piętę do zgięcia kolana pod kątem 90°.", "Wytrzymaj 5 oddechów, opuść i zmień stronę."] },
+    "hamstring-pelvic-stretch": { title: "Trakcja Miednicy i Dwugłowych Uda", categoryLabel: "Ulga dla Lędźwi", zone: "Taśma Tylna i Stawy Krzyżowo-Biodrowe", duration: "8 min", benefit: "Wydłuża tył uda bez zaokrąglania pleców", description: "Podpiera kręgosłup na drewnianym panelu podczas łagodnego rozciągania nóg.", steps: ["Przyciągnij delikatnie kolana do klatki piersiowej.", "Unieś wygodnie pięty ku górze bez napięcia.", "Opuszczaj powoli przez 4 sekundy."] },
+    "lumbar-axial-extension": { title: "Rozluźnienie Mięśnia Lędźwiowego na Brzuchu", categoryLabel: "Ulga dla Lędźwi", zone: "Lędźwie i Zginacze Bioder", duration: "6–8 min", benefit: "Rozluźnia przykurczone zginacze po pracy siedzącej", description: "Delikatne mikroruchy na brzuchu aktywują głębokie stabilizatory lędźwi.", steps: ["Połóż się na brzuchu, trzymając wygodnie karetkę.", "Zegnij jedno kolano do 90°.", "Wykonuj mikro-uniesienia na 1 cm bez skręcania miednicy."] },
+    "lumbar-lordosis-roll": { title: "Wsparcie Naturalnej Lordozy Lędźwiowej", categoryLabel: "Ulga dla Lędźwi", zone: "Łuk Lędźwiowy L1–L5", duration: "6–8 min", benefit: "Wspiera komfortowy naturalny łuk lędźwi", description: "Połącz mały kąt nachylenia ze zwiniętym ręcznikiem pod naturalną krzywiznę lędźwi.", steps: ["Podłóż miękki wałek pod odcinek lędźwiowy.", "Oprzyj swobodnie dłonie na uchwytach.", "Oddychaj spokojnie przez 6 minut."] },
+    "lordosis-passive-traction": { title: "Odpoczynek i Wyciszenie po Sesji", categoryLabel: "Ulga dla Lędźwi", zone: "Cały Kręgosłup", duration: "3–5 min", benefit: "Uspokaja układ nerwowy i utrwala ulgę", description: "Zakończ każdą sesję 3–5 minutami spokojnego oddechu przy niskim kącie.", steps: ["Rozluźnij barki i żuchwę.", "Wdychaj przez 4 s i wydychaj przez 6 s.", "Przed wstaniem ostrożnie obróć się na bok."] },
+    "glisson-cervical-neutral": { title: "Odciążenie Szyi z Pętlą Glissona", categoryLabel: "Szyja i Odcinek Piersiowy", zone: "Odcinek Szyjny C1–C7", duration: "5–8 min", benefit: "Łagodzi napięcie szyi od ekranu i barków", description: "Wykorzystuje dołączoną bawełnianą pętlę Glissona pod bardzo łagodnym kątem 8°–12°.", steps: ["Dopasuj wyściełaną pętlę pod brodą i potylicą.", "Zaczep karabińczyk pod kątem 8°–10°.", "Całkowicie rozluźnij szyję bez gwałtownych skrętów."] },
+    "cervical-traction-incline": { title: "Rozluźnienie Międzyłopatkowe i Piersiowe", categoryLabel: "Szyja i Odcinek Piersiowy", zone: "C6–T4 i Barki", duration: "5–7 min", benefit: "Przeciwdziała garbieniu się nad laptopem", description: "Delikatny chwyt górnych uchwytów otwiera klatkę i odciąża przestrzeń między łopatkami.", steps: ["Chwyć równomiernie oba górne uchwyty.", "Pozwól tułowiowi zsunąć się łagodnie o 2 cm.", "Rozszerzaj klatkę piersiową z każdym wdechem."] },
+    "thoracic-opening-stretch": { title: "Otwarcie Klatki Piersiowej i Żeber", categoryLabel: "Szyja i Odcinek Piersiowy", zone: "T1–T12 i Klatka", duration: "5–8 min", benefit: "Poprawia postawę i głębokość oddechu", description: "Sprężysta sosna podpiera środkowe plecy podczas otwarcia ramion w literę Y.", steps: ["Wyśrodkuj środkowy odcinek pleców na desce.", "Rozłóż łagodnie ramiona w kształt litery Y.", "Wykonaj 10 spokojnych głębokich oddechów."] },
+    "latissimus-girdle-traction": { title: "Rozciąganie Najszerszych Grzbietu i Barków", categoryLabel: "Szyja i Odcinek Piersiowy", zone: "Najszerszy Grzbietu i Powięź", duration: "6–8 min", benefit: "Odciąża spięte plecy po siłowni i pływaniu", description: "Delikatne boczne ugięcia żeber z uniesionymi rękami rozluźniają mięsień najszerszy.", steps: ["Chwyć karetkę dłońmi skierowanymi w dół.", "Wykonuj niewielkie boczne skłony żeber.", "Utrzymaj po 15 sekund na każdą stronę."] },
+    "alternating-leg-traction": { title: "Rowerek Core bez Kompresji Lędźwi", categoryLabel: "Sportowy Core", zone: "Głęboki Core i Wielodzielny", duration: "8–10 min", benefit: "Silny core bez nacisku na krążki", description: "Zastępuje brzuszki na podłodze kontrolowaną pracą nóg podczas odciążenia.", steps: ["Unieś kolana do 90°, trzymając karetkę.", "Naprzemiennie prostuj powoli jedną nogę.", "Utrzymuj lędźwie przylegające do sosnowej płyty."] },
+    "incline-glute-bridge": { title: "Pośladkowy Mostek pod Kątem", categoryLabel: "Sportowy Core", zone: "Pośladki, Tył Uda i SI", duration: "8 min", benefit: "Aktywuje pośladki przy odciążonym kręgosłupie", description: "Wzmacnia tylną taśmę bez osiowego obciążenia sztangą.", steps: ["Postaw stopy płasko przy ugiętych kolanach.", "Unieś biodra, naciskając piętami.", "Opuść kręgosłup kręg po kręgu."] },
+    "abdominal-decompression-crunch": { title: "Aktywacja Brzucha Zero Kompresji", categoryLabel: "Sportowy Core", zone: "Brzuch i Stabilizatory", duration: "8 min", benefit: "Wzmacnia core bez sił ścinających", description: "Krótkie kontrolowane spięcia z pełnym podparciem pleców na desce.", steps: ["Oprzyj stopy przy lekko ugiętych kolanach.", "Unieś łopatki o 7 cm nad deskę.", "Opuść spokojnie na wdechu."] },
+    "incline-reverse-crunch": { title: "Przyciąganie Kolan do Klatki (Odciążenie)", categoryLabel: "Sportowy Core", zone: "Połączenie Lędźwiowo-Krzyżowe", duration: "7–10 min", benefit: "Rozluźnia sztywność po ciężkim martwym ciągu", description: "Powolne przyciąganie kolan zwiększa przestrzeń w dolnym odcinku lędźwi.", steps: ["Trzymaj pewnie górną karetkę.", "Przyciągnij oba kolana spokojnie do klatki.", "Zatrzymaj na 2 sekundy i łagodnie wyprostuj."] },
+    "glisson-carriage-suspension": { title: "Łagodna Odwrotna Dekompresja z Mankietami", categoryLabel: "Sportowy Core", zone: "Dolny Odcinek i Biodra", duration: "4–6 min", benefit: "Ukierunkowana ulga dla sportowców", description: "Wariant sportowy z miękkimi mankietami pod umiarkowanym kątem — nigdy 90°.", steps: ["Wsuń pięty w miękkie mankiety.", "Oprzyj się spokojnie wzdłuż deski.", "Utrzymaj umiarkowany kąt i wróć powoli."] },
+    "family-prone-extension": { title: "Nadzorowane Wyprosty Postawy dla Młodzieży", categoryLabel: "Rodzina i Młodzież", zone: "Górne Plecy i Symetria", duration: "5–8 min", benefit: "Buduje symetryczne nawyki postawy", description: "Symetryczne sięganie w leżeniu na brzuchu wzmacnia postawę bez obciążeń stawów.", steps: ["Oprzyj klatkę na małym kącie 10°.", "Wyciągnij symetrycznie oba ramiona w przód.", "Utrzymaj 3 s, oddychaj i powtórz 8 razy."] },
+    "family-ball-decompression": { title: "Zabawa Koordynacyjna z Miękką Piłką", categoryLabel: "Rodzina i Młodzież", zone: "Cała Oś i Koordynacja", duration: "6–8 min", benefit: "Angażujący rodzinny nawyk ruchowy", description: "Miękka piłka z rodzicem zamienia symetryczne ćwiczenia postawy w zabawę.", steps: ["Połóż się na plecach z ugiętymi kolanami.", "Podawaj piłkę symetrycznie nad głową.", "Utrzymuj barki na równym poziomie."] },
+    "family-home-lifestyle": { title: "Codzienna Stacja Kręgosłupa dla Pokoleń", categoryLabel: "Rodzina i Młodzież", zone: "Cała Rodzina (6–85+)", duration: "10 min dziennie", benefit: "Jedno urządzenie dla każdego pokolenia", description: "Regulacja w 5 sekund dla dzieci, rodziców, sportowców i dziadków.", steps: ["Przestaw trzpień karetki do wzrostu.", "Wybierz wygodny kąt (8°–12° dzieci/seniorzy, 15°–25° dorośli).", "Poświęć 10 spokojnych minut dla pleców."] },
+    "youth-paired-traction": { title: "Reset po Plecaku Szkolnym i Ekranach", categoryLabel: "Rodzina i Młodzież", zone: "Odcinek Piersiowy i Barki", duration: "6–8 min", benefit: "Koryguje zaokrąglone barki od plecaka", description: "Symetryczne rozciąganie nad głową po szkole i nauce.", steps: ["Ułóż obie dłonie równo na uchwytach.", "Wydłużaj kręgosłup spokojnym oddechem.", "Utrzymaj 30–45 s, odpocznij i powtórz."] },
+    "spinal-alignment-supine": { title: "Symetryczne Wyrównanie Osi Ciała", categoryLabel: "Rodzina i Młodzież", zone: "Symetria Postawy", duration: "5–8 min", benefit: "Uczy odczucia wyprostowanej sylwetki", description: "Proste drewno sosnowe stanowi dotykowy punkt odniesienia przeciw garbieniu.", steps: ["Wyrównaj barki, biodra i pięty w jednej linii.", "Utrzymaj neutralną pozycję przez 5 minut.", "Przenieś to ustawienie do pozycji stojącej."] },
+  },
+  nl: {
+    "supine-spinal-elongation": { title: "Volledige Ruglig-Verlenging", categoryLabel: "Onderrug Ontlasting", zone: "Gehele Wervelkolom (L1–S1)", duration: "8–12 min", benefit: "Basale axiale ontlasting & tussenwervelcomfort", description: "Basishouding op het Evminov-bord: gecentreerd liggen op het veerkrachtige Karpatisch grenen met losse greep aan de bovenste slede.", steps: ["Pak de bovenste handgrepen met ontspannen schouders.", "Strek de benen rustig langs het midden van het bord.", "Adem diep naar de onderste ribben en beweeg rustig de enkels."] },
+    "lumbar-single-leg-lift": { title: "Enkelzijdige Lumbale & Ischias-Glijbeweging", categoryLabel: "Onderrug Ontlasting", zone: "L4–L5, L5–S1", duration: "8–10 min", benefit: "Zachte ontspanning voor onderrug & piriformis", description: "Afwisselend kniebuigen ontspant gespannen hamstrings met een neutraal bekken.", steps: ["Ga op uw rug liggen en houd de slede vast.", "Schuif één hiel richting bekken tot 90° kniebuiging.", "Houd 5 ademhalingen vast, laat zakken en wissel."] },
+    "hamstring-pelvic-stretch": { title: "Hamstring- & Bekkentractie", categoryLabel: "Onderrug Ontlasting", zone: "Achterste Keten & SI-gewricht", duration: "8 min", benefit: "Verlengt hamstrings zonder bolle onderrug", description: "Ondersteunt de wervelkolom op het hout terwijl strakke achterbeenspieren ontspannen.", steps: ["Breng beide knieën rustig richting borst.", "Strek de hielen comfortabel omhoog.", "Laat in 4 seconden rustig zakken."] },
+    "lumbar-axial-extension": { title: "Psoas- & Heupbuiger-Ontspanning op de Buik", categoryLabel: "Onderrug Ontlasting", zone: "Onderrug & Heupbuigers", duration: "6–8 min", benefit: "Verlicht strakke heupbuigers door lang zitten", description: "Zachte micro-impulsen op de buik activeren diepe rugstabilisatoren.", steps: ["Ga op uw buik liggen en houd de slede vast.", "Buig één knie tot 90°.", "Maak micro-heffingen van 1 cm zonder bekkendraaiing."] },
+    "lumbar-lordosis-roll": { title: "Ondersteuning van Natuurlijke Lumbale Curve", categoryLabel: "Onderrug Ontlasting", zone: "Lumbale Boog L1–L5", duration: "6–8 min", benefit: "Ondersteunt een comfortabele natuurlijke holling", description: "Combineer een milde helling met een klein opgerold handdoekje onder de onderrug.", steps: ["Plaats een zachte rol onder de onderrug.", "Leg de handen losjes op de handgrepen.", "Adem 6 minuten rustig en gelijkmatig."] },
+    "lordosis-passive-traction": { title: "Rust & Herstel na de Sessie", categoryLabel: "Onderrug Ontlasting", zone: "Gehele Wervelkolom", duration: "3–5 min", benefit: "Kalmeert het zenuwstelsel & borgt ontspanning", description: "Sluit elke sessie af met 3–5 minuten ontspannen ademhaling op een lage hoek.", steps: ["Laat spanning in schouders en kaak los.", "Adem 4 s in en 6 s rustig uit.", "Rol voorzichtig op uw zij voordat u opstaat."] },
+    "glisson-cervical-neutral": { title: "Nekontlasting met Glisson-neklus", categoryLabel: "Nek & Bovenrug", zone: "Nek C1–C7", duration: "5–8 min", benefit: "Verlicht tech-neck & bovenrugspanning", description: "Gebruikt de meegeleverde katoenen Glisson-neklus onder een uiterst milde hoek van 8°–12°.", steps: ["Plaats de zachte lus onder kin en achterhoofd.", "Haak de karabiner vast op 8°–10°.", "Ontspan de nek volledig zonder plotselinge draaiing."] },
+    "cervical-traction-incline": { title: "Schouderblad- & Bovenrug-Losmaking", categoryLabel: "Nek & Bovenrug", zone: "C6–T4 & Schouders", duration: "5–7 min", benefit: "Gaat laptop-kromming tegen", description: "Bovenhandse rek opent de borstfascie en verlicht vermoeidheid tussen de schouderbladen.", steps: ["Pak beide bovenste grepen gelijkmatig vast.", "Laat het bovenlichaam zacht 2 cm zakken.", "Verruim de borstkas bij elke inademing."] },
+    "thoracic-opening-stretch": { title: "Borstkas- & Ribbenopening", categoryLabel: "Nek & Bovenrug", zone: "T1–T12 & Borst", duration: "5–8 min", benefit: "Verbetert houding & ademdiepte", description: "Het veerkrachtige hout ondersteunt de middenrug bij een wijde Y-armopening.", steps: ["Plaats de middenrug gecentreerd op het bord.", "Open beide armen zacht in een Y-vorm.", "Houd 10 diepe ademhalingen vast."] },
+    "latissimus-girdle-traction": { title: "Latissimus- & Schoudergordel-Strekking", categoryLabel: "Nek & Bovenrug", zone: "Latissimus & Lumbale Fascie", duration: "6–8 min", benefit: "Ontlast strakke rugspieren na krachttraining/zwemmen", description: "Zachte zijwaartse ribbewegingen met opgeheven armen ontspannen de brede rugspier.", steps: ["Houd de slede vast met handpalmen omlaag.", "Maak kleine zijwaartse buigingen vanuit de ribben.", "Houd elke zijde 15 seconden vast."] },
+    "alternating-leg-traction": { title: "Core-Fietsen zonder Lendencompressie", categoryLabel: "Sportieve Core", zone: "Diepe Core & Multifidus", duration: "8–10 min", benefit: "Sterke core zonder druk op tussenwervelschijven", description: "Vervangt vloer-crunches door gecontroleerd beenstrekken onder lichte tractie.", steps: ["Til knieën naar 90° terwijl u de slede vasthoudt.", "Strek afwisselend langzaam één been uit.", "Houd de onderrug zacht tegen het hout."] },
+    "incline-glute-bridge": { title: "Hellende Bilbrug", categoryLabel: "Sportieve Core", zone: "Billen, Hamstrings & SI", duration: "8 min", benefit: "Activeert bilspieren met ontlaste wervelkolom", description: "Versterkt de achterste keten zonder axiale halterbelasting.", steps: ["Zet voeten plat met gebogen knieën.", "Druk vanuit de hielen de heupen gecontroleerd omhoog.", "Rol wervel voor wervel rustig terug."] },
+    "abdominal-decompression-crunch": { title: "Compressievrije Core-Activatie", categoryLabel: "Sportieve Core", zone: "Buik & Stabilisatoren", duration: "8 min", benefit: "Traint de core zonder schuifkrachten", description: "Korte, gecontroleerde heffingen met continue steun van het veerkrachtige hout.", steps: ["Zet voeten vast met licht gebogen knieën.", "Til schouderbladen slechts 7 cm van het bord.", "Laat rustig zakken op een inademing."] },
+    "incline-reverse-crunch": { title: "Knieën-naar-Borst Decompressie", categoryLabel: "Sportieve Core", zone: "Lumbosacrale Overgang", duration: "7–10 min", benefit: "Verlicht stijfheid na zwaar deadliften", description: "Langzaam optrekken van knieën opent de onderste lendenruimte.", steps: ["Houd de bovenste slede stevig vast.", "Breng beide knieën rustig richting borst.", "Pauzeer 2 seconden en strek zacht uit."] },
+    "glisson-carriage-suspension": { title: "Zachte Omgekeerde Ontlasting met Hoezen", categoryLabel: "Sportieve Core", zone: "Onderrug & Heupen", duration: "4–6 min", benefit: "Gerichte onderrugontlasting voor sporters", description: "Sportieve variant met zachte voethoezen onder matige hoek — nooit 90°.", steps: ["Haak de hielen in de zachte voethoezen.", "Leun gecontroleerd achterover op het bord.", "Blijf op een matige hoek en keer langzaam terug."] },
+    "family-prone-extension": { title: "Begeleide Jeugd-Houdingsstrekking", categoryLabel: "Gezin & Jeugd", zone: "Bovenrug & Symmetrie", duration: "5–8 min", benefit: "Ontwikkelt evenwichtige houdingsgewoonten", description: "Symmetrisch reiken op de buik versterkt de houding zonder schokbelasting.", steps: ["Leg de borst plat bij 10° helling.", "Strek beide armen symmetrisch naar voren.", "Houd 3 s vast, adem rustig en herhaal 8×."] },
+    "family-ball-decompression": { title: "Speelse Coördinatie met Zachte Bal", categoryLabel: "Gezin & Jeugd", zone: "Gehele As & Coördinatie", duration: "6–8 min", benefit: "Leuke beweegroutine voor het hele gezin", description: "Een lichte bal maakt symmetrische houdingstraining leuk voor kinderen.", steps: ["Ga op de rug liggen met gebogen knieën.", "Geef de bal symmetrisch boven het hoofd door.", "Houd de schouders mooi recht."] },
+    "family-home-lifestyle": { title: "Dagelijks Meergeneratie-Rugstation", categoryLabel: "Gezin & Jeugd", zone: "Hele Gezin (6–85+)", duration: "10 min per dag", benefit: "Eén toestel voor elke generatie", description: "In 5 seconden verstelbaar voor kinderen, ouders, sporters en grootouders.", steps: ["Verplaats de borgpin naar de juiste lengte.", "Kies een comfortabele hoek (8°–12° kind/senior, 15°–25° volwassene).", "Geniet 10 minuten van rustige rugzorg."] },
+    "youth-paired-traction": { title: "Reset na Schooltas & Beeldscherm", categoryLabel: "Gezin & Jeugd", zone: "Bovenrug & Schouders", duration: "6–8 min", benefit: "Gaat ronde schouders door schooltassen tegen", description: "Symmetrische bovenhandse strekking na school en huiswerk.", steps: ["Plaats beide handen gelijk op de grepen.", "Verleng de wervelkolom met rustige ademhaling.", "Houd 30–45 s vast, pauzeer en herhaal."] },
+    "spinal-alignment-supine": { title: "Symmetrische Lichaamsas-Uitlijning", categoryLabel: "Gezin & Jeugd", zone: "Houdingssymmetrie", duration: "5–8 min", benefit: "Hertraint het gevoel voor een rechte rug", description: "Het rechte grenenhout biedt directe tactiele feedback tegen ingezakt zitten.", steps: ["Lijn schouders, heupen en hielen recht uit.", "Houd 5 minuten een neutrale houding aan.", "Neem dit rechte gevoel mee bij het opstaan."] },
   },
 };
 

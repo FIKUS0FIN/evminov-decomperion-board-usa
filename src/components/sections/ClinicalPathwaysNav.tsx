@@ -38,6 +38,16 @@ const SECTION_COPY: Record<
     heading: "Nach Ziel, Beschwerde & Setup entdecken",
     badge: "8 Biomechanische Programme",
   },
+  pl: {
+    eyebrow: "ŚCIEŻKI PROFILAKTYKI KRĘGOSŁUPA",
+    heading: "Wybierz Według Celu, Dolegliwości i Montażu",
+    badge: "8 Ścieżek Biomechanicznych",
+  },
+  nl: {
+    eyebrow: "GELEIDE RUGPROGRAMMA'S",
+    heading: "Verken op Doel, Klacht & Opstelling",
+    badge: "8 Biomechanische Trajecten",
+  },
   uk: {
     eyebrow: "НАПРЯМКИ ТА ПРОГРАМИ",
     heading: "Оберіть Вашу Ціль або Потребу",

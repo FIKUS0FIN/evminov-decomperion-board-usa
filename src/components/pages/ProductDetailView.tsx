@@ -199,6 +199,78 @@ const PDP_CRO_EXTRA: Record<
       },
     ],
   },
+  pl: {
+    lmnHelperLink: IS_CANADA
+      ? "Korzystasz z Extended Health w Kanadzie? Utwórz i wydrukuj szablon zaświadczenia →"
+      : "Korzystasz z HSA/FSA lub rozliczasz fakturę? Wygeneruj bezpłatny szablon LMN →",
+    videoHeading: "Oficjalne Filmy z Techniką Ćwiczeń i Montażem",
+    videoSub: "Zweryfikowane instrukcje z oficjalnego kanału @evminoviusa.",
+    demoTitle: "Oficjalna Demonstracja Metody Jewminowa i Pętli Glissona",
+    mountTitle: "Instrukcja Montażu Ściennego (Belki 16 Cali / Ściana Murowana)",
+    compareHeading: "Składana 3-Częściowa vs 2-Częściowa Kompaktowa — Szybkie Porównanie",
+    colFeature: "Parametr",
+    colThreePiece: "Składana 3-Częściowa (230–245 cm)",
+    colTwoPiece: "Kompaktowa 2-Częściowa",
+    activeBadge: "Oglądasz",
+    rows: [
+      {
+        label: "Długość i Segmenty",
+        three: "3 segmenty • pełna długość kliniczna 230–245 cm",
+        two: "2 segmenty • kompaktowa codzienna higiena kręgosłupa",
+      },
+      {
+        label: "Przechowywanie",
+        three: "Po spakowaniu poniżej 120 cm (opcja 2 pokrowce)",
+        two: "Szybkie chowanie w szafie (opcja 1 pokrowiec)",
+      },
+      {
+        label: "Szerokości Panelu",
+        three: "26 cm Standard (≤100 kg) lub 30 cm Wzmocniona (≤150 kg)",
+        two: "26 cm Standard (≤100 kg) lub 30 cm Wzmocniona (≤150 kg)",
+      },
+      {
+        label: "Najlepsza Dla",
+        three: "Osób wysokich, sportowców i pełnego zakresu ślizgu",
+        two: "Mieszkań, biur i szybkiej codziennej rutyny 10 min",
+      },
+    ],
+  },
+  nl: {
+    lmnHelperLink: IS_CANADA
+      ? "Via Extended Health / HSA declareren? Maak gratis een artsenbrief-sjabloon →"
+      : "HSA/FSA gebruiken? Maak & print gratis een LMN-sjabloon voor uw arts →",
+    videoHeading: "Officiële Techniek- & Wandmontagevideo's",
+    videoSub: "Geverifieerde demonstraties van het officiële @evminoviusa-kanaal.",
+    demoTitle: "Officiële Evminov Methode & Glisson-Lus Demonstratie",
+    mountTitle: "Montagegids voor Wandankers (16-Inch Hout / Steen) & Standaard",
+    compareHeading: "3-Delig Volledige Lengte vs. 2-Delig Compact — Snelle Keuzegids",
+    colFeature: "Specificatie",
+    colThreePiece: "3-Delig Opvouwbaar (230–245 cm)",
+    colTwoPiece: "2-Delig Compact",
+    activeBadge: "Bekeken",
+    rows: [
+      {
+        label: "Lengte & Delen",
+        three: "3 segmenten • volledige klinische lengte 230–245 cm",
+        two: "2 segmenten • compact dagelijks houdingsboard",
+      },
+      {
+        label: "Opbergen",
+        three: "Pakmaat onder 120 cm (optie 2-tassenset)",
+        two: "Snel op te bergen in kast (optie 1 draagtas)",
+      },
+      {
+        label: "Breedte-opties",
+        three: "26 cm Standaard (≤100 kg) of 30 cm Breed (≤150 kg)",
+        two: "26 cm Standaard (≤100 kg) of 30 cm Breed (≤150 kg)",
+      },
+      {
+        label: "Ideaal Voor",
+        three: "Sporters, lange personen & volledige schuifslag",
+        two: "Appartementen, thuiswerkplek & snelle dagelijkse sessie",
+      },
+    ],
+  },
   uk: {
     lmnHelperLink: IS_CANADA
       ? "Подаєте на канадську страховку? Сформуйте та роздрукуйте шаблон довідки →"

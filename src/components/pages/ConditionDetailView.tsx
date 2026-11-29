@@ -30,6 +30,8 @@ const CONDITION_GEO_BADGE: Record<Locale, string> = {
   es: "Protocolo Biomecánico Rápido",
   fr: "Protocole Biomécanique Rapide",
   de: "Biomechanisches Kurzprotokoll",
+  pl: "Szybki Protokół Biomechaniczny",
+  nl: "Snel Biomechanisch Protocol",
   uk: "Швидкий біомеханічний протокол",
   ru: "Быстрый биомеханический протокол",
 };

@@ -100,6 +100,7 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
             expect(typeof offer.priceValidUntil).toBe("string");
             expect((offer.priceValidUntil as string).length).toBeGreaterThan(0);
 
+            expect(offer.shippingDetails).toBeDefined();
             const returnPolicy = offer.hasMerchantReturnPolicy as Record<
               string,
               unknown

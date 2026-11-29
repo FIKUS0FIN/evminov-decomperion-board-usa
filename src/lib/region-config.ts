@@ -63,6 +63,7 @@ export const REGION_CONFIG: RegionConfig = IS_CANADA
  * Falls back to ~1.40x rounded to nearest $5 CAD for any custom amounts.
  */
 const USD_TO_CAD_EXACT: Record<number, number> = {
+  65: 90,
   455: 620,
   565: 770,
   480: 635,

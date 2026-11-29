@@ -27,6 +27,7 @@ import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { IS_CANADA } from "@/lib/region-config";
+import { INTL_SHIPPING_COPY } from "@/lib/international-shipping";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { ProductCatalogSection } from "@/components/sections/ProductCatalogSection";
 import { BiomechanicalCalculator } from "@/components/sections/BiomechanicalCalculator";
@@ -138,6 +139,18 @@ const CONDITIONS_HUB_GROUPS: Record<
     profTitle: "Berufsspezifische Dekompressions-Protokolle",
     profSub:
       "Maßgeschneiderte Routinen für Lkw-Fahrer (CDL), Software-Ingenieure, Zahnärzte/Chirurgen sowie Veteranen & Einsatzkräfte.",
+  },
+  pl: {
+    coreTitle: "Kliniczne Programy Kręgosłupa i Postawy",
+    profTitle: "Protokoły dla Zawodów o Wysokim Obciążeniu Kręgosłupa",
+    profSub:
+      "Specjalistyczne rutyny dla kierowców zawodowych, programistów IT, stomatologów i chirurgów pracujących w lupach oraz weteranów i służb ratunkowych.",
+  },
+  nl: {
+    coreTitle: "Klinische Wervelkolom- & Houdingsprogramma's",
+    profTitle: "Beroepsspecifieke Decompressie-Protocollen",
+    profSub:
+      "Gerichte routines voor vrachtwagenchauffeurs, software-engineers, tandartsen/chirurgen onder loepbrillen en veteranen/hulpverleners.",
   },
   uk: {
     coreTitle: "Основні програми для спини та постави",
@@ -268,6 +281,7 @@ export function ShippingHubView({ lang }: { lang: Locale }) {
   const s = getDictionary(lang).sections;
   const hub = HUB_VIEWS_COPY[lang];
   const sc = hub.shippingCards;
+  const intl = INTL_SHIPPING_COPY[lang];
   return (
     <div className="mx-auto max-w-7xl px-4 py-7 sm:py-10 md:py-12">
       <h1 className="break-words font-display text-[1.75rem] font-black leading-[1.15] tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
@@ -275,7 +289,7 @@ export function ShippingHubView({ lang }: { lang: Locale }) {
       </h1>
       <p className="mt-2.5 max-w-3xl text-sm text-slate-600 sm:mt-3 sm:text-base">{s.shippingSubtitle}</p>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl bg-slate-950 p-6 text-white">
           <p className="text-xs font-bold uppercase text-emerald-400">
             {sc.usLabel}
@@ -292,14 +306,23 @@ export function ShippingHubView({ lang }: { lang: Locale }) {
           </p>
           <p className="mt-2 text-xs text-slate-600">{sc.caDesc}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <p className="text-xs font-bold uppercase text-teal-700">
-            {sc.euLabel}
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6">
+          <p className="text-xs font-bold uppercase text-emerald-800">
+            {intl.europeCardTitle}
           </p>
           <p className="mt-1 font-display text-xl font-black text-slate-950">
-            {sc.euTime}
+            {intl.europeCardTime}
           </p>
-          <p className="mt-2 text-xs text-slate-600">{sc.euDesc}</p>
+          <p className="mt-2 text-xs text-slate-700">{intl.europeCardDesc}</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-xs font-bold uppercase text-teal-700">
+            {intl.worldwideCardTitle}
+          </p>
+          <p className="mt-1 font-display text-xl font-black text-slate-950">
+            {intl.worldwideCardTime}
+          </p>
+          <p className="mt-2 text-xs text-slate-600">{intl.worldwideCardDesc}</p>
         </div>
       </div>
 
@@ -367,6 +390,18 @@ const IMAGE_LICENSE_COPY: Record<
     copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Alle Rechte vorbehalten.`,
     body: "Alle Produktfotos, Werkspass-Scans, Aufnahmen aus der Karpaten-Holzwerkstatt und biomechanischen Grafiken sind Eigentum von Evminov Spine Systems. Pflichtangabe zur Quellenangabe: ‚Evminov Spine Systems‘. Praxen und Presse können unten eine Nutzungslizenz anfragen.",
     ctaLabel: "Kommerzielle Bildlizenz für Praxen & Presse anfragen",
+  },
+  pl: {
+    heading: "Licencja na Zdjęcia, Media i Atrybucję",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Wszelkie prawa zastrzeżone.`,
+    body: "Wszystkie zdjęcia produktów, skany paszportów fabrycznych, fotografie z warsztatu drewna karpackiego oraz schematy kliniczne są własnością Evminov Spine Systems. Wymagana atrybucja: 'Evminov Spine Systems'. Kliniki, fizjoterapeuci i redakcje mogą wystąpić o licencję komercyjną poniżej.",
+    ctaLabel: "Poproś o Licencję Mediową dla Klinik i Prasy",
+  },
+  nl: {
+    heading: "Media-, Foto- & Auteursrechtlicentie",
+    copyright: `© 2026 Evminov Spine Systems (${SITE_CONFIG.legalName}). Alle rechten voorbehouden.`,
+    body: "Alle productfoto's, fabriekspaspoortscans, werkplaatsbeelden uit de Karpaten en klinische diagrammen zijn eigendom van Evminov Spine Systems. Verplichte bronvermelding: 'Evminov Spine Systems'. Klinieken, fysiotherapeuten en pers kunnen hieronder een commerciële medialicentie aanvragen.",
+    ctaLabel: "Commerciële Medialicentie Aanvragen voor Klinieken & Pers",
   },
   uk: {
     heading: "Ліцензія на використання фотографій та медіаматеріалів",
@@ -448,6 +483,32 @@ const TRACTION_DATASET_COPY: Record<
     unitLbs: "lb Axialzug",
     csvLabel: "Vollständigen CSV-Datensatz laden (90 Zeilen)",
     jsonLabel: "Strukturierten JSON-Datensatz laden",
+  },
+  pl: {
+    heading: "Otwarty Zbiór Danych Biomechanicznych Trakcji Osiowej (8°–35°)",
+    subtitle:
+      "Tabela referencyjna obliczona wzorem F = W × sin(θ) − 0,08 × W × cos(θ) dla masy ciała 50–150 kg (CC-BY-4.0). Osoby powyżej 100 kg (220 lbs) wymagają wzmocnionego panelu 30 cm.",
+    colAngle: "Kąt nachylenia",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Szer. 30 cm",
+    unitLbs: "lb trakcji osiowej",
+    csvLabel: "Pobierz Pełną Tabelę CSV (90 wierszy)",
+    jsonLabel: "Pobierz Zbiór Danych JSON",
+  },
+  nl: {
+    heading: "Open Biomechanische Dataset voor Axiale Tractie (8°–35°)",
+    subtitle:
+      "Referentietabel berekend met F = W × sin(θ) − 0,08 × W × cos(θ) voor 50–150 kg lichaamsgewicht (CC-BY-4.0). Boven 100 kg (220 lbs) is het versterkte 30 cm Wide-board vereist.",
+    colAngle: "Hellingshoek",
+    w60: "60 kg (132 lb) • 26 cm",
+    w80: "80 kg (176 lb) • 26 cm",
+    w100: "100 kg (220 lb) • 26 cm",
+    w120: "120 kg (265 lb) • Breed 30 cm",
+    unitLbs: "lb axiale tractie",
+    csvLabel: "Volledige CSV-Dataset Downloaden (90 rijen)",
+    jsonLabel: "Gestructureerde JSON-Dataset Downloaden",
   },
   uk: {
     heading: "Відкритий біомеханічний набір даних осьової тракції (8°–35°)",

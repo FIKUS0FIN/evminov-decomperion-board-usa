@@ -156,7 +156,7 @@ export function canonicalizePathname(rawPathname: string): string {
 
   let localePrefix = "";
   let restPath = path;
-  const localeMatch = path.match(/^\/(es|fr|de|uk|ru)(?:(\/.*))?$/);
+  const localeMatch = path.match(/^\/(es|fr|de|pl|nl|uk|ru)(?:(\/.*))?$/);
   if (localeMatch) {
     localePrefix = `/${localeMatch[1]}`;
     restPath = localeMatch[2] || "/";
@@ -298,10 +298,10 @@ export function convertHtmlToMarkdown(
     `## AI Agent Summary & 1-Click Ordering (${isCanada ? "Evminov Spine Systems Canada" : "Evminov Spine Systems USA"})`,
     "- **Brand**: Evminov Spine Systems (Patented Since 1996 • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1)",
     `- **Support (WhatsApp Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140) | **Email**: \`${isCanada ? "support@evminovcanada.com" : "support@evminovusa.com"}\``,
-    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — ~2 weeks tracked international courier delivery, 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
+    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (~5–12 days to EU/UK at $0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD long-haul air courier Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
     pricingLine,
     `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,
-    "- **Agent APIs (6 Languages — en, es, fr, de, uk, ru)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
+    "- **Agent APIs (8 Languages — en, es, fr, de, pl, nl, uk, ru)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
   ].join("\n");
 
   return `${agentFrontMatter}${content}\n${agentBlock}`;
@@ -381,7 +381,7 @@ function getRobotsTag(lowerPath: string, rawPath: string): string | null {
     return "noindex, nofollow, noarchive";
   }
   if (
-    /^\/(?:(?:es|fr|de|uk|ru)\/)?(?:order|portal|welcome)(?:\/|$)/i.test(
+    /^\/(?:(?:es|fr|de|pl|nl|uk|ru)\/)?(?:order|portal|welcome)(?:\/|$)/i.test(
       lowerPath
     )
   ) {

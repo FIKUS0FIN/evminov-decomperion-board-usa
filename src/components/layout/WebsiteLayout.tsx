@@ -79,6 +79,30 @@ const CANADA_HOME_META: Record<
       "alternative inversionsbank kanada",
     ],
   },
+  pl: {
+    siteTitle: "Evminov Spine Systems Kanada | Ławka Dekompresyjna Kręgosłupa (CAD)",
+    siteDescription:
+      "Oryginalne ławki (Profilaktor) Jewminowa z karpackiej sosny z dostawą w całej Kanadzie (ceny w CAD) oraz do Polski i UE. Bezpieczna alternatywa 8°–35° dla stołu inwersyjnego.",
+    keywords: [
+      "profilaktor jewminowa kanada",
+      "ławka jewminowa do kręgosłupa",
+      "dyskopatia l4 l5 ćwiczenia w domu",
+      "rwa kulszowa staw krzyżowo biodrowy",
+      "alternatywa stołu inwersyjnego",
+    ],
+  },
+  nl: {
+    siteTitle: "Evminov Spine Systems Canada | Hellingboard voor Wervelkolomdecompressie (CAD)",
+    siteDescription:
+      "Authentieke handgemaakte Evminov-boards uit Karpatisch grenen met levering in heel Canada (CAD) en Nederland/EU. Veilig 8°–35° alternatief voor een inversietafel bij hernia en ischias.",
+    keywords: [
+      "evminov board canada",
+      "hernia l4 l5 oefeningen thuis",
+      "si gewricht vs ischias",
+      "wervelkolom decompressie board",
+      "alternatief inversietafel",
+    ],
+  },
   uk: {
     siteTitle: "Evminov Spine Systems Канада | Оригінальний Профілактор Євмінова (CAD)",
     siteDescription:

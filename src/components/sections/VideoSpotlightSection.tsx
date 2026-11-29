@@ -205,6 +205,90 @@ const VIDEO_SPOTLIGHT_COPY: Record<Locale, VideoSpotlightCopy> = {
     ctaConfigure: "Modelle & Preise ansehen",
     ctaWhatsApp: "Per WhatsApp fragen",
   },
+  pl: {
+    eyebrow: "Oficjalne Prezentacje Wideo • @evminoviusa",
+    heading: "Zobacz Ławkę Jewminowa w Akcji",
+    headingHighlight: "w 4 Minuty",
+    subtitle:
+      "Obejrzyj prawdziwe odciążenie kręgosłupa głową w górę, ćwiczenia o mikro-amplitudzie oraz montaż ścienny lub na stojaku prosto z naszego oficjalnego kanału YouTube.",
+    channelCta: "YouTube @evminoviusa",
+    video1Badge: "01 • Oficjalne Demo Metody",
+    video1Title: "Metoda Jewminowa: Prawdziwa Dekompresja i Ćwiczenia",
+    video1Subtitle:
+      "Łagodne odciążenie głową w górę, ruchy lędźwiowe i pętla szyjna Glissona.",
+    video2Badge: "02 • Montaż w Domu",
+    video2Title: "Instrukcja Montażu na Ścianie, Stojaku i Składania",
+    video2Subtitle:
+      "Mocowanie ścienne, stojak 4-częściowy i kompaktowe przechowywanie.",
+    chaptersHeading: "Co Zobaczysz w Oficjalnej Prezentacji",
+    chapters: [
+      {
+        time: "0:00",
+        label: "Łagodne Odciążenie Głową w Górę",
+        detail: "Kontrolowany kąt 8°–20° bez zwisania głową w dół.",
+      },
+      {
+        time: "1:45",
+        label: "Głębokie Mięśnie Stabilizujące",
+        detail: "Niskonapięciowe mikro-ruchy wspierające nawodnienie dysków.",
+      },
+      {
+        time: "3:10",
+        label: "Pętla Glissona i Łatwe Składanie",
+        detail: "Trakcja szyjna + kompaktowe modele składane 2- i 3-częściowe.",
+      },
+    ],
+    cardTitle: "Gotowy Wybrać Swój Model?",
+    cardPoints: [
+      "100% głową w górę i spokojnie — bezpieczne 15 min dziennie w domu",
+      "Kompaktowe modele 3-częściowe (230–245 cm) i 2-częściowe",
+      "1 Rok Gwarancji • Polska/UE Direct w 5–12 dni ($0 dopłaty)",
+    ],
+    ctaConfigure: "Porównaj Modele i Ceny",
+    ctaWhatsApp: "Zapytaj na WhatsApp",
+  },
+  nl: {
+    eyebrow: "Officiële Videodemonstraties • @evminoviusa",
+    heading: "Zie het Evminov Board in Actie",
+    headingHighlight: "in 4 Minuten",
+    subtitle:
+      "Bekijk echte rugdecompressie met het hoofd omhoog, micro-amplitude-oefeningen en montage op de muur of standaard rechtstreeks via ons officiële YouTube-kanaal.",
+    channelCta: "YouTube @evminoviusa",
+    video1Badge: "01 • Officiële Methode Demo",
+    video1Title: "Evminov Methode: Echte Decompressie & Oefeningen",
+    video1Subtitle:
+      "Zachte ontlasting met hoofd omhoog, lumbale bewegingen & Glisson-neklus.",
+    video2Badge: "02 • Montage & Opstelling Thuis",
+    video2Title: "Montagegids voor Muur, Standaard & Opvouwen",
+    video2Subtitle:
+      "Wandmontage, vrijstaande 4-delige standaard & ruimtebesparend opbergen.",
+    chaptersHeading: "Wat u Ziet in de Officiële Demo",
+    chapters: [
+      {
+        time: "0:00",
+        label: "Zachte Ontlasting met Hoofd Omhoog",
+        detail: "Gecontroleerde 8°–20° helling zonder ondersteboven te hangen.",
+      },
+      {
+        time: "1:45",
+        label: "Diepe Stabilisatoren",
+        detail: "Kleine microbewegingen om samengedrukte schijven te verzorgen.",
+      },
+      {
+        time: "3:10",
+        label: "Glisson-Lus & Compact Opvouwen",
+        detail: "Cervicale tractiebevestiging + compacte 2- en 3-delige modellen.",
+      },
+    ],
+    cardTitle: "Klaar om Uw Exacte Board te Kiezen?",
+    cardPoints: [
+      "100% hoofd omhoog & rustig — veilig 15 min/dag thuis",
+      "Compacte 3-delige (230–245 cm) & 2-delige opvouwbare modellen",
+      "1 Jaar Fabrieksgarantie • NL/BE/EU Direct in 5–12 werkdagen ($0 toeslag)",
+    ],
+    ctaConfigure: "Modellen & Prijzen Vergelijken",
+    ctaWhatsApp: "Vraag via WhatsApp",
+  },
   uk: {
     eyebrow: "Офіційні відеодемонстрації • @evminoviusa",
     heading: "Подивіться Профілактор Євмінова в дії",

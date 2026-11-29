@@ -32,9 +32,13 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
     const expectedVideoUrls = [
       "https://evminovusa.com/",
       "https://evminovusa.com/fr/",
+      "https://evminovusa.com/pl/",
+      "https://evminovusa.com/nl/",
       "https://evminovusa.com/centers/",
       "https://evminovusa.com/products/2-piece-folding-board/",
       "https://evminovusa.com/de/products/3-piece-travel-board/",
+      "https://evminovusa.com/pl/products/3-piece-travel-board/",
+      "https://evminovusa.com/nl/products/2-piece-folding-board/",
     ];
     for (const targetUrl of expectedVideoUrls) {
       const entry = entries.find((e) => e.url === targetUrl);

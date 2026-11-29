@@ -38,6 +38,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Vergleichen Sie das schräge Evminov Wirbelsäulen-Board (8°–35° Kopf oben) mit 90°-Inversionsbänken: kein Blutandrang im Kopf, kein Knöcheldruck, aktive Rumpfstabilisierung.",
     },
+    pl: {
+      title: "Alternatywa dla Stołu Inwersyjnego: Deska Evminova vs. Wiszenie",
+      description:
+        "Porównaj skośną Deską Evminova (8°–35° głową w górę) ze stołami inwersyjnymi 90°: bez skoku ciśnienia w głowie, bez ucisku kostek i z aktywnym wsparciem core.",
+    },
+    nl: {
+      title: "Alternatief voor Inversietafel: Evminov Board vs. Ondersteboven",
+      description:
+        "Vergelijk het schuine Evminov Board (8°–35° hoofd omhoog) met 90°-inversietafels: geen bloeddruk naar het hoofd, geen enkelklemmen en actieve rompstabiliteit.",
+    },
   },
   "evminov-vs-teeter": {
     en: {
@@ -69,6 +79,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Alternative zur Teeter Inversionsbank: Evminov Board im Vergleich",
       description:
         "Direkter Vergleich zwischen Evminov Karpaten-Kiefer-Boards und Teeter Inversionsbänken: nur 6 cm Wandprofil, sanfte 8°–35°-Winkel, HSA/FSA-Beleg und 60 Tage Heimtest.",
+    },
+    pl: {
+      title: "Alternatywa dla Stołu Teeter: Recenzja i Porównanie Deski Evminova",
+      description:
+        "Bezpośrednie porównanie deski Evminova z sosny karpackiej ze stołami Teeter: profil 6 cm przy ścianie, łagodne kąty 8°–35°, faktura HSA/FSA i 60 dni testu w domu.",
+    },
+    nl: {
+      title: "Teeter Inversietafel Alternatief: Evminov Board Vergelijking",
+      description:
+        "Directe vergelijking tussen het Karpaten-grenen Evminov Board en Teeter-inversietafels: slechts 6 cm wandprofiel, milde hoeken (8°–35°), HSA/FSA-bon en 60 dagen thuisproef.",
     },
   },
   "evminov-vs-back-stretcher": {
@@ -102,6 +122,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Warum passive Rückenstrecker und Faszienrollen nur punktuell drücken, während das schräge Evminov Board echte axiale Wirbelsäulenentlastung und Rumpfkraft bietet.",
     },
+    pl: {
+      title: "Deska Evminova vs. Plastikowe Mostki do Pleców i Walki Piankowe",
+      description:
+        "Dlaczego pasywne plastikowe łuki i rollery uciskają tylko jeden punkt, podczas gdy skośna Deska Evminova zapewnia osiowe odciążenie kręgosłupa i wzmacnia mięśnie głębokie.",
+    },
+    nl: {
+      title: "Evminov Board vs. Plastic Rugstrekkers & Foam Rollers",
+      description:
+        "Waarom passieve plastic rugbogen en foam rollers slechts op één punt drukken, terwijl het schuine Evminov Board echte axiale wervelkolomontlasting en rompkracht biedt.",
+    },
   },
   "evminov-vs-decompression-clinic": {
     en: {
@@ -133,6 +163,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Heim-Dekompressionsboard vs. Klinik-Traktion: Kosten & Nutzen",
       description:
         `Vergleichen Sie $3,500+/Jahr für Klinik-Traktionssitzungen mit einer einmaligen Investition ab ${IS_CANADA ? "$620 CAD" : "$455"} in das Evminov Board samt 1-Jahres-Garantie und 10-Minuten-Heimroutine.`,
+    },
+    pl: {
+      title: "Domowa Deska Dekompresyjna vs. Koszty Trakcji w Klinice (ROI)",
+      description:
+        `Porównaj ponad $3,500 rocznie za zabiegi w klinice z jednorazowym zakupem Deski Evminova od ${IS_CANADA ? "$620 CAD" : "$455"} z roczną gwarancją i 10-minutową rutyną w domu.`,
+    },
+    nl: {
+      title: "Thuis-Decompressiebord vs. Kliniekkosten & Rendement (ROI)",
+      description:
+        `Vergelijk $3.500+/jaar aan klinieksessies voor tractie met een eenmalige investering vanaf ${IS_CANADA ? "$620 CAD" : "$455"} in het Evminov Board met 1 jaar garantie en 10-minuten thuisroutine.`,
     },
   },
   "evminov-vs-back-surgery": {
@@ -166,6 +206,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Entdecken Sie sanfte Schrägentlastung und tägliche Tiefenmuskel-Kräftigung als konservative Wellness-Routine begleitend zur ärztlichen Beratung vor invasiven Schritten.",
     },
+    pl: {
+      title: "Zachowawcza Pielęgnacja Kręgosłupa w Domu vs. Inwazyjna Operacja",
+      description:
+        "Poznaj łagodne skośne odciążenie pod niskim kątem i codzienne wzmacnianie mięśni głębokich jako bezpieczną rutynę wellness w porozumieniu z lekarzem przed decyzją o zabiegu.",
+    },
+    nl: {
+      title: "Conservatieve Thuiszorg voor de Rug vs. Invasieve Rugoperatie",
+      description:
+        "Ontdek milde schuine ontlasting onder lage hoek en dagelijkse diepe spierversterking als conservatieve wellnessroutine naast medisch advies vóór invasieve opties.",
+    },
   },
   "evminov-vs-chirp-contour-posture-pump": {
     en: {
@@ -197,6 +247,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Evminov vs. Chirp Contour & Posture Pump (Vergleich 2026)",
       description:
         "Vergleichen Sie kopf-oben Wirbelsäulen-Dekompression: schräges Evminov Holzboard vs. motorisiertes Chirp Contour, Posture Pump Luftkissen und Traktionsgurte.",
+    },
+    pl: {
+      title: "Evminov vs. Chirp Contour i Posture Pump (Porównanie 2026)",
+      description:
+        "Porównaj domową dekompresję kręgosłupa bez inwersji: skośna drewniana Deska Evminova kontra zmotoryzowane łóżko Chirp Contour, poduszki powietrzne Posture Pump i pasy trakcyjne.",
+    },
+    nl: {
+      title: "Evminov vs. Chirp Contour & Posture Pump (Vergelijking 2026)",
+      description:
+        "Vergelijk thuis-decompressie zonder inversie: het schuine houten Evminov Board vs. het gemotoriseerde Chirp Contour-bed, Posture Pump-luchtkussens en tractieriemen.",
     },
   },
   "evminov-vs-nubax-saunders-traction": {
@@ -230,6 +290,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Vergleich nicht-invertierter Dekompression: schräges Evminov Holzboard vs. kniender Nubax Trio vs. pneumatische Saunders & ComforTrac Traktion.",
     },
+    pl: {
+      title: "Evminov vs. Nubax Trio, Saunders i ComforTrac (Porównanie 2026)",
+      description:
+        "Porównaj domową dekompresję bez odwracania głową w dół: drewniana Deska Evminova kontra klęcząca rama Nubax oraz pneumatyczna trakcja lędźwiowa Saunders i ComforTrac.",
+    },
+    nl: {
+      title: "Evminov vs. Nubax Trio, Saunders & ComforTrac Tractie (2026)",
+      description:
+        "Vergelijk niet-geïnverteerde thuisdecompressie: schuin houten Evminov Board vs. knielend Nubax-frame vs. pneumatische Saunders & ComforTrac lumbale tractie.",
+    },
   },
   "evminov-vs-pull-up-bar-dead-hang-and-mckenzie": {
     en: {
@@ -261,6 +331,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Evminov Board vs. Aushängen an Klimmzugstange & McKenzie-Methode",
       description:
         "Vergleichen Sie gestützte 8°–35°-Schrägentlastung am Evminov Board mit Dead Hangs an der Klimmzugstange und McKenzie-Übungen.",
+    },
+    pl: {
+      title: "Deska Evminova vs. Zwis na Drążku (Dead Hang) i Metoda McKenziego",
+      description:
+        "Porównaj podparte odciążenie skośne 8°–35° na Desce Evminova ze zwisem na drążku do podciągania (zmęczenie chwytu, odruch obronny mięśni) i wyprostami McKenziego.",
+    },
+    nl: {
+      title: "Evminov Board vs. Hangen aan Optrekstang & McKenzie-Methode",
+      description:
+        "Vergelijk ondersteunde 8°–35° schuine ontlasting op het Evminov Board met dead hangs aan een optrekstang (gripvermoeidheid, spierspasme) en McKenzie-extensies.",
     },
   },
   "evminov-vs-over-the-door-neck-traction-and-inflatable-collars": {
@@ -294,6 +374,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Vergleichen Sie liegende 8°–12°-HWS-Entlastung mit kostenloser Glisson-Schlaufe gegen Tür-Zugsysteme und aufblasbare Nackenstrecker.",
     },
+    pl: {
+      title: "Evminov + Pętla Glissona vs. Wyciągi Drzwiowe Szyi i Kołnierze",
+      description:
+        "Porównaj leżące odciążenie szyi pod kątem 8°–12° z bezpłatną Pętlą Glissona ze stojącymi wyciągami drzwiowymi z obciążnikiem wodnym oraz nadmuchiwanymi kołnierzami.",
+    },
+    nl: {
+      title: "Evminov + Glisson-Lus vs. Deurtractie voor Nek & Luchtkraag",
+      description:
+        "Vergelijk liggende 8°–12° nektractie met de gratis Evminov Glisson-lus tegen zittende deurtractie met waterzakken en opblaasbare nekstretchers.",
+    },
   },
   "evminov-vs-reverse-hyper-machine": {
     en: {
@@ -325,6 +415,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Evminov Board vs. Reverse Hyperextension Maschine (2026)",
       description:
         "Vergleich 2026: Flaches 6-cm-Evminov Holzboard vs. 100-kg Reverse Hyper Maschine — Ganzwirbelsäulen-Entlastung, Startwinkel ab 8° & Platzersparnis.",
+    },
+    pl: {
+      title: "Deska Evminova vs. Maszyna Reverse Hyperextension (2026)",
+      description:
+        "Porównaj składaną do 6 cm sosnową Deską Evminova z masywną ławką Reverse Hyper ponad 100 kg: dekompresja od szyi po kość krzyżową, łagodny start i oszczędność miejsca.",
+    },
+    nl: {
+      title: "Evminov-bord vs. Reverse Hyperextension Toestel (2026)",
+      description:
+        "Vergelijk het 6 cm inklapbare Karpaten-grenen Evminov Board met logge 100+ kg Reverse Hyper-banken: nek-tot-heiligbeen ontlasting, mild comfort en ruimtebesparing.",
     },
   },
   "evminov-vs-y-strap-ring-dinger-and-lumbar-belts": {
@@ -358,6 +458,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Vergleich 2026: Sanfte 8°–12° Glisson-Nackentraktion & Schrägbrett vs. ruckartige 'Y-Strap'/'Ring Dinger'-Züge und drückende Luftgurte.",
     },
+    pl: {
+      title: "Evminov vs. „Y-Strap”, „Ring Dinger” i Pasy Dekompresyjne (2026)",
+      description:
+        "Porównaj spokojne odciążenie szyi 8°–12° z Pętlą Glissona i skośną deską z gwałtownymi szarpnięciami „Y-Strap” / „Ring Dinger” oraz pompowanymi pasami lędźwiowymi.",
+    },
+    nl: {
+      title: "Evminov vs. 'Y-Strap', 'Ring Dinger' & Lucht-Decompressiegordels (2026)",
+      description:
+        "Vergelijk rustige 8°–12° Glisson-lus nektractie en schuine rugontlasting met plotselinge 'Y-Strap'/'Ring Dinger'-rukken en tijdelijke opblaasbare heupgordels.",
+    },
   },
   "evminov-vs-wall-pilates-reformer-and-back-wheels": {
     en: {
@@ -389,6 +499,16 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Evminov vs. Wall Pilates, Reformer & Rücken-Wheels (2026)",
       description:
         "Vergleich 2026: Echte axiale 8°–35°-Streckung auf dem Evminov Board vs. Wall Pilates am Boden, 2.500-$+-Reformer und harte Rücken-Wheels.",
+    },
+    pl: {
+      title: "Evminov vs. Wall Pilates, Reformery i Koła do Pleców (2026)",
+      description:
+        "Porównaj prawdziwe grawitacyjne wydłużenie kręgosłupa 8°–35° i trening core z ćwiczeniami Wall Pilates na podłodze, reformerami za $2,500+ i twardymi kołami do pleców.",
+    },
+    nl: {
+      title: "Evminov vs. Wall Pilates, Reformers & Rugwielen (2026)",
+      description:
+        "Vergelijk echte 8°–35° zwaartekracht-ondersteunde wervelkolomverlenging en core-training met Wall Pilates op de vloer, Reformers van $2.500+ en plastic rugwielen.",
     },
   },
 };
@@ -425,6 +545,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Sanfte 10°–18°-Schrägentlastung für Bandscheibenvorfall und Vorwölbung bei L4–L5 und L5–S1 auf federnder Karpaten-Kiefer — ganz ohne Kopfüber-Inversion.",
     },
+    pl: {
+      title: "Przepuklina i Wypuklina Krążka L4–L5 i L5–S1: Odciążenie w Domu",
+      description:
+        "Bezpieczna rutyna odciążająca pod kątem 10°–18° przy przepuklinie i wypuklinie dysków lędźwiowych (L4–L5, L5–S1) na sprężystej sośnie karpackiej — bez zwisu głową w dół.",
+    },
+    nl: {
+      title: "Hernia & Bulging Disc (L4–L5 & L5–S1): Thuisontlasting",
+      description:
+        "Veilige 10°–18° schuine ontlastingsroutine voor lumbale hernia en tussenwervelschijf-uitstulping (L4–L5 & L5–S1) op verend Karpaten-grenen — zonder inversie.",
+    },
   },
   "sciatica-relief": {
     en: {
@@ -456,6 +586,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Ischias & Eingeklemmter Nerv: Sanfte Entlastung Zuhause",
       description:
         "Lösen Sie Ischias- und Nervenreizungen im unteren Rücken zu Hause durch ruhige 10°–18°-Schrägentlastung, sanfte Beingleitübungen und Rumpfstabilisierung.",
+    },
+    pl: {
+      title: "Rwa Kulszowa i Ucisk Nerwu w Domu — Trakcja pod Niskim Kątem",
+      description:
+        "Łagodź napięcie nerwu kulszowego i ucisk w dole pleców spokojnym odciążeniem skośnym 10°–18°, ślizgami nóg i delikatną stabilizacją głęboką w domu.",
+    },
+    nl: {
+      title: "Ischias & Beknelde Zenuw Verlichten Thuis — Lage-Hoek Tractie",
+      description:
+        "Verlicht druk op de heupzenuw en onderrugspanning thuis met rustige 10°–18° schuine ontlasting, been-glijoefeningen en milde rompstabilisatie.",
     },
   },
   "degenerative-disc-disease": {
@@ -489,6 +629,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Unterstützen Sie Bandscheibendurchsaftung und Beweglichkeit bei Osteochondrose mit 10 Minuten flacher 8°–15°-Entlastung auf Karpaten-Kiefer oder Erle.",
     },
+    pl: {
+      title: "Dyskopatia Zwyrodnieniowa i Nawodnienie Krążków w Domu",
+      description:
+        "Wspieraj codzienny komfort odżywiania krążków międzykręgowych i łagodną ruchomość kręgosłupa podczas 10-minutowego odciążenia na sośnie karpackiej lub olchy.",
+    },
+    nl: {
+      title: "Degeneratieve Discopathie & Dagelijkse Tussenwervel-Hydratatie",
+      description:
+        "Ondersteun dagelijks comfort voor slijtage van tussenwervelschijven en soepele mobiliteit met 10 minuten lage-hoek ontlasting op Karpaten-grenen of elzenhout.",
+    },
   },
   "lower-back-pain": {
     en: {
@@ -520,6 +670,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Tägliche Lendenwirbel-Entlastung zu Hause — Evminov Board",
       description:
         "10-minütige tägliche Dekompressionsroutine auf dem patentierten Evminov Board: löst Steifheit vom Sitzen, Ermüdung vom Stehen und Lendenverspannungen.",
+    },
+    pl: {
+      title: "Codzienne Odciążenie Dolnego Odcinka Pleców w Domu — Evminov",
+      description:
+        "10-minutowa codzienna rutyna dekompresji lędźwi na opatentowanej Desce Evminova: łagodzi sztywność po siedzeniu, zmęczenie staniem i napięcie lędźwiowe.",
+    },
+    nl: {
+      title: "Dagelijkse Onderrug-Ontlasting Thuis — Evminov Board",
+      description:
+        "10-minuten dagelijkse decompressieroutine op het gepatenteerde Evminov Board: vermindert stijfheid door zitten, vermoeidheid door staan en onderrugspanning.",
     },
   },
   "scoliosis-posture": {
@@ -553,6 +713,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Die Methode „Zahnbürste für die Wirbelsäule“ gegen Schulrucksack-Rundrücken, für symmetrische Ausrichtung und gesunde Familien-Haltung auf einem Board.",
     },
+    pl: {
+      title: "Stacja Symetrii Postawy dla Dzieci i Rodziny (Wiek 4–85+ lat)",
+      description:
+        "Metoda „Szczoteczki do kręgosłupa” przeciw garbieniu się od plecaka, wspierająca symetryczne ustawienie i zdrowe nawyki postawy całej rodziny na jednej desce.",
+    },
+    nl: {
+      title: "Houding & Symmetriestation voor Kinderen & Gezin (4–85+ Jaar)",
+      description:
+        "De 'Tandenborstel voor de wervelkolom'-methode tegen schoolrugzak-bolling, voor symmetrische uitlijning en gezonde houdingsgewoonten op één verstelbaar bord.",
+    },
   },
   "cervical-neck-traction": {
     en: {
@@ -584,6 +754,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "HWS-Syndrom, Nackentraktion & Handynacken (Glisson-Schlinge)",
       description:
         "Sanfte 8°–12°-HWS-Entlastung mit der gepolsterten Glisson-Schlinge — GRATIS bei jedem Evminov Board enthalten, ideal bei HWS-Spannungen.",
+    },
+    pl: {
+      title: "Trakcja Szyjna i Ulga dla Szyi od Ekranów (Pętla Glissona)",
+      description:
+        "Łagodne odciążenie odcinka szyjnego pod kątem 8°–12° za pomocą miękkiej Pętli Glissona dodawanej GRATIS do każdej Deski Evminova — idealne przy napięciu karku.",
+    },
+    nl: {
+      title: "Cervicale Nektractie & Tech-Neck Verlichting (Glisson-Lus)",
+      description:
+        "Milde 8°–12° nek-ontlasting met de gevoerde Glisson-lus die GRATIS bij elk Evminov Board wordt geleverd — verzacht schermnek en spanning in de nek.",
     },
   },
   "athlete-spine-recovery": {
@@ -617,6 +797,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Entlasten Sie axiale Langhantel-Kompression in 15 Minuten auf dem 330-lb Wide Evminov Board — tiefere Lendenentspannung als Aushängen an der Klimmzugstange.",
     },
+    pl: {
+      title: "Regeneracja Kręgosłupa Sportowca po Martwym Ciągu i Przysiadach",
+      description:
+        "Rozładuj osiową kompresję po sztandze w 15 minut na wzmocnionej szerokiej Desce Evminova (do 150 kg / 330 lbs) — głębszy relaks lędźwi niż zwis na drążku.",
+    },
+    nl: {
+      title: "Herstel van de Wervelkolom voor Sporters na Deadlifts & Squats",
+      description:
+        "Verlicht axiale compressie door halters in 15 minuten op het 330 lb Wide Evminov Board — diepere onderrug-ontspanning dan hangen aan een optrekstang.",
+    },
   },
   "desk-worker-posture": {
     en: {
@@ -648,6 +838,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Rücken-Reset für Büroarbeit & Stehberufe (10-Minuten-Routine)",
       description:
         "Gleichen Sie 8+ Stunden Sitzen, verkürzte Hüftbeuger und Laptop-Haltung in 10 Minuten abends aus — auf einem flachen 6-cm-Kiefernholzboard.",
+    },
+    pl: {
+      title: "Reset Kręgosłupa dla Pracowników Biurowych i Stojących (10 Min)",
+      description:
+        "Zniweluj ponad 8 godzin siedzenia, napięte zginacze bioder i garbienie się przy laptopie w 10 wieczornych minut na składanej do 6 cm sosnowej desce.",
+    },
+    nl: {
+      title: "Rug-Reset voor Kantoorwerk & Staand Werk (10-Minuten Routine)",
+      description:
+        "Herstel 8+ uur zitten, strakke heupbuigers en laptop-houding in 10 minuten 's avonds op een compact 6 cm inklapbaar grenen bord.",
     },
   },
   "cdl-truck-drivers-spine-decompression": {
@@ -681,6 +881,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Lösen Sie 11 Stunden Fahrbahnvibration und L4–S1 Sitzdruck: Das 3-teilige Evminov Board misst unter 120 cm im 2-Taschen-Set für Tour oder Zuhause.",
     },
+    pl: {
+      title: "Odciążenie Kręgosłupa dla Kierowców Ciężarówek (CDL) | Evminov",
+      description:
+        "Odwróć 11 godzin drgań w kabinie i siedzącego nacisku na L4–S1. 3-częściowa Deska Evminova mieści się poniżej 120 cm w dwóch pokrowcach — do domu i w trasę.",
+    },
+    nl: {
+      title: "Wervelkolom-Ontlasting voor Vrachtwagenchauffeurs (CDL) | Evminov",
+      description:
+        "Keer 11 uur cabine-trillingen en zittende L4–S1 druk om. Het 3-delige Evminov Board past onder 120 cm in twee draagtassen voor onderweg of thuis.",
+    },
   },
   "software-engineers-it-neck-back-protocol": {
     en: {
@@ -712,6 +922,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Nacken- & Rücken-Reset für Software-Ingenieure & IT",
       description:
         "Gleichen Sie 9+ Stunden Bildschirmarbeit in 8 Minuten mit Glisson-Schlaufe und dem bohrungsfreien 4-teiligen Leiterständer aus.",
+    },
+    pl: {
+      title: "Protokół Karku, Postawy i Pleców dla Programistów i IT (8 Min)",
+      description:
+        "Zredukuj ponad 9 godzin pracy przy wielu monitorach w 8 minut między spotkaniami dzięki dołączonej Pętli Glissona i bezinwazyjnemu 4-częściowemu stojakowi.",
+    },
+    nl: {
+      title: "Nek-, Houding- & Rugprotocol voor Software Engineers & IT",
+      description:
+        "Herstel 9+ uur werk achter meerdere schermen in 8 minuten tussen meetings met de inbegrepen Glisson-lus en boorvrije 4-delige standaard.",
     },
   },
   "dentists-surgeons-loupe-neck-posture": {
@@ -745,6 +965,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Gleichen Sie stundenlange Lupenbrillen-Beugung mit 10 Minuten abends auf ebenem Karpatenholz und sanfter 8°–14° Glisson-Entlastung aus.",
     },
+    pl: {
+      title: "Ulga dla Szyi i Górnych Pleców Stomatologów i Chirurgów (Lupy)",
+      description:
+        "Chroń kręgosłup przed zgięciem 30°–45° w lupach zabiegowych i rotacją przy fotelu dzięki wieczornemu odciążeniu szyi i klatki piersiowej pod kątem 8°–14°.",
+    },
+    nl: {
+      title: "Nek- & Bovenrugverlichting voor Tandartsen & Chirurgen (Loepen)",
+      description:
+        "Compenseer langdurige 30°–45° buiging onder loepbrillen en stoelrotatie met gekalibreerde 8°–14° Glisson nek- en bovenrugontlasting.",
+    },
   },
   "veterans-first-responders-tactical-spine": {
     en: {
@@ -776,6 +1006,16 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Rücken-Regeneration für Veteranen, Feuerwehr & Polizei (150 kg)",
       description:
         "Verstärktes 30 cm Wide Evminov Board (bis 150 kg) für Einsatzkräfte & Veteranen nach schwerer Schutzausrüstung — komplett ohne Fußklemmen.",
+    },
+    pl: {
+      title: "Regeneracja Kręgosłupa dla Weteranów, Strażaków i Służb (150 kg)",
+      description:
+        "Wzmocniona szeroka Deska Evminova 30 cm (do 150 kg / 330 lbs) dla służb mundurowych, strażaków i weteranów po ciężkim oporządzeniu — bez ucisku kostek.",
+    },
+    nl: {
+      title: "Rug-Herstel voor Veteranen, Brandweer & Hulpdiensten (150 kg)",
+      description:
+        "Versterkt Wide 30 cm Evminov Board (150 kg / 330 lbs) voor tactische eenheden, politie, brandweer en veteranen na zware uitrusting — zonder enkelklemmen.",
     },
   },
 };
@@ -812,6 +1052,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Warum 90°-Kopfüberhängen Kopf- und Augendruck erhöht, Knöchel belastet und kein Rumpftraining bietet — und wie 8°–35°-Entlastung sicher funktioniert.",
     },
+    pl: {
+      title: "Zagrożenia Stołów Inwersyjnych i Bezpieczne Alternatywy Skośne",
+      description:
+        "Dlaczego wiszenie głową w dół pod kątem 90° podnosi ciśnienie w głowie i oczach, obciąża kostki i nie wzmacnia mięśni głębokich — oraz jak działa odciążenie 8°–35°.",
+    },
+    nl: {
+      title: "Risico's van Inversietafels & Veiligere Lage-Hoek Alternatieven",
+      description:
+        "Waarom 90° ondersteboven hangen hoofd- en oogdruk verhoogt, enkels belast en geen rompspieren traint — plus hoe 8°–35° Evminov-ontlasting veilig werkt.",
+    },
   },
   "how-to-decompress-herniated-disc-l4-l5-at-home": {
     en: {
@@ -843,6 +1093,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Bandscheibenvorfall L4–L5 & L5–S1 sicher zu Hause entlasten",
       description:
         "Biomechanischer Leitfaden für flache Winkel bei Bandscheibenvorfall: Startneigung 10°–18° wählen, ruhige Atmung und 3-Phasen-Heimprogression.",
+    },
+    pl: {
+      title: "Jak Bezpiecznie Odciążyć Przepuklinę Dysku L4–L5 i L5–S1 w Domu",
+      description:
+        "Przewodnik biomechaniczny krok po kroku: dobór kąta startowego 10°–18°, spokojny oddech przeponowy i 3-etapowa progresja ćwiczeń na Desce Evminova.",
+    },
+    nl: {
+      title: "Lumbale Hernia (L4–L5 & L5–S1) Veilig Thuis Ontlasten: Gids",
+      description:
+        "Stapsgewijze biomechanische gids: juiste starthoek 10°–18° kiezen, rustige ademhaling en veilige thuisprogressie in 3 fasen op het Evminov Board.",
     },
   },
   "the-lifters-guide-to-spinal-decompression": {
@@ -876,6 +1136,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Wie Kraftsportler und CrossFitter axiale Langhantel-Ermüdung in 15 Minuten abbauen — ohne Griffkraftverlust oder aggressive Inversion.",
     },
+    pl: {
+      title: "Poradnik Siłacza: Dekompresja Kręgosłupa po Martwym Ciągu",
+      description:
+        "Jak trójboiści i zawodnicy CrossFit rozładowują osiowe zmęczenie po ciężkich bojach ze sztangą w 15 minut bez zmęczenia chwytu i agresywnej inwersji.",
+    },
+    nl: {
+      title: "Krachtsportersgids: Wervelkolomdecompressie na Deadlifts",
+      description:
+        "Hoe krachtsporters en CrossFitters axiale haltervermoeidheid in 15 minuten verlichten zonder gripvermoeidheid of agressieve inversie.",
+    },
   },
   "sciatica-relief-exercises-home-equipment": {
     en: {
@@ -907,6 +1177,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Sanfte Ischias-Übungen Zuhause auf dem Schrägbrett",
       description:
         "Entdecken Sie sanfte Fersengleiter, entspannte Streckung in Rückenlage und sicheres seitliches Absteigen für eine ruhige Lendenmuskulatur.",
+    },
+    pl: {
+      title: "Łagodne Ćwiczenia na Rwę Kulszową na Skośnej Desce w Domu",
+      description:
+        "Poznaj delikatne ślizgi pięt, wydłużanie kręgosłupa w leżeniu na plecach i bezpieczne schodzenie bokiem z deski, aby wyciszyć napięcie mięśni lędźwiowych.",
+    },
+    nl: {
+      title: "Milde Ischias-Oefeningen Thuis op een Schuine Rugplank",
+      description:
+        "Ontdek rustige hiel-glijbewegingen, ontspannen rugligging en veilig zijwaarts afstappen voor een kalme en ontspannen onderrugmusculatuur.",
     },
   },
   "remote-worker-spine-hygiene-posture-reset": {
@@ -940,6 +1220,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Gleichen Sie 8+ Stunden am Laptop abends aus — mit Brustwirbel-Öffnung, Psoas-Entspannung und kostenloser Glisson-Schlinge für den Nacken.",
     },
+    pl: {
+      title: "Higiena Kręgosłupa w Pracy Zdalnej: 10-Minutowy Reset Postawy",
+      description:
+        "Zneutralizuj ponad 8 godzin przy laptopie dzięki wieczornemu otwarciu klatki piersiowej, rozluźnieniu mięśnia lędźwiowego i bezpłatnej Pętli Glissona na kark.",
+    },
+    nl: {
+      title: "Wervelkolomhygiëne voor Thuiswerkers: 10-Minuten Houdingsreset",
+      description:
+        "Compenseer 8+ uur achter een laptop met 's avonds borstkas-opening, psoas-ontspanning en gratis Glisson-lus nek-ontlasting.",
+    },
   },
   "toothbrush-for-the-spine-daily-disc-hygiene": {
     en: {
@@ -971,6 +1261,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "„Zahnbürste für die Wirbelsäule“: Tägliche 10-Minuten-Hygiene",
       description:
         "Warum tägliche Flachwinkel-Entlastung für Ihre 32–34 Wirbel unter 3 Cent pro Tag und Familienmitglied kostet und langfristige Beweglichkeit schützt.",
+    },
+    pl: {
+      title: "„Szczoteczka do Kręgosłupa”: Codzienna Higiena Dysków w 10 Minut",
+      description:
+        "Dlaczego codzienne odciążenie pod niskim kątem dla 32–34 kręgów kosztuje mniej niż 3 centy dziennie na członka rodziny i chroni sprawność na lata.",
+    },
+    nl: {
+      title: "Een 'Tandenborstel voor de Wervelkolom': Dagelijks 10 Minuten",
+      description:
+        "Waarom dagelijkse lage-hoek ontlasting voor uw 32–34 wervels minder dan 3 cent per dag per gezinslid kost en langdurige mobiliteit beschermt.",
     },
   },
   "spine-decompression-at-home-complete-clinical-guide": {
@@ -1004,6 +1304,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Alles vor dem Kauf eines Traktionsgeräts: Winkelphysik, Karpaten-Kiefer vs. Erlenholz, 16\"-US-Ständermontage und HSA/FSA-Erstattung.",
     },
+    pl: {
+      title: "Kompletny Przewodnik Bezpiecznej Dekompresji Kręgosłupa w Domu",
+      description:
+        "Wszystko, co warto wiedzieć przed zakupem sprzętu trakcyjnego: fizyka kątów, sosna karpacka kontra olcha, montaż na ścianie (rozstaw 16\") i rachunek HSA/FSA.",
+    },
+    nl: {
+      title: "Complete Gids voor Veilige Thuis-Wervelkolomdecompressie",
+      description:
+        "Alles wat u moet weten vóór aankoop: hoekfysica, Karpaten-grenen vs. elzenhout, 16\"-wandmontage en HSA/FSA-vergoeding.",
+    },
   },
   "pediatric-scoliosis-prevention-kids-posture-spine": {
     en: {
@@ -1035,6 +1345,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Haltungsgewohnheiten für Kinder & Jugendliche: Rucksack & Bildschirm",
       description:
         "Wie betreute 6°–12°-Einheiten mit Musik Schulkindern helfen, symmetrische Haltungsgewohnheiten abseits schwerer Rucksäcke und Tablets aufzubauen.",
+    },
+    pl: {
+      title: "Nawyki Postawy u Dzieci i Młodzieży: Plecak Szkolny i Ekrany",
+      description:
+        "Jak nadzorowane 6°–12° sesje „tańca na leżąco” przy muzyce pomagają dzieciom w wieku szkolnym budować symetryczną postawę z dala od ciężkich plecaków i tabletów.",
+    },
+    nl: {
+      title: "Houdingsgewoonten voor Kinderen & Tieners: Rugzak & Schermen",
+      description:
+        "Hoe begeleide 6°–12° sessies met muziek schoolkinderen helpen symmetrische houdingsgewoonten op te bouwen naast zware rugzakken en tablets.",
     },
   },
   "hsa-fsa-spinal-decompression-lmn-guide": {
@@ -1068,6 +1388,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Sparen Sie ca. 25 %–35 % vor Steuern mit US-HSA/FSA (Frist 31. Dezember) oder kanadischen Extended Health Benefits samt LMN-Checkliste.",
     },
+    pl: {
+      title: "Przewodnik HSA, FSA i Świadczeń w Kanadzie dla Deski Evminova (LMN)",
+      description:
+        "Zaoszczędź ok. 25%–35% przed opodatkowaniem dzięki funduszom HSA/FSA w USA (termin FSA 31 grudnia) lub kanadyjskim ubezpieczeniom Extended Health z zaświadczeniem LMN.",
+    },
+    nl: {
+      title: "HSA, FSA & Canadese Zorgvergoeding Gids voor Evminov Board (LMN)",
+      description:
+        "Bespaar ca. 25%–35% vóór belasting via Amerikaanse HSA/FSA (deadline 31 dec.) of Canadese Extended Health-polissen met een Letter of Medical Necessity (LMN).",
+    },
   },
   "buy-evminov-board-usa-canada-shipping-guide": {
     en: {
@@ -1099,6 +1429,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Original Evminov Board in den USA & Kanada kaufen (3- & 2-teilig)",
       description:
         "Offizieller Ratgeber USA & Kanada: 3-teiliges (230–245 cm) & 2-teiliges Klappboard, 26 cm vs. 30 cm Breite, 6 Zubehörteile, ~2 Wochen Versand, 1 Jahr Garantie.",
+    },
+    pl: {
+      title: "Kup Oryginalną Deskę Evminova w USA i Kanadzie (3- i 2-Częściowa)",
+      description:
+        "Oficjalny poradnik USA i Kanada: modele składane 3-częściowe (230–245 cm) i 2-częściowe, szerokość 26 vs 30 cm, 6 akcesoriów, dostawa kurierem ~2 tygodnie, 1 rok gwarancji.",
+    },
+    nl: {
+      title: "Origineel Evminov Board Kopen in VS & Canada (3- & 2-Delig)",
+      description:
+        "Officiële kopersgids VS & Canada: 3-delige (230–245 cm) & 2-delige inklapbare panelen, 26 cm vs. 30 cm breedte, 6 accessoires, ~2 weken verzending en 1 jaar garantie.",
     },
   },
   "glisson-loop-cervical-traction-neck-relief-guide": {
@@ -1132,6 +1472,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Sichere Nackenentlastung mit der gepolsterten Glisson-Schlaufe (kostenlos bei jedem Evminov Board) — sanfte Hilfe bei Handy-Nacken & C5–C6.",
     },
+    pl: {
+      title: "Pętla Glissona do Trakcji Szyjnej: Bezpieczna Ulga pod Kątem 8°–12°",
+      description:
+        "Bezpieczne odciążenie szyi pod niskim kątem z bawełnianą Pętlą Glissona dołączaną gratis do każdej Deski Evminova — łagodne wsparcie przy C5–C6 bez ucisku żuchwy.",
+    },
+    nl: {
+      title: "Glisson-Lus Cervicale Tractie Gids: Veilige 8°–12° Nekverlichting",
+      description:
+        "Veilige nek-ontlasting onder lage hoek met de gevoerde katoenen Glisson-lus gratis bij elk Evminov Board — milde verlichting bij tech-neck & C5–C6 zonder kaakdruk.",
+    },
   },
   "best-home-spinal-decompression-devices-2026-guide": {
     en: {
@@ -1163,6 +1513,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Beste Wirbelsäulen-Dekompressionsgeräte für Zuhause (2026)",
       description:
         "Vergleich der 5 Heimgeräte-Kategorien 2026: Inversionsbänke, Saunders/ComforTrac Pneumatik, Nubax, Luftgurte und das schräge Evminov Board.",
+    },
+    pl: {
+      title: "Najlepsze Domowe Urządzenia do Dekompresji Kręgosłupa (2026)",
+      description:
+        "Porównanie 5 kategorii domowego sprzętu do dekompresji w 2026 roku: stoły inwersyjne, trakcja pneumatyczna Saunders/ComforTrac, Nubax, pasy powietrzne i Deska Evminova.",
+    },
+    nl: {
+      title: "Beste Thuisapparaten voor Wervelkolomdecompressie (Gids 2026)",
+      description:
+        "Vergelijk de 5 typen thuisapparatuur voor rugdecompressie in 2026: inversietafels, Saunders/ComforTrac pneumatische tractie, Nubax, luchtriemen & Evminov Board.",
     },
   },
   "inversion-table-alternative-high-blood-pressure-seniors": {
@@ -1196,6 +1556,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Bluthochdruck, Glaukom oder über 55? Warum 90°-Inversion riskant ist und wie sanfte 8°–18° Kopf-oben-Entlastung Kreislauf und Augen schont.",
     },
+    pl: {
+      title: "Alternatywa Stołu Inwersyjnego przy Nadciśnieniu, Jaskrze i 55+",
+      description:
+        "Masz nadciśnienie, jaskrę, zawroty głowy lub ponad 55 lat? Zobacz, dlaczego stoły 90° są ryzykowne i jak bezpiecznie działa odciążenie 8°–18° głową w górę.",
+    },
+    nl: {
+      title: "Inversietafel Alternatief bij Hoge Bloeddruk, Glaucoom & 55+",
+      description:
+        "Hoge bloeddruk, glaucoom, duizeligheid of 55+? Lees waarom 90°-inversietafels risicovol zijn en hoe milde 8°–18° hoofd-omhoog ontlasting veilig werkt.",
+    },
   },
   "spinal-stenosis-and-l5-s1-morning-decompression-guide": {
     en: {
@@ -1227,6 +1597,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Spinalkanalstenose & L5–S1: Schlaf, Morgenregel & Entlastung",
       description:
         "Warum Überstreckung bei Stenose schadet, wie die 30-Minuten-Morgenregel L5–S1 schützt und wie sanfte 8°–12°-Entlastung mit gebeugten Knien klappt.",
+    },
+    pl: {
+      title: "Stenoza Kanału Kręgowego i Wypuklina L5–S1: Poranny Poradnik",
+      description:
+        "Dlaczego stenoza lędźwiowa i dysk L5–S1 źle reagują na mocne wygięcia w tył, jak chronić krążki rano (reguła 30 min) i bezpiecznie odciążać ze zgiętymi kolanami.",
+    },
+    nl: {
+      title: "Spinale Stenose & L5–S1 Uitpuilende Schijf: Ochtendgids Thuis",
+      description:
+        "Waarom lumbale stenose en L5–S1 slecht reageren op geforceerd achteroverbuigen, hoe u ochtend-schijven beschermt en veilig ontlast met gebogen knieën.",
     },
   },
   "piriformis-syndrome-vs-sciatica-self-test-and-relief-guide": {
@@ -1260,6 +1640,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Unterschied zwischen Piriformis-Verspannung und L4–S1-Bandscheiben-Ischias, einfache Selbsttests und sanfte 10°–16° Schrägentlastung.",
     },
+    pl: {
+      title: "Zespół Mięśnia Gruszkowatego vs. Rwa Kulszowa: Test i Ulga (2026)",
+      description:
+        "Jak odróżnić napięcie mięśnia gruszkowatego w pośladku od rwy dyskowej L4–S1, proste autotesty i dlaczego łagodne odciążenie 10°–16° głową w górę koi oba stany.",
+    },
+    nl: {
+      title: "Piriformissyndroom vs. Ischias: Verschillen & Verlichting Thuis",
+      description:
+        "Zo onderscheidt u diepe bilspierspanning (piriformis) van L4–S1 hernia-ischias, eenvoudige zelftests en waarom milde 10°–16° hoofd-omhoog ontlasting beide kalmeert.",
+    },
   },
   "sciatic-nerve-flossing-and-sleeping-positions-guide": {
     en: {
@@ -1291,6 +1681,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Ischias-Nervenmobilisation (Flossing) & Beste Schlafpositionen",
       description:
         "Wie sanftes Nerven-Gleiten, 10°–15° Abend-Entlastung am Evminov Board und richtige Kissenlagerung morgendliche Rückenschmerzen lindern.",
+    },
+    pl: {
+      title: "Neuromobilizacja Nerwu Kulszowego (Flossing) i Pozycje do Snu",
+      description:
+        "Jak łagodne ślizgi nerwu kulszowego, wieczorne odciążenie 10°–15° na desce i podparcie poduszką w trakcie snu zmniejszają poranną sztywność dolnych pleców.",
+    },
+    nl: {
+      title: "Ischias Zenuw-Flossing & Beste Slaapposities Gids (2026)",
+      description:
+        "Hoe milde heupzenuw-glijbewegingen, avondlijke 10°–15° schuine ontlasting en kussen-ondersteunde slaaphoudingen ochtendstijfheid verminderen.",
     },
   },
   "spondylolisthesis-and-facet-joint-safe-decompression-guide": {
@@ -1324,6 +1724,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Warum Hohlkreuz-Überstreckung Facettengelenke reizt und wie neutrale 8°–14°-Schrägentlastung mit angewinkelten Knien sanft entlastet.",
     },
+    pl: {
+      title: "Kręgozmyk (Spondylolisteza) i Stawy Międzywyrostkowe: Bezpiecznie",
+      description:
+        "Dlaczego mocne przeprosty zaostrzają ból stawów międzywyrostkowych i kręgozmyk I stopnia oraz jak neutralne odciążenie 8°–14° ze zgiętymi kolanami chroni plecy.",
+    },
+    nl: {
+      title: "Spondylolisthesis & Facetpijn: Veilige Rugconditionering",
+      description:
+        "Waarom geforceerd hol trekken facetgewrichten en graad-1 spondylolisthesis verergert, en hoe neutrale 8°–14° ontlasting met gebogen knieën beschermt.",
+    },
   },
   "neck-hump-dowagers-hump-and-forward-head-posture-guide": {
     en: {
@@ -1355,6 +1765,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Nackenbuckel (Witwenbuckel) & Handynacken sicher lösen | Evminov",
       description:
         "Warum Bildschirmhaltung C7–T1 belastet, wann ärztliche Abklärung wichtig ist und wie 8°–12° mit kostenloser Glisson-Schlaufe den Nacken entlastet.",
+    },
+    pl: {
+      title: "Wdowi Garb i Protrakcja Głowy: Bezpieczna Korekcja w Domu",
+      description:
+        "Dlaczego praca przy laptopie tworzy sztywne zgrubienie C7–T1, jak najpierw sprawdzić gęstość kości oraz 10-minutowy reset leżący 8°–12° z Pętlą Glissona.",
+    },
+    nl: {
+      title: "Nekbult ('Dowager's Hump') & Voorwaartse Hoofdhouding Gids",
+      description:
+        "Waarom laptophouding een stijve C7–T1 nekbult veroorzaakt, botgezondheid eerst controleren en een 10-minuten 8°–12° rugligging-reset met Glisson-lus.",
     },
   },
   "l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide": {
@@ -1388,6 +1808,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Unterschied zwischen L4–L5 (Schienbein/Großzeh) und L5–S1 (Wade/Ferse), welche Übungen pausieren und wie 10°–16° sanft entlasten.",
     },
+    pl: {
+      title: "Objawy Dysku L4–L5 vs. L5–S1: Mapa Nogi i Bezpieczna Ulga",
+      description:
+        "Porównaj wzorce L4–L5 (piszczel i grzbiet stopy) z L5–S1 (łydka, pięta i zewnętrzna krawędź stopy), ruchy do wstrzymania oraz łagodne odciążenie 10°–16°.",
+    },
+    nl: {
+      title: "L4–L5 vs. L5–S1 Hernia Symptomen & Veilige Thuisverlichting",
+      description:
+        "Vergelijk L4–L5 (scheenbeen & grote teen) vs. L5–S1 (kuit, hiel & buitenkant voet) patronen, welke bewegingen te pauzeren en milde 10°–16° ontlasting.",
+    },
   },
   "drx9000-spinal-decompression-therapy-cost-vs-home-board-guide": {
     en: {
@@ -1419,6 +1849,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Kosten Wirbelsäulendekompression: DRX9000 vs. Heim-Board (2026)",
       description:
         `Vergleichen Sie $2,400–$5,000+ für DRX9000-Klinikpakete mit dem einmaligen Kauf eines Evminov Boards (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
+    },
+    pl: {
+      title: "Koszt Dekompresji Kręgosłupa: Klinika DRX9000 vs. Deska w Domu (2026)",
+      description:
+        `Porównaj $2,400–$5,000+ za pakiety zabiegów DRX9000 w klinikach z zakupem opatentowanej Deski Evminova (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) z opcją ${IS_CANADA ? "Extended Health / LMN" : "HSA/FSA"}.`,
+    },
+    nl: {
+      title: "Kosten Wervelkolomdecompressie: DRX9000 Kliniek vs. Thuisbord (2026)",
+      description:
+        `Vergelijk $2.400–$5.000+ kliniekpakketten voor DRX9000 met het bezitten van een gepatenteerd Evminov Board (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) met ${IS_CANADA ? "Extended Health / LMN" : "HSA/FSA"}.`,
     },
   },
   "si-joint-pain-vs-sciatica-self-check-and-unloading": {
@@ -1452,6 +1892,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Unterscheiden Sie eine ISG-Blockade von L4–S1-Ischias, vermeiden Sie Becken-Torsion durch Knöchelklemmen und entlasten Sie symmetrisch bei 8°–14°.",
     },
+    pl: {
+      title: "Ból Stawu Krzyżowo-Biodrowego (SI) vs. Rwa Kulszowa: Test i Ulga",
+      description:
+        "Dowiedz się, jak dysfunkcja stawu SI imituje rwę L4–S1, poznaj testy pozycyjne, dlaczego klamry 90° skręcają miednicę i jak odciążać symetrycznie pod kątem 8°–14°.",
+    },
+    nl: {
+      title: "SI-Gewrichtspijn vs. Ischias: Zelfcheck & Veilig Thuis Ontlasten",
+      description:
+        "Leer hoe SI-gewrichtsdisfunctie lijkt op L4–S1 ischias, belangrijke positietests, waarom 90° enkelklemmen het bekken torderen en veilige 8°–14° ontlasting.",
+    },
   },
   "bulging-disc-vs-herniated-disc-mri-guide": {
     en: {
@@ -1483,6 +1933,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Bandscheibenvorwölbung vs. Bandscheibenvorfall: MRT-Guide (2026)",
       description:
         "Klare Erklärung von MRT-Begriffen (Bulge, Protrusion, Extrusion), neurologische Warnzeichen und sanfte 8°–16°-Schrägentlastung auf Kiefernholz.",
+    },
+    pl: {
+      title: "Wypuklina vs. Przepuklina Dysku na MRI: Terminy i Bezpieczne Kąty",
+      description:
+        "Przystępny przewodnik po opisie rezonansu MRI kręgosłupa: uwypuklenie pierścienia (bulge) vs. protruzja/ekstruzja, objawy alarmowe i łagodne odciążenie 8°–16°.",
+    },
+    nl: {
+      title: "Bulging Disc vs. Hernia: MRI-Termen & Veilige Hoeken (2026)",
+      description:
+        "Duidelijke uitleg van MRI-termen voor de onderrug: brede uitpuiling vs. focale protrusie/extrusie, neurologische alarmsignalen en milde 8°–16° ontlasting.",
     },
   },
   "anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide": {
@@ -1516,6 +1976,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       description:
         "Warum ein verkürzter Hüftbeuger (Psoas T12–L5) die Lende ins Hohlkreuz zieht und wie 10 Minuten bei 10°–18° Becken und Rücken sanft entlasten.",
     },
+    pl: {
+      title: "Przodopochylenie Miednicy i Napięty Mięsień Lędźwiowy (Psoas): 10 Min",
+      description:
+        "Dlaczego skrócone zginacze bioder (psoas T12–L5) pogłębiają bolesną lordozę po siedzeniu oraz 10-minutowy reset w leżeniu pod kątem 10°–18°.",
+    },
+    nl: {
+      title: "Bekkenkanteling (Anterior Pelvic Tilt) & Strakke Psoas: 10-Min Reset",
+      description:
+        "Waarom verkorte heupbuigers (psoas T12–L5) de onderrug hol trekken na het zitten, en een 10-minuten 10°–18° schuine rugligging-resetroutine.",
+    },
   },
   "thoracic-spine-stiffness-upper-back-knots-mobility-guide": {
     en: {
@@ -1547,6 +2017,16 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "BWS-Steifheit & Schulterblatt-Knoten lösen: Mobilitäts-Guide",
       description:
         "Lösen Sie hartnäckige Spannungen zwischen den Schulterblättern (T1–T12) durch axiale Streckung bei 10°–18° und kostenlose Glisson-Schlaufe.",
+    },
+    pl: {
+      title: "Sztywność Odcinka Piersiowego (T1–T12) i Ból Między Łopatkami",
+      description:
+        "Rozluźnij uporczywe napięcia między łopatkami spowodowane zaokrąglonymi barkami — pełne wydłużenie na sośnie 10°–18° plus bezpłatna Pętla Glissona.",
+    },
+    nl: {
+      title: "Thoracale Stijfheid & Bovenrugknopen (T1–T12) Mobiliteitsgids",
+      description:
+        "Verlicht hardnekkige knopen tussen de schouderbladen (T1–T12) door ronde schouders — volledige verlenging op grenen bij 10°–18° + gratis Glisson-lus.",
     },
   },
 };

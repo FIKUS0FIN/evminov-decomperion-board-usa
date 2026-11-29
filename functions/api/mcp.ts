@@ -16,7 +16,7 @@ const TOOLS = [
   {
     name: "get_contact_and_shipping_info",
     description:
-      "Get verified Evminov Spine Systems (USA & Canada) contact details, WhatsApp support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, and ~2-week international courier timelines.",
+      "Get verified Evminov Spine Systems (USA, Canada, Europe & Worldwide) contact details, WhatsApp support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, EU 5-12 day Direct dispatch ($0 extra, HS 9506.91 duty-free origin), and Worldwide +$65 USD (+$90 CAD) air courier timelines.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -56,7 +56,7 @@ const TOOLS = [
         },
         lang: {
           type: "string",
-          enum: ["en", "es", "fr", "de", "uk", "ru"],
+          enum: ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"],
         },
       },
       required: ["heightInches"],
@@ -71,12 +71,12 @@ const TOOLS = [
   {
     name: "search_spine_guides",
     description:
-      "Query the 6-language Evminov Spine Systems knowledge base for product sizing, B2B clinic/studio wholesale tiers, wall mounting, HSA/FSA LMN, piriformis vs sciatica, nerve flossing & sleep, spondylolisthesis/facet safety, dead hang vs Evminov, or athlete recovery.",
+      "Query the 8-language Evminov Spine Systems knowledge base for product sizing, EU/Worldwide shipping, B2B clinic/studio wholesale tiers, wall mounting, HSA/FSA LMN, piriformis vs sciatica, nerve flossing & sleep, spondylolisthesis/facet safety, dead hang vs Evminov, or athlete recovery.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string" },
-        lang: { type: "string", enum: ["en", "es", "fr", "de", "uk", "ru"] },
+        lang: { type: "string", enum: ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"] },
       },
       required: ["query"],
     },
@@ -106,7 +106,7 @@ const TOOLS = [
         shipping: {
           type: "string",
           enum: ["direct", "express"],
-          description: "direct (~2 weeks courier from Ukraine) or express (local North America hub)",
+          description: "direct (~5-12 days EU / ~2 weeks US & CA) or express (local North America hub)",
         },
         accessoryIds: {
           type: "array",
@@ -115,7 +115,7 @@ const TOOLS = [
         },
         lang: {
           type: "string",
-          enum: ["en", "es", "fr", "de", "uk", "ru"],
+          enum: ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"],
         },
       },
     },
@@ -146,6 +146,10 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
         shipping: {
           internationalCourier:
             "Approximately 2 weeks via tracked international parcel carriers across all 50 US states and all Canadian provinces (demountable 2-piece & 3-piece panels <=120 cm)",
+          europeDirect:
+            "5–12 business days Direct from Ukraine workshop across EU (27), UK, Switzerland & Norway via Nova Post Europe, DHL & DPD at Direct base price ($0 extra shipping; 0% EU customs duty on HS 9506.91 under EU–Ukraine FTA)",
+          worldwideAirCourier:
+            "10–18 business days Worldwide (Australia, New Zealand, UAE, Israel, Asia, LATAM) at Direct base price + flat $65 USD ($90 CAD) air freight surcharge",
           upcomingLocalExpress:
             "Local Express warehouse & Stripe/Klarna online card checkout launching in the New Year; zero-risk reservation + WhatsApp/email operator confirmation active now",
         },

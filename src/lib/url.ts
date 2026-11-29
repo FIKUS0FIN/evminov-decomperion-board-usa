@@ -70,7 +70,10 @@ export function getRegionalHreflang(
   if (region === "CA") {
     return `${lang}-CA`;
   }
-  return lang === "de" ? "de-DE" : `${lang}-US`;
+  if (lang === "de") return "de-DE";
+  if (lang === "pl") return "pl-PL";
+  if (lang === "nl") return "nl-NL";
+  return `${lang}-US`;
 }
 
 export function getCrossRegionStoreUrl(
@@ -121,6 +124,15 @@ export function getHreflangAlternates(
       languages["de-DE"] = `${US_ORIGIN}${locHref}`;
       languages["de-US"] = `${US_ORIGIN}${locHref}`;
       languages["de-CA"] = `${CA_ORIGIN}${locHref}`;
+    } else if (loc === "pl") {
+      languages["pl-PL"] = `${US_ORIGIN}${locHref}`;
+      languages["pl-US"] = `${US_ORIGIN}${locHref}`;
+      languages["pl-CA"] = `${CA_ORIGIN}${locHref}`;
+    } else if (loc === "nl") {
+      languages["nl-NL"] = `${US_ORIGIN}${locHref}`;
+      languages["nl-BE"] = `${US_ORIGIN}${locHref}`;
+      languages["nl-US"] = `${US_ORIGIN}${locHref}`;
+      languages["nl-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "uk") {
       languages["uk-UA"] = `${US_ORIGIN}${locHref}`;
       languages["uk-US"] = `${US_ORIGIN}${locHref}`;

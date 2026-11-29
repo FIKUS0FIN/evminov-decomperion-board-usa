@@ -355,6 +355,166 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     letterSignatureLine:
       "Unterschrift: _______________________   Lizenz / NPI: _______________   Datum: ___________",
   },
+  pl: {
+    badge: IS_CANADA
+      ? "Generator Szablonu dla Ubezpieczyciela Kanada / CRA"
+      : "Bezpłatny Generator LMN dla HSA / FSA (~25–35% Oszczędności)",
+    heading: IS_CANADA
+      ? "Utwórz i Wydrukuj Zaświadczenie / Listę Kontrolną dla Lekarza (CAD)"
+      : "Utwórz i Wydrukuj Szablon Zaświadczenia Medycznego (LMN) dla Lekarza",
+    subheading:
+      "Przygotuj przejrzyste 1-stronicowe podsumowanie sprzętu w kilka sekund, aby przedstawić je lekarzowi, ortopedzie lub fizjoterapeucie.",
+    goalLabel: "1. Wybierz Główny Cel Profilaktyki Kręgosłupa",
+    boardLabel: "2. Wybierz Składaną Ławkę Jewminowa",
+    widthLabel: "3. Szerokość Panelu i Opcjonalny Stojak",
+    stdWidth: "Standard 26 cm (≤100 kg)",
+    wideWidth: "Wzmocniona 30 cm (>100 kg)",
+    standToggle: IS_CANADA
+      ? "Dodaj 4-Częściowy Stojak Drabinkowy (+$395 CAD)"
+      : "Dodaj 4-Częściowy Stojak Drabinkowy (+$275)",
+    patientLabel: "Imię i Nazwisko Pacjenta (Opcjonalnie — tylko lokalnie)",
+    patientPlaceholder: "np. Jan Kowalski",
+    providerLabel: "Lekarz / Klinika (Opcjonalnie)",
+    providerPlaceholder: "np. dr Anna Nowak",
+    directPriceLabel: "Wycena Bezpośrednia",
+    savingsLabel: "Szac. Ulga Podatkowa (~30%)",
+    netCostLabel: "Szac. Koszt Netto",
+    previewTitle: "Podgląd do Wydruku (1 Strona)",
+    printBtn: "Drukuj / Zapisz PDF",
+    copyBtn: "Kopiuj Treść",
+    copiedBtn: "Skopiowano!",
+    orderBtn: "Skonfiguruj Tę Ławkę i Zamów Fakturę →",
+    disclaimer:
+      "Sprzęt do ogólnego wellness i kondycjonowania kręgosłupa (kod HS 9506.91.0030). Refundacja HSA/FSA (~25%–35%) wymaga podpisanego zaświadczenia LMN od uprawnionego specjalisty oraz akceptacji planu. Dane nie opuszczają przeglądarki.",
+    goals: {
+      lumbar: {
+        label: "Odcinek Lędźwiowy L4–L5 / L5–S1",
+        rationale:
+          "Stopniowana osiowa dekompresja na małym kącie (8°–20°) głową w górę bez ryzyka pełnej inwersji.",
+      },
+      sciatica: {
+        label: "Rwa Kulszowa i Napięcie Mięśnia Gruszkowatego",
+        rationale:
+          "Łagodna trakcja pod kątem (10°–20°) z mobilizacją miednicy zmniejszająca napięcie pośladka i kończyny.",
+      },
+      cervical: {
+        label: "Szyja i Postawa C7 (Pętla Glissona)",
+        rationale:
+          "Kontrolowane odciążenie szyjne przy użyciu Pętli Glissona pod kątem 8°–15° przy pracy biurowej.",
+      },
+      scoliosis: {
+        label: "Asymetria Postawy i Skolioza",
+        rationale:
+          "Symetryczne wydłużanie i wzmacnianie mięśni przykręgosłupowych na skośnej ławce (8°–16°).",
+      },
+      athletic: {
+        label: "Regeneracja Sportowa i Siłownia",
+        rationale:
+          "Wieczorne odciążenie osiowe (15°–30°) po przysiadach, martwym ciągu i bieganiu bez ucisku kostek.",
+      },
+    },
+    letterHeading: IS_CANADA
+      ? "ZAŚWIADCZENIE / SPECYFIKACJA SPRZĘTU WELLNESS DO REFUNDACJI"
+      : "LIST KONIECZNOŚCI MEDYCZNEJ (LMN) — SZABLON HSA / FSA",
+    letterDateLabel: "Data",
+    letterPatientLabel: "Pacjent / Członek Planu",
+    letterProviderLabel: "Specjalista Oceniający",
+    letterPatientBlank: "[Imię i Nazwisko Pacjenta]",
+    letterProviderBlank: "[Imię, Nazwisko i Numer Prawa Wykonywania Zawodu]",
+    letterEquipLabel: "Zalecany Sprzęt",
+    letterClassValue:
+      "Ławka Dekompresyjna Jewminowa — Sprzęt do Ogólnego Wellness i Kondycjonowania Kręgosłupa (HS 9506.91.0030)",
+    letterRationaleLabel: "Cel Kondycjonowania",
+    letterProtocolLabel: "Sugerowana Rutyna Domowa",
+    letterProtocolValue:
+      "10–15 minut dziennie pod łagodnym kątem 8°–25° głową w górę z Pętlą Glissona i uchwytem ściennym lub stojakiem.",
+    letterQuoteLabel: "Szacowana Wartość Specyfikacji",
+    letterBody: IS_CANADA
+      ? "Do Administratora Planu / CRA: Zalecam powyższy sprzęt skośny do kondycjonowania kręgosłupa w ramach domowej opieki nad postawą pacjenta."
+      : "Do Administratora Planu HSA / FSA: Zalecam powyższy sprzęt skośny do wspierania domowego odciążenia kręgosłupa i higieny postawy pacjenta.",
+    letterSignatureLine:
+      "Podpis Specjalisty: _______________________   Nr Licencji / NPI: _______________   Data: ___________",
+  },
+  nl: {
+    badge: IS_CANADA
+      ? "Canada Extended Health / HSA / CRA Sjabloonbouwer"
+      : "Gratis Interactieve HSA / FSA LMN-Bouwer (~25%–35% Besparing)",
+    heading: IS_CANADA
+      ? "Maak & Print Uw Artsenverklaring / Voorschrift-Checklist (CAD)"
+      : "Maak & Print Uw HSA/FSA Medische Noodzakelijkheidsverklaring (LMN)",
+    subheading:
+      "Stel binnen enkele seconden een helder overzicht van 1 pagina op voor uw arts, chiropractor of fysiotherapeut.",
+    goalLabel: "1. Selecteer Primair Wervelkolom-Doel",
+    boardLabel: "2. Kies Opvouwbaar Evminov Model",
+    widthLabel: "3. Paneelbreedte & Optionele Standaard",
+    stdWidth: "Standaard 26 cm (≤100 kg)",
+    wideWidth: "Versterkt Breed 30 cm (>100 kg)",
+    standToggle: IS_CANADA
+      ? "Inclusief 4-Delige Demontabele Ladderstandaard (+$395 CAD)"
+      : "Inclusief 4-Delige Demontabele Ladderstandaard (+$275)",
+    patientLabel: "Naam Patiënt (Optioneel — blijft alleen lokaal)",
+    patientPlaceholder: "bijv. Sanne de Vries",
+    providerLabel: "Zorgverlener / Kliniek (Optioneel)",
+    providerPlaceholder: "bijv. Dr. Mark Bakker",
+    directPriceLabel: "Directe Gespecificeerde Offerte",
+    savingsLabel: "Gesch. Belastingvoordeel (~30%)",
+    netCostLabel: "Gesch. Nettokosten",
+    previewTitle: "Afdrukvoorbeeld (1 Pagina)",
+    printBtn: "Afdrukken / PDF Opslaan",
+    copyBtn: "Tekst Kopiëren",
+    copiedBtn: "Gekopieerd!",
+    orderBtn: "Dit Board Samenstellen & Factuur Aanvragen →",
+    disclaimer:
+      "Algemene Wellness- & Wervelkolom-Trainingsapparatuur (HS 9506.91.0030). Voor HSA/FSA-vergoeding is een ondertekende verklaring (LMN) van uw zorgverlener en goedkeuring van uw verzekeraar vereist. Invoer verlaat uw browser niet.",
+    goals: {
+      lumbar: {
+        label: "Lumbaal L4–L5 / L5–S1 Onderhoud",
+        rationale:
+          "Geleidelijke axiale decompressie onder lage hoek (8°–20°) met het hoofd omhoog zonder inversierisico's.",
+      },
+      sciatica: {
+        label: "Ischias & Piriformis Spanningsverlichting",
+        rationale:
+          "Zachte hellende tractie (10°–20°) gecombineerd met lichte bekkenmobiliteit voor het ontlasten van bil- en beenspanning.",
+      },
+      cervical: {
+        label: "Nek & C7-Houdingsondersteuning (Glisson-Lus)",
+        rationale:
+          "Gecontroleerde cervicale ontlasting met de meegeleverde Glisson-neklus op 8°–15° bij beeldschermwerk.",
+      },
+      scoliosis: {
+        label: "Houdingssymmetrie & Scoliose Spierbalans",
+        rationale:
+          "Symmetrische paraspinale verlenging op een hellende Karpatische grenen rail (8°–16°).",
+      },
+      athletic: {
+        label: "Krachtsport & Herstel na Training",
+        rationale:
+          "Axiaal herstel (15°–30°) na squats, deadlifts en hardlopen zonder enkelklembelasting.",
+      },
+    },
+    letterHeading: IS_CANADA
+      ? "MEDISCHE VERKLARING / VOORSCHRIFT WELLNESS-APPARATUUR"
+      : "VERKLARING VAN MEDISCHE NOODZAAK (LMN) — HSA / FSA SJABLOON",
+    letterDateLabel: "Datum",
+    letterPatientLabel: "Patiënt / Verzekerde",
+    letterProviderLabel: "Beoordelend Zorgverlener",
+    letterPatientBlank: "[Volledige Naam Patiënt]",
+    letterProviderBlank: "[Naam & Licentienummer Arts / Fysiotherapeut]",
+    letterEquipLabel: "Aanbevolen Apparatuur",
+    letterClassValue:
+      "Evminov Spine Decompression Board — Algemeen Wellness- & Rugtrainingsapparaat (HS 9506.91.0030)",
+    letterRationaleLabel: "Trainingsdoel",
+    letterProtocolLabel: "Voorgesteld Thuisprotocol",
+    letterProtocolValue:
+      "10–15 min per dag op een zachte helling van 8°–25° met het hoofd omhoog, Glisson-lus en wandbeugel of optionele 4-delige standaard.",
+    letterQuoteLabel: "Gespecificeerde Offerte",
+    letterBody: IS_CANADA
+      ? "Aan de Verzekeraar / CRA: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur als onderdeel van het thuisprogramma voor houdingsonderhoud van deze patiënt."
+      : "Aan de HSA / FSA Planbeheerder: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur ter ondersteuning van het gestructureerde thuisprogramma voor rugontlasting.",
+    letterSignatureLine:
+      "Handtekening Zorgverlener: _______________________   Licentie / BIG / NPI: _______________   Datum: ___________",
+  },
   uk: {
     badge: IS_CANADA
       ? "Конструктор довідки для страховки Канади (CAD)"

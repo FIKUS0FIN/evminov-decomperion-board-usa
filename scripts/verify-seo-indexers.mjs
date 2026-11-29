@@ -69,6 +69,8 @@ function expectedLangForPath(pathname) {
   if (pathname === "/es/" || pathname.startsWith("/es/")) return "es";
   if (pathname === "/fr/" || pathname.startsWith("/fr/")) return "fr";
   if (pathname === "/de/" || pathname.startsWith("/de/")) return "de";
+  if (pathname === "/pl/" || pathname.startsWith("/pl/")) return "pl";
+  if (pathname === "/nl/" || pathname.startsWith("/nl/")) return "nl";
   if (pathname === "/uk/" || pathname.startsWith("/uk/")) return "uk";
   if (pathname === "/ru/" || pathname.startsWith("/ru/")) return "ru";
   return "en";
@@ -366,6 +368,13 @@ function auditHtml(html, expectedCanonical, relContext) {
         "de-DE",
         "de-US",
         "de-CA",
+        "pl-PL",
+        "pl-US",
+        "pl-CA",
+        "nl-NL",
+        "nl-BE",
+        "nl-US",
+        "nl-CA",
         "uk-UA",
         "uk-US",
         "uk-CA",
@@ -761,7 +770,7 @@ async function runStaticAudit() {
     }
   }
 
-  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links + Agent Readiness L5 artifacts) across 6 locales.`);
+  console.log(`✅ Audited ${urls.length} generated static HTML pages (unique titles + zero broken internal links + Agent Readiness L5 artifacts) across 8 locales.`);
 }
 
 async function runLiveAudit(baseUrl) {

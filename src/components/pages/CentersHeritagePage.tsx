@@ -66,6 +66,18 @@ const HERO_COPY: Record<Locale, { badge: string; h1: string; subtitle: string }>
     subtitle:
       "Entdecken Sie Vyacheslav Evminovs persönliche Genesungsgeschichte, das ‚Home Hospital‘-Konzept, unser Programm für Veteranen & Einsatzkräfte, die Wissenschaft des Karpaten-Kiefernholzes, Sicherheitsprotokolle und unsere Zentren von Kyjiw bis Glendale, Kalifornien.",
   },
+  pl: {
+    badge: "ZAŁOŻONO W 1996 • 30 LAT DZIEDZICTWA METODY JEWMINOWA",
+    h1: "Centra Jewminowa, Historia Twórcy i Program Obrońcy",
+    subtitle:
+      "Poznaj historię powrotu do zdrowia Wiaczesława Jewminowa, koncepcję „Domowego Szpitala”, program wsparcia dla weteranów i służb mundurowych, naukę o sośnie karpackiej, zasady bezpieczeństwa oraz nasze centra od Kijowa po Glendale w Kalifornii.",
+  },
+  nl: {
+    badge: "OPGERICHT IN 1996 • 30 JAAR EVMINOV WERVELKOLOM-ERFGOED",
+    h1: "Evminov Centra, Oprichtersverhaal & Defender-Programma",
+    subtitle:
+      "Ontdek het persoonlijke herstelverhaal van Vyacheslav Evminov, de 'Thuisziekenhuis'-methodiek, ons programma voor veteranen en hulpverleners, de wetenschap achter Karpatisch grenenhout, veiligheidsprotocollen en onze centra van Kyiv tot Glendale, Californië.",
+  },
   uk: {
     badge: "ЗАСНОВАНО 1996 • 30 РОКІВ СПАДЩИНИ МЕТОДИКИ ЄВМІНОВА",
     h1: "Центри Євмінова, Історія Засновника та Програма «Спина Захисника»",
@@ -93,6 +105,8 @@ const B2B_BANNER_CTA: Record<Locale, string> = {
   es: "Equipa Tu Clínica o Estudio Pilates (Precios B2B)",
   fr: "Équipez Votre Clinique ou Studio Pilates (B2B)",
   de: "Praxis oder Pilates-Studio Ausstatten (B2B)",
+  pl: "Wyposaż Klinikę lub Studio Pilates (B2B)",
+  nl: "Kliniek of Pilatesstudio Inrichten (B2B)",
   uk: "Оснастити Клініку чи Студію (Опт B2B)",
   ru: "Оснастить Клинику или Студию (Опт B2B)",
 };
@@ -138,6 +152,20 @@ const MAPS_UI: Record<
     networkSummary: "verifizierte Bewertungen über offizielle Shops & 4 Google-Maps-Zentren",
     openMap: "In Google Maps öffnen",
     reviewsWord: "verifizierte Bewertungen & offizielle Standorte",
+    siteWord: "Website",
+  },
+  pl: {
+    networkBadge: "Zweryfikowane Oceny i Oficjalne Sklepy",
+    networkSummary: "zweryfikowanych ocen w oficjalnych sklepach i 4 centrach na Google Maps",
+    openMap: "Otwórz w Google Maps",
+    reviewsWord: "zweryfikowanych ocen i oficjalnych sklepów",
+    siteWord: "Strona Centrum",
+  },
+  nl: {
+    networkBadge: "Geverifieerde Beoordelingen & Officiële Winkels",
+    networkSummary: "geverifieerde beoordelingen bij officiële winkels & 4 Google Maps-centra",
+    openMap: "Openen in Google Maps",
+    reviewsWord: "geverifieerde beoordelingen & officiële winkels",
     siteWord: "Website",
   },
   uk: {

@@ -323,6 +323,130 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title:
+        "Stoły Inwersyjne vs. Odciążenie Skośne: Dlaczego Trakcja pod Niskim Kątem Jest Bezpieczniejsza",
+      category: "Alternatywa dla Inwersji",
+      readTime: "8 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania nad Zdrowiem Kręgosłupa",
+        credentials: "30 lat dokumentacji Metody Evminova (od 1996)",
+      },
+      excerpt:
+        "Wiszenie głową w dół pod kątem 60°–90° podnosi ciśnienie w oczach i głowie oraz uciska kostki. Poznaj fizykę kontrolowanego odciążenia 8°–35° na sprężystej sośnie.",
+      sections: [
+        {
+          id: "gravity-paradox",
+          heading: "1. Paradoks Grawitacji przy Wiszeniu Głową w Dół",
+          paragraphs: [
+            "Przez dekady stalowe stoły inwersyjne reklamowano jako domowy standard. Jednak ludzki układ krążenia i wzroku nie jest przystosowany do długotrwałego wiszenia głową w dół.",
+            "Badania okulistyczne wykazują wyraźny wzrost ciśnienia wewnątrzgałkowego (IOP) przy pełnej inwersji, gdy krew żylna napływa do głowy — co czyni ją nieodpowiednią przy nadciśnieniu, jaskrze, zawrotach głowy czy problemach z zatokami.",
+          ],
+        },
+        {
+          id: "ankle-and-support",
+          heading: "2. Ucisk Kostek i Brak Podparcia Kręgosłupa",
+          paragraphs: [
+            "Klasyczne stoły inwersyjne blokują kostki i zawieszają cały ciężar tułowia na stawach kolanowych oraz krzyżowo-biodrowych. Wielu użytkowników rezygnuje wyłącznie z powodu bólu kostek.",
+            "Co więcej, swobodny zwis bez ciągłego podparcia pleców sprzyja przeprostowi w lędźwiach i wywołuje obronny skurcz mięśni.",
+          ],
+        },
+        {
+          id: "low-angle-physics",
+          heading: "3. Kontrolowana Fizyka Niskich Kątów (8° do 35°)",
+          paragraphs: [
+            "Na opatentowanej Desce Evminova (patent USA 6,869,387 B2) głowa pozostaje powyżej serca, a kręgosłup spoczywa na sprężystej sośnie karpackiej. Pod kątem 18° dorosły ważący 82 kg uzyskuje ok. 19 kg łagodnego odciążenia osiowego.",
+            "Bez ciśnienia w głowie i klamer na kostkach układ nerwowy rozluźnia plecy w kilka sekund i pozwala na aktywne ćwiczenia stabilizujące o małej amplitudzie.",
+          ],
+          bullets: [
+            "Głowa powyżej serca — bez zaczerwienienia twarzy i nacisku na zatoki.",
+            "Bez klamer na kostkach i kolanach — dłonie spoczywają wygodnie na wyściełanym wózku.",
+            "Naturalna sprężystość sosny podpiera odcinek lędźwiowy i zapobiega przeprostowi.",
+            "Składa się do 6 cm przy ścianie zamiast zajmować ponad 1,4 m² podłogi.",
+          ],
+        },
+        {
+          id: "who-should-switch",
+          heading: "4. Wybór Odpowiedniej Alternatywy do Domu",
+          paragraphs: [
+            "Jeśli szukasz codziennego odciążenia bez zawrotów głowy, bólu kostek i wielkiej stalowej ramy, skośna drewniana deska oferuje precyzyjną kontrolę, bezpłatną Pętlę Glissona do szyi i ponad 20 lat trwałości.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy skośna deska jest bezpieczniejsza dla osób po 50. roku życia niż stół inwersyjny Teeter?",
+          a: "W większości przypadków tak, ponieważ leżenie z głową uniesioną pod kątem 8°–25° eliminuje skoki ciśnienia w oczach i głowie oraz przeciążanie stawów skokowych.",
+        },
+        {
+          q: "Jaką siłę ciągu generuje nachylenie od 15° do 20°?",
+          a: "Dla dorosłego o wadze 77–90 kg kąt 15°–20° wytwarza około 14 do 25 kg łagodnego wzdłużnego odciążenia.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Inversietafels vs. Schuine Ontlasting: Waarom Lage-Hoek Tractie Veiliger Is",
+      category: "Alternatief voor Inversie",
+      readTime: "8 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Wervelkolombiomechanica",
+        role: "Onderzoek naar Ruggezondheid",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (sinds 1996)",
+      },
+      excerpt:
+        "Ondersteboven hangen bij 60°–90° verhoogt oog- en schedeldruk en knelt de enkels af. Ontdek de fysica van gecontroleerde 8°–35° ontlasting op verend grenenhout.",
+      sections: [
+        {
+          id: "gravity-paradox",
+          heading: "1. De Zwaartekracht-Paradox van Ondersteboven Hangen",
+          paragraphs: [
+            "Decennialang werden stalen inversietafels gepromoot als thuisstandaard. Toch zijn het menselijk hart- en vaatstelsel en de ogen niet gebouwd om langdurig ondersteboven te hangen.",
+            "Oogheelkundige studies tonen duidelijke stijgingen van de oogdruk (IOP) bij volledige inversie, terwijl veneus bloed zich ophoopt in het hoofd — ongeschikt bij hoge bloeddruk, glaucoom, duizeligheid of bijholtedruk.",
+          ],
+        },
+        {
+          id: "ankle-and-support",
+          heading: "2. Enkelknelling en Gebrek aan Rugondersteuning",
+          paragraphs: [
+            "Traditionele inversietafels zetten de enkels vast en hangen het volledige gewicht van het bovenlichaam aan knieën en SI-gewrichten. Veel gebruikers haken alleen al af door enkelklachten.",
+            "Bovendien werkt vrij hangen zonder doorlopende rugsteun overstrekking van de onderrug in de hand en lokt het beschermende spierspasmen uit.",
+          ],
+        },
+        {
+          id: "low-angle-physics",
+          heading: "3. Gecontroleerde Lage-Hoek Fysica (8° tot 35°)",
+          paragraphs: [
+            "Op het gepatenteerde Evminov Board (VS-patent 6,869,387 B2) blijft het hoofd boven het hart terwijl de wervelkolom rust op verend Karpaten-grenen. Bij 18° ervaart een volwassene van 82 kg ~19 kg zachte axiale ontlasting.",
+            "Zonder hoofddruk of enkelklemmen ontspant het zenuwstelsel de rug binnen seconden en zijn actieve stabilisatie-oefeningen met kleine uitslag mogelijk.",
+          ],
+          bullets: [
+            "Hoofd boven hartniveau — geen rood aanlopend gezicht of bijholtedruk.",
+            "Geen enkel- of knieklemmen — handen rusten comfortabel aan de gevoerde wagen.",
+            "Natuurlijke houtvering ondersteunt de onderrug en voorkomt overstrekking.",
+            "Klapt op tot 6 cm aan de muur in plaats van ruim 1,4 m² vloeroppervlak in te nemen.",
+          ],
+        },
+        {
+          id: "who-should-switch",
+          heading: "4. Het Juiste Alternatief voor Thuis Kiezen",
+          paragraphs: [
+            "Zoekt u dagelijkse ontlasting zonder duizeligheid, enkelpijn en een gigantisch stalen frame, dan biedt het schuine houten bord nauwkeurige controle, een gratis Glisson-lus voor de nek en ruim 20 jaar levensduur.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Is een schuine rugplank voor 50-plussers veiliger dan een Teeter inversietafel?",
+          a: "In de meeste gevallen wel, want liggen met het hoofd omhoog bij 8°–25° voorkomt pieken in oog- en schedeldruk en ontziet de enkelgewrichten.",
+        },
+        {
+          q: "Hoeveel trekkracht geeft een hoek van 15° tot 20°?",
+          a: "Voor een volwassene van 77–90 kg ontstaat bij 15° tot 20° circa 14 tot 25 kg milde lengte-ontlasting.",
+        },
+      ],
+    },
   },
   "how-to-decompress-herniated-disc-l4-l5-at-home": {
     es: {
@@ -562,6 +686,102 @@ const GUIDE_TRANSLATIONS: Record<
         {
           q: "Wie viele Minuten sollten Einsteiger auf dem Evminov Board beginnen?",
           a: "Starten Sie mit 6 bis 8 Minuten bei 8°–12° ein- bis zweimal täglich und steigern Sie allmählich auf 10–15 Minuten.",
+        },
+      ],
+    },
+    pl: {
+      title:
+        "Przewodnik Odciążenia Lędźwi w Domu: Biomechanika Dysku L4–L5 / L5–S1 i Progresja Kątów",
+      category: "Biomechanika Odcinka Lędźwiowego",
+      readTime: "9 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania nad Zdrowiem Kręgosłupa",
+        credentials: "30 lat dokumentacji Metody Evminova (od 1996)",
+      },
+      excerpt:
+        "Zrozum, dlaczego krążki międzykręgowe dorosłych nie mają bezpośredniego ukrwienia, jak łagodny ruch wspiera wymianę płynów oraz jak bezpiecznie zwiększać kąt z 8° do 25°.",
+      sections: [
+        {
+          id: "avascular-biology",
+          heading: "1. Dlaczego krążki lędźwiowe potrzebują odciążonej wymiany płynów",
+          paragraphs: [
+            "Segmenty L4–L5 i L5–S1 dźwigają ponad 60% ciężaru górnej połowy ciała podczas siedzenia i podnoszenia. Ponieważ krążki dorosłych są beznaczyniowe, odżywiają się poprzez dyfuzję osmotyczną przez płytki graniczne.",
+            "Gdy obciążenie grawitacyjne zostaje zdjęte na równi pochyłej i połączone z rytmicznymi mikroruchami, wymiana osmotyczna wspiera powrót płynów oraz składników odżywczych do tkanki dysku.",
+          ],
+        },
+        {
+          id: "three-stage-progression",
+          heading: "2. 3-Etapowa Progresja według Metody Evminova",
+          paragraphs: [
+            "Zbyt szybkie przejście do stromych kątów wywołuje obronny skurcz mięśni. Klasyczna progresja buduje tolerancję krok po kroku:",
+          ],
+          bullets: [
+            "Etap 1 — Łagodne Odciążenie (Tygodnie 1–2, 8°–12°): 8 min leżenia na plecach z oddechem przeponowym i poruszaniem stopami.",
+            "Etap 2 — Aktywacja Mięśni Głębokich (Tygodnie 3–6, 14°–22°): Łagodne przechyły miednicy i ślizgi nóg pobudzające mięsień wielodzielny.",
+            "Etap 3 — Codzienna Pielęgnacja (Na stałe, 15°–30°): 10 min raz lub dwa razy dziennie jako równowaga dla siedzenia.",
+          ],
+        },
+        {
+          id: "safety-screening",
+          heading: "3. Medyczne Sygnały Alarmowe i Przeciwwskazania",
+          paragraphs: [
+            "Domowe deski kondycjonujące to sprzęt ogólnokondycyjny i wellness (kod HTS 9506.91.0030) i nigdy nie zastępują pomocy lekarskiej przy opadaniu stopy, zaburzeniach pęcherza lub jelit, świeżym urazie czy narastającym bólu promieniującym do nogi.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Od ilu minut początkujący powinni zaczynać ćwiczenia na Desce Evminova?",
+          a: "Zacznij od 6 do 8 minut pod kątem 8°–12° raz lub dwa razy dziennie i stopniowo wydłużaj czas do 10–15 minut.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Gids voor Onderrug-Ontlasting Thuis: L4–L5 / L5–S1 Schijfbiomechanica & Hoekprogressie",
+      category: "Lumbale Biomechanica",
+      readTime: "9 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Wervelkolombiomechanica",
+        role: "Onderzoek naar Ruggezondheid",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (sinds 1996)",
+      },
+      excerpt:
+        "Begrijp waarom volwassen tussenwervelschijven geen directe bloedtoevoer hebben, hoe zachte beweging de vloeistofuitwisseling bevordert en hoe u veilig opbouwt van 8° naar 25°.",
+      sections: [
+        {
+          id: "avascular-biology",
+          heading: "1. Waarom lumbale schijven afhankelijk zijn van ontlaste vloeistofuitwisseling",
+          paragraphs: [
+            "De segmenten L4–L5 en L5–S1 dragen ruim 60% van het bovenlichaamsgewicht tijdens zitten en tillen. Omdat volwassen tussenwervelschijven geen directe bloedvaten hebben (avasculair), worden ze gevoed via osmotische diffusie door de eindplaten.",
+            "Wanneer zwaartekrachtbelasting op een hellend vlak wordt weggenomen en gecombineerd met ritmische microbewegingen, ondersteunt osmotische uitwisseling het terugstromen van vocht en voedingsstoffen in het schijfweefsel.",
+          ],
+        },
+        {
+          id: "three-stage-progression",
+          heading: "2. De 3-Fasen Evminov-Progressie",
+          paragraphs: [
+            "Te snel naar steile hoeken gaan lokt beschermende spierspasmen uit. De klassieke opbouw versterkt stap voor stap de belastbaarheid:",
+          ],
+          bullets: [
+            "Fase 1 — Milde Ontlasting (Weken 1–2, 8°–12°): 8 min rugligging met buikademhaling en enkelbewegingen.",
+            "Fase 2 — Diepe Spieractivatie (Weken 3–6, 14°–22°): Zachte bekkenkantelingen en beenglijders om de multifidus te activeren.",
+            "Fase 3 — Dagelijks Onderhoud (Blijvend, 15°–30°): 10 min een- of tweemaal daags als tegenwicht voor zitten.",
+          ],
+        },
+        {
+          id: "safety-screening",
+          heading: "3. Medische Alarmsignalen & Contra-indicaties",
+          paragraphs: [
+            "Thuis-conditioneringsplanken zijn algemene wellness-apparatuur (HTS 9506.91.0030) en vervangen nooit medische hulp bij een klapvoet, blaas-/darmproblemen, acuut trauma of toenemende uitstralende beenpijn.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Met hoeveel minuten moeten beginners op het Evminov Board starten?",
+          a: "Begin met 6 tot 8 minuten bij 8°–12° een- of tweemaal per dag en bouw geleidelijk op naar 10–15 minuten.",
         },
       ],
     },
@@ -807,6 +1027,102 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title:
+        "Poradnik Siłacza: Odwracanie Kompresji Kręgosłupa po Ciężkim Martwym Ciągu i Przysiadach",
+      category: "Regeneracja Sportowców",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Kondycjonowania Sportowego Evminov",
+        role: "Biomechanika Siły i Mobilności",
+        credentials: "Biomechanika Sportu i Regeneracja w Domowej Siłowni",
+      },
+      excerpt:
+        "Zwis na drążku do podciągania aktywuje mięsień najszerszy grzbietu i utrzymuje napięcie w dole pleców. Zobacz, jak trójboiści i biegacze naprawdę rozluźniają prostowniki grzbietu.",
+      sections: [
+        {
+          id: "barbell-compression",
+          heading: "1. Co Ciężkie Obciążenie Osiowe Robi z Twoim Kręgosłupem",
+          paragraphs: [
+            "Ciężkie przysiady, martwy ciąg i duży kilometraż biegowy ściskają krążki lędźwiowe. Pomiary stadiometryczne pokazują przejściowy spadek wzrostu o 8 do 15 mm po intensywnych sesjach.",
+          ],
+        },
+        {
+          id: "why-pullup-hangs-fail",
+          heading: "2. Dlaczego Zwis na Drążku Pozostawia Plecy Napięte",
+          paragraphs: [
+            "Podczas zwisu potrzebny jest mocny chwyt i napięcie mięśnia najszerszego grzbietu — a najszerszy przyczepia się bezpośrednio do powięzi piersiowo-lędźwiowej, uniemożliwiając pełne odpuszczenie dolnych pleców.",
+            "Na szerokiej desce Wide Heavy-Duty (do 150 kg / 330 lbs) barki i prostowniki grzbietu całkowicie się wyłączają, a nachylenie 20°–30° łagodnie odciąża kręgosłup.",
+          ],
+        },
+        {
+          id: "post-workout-sequence",
+          heading: "3. 10-Minutowa Sekwencja Regeneracji po Treningu",
+          paragraphs: [
+            "Wykonaj to wyciszenie bezpośrednio po treningu nóg lub pleców:",
+          ],
+          bullets: [
+            "Minuty 1–4 (20°): Bierne leżenie na plecach z długim, spokojnym wydechem przez nos.",
+            "Minuty 5–7 (22°–25°): Naprzemienne ślizgi nóg i rozciąganie tyłu uda bez zaokrąglania lędźwi.",
+            "Minuty 8–10 (25°): Skośny trening brzucha bez kompresji oraz mostki biodrowe.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy zawodnik ważący 118 kg (260 lbs) może bezpiecznie korzystać z Deski Evminova?",
+          a: "Tak — wybierz model Wide Panel Heavy-Duty z rdzeniem szerszym o 30%, zaprojektowanym do 150 kg (330 lbs) i 206 cm wzrostu.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Krachtsportersgids: Wervelkolomcompressie Omkeren na Zware Deadlifts & Squats",
+      category: "Herstel voor Sporters",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Team voor Atletische Conditionering",
+        role: "Kracht- & Mobiliteitsbiomechanica",
+        credentials: "Sportbiomechanica & Thuisgym-Herstel",
+      },
+      excerpt:
+        "Hangen aan een optrekstang activeert de latissimus en houdt de onderrug gespannen. Zo ontspannen krachtsporters en hardlopers hun rugstrekkers écht.",
+      sections: [
+        {
+          id: "barbell-compression",
+          heading: "1. Wat Zware Axiale Belasting met Uw Wervelkolom Doet",
+          paragraphs: [
+            "Zware squats, deadlifts en hoge loopvolumes drukken de lumbale schijven samen. Stadiometriemetingen tonen na intensieve sessies een tijdelijke afname van de lichaamslengte met 8 tot 15 mm.",
+          ],
+        },
+        {
+          id: "why-pullup-hangs-fail",
+          heading: "2. Waarom Hangen aan een Optrekstang de Rug Gespannen Houdt",
+          paragraphs: [
+            "Bij hangen zijn sterke gripkracht en latissimus-spanning nodig — en de latissimus hecht direct aan op de thoracolumbale fascie, waardoor de onderrug niet kan loslaten.",
+            "Op het Wide Heavy-Duty Board (tot 150 kg / 330 lbs) schakelen schouders en rugstrekkers volledig uit terwijl een helling van 20°–30° de wervelkolom mild ontlast.",
+          ],
+        },
+        {
+          id: "post-workout-sequence",
+          heading: "3. 10-Minuten Herstelsequentie na de Training",
+          paragraphs: [
+            "Voer deze cooling-down direct na uw been- of rugtraining uit:",
+          ],
+          bullets: [
+            "Minuten 1–4 (20°): Passieve rugligging met lange, rustige uitademingen door de neus.",
+            "Minuten 5–7 (22°–25°): Afwisselend beenglijden en hamstringrek zonder de onderrug bol te trekken.",
+            "Minuten 8–10 (25°): Compressievrije schuine buikspieroefeningen en heupbruggen.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Kan een krachtsporter van 118 kg (260 lbs) het Evminov Board veilig gebruiken?",
+          a: "Ja — kies het Wide Panel Heavy-Duty Board met 30% bredere kern, ontworpen tot 150 kg (330 lbs) en 2,06 m lichaamslengte.",
+        },
+      ],
+    },
   },
   "sciatica-relief-exercises-home-equipment": {
     es: {
@@ -1006,6 +1322,86 @@ const GUIDE_TRANSLATIONS: Record<
         {
           q: "Sollte ich bei stechendem Beinschmerz weiterüben?",
           a: "Niemals. Jede Bewegung sollte spürbar entlasten; wenn Schmerzen weiter ins Bein ausstrahlen, reduzieren Sie den Winkel oder ziehen Sie einen Arzt hinzu.",
+        },
+      ],
+    },
+    pl: {
+      title:
+        "Komfort przy Rwie Kulszowej w Domu: Łagodne Odciążenie Skośne i Bezpieczna Mobilność",
+      category: "Ulga przy Rwie Kulszowej",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania nad Zdrowiem Kręgosłupa",
+        credentials: "30 lat dokumentacji Metody Evminova (od 1996)",
+      },
+      excerpt:
+        "Dlaczego łagodne odciążenie ze zgiętymi kolanami pod kątem 10°–15° rozluźnia napięcie lędźwi i pośladka znacznie wygodniej niż intensywne rozciąganie.",
+      sections: [
+        {
+          id: "mechanical-compression",
+          heading: "1. Zrozumienie Napięcia Mechanicznego Wzdłuż Nerwu Kulszowego",
+          paragraphs: [
+            "Nerw kulszowy wychodzi z korzeni nerwowych L4–S3 i biegnie przez pośladek w dół nogi. Długie zgarbione siedzenie, spięty mięsień gruszkowaty i ściśnięte krążki nasilają podrażnienie mechaniczne.",
+          ],
+        },
+        {
+          id: "gentle-bent-knee-sequence",
+          heading: "2. Łagodna Sekwencja 3 Kroków na Skośnej Desce",
+          paragraphs: [
+            "W okresach wrażliwości mocne rozciąganie przy wyprostowanej nodze pociąga podrażniony nerw. Zawsze zaczynaj ostrożnie pod niskim kątem:",
+          ],
+          bullets: [
+            "Krok 1 (10°, 4 min): Odprężone leżenie na plecach z lekko ugiętymi kolanami.",
+            "Krok 2 (12°–15°, 4 min): Powolne ruchy stopami i bezbolesne, jednonóż ślizgi wzdłuż deski.",
+            "Krok 3 (Bezpieczne Zejście): 2 min odpoczynku, następnie powolne przetoczenie na bok przed wstaniem.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy powinienem ćwiczyć dalej, jeśli pojawia się kłujący ból w nodze?",
+          a: "Nigdy. Każdy ruch powinien przynosić wyraźne odciążenie; jeśli ból promieniuje dalej w dół nogi, zmniejsz kąt lub skonsultuj się z lekarzem.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Ischias-Comfort Thuis: Milde Schuine Ontlasting & Voorzichtige Mobiliteit",
+      category: "Ischias Verlichting",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Wervelkolombiomechanica",
+        role: "Onderzoek naar Ruggezondheid",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (sinds 1996)",
+      },
+      excerpt:
+        "Waarom milde ontlasting met gebogen knieën bij 10°–15° onderrug- en bilspanning veel prettiger verlicht dan intensief rekken.",
+      sections: [
+        {
+          id: "mechanical-compression",
+          heading: "1. Mechanische Spanning Langs de Heupzenuw Begrijpen",
+          paragraphs: [
+            "De heupzenuw (nervus ischiadicus) ontspringt uit de zenuwwortels L4–S3 en loopt via de bil omlaag het been in. Lang gebogen zitten, een gespannen piriformisspier en samengedrukte schijven versterken mechanische prikkeling.",
+          ],
+        },
+        {
+          id: "gentle-bent-knee-sequence",
+          heading: "2. Milde 3-Stappen Sequentie op de Schuine Plank",
+          paragraphs: [
+            "In gevoelige periodes trekt diep rekken met een gestrekt been aan de geprikkelde zenuw. Begin altijd behoedzaam onder een lage hoek:",
+          ],
+          bullets: [
+            "Stap 1 (10°, 4 min): Ontspannen rugligging met licht gebogen knieën.",
+            "Stap 2 (12°–15°, 4 min): Langzame enkelbewegingen en pijnvrij eenbenig glijden.",
+            "Stap 3 (Veilig Afstappen): 2 min rusten en daarna voorzichtig op de zij rollen voordat u opstaat.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Moet ik doorgaan als ik stekende pijn in het been voel?",
+          a: "Nooit. Elke beweging moet merkbaar ontlasten; als de pijn verder het been in uitstraalt, verlaagt u de hoek of raadpleegt u een arts.",
         },
       ],
     },
@@ -1211,6 +1607,86 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title:
+        "7-Minutowy Reset Kręgosłupa w Pracy Zdalnej: Odwróć 9 Godzin Siedzenia i Napięcie Karku",
+      category: "Ergonomia Biurowa",
+      readTime: "7 min czytania",
+      author: {
+        name: "Grupa Ergonomii Evminov",
+        role: "Postawa i Mobilność w Pracy",
+        credentials: "Specjaliści Domowej Higieny Kręgosłupa",
+      },
+      excerpt:
+        "Nawet fotel biurowy za $1,500 nie usuwa kompresji grawitacyjnej. Zobacz, jak programiści i pracownicy biurowi odciążają plecy w 7 minut.",
+      sections: [
+        {
+          id: "seated-pressure",
+          heading: "1. Biomechaniczny Koszt 9 Godzin na Krześle",
+          paragraphs: [
+            "Pochylone siedzenie gwałtownie zwiększa ciśnienie wewnątrzkrążkowe w odcinku lędźwiowym, a pochylenie głowy pod kątem 45° nad laptopem podnosi obciążenie karku z 5 kg do niemal 22 kg.",
+          ],
+        },
+        {
+          id: "seven-minute-protocol",
+          heading: "2. Codzienny 7-Minutowy Reset w Domowym Biurze",
+          paragraphs: [
+            "Schowaj składaną deskę 2-częściową w szafie lub za drzwiami — albo skorzystaj z wolnostojącego stojaka bez wiercenia:",
+          ],
+          bullets: [
+            "Minuty 1–3 (15°): Otwarcie klatki piersiowej na plecach z 10 głębokimi oddechami.",
+            "Minuty 4–5 (10°): Łagodna trakcja szyjna z dołączoną Pętlą Glissona.",
+            "Minuty 6–7 (16°): Powolne ślizgi jedną nogą dla rozciągnięcia mięśnia psoas.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy najemcy mogą korzystać z Deski Evminova bez wiercenia w ścianie?",
+          a: `Tak! Ze składanym wolnostojącym stojakiem (${IS_CANADA ? "$395 CAD" : "$275"}) ściany pozostają nienaruszone przy zajęciu poniżej 0,33 m² powierzchni.`,
+        },
+      ],
+    },
+    nl: {
+      title:
+        "7-Minuten Rug-Reset voor Thuiswerkers: 9 Uur Zitten & Tech-Neck Compenseren",
+      category: "Kantoorergonomie",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Ergonomie Groep",
+        role: "Houding & Mobiliteit op de Werkplek",
+        credentials: "Specialisten in Thuishygiëne voor de Wervelkolom",
+      },
+      excerpt:
+        "Zelfs een bureaustoel van $1.500 heft zwaartekrachtcompressie niet op. Zo ontlasten softwareontwikkelaars en kantoormedewerkers hun rug in 7 minuten.",
+      sections: [
+        {
+          id: "seated-pressure",
+          heading: "1. De Biomechanische Kosten van 9 Uur op een Stoel",
+          paragraphs: [
+            "Voorovergebogen zitten verhoogt de intradiscale druk in de onderrug fors, terwijl een kijkhoek van 45° naar een laptop de nekbelasting verhoogt van 5 kg naar bijna 22 kg.",
+          ],
+        },
+        {
+          id: "seven-minute-protocol",
+          heading: "2. De Dagelijkse 7-Minuten Reset in het Thuiskantoor",
+          paragraphs: [
+            "Berg het 2-delige inklapbord op in een kast of achter de deur — of gebruik de vrijstaande standaard zonder boren:",
+          ],
+          bullets: [
+            "Minuten 1–3 (15°): Borstkas-opening in rugligging met 10 diepe ademhalingen.",
+            "Minuten 4–5 (10°): Milde cervicale tractie met de meegeleverde Glisson-lus.",
+            "Minuten 6–7 (16°): Langzaam eenbenig glijden om de psoas te verlengen.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Kunnen huurders het Evminov Board gebruiken zonder in de muur te boren?",
+          a: `Ja! Met de demonteerbare vrijstaande standaard (${IS_CANADA ? "$395 CAD" : "$275"}) blijven muren volledig intact op minder dan 0,33 m² vloeroppervlak.`,
+        },
+      ],
+    },
   },
   "toothbrush-for-the-spine-daily-disc-hygiene": {
     es: {
@@ -1390,6 +1866,78 @@ const GUIDE_TRANSLATIONS: Record<
         {
           q: "Wie viele Minuten täglich reichen für präventive Wirbelsäulen-Hygiene?",
           a: "Kurze, regelmäßige Einheiten von 8 bis 12 Minuten ein- bis zweimal täglich sind deutlich wirksamer als seltene lange Trainings.",
+        },
+      ],
+    },
+    pl: {
+      title:
+        "„Szczoteczka do Kręgosłupa”: Dlaczego 10 Minut Codziennie Wygrywa z Reagowaniem na Ból",
+      category: "Profilaktyczna Higiena Kręgosłupa",
+      readTime: "8 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Dziedzictwo Zdrowia Kręgosłupa",
+        credentials: "Archiwum Metodyczne Wiaczesława Evminova (od 1996)",
+      },
+      excerpt:
+        "Codziennie szczotkujemy 32 zęby, by uniknąć kryzysu, ale ignorujemy 32 kręgi aż do pierwszego bólu. Poznaj profilaktyczną filozofię stojącą za Metodą Evminova.",
+      sections: [
+        {
+          id: "jama-evidence",
+          heading: "1. Co Pokazują Duże Przeglądy Systematyczne",
+          paragraphs: [
+            "Przegląd systematyczny w JAMA Internal Medicine (Steffens i in., 30 850 uczestników) wykazał, że ustrukturyzowany ruch połączony z edukacją stanowi najbardziej niezawodne podejście do zapobiegania nawrotom dolegliwości lędźwiowych.",
+            "Globalne wytyczne WHO 2023 również przedkładają niefarmakologiczny, ustrukturyzowany ruch nad wyłącznie bierne rozwiązania doraźne.",
+          ],
+        },
+        {
+          id: "thirty-two-vertebrae",
+          heading: "2. Ekonomia Codziennej 10-Minutowej Profilaktyki",
+          paragraphs: [
+            `Wiaczesław Evminov wprowadził koncepcję „codziennej higieny kręgosłupa” w latach 90. Jedna ręcznie wykonana deska od ${IS_CANADA ? "$620 CAD" : "$455"} służy przez ponad 20 lat trzyosobowej rodzinie — to ok. ${IS_CANADA ? "$10.30 CAD" : "$7.60"} na osobę rocznie.`,
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Ile minut dziennie wystarcza do profilaktycznej higieny kręgosłupa?",
+          a: "Krótkie, regularne sesje po 8–12 minut raz lub dwa razy dziennie są znacznie skuteczniejsze niż rzadkie długie treningi.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "De 'Tandenborstel voor de Wervelkolom': Waarom 10 Minuten Per Dag Beter Werkt dan Reactieve Zorg",
+      category: "Preventieve Wervelkolomhygiëne",
+      readTime: "8 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Wervelkolombiomechanica",
+        role: "Erfgoed in Ruggezondheid",
+        credentials: "Methode-archief van Vjatsjeslav Evminov (sinds 1996)",
+      },
+      excerpt:
+        "We poetsen dagelijks 32 tanden om problemen voor te zijn, maar negeren 32 wervels tot de eerste klacht. De preventieve filosofie achter Evminov.",
+      sections: [
+        {
+          id: "jama-evidence",
+          heading: "1. Wat Grote Systematische Overzichtsstudies Tonen",
+          paragraphs: [
+            "Een systematische review in JAMA Internal Medicine (Steffens et al., 30.850 deelnemers) concludeerde dat gestructureerde beweging gecombineerd met educatie de meest betrouwbare maatregel is om terugkerende onderrugklachten te voorkomen.",
+            "Ook de wereldwijde WHO-richtlijnen van 2023 geven voorrang aan niet-medicamenteuze, gestructureerde beweging boven puur passieve tijdelijke oplossingen.",
+          ],
+        },
+        {
+          id: "thirty-two-vertebrae",
+          heading: "2. De Economie van Dagelijkse 10-Minuten Preventie",
+          paragraphs: [
+            `Vjatsjeslav Evminov introduceerde in de jaren 90 het principe van 'dagelijkse wervelkolomhygiëne'. Eén handgemaakt bord vanaf ${IS_CANADA ? "$620 CAD" : "$455"} gaat ruim 20 jaar mee voor een gezin van drie — ongeveer ${IS_CANADA ? "$10.30 CAD" : "$7.60"} per persoon per jaar.`,
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Hoeveel minuten per dag is genoeg voor preventieve wervelkolomhygiëne?",
+          a: "Korte, regelmatige sessies van 8 tot 12 minuten een- of tweemaal per dag zijn aanzienlijk effectiever dan zelden lang trainen.",
         },
       ],
     },
@@ -1645,6 +2193,106 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title:
+        "Kompletny Przewodnik Zakupu i Montażu w Domu (Słupki Ścienne 16\" USA, HSA/FSA i Modele)",
+      category: "Poradnik Zakupowy",
+      readTime: "10 min czytania",
+      author: {
+        name: "Zespół Doradztwa i Logistyki Evminov USA",
+        role: "Wysyłka i Wsparcie, Glendale, Kalifornia",
+        credentials: "Specjaliści Montażu USA i HSA/FSA",
+      },
+      excerpt:
+        "Wszystko przed zamówieniem: wybór między sosną, olchą lub modelem Wide, montaż do słupków 16\", stojak dla najemców bez wiercenia oraz rachunki HSA/FSA.",
+      sections: [
+        {
+          id: "choosing-your-model",
+          heading: "1. Przegląd 2 Modeli Składanych i 6 Oficjalnych Akcesoriów",
+          paragraphs: [
+            "Optymalny wybór zależy od wzrostu, wagi (do 100 kg lub >100 kg) oraz dostępnej przestrzeni. Oba modele są dostępne w kolorze Jasnym i Ciemnym w tej samej cenie.",
+          ],
+          bullets: [
+            `Składana 3-Częściowa 230–245 cm — Standard 26 cm (${IS_CANADA ? "$635 CAD Direct / $777 CAD Express" : "$480 Direct / $595 Express"}): Do 100 kg (220 lbs) i 193 cm; 3 rozkładane panele.`,
+            `Składana 3-Częściowa — Wzmocniona 30 cm (${IS_CANADA ? "$735 CAD Direct / $835 CAD Express" : "$510 Direct / $630 Express"}): Dla osób >100 kg (do 150 kg / 330 lbs) i o szerszych barkach.`,
+            `2-Częściowa „Spine Toothbrush” — Standard 26 cm (${IS_CANADA ? "$620 CAD Direct / $770 CAD Express" : "$455 Direct / $565 Express"}): Kompaktowy model składany z 2 części.`,
+            `2-Częściowa „Spine Toothbrush” — Wzmocniona 30 cm (${IS_CANADA ? "$705 CAD Direct / $830 CAD Express" : "$495 Direct / $595 Express"}): Kompaktowa szeroka wersja 30 cm dla >100 kg.`,
+            `Oficjalne Akcesoria: 4-cz. Stojak Drabinkowy (${IS_CANADA ? "$395 CAD" : "$275"}), Haki (${IS_CANADA ? "$50 CAD" : "$35"}), Zestawy Pokrowców (${IS_CANADA ? "$150 CAD" : "$105"}), 2-cz. Panele Ochronne na Ścianę (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
+          ],
+        },
+        {
+          id: "us-wall-mounting",
+          heading: "2. Montaż do Standardowych Słupków (16\") lub Stojak bez Wiercenia",
+          paragraphs: [
+            "Montaż trwa ~15 minut: zlokalizuj jeden drewniany słupek w ścianie, wywierć dwa otwory prowadzące i przykręć dołączony uchwyt. Po złożeniu deska odstaje zaledwie 6 cm od ściany.",
+            `Wynajmujesz mieszkanie? Dodaj składany wolnostojący stojak (${IS_CANADA ? "$395 CAD" : "$275"}) — całkowicie bez wiercenia otworów.`,
+          ],
+        },
+        {
+          id: "hsa-fsa-step-by-step",
+          heading: "3. Wykorzystanie Środków HSA / FSA Przed Opodatkowaniem (~25–35% Oszczędności)",
+          paragraphs: [
+            "Wielu kupujących w USA oszczędza 25%–35% przez HSA/FSA, uzyskując krótkie zaświadczenie Letter of Medical Necessity (LMN) od lekarza i składając nasz szczegółowy rachunek u administratora planu (zależnie od akceptacji planu).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Jak szybko magazyn Evminov USA wysyła zamówienia z Kalifornii?",
+          a: "Zamówienia CA-Express opuszczają nasz magazyn w Glendale, CA ubezpieczoną przesyłką UPS/FedEx: 1–2 dni robocze na Zachodnim Wybrzeżu, 2–3 w centrum/na południu i 3–4 na Wschodnim Wybrzeżu.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Complete Gids voor Aankoop & Thuismontage (16\"-Balkwand, HSA/FSA & Modellen)",
+      category: "Koopgids",
+      readTime: "10 min leestijd",
+      author: {
+        name: "Evminov VS Advies- & Logistiekteam",
+        role: "Verzending & Klantenservice, Glendale, Californië",
+        credentials: "Specialisten in Amerikaanse Montage & HSA/FSA",
+      },
+      excerpt:
+        "Alles vóór uw bestelling: keuze tussen grenen, elzenhout of Wide-model, montage op 16\"-wandstijlen, boorvrije standaard voor huurders en HSA/FSA-bonnen.",
+      sections: [
+        {
+          id: "choosing-your-model",
+          heading: "1. De 2 Inklapmodellen & 6 Officiële Accessoires in Overzicht",
+          paragraphs: [
+            "De juiste keuze hangt af van uw lengte, gewicht (tot 100 kg of >100 kg) en beschikbare ruimte. Beide modellen zijn voor dezelfde prijs verkrijgbaar in Licht of Donker.",
+          ],
+          bullets: [
+            `3-Delig Inklapbaar 230–245 cm — Standaard 26 cm (${IS_CANADA ? "$635 CAD Direct / $777 CAD Express" : "$480 Direct / $595 Express"}): Tot 100 kg (220 lbs) en 1,93 m; 3 demonteerbare delen.`,
+            `3-Delig Inklapbaar — Versterkt 30 cm (${IS_CANADA ? "$735 CAD Direct / $835 CAD Express" : "$510 Direct / $630 Express"}): Voor >100 kg (tot 150 kg / 330 lbs) en brede schouders.`,
+            `2-Delige 'Spine Toothbrush' — Standaard 26 cm (${IS_CANADA ? "$620 CAD Direct / $770 CAD Express" : "$455 Direct / $565 Express"}): Compact 2-delig inklapmodel.`,
+            `2-Delige 'Spine Toothbrush' — Versterkt 30 cm (${IS_CANADA ? "$705 CAD Direct / $830 CAD Express" : "$495 Direct / $595 Express"}): Compacte 30 cm Wide-versie voor >100 kg.`,
+            `Officiële Accessoires: 4-delige Standaard (${IS_CANADA ? "$395 CAD" : "$275"}), Haken (${IS_CANADA ? "$50 CAD" : "$35"}), Draagtassensets (${IS_CANADA ? "$150 CAD" : "$105"}), 2-delige Wandbeschermingspanelen (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
+          ],
+        },
+        {
+          id: "us-wall-mounting",
+          heading: "2. Montage op Standaard Wandstijlen (16\") of Boorvrije Standaard",
+          paragraphs: [
+            "Montage duurt ~15 minuten: zoek één houten wandstijl met een balkzoeker, boor twee geleidegaatjes en schroef de meegeleverde beugel vast. Ingeklapt steekt het bord slechts 6 cm van de muur.",
+            `Woont u in een huurwoning? Voeg de demonteerbare vrijstaande standaard toe (${IS_CANADA ? "$395 CAD" : "$275"}) — volledig zonder boorgaten.`,
+          ],
+        },
+        {
+          id: "hsa-fsa-step-by-step",
+          heading: "3. HSA / FSA Belastingvoordeel Benutten (~25–35% Besparing)",
+          paragraphs: [
+            "Veel Amerikaanse kopers besparen 25%–35% via HSA/FSA door een korte Letter of Medical Necessity (LMN) van hun arts aan te vragen en onze gespecificeerde factuur in te dienen bij hun planbeheerder (onder voorbehoud van goedkeuring).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Hoe snel verzendt Evminov USA vanuit Californië?",
+          a: "CA-Express bestellingen verlaten ons magazijn in Glendale, CA verzekerd via UPS/FedEx: 1–2 werkdagen Westkust, 2–3 Centraal/Zuid en 3–4 Oostkust.",
+        },
+      ],
+    },
   },
   "pediatric-scoliosis-prevention-kids-posture-spine": {
     es: {
@@ -1852,6 +2500,88 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title:
+        "Poradnik Postawy Dzieci i Rodziny: Równoważenie Plecaków i Ekranów w 5 Minut",
+      category: "Postawa Rodzinna i Młodzieżowa",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Postawy Rodzinnej Evminov",
+        role: "Ergonomia Młodzieży i Ruch Symetryczny",
+        credentials: "Archiwum Metodyczne Evminova (od 1996)",
+      },
+      excerpt:
+        "Jak symetryczna powierzchnia drewniana i 5-minutowe rutyny przy muzyce pomagają dzieciom i nastolatkom kształtować zdrowe nawyki postawy.",
+      sections: [
+        {
+          id: "modern-school-posture",
+          heading: "1. Plecaki Szkolne, Ławki i Pozycja przy Smartfonie",
+          paragraphs: [
+            "Uczniowie spędzają 6–8 godzin siedząc, a następnie kolejne godziny przed ekranami i z ciężkimi plecakami — co wcześnie utrwala asymetrię mięśniową i zaokrąglone barki.",
+          ],
+        },
+        {
+          id: "playful-symmetry-routine",
+          heading: "2. Codzienna Postawa w Formie Zabawy (5–8 Minut z Muzyką)",
+          paragraphs: [
+            "Podejście młodzieżowe Evminova stawia na krótkie, rytmiczne i nadzorowane sesje pod łagodnymi kątami 6°–12°:",
+          ],
+          bullets: [
+            "Zawsze nadzoruj dzieci i wybieraj bardzo płaskie kąty (6°–12°).",
+            "Wykonuj każdy ruch ściśle obustronnie i symetrycznie.",
+            "Zaplanuj 5 minut wesołej muzyki od razu po odrobieniu lekcji.",
+            "Przy podejrzeniu skoliozy strukturalnej zawsze skonsultuj się z ortopedą dziecięcym.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy jedna deska pasuje zarówno dla 9-letniego dziecka, jak i ojca o wzroście 188 cm?",
+          a: "Tak. Przesuwany wózek dopasowuje się w 5 sekund na całej długości deski do każdego członka rodziny.",
+        },
+      ],
+    },
+    nl: {
+      title:
+        "Gids voor Kinder- & Gezinshouding: Rugzakken & Schermen in 5 Minuten Compenseren",
+      category: "Gezins- & Jeugdhouding",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Team voor Gezinshouding",
+        role: "Jeugdergonomie & Symmetrische Beweging",
+        credentials: "Evminov Methode-Archief (sinds 1996)",
+      },
+      excerpt:
+        "Hoe een symmetrisch houten vlak en routines van 5 minuten met muziek kinderen en tieners helpen gezonde houdingsgewoonten te ontwikkelen.",
+      sections: [
+        {
+          id: "modern-school-posture",
+          heading: "1. Schooltassen, Bureauwerk & Smartphonehouding",
+          paragraphs: [
+            "Schoolkinderen zitten 6–8 uur per dag, gevolgd door uren achter schermen en het dragen van zware rugzakken — wat vroeg spierasymmetrie en naar voren hangende schouders bevordert.",
+          ],
+        },
+        {
+          id: "playful-symmetry-routine",
+          heading: "2. Dagelijkse Houding Speels Maken (5–8 Minuten met Muziek)",
+          paragraphs: [
+            "De Evminov-jeugdaanpak draait om korte, ritmische en begeleide sessies onder milde hoeken van 6°–12°:",
+          ],
+          bullets: [
+            "Houd altijd toezicht op kinderen en kies zeer vlakke hoeken (6°–12°).",
+            "Voer elke beweging strikt tweezijdig en symmetrisch uit.",
+            "Plan 5 minuten vrolijke muziek direct na het huiswerk in.",
+            "Raadpleeg bij vermoeden van structurele scoliose altijd een kinderorthopeed.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Past één bord voor zowel een kind van 9 jaar als een vader van 1,88 m?",
+          a: "Ja. De verschuifbare wagen past zich in 5 seconden langs het hele bord aan voor elk gezinslid.",
+        },
+      ],
+    },
   },
   "hsa-fsa-spinal-decompression-lmn-guide": {
     es: {
@@ -2041,6 +2771,70 @@ const GUIDE_TRANSLATIONS: Record<
         {
           q: "Benötige ich einen Letter of Medical Necessity (LMN)?",
           a: "Ja, die meisten HSA/FSA-Administratoren verlangen eine ärztliche LMN-Empfehlung zusammen mit unserer detaillierten Rechnung.",
+        },
+      ],
+    },
+    pl: {
+      title: "HSA, FSA i Kanadyjskie Świadczenia Zdrowotne dla Deski Evminova (Poradnik LMN)",
+      category: "HSA / FSA i Refundacja",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Dokumentacja Refundacji USA i Kanada",
+        credentials: "30 lat dokumentacji Metody Evminova (od 1996)",
+      },
+      excerpt:
+        "Nie trać środków FSA przed 31 grudnia: instrukcja krok po kroku dotycząca nieopodatkowanego zwrotu z zaświadczeniem LMN w USA i Kanadzie.",
+      sections: [
+        {
+          id: "hsa-fsa-overview",
+          heading: "1. Oszczędź ok. 25%–35% przed opodatkowaniem dzięki HSA / FSA i LMN",
+          paragraphs: [
+            "Deski Evminova są sklasyfikowane jako sprzęt ogólnokondycyjny i wellness do pielęgnacji kręgosłupa (kod HTS 9506.91.0030). Z zaświadczeniem Letter of Medical Necessity (LMN) od lekarza lub fizjoterapeuty wiele planów HSA/FSA w USA oraz kanadyjskich polis Extended Health zwraca wydatek (zależnie od akceptacji planu).",
+          ],
+          bullets: [
+            "Szacowana oszczędność podatkowa: ok. 25%–35%.",
+            "Szczegółowa faktura (USD lub CAD) wystawiana natychmiast po zamówieniu.",
+            "Lista kontrolna LMN do wydruku dostępna w Portalu Pacjenta Evminov.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy potrzebuję zaświadczenia Letter of Medical Necessity (LMN)?",
+          a: "Tak, większość administratorów planów HSA/FSA wymaga lekarskiej rekomendacji LMN wraz z naszą szczegółową fakturą.",
+        },
+      ],
+    },
+    nl: {
+      title: "HSA, FSA & Canadese Zorgvergoedingen voor het Evminov Board (LMN-Gids)",
+      category: "HSA / FSA & Vergoeding",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Documentatie voor Vergoedingen VS & Canada",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (sinds 1996)",
+      },
+      excerpt:
+        "Laat uw FSA-tegoed niet verlopen op 31 december: stapsgewijze gids voor belastingvrije vergoeding met een LMN in de VS en Canada.",
+      sections: [
+        {
+          id: "hsa-fsa-overview",
+          heading: "1. Bespaar ca. 25%–35% vóór belasting met HSA / FSA & LMN",
+          paragraphs: [
+            "Evminov Boards zijn geclassificeerd als algemene wellness- en rugconditioneringsapparatuur (HTS 9506.91.0030). Met een Letter of Medical Necessity (LMN) van uw arts of fysiotherapeut vergoeden veel Amerikaanse HSA/FSA-plannen en Canadese Extended Health-polissen de aankoop (onder voorbehoud van goedkeuring).",
+          ],
+          bullets: [
+            "Geschatte belastingbesparing: ca. 25%–35%.",
+            "Gespecificeerde factuur (USD of CAD) direct na bestelling meegeleverd.",
+            "Printbare LMN-checklist beschikbaar in het Evminov Patiëntenportaal.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Heb ik een Letter of Medical Necessity (LMN) nodig?",
+          a: "Ja, de meeste HSA/FSA-beheerders vereisen een medische LMN-verklaring samen met onze gespecificeerde factuur.",
         },
       ],
     },
@@ -2259,6 +3053,74 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title: "Zakup Oryginalnej Deski Evminova w USA i Kanadzie: Oferta 3- i 2-Częściowa oraz Wysyłka (~2 Tyg.)",
+      category: "Poradnik Zakupowy USA i Kanada",
+      readTime: "8 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Oficjalny Przewodnik Wysyłki po Ameryce Płn.",
+        credentials: "30 lat dokumentacji Metody Evminova (od 1996)",
+      },
+      excerpt:
+        "Oficjalna oferta na Amerykę Północną: deska 3-częściowa (230–245 cm), kompaktowa 2-częściowa w szerokości 26 lub 30 cm, 4 oryginalne akcesoria, dostawa kurierem ~2 tygodnie i 1 rok gwarancji.",
+      sections: [
+        {
+          id: "official-6-item-lineup",
+          heading: "1. Pełna Oferta dla USA i Kanady (Dostawa Kurierem ~2 Tygodnie)",
+          paragraphs: [
+            "Ponieważ międzynarodowi kurierzy ograniczają długość paczki do 120 cm, do Ameryki Północnej wysyłamy wyłącznie precyzyjnie łączone modele składane — w komplecie z Pętlą Glissona, zestawem montażowym, instrukcją, paszportem produktu i roczną gwarancją:",
+          ],
+          bullets: [
+            "1. 3-częściowa Deska Evminova (230–245 cm): 26 cm Standard (≤100 kg) lub 30 cm Wzmocniona (>100 kg), kolor Jasny lub Ciemny.",
+            "2. 2-częściowa Deska Evminova: 26 cm Standard lub 30 cm Wzmocniona, kolor Jasny lub Ciemny.",
+            "3. 4-częściowy Składany Stojak Drabinkowy (maks. 123 cm) do modeli 26 cm i 30 cm.",
+            "4. Haki montażowe do stojaka drabinkowego lub drabinki gimnastycznej.",
+            "5. Zestaw 2 pokrowców (deska 3-częściowa) i 6. Pojedynczy pokrowiec (deska 2-częściowa).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Ile trwa wysyłka do USA i Kanady?",
+          a: "Około 2 tygodni międzynarodową przesyłką kurierską ze śledzeniem.",
+        },
+      ],
+    },
+    nl: {
+      title: "Origineel Evminov Board Kopen in VS & Canada: 3- & 2-Delige Lijn & ~2 Weken Levering",
+      category: "Koopgids VS & Canada",
+      readTime: "8 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Noord-Amerika Verzendgids",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (sinds 1996)",
+      },
+      excerpt:
+        "Officieel Noord-Amerika assortiment: 3-delig bord (230–245 cm), compact 2-delig bord in 26 of 30 cm, 4 originele accessoires, ~2 weken koerierslevering en 1 jaar garantie.",
+      sections: [
+        {
+          id: "official-6-item-lineup",
+          heading: "1. Volledig Assortiment voor VS & Canada (~2 Weken Koerierslevering)",
+          paragraphs: [
+            "Omdat internationale pakketdiensten een maximale pakketlengte van 120 cm hanteren, leveren wij naar Noord-Amerika uitsluitend nauwkeurig gekoppelde inklapmodellen — inclusief Glisson-lus, wandmontageset, handleiding, productpaspoort en 1 jaar garantie:",
+          ],
+          bullets: [
+            "1. 3-Delig Evminov Board (230–245 cm): 26 cm Standaard (≤100 kg) of 30 cm Versterkt (>100 kg), Licht of Donker.",
+            "2. 2-Delig Evminov Board: 26 cm Standaard of 30 cm Versterkt, Licht of Donker.",
+            "3. 4-Delige Demonteerbare Standaard (max. 123 cm) voor 26 cm- en 30 cm-modellen.",
+            "4. Bevestigingshaken voor standaard of wandrek.",
+            "5. 2-Tassen Draagset (3-delig bord) & 6. Enkele Draagtas (2-delig bord).",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Hoe lang duurt de verzending naar de VS en Canada?",
+          a: "Ongeveer 2 weken via internationale koeriersdienst met track & trace.",
+        },
+      ],
+    },
   },
   "glisson-loop-cervical-traction-neck-relief-guide": {
     es: {
@@ -2401,6 +3263,60 @@ const GUIDE_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      title: "Pętla Glissona w Domu: Łagodne Odciążenie Szyi 8°–12° przy Szyi od Ekranów i C5–C6",
+      category: "Odcinek Szyjny i Kark",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Ergonomia Szyjna i Bezpieczeństwo w Domu",
+        credentials: "30 lat dokumentacji Metody Evminova (Od 1996)",
+      },
+      excerpt:
+        "Dlaczego wyściełana Pętla Glissona (gratis z każdą Deską Evminova) pod łagodnym kątem 8°–12° jest delikatniejsza niż pionowe wyciągi drzwiowe z obciążeniem.",
+      sections: [
+        {
+          id: "why-inclined-beats-hanging",
+          heading: "1. Łagodna Trakcja z Podparciem 8°–12° zamiast Ciężkich Odważników",
+          paragraphs: [
+            "Na sprężystej drewnianej desce plecy pozostają w pełni podparte, dzięki czemu przy kącie 8°–12° działa jedynie minimalna, w pełni kontrolowana siła ciągu. Przy zdiagnozowanej przepuklinie C5–C6, drętwieniu lub zawrotach głowy zawsze najpierw skonsultuj się z lekarzem.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy Pętla Glissona jest dołączona gratis do każdej Deski Evminova?",
+          a: "Tak, każda 3-częściowa i 2-częściowa Deska Evminova zawiera oryginalną wyściełaną Pętlę Glissona bezpłatnie.",
+        },
+      ],
+    },
+    nl: {
+      title: "Glisson-Lus Thuis Gebruiken: Milde 8°–12° Nek-Ontlasting bij Tech-Neck & C5–C6",
+      category: "Nek & Schouders",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Biomechanica Redactie",
+        role: "Nekergonomie & Thuisveiligheid",
+        credentials: "30 Jaar Documentatie van de Evminov-Methode (Sinds 1996)",
+      },
+      excerpt:
+        "Waarom de gevoerde Glisson-lus (gratis bij elk Evminov Board) onder een milde hoek van 8°–12° zachter is dan verticale deurtractie met gewichten.",
+      sections: [
+        {
+          id: "why-inclined-beats-hanging",
+          heading: "1. Milde 8°–12° Ondersteunde Tractie in Plaats van Zware Gewichten",
+          paragraphs: [
+            "Op het verende houten bord blijft de rug volledig ondersteund, zodat bij 8°–12° slechts een minimale, altijd controleerbare trekkracht werkt. Overleg bij een vastgestelde C5–C6-hernia, gevoelloosheid of duizeligheid altijd eerst met een arts.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Wordt de Glisson-lus gratis meegeleverd bij elk Evminov Board?",
+          a: "Ja, elk 3-delig en 2-delig Evminov Board bevat de originele gevoerde Glisson-lus kosteloos.",
+        },
+      ],
+    },
   },
   "best-home-spinal-decompression-devices-2026-guide": {
     es: {
@@ -2523,6 +3439,54 @@ const GUIDE_TRANSLATIONS: Record<
         { q: "Welches Gerät ist am sichersten, wenn man nicht kopfüber hängen möchte?", a: "Das schräge Evminov Board (8°–25° Kopf-oben) vermeidet Blutstau im Kopf und kombiniert sanfte Entlastung mit aktivem Stabilisatorentraining." },
       ],
     },
+    pl: {
+      title: "Najlepsze Domowe Urządzenia do Dekompresji Kręgosłupa (2026): Inwersja vs. Pneumatyka vs. Skośna Deska",
+      category: "Poradnik Zakupowy 2026",
+      readTime: "9 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Analiza Sprzętu Domowego", credentials: "30 lat dokumentacji Metody Evminova (Od 1996)" },
+      excerpt: "Rzetelne porównanie 5 kategorii domowego sprzętu w 2026 roku: stoły inwersyjne, trakcja pneumatyczna Saunders/ComforTrac, Nubax, pasy powietrzne oraz skośna Deska Evminova.",
+      sections: [
+        {
+          id: "five-categories-overview",
+          heading: "1. 5 Kategorii Domowej Dekompresji w 2026 Roku",
+          paragraphs: ["Do użytku domowego dostępnych jest pięć zupełnie różnych rozwiązań — o dużych różnicach w bezpieczeństwie i trwałości efektów:"],
+          bullets: [
+            "1. Skośna Deska Evminova (8°–35°): głową w górę, zero nacisku na kostki i kolana, aktywny trening mięśni głębokich + Pętla Glissona gratis.",
+            "2. Stoły Inwersyjne (Teeter, Innova): mocny ciąg, lecz skoki ciśnienia krwi/oczu i duże gabaryty.",
+            "3. Pneumatyczna Trakcja Podłogowa (Saunders, ComforTrac): bezpieczna dla krążenia, lecz całkowicie bierna i wyłącznie lędźwiowa.",
+            "4. Ramy Klęczące (Nubax Trio): bez inwersji, lecz znaczny nacisk na kolana i żebra.",
+            "5. Pasy Powietrzne i Plastikowe Łuki: przystępne cenowo, ale bez aktywnej stabilizacji głębokiej.",
+          ],
+        },
+      ],
+      faqs: [
+        { q: "Które urządzenie jest najbezpieczniejsze, jeśli nie chcę wisieć głową w dół?", a: "Skośna Deska Evminova (8°–25° głową w górę) zapobiega napływowi krwi do głowy i łączy łagodne odciążenie z aktywnym treningiem stabilizatorów." },
+      ],
+    },
+    nl: {
+      title: "Beste Thuisapparaten voor Wervelkolomdecompressie (2026): Inversie vs. Pneumatisch vs. Schuin Bord",
+      category: "Koopgids 2026",
+      readTime: "9 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Thuisapparatuur Analyse", credentials: "30 Jaar Documentatie van de Evminov-Methode (Sinds 1996)" },
+      excerpt: "Eerlijke vergelijking van de 5 thuisapparaat-categorieën in 2026: inversietafels, Saunders/ComforTrac pneumatische tractie, Nubax, luchtriemen en het schuine Evminov Board.",
+      sections: [
+        {
+          id: "five-categories-overview",
+          heading: "1. De 5 Categorieën voor Thuis-Decompressie in 2026",
+          paragraphs: ["Voor thuisgebruik zijn er vijf heel verschillende mechanismen beschikbaar — met grote verschillen in veiligheid en duurzaamheid:"],
+          bullets: [
+            "1. Schuin Evminov Board (8°–35°): hoofd-omhoog, nul enkel-/kniedruk, actieve diepe spiertraining + gratis Glisson-lus.",
+            "2. Inversietafels (Teeter, Innova): sterke trekkracht, maar pieken in bloed-/oogdruk en veel ruimtebeslag.",
+            "3. Pneumatische Vloertractie (Saunders, ComforTrac): vriendelijk voor de bloeddruk, maar puur passief en alleen voor de onderrug.",
+            "4. Knielende Frames (Nubax Trio): zonder inversie, maar hoge druk op knieën en ribben.",
+            "5. Luchtriemen & Kunststof Bogen: betaalbaar, maar zonder actieve diepe stabilisatie.",
+          ],
+        },
+      ],
+      faqs: [
+        { q: "Welk apparaat is het veiligst als je niet ondersteboven wilt hangen?", a: "Het schuine Evminov Board (8°–25° hoofd-omhoog) voorkomt bloedstuwing naar het hoofd en combineert milde ontlasting met actieve stabilisatortraining." },
+      ],
+    },
   },
   "inversion-table-alternative-high-blood-pressure-seniors": {
     es: {
@@ -2610,6 +3574,40 @@ const GUIDE_TRANSLATIONS: Record<
         { q: "Steigt beim Evminov Board das Blut in den Kopf?", a: "Nein — bei 8°–18° bleibt der Kopf entspannt oberhalb des Oberkörpers, ganz ohne Kopfüber-Inversion." },
       ],
     },
+    pl: {
+      title: "Bezpieczna Dekompresja Kręgosłupa przy Nadciśnieniu, Jaskrze i w Wieku 55+ (Bez Wiszenia Głową w Dół)",
+      category: "Bezpieczeństwo i Seniorzy 55+",
+      readTime: "7 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Mobilność Seniorów i Bezpieczeństwo", credentials: "30 lat dokumentacji Metody Evminova (Od 1996)" },
+      excerpt: "Stoły inwersyjne gwałtownie podnoszą ciśnienie w oczach i głowie. Dowiedz się, jak łagodne odciążenie 8°–18° głową w górę na Desce Evminova chroni krążenie i stawy.",
+      sections: [
+        {
+          id: "head-up-inclined-advantage",
+          heading: "1. Odciążenie Głową w Górę (8°–18°) bez Napływu Krwi do Głowy",
+          paragraphs: ["Na Desce Evminova głowa zawsze pozostaje powyżej serca — bez zawrotów głowy i ucisku kostek. Przy niekontrolowanym nadciśnieniu, jaskrze lub zaawansowanej osteoporozie skonsultuj się najpierw z lekarzem."],
+        },
+      ],
+      faqs: [
+        { q: "Czy na Desce Evminova krew napływa do głowy?", a: "Nie — przy kątach 8°–18° głowa spoczywa swobodnie powyżej tułowia, całkowicie bez odwracania głową w dół." },
+      ],
+    },
+    nl: {
+      title: "Veilige Wervelkolomdecompressie bij Hoge Bloeddruk, Glaucoom & 55+ (Zonder Ondersteboven Hangen)",
+      category: "Veiligheid & 55+",
+      readTime: "7 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Seniorenmobiliteit & Veiligheid", credentials: "30 Jaar Documentatie van de Evminov-Methode (Sinds 1996)" },
+      excerpt: "Inversietafels verhogen oog- en bloeddruk plotseling. Ontdek hoe milde 8°–18° hoofd-omhoog ontlasting op het Evminov Board bloedsomloop en gewrichten ontziet.",
+      sections: [
+        {
+          id: "head-up-inclined-advantage",
+          heading: "1. Hoofd-Omhoog Ontlasting (8°–18°) Zonder Bloedstuwing naar het Hoofd",
+          paragraphs: ["Op het Evminov Board blijft het hoofd altijd boven hartniveau — zonder duizeligheid of enkeldruk. Overleg bij ongecontroleerde hoge bloeddruk, glaucoom of ernstige osteoporose vooraf met een arts."],
+        },
+      ],
+      faqs: [
+        { q: "Stroomt er bij het Evminov Board bloed naar het hoofd?", a: "Nee — bij 8°–18° blijft het hoofd ontspannen boven het bovenlichaam, helemaal zonder ondersteboven inversie." },
+      ],
+    },
   },
   "spinal-stenosis-and-l5-s1-morning-decompression-guide": {
     es: {
@@ -2695,6 +3693,40 @@ const GUIDE_TRANSLATIONS: Record<
       ],
       faqs: [
         { q: "Sollte man L5–S1 morgens oder abends entlasten?", a: "Abends nach der Tageskompression ist die 8–10-minütige Entlastung meist am angenehmsten; morgens nach dem Aufstehen 30–60 Minuten warten." },
+      ],
+    },
+    pl: {
+      title: "Stenoza Kanału Kręgowego i Wypuklina L5–S1: Pozycja Snu, Zasada Poranna i Łagodne Odciążenie",
+      category: "Stenoza i L5–S1",
+      readTime: "8 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Biomechanika Lędźwi i Codzienność", credentials: "30 lat dokumentacji Metody Evminova (Od 1996)" },
+      excerpt: "Dlaczego przeprosty w stenozie lędźwiowej szkodzą, jak zasada 30 minut rano chroni dysk L5–S1 oraz jak działa bezpieczne odciążenie 8°–12° ze zgiętymi kolanami.",
+      sections: [
+        {
+          id: "sleep-and-morning-30-min-rule",
+          heading: "1. Neutralny Sen, Wstawanie Bokiem i Odciążenie ze Zgiętymi Kolanami",
+          paragraphs: ["Poduszka pod lub między kolanami oraz wstawanie bokiem z łóżka chronią rano uwodnione krążki L5–S1. Przy zdiagnozowanej przez lekarza stenozie unikaj mocnych wygięć w tył i stosuj łagodne 8°–12° ze lekko ugiętymi kolanami."],
+        },
+      ],
+      faqs: [
+        { q: "Czy L5–S1 lepiej odciążać rano czy wieczorem?", a: "Wieczorem po całodziennej kompresji 8–10 minut odciążenia jest zwykle najprzyjemniejsze; rano po wstaniu odczekaj 30–60 minut." },
+      ],
+    },
+    nl: {
+      title: "Spinale Stenose & L5–S1 Uitpuilende Schijf: Slaaphouding, Ochtendregel & Milde Ontlasting",
+      category: "Stenose & L5–S1",
+      readTime: "8 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Lumbale Biomechanica & Dagelijks Leven", credentials: "30 Jaar Documentatie van de Evminov-Methode (Sinds 1996)" },
+      excerpt: "Waarom een holle rug bij stenose klachten geeft, hoe de 30-minuten ochtendregel L5–S1 beschermt en hoe milde 8°–12° ontlasting met gebogen knieën werkt.",
+      sections: [
+        {
+          id: "sleep-and-morning-30-min-rule",
+          heading: "1. Neutrale Slaap, Zijwaarts Opstaan & Ontlasting met Gebogen Knieën",
+          paragraphs: ["Een kussen onder of tussen de knieën en zijwaarts opstaan ('log roll') beschermen 's ochtends gezwollen L5–S1-schijven. Vermijd bij medisch vastgestelde stenose overstrekking en gebruik milde 8°–12° met licht gebogen knieën."],
+        },
+      ],
+      faqs: [
+        { q: "Moet je L5–S1 's ochtends of 's avonds ontlasten?", a: "'s Avonds na de compressie van de dag is 8–10 minuten ontlasting meestal het prettigst; wacht 's ochtends na het opstaan 30–60 minuten." },
       ],
     },
   },
@@ -2809,6 +3841,50 @@ const GUIDE_TRANSLATIONS: Record<
         { q: "Wie erkenne ich Piriformis-Syndrom vs. Bandscheibenvorfall?", a: "Piriformis-Schmerz konzentriert sich beim Sitzen tief im Gesäß; Bandscheiben-Ischias geht oft mit LWS-Steifheit und Ausstrahlung unterhalb des Knies einher." },
       ],
     },
+    pl: {
+      title: "Zespół Mięśnia Gruszkowatego vs. Rwa Kulszowa (L4–S1): Różnice i Bezpieczna Ulga w Domu",
+      category: "Rwa Kulszowa i Pośladek",
+      readTime: "8 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Biomechanika Lędźwi i Miednicy", credentials: "30 lat Metody Evminova (Od 1996)" },
+      excerpt: "Głęboki ból pośladka lub nogi? Zobacz, jak odróżnić spięty mięsień gruszkowaty od rwy dyskowej L4–S1 — wraz z łagodnym odciążeniem 10°–14°.",
+      sections: [
+        {
+          id: "disc-vs-piriformis",
+          heading: "1. Rwa Dyskowa (L4–S1) vs. Zespół Mięśnia Gruszkowatego",
+          paragraphs: ["Prawdziwa rwa lędźwiowa promieniuje często z dolnych pleców poniżej kolana i nasila się przy kaszlu lub skłonach. W zespole mięśnia gruszkowatego tkliwość skupia się głęboko w pośladku i rośnie podczas siedzenia."],
+        },
+        {
+          id: "safe-home-approach",
+          heading: "2. Łagodne Odciążenie Głową w Górę zamiast Agresywnego Ciągnięcia",
+          paragraphs: ["Spokojne odciążenie 10°–14° na Desce Evminova ze lekko ugiętymi kolanami wycisza odcinek lędźwiowy oraz mięśnie biodra bez nadmiernego naciągania podrażnionego nerwu."],
+        },
+      ],
+      faqs: [
+        { q: "Jak odróżnić zespół mięśnia gruszkowatego od przepukliny krążka?", a: "Ból gruszkowatego skupia się głęboko w pośladku przy siedzeniu; rwie dyskowej często towarzyszy sztywność lędźwi i promieniowanie poniżej kolana." },
+      ],
+    },
+    nl: {
+      title: "Piriformissyndroom vs. Lumbale Ischias (L4–S1): Verschillen & Milde Thuisverlichting",
+      category: "Ischias & Bilspier",
+      readTime: "8 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Lumbale & Bekkenbiomechanica", credentials: "30 Jaar Evminov-Methode (Sinds 1996)" },
+      excerpt: "Diepe bil- of beenpijn? Zo onderscheidt u een gespannen piriformisspier van echte L4–S1 hernia-ischias — incl. milde 10°–14° ontlasting.",
+      sections: [
+        {
+          id: "disc-vs-piriformis",
+          heading: "1. Hernia-Ischias (L4–S1) vs. Piriformissyndroom",
+          paragraphs: ["Echte onderrug-ischias straalt vaak vanuit de onderrug uit tot voorbij de knie en verergert bij hoesten of buigen. Bij het piriformissyndroom zit de drukpijn diep in de bil en neemt toe bij zitten."],
+        },
+        {
+          id: "safe-home-approach",
+          heading: "2. Milde Hoofd-Omhoog Ontlasting in Plaats van Agressief Trekken",
+          paragraphs: ["Milde 10°–14° ontlasting op het Evminov Board met licht gebogen knieën kalmeert onderrug en heupspieren zonder de geprikkelde zenuw te overrekken."],
+        },
+      ],
+      faqs: [
+        { q: "Hoe herken ik piriformissyndroom vs. een hernia?", a: "Piriformispijn concentreert zich bij het zitten diep in de bil; hernia-ischias gaat vaak samen met onderrugstijfheid en uitstraling onder de knie." },
+      ],
+    },
   },
   "sciatic-nerve-flossing-and-sleeping-positions-guide": {
     es: {
@@ -2906,6 +3982,40 @@ const GUIDE_TRANSLATIONS: Record<
         { q: "Auf welcher Seite sollte man bei Ischias schlafen?", a: "Meist auf der schmerzfreien Seite mit einem festen Kissen zwischen Knien und Knöcheln, damit das Becken gerade bleibt." },
       ],
     },
+    pl: {
+      title: "Neuromobilizacja Nerwu Kulszowego (Nerve Flossing) i Najlepsze Pozycje do Snu przy L5–S1 (2026)",
+      category: "Sen i Mobilność Nerwu",
+      readTime: "7 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Nocne Zdrowie Kręgosłupa", credentials: "30 lat Metody Evminova (Od 1996)" },
+      excerpt: "Nieprzespane noce przez rwę kulszową? Poznaj łagodne ślizgi nerwu bez nadmiernego naciągania, optymalne ułożenie poduszek oraz 10-minutową rutynę wieczorną.",
+      sections: [
+        {
+          id: "gentle-nerve-glides",
+          heading: "1. Łagodne Ślizgi i Neutralne Pozycje do Snu",
+          paragraphs: ["Podrażnione nerwy wolą łagodne ruchy ślizgowe zamiast mocnego ciągnięcia. Śpij na niebolącym boku z twardą poduszką między kolanami i kostkami lub na plecach z poduszką pod kolanami — najlepiej po 10 minutach spokojnego odciążenia 10°–15°."],
+        },
+      ],
+      faqs: [
+        { q: "Na którym boku najlepiej spać przy rwie kulszowej?", a: "Zazwyczaj na niebolącej stronie z twardą poduszką między kolanami i kostkami, aby miednica pozostała w neutralnej osi." },
+      ],
+    },
+    nl: {
+      title: "Ischias-Zenuwmobilisatie (Nerve Flossing) & Beste Slaapposities bij L5–S1 (2026)",
+      category: "Slaap & Zenuwmobiliteit",
+      readTime: "7 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Nachtelijke Ruggezondheid", credentials: "30 Jaar Evminov-Methode (Sinds 1996)" },
+      excerpt: "Slapeloze nachten door ischias? Leer zacht zenuwglijden zonder overrekking, de optimale kussenondersteuning en de 10-minuten avondroutine.",
+      sections: [
+        {
+          id: "gentle-nerve-glides",
+          heading: "1. Zacht Glijden & Neutrale Slaaphoudingen",
+          paragraphs: ["Geprikkelde zenuwen verdragen milde glijbewegingen beter dan krachtig trekken. Slaap op de pijnvrije zij met een stevig kussen tussen knieën en enkels of op de rug met een kussen onder de knieën — bij voorkeur na 10 minuten rustige 10°–15° ontlasting."],
+        },
+      ],
+      faqs: [
+        { q: "Op welke zij kunt u het best slapen bij ischias?", a: "Meestal op de pijnvrije zij met een stevig kussen tussen knieën en enkels, zodat het bekken recht blijft." },
+      ],
+    },
   },
   "spondylolisthesis-and-facet-joint-safe-decompression-guide": {
     es: {
@@ -2996,6 +4106,40 @@ const GUIDE_TRANSLATIONS: Record<
       ],
       faqs: [
         { q: "Sollte man bei Spondylolisthese Inversionstische meiden?", a: "Ja — forciertes Hohlkreuz und Kopfüber-Hängen werden bei Wirbelgleiten meist abgeraten. Holen Sie stets eine ärztliche Freigabe ein." },
+      ],
+    },
+    pl: {
+      title: "Kręgozmyk (Spondylolisteza) i Ból Stawów Międzywyrostkowych vs. Dysk: Jak Ćwiczyć Bezpiecznie",
+      category: "Kręgozmyk i Stawy",
+      readTime: "8 min czytania",
+      author: { name: "Zespół Redakcyjny Biomechaniki Evminov", role: "Stabilność Kręgosłupa i Bezpieczeństwo", credentials: "30 lat Metody Evminova (Od 1996)" },
+      excerpt: "Kręgozmyk I stopnia lub artroza stawów międzywyrostkowych? Dlaczego rozciąganie w przeproście szkodzi, czym różni się ból stawowy od dyskowego i jak pomaga neutralna stabilizacja głęboka.",
+      sections: [
+        {
+          id: "facet-vs-disc-clues",
+          heading: "1. Ból Stawów Międzywyrostkowych vs. Ból Dysku i Zgoda Lekarza",
+          paragraphs: ["Ból stawów międzywyrostkowych i kręgozmyk zwykle nasilają się przy wygięciu w tył lub długim staniu. Unikaj inwersji 90° oraz mocnych przeprostów; po zgodzie lekarza na pierwszym miejscu jest neutralna stabilizacja głębokiego core przy łagodnych 8°–12° ze zgiętymi kolanami."],
+        },
+      ],
+      faqs: [
+        { q: "Czy przy kręgozmyku należy unikać stołów inwersyjnych?", a: "Tak — wymuszone wygięcie lędźwi i wiszenie głową w dół są przy ześlizgu kręgu zazwyczaj odradzane. Zawsze uzyskaj zgodę lekarza." },
+      ],
+    },
+    nl: {
+      title: "Spondylolisthesis & Facetgewrichtspijn vs. Tussenwervelschijf: Veilig Trainen & Wat te Vermijden",
+      category: "Spondylolisthesis & Facetten",
+      readTime: "8 min leestijd",
+      author: { name: "Evminov Biomechanica Redactie", role: "Wervelkolomstabiliteit & Veiligheid", credentials: "30 Jaar Evminov-Methode (Sinds 1996)" },
+      excerpt: "Graad-1 wervelverschuiving of facetartrose? Waarom holle-rug rekken schaadt, hoe facet- en schijfpijn verschillen en hoe neutrale diepe stabilisatie helpt.",
+      sections: [
+        {
+          id: "facet-vs-disc-clues",
+          heading: "1. Facet- vs. Schijfpijn & Medische Goedkeuring",
+          paragraphs: ["Facetpijn en spondylolisthesis verergeren meestal bij achteroverbuigen of lang staan. Vermijd 90°-inversie en diepe holle bogen; na medische goedkeuring staat neutrale diepe rompstabilisatie bij milde 8°–12° met gebogen knieën centraal."],
+        },
+      ],
+      faqs: [
+        { q: "Moet u inversietafels vermijden bij spondylolisthesis?", a: "Ja — geforceerde holle rug en ondersteboven hangen worden bij wervelverschuiving doorgaans afgeraden. Vraag altijd eerst medische toestemming." },
       ],
     },
   },
@@ -3108,6 +4252,50 @@ const GUIDE_TRANSLATIONS: Record<
       ],
       faqs: [
         { q: "Kann sich ein haltungsbedingter Nackenbuckel durch Heimtraining bessern?", a: "Ja, bei muskulär-haltungsbedingter Rundung durch Bildschirmarbeit verbessern tägliche 10-Minuten-Einheiten mit Brustöffnung und Kinn-Retraktionen die Kopfhaltung spürbar." },
+      ],
+    },
+    pl: {
+      title: "Wdowi Garb (Neck Hump) i Wysunięta Głowa: Bezpieczna 10-Minutowa Rutyna w Domu",
+      category: "Szyja i Postawa",
+      readTime: "8 min czytania",
+      author: { name: "Redakcja Odcinka Szyjnego i Postawy Evminov", role: "Pielęgnacja Odcinka Piersiowego i Szyjnego", credentials: "30 lat Metody Evminova (Od 1996)" },
+      excerpt: "Wyszukiwania „neck hump” / wdowiego garbu biją rekordy. Zobacz, dlaczego twarde plastikowe łuki nie dają osiowego ciągu i jak 8°–12° z bezpłatną Pętlą Glissona łagodnie odciąża C7–T1.",
+      sections: [
+        {
+          id: "what-creates-neck-hump",
+          heading: "1. Dlaczego wysunięta do przodu głowa obciąża C7–T1 siłą do 27 kg",
+          paragraphs: ["Każdy centymetr wysunięcia głowy przed linię barków zwielokrotnia dźwignię na przejściu C7–T1. Mięśnie piersiowe ulegają skróceniu, a głębokie zginacze szyi słabną."],
+        },
+        {
+          id: "why-supported-unloading-works",
+          heading: "2. Łagodne odciążenie 8°–12° z bezpłatną Pętlą Glissona",
+          paragraphs: ["W leżeniu na plecach pod kątem 8°–12° na Desce Evminova miękko wyściełana Pętla Glissona wydłuża kark bez ucisku żuchwy, a ślizgi barkami otwierają klatkę piersiową. Przy zaawansowanej osteoporozie zawsze skonsultuj się z lekarzem."],
+        },
+      ],
+      faqs: [
+        { q: "Czy posturalny wdowi garb może się poprawić dzięki codziennym ćwiczeniom w domu?", a: "Tak, przy zaokrągleniu wynikającym z napięcia mięśni od ekranów codzienne 10-minutowe sesje z otwieraniem klatki piersiowej i cofaniem podbródka wyraźnie poprawiają ustawienie głowy." },
+      ],
+    },
+    nl: {
+      title: "Nekbult (Dowager's Hump) & Voorwaartse Hoofdhouding: Veilige 10-Minuten Thuisroutine",
+      category: "Nek & Houding",
+      readTime: "8 min leestijd",
+      author: { name: "Evminov Nek- & Houdingsredactie", role: "Bovenrug- & Nekverzorging", credentials: "30 Jaar Evminov-Methode (Sinds 1996)" },
+      excerpt: "Zoekopdrachten naar 'neck hump' nemen sterk toe. Lees waarom harde plastic bogen geen axiale trek geven en hoe 8°–12° met gratis Glisson-lus C7–T1 mild ontlast.",
+      sections: [
+        {
+          id: "what-creates-neck-hump",
+          heading: "1. Waarom een vooruitgestoken hoofd C7–T1 met tot wel 27 kg belast",
+          paragraphs: ["Elke centimeter dat het hoofd vóór de schouders hangt, vergroot de hefboomkracht op de overgang C7–T1. Borstspieren verkorten terwijl diepe nekbuigers verzwakken."],
+        },
+        {
+          id: "why-supported-unloading-works",
+          heading: "2. Milde 8°–12° ontlasting met gratis Glisson-lus",
+          paragraphs: ["In rugligging bij 8°–12° op het Evminov Board verlengt de zacht gevoerde Glisson-lus de nek zonder kaakdruk, terwijl schouderglijden de borstkas opent. Laat dit bij ernstige osteoporose altijd eerst medisch beoordelen."],
+        },
+      ],
+      faqs: [
+        { q: "Kan een houdingsgerelateerde nekbult verbeteren met thuisoefeningen?", a: "Ja, bij spier- en houdingsgerelateerde bolling door beeldschermwerk verbeteren dagelijkse 10-minutensessies met borstopening en kin-intrekkingen de hoofdhouding merkbaar." },
       ],
     },
   },
@@ -3223,6 +4411,50 @@ const GUIDE_TRANSLATIONS: Record<
         { q: "Wie lange dauert die Beruhigung eines L4–L5- oder L5–S1-Schubs?", a: "Klinische Leitlinien zeigen, dass viele nicht-akute Schübe binnen 6 bis 12 Wochen mit klugem Lastmanagement und Tiefenstabilisation deutlich abklingen." },
       ],
     },
+    pl: {
+      title: "Krążek L4–L5 vs. L5–S1: Różnice Objawów w Nodze, Zakazane Ćwiczenia i Łagodne Odciążenie w Domu",
+      category: "Biomechanika Odcinka Lędźwiowego",
+      readTime: "9 min czytania",
+      author: { name: "Redakcja Kręgosłupa Evminov", role: "Badania Biomechaniki", credentials: "30 lat Metody Evminova (Od 1996)" },
+      excerpt: "Co odróżnia L4–L5 (piszczel i duży palec) od L5–S1 (łydka, pięta i zewnętrzna krawędź stopy) w opisie MRI? Zobacz, jakie ćwiczenia wstrzymać i jak 10°–16° łagodnie odciąża.",
+      sections: [
+        {
+          id: "l4-l5-vs-l5-s1-map",
+          heading: "1. Przegląd L4–L5 (korzeń L5) vs. L5–S1 (korzeń S1)",
+          paragraphs: ["L4–L5 promieniuje zwykle bokiem przez piszczel aż do dużego palca stopy; L5–S1 ciągnie zazwyczaj z tyłu przez łydkę do pięty i zewnętrznej krawędzi stopy. Przy opadaniu stopy lub zaburzeniach pęcherza i jelit natychmiast zgłoś się po pilną pomoc medyczną."],
+        },
+        {
+          id: "moves-to-avoid-and-unloading",
+          heading: "2. Wstrzymanie obciążających ruchów i łagodne nachylenie 10°–16°",
+          paragraphs: ["W fazie ostrej unikaj ciężkich skłonów w przód, skrętów tułowia i brzuszków. Spokojne 8–10 minut pod kątem 10°–16° na drewnianej Desce Evminova łagodnie zmniejsza obciążenie osiowe bez odruchowego skurczu mięśni."],
+        },
+      ],
+      faqs: [
+        { q: "Ile czasu trwa uspokojenie zaostrzenia L4–L5 lub L5–S1?", a: "Wytyczne kliniczne wskazują, że wiele nieostrych zaostrzeń wyraźnie słabnie w ciągu 6 do 12 tygodni przy rozsądnym zarządzaniu obciążeniem i głębokiej stabilizacji." },
+      ],
+    },
+    nl: {
+      title: "L4–L5 vs. L5–S1 Tussenwervelschijf: Symptoomverschillen in het Been, Te Vermijden Oefeningen & Milde Thuisontlasting",
+      category: "Lumbale Biomechanica",
+      readTime: "9 min leestijd",
+      author: { name: "Evminov Wervelkolomredactie", role: "Biomechanica Onderzoek", credentials: "30 Jaar Evminov-Methode (Sinds 1996)" },
+      excerpt: "Wat onderscheidt L4–L5 (scheenbeen & grote teen) van L5–S1 (kuit, hiel & buitenkant voet) op een MRI? Lees welke oefeningen u pauzeert en hoe 10°–16° mild ontlast.",
+      sections: [
+        {
+          id: "l4-l5-vs-l5-s1-map",
+          heading: "1. L4–L5 (L5-zenuwwortel) vs. L5–S1 (S1-zenuwwortel) in Overzicht",
+          paragraphs: ["L4–L5 straalt meestal zijdelings via het scheenbeen naar de grote teen uit; L5–S1 trekt doorgaans achterlangs door de kuit naar de hiel en buitenzijde van de voet. Zoek bij een klapvoet of blaas-/darmstoornissen direct medische spoedhulp."],
+        },
+        {
+          id: "moves-to-avoid-and-unloading",
+          heading: "2. Belastende bewegingen pauzeren & milde 10°–16° schuine ligging",
+          paragraphs: ["Vermijd zwaar vooroverbuigen, rompdrillingen en sit-ups in de acute fase. Rustige 8–10 minuten bij 10°–16° op het houten Evminov Board verlagen de axiale druk mild zonder spierspasme."],
+        },
+      ],
+      faqs: [
+        { q: "Hoe lang duurt het voordat een L4–L5- of L5–S1-opvlamming tot rust komt?", a: "Klinische richtlijnen tonen dat veel niet-acute opvlammingen binnen 6 tot 12 weken duidelijk afnemen met verstandig belastingsbeheer en diepe stabilisatie." },
+      ],
+    },
   },
   "drx9000-spinal-decompression-therapy-cost-vs-home-board-guide": {
     es: {
@@ -3333,6 +4565,50 @@ const GUIDE_TRANSLATIONS: Record<
       ],
       faqs: [
         { q: "Ersetzt das Evminov Board ärztliche Notfallversorgung?", a: "Nein — es ist allgemeines Wellness-Equipment (HTS 9506.91.0030) für die sichere tägliche Heimroutine nach ärztlicher Rücksprache." },
+      ],
+    },
+    pl: {
+      title: "Koszt Dekompresji Kręgosłupa (Klinika DRX9000 vs. Deska Evminova w Domu 2026)",
+      category: "Poradnik Zakupowy",
+      readTime: "8 min czytania",
+      author: { name: "Zespół Ekonomiczny Evminov Ameryka Płn.", role: "Analiza Kosztów Ameryka Płn.", credentials: "Evminov North America" },
+      excerpt: `Pakiety zabiegowe DRX9000 w klinikach kosztują często $2,400–$5,000+ za 20–30 wizyt bez kosztów dojazdu. Porównaj to z jednorazowym zakupem Deski Evminova (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
+      sections: [
+        {
+          id: "clinic-cost-reality",
+          heading: "1. Realne Koszty Klinicznych Pakietów Dekompresji",
+          paragraphs: ["Za jedną wizytę w klinice często płaci się $75–$200 ($2,400–$5,000+ za cykl), a późniejsza jazda autem w pozycji siedzącej natychmiast ponownie obciąża świeżo odciążone krążki."],
+        },
+        {
+          id: "home-ownership-math",
+          heading: "2. Jednorazowy Zakup dla Całej Rodziny i Wieczorem przed Snem",
+          paragraphs: [`Składana Deska Evminova kosztuje jednorazowo ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} z roczną gwarancją i 60-dniowym testem domowym — mniej niż 4 wizyty w klinice — i pozwala na łagodne 10-minutowe sesje dla całego domu.`],
+        },
+      ],
+      faqs: [
+        { q: "Czy Deska Evminova zastępuje pilną opiekę medyczną?", a: "Nie — jest to sprzęt ogólnokondycyjny i wellness (kod HTS 9506.91.0030) przeznaczony do bezpiecznej codziennej rutyny domowej po konsultacji z lekarzem." },
+      ],
+    },
+    nl: {
+      title: "Kosten van Wervelkolomdecompressie (DRX9000-Kliniek vs. Evminov Thuisbord 2026)",
+      category: "Koopgids",
+      readTime: "8 min leestijd",
+      author: { name: "Evminov Economie Team Noord-Amerika", role: "Kostenvergelijking Noord-Amerika", credentials: "Evminov North America" },
+      excerpt: `Klinische DRX9000-pakketten kosten vaak $2.400–$5.000+ voor 20–30 afspraken exclusief reiskosten. Vergelijk dat met de eenmalige aanschaf van een Evminov Board (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
+      sections: [
+        {
+          id: "clinic-cost-reality",
+          heading: "1. Werkelijke Kosten van Klinische Decompressiepakketten",
+          paragraphs: ["Per sessie rekenen klinieken vaak $75–$200 ($2.400–$5.000+ per kuur), en de zittende autorit terug belast de pas ontlaste tussenwervelschijven direct opnieuw."],
+        },
+        {
+          id: "home-ownership-math",
+          heading: "2. Eenmalige Aankoop voor het Hele Gezin & 's Avonds voor het Slapen",
+          paragraphs: [`Een inklapbaar Evminov Board kost eenmalig ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} inclusief 1 jaar garantie & 60 dagen thuisproef — minder dan 4 kliniekbezoeken — en maakt milde 10-minuten routines mogelijk voor het hele huishouden.`],
+        },
+      ],
+      faqs: [
+        { q: "Vervangt het Evminov Board medische spoedhulp?", a: "Nee — het is algemene wellness-apparatuur (HTS 9506.91.0030) voor een veilige dagelijkse thuisroutine na overleg met een arts." },
       ],
     },
   },

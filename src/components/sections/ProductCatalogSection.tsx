@@ -46,6 +46,8 @@ const ARIA_PREV_PHOTO: Record<Locale, string> = {
   es: "Foto anterior",
   fr: "Photo précédente",
   de: "Vorheriges Foto",
+  pl: "Poprzednie zdjęcie",
+  nl: "Vorige foto",
   uk: "Попереднє фото",
   ru: "Предыдущее фото",
 };
@@ -55,6 +57,8 @@ const ARIA_NEXT_PHOTO: Record<Locale, string> = {
   es: "Siguiente foto",
   fr: "Photo suivante",
   de: "Nächstes Foto",
+  pl: "Następne zdjęcie",
+  nl: "Volgende foto",
   uk: "Наступне фото",
   ru: "Следующее фото",
 };
@@ -64,6 +68,8 @@ const RATING_SUFFIX: Record<Locale, string> = {
   es: "evaluaciones verificadas y tiendas oficiales",
   fr: "évaluations vérifiées & boutiques officielles",
   de: "verifizierte Bewertungen & offizielle Shops",
+  pl: "zweryfikowanych ocen i oficjalnych sklepów",
+  nl: "geverifieerde beoordelingen & officiële winkels",
   uk: "перевірені оцінки та офіційні представництва",
   ru: "проверенные оценки и официальные магазины",
 };

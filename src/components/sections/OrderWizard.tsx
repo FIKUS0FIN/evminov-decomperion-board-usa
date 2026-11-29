@@ -26,7 +26,15 @@ import {
 } from "@/data/products";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
+import {
+  classifyDestinationZone,
+  EUROPE_COUNTRY_OPTIONS,
+  getDefaultDestinationForLocale,
+  getLongHaulSurcharge,
+  INTL_SHIPPING_COPY,
+  WORLDWIDE_LONG_HAUL_OPTIONS,
+} from "@/lib/international-shipping";
 import {
   calculateHsaPrice,
   formatKlarnaBiWeekly,
@@ -40,6 +48,8 @@ const CONTINUE_ORDER_CTA: Record<Locale, string> = {
   es: "Continuar con el pedido →",
   fr: "Continuer la commande →",
   de: "Bestellung fortsetzen →",
+  pl: "Kontynuuj zamówienie →",
+  nl: "Ga verder met bestellen →",
   uk: "Продовжити оформлення →",
   ru: "Продолжить оформление →",
 };
@@ -154,8 +164,52 @@ const CONFIG_COPY: Record<
     summaryStepTitle: "Bestellung prüfen & bestätigen",
     deliveryReviewTitle: "Lieferdaten",
     editDetails: "Bearbeiten",
-    shippingTwoWeekNote: "Internationaler Kurierversand: Bestellungen in die USA & nach Kanada dauern ca. 2 Wochen. Jedes Board beinhaltet 1 Jahr Garantie.",
+    shippingTwoWeekNote: "Internationaler Kurierversand: Bestellungen in die USA & nach Kanada dauern ca. 2 Wochen; EU-Direktversand 5–12 Werktage ($0 Aufpreis). Jedes Board beinhaltet 1 Jahr Garantie.",
     signInToConfirmNote: "Melden Sie sich unten an oder erstellen Sie ein kostenloses Evminov-Konto, um Ihre Bestellung zu bestätigen und im Portal zu verfolgen.",
+  },
+  pl: {
+    widthHeading: "Wybierz Szerokość Ławki (26 cm / 30 cm)",
+    standardWidth: "Szerokość Standardowa — 26 cm",
+    standardWidthSub: "Do 100 kg (220 lbs) • Wzrost do 193 cm",
+    wideWidth: "Wzmocniona Szeroka — 30 cm",
+    wideWidthSub: "Dla wagi powyżej 100 kg (do 150 kg / 330 lbs) • 205 cm",
+    standHeading: "Oficjalne Akcesoria i Dodatki",
+    standIncludedTitle: "4-Częściowy Składany Stojak Drabinkowy",
+    standIncludedDesc: "Opcjonalny 4-częściowy stojak (maks. wysokość 123 cm) pasuje do modeli 26 cm i 30 cm.",
+    standWith: "Ze Stojakiem Drabinkowym (4 części)",
+    standWithDesc: "Maks. wysokość 123 cm — do modeli 26 cm i 30 cm.",
+    standWithout: "Sama Ławka (Uchwyt Ścienny w Zestawie)",
+    standWithoutDesc: "Zawiera okucia do montażu ściennego i Pętlę Glissona.",
+    standWithoutWarning: "Uwaga: okucia ścienne są w zestawie. Poniżej możesz dodać Stojak Drabinkowy lub Haki na drabinkę.",
+    step4Label: "4. Podsumowanie",
+    continueToSummary: "Przejdź do Podsumowania",
+    summaryStepTitle: "Sprawdź Zamówienie i Potwierdź",
+    deliveryReviewTitle: "Dane Dostawy",
+    editDetails: "Edytuj",
+    shippingTwoWeekNote: "Wysyłka Kurierska: Polska i UE Direct w 5–12 dni roboczych (0 $ dopłaty); USA i Kanada w ~2 tygodnie; cały świat w 10–18 dni. Każde zamówienie ma 1 rok gwarancji.",
+    signInToConfirmNote: "Zaloguj się lub utwórz bezpłatne konto Evminov poniżej, aby potwierdzić rezerwację i śledzić przesyłkę w Portalu Pacjenta.",
+  },
+  nl: {
+    widthHeading: "Kies Boardbreedte (26 cm / 30 cm)",
+    standardWidth: "Standaardbreedte — 26 cm",
+    standardWidthSub: "Tot 100 kg (220 lbs) • Tot 193 cm",
+    wideWidth: "Versterkt Breed — 30 cm",
+    wideWidthSub: "Voor gebruikers boven 100 kg (tot 150 kg / 330 lbs)",
+    standHeading: "Officiële Accessoires & Uitbreidingen",
+    standIncludedTitle: "4-Delige Demontabele Ladderstandaard",
+    standIncludedDesc: "Optionele 4-delige standaard (max. hoogte 123 cm) past op zowel 26 cm als 30 cm boards.",
+    standWith: "Met 4-Delige Ladderstandaard",
+    standWithDesc: "Max. hoogte 123 cm — past op 26 cm & 30 cm boards.",
+    standWithout: "Alleen Board (Muurbeugel Inbegrepen)",
+    standWithoutDesc: "Inclusief wandbevestigingsmateriaal & Glisson-lus.",
+    standWithoutWarning: "Opmerking: wandbevestiging is inbegrepen. Voeg hieronder de 4-delige ladderstandaard of montagehaken toe indien gewenst.",
+    step4Label: "4. Overzicht",
+    continueToSummary: "Doorgaan naar Besteloverzicht",
+    summaryStepTitle: "Controleer & Bevestig Uw Bestelling",
+    deliveryReviewTitle: "Aflevergegevens",
+    editDetails: "Bewerken",
+    shippingTwoWeekNote: "Internationale Koerier: Nederland, België & EU Direct in 5–12 werkdagen ($0 toeslag); VS & Canada in ~2 weken; wereldwijde luchtkoerier in 10–18 dagen. Inclusief 1 jaar garantie.",
+    signInToConfirmNote: "Log hieronder in of maak een gratis Evminov-account aan om uw reservering te bevestigen en live te volgen in het Patiëntenportaal.",
   },
   uk: {
     widthHeading: "Оберіть ширину панелі (26 см / 30 см)",
@@ -226,6 +280,16 @@ const STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
     subtitle:
       "Karte, Apple Pay, Google Pay, Link & Klarna • Offizielle Apex Root LLC Rechnung • HSA/FSA-fähig mit ärztlichem LMN",
   },
+  pl: {
+    title: "Szyfrowana Płatność Stripe 256-bit i Dokumentacja",
+    subtitle:
+      "Karta, Apple Pay, Google Pay, Link i Klarna • Oficjalny rachunek Apex Root LLC (HS 9506.91) • 0% cła UE przy wysyłce Direct",
+  },
+  nl: {
+    title: "256-Bit Versleutelde Stripe Checkout & Factuur",
+    subtitle:
+      "Kaart, Apple Pay, Google Pay, Link & Klarna • Officiële Apex Root LLC factuur (HS 9506.91) • 0% EU-invoerrechten bij Direct-levering",
+  },
   uk: {
     title: "Захищена оплата через Stripe (256-bit) та документи для HSA/FSA",
     subtitle:
@@ -244,8 +308,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const accCopy = ACCESSORIES_SECTION_COPY[lang];
   const cfg = CONFIG_COPY[lang];
   const authCopy = AUTH_UI_COPY[lang];
+  const intl = INTL_SHIPPING_COPY[lang];
   const searchParams = useSearchParams();
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
+
+  const initialDestination =
+    searchParams.get("state") || getDefaultDestinationForLocale(lang, IS_CANADA);
 
   const initialSlug = (() => {
     const p = searchParams.get("product");
@@ -274,9 +342,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         ? searchParams.get("finish")!
         : initialProduct.finishes[0]
   );
-  const [shipping, setShipping] = useState<"express" | "direct">(() =>
-    searchParams.get("shipping") === "direct" ? "direct" : "express"
-  );
+  const [shipping, setShipping] = useState<"express" | "direct">(() => {
+    if (classifyDestinationZone(initialDestination) !== "north_america") {
+      return "direct";
+    }
+    return searchParams.get("shipping") === "direct" ? "direct" : "express";
+  });
   const [selectedAddons, setSelectedAddons] = useState<OfficialAccessoryId[]>(() => {
     const initial: OfficialAccessoryId[] = [];
     if (searchParams.get("stand") === "1") {
@@ -304,8 +375,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [stateOrCountry, setStateOrCountry] = useState(
-    () => searchParams.get("state") || (IS_CANADA ? "Ontario (ON)" : "California (CA)")
+    () => initialDestination
   );
+  const handleDestinationChange = (nextDest: string) => {
+    setStateOrCountry(nextDest);
+    if (classifyDestinationZone(nextDest) !== "north_america") {
+      setShipping("direct");
+    }
+  };
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState(() => {
     const angle = searchParams.get("angle");
@@ -341,7 +418,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       if (draft.name) setName((prev) => prev || draft.name!);
       if (draft.email) setEmail((prev) => prev || draft.email!);
       if (draft.phone) setPhone((prev) => prev || draft.phone!);
-      if (draft.stateOrCountry) setStateOrCountry(draft.stateOrCountry);
+      if (draft.stateOrCountry) {
+        handleDestinationChange(draft.stateOrCountry);
+      }
       if (draft.address) setAddress((prev) => prev || draft.address!);
       if (draft.notes) setNotes((prev) => prev || draft.notes!);
       if (draft.boardWidth === "wide" || draft.boardWidth === "standard") {
@@ -389,9 +468,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     setEmail((prev) => prev || user.email || "");
     setPhone((prev) => prev || user.phone || "");
     if (user.shippingState) {
-      setStateOrCountry((prev) =>
-        prev === "California (CA)" ? user.shippingState || prev : prev
-      );
+      setStateOrCountry((prev) => {
+        if (prev === "California (CA)" || prev === "Ontario (ON)") {
+          const next = user.shippingState || prev;
+          if (classifyDestinationZone(next) !== "north_america") {
+            setShipping("direct");
+          }
+          return next;
+        }
+        return prev;
+      });
     }
     const savedFullAddress = [
       user.shippingAddress,
@@ -460,19 +546,111 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     });
   }, [selectedProduct.slug, boardWidth]);
 
+  const destZone = classifyDestinationZone(stateOrCountry);
+  const longHaulSurcharge = getLongHaulSurcharge(stateOrCountry);
+  const effectiveShipping: "express" | "direct" =
+    destZone === "north_america" ? shipping : "direct";
+
   const selectedAccessoryItems = compatibleAccessories.filter((a) =>
     selectedAddons.includes(a.id)
   );
-  const standardCurrentPrice = getProductPrice(selectedProduct, "standard", shipping);
-  const wideCurrentPrice = getProductPrice(selectedProduct, "wide", shipping);
+  const standardCurrentPrice = getProductPrice(
+    selectedProduct,
+    "standard",
+    effectiveShipping
+  );
+  const wideCurrentPrice = getProductPrice(
+    selectedProduct,
+    "wide",
+    effectiveShipping
+  );
   const activeWideDelta = Math.max(0, wideCurrentPrice - standardCurrentPrice);
-  const boardPrice = getProductPrice(selectedProduct, boardWidth, shipping);
+  const boardPrice = getProductPrice(
+    selectedProduct,
+    boardWidth,
+    effectiveShipping
+  );
   const accessoriesTotal = selectedAccessoryItems.reduce(
     (sum, item) => sum + item.priceUsd,
     0
   );
-  const totalUsd = boardPrice + accessoriesTotal;
+  const totalUsd = boardPrice + accessoriesTotal + longHaulSurcharge;
   const estimatedHsaNet = calculateHsaPrice(totalUsd);
+
+  const renderDestinationSelector = (id: string, labelText: string) => (
+    <div>
+      <label htmlFor={id} className="block text-xs font-bold text-slate-700">
+        {labelText}
+      </label>
+      <select
+        id={id}
+        value={stateOrCountry}
+        onChange={(e) => handleDestinationChange(e.target.value)}
+        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+      >
+        {IS_CANADA && (
+          <optgroup label="Canadian Provinces & Territories">
+            {CA_PROVINCES.map((pr) => (
+              <option key={pr.code} value={`${pr.name} (${pr.code})`}>
+                {pr.name} ({pr.code}) — {localizeTransitDays(pr.expressDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        <optgroup label={ow.usStatesOptgroup}>
+          {US_STATES.map((st) => (
+            <option key={st.code} value={`${st.name} (${st.code})`}>
+              {st.name} ({st.code}) — {localizeTransitDays(st.expressDays, lang)}
+            </option>
+          ))}
+        </optgroup>
+        {!IS_CANADA && (
+          <optgroup label={ow.intlCanada}>
+            <option value="Canada">{ow.intlCanada}</option>
+            {CA_PROVINCES.map((pr) => (
+              <option key={pr.code} value={`${pr.name} (${pr.code})`}>
+                {pr.name} ({pr.code}) — {localizeTransitDays(pr.expressDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        <optgroup label={intl.euOptgroup}>
+          {EUROPE_COUNTRY_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.value} — {localizeTransitDays(opt.transitDays, lang)}
+            </option>
+          ))}
+        </optgroup>
+        <optgroup label={intl.worldwideOptgroup}>
+          {WORLDWIDE_LONG_HAUL_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.value} — {localizeTransitDays(opt.transitDays, lang)}
+            </option>
+          ))}
+        </optgroup>
+      </select>
+    </div>
+  );
+
+  const renderZoneNote = () => {
+    if (destZone === "europe") {
+      return (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs leading-relaxed text-emerald-950">
+          <p className="font-bold">{intl.euFreeDirectNote}</p>
+          <p className="mt-1 text-emerald-900">{intl.euCustomsNote}</p>
+        </div>
+      );
+    }
+    if (destZone === "worldwide_long_haul") {
+      return (
+        <div className="rounded-2xl border border-amber-300/80 bg-amber-50/80 p-3.5 text-xs leading-relaxed text-amber-950">
+          <p className="font-bold">{intl.worldwideSurchargeNote}</p>
+          <p className="mt-1 text-amber-900">{intl.worldwideManagerNote}</p>
+        </div>
+      );
+    }
+    return null;
+  };
 
   const toggleVoice = async () => {
     if (recording && mediaRecorderRef.current) {
@@ -530,6 +708,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         : "";
     const combinedNotes = [
       addonsSummary,
+      longHaulSurcharge > 0
+        ? `Destination Zone: ${destZone} (+$${longHaulSurcharge} ${REGION_CONFIG.currency} air-freight surcharge)`
+        : "",
       notes.trim(),
       attr ? `Attribution: ${attr}` : "",
     ]
@@ -552,7 +733,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
               : ""
           })`,
           finish,
-          shipping,
+          shipping: effectiveShipping,
           includeStand,
           includeHsaDoc,
           totalUsd,
@@ -577,7 +758,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       sendGTMEvent("order_reservation_submit", {
         product_slug: selectedProduct.slug,
         value: totalUsd,
-        shipping_mode: shipping,
+        shipping_mode: effectiveShipping,
         locale: lang,
       });
       if (data.checkoutUrl) {
@@ -840,11 +1021,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
 
           {step === 2 && (
             <div className="space-y-5">
-              {/* Current US & Canada 2-Week Shipping Notice */}
+              {/* Current US, Canada, EU & Worldwide Shipping Notice */}
               <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300/80 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
                 <Truck className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                 <p className="font-semibold">{cfg.shippingTwoWeekNote}</p>
               </div>
+
+              {renderDestinationSelector("order-dest-step2", intl.destLabel)}
+              {renderZoneNote()}
 
               <div>
                 <p className="text-sm font-bold text-slate-900">
@@ -852,17 +1036,20 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 </p>
                 <div className="mt-3 grid gap-3">
                   <label
-                    className={`flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 ${
-                      shipping === "express"
-                        ? "border-teal-700 bg-teal-50/70"
-                        : "border-slate-200"
+                    className={`flex items-start justify-between gap-4 rounded-2xl border p-4 ${
+                      destZone !== "north_america"
+                        ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-50"
+                        : effectiveShipping === "express"
+                        ? "cursor-pointer border-teal-700 bg-teal-50/70"
+                        : "cursor-pointer border-slate-200"
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       <input
                         type="radio"
                         name="shipping"
-                        checked={shipping === "express"}
+                        disabled={destZone !== "north_america"}
+                        checked={effectiveShipping === "express"}
                         onChange={() => setShipping("express")}
                         className="mt-1 accent-teal-700"
                       />
@@ -882,7 +1069,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
 
                   <label
                     className={`flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 ${
-                      shipping === "direct"
+                      effectiveShipping === "direct"
                         ? "border-teal-700 bg-teal-50/70"
                         : "border-slate-200"
                     }`}
@@ -891,7 +1078,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                       <input
                         type="radio"
                         name="shipping"
-                        checked={shipping === "direct"}
+                        checked={effectiveShipping === "direct"}
                         onChange={() => setShipping("direct")}
                         className="mt-1 accent-teal-700"
                       />
@@ -988,42 +1175,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                     className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700">
-                    {t.stateLabel}
-                  </label>
-                  <select
-                    value={stateOrCountry}
-                    onChange={(e) => setStateOrCountry(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
-                  >
-                    {IS_CANADA && (
-                      <optgroup label="Canadian Provinces & Territories">
-                        {CA_PROVINCES.map((pr) => (
-                          <option key={pr.code} value={`${pr.name} (${pr.code})`}>
-                            {pr.name} ({pr.code}) — {pr.expressDays}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                    <optgroup label={ow.usStatesOptgroup}>
-                      {US_STATES.map((st) => (
-                        <option key={st.code} value={`${st.name} (${st.code})`}>
-                          {st.name} ({st.code}) —{" "}
-                          {localizeTransitDays(st.expressDays, lang)}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label={ow.intlOptgroup}>
-                      <option value="Canada">{ow.intlCanada}</option>
-                      <option value="European Union">{ow.intlEu}</option>
-                      <option value="United Kingdom">{ow.intlUk}</option>
-                      <option value="Ukraine">{ow.intlUkraine}</option>
-                      <option value="Other International">{ow.intlOther}</option>
-                    </optgroup>
-                  </select>
-                </div>
+                {renderDestinationSelector("order-dest-step3", t.stateLabel)}
               </div>
+
+              {renderZoneNote()}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700">
@@ -1142,6 +1297,13 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   </div>
                 </dl>
 
+                {longHaulSurcharge > 0 && (
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-amber-900">
+                    <span className="font-semibold">{intl.surchargeLine}</span>
+                    <span className="font-extrabold">+{formatUSD(longHaulSurcharge)}</span>
+                  </div>
+                )}
+
                 <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-sm">
                   <span className="font-bold text-slate-700">{t.totalLabel}</span>
                   <span className="text-xl font-black text-teal-800">
@@ -1165,7 +1327,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   <AuthCard
                     lang={lang}
                     context="order"
-                    returnTo={`${getLocalizedHref("/order/", lang)}?product=${encodeURIComponent(productSlug)}&width=${boardWidth}&shipping=${shipping}&stand=${includeStand ? "1" : "0"}&step=4`}
+                    returnTo={`${getLocalizedHref("/order/", lang)}?product=${encodeURIComponent(productSlug)}&width=${boardWidth}&shipping=${effectiveShipping}&stand=${includeStand ? "1" : "0"}&step=4`}
                     googleOAuthEnabled={googleOAuthEnabled}
                     onAuthenticated={(authedUser) => {
                       setUser(authedUser);
@@ -1261,6 +1423,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
               </span>
             </div>
           ))}
+          {longHaulSurcharge > 0 && (
+            <div className="flex justify-between gap-2 text-xs text-amber-300">
+              <span>{intl.surchargeLine}</span>
+              <span className="shrink-0 font-bold">
+                +{formatUSD(longHaulSurcharge)}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="mt-4 space-y-2">

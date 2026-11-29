@@ -1,10 +1,22 @@
-export type Locale = "en" | "es" | "fr" | "de" | "uk" | "ru";
+export type Locale = "en" | "es" | "fr" | "de" | "pl" | "nl" | "uk" | "ru";
 
-export const LOCALES: readonly Locale[] = ["en", "es", "fr", "de", "uk", "ru"] as const;
+export const LOCALES: readonly Locale[] = [
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pl",
+  "nl",
+  "uk",
+  "ru",
+] as const;
+
 export const NON_DEFAULT_LOCALES: readonly Exclude<Locale, "en">[] = [
   "es",
   "fr",
   "de",
+  "pl",
+  "nl",
   "uk",
   "ru",
 ] as const;
@@ -28,7 +40,7 @@ export const LOCALE_META: Record<
     ogLocale: "en_US",
     nativeName: "English",
     shortLabel: "EN",
-    regionNote: "USA & Global",
+    regionNote: "USA, Canada & Global",
   },
   es: {
     code: "es",
@@ -36,7 +48,7 @@ export const LOCALE_META: Record<
     ogLocale: "es_US",
     nativeName: "Español",
     shortLabel: "ES",
-    regionNote: "Estados Unidos & LATAM",
+    regionNote: "Estados Unidos, España & LATAM",
   },
   fr: {
     code: "fr",
@@ -54,13 +66,29 @@ export const LOCALE_META: Record<
     shortLabel: "DE",
     regionNote: "Deutschland, Österreich & Schweiz",
   },
+  pl: {
+    code: "pl",
+    hreflang: "pl-PL",
+    ogLocale: "pl_PL",
+    nativeName: "Polski",
+    shortLabel: "PL",
+    regionNote: "Polska, UE & USA",
+  },
+  nl: {
+    code: "nl",
+    hreflang: "nl-NL",
+    ogLocale: "nl_NL",
+    nativeName: "Nederlands",
+    shortLabel: "NL",
+    regionNote: "Nederland, België & EU",
+  },
   uk: {
     code: "uk",
     hreflang: "uk-UA",
     ogLocale: "uk_UA",
     nativeName: "Українська",
     shortLabel: "UK",
-    regionNote: "Україна & США",
+    regionNote: "Україна, ЄС & США",
   },
   ru: {
     code: "ru",

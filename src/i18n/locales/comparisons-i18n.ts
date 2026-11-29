@@ -396,6 +396,150 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Evminov vs. Stoły Inwersyjne",
+      title:
+        "Deska Kręgosłupowa Evminova vs. Stoły Inwersyjne: Bezpieczna Alternatywa pod Niskim Kątem",
+      metaTitle:
+        "Alternatywa dla Stołu Inwersyjnego: Deska Evminova vs. Wiszenie Głową w Dół",
+      metaDescription:
+        "Porównaj skośną Deskę Evminova (8°–35°) ze stołami inwersyjnymi 90°. Zero uderzenia krwi do głowy, zero ucisku kostek, pełne podparcie drewnem i aktywny trening core.",
+      competitorName: "Tradycyjne Stoły Inwersyjne",
+      eyebrow: "Bezpośrednie Porównanie • Alternatywa dla Inwersji",
+      summary:
+        "Tradycyjne stoły inwersyjne zmuszają do zwisania głową w dół za kostki, gwałtownie podnosząc ciśnienie w głowie i oczach. Opatentowana Deska Evminova zapewnia skalibrowane odciążenie pod kątem 8°–35°, gdy plecy spoczywają w pełni na sprężystej sośnie karpackiej.",
+      keyTakeaways: [
+        "Głowa pozostaje wyżej niż tułów: brak napływu krwi do głowy, idealne rozwiązanie dla osób dbających o ciśnienie krwi lub miewających zawroty głowy.",
+        "Masa ciała spoczywa miękko na elastycznej sośnie karpackiej zamiast obciążać delikatne stawy skokowe.",
+        "Łączy łagodną trakcję z aktywnymi mikroruchami, które wzmacniają głęboki gorset mięśni przykręgosłupowych.",
+        "Składa się na płasko do zaledwie 6 cm (2.4\") przy ścianie zamiast zajmować ponad 1,4 m² przestrzeni w pokoju.",
+      ],
+      rows: [
+        {
+          metric: "Kąt Pracy",
+          evminov: "Precyzyjne niskie kąty (8° do 35°)",
+          alternative: "Stroma inwersja (60° do 90° głową w dół)",
+        },
+        {
+          metric: "Ciśnienie Krwi i Oczu",
+          evminov: "Brak skoku ciśnienia w głowie — naturalna pozycja głową w górę",
+          alternative: "Wyraźny wzrost ciśnienia skurczowego i wewnątrzgałkowego",
+        },
+        {
+          metric: "Komfort Kostek i Kolan",
+          evminov: "Zero ucisku klamer na kostkach i kolanach",
+          alternative: "100% masy ciała wisi na uchwytach przy kostkach",
+        },
+        {
+          metric: "Podparcie Kręgosłupa",
+          evminov: "Pełny kontakt ergonomiczny na sprężystej sośnie",
+          alternative: "Swobodny zwis — ryzyko przeprostu lędźwiowego",
+        },
+        {
+          metric: "Wzmacnianie Mięśni",
+          evminov: "Aktywny trening mięśni głębokich core i wielodzielnych w odciążeniu",
+          alternative: "Wyłącznie bierne wiszenie",
+        },
+        {
+          metric: "Miejsce w Domu",
+          evminov: "Smukły profil 6 cm przy ścianie lub modele składane",
+          alternative: "Ciężka stalowa rama zajmująca ponad 1,4 m² podłogi",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Dlaczego skośna trakcja 15°–22° przewyższa inwersję 90°",
+          body: "Zgodnie z mechaniką równi pochyłej (F = W × sin θ − tarcie) użytkownik o wadze 82 kg (180 lbs) pod kątem 18° doświadcza ok. 19 kg (42 lbs) równomiernego, spokojnego odciążenia osiowego — wystarczy to do obniżenia ciśnienia w krążkach bez wywoływania odruchowego skurczu mięśni grzbietu czy napływu krwi do głowy.",
+        },
+        {
+          heading: "Aktywna stabilizacja vs. krótkotrwałe bierne wiszenie",
+          body: "Bierne wiszenie daje często ulgę na zaledwie 5 minut, a po wstaniu słabe stabilizatory głębokie natychmiast ściskają kręgi z powrotem. Na Desce Evminova delikatne mikroruchy w odciążeniu trenują mięśnie wielodzielne i rotatory, utrzymując stabilną postawę długo po zakończeniu 10-minutowej sesji.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy seniorzy lub osoby z nadciśnieniem mogą korzystać z Deski Evminova?",
+          a: "Ponieważ przy standardowych kątach 8°–25° głowa pozostaje zawsze powyżej tułowia, Deska Evminova eliminuje skierowany ku głowie skok ciśnienia naczyniowego znany ze stołów inwersyjnych. Przy niekontrolowanym nadciśnieniu lub chorobach serca należy skonsultować się z lekarzem.",
+        },
+        {
+          q: "Czy Deska Evminova rozciąga kręgosłup równie skutecznie jak stół inwersyjny?",
+          a: "Tak — i ze znacznie większą precyzją dawkowania. Zmieniając stopniowo nachylenie, płynnie regulujesz siłę ciągu od ok. 7 kg do ponad 36 kg przy całkowicie odciążonych kostkach.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Inversietafels",
+      title:
+        "Evminov Rugplank vs. Inversietafels: Het Veilige Lage-Hoek Alternatief",
+      metaTitle:
+        "Alternatief voor Inversietafel: Evminov Board vs. Ondersteboven Hangen",
+      metaDescription:
+        "Vergelijk het schuine Evminov Board (8°–35°) met 90°-inversietafels. Geen bloeddruk naar het hoofd, geen enkeldruk, volledige houten ondersteuning en actieve core-training.",
+      competitorName: "Traditionele Inversietafels",
+      eyebrow: "Directe Vergelijking • Inversie Alternatief",
+      summary:
+        "Traditionele inversietafels dwingen u ondersteboven aan de enkels te hangen, wat de hoofd- en oogdruk fors verhoogt. Het gepatenteerde Evminov Board biedt gekalibreerde ontlasting bij 8°–35° terwijl uw rug volledig rust op verend Karpaten-grenen.",
+      keyTakeaways: [
+        "Het hoofd blijft boven het bovenlichaam: geen bloedstuwing, ideaal voor volwassenen die letten op bloeddruk of duizeligheid.",
+        "Het lichaamsgewicht rust zacht over het elastische Karpaten-grenen in plaats van aan kwetsbare enkelgewrichten te hangen.",
+        "Combineert milde tractie met actieve microbewegingen die het diepe paravertebrale spierkorset versterken.",
+        "Klapt plat in tot slechts 6 cm (2.4\") tegen de muur in plaats van ruim 1,4 m² woonruimte in te nemen.",
+      ],
+      rows: [
+        {
+          metric: "Werkhoek",
+          evminov: "Nauwkeurige lage hoeken (8° tot 35°)",
+          alternative: "Steile inversie (60° tot 90° ondersteboven)",
+        },
+        {
+          metric: "Bloed- & Oogdruk",
+          evminov: "Geen drukstijging in het hoofd — natuurlijke hoofd-omhoog houding",
+          alternative: "Merkbare stijging van systolische en intraoculaire druk",
+        },
+        {
+          metric: "Enkel- & Kniecomfort",
+          evminov: "Geen enkele klemdruk op enkels of knieën",
+          alternative: "100% van het lichaamsgewicht hangt aan enkelklemmen",
+        },
+        {
+          metric: "Wervelkolom-ondersteuning",
+          evminov: "Volledig ergonomisch contact op verend grenenhout",
+          alternative: "Vrij hangend — risico op overstrekking van de onderrug",
+        },
+        {
+          metric: "Spierversterking",
+          evminov: "Actieve training van diepe core & multifidi tijdens ontlasting",
+          alternative: "Puur passief hangen",
+        },
+        {
+          metric: "Ruimtebeslag thuis",
+          evminov: "Slank 6 cm wandprofiel (2.4\") of inklapbare modellen",
+          alternative: "Zwaar stalen frame met ruim 1,4 m² vloeroppervlak",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Waarom 15°–22° schuine tractie beter presteert dan 90°-inversie",
+          body: "Volgens de mechanica van het hellend vlak (F = W × sin θ − wrijving) ervaart een gebruiker van 82 kg (180 lbs) bij 18° circa 19 kg (42 lbs) gelijkmatige, milde axiale ontlasting — genoeg om de schijfdruk te verlagen zonder beschermende spierspasmen of bloeddruk naar het hoofd uit te lokken.",
+        },
+        {
+          heading: "Actieve stabilisatie vs. tijdelijk passief hangen",
+          body: "Passief hangen geeft vaak slechts 5 minuten verlichting, waarna zwakke diepe stabilisatoren bij het opstaan de wervels weer samendrukken. Op het Evminov Board trainen milde microbewegingen tijdens ontlasting de diepe multifidi en rotatoren, zodat uw houding lang na de 10-minutensessie stabiel blijft.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Kunnen senioren of mensen met hoge bloeddruk het Evminov Board gebruiken?",
+          a: "Omdat het hoofd bij de standaardhoeken van 8°–25° altijd boven het bovenlichaam blijft, vermijdt het Evminov Board de hoofdwaartse vaatdruk van klassieke inversietafels. Raadpleeg bij ongecontroleerde hypertensie of hart- en vaatziekten altijd eerst uw arts.",
+        },
+        {
+          q: "Biedt het Evminov Board net zoveel wervelkolomrek als een inversietafel?",
+          a: "Ja — en met veel fijnere dosering. Door de helling stapsgewijs te verstellen past u de trekkracht rustig aan van ~7 kg tot ruim 36 kg terwijl uw enkels volledig ontlast blijven.",
+        },
+      ],
+    },
   },
   "evminov-vs-teeter": {
     es: {
@@ -688,6 +832,122 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Evminov vs. Teeter",
+      title:
+        "Deska Evminova vs. Stół Inwersyjny Teeter: Bezpośrednie Porównanie",
+      metaTitle:
+        "Alternatywa dla Stołu Inwersyjnego Teeter | Deska Evminova vs. Teeter",
+      metaDescription:
+        "Szukasz alternatywy dla stołu inwersyjnego Teeter? Porównaj skośną dekompresję Evminova na sośnie karpackiej ze stołem Teeter pod względem bezpieczeństwa, miejsca, ceny i efektów.",
+      competitorName: "Stoły Inwersyjne Teeter",
+      eyebrow: "Porównanie Marek • Alternatywa dla Teeter",
+      summary:
+        "Teeter to najbardziej znana marka stołów inwersyjnych w USA, jednak wielu kupujących zwraca go z powodu bólu kostek, zawrotów głowy i ogromnej stalowej ramy. Zobacz, jak Deska Evminova wypada w każdym praktycznym punkcie.",
+      keyTakeaways: [
+        `Porównywalna cena jednorazowa (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) bez zużywających się pianek na kostki wymagających wymiany.`,
+        "Zero zawrotów głowy i ucisku twarzy — komfortowa zarówno rano po przebudzeniu, jak i wieczorem przed snem.",
+        "Zawiera bezpłatną Pętlę Glissona dla komfortu szyi i odciążenia napięć od pracy przy ekranie.",
+        "Rzemieślnicze wykończenie z naturalnego drewna, które pasuje do nowoczesnych sypialni i domowych stref ruchu.",
+      ],
+      rows: [
+        {
+          metric: "Cena Startowa",
+          evminov: IS_CANADA ? "$620 Direct / $770 Express CAD" : "$455 Direct / $565 Express",
+          alternative: "$379 – $699 w zależności od serii Teeter",
+        },
+        {
+          metric: "Dyskomfort Głową w Dół",
+          evminov: "Brak (głowa pozostaje w górze przy 8°–35°)",
+          alternative: "Częsty ucisk zatok, oczu i ciśnienie w głowie",
+        },
+        {
+          metric: "Ból Od Klamer na Kostki",
+          evminov: "Brak — wygodne uchwyty przy górnym wózku",
+          alternative: "Częsty dyskomfort w kostkach i kolanach",
+        },
+        {
+          metric: "Trakcja Szyjna",
+          evminov: "Pętla Glissona w zestawie gratis",
+          alternative: "Brak w zestawie / wyłącznie bierne wiszenie",
+        },
+        {
+          metric: "Przechowywanie w Mieszkaniu",
+          evminov: "Płaski profil 6 cm przy ścianie (2.4\") lub składana 2-/3-częściowo",
+          alternative: "Ciężka stalowa rama 30–34 kg (65–75 lbs), trudna do przestawienia",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Dlaczego kupujący zamieniają Teeter na Deskę Evminova",
+          body: "Większość właścicieli stołów Teeter po 3 tygodniach rzadko z nich korzysta, bo zapinanie klamer na kostkach i przechylanie głową w dół są niekomfortowe, a konstrukcja zajmuje pół pokoju. Deska Evminova jest gotowa w 10 sekund, waży zaledwie 8,6–11,8 kg i daje poczucie ulgi od pierwszej minuty.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy wchodzenie i schodzenie z Deski Evminova jest łatwiejsze niż ze stołu Teeter?",
+          a: "Tak. Po prostu siadasz na dolnej części skośnej deski, kładziesz się spokojnie i chwytasz wyściełane uchwyty wózka — bez dźwigni na kostkach i bez ryzyka utknięcia głową w dół.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Teeter",
+      title:
+        "Evminov Board vs. Teeter Inversietafel: De Directe Vergelijkingsgids",
+      metaTitle:
+        "Alternatief voor Teeter Inversietafel | Evminov Board vs. Teeter",
+      metaDescription:
+        "Zoekt u een alternatief voor de Teeter-inversietafel? Vergelijk Evminov schuine ontlasting op Karpaten-grenen met Teeter op veiligheid, ruimte, prijs en resultaat.",
+      competitorName: "Teeter Inversietafels",
+      eyebrow: "Merkvergelijking • Teeter Alternatief",
+      summary:
+        "Teeter is het bekendste inversietafelmerk in de VS, maar veel kopers sturen hem terug door enkelpijn, duizeligheid en het grote stalen frame. Bekijk hoe het Evminov Board op elk praktisch punt scoort.",
+      keyTakeaways: [
+        `Vergelijkbare eenmalige prijs (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) zonder slijtende enkelkussens die vervangen moeten worden.`,
+        "Geen duizeligheid of druk in het gezicht — prettig zowel 's ochtends vroeg als vlak voor het slapengaan.",
+        "Inclusief gratis Glisson-lus voor nekcomfort en verlichting van schermspanning.",
+        "Ambachtelijke natuurhouten uitstraling die naadloos past in slaapkamers en moderne thuisgyms.",
+      ],
+      rows: [
+        {
+          metric: "Instapprijs",
+          evminov: IS_CANADA ? "$620 Direct / $770 Express CAD" : "$455 Direct / $565 Express",
+          alternative: "$379 – $699 afhankelijk van de Teeter-serie",
+        },
+        {
+          metric: "Ongemak Ondersteboven",
+          evminov: "Geen (hoofd blijft omhoog bij 8°–35°)",
+          alternative: "Vaak druk op bijholten, ogen en hoofd",
+        },
+        {
+          metric: "Pijn van Enkelklemmen",
+          evminov: "Geen — comfortabele grepen op de bovenste wagen",
+          alternative: "Veelvoorkomende klachten aan enkels en knieën",
+        },
+        {
+          metric: "Nektractie",
+          evminov: "Glisson-lus gratis inbegrepen",
+          alternative: "Niet inbegrepen / alleen passief hangen",
+        },
+        {
+          metric: "Opbergen in Huis",
+          evminov: "Plat 6 cm wandprofiel (2.4\") of 2-/3-delig inklapbaar",
+          alternative: "Zwaar 30–34 kg stalen frame (65–75 lbs), lastig te verplaatsen",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Waarom kopers overstappen van Teeter naar Evminov",
+          body: "De meeste Teeter-eigenaren gebruiken hun tafel na 3 weken nauwelijks nog, omdat het vastzetten van enkelklemmen en achterover kantelen oncomfortabel zijn en het frame de halve kamer blokkeert. Het Evminov Board staat in 10 seconden klaar, weegt slechts 8,6–11,8 kg en voelt vanaf minuut één prettig aan.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Is op- en afstappen bij het Evminov Board makkelijker dan bij een Teeter-tafel?",
+          a: "Ja. U gaat gewoon op het onderste deel van de schuine plank zitten, gaat rustig achterover liggen en pakt de gevoerde handgrepen vast — zonder enkelhendels en zonder risico om ondersteboven vast te zitten.",
+        },
+      ],
+    },
   },
   "evminov-vs-back-stretcher": {
     es: {
@@ -952,6 +1212,112 @@ const COMPARISONS_TRANSLATIONS: Record<
         {
           q: "Kann ich eine Faszienrolle zusammen mit dem Evminov Board verwenden?",
           a: "Ja — eine Faszienrolle eignet sich gut zum myofaszialen Aufwärmen von Oberschenkeln und oberem Rücken, während das Evminov Board echte axiale Wirbelsäulenentlastung bietet, die keine Bodenrolle ersetzen kann.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Evminov vs. Mostki do Pleców",
+      title:
+        "Deska Evminova vs. Plastikowe Mostki Podłogowe i Wałki Piankowe",
+      metaTitle:
+        "Deska Evminova vs. Plastikowe Łuki do Pleców i Foam Rollery",
+      metaDescription:
+        "Dlaczego plastikowe łuki za $30 i wałki uciskają tylko powierzchowne mięśnie, podczas gdy skośna Deska Evminova daje prawdziwe osiowe odciążenie kręgosłupa.",
+      competitorName: "Plastikowe Mostki do Rozciągania",
+      eyebrow: "Porównanie Sprzętu • Prawdziwa Trakcja Osiowa",
+      summary:
+        "Plastikowe łuki na podłodze wypychają odcinek lędźwiowy w górę do przeprostu, co może ściskać tylne stawy międzywyrostkowe. Prawdziwe odciążenie kręgosłupa wymaga wzdłużnego wydłużenia osiowego na równi pochyłej.",
+      keyTakeaways: [
+        "Prawdziwa wzdłużna trakcja osiowa zamiast biernego punktowego nacisku na pojedynczy kręg.",
+        "Brak twardych plastikowych krawędzi wbijających się w wyrostki kolczyste.",
+        "Kompleksowe ustawienie szyi, odcinka piersiowego i lędźwi na jednym trwałym sprzęcie na lata.",
+      ],
+      rows: [
+        {
+          metric: "Siła Biomechaniczna",
+          evminov: "Wzdłużna dekompresja osiowa (wzdłuż całego kręgosłupa)",
+          alternative: "Punktowy nacisk przeprostny o podłogę",
+        },
+        {
+          metric: "Szyjny + Piersiowy + Lędźwiowy",
+          evminov: "Pełne wsparcie wszystkich 32 kręgów",
+          alternative: "Jedynie mały łuk pod dolną częścią pleców",
+        },
+        {
+          metric: "Stabilizacja Core",
+          evminov: "20+ progresywnych ćwiczeń mięśni głębokich",
+          alternative: "Wyłącznie bierne leżenie",
+        },
+        {
+          metric: "Trwałość",
+          evminov: "Ponad 20 lat litego drewna (1 rok gwarancji)",
+          alternative: "Zmęczenie lub pęknięcie plastiku po kilku miesiącach",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Dlaczego wzdłużne wydłużenie osiowe wygrywa z wymuszonym przeprostem",
+          body: "Gdy dolne plecy są sztywne po długim siedzeniu lub dźwiganiu, położenie się na twardym plastikowym garbie ściska tylne krawędzie krążków i stawy międzywyrostkowe. Leżenie pod łagodnym kątem 12°–20° na Desce Evminova delikatnie wydłuża cały kręgosłup, jednocześnie rozluźniając dyski i zginacze bioder.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy mogę używać wałka piankowego razem z Deską Evminova?",
+          a: "Tak — wałek świetnie sprawdza się do powięziowej rozgrzewki ud i górnych pleców, a Deska Evminova zapewnia prawdziwe osiowe odciążenie kręgosłupa, którego żadna rolka podłogowa nie zastąpi.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Rugstrekkers",
+      title:
+        "Evminov Board vs. Plastic Rugstrekkers & Foam Rollers",
+      metaTitle:
+        "Evminov Board vs. Rugstrekker-Bogen en Foam Rollers",
+      metaDescription:
+        "Waarom plastic rugbogen van $30 en foam rollers alleen oppervlakkig drukken, terwijl het schuine Evminov Board echte axiale wervelkolomontlasting creëert.",
+      competitorName: "Plastic Rugstrekkers",
+      eyebrow: "Apparatuurvergelijking • Echte Axiale Ontlasting",
+      summary:
+        "Plastic bogen op de vloer duwen uw onderrug omhoog in hyperextensie, wat de achterste facetgewrichten kan beknellen. Echte wervelkolomontlasting vereist milde longitudinale verlenging op een hellend vlak.",
+      keyTakeaways: [
+        "Echte longitudinale axiale tractie in plaats van passieve puntdruk op één wervel.",
+        "Geen harde plastic randen die in de doornuitsteeksels drukken.",
+        "Volledige uitlijning voor nek, bovenrug en onderrug op één duurzaam apparaat voor jarenlang gebruik.",
+      ],
+      rows: [
+        {
+          metric: "Biomechanische Kracht",
+          evminov: "Longitudinale axiale decompressie (langs de wervelkolom)",
+          alternative: "Plaatselijke overstrekkingsdruk tegen de vloer",
+        },
+        {
+          metric: "Nek + Bovenrug + Onderrug",
+          evminov: "Volledige ondersteuning van alle 32 wervels",
+          alternative: "Alleen een kleine boog onder de onderrug",
+        },
+        {
+          metric: "Core-Stabilisatie",
+          evminov: "20+ progressieve routines voor diepe spieren",
+          alternative: "Puur passief liggen",
+        },
+        {
+          metric: "Levensduur",
+          evminov: "20+ jaar massief houten constructie (1 jaar garantie)",
+          alternative: "Plastic vermoeidheid of scheuren na enkele maanden",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Waarom longitudinale verlenging het wint van geforceerde holle rug",
+          body: "Wanneer uw onderrug stijf is na lang zitten of tillen, drukt liggen op een harde plastic bult de achterste schijfranden en facetgewrichten samen. Liggen op een milde helling van 12°–20° op het Evminov Board verlengt de gehele wervelkolom rustig, zodat schijven en heupbuigers tegelijk ontspannen.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Kan ik een foam roller gebruiken naast het Evminov Board?",
+          a: "Ja — een foam roller is prima voor myofasciale opwarming van bovenbenen en bovenrug, terwijl het Evminov Board echte axiale wervelkolomontlasting biedt die geen enkele vloerroller kan vervangen.",
         },
       ],
     },
@@ -1222,6 +1588,112 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Evminov vs. Wizyty w Klinice",
+      title:
+        "Domowa Dekompresja Kręgosłupa (Evminov) vs. Stałe Sesje w Klinice",
+      metaTitle:
+        "Domowa Deska Dekompresyjna vs. Koszt i Efekty Trakcji w Klinice",
+      metaDescription:
+        `Porównaj jednorazową inwestycję od ${IS_CANADA ? "$620 CAD" : "$455"} w Deskę Evminova z wydatkami $3,000–$6,000 rocznie na dopłaty w klinikach i dojazdy. Przewaga 10 minut dziennie w domu.`,
+      competitorName: "Sesje Trakcji w Klinice",
+      eyebrow: "Ekonomia i Regularność • Domowa Stacja Kręgosłupa",
+      summary:
+        "Zmotoryzowana trakcja w klinice kosztuje $80–$150 za wizytę i wymaga jazdy samochodem — przez co kręgosłup ponownie kompresuje się w korkach tuż po zabiegu. Codzienne 10-minutowe sesje w domu odciążają plecy każdego ranka i wieczora.",
+      keyTakeaways: [
+        `Jednorazowy zakup za ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} zwraca się w 3–5 tygodni w porównaniu do dopłat w klinikach.`,
+        "Zero powrotów autem po sesji: połóż się bezpośrednio przed snem, aby utrwalić uczucie lekkości.",
+        "Jedna deska dostosowuje się w 5 sekund do każdego domownika w wieku od 6 do 85+ lat.",
+      ],
+      rows: [
+        {
+          metric: "Koszt Roczny",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} jednorazowo (dekady użytkowania)`,
+          alternative: "$3,000–$6,000+ rocznie w dopłatach",
+        },
+        {
+          metric: "Częstotliwość Sesji",
+          evminov: "Codzienna 10-minutowa rutyna rano i wieczorem",
+          alternative: "1–3 wizyty w tygodniu",
+        },
+        {
+          metric: "Dojazdy i Oczekiwanie",
+          evminov: "0 minut — bezpośrednio u Ciebie w domu",
+          alternative: "150–200+ godzin rocznie w korkach i poczekalniach",
+        },
+        {
+          metric: "Korzystanie Rodzinne",
+          evminov: "Cała rodzina korzysta z jednej regulowanej deski",
+          alternative: "Opłata osobna za każdego pacjenta",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Dlaczego codzienne mikrosesje wygrywają z okazjonalnymi wizytami w klinice",
+          body: "Krążki międzykręgowe potrzebują regularnych cykli odciążenia i łagodnego ruchu, aby utrzymać dobrą kondycję. 10 minut na Desce Evminova każdego wieczoru przed snem — bez późniejszej jazdy na ciasnym fotelu samochodowym — zapewnia stały komfort w codziennym funkcjonowaniu obok opieki specjalisty.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy mogę używać Deski Evminova pomiędzy wizytami u fizjoterapeuty lub chiropraktyka?",
+          a: "Tak! Wielu fizjoterapeutów i chiropraktyków w USA zaleca codzienne skośne odciążenie w domu dla podtrzymania efektów mobilizacji między wizytami. Zawsze uzgodnij swoją rutynę z prowadzącym specjalistą.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Kliniekbezoeken",
+      title:
+        "Thuis-Wervelkolomdecompressie (Evminov) vs. Doorlopende Klinieksessies",
+      metaTitle:
+        "Thuis-Decompressiebord vs. Kliniek-Tractie: Kosten & Resultaten",
+      metaDescription:
+        `Vergelijk een eenmalige investering vanaf ${IS_CANADA ? "$620 CAD" : "$455"} in het Evminov Board met $3.000–$6.000/jaar aan eigen bijdragen en reistijd. Het voordeel van dagelijks 10 minuten thuis.`,
+      competitorName: "Tractiesessies in Kliniek",
+      eyebrow: "Kosten & Regelmaat • Thuis-Rugstation",
+      summary:
+        "Gemotoriseerde kliniektractie kost $80–$150 per sessie en vereist autorijden door de stad — waardoor uw wervelkolom in de file direct na behandeling weer inzakt. Dagelijkse thuissessies van 10 minuten ontlasten elke ochtend en avond.",
+      keyTakeaways: [
+        `Een eenmalige investering van ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} verdient zichzelf in 3–5 weken terug vergeleken met kliniekkosten.`,
+        "Geen autorit na de sessie: ontlast direct voor het slapengaan voor langdurig comfort.",
+        "Eén bord verstelt in 5 seconden voor elk gezinslid van 6 tot 85+ jaar.",
+      ],
+      rows: [
+        {
+          metric: "Jaarlijkse Kosten",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} eenmalig (jarenlang gebruik)`,
+          alternative: "$3.000–$6.000+ per jaar aan eigen bijdragen",
+        },
+        {
+          metric: "Sessiefrequentie",
+          evminov: "Dagelijkse 10-minuten routine 's ochtends & 's avonds",
+          alternative: "1–3 afspraken per week",
+        },
+        {
+          metric: "Reis- & Wachttijd",
+          evminov: "0 minuten — gewoon bij u thuis",
+          alternative: "150–200+ uur/jaar in het verkeer",
+        },
+        {
+          metric: "Gezinsgebruik",
+          evminov: "Het hele gezin gebruikt één verstelbaar bord",
+          alternative: "Aparte facturering per patiënt",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Waarom dagelijkse micro-sessies het winnen van losse kliniekafspraken",
+          body: "Tussenwervelschijven vertrouwen op regelmatige cycli van ontlasting en milde beweging om soepel te blijven. 10 minuten op het Evminov Board elke avond voor het slapen — zonder terugrit in een krappe autostoel — bevordert consistent dagelijks comfort als aanvulling op professionele begeleiding.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Kan ik het Evminov Board gebruiken tussen fysiotherapie- of chiropractie-afspraken door?",
+          a: "Ja! Veel fysiotherapeuten en chiropractoren in de VS ondersteunen dagelijkse schuine ontlasting thuis om mobiliteitswinst tussen behandelingen vast te houden. Stem uw routine altijd af met uw behandelaar.",
+        },
+      ],
+    },
   },
   "evminov-vs-back-surgery": {
     es: {
@@ -1464,6 +1936,102 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Opieka Zachowawcza vs. Operacja",
+      title:
+        "Zachowawcze Kondycjonowanie Kręgosłupa vs. Inwazyjna Operacja: Poznaj Opcje",
+      metaTitle:
+        "Zachowawcza Pielęgnacja Kręgosłupa vs. Operacja | Biomechanika Evminova",
+      metaDescription:
+        "Dowiedz się, dlaczego międzynarodowe wytyczne (WHO, JAMA) stawiają na ustrukturyzowany ruch nieinwazyjny i codzienne odciążenie przed rozważeniem zabiegu planowego.",
+      competitorName: "Planowa Inwazyjna Operacja Kręgosłupa",
+      eyebrow: "Przegląd Oparty na Dowodach • Najpierw Metody Nieinwazyjne",
+      summary:
+        "Alarmowe objawy neurologiczne wymagają pilnej pomocy neurochirurgicznej, jednak przy codziennej mechanicznej sztywności lędźwi światowe organizacje zdrowotne zalecają rozpoczynanie od ustrukturyzowanego ruchu zachowawczego.",
+      keyTakeaways: [
+        "Zgodność z wytycznymi WHO 2023 dotyczącymi niefarmakologicznego, ustrukturyzowanego ruchu przy przewlekłych dolegliwościach lędźwiowych.",
+        "Brak blizn pooperacyjnych, przerwy w pracy i ryzyka znieczulenia — łagodna codzienna progresja.",
+        "Jasna ścieżka medyczna: zawsze skonsultuj się ze specjalistą, aby wykluczyć chirurgiczne objawy alarmowe.",
+      ],
+      rows: [
+        {
+          metric: "Inwazyjność",
+          evminov: "W 100% nieinwazyjny, naturalny ruch",
+          alternative: "Zabieg chirurgiczny, znieczulenie i okres rekonwalescencji",
+        },
+        {
+          metric: "Typowy Koszt (USA)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} jednorazowo`,
+          alternative: "$45,000–$120,000+ rachunek szpitalny",
+        },
+        {
+          metric: "Głębokie Mięśnie Grzbietu",
+          evminov: "Wzmacnia głębokie stabilizatory kręgosłupa",
+          alternative: "Wymaga długiej rehabilitacji pooperacyjnej",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Zawsze najpierw wyklucz medyczne objawy alarmowe",
+          body: "Deski Evminova to sprzęt ogólnokondycyjny i wellness do pielęgnacji kręgosłupa (kod HTS 9506.91.0030), który nie zastępuje pilnej interwencji neurochirurgicznej. Objawy takie jak postępujące osłabienie nogi, opadanie stopy, drętwienie w okolicy siodła czy zaburzenia pęcherza i jelit (zespół ogona końskiego) wymagają natychmiastowej pomocy lekarskiej.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy mogę korzystać z Deski Evminova po operacji kręgosłupa?",
+          a: "Wyłącznie po wyraźnej zgodzie prowadzącego chirurga kręgosłupa po zakończeniu gojenia. Rozpocznij od bardzo łagodnych kątów (8°–10°) pod okiem fizjoterapeuty.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Conservatieve Zorg vs. Operatie",
+      title:
+        "Conservatieve Wervelkolomconditionering vs. Invasieve Rugoperatie: Ken Uw Opties",
+      metaTitle:
+        "Conservatieve Rugzorg vs. Rugoperatie | Evminov Biomechanica",
+      metaDescription:
+        "Ontdek waarom internationale richtlijnen (WHO, JAMA) gestructureerde niet-invasieve beweging en dagelijkse ontlasting benadrukken vóór een electieve operatie.",
+      competitorName: "Electieve Invasieve Rugoperatie",
+      eyebrow: "Evidence-Based Overzicht • Eerst Niet-Invasief",
+      summary:
+        "Chirurgische alarmsignalen vereisen onmiddellijke neurochirurgische zorg, maar bij alledaagse mechanische rugstijfheid raden wereldwijde gezondheidsautoriteiten consequent aan om eerst met gestructureerde conservatieve beweging te starten.",
+      keyTakeaways: [
+        "Sluit aan bij de WHO-richtlijnen 2023 voor niet-medicamenteuze, gestructureerde beweging bij chronisch onderrugongemak.",
+        "Geen operatielittekens, werkverzuim of narcoserisico — milde dagelijkse opbouw.",
+        "Helder medisch kader: raadpleeg altijd eerst uw wervelkolomspecialist om chirurgische alarmsignalen uit te sluiten.",
+      ],
+      rows: [
+        {
+          metric: "Invasiviteit",
+          evminov: "100% niet-invasieve, natuurlijke beweging",
+          alternative: "Chirurgische ingreep, narcose & hersteltijd",
+        },
+        {
+          metric: "Typische Kosten (VS)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} eenmalig`,
+          alternative: "$45.000–$120.000+ ziekenhuiskosten",
+        },
+        {
+          metric: "Diepe Rugspieren",
+          evminov: "Versterkt diepe wervelkolomstabilisatoren",
+          alternative: "Vereist langdurige postoperatieve revalidatie",
+        },
+      ],
+      deepDiveSections: [
+        {
+          heading:
+            "Sluit altijd eerst medische noodsignalen uit",
+          body: "Evminov Boards zijn algemene wellness- en rugconditioneringsapparatuur (HTS 9506.91.0030) en geen vervanging voor acute neurochirurgie. Symptomen zoals toenemende beenzwakte, klapvoet, gevoelloosheid in het rijbroekgebied of blaas-/darmstoornissen (cauda-equinasyndroom) vereisen onmiddellijke medische hulp.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Mag ik een Evminov Board gebruiken na een rugoperatie?",
+          a: "Alleen na uitdrukkelijke goedkeuring van uw behandelend wervelkolomchirurg na volledig herstel. Start onder begeleiding van uw fysiotherapeut met zeer lage hoeken (8°–10°).",
+        },
+      ],
+    },
   },
   "evminov-vs-chirp-contour-posture-pump": {
     es: {
@@ -1648,6 +2216,80 @@ const COMPARISONS_TRANSLATIONS: Record<
         {
           q: "Benötigt das Evminov Board Strom oder Luftkammern?",
           a: "Nein — 100 % mechanisch aus Resonanzholz ohne Verschleiß-Elektronik.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Evminov vs. Chirp Contour i Posture Pump",
+      title: "Deska Evminova vs. Chirp Contour, Posture Pump i Pasy Trakcyjne (2026)",
+      metaTitle: "Evminov vs. Chirp Contour i Posture Pump | Dekompresja bez Inwersji",
+      metaDescription:
+        "Porównanie 2026 dla dekompresji bez inwersji: skośna drewniana Deska Evminova kontra zmotoryzowany Chirp Contour, Posture Pump i pasy trakcyjne.",
+      competitorName: "Chirp Contour / Posture Pump / Pasy",
+      eyebrow: "Porównanie Trendów 2026 • Bez Inwersji",
+      summary:
+        "Coraz więcej osób w USA i Kanadzie rezygnuje z wiszenia głową w dół i porównuje Chirp Contour, Posture Pump oraz skośną Deskę Evminova.",
+      keyTakeaways: [
+        "Ciągła dekompresja osiowa + aktywny trening mięśni głębokich (nie tylko bierny masaż).",
+        "Odcinek lędźwiowy, piersiowy i szyjny (Pętla Glissona gratis) na jednym urządzeniu.",
+        "Zero silników, kabli zasilających czy komór powietrznych — trwałe drewno rezonansowe.",
+        "Wersje 3- i 2-częściowe (26 cm Standard / 30 cm Wzmocniona), 1 rok gwarancji i faktura HSA/FSA.",
+      ],
+      rows: [
+        { metric: "Mechanizm", evminov: "Precyzyjna trakcja osiowa 8°–35° + aktywne mikroćwiczenia", alternative: "Chirp: rolki z silnikiem + ciepło | Posture Pump: poduszki powietrzne" },
+        { metric: "Mięśnie Głębokie", evminov: "Tak — wzmacnia głębokie stabilizatory w odciążeniu", alternative: "Nie — w 100% bierne" },
+        { metric: "Zakres", evminov: "Lędźwie, odcinek piersiowy i szyja (Pętla Glissona gratis)", alternative: "Zwykle osobne urządzenia do szyi i pleców" },
+        { metric: "Konserwacja", evminov: "Brak silników, elektroniki czy pęcherzy powietrznych", alternative: "Silniki, zasilacze lub elementy pneumatyczne" },
+        { metric: "Pozycja Głową w Górę", evminov: "Głowa spoczywa spokojnie powyżej serca", alternative: "Płaska pozycja leżąca (bez inwersji)" },
+        { metric: "Inwestycja", evminov: `${IS_CANADA ? "Od $620 CAD (Extended Health z LMN)" : "Od $455 USD (HSA/FSA z LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/strefę" },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Bierny Masaż vs. Aktywna Stabilizacja Osiowa",
+          body: "Chirp Contour rozluźnia powierzchowne mięśnie rolkami silnikowymi, natomiast metoda Evminova łączy prawdziwe odciążenie osiowe z aktywnym treningiem głębokich stabilizatorów kręgosłupa.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy Deska Evminova wymaga prądu lub komór powietrznych?",
+          a: "Nie — jest w 100% mechaniczna, wykonana z drewna rezonansowego bez zużywającej się elektroniki.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Chirp Contour & Posture Pump",
+      title: "Evminov Board vs. Chirp Contour, Posture Pump & Lucht-Tractieriemen (2026)",
+      metaTitle: "Evminov vs. Chirp Contour & Posture Pump | Hoofd-Omhoog Decompressie",
+      metaDescription:
+        "Vergelijking 2026 voor hoofd-omhoog wervelkolomdecompressie: schuin houten Evminov Board vs. gemotoriseerde Chirp Contour, Posture Pump en tractieriemen.",
+      competitorName: "Chirp Contour / Posture Pump / Luchtriemen",
+      eyebrow: "Trendvergelijking 2026 • Zonder Inversie",
+      summary:
+        "Steeds meer gebruikers in de VS en Canada vermijden ondersteboven hangen en vergelijken Chirp Contour, Posture Pump en het schuine Evminov Board.",
+      keyTakeaways: [
+        "Continue axiale decompressie + actieve diepe spiertraining (niet alleen passieve massage).",
+        "Onderrug, bovenrug en nek (Glisson-lus gratis) op één enkel apparaat.",
+        "Geen motoren, stroomkabels of luchtkamers — duurzaam resonantiehout.",
+        "3- & 2-delig demonteerbaar (26 cm Standaard / 30 cm Versterkt), 1 jaar garantie & HSA/FSA-bon.",
+      ],
+      rows: [
+        { metric: "Mechanisme", evminov: "Nauwkeurige 8°–35° axiale tractie + actieve micro-oefeningen", alternative: "Chirp: motorrollen + warmte | Posture Pump: luchtkussens" },
+        { metric: "Diepe Spieren", evminov: "Ja — traint diepe stabilisatoren tijdens ontlasting", alternative: "Nee — 100% passief" },
+        { metric: "Bereik", evminov: "Onderrug, bovenrug & nek (Glisson-lus gratis)", alternative: "Meestal aparte apparaten voor nek & rug" },
+        { metric: "Onderhoud", evminov: "Geen motoren, elektronica of luchtkamers", alternative: "Motoren, adapters of luchtblazen" },
+        { metric: "Hoofd-Omhoog Veiligheid", evminov: "Hoofd blijft rustig boven het hart", alternative: "Vlakke lighouding (zonder inversie)" },
+        { metric: "Investering", evminov: `${IS_CANADA ? "Vanaf $620 CAD (Extended Health met LMN)" : "Vanaf $455 USD (HSA/FSA met LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/zone" },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Passieve Massage vs. Actieve Axiale Stabilisatie",
+          body: "Chirp Contour ontspant oppervlakkige spieren met motorrollen, terwijl de Evminov-methode echte axiale ontlasting combineert met actieve training van de diepe rugstabilisatoren.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Heeft het Evminov Board stroom of luchtkamers nodig?",
+          a: "Nee — 100% mechanisch van resonantiehout zonder slijtende elektronica.",
         },
       ],
     },
@@ -1838,6 +2480,80 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Evminov vs. Nubax i Saunders",
+      title: "Deska Evminova vs. Nubax Trio, Saunders i ComforTrac (Porównanie 2026)",
+      metaTitle: "Evminov vs. Nubax Trio, Saunders i ComforTrac",
+      metaDescription:
+        "Porównanie urządzeń do dekompresji bez inwersji: skośna drewniana Deska Evminova kontra klęczący Nubax Trio oraz pneumatyczna trakcja Saunders i ComforTrac.",
+      competitorName: "Nubax Trio / Saunders / ComforTrac",
+      eyebrow: "Porównanie 2026 bez Inwersji • Trakcja Mechaniczna",
+      summary:
+        "Osoby szukające odciążenia kręgosłupa bez wiszenia głową w dół najczęściej porównują Nubax Trio, Saunders/ComforTrac i skośną Deskę Evminova — oto kluczowe różnice.",
+      keyTakeaways: [
+        "Zero nacisku na wrażliwe kolana czy biodra (w przeciwieństwie do klęczącej pozycji w Nubax).",
+        "Odcinek lędźwiowy, piersiowy ORAZ szyjny (Pętla Glissona gratis) w jednym urządzeniu.",
+        "Łączy trakcję osiową 8°–35° z aktywnym treningiem głębokich stabilizatorów.",
+        "Brak pompek ręcznych, wężyków i zaworów — trwałe drewno z roczną gwarancją.",
+      ],
+      rows: [
+        { metric: "Pozycja Ciała", evminov: "Leżąca na sprężystej płycie drewnianej 8°–35° (głową w górę)", alternative: "Nubax: klęcząca | Saunders/ComforTrac: przypięta na podłodze" },
+        { metric: "Komfort Kolan i Żeber", evminov: "Zero nacisku na kolana i żebra", alternative: "Nubax obciąża kolana; Saunders używa ciasnych pasów" },
+        { metric: "Strefy Kręgosłupa", evminov: "Lędźwie, odcinek piersiowy i szyja (Pętla Glissona w zestawie)", alternative: "Tylko lędźwie (do szyi wymagane osobne urządzenie)" },
+        { metric: "Aktywny Trening Mięśni", evminov: "Tak — 20+ ćwiczeń dla głębokich stabilizatorów grzbietu", alternative: "Nie — wyłącznie bierna siła ciągu" },
+        { metric: "Ciśnienie Krwi i Oczu", evminov: "Głowa powyżej serca — bez inwersji", alternative: "Również bez odwracania głową w dół" },
+        { metric: "Trwałość", evminov: "Mechanika z litego drewna bez pompek ani zaworów", alternative: "Pompki ręczne, wężyki i rzepy ulegają zużyciu" },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Odciążenie Całego Kręgosłupa bez Obciążania Kolan zamiast Biernych Pasów",
+          body: "Nubax wymaga pozycji klęczącej, a Saunders/ComforTrac działają wyłącznie biernie na odcinek lędźwiowy. Deska Evminova wygodnie odciąża lędźwie, odcinek piersiowy i szyję w pozycji leżącej, jednocześnie wzmacniając głębokie mięśnie podpierające.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy Deska Evminova jest lepsza niż Nubax przy problemach z kolanami?",
+          a: "Tak — leżysz swobodnie na nachylonej drewnianej desce, nie wywierając żadnego nacisku na kolana ani golenie.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Nubax & Saunders",
+      title: "Evminov Board vs. Nubax Trio, Saunders & ComforTrac Tractie (2026)",
+      metaTitle: "Evminov vs. Nubax Trio, Saunders & ComforTrac",
+      metaDescription:
+        "Vergelijking van niet-geïnverteerde decompressie-apparaten: schuin houten Evminov Board vs. knielende Nubax Trio vs. pneumatische Saunders & ComforTrac tractie.",
+      competitorName: "Nubax Trio / Saunders / ComforTrac",
+      eyebrow: "Vergelijking 2026 zonder Inversie • Mechanische Tractie",
+      summary:
+        "Wie de wervelkolom wil ontlasten zonder ondersteboven te hangen, vergelijkt meestal Nubax Trio, Saunders/ComforTrac en het schuine Evminov Board — dit zijn de belangrijkste verschillen.",
+      keyTakeaways: [
+        "Geen enkele druk op gevoelige knieën of heupen (anders dan de knielende Nubax-houding).",
+        "Onderrug, bovenrug EN nek (Glisson-lus gratis) in één apparaat.",
+        "Combineert 8°–35° axiale tractie met actieve training van de diepe stabilisatoren.",
+        "Geen handpompen, luchtslangen of ventielen — duurzaam hout met 1 jaar garantie.",
+      ],
+      rows: [
+        { metric: "Lichaamshouding", evminov: "Liggend op verend houten dek 8°–35° (hoofd omhoog)", alternative: "Nubax: knielend | Saunders/ComforTrac: vastgegespt op de vloer" },
+        { metric: "Knie- & Ribcomfort", evminov: "Geen druk op knieën of ribben", alternative: "Nubax belast knieën; Saunders gebruikt strakke borstriemen" },
+        { metric: "Wervelkolomzones", evminov: "Onderrug, bovenrug & nek compleet (Glisson-lus incl.)", alternative: "Alleen onderrug (apart apparaat nodig voor de nek)" },
+        { metric: "Actieve Spiertraining", evminov: "Ja — 20+ oefeningen voor diepe rugstabilisatoren", alternative: "Nee — puur passieve trekkracht" },
+        { metric: "Bloed- & Oogdruk", evminov: "Hoofd blijft boven het hart — zonder inversie", alternative: "Eveneens zonder ondersteboven inversie" },
+        { metric: "Duurzaamheid", evminov: "Massief houten mechaniek zonder pompen of ventielen", alternative: "Handpompen, slangen & klittenband slijten" },
+      ],
+      deepDiveSections: [
+        {
+          heading: "Knievrije Volledige Wervelkolomontlasting in Plaats van Passieve Riemen",
+          body: "Nubax vereist een knielende houding en Saunders/ComforTrac werken puur passief op de onderrug. Het Evminov Board ontlast onderrug, bovenrug en nek comfortabel liggend en versterkt tegelijk de diepe steunmusculatuur.",
+        },
+      ],
+      faqs: [
+        {
+          q: "Is het Evminov Board geschikter dan Nubax bij knieklachten?",
+          a: "Ja — u ligt ontspannen op het hellende houten bord zonder ooit druk op knieën of scheenbenen uit te oefenen.",
+        },
+      ],
+    },
   },
   "evminov-vs-pull-up-bar-dead-hang-and-mckenzie": {
     es: {
@@ -1980,6 +2696,62 @@ const COMPARISONS_TRANSLATIONS: Record<
         { q: "Ist das Evminov Board bei L4–L5 besser als Aushängen an der Klimmzugstange?", a: "Ja — statt 30 Sekunden Griffkampf erhalten Sie 10 ruhige Minuten dosierte Entlastung plus tiefes Stabilisationstraining." },
       ],
     },
+    pl: {
+      shortTitle: "Evminov vs. Drążek i McKenzie",
+      title: "Deska Evminova vs. Zwis na Drążku (Dead Hang) i Ćwiczenia McKenziego (2026)",
+      metaTitle: "Deska Evminova vs. Dead Hang i Metoda McKenziego",
+      metaDescription: "Porównanie popularnych metod głową w górę 2026: Deska Evminova vs. zwis na drążku (zmęczenie chwytu i mięśnia najszerszego) i ćwiczenia McKenziego na podłodze.",
+      competitorName: "Drążek (Dead Hang) i McKenzie",
+      eyebrow: "Porównanie 2026 • Podparcie vs. Zwis",
+      summary: "Zwis na drążku męczy dłonie i barki po 30 sekundach oraz napina mięsień najszerszy grzbietu, a ćwiczenia McKenziego nie dają trakcji osiowej. Deska Evminova pozwala na 10 spokojnych minut pełnego odciążenia.",
+      keyTakeaways: [
+        "Zero zmęczenia chwytu czy barków — spokojne 8–15 minut zamiast 30 sekund.",
+        "Całkowicie rozluźnia mięsień najszerszy i powięź lędźwiową.",
+        "Neutralna i przyjazna kolanom (8°–12°) — nawet gdy wyprosty McKenziego powodują ból.",
+        "Pętla Glissona do szyi w cenie gratis.",
+      ],
+      rows: [
+        { metric: "Czas bez zmęczenia", evminov: "8–15 spokojnych minut", alternative: "Dead Hang: 20–45 sek. zanim puszczą dłonie/barki" },
+        { metric: "Rozluźnienie lędźwi", evminov: "Pełne podparcie drewnem wycisza napięcie obronne", alternative: "Mięsień najszerszy pozostaje napięty / podłoga bez ciągu" },
+        { metric: "Przy stenozie i stawach", evminov: "Tak (8°–12° neutralnie, zgięte kolana)", alternative: "Wygięcia McKenziego często drażnią stawy i stenozę" },
+        { metric: "Dozowanie siły", evminov: "Płynnie regulowane nachylenie 8°–35°", alternative: "Pełna masa ciała gwałtownie / brak ciągu" },
+        { metric: "Odciążenie szyi", evminov: "Pętla Glissona w zestawie gratis", alternative: "Brak odciążenia szyi" },
+      ],
+      deepDiveSections: [
+        { heading: "Dlaczego podparta trakcja skośna przewyższa zwis na drążku", body: "Podczas zwisu na drążku napięty mięsień najszerszy grzbietu ciągnie bezpośrednio za powięź lędźwiową. W leżeniu na Desce Evminova mięśnie puszczają w kilka sekund." },
+      ],
+      faqs: [
+        { q: "Czy Deska Evminova jest lepsza przy L4–L5 niż zwis na drążku?", a: "Tak — zamiast 30 sekund walki z chwytem zyskujesz 10 spokojnych minut dawkowanego odciążenia oraz trening głębokiej stabilizacji." },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Optrekstang & McKenzie",
+      title: "Evminov Board vs. Hangen aan Optrekstang (Dead Hang) & McKenzie-Oefeningen (2026)",
+      metaTitle: "Evminov Board vs. Dead Hang & McKenzie-Methode",
+      metaDescription: "Vergelijking populaire hoofd-omhoog methoden 2026: Evminov Board vs. hangen aan een stang (grip-/lat-spanning) & McKenzie-vloeroefeningen.",
+      competitorName: "Optrekstang (Dead Hang) & McKenzie",
+      eyebrow: "Vergelijking 2026 • Ondersteund vs. Hangend",
+      summary: "Hangen aan een optrekstang vermoeit handen en schouders na 30 seconden en spant de latissimus aan, terwijl McKenzie-oefeningen geen axiale tractie bieden. Het Evminov Board maakt 10 rustige minuten volledige ontlasting mogelijk.",
+      keyTakeaways: [
+        "Geen grip- of schoudervermoeidheid — ontspannen 8–15 minuten in plaats van 30 seconden.",
+        "Ontspant de latissimus- en onderrugfascie volledig.",
+        "Neutraal & knievriendelijk (8°–12°) — ook als McKenzie-extensies pijnlijk zijn.",
+        "Inclusief gratis Glisson-lus voor de nek.",
+      ],
+      rows: [
+        { metric: "Duur zonder vermoeidheid", evminov: "8–15 ontspannen minuten", alternative: "Dead Hang: 20–45 sec. tot grip/schouders het opgeven" },
+        { metric: "Onderrug-ontspanning", evminov: "Volledige houtsteun stopt beschermende spanning", alternative: "Latissimus blijft aangespannen / vloer zonder trek" },
+        { metric: "Bij stenose & facetten", evminov: "Ja (8°–12° neutraal, gebogen knieën)", alternative: "McKenzie-achteroverbuigingen irriteren vaak facetten/stenose" },
+        { metric: "Doseerbaarheid", evminov: "Fijn instelbare 8°–35° helling", alternative: "Vol lichaamsgewicht abrupt / geen trek" },
+        { metric: "Nek-ontlasting", evminov: "Glisson-lus gratis inbegrepen", alternative: "Geen nekontlasting" },
+      ],
+      deepDiveSections: [
+        { heading: "Waarom ondersteunde schuine tractie beter werkt dan hangen", body: "Bij hangen aan een stang trekt de aangespannen latissimus direct aan de onderrugfascie. Liggend op het Evminov Board laten spieren direct los." },
+      ],
+      faqs: [
+        { q: "Is het Evminov Board bij L4–L5 beter dan hangen aan de optrekstang?", a: "Ja — in plaats van 30 seconden gripgevecht krijgt u 10 rustige minuten gedoseerde ontlasting plus diepe stabilisatietraining." },
+      ],
+    },
   },
   "evminov-vs-over-the-door-neck-traction-and-inflatable-collars": {
     es: {
@@ -2120,6 +2892,62 @@ const COMPARISONS_TRANSLATIONS: Record<
       ],
       faqs: [
         { q: "Ist die Glisson-Schlaufe im Preis inbegriffen?", a: "Ja — die gepolsterte Glisson-Schlaufe liegt jedem 2-teiligen und 3-teiligen Evminov Board kostenlos bei." },
+      ],
+    },
+    pl: {
+      shortTitle: "Evminov vs. Wyciąg Drzwiowy Szyi",
+      title: "Evminov + Pętla Glissona vs. Wyciągi Drzwiowe Szyi i Nadmuchiwane Kołnierze (2026)",
+      metaTitle: "Evminov + Glisson vs. Wyciągi Drzwiowe i Kołnierze Powietrzne",
+      metaDescription: "Porównanie 2026: leżące odciążenie szyi 8°–12° z bezpłatną Pętlą Glissona vs. wyciągi drzwiowe z workiem na wodę i dmuchane kołnierze szyjne.",
+      competitorName: "Wyciągi Drzwiowe i Kołnierze Powietrzne",
+      eyebrow: "Porównanie Szyjne • Tech-Neck i C5–C6",
+      summary: "Wyciągi drzwiowe ciągną w górę podczas siedzenia z zaokrąglonymi plecami, a dmuchane kołnierze naciskają od obojczyków na szyję. Na Desce Evminova pod kątem 8°–12° otwiera się cały odcinek piersiowy, a bezpłatna Pętla Glissona delikatnie odciąża szyję.",
+      keyTakeaways: [
+        "Pozycja leżąca 8°–12° jednocześnie wyrównuje odcinek piersiowy i szyjny.",
+        "Wyściełana bawełniana Pętla Glissona dołączana GRATIS do każdej deski.",
+        "Zero dyndających worków z wodą na drzwiach, zero ucisku na staw skroniowo-żuchwowy.",
+        "W zestawie pełne odciążenie lędźwi L4–S1 dla wszystkich domowników.",
+      ],
+      rows: [
+        { metric: "Pozycja Ciała", evminov: "Leżąca pod kątem 8°–12° z pełnym podparciem pleców", alternative: "Siedząca na krześle lub opór na obojczykach" },
+        { metric: "Komfort Żuchwy", evminov: "Łagodny ciąg (ok. 2–3,5 kg) bez zgniatania stawu żuchwy", alternative: "Twarde paski podbródkowe lub ciasne poduszki powietrzne" },
+        { metric: "Korzyść dla Lędźwi", evminov: "Kompletne odciążenie L4–S1 i trening głębokiego core", alternative: "Tylko szyja — zero wsparcia dla dolnych pleców" },
+        { metric: "Montaż i Wygląd", evminov: "Zawieszenie w 5 sekund; szlachetne naturalne drewno", alternative: "Worek z wodą na drzwiach lub plastikowa harmonijka" },
+        { metric: "Opłacalność", evminov: `Pętla Glissona GRATIS w zestawie (${IS_CANADA ? "$620+ CAD" : "$455+"} / 1 rok gwar.)`, alternative: "$25–$120 pojedynczy gadżet, który szybko trafia do szafy" },
+      ],
+      deepDiveSections: [
+        { heading: "Dlaczego odciążenie szyi musi obejmować odcinek piersiowy", body: "Pod kątem 8°–12° na drewnianej Desce Evminova łopatki spoczywają płasko i swobodnie, gdy Pętla Glissona zapewnia kontrolowany ciąg. Przy drętwieniu promieniującym do ręki zawsze skonsultuj się najpierw z lekarzem." },
+      ],
+      faqs: [
+        { q: "Czy Pętla Glissona jest wliczona w cenę?", a: "Tak — wyściełana Pętla Glissona jest dodawana bezpłatnie do każdej 2-częściowej i 3-częściowej Deski Evminova." },
+      ],
+    },
+    nl: {
+      shortTitle: "Evminov vs. Deurtractie voor Nek",
+      title: "Evminov + Glisson-Lus vs. Deurtractie & Opblaasbare Nekkragen (2026)",
+      metaTitle: "Evminov + Glisson vs. Deurtractie & Luchtkraag",
+      metaDescription: "Vergelijking 2026: liggende 8°–12° nek-ontlasting met gratis Glisson-lus vs. deur-waterzak systemen & opblaasbare nekstretchers.",
+      competitorName: "Deurtractie & Luchtkraag",
+      eyebrow: "Nekvergelijking • Tech-Neck & C5–C6",
+      summary: "Deurtracties trekken omhoog terwijl u met een ronde rug zit, en luchtkragen duwen vanaf de sleutelbeenderen tegen de nek. Op het Evminov Board bij 8°–12° opent de gehele bovenrug terwijl de gratis Glisson-lus mild ontlast.",
+      keyTakeaways: [
+        "Liggende 8°–12° houding brengt bovenrug en nek tegelijk op één lijn.",
+        "Gevoerde katoenen Glisson-lus GRATIS meegeleverd bij elk bord.",
+        "Geen waterzakken aan de kamerdeur en geen druk op het kaakgewricht.",
+        "Inclusief volledige onderrugontlasting L4–S1 voor het hele huishouden.",
+      ],
+      rows: [
+        { metric: "Lichaamshouding", evminov: "Liggend bij 8°–12° met volledige rugondersteuning", alternative: "Rechtop zittend of tegendruk op sleutelbeenderen" },
+        { metric: "Kaakcomfort", evminov: "Milde trek (ca. 2–3,5 kg) zonder TMJ-beknelling", alternative: "Harde kinriemen of strakke luchtkussens" },
+        { metric: "Onderrugvoordeel", evminov: "Volledige L4–S1 ontlasting & diepe training inbegrepen", alternative: "Alleen nek — geen hulp voor de onderrug" },
+        { metric: "Opbouw & Uitstraling", evminov: "In 5 seconden opgehangen; fraai natuurhout", alternative: "Waterzak over de deur of plastic harmonica" },
+        { metric: "Prijs-kwaliteit", evminov: `Glisson-lus GRATIS inbegrepen (${IS_CANADA ? "$620+ CAD" : "$455+"} / 1 j. garantie)`, alternative: "$25–$120 los gadget dat vaak ongebruikt blijft" },
+      ],
+      deepDiveSections: [
+        { heading: "Waarom nekontlasting ook de bovenrug moet meenemen", body: "Bij 8°–12° op het houten Evminov Board rusten de schouderbladen vlak en ontspannen terwijl de Glisson-lus gecontroleerd trekt. Raadpleeg bij tintelingen in de arm altijd eerst een arts." },
+      ],
+      faqs: [
+        { q: "Is de Glisson-lus inbegrepen bij de prijs?", a: "Ja — de gevoerde Glisson-lus wordt gratis meegeleverd bij elk 2-delig en 3-delig Evminov Board." },
       ],
     },
   },

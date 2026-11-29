@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "@/lib/site-config";
-import { CA_ORIGIN, IS_CANADA, US_ORIGIN } from "@/lib/region-config";
+import { CA_ORIGIN, IS_CANADA, toRegionalPrice, US_ORIGIN } from "@/lib/region-config";
 import {
   getProductPrice,
   OFFICIAL_ACCESSORIES,
@@ -60,14 +60,32 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
             contactType: "customer support",
             email: SITE_CONFIG.supportEmail,
             telephone: SITE_CONFIG.phoneDisplay,
-            availableLanguage: ["English", "Spanish", "French", "German", "Ukrainian", "Russian"],
+            availableLanguage: [
+              "English",
+              "Spanish",
+              "French",
+              "German",
+              "Polish",
+              "Dutch",
+              "Ukrainian",
+              "Russian",
+            ],
           },
           {
             "@type": "ContactPoint",
             contactType: "sales",
             email: SITE_CONFIG.ordersEmail,
             telephone: SITE_CONFIG.phoneDisplay,
-            availableLanguage: ["English", "Spanish", "French", "German", "Ukrainian", "Russian"],
+            availableLanguage: [
+              "English",
+              "Spanish",
+              "French",
+              "German",
+              "Polish",
+              "Dutch",
+              "Ukrainian",
+              "Russian",
+            ],
           },
         ],
         address: {
@@ -83,8 +101,15 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
           : [
               { "@type": "Country", name: "United States" },
               { "@type": "Country", name: "Canada" },
+              { "@type": "Country", name: "Poland" },
+              { "@type": "Country", name: "Netherlands" },
+              { "@type": "Country", name: "Germany" },
+              { "@type": "Country", name: "United Kingdom" },
               { "@type": "Country", name: "Ukraine" },
               { "@type": "Place", name: "European Union" },
+              { "@type": "Country", name: "Australia" },
+              { "@type": "Country", name: "United Arab Emirates" },
+              { "@type": "Country", name: "Israel" },
             ],
         ...(IS_CANADA
           ? {
@@ -200,6 +225,8 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
           LOCALE_META.es.hreflang,
           LOCALE_META.fr.hreflang,
           LOCALE_META.de.hreflang,
+          LOCALE_META.pl.hreflang,
+          LOCALE_META.nl.hreflang,
           LOCALE_META.uk.hreflang,
           LOCALE_META.ru.hreflang,
         ],
@@ -219,7 +246,9 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
 function buildMerchantReturnPolicy() {
   return {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: IS_CANADA ? "CA" : "US",
+    applicableCountry: IS_CANADA
+      ? "CA"
+      : ["US", "PL", "NL", "BE", "DE", "FR", "ES", "IT", "GB"],
     returnPolicyCategory:
       "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: SITE_CONFIG.compliance.trialDays,
@@ -230,8 +259,37 @@ function buildMerchantReturnPolicy() {
 }
 
 function buildOfferShippingDetails(mode: "direct" | "express") {
-  const isExpress = mode === "express";
-  return {
+  if (mode === "express") {
+    return {
+      "@type": "OfferShippingDetails",
+      shippingRate: {
+        "@type": "MonetaryAmount",
+        value: "0",
+        currency: SITE_CONFIG.currency,
+      },
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: IS_CANADA ? "CA" : "US",
+      },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: {
+          "@type": "QuantitativeValue",
+          minValue: 1,
+          maxValue: 2,
+          unitCode: "DAY",
+        },
+        transitTime: {
+          "@type": "QuantitativeValue",
+          minValue: 2,
+          maxValue: 5,
+          unitCode: "DAY",
+        },
+      },
+    };
+  }
+
+  const northAmericaDirectShipping = {
     "@type": "OfferShippingDetails",
     shippingRate: {
       "@type": "MonetaryAmount",
@@ -247,17 +305,79 @@ function buildOfferShippingDetails(mode: "direct" | "express") {
       handlingTime: {
         "@type": "QuantitativeValue",
         minValue: 1,
-        maxValue: isExpress ? 2 : 3,
+        maxValue: 3,
         unitCode: "DAY",
       },
       transitTime: {
         "@type": "QuantitativeValue",
-        minValue: isExpress ? 2 : 10,
-        maxValue: isExpress ? 5 : 16,
+        minValue: 10,
+        maxValue: 16,
         unitCode: "DAY",
       },
     },
   };
+
+  const europeDirectShipping = {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0",
+      currency: SITE_CONFIG.currency,
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: ["PL", "NL", "BE", "DE", "FR", "ES", "IT", "AT", "GB", "UA"],
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: 3,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 5,
+        maxValue: 12,
+        unitCode: "DAY",
+      },
+    },
+  };
+
+  const worldwideAirShipping = {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: String(toRegionalPrice(65)),
+      currency: SITE_CONFIG.currency,
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: ["AU", "NZ", "AE", "IL", "JP", "SG", "MX", "BR"],
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: 3,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 10,
+        maxValue: 18,
+        unitCode: "DAY",
+      },
+    },
+  };
+
+  return [
+    northAmericaDirectShipping,
+    europeDirectShipping,
+    worldwideAirShipping,
+  ];
 }
 
 const VARIANT_LABELS: Record<
@@ -292,6 +412,18 @@ const VARIANT_LABELS: Record<
     wideSize: "Verstärkt Breit 30 cm (>100 kg / bis 150 kg)",
     lightColor: "Helle Natur-Erle Warm-Bernstein",
     darkColor: "Dunkler Nussbaum-Kiefer",
+  },
+  pl: {
+    stdSize: "Standard 26 cm (do 100 kg / 220 lbs)",
+    wideSize: "Wzmocniona Szeroka 30 cm (>100 kg / do 150 kg)",
+    lightColor: "Jasna Naturalna Olcha Ciepły Bursztyn",
+    darkColor: "Ciemny Orzech (Sosna)",
+  },
+  nl: {
+    stdSize: "Standaard 26 cm (tot 100 kg / 220 lbs)",
+    wideSize: "Versterkt Breed 30 cm (>100 kg / tot 150 kg)",
+    lightColor: "Licht Natuurlijk Elzenhout Warm Amber",
+    darkColor: "Donker Walnoot Grenen",
   },
   uk: {
     stdSize: "Стандартна 26 см (до 100 кг)",
@@ -720,6 +852,38 @@ export const VIDEO_LOCALIZED_CHAPTERS: Record<
       "Höhenarretierung des Schlittens & Winkelcheck",
     ],
   },
+  pl: {
+    methodTitle: "Oficjalna Demonstracja Dekompresji Kręgosłupa Metodą Jewminowa",
+    methodDesc: "Oficjalna prezentacja ćwiczeń głową w górę i łagodnego odciążenia kręgosłupa Evminov Spine Systems.",
+    methodClips: [
+      "Ustawienie łagodnego kąta nachylenia 8°–15°",
+      "Odciążenie przykręgosłupowe i mikro-ruchy",
+      "Pętla szyjna Glissona dla rozluźnienia karku",
+    ],
+    mountTitle: "Instrukcja Montażu Ściennego i na Stojaku Drabinkowym",
+    mountDesc: "Oficjalny poradnik bezpiecznego montażu na ścianie i składania segmentów Ławki Jewminowa.",
+    mountClips: [
+      "Lokalizacja ściany nośnej lub złożenie stojaka",
+      "Mocowanie stalowego uchwytu ściennego i linki",
+      "Blokada wysokości wózka i bezpieczny kąt startowy",
+    ],
+  },
+  nl: {
+    methodTitle: "Officiële Evminov Wervelkolomdecompressie Demonstratie",
+    methodDesc: "Officiële demonstratie van oefeningen met hoofd omhoog en zachte hellende ontlasting door Evminov Spine Systems.",
+    methodClips: [
+      "Instellen van een zachte hellingshoek van 8°–15°",
+      "Paraspinale ontlasting en gecontroleerde microbewegingen",
+      "Glisson-neklus voor ontspanning van de nek",
+    ],
+    mountTitle: "Wandmontage- en Vrijstaande Standaard Gids",
+    mountDesc: "Officiële handleiding voor veilige wandmontage en het opbouwen van opvouwbare Evminov-boards.",
+    mountClips: [
+      "Zoeken van een draagbalk of opzetten van de standaard",
+      "Bevestigen van de stalen muurbeugel en kabel",
+      "Vergrendelen van sledehoogte en veilige starthoek",
+    ],
+  },
   uk: {
     methodTitle: "Офіційна демонстрація методики Євмінова для розвантаження хребта",
     methodDesc: "Офіційне відео вправ головою вгору під м'яким нахилом 8°–35° від Evminov Spine Systems.",
@@ -969,6 +1133,16 @@ const DATASET_META_COPY: Record<Locale, { name: string; description: string }> =
     name: "Evminov Biomechanischer Datensatz zur Axialtraktion (8°–35°)",
     description:
       "Offener 90-zeiliger Referenzdatensatz zur Berechnung der axialen Zugkraft (Newton und Pfund) und prozentualen Körperentlastung bei Neigungswinkeln von 8° bis 35° für 50–150 kg Körpergewicht.",
+  },
+  pl: {
+    name: "Zbiór Danych Biomechanicznych Trakcji Osiowej Jewminowa (8°–35°)",
+    description:
+      "Otwarty 90-wierszowy zbiór danych referencyjnych obliczający siłę trakcji osiowej kręgosłupa (niutony i funty) oraz procentowe odciążenie masy ciała pod kątem 8°–35° dla wagi 50–150 kg.",
+  },
+  nl: {
+    name: "Evminov Biomechanische Dataset voor Axiale Tractie (8°–35°)",
+    description:
+      "Open referentiedataset van 90 rijen voor het berekenen van de netto axiale trekkracht (Newton en pond) en het ontlastingspercentage bij hellingshoeken van 8°–35° voor 50–150 kg lichaamsgewicht.",
   },
   uk: {
     name: "Біомеханічний набір даних осьової тракції Євмінова (8°–35°)",

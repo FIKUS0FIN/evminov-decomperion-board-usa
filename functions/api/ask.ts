@@ -45,7 +45,7 @@ export interface RegionalEdgeConfig {
   benefitsNote: string;
 }
 
-export const SUPPORTED_EDGE_LOCALES = ["en", "es", "fr", "de", "uk", "ru"] as const;
+export const SUPPORTED_EDGE_LOCALES = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"] as const;
 
 export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig {
   const lower = (originOrUrl || "").toLowerCase();
@@ -351,9 +351,9 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
   } else if (/hsa|fsa|lmn|tax|reimburse|cra|insurance|extended\s*health|страхов/.test(q)) {
     topic = "hsa_fsa_lmn_reimbursement";
     guideUrl = `${cfg.origin}${localePrefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder`;
-  } else if (/canada|shipping|deliver|customs|weeks|доставк/.test(q)) {
-    topic = "usa_canada_shipping";
-    guideUrl = `${cfg.origin}${localePrefix}/guides/buy-evminov-board-usa-canada-shipping-guide/`;
+  } else if (/canada|europe|poland|polska|netherlands|holland|australia|uae|shipping|deliver|customs|weeks|доставк/.test(q)) {
+    topic = "usa_canada_global_shipping";
+    guideUrl = `${cfg.origin}${localePrefix}/shipping/`;
   } else if (/athlete|deadlift|squat|powerlift|crossfit|sport|спорт|станов/.test(q) || recommendedWidth === "wide") {
     topic = "athlete_heavy_duty";
     recommended = products[0]; // 3-Piece 230-245 cm + Wide 30 cm
@@ -427,7 +427,7 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
       ordersEmail: cfg.ordersEmail,
       hub: cfg.hub,
     },
-    compliance: `General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). ~2 weeks tracked international courier delivery across US & Canada, 60-Day Home Trial & 1-Year Manufacturer Warranty. ${cfg.benefitsNote}`,
+    compliance: `General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Direct dispatch from Ukraine (~2 weeks US/CA, 5–12 business days EU/UK at $0 extra shipping & 0% EU customs duty under HS 9506.91; +$65 USD / +$90 CAD flat air freight Worldwide), 60-Day Home Trial & 1-Year Manufacturer Warranty. ${cfg.benefitsNote}`,
   };
 }
 

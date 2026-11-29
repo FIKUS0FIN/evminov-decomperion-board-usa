@@ -39,7 +39,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       expect(canonicalizePathname(`/products/${slug}/`)).toBe(
         "/products/2-piece-folding-board/"
       );
-      for (const locale of ["es", "fr", "de", "uk", "ru"]) {
+      for (const locale of ["es", "fr", "de", "pl", "nl", "uk", "ru"]) {
         expect(canonicalizePathname(`/${locale}/products/${slug}`)).toBe(
           `/${locale}/products/2-piece-folding-board/`
         );
@@ -58,6 +58,14 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(canonicalizePathname("/de/products/3-piece-travel-board/")).toBe(
       "/de/products/3-piece-travel-board/"
     );
+    expect(canonicalizePathname("/pl/products/3-piece-travel-board/")).toBe(
+      "/pl/products/3-piece-travel-board/"
+    );
+    expect(canonicalizePathname("/nl/products/2-piece-folding-board/")).toBe(
+      "/nl/products/2-piece-folding-board/"
+    );
+    expect(canonicalizePathname("/nl/shop")).toBe("/nl/products/");
+    expect(canonicalizePathname("/pl/wholesale/")).toBe("/pl/clinics/");
 
     // Localized legacy aliases preserve locale prefix in 1 hop
     expect(canonicalizePathname("/fr/backbrush/")).toBe(
@@ -293,6 +301,51 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       "https://evminovcanada.com"
     );
     expect(psoasFr.topic).toBe("anterior_pelvic_tilt_psoas");
+
+    const shipPl = queryEvminovKnowledge(
+      "dostawa do Polski europe shipping",
+      "pl",
+      "https://evminovusa.com"
+    );
+    expect(shipPl.lang).toBe("pl");
+    expect(shipPl.guideUrl).toBe("https://evminovusa.com/pl/shipping/");
+    expect(shipPl.orderUrl).toContain("https://evminovusa.com/pl/order/");
+
+    const shipNl = queryEvminovKnowledge(
+      "verzending nederland europe delivery",
+      "nl",
+      "https://evminovcanada.com"
+    );
+    expect(shipNl.lang).toBe("nl");
+    expect(shipNl.guideUrl).toBe("https://evminovcanada.com/nl/shipping/");
+  });
+
+  it("classifies North America, Europe Direct ($0), and Worldwide Air Courier (+$65 USD) shipping zones", async () => {
+    const {
+      classifyDestinationZone,
+      getDefaultDestinationForLocale,
+      getLongHaulSurcharge,
+    } = await import("@/lib/international-shipping");
+
+    expect(classifyDestinationZone("California (CA)")).toBe("north_america");
+    expect(classifyDestinationZone("Ontario (ON)")).toBe("north_america");
+    expect(getLongHaulSurcharge("California (CA)")).toBe(0);
+
+    expect(classifyDestinationZone("Poland (EU)")).toBe("europe");
+    expect(classifyDestinationZone("Netherlands (EU)")).toBe("europe");
+    expect(classifyDestinationZone("United Kingdom (UK)")).toBe("europe");
+    expect(getLongHaulSurcharge("Poland (EU)")).toBe(0);
+    expect(getLongHaulSurcharge("Netherlands (EU)")).toBe(0);
+
+    expect(classifyDestinationZone("Australia (Long-Haul Air)")).toBe("worldwide_long_haul");
+    expect(classifyDestinationZone("United Arab Emirates / Gulf (UAE)")).toBe("worldwide_long_haul");
+    expect(classifyDestinationZone("Israel (Long-Haul Air)")).toBe("worldwide_long_haul");
+    expect(getLongHaulSurcharge("Australia (Long-Haul Air)")).toBe(65);
+
+    expect(getDefaultDestinationForLocale("pl", false)).toBe("Poland (EU)");
+    expect(getDefaultDestinationForLocale("nl", false)).toBe("Netherlands (EU)");
+    expect(getDefaultDestinationForLocale("en", false)).toBe("California (CA)");
+    expect(getDefaultDestinationForLocale("en", true)).toBe("Ontario (ON)");
   });
 
   it("escapes XSS payloads in order confirmation email HTML", () => {

@@ -1449,13 +1449,433 @@ const de: SiteDictionary = {
   },
 };
 
+const pl: SiteDictionary = {
+  meta: {
+    siteTitle: "Evminov Spine Systems | Deska Jewminowa do Odciążenia Kręgosłupa",
+    siteDescription:
+      "Oryginalna Deska Jewminowa (Profilaktor Jewminowa) z sosny karpackiej do odciążenia kręgosłupa pod kątem 8°–35° z głową w górze. Bezpośrednia wysyłka do UE (5–12 dni, bez cła) i USA, 60 dni testu w domu.",
+    keywords: [
+      "deska jewminowa",
+      "profilaktor jewminowa",
+      "odciążenie kręgosłupa w domu",
+      "alternatywa dla ławki inwersyjnej",
+      "rwa kulszowa ćwiczenia na desce",
+      "dyskopatia l4 l5 ćwiczenia w domu",
+    ],
+  },
+  nav: {
+    products: "Deski",
+    calculator: "Kalkulator Kąta",
+    compare: "Porównanie",
+    conditions: "Cele Kręgosłupa",
+    guides: "Poradniki",
+    shipping: "Wysyłka USA i UE",
+    centers: "Dziedzictwo 1996",
+    orderNow: "Zamów Deskę",
+    callUs: "Zadzwoń do Nas",
+    skipToContent: "Przejdź do głównej treści",
+    hsaToggleLabel: "HSA/FSA ~30% Oszczędności",
+    hsaToggleActive: "Szacowana cena netto HSA/FSA (-30%)",
+    hsaToggleHint: "Szacunek przed opodatkowaniem z LMN (USA)",
+  },
+  hero: {
+    badge: "Patent od 1996 • Wysyłka do UE (5–12 dni, $0 dopłaty), USA i Kanady",
+    title: "Kontrolowane Odciążenie Kręgosłupa pod Kątem 8°–35°",
+    titleHighlight: "Z Głową w Górze — Bez Wiszenia do Góry Nogami",
+    subtitle:
+      "Ręcznie wykonywane deski z rezonującej sosny karpackiej do łagodnej dekompresji kręgosłupa oraz wzmacniania głębokich mięśni przykręgosłupowych w 10 minut dziennie. Zero napływu krwi do głowy, zero obciążenia kostek.",
+    ctaPrimary: "Skonfiguruj i Zamów Deskę",
+    ctaSecondary: "Oblicz Swój Kąt",
+    trustItems: [
+      "Patent USA 6,869,387 B2 i Patent UE EP 1 038 512 B1",
+      "Pętla Glissona do szyi gratis w zestawie",
+      "60 dni testu w domu i 1 rok gwarancji na ramę",
+      "Wysyłka EU Direct (bezcłowa HS 9506.91) lub Ekspres USA",
+    ],
+    startingFrom: "Już od",
+    klarnaNote: "4 nieoprocentowane raty co 2 tygodnie od",
+    hsaSavedNote: "Szac. koszt netto po ~30% uldze HSA/FSA (USA)",
+  },
+  sections: {
+    calculatorTitle: "Interaktywny Kalkulator Biomechaniczny Kąta i Rozmiaru Deski",
+    calculatorSubtitle:
+      "Wpisz swoją wagę, wzrost i cel, aby obliczyć siłę trakcji (F = W × sin θ − tarcie), bezpieczny kąt początkowy oraz idealny model Deski Jewminowa.",
+    catalogTitle: IS_CANADA
+      ? "Składane Deski Jewminowa i Akcesoria — Kanada (CAD)"
+      : "Składane Deski Jewminowa i Oficjalne Akcesoria (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa o szerokości 26 cm Standard lub 30 cm Szeroka oraz 6 oryginalnych akcesoriów."
+      : "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa w szerokości 26 cm Standard lub 30 cm Szeroka oraz 6 akcesoriów z pętlą Glissona i zestawem montażowym 16\".",
+    compareTitle: "Deska Jewminowa vs. Ławki Inwersyjne, Rozciągacze i Gabinety",
+    compareSubtitle:
+      "Zobacz, dlaczego specjaliści i sportowcy wybierają podparte odciążenie pod kątem 8°–35° z głową w górze zamiast wiszenia pod kątem 90°.",
+    conditionsTitle: "Ukierunkowane Programy Wellness dla Kręgosłupa",
+    conditionsSubtitle:
+      "Poznaj programy łagodnego odciążenia dla sztywności lędźwi, komfortu przy rwie kulszowej, regeneracji sportowej, ergonomii biurowej i postawy młodzieży.",
+    videosTitle: "Oficjalna Metoda Jewminowa i Filmy z Montażu 16\"",
+    videosSubtitle:
+      "Obejrzyj autentyczne materiały z kanału Evminov USA (@evminoviusa). Wideo ładują się po kliknięciu dla maksymalnej szybkości strony.",
+    galleryTitle: "20 Autentycznych Programów Ćwiczeń Jewminowa",
+    gallerySubtitle:
+      "Ruchy o małej amplitudzie wykonywane przy pełnym podparciu i odciążeniu kręgosłupa na sprężystej płycie z sosny karpackiej.",
+    patentsTitle: "30 Lat Tradycji i Międzynarodowe Patenty (Od 1996 Roku)",
+    patentsSubtitle:
+      "Ochrona patentowa w USA, Unii Europejskiej, WIPO/PCT oraz w Ukrainie — stworzone przez Wiaczesława Jewminowa do codziennej higieny kręgosłupa.",
+    shippingTitle: "Ubezpieczona Wysyłka Bezpośrednia do UE, USA, Kanady i na Świat",
+    shippingSubtitle:
+      "Wysyłka EU Direct (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), Ekspres z Glendale w Kalifornii (1–4 dni w USA) lub kurier lotniczy na cały świat (+$65 USD / +$90 CAD).",
+    guidesTitle: "Rzetelne Poradniki Biomechaniczne o Kręgosłupie",
+    guidesSubtitle:
+      "Szczegółowe analizy bezpieczeństwa ławek inwersyjnych, nawodnienia krążków międzykręgowych, regeneracji sportowców, postawy przy biurku i montażu domowego.",
+    faqTitle: "Najczęściej Zadawane Pytania",
+    faqSubtitle:
+      "Konkretne odpowiedzi na temat montażu na ścianach, stojaka wolnostojącego bez wiercenia, faktur HSA/FSA, wysyłki EU Direct i przeciwwskazań.",
+    finalCtaTitle: "Gotowy na 10 Minut Codziennej Ulgi dla Kręgosłupa w Domu?",
+    finalCtaSubtitle:
+      "Skonfiguruj swoją Deskę Jewminowa z dopasowaniem rozmiaru, wybierz bezpłatną wysyłkę EU Direct lub Ekspres z Kalifornii i odbierz szczegółową fakturę.",
+    finalCtaButton: "Zarezerwuj Swoją Deskę Jewminowa",
+  },
+  productUi: {
+    directPriceLabel: "Wysyłka Bezpośrednia (EU/Warsztat)",
+    usExpressLabel: "Ekspres z Magazynu w Kalifornii (1–4 dni)",
+    hsaEstimatedLabel: "Szac. Netto HSA/FSA (-30%)",
+    klarnaLabel: "4 raty co 2 tygodnie po",
+    viewDetails: "Dane Techniczne i Galeria",
+    orderModel: "Skonfiguruj i Zamów",
+    addStand: "Dodaj Stojak Bez Wiercenia",
+    weightLimit: "Maks. Obciążenie",
+    heightLimit: "Wzrost Użytkownika",
+    material: "Drewno",
+    inclineRange: "Zakres Kątów",
+    storageProfile: "Wymiary po Złożeniu",
+    whatsIncluded: "W Zestawie",
+    finishes: "Dostępne Wykończenia",
+    specsTitle: "Specyfikacja Techniczna",
+    trialBadge: "60 Dni Testu w Domu • 1 Rok Gwarancji",
+  },
+  calculatorUi: {
+    goalLabel: "Główny Cel dla Kręgosłupa",
+    weightLabel: "Masa Ciała",
+    heightLabel: "Wzrost",
+    angleLabel: "Kąt Nachylenia",
+    portableLabel: "Potrzebujesz modelu składanego / podróżnego?",
+    netTraction: "Siła Trakcji Osiowej Netto",
+    bodyweightPull: "Udział Masy Ciała",
+    discUnloading: "Redukcja Obciążenia Osiowego",
+    recommendedRange: "Zalecany Zakres Kątów",
+    recommendedBoard: "Najlepszy Model Deski Jewminowa",
+    dailyDuration: "Sugerowany Czas Sesji",
+    ctaOrderPrefilled: "Zamów Dokładnie Ten Zestaw",
+    emailProtocolTitle: "Wyślij Mój Plan Kątów + Listę Kontrolną Montażu 16\" na E-mail",
+    emailProtocolPlaceholder: "ty@przyklad.pl",
+    emailProtocolButton: "Wyślij Darmowy Plan",
+    emailProtocolSuccess: "Wysłano! Sprawdź skrzynkę, aby odebrać swój spersonalizowany program Jewminowa.",
+  },
+  orderUi: {
+    pageTitle: "Skonfiguruj i Zarezerwuj Swoją Deskę Jewminowa",
+    pageSubtitle:
+      "Zero ryzyka z góry. Zarezerwuj deskę bezpośrednio w naszym zespole w Glendale, Kalifornia — potwierdzimy dostępność, wysyłkę (EU Direct, Ekspres USA lub Kurier Lotniczy) i prześlemy bezpieczny link do płatności.",
+    step1: "1. Wybierz Deskę",
+    step2: "2. Wysyłka i Dodatki",
+    step3: "3. Dane Dostawy",
+    selectModel: "Wybierz Model Deski",
+    selectFinish: "Wybierz Wykończenie Drewna",
+    selectShipping: "Sposób Wysyłki",
+    shippingDirect: "Wysyłka Bezpośrednia UE / Warsztat (5–12 dni UE / 10–16 dni globalnie, $0 dopłaty)",
+    shippingDirectDesc: "Najlepsza cena — bezcłowe pochodzenie UE–Ukraina (HS 9506.91), wysyłka bezpośrednia z warsztatu.",
+    shippingExpress: "Ekspres USA (Glendale, CA 1–4 dni) / Kurier Lotniczy Świat (+$65 USD / +$90 CAD)",
+    shippingExpressDesc: "Szybka ubezpieczona wysyłka UPS/FedEx w USA lub priorytetowy kurier lotniczy na cały świat.",
+    addFreeStand: IS_CANADA
+      ? "Dodaj rozkładany stojak wolnostojący (+$395 CAD)"
+      : "Dodaj rozkładany stojak wolnostojący (+$275)",
+    addFreeStandDesc: "Bez wiercenia w ścianach — idealny do mieszkań wynajmowanych.",
+    hsaCheckbox: "Dołącz szczegółową fakturę sprzętu wellness i wzór LMN dla HSA/FSA",
+    nameLabel: "Imię i Nazwisko",
+    emailLabel: "Adres E-mail",
+    phoneLabel: "Numer Telefonu (Międzynarodowy / USA)",
+    stateLabel: "Kraj / Stan USA / Prowincja",
+    addressLabel: "Miasto, Kod Pocztowy i Adres Dostawy",
+    notesLabel: "Wzrost, waga lub pytania (Opcjonalnie)",
+    voiceDictate: "Dyktuj Głosem",
+    voiceRecording: "Nagrywanie… Kliknij, aby Zatrzymać",
+    submitReservation: "Wyślij Zamówienie i Poproś o Link do Płatności",
+    submitting: "Wysyłanie zamówienia…",
+    stripeNotice:
+      "Bezpośrednie płatności kartą online (Stripe, Apple Pay, Google Pay, Klarna) są finalizowane dla naszej spółki LLC w USA. Wysłanie formularza natychmiast rezerwuje wybraną deskę i wysyła potwierdzenie z orders@evminovusa.com.",
+    successTitle: "Twoja Rezerwacja Deski Jewminowa Jest Potwierdzona!",
+    successBody:
+      "Wysłaliśmy podsumowanie na Twój e-mail i powiadomiliśmy zespół logistyczny w Glendale, CA. Potwierdzenie wysyłki i link do płatności otrzymasz w ciągu 1 dnia roboczego.",
+    orderRef: "Numer Referencyjny",
+    summaryTitle: "Podsumowanie Zamówienia",
+    totalLabel: "Szacowana Suma",
+    estimatedHsaLabel: "Szac. Netto po ~30% HSA/FSA",
+    nextStep: "Dalej",
+    prevStep: "Wstecz",
+  },
+  chatUi: {
+    buttonLabel: "Zapytaj Asystenta",
+    title: "Asystent AI Kręgosłupa Evminov",
+    subtitle: "Dobór deski, montaż (prześlij zdjęcie ściany!), wysyłka UE/USA i kąty",
+    placeholder: "Zapytaj o rozmiar deski, montaż lub wysyłkę do Polski…",
+    welcome:
+      "Cześć! Jestem Asystentem Evminov. Pomogę dobrać model (Standard 26 cm, Szeroki 30 cm, 2- lub 3-częściowy), ocenić ścianę ze zdjęcia oraz wyjaśnić wysyłkę EU Direct (5–12 dni, bez cła HS 9506.91).",
+    photoHint: "Dołącz zdjęcie ściany lub pokoju",
+    send: "Wyślij",
+    disclaimer: "Wyłącznie ogólne wskazówki wellness — nie stanowi diagnozy medycznej.",
+  },
+  consentUi: {
+    title: "Prywatność i Ustawienia Cookies",
+    body: "Używamy niezbędnych plików cookie do obsługi konfiguratora zamówienia oraz opcjonalnej analityki w celu poprawy szybkości strony. Wybór możesz zmienić w dowolnym momencie.",
+    acceptAll: "Akceptuj Wszystkie",
+    necessaryOnly: "Tylko Niezbędne",
+    customize: "Dostosuj",
+    save: "Zapisz Ustawienia",
+    analyticsLabel: "Analityka (GA4 i Microsoft Clarity)",
+    marketingLabel: "Marketing i Pomiar Reklam",
+  },
+  footer: {
+    tagline:
+      "Oryginalne, opatentowane Deski Jewminowa do odciążenia kręgosłupa pod kątem 8°–35° z głową w górze. Od 1996 roku dla bezpiecznej higieny kręgosłupa w Polsce, UE, USA, Kanadzie i Ukrainie.",
+    shopHeading: "Deski i Narzędzia",
+    resourcesHeading: "Poradniki i Porównania",
+    legalHeading: "Polityki i Bezpieczeństwo",
+    contactHeading: "Centrum Operacyjne USA",
+    privacy: "Polityka Prywatności",
+    terms: "Regulamin",
+    shippingReturns: "Wysyłka i Zwroty 60 Dni",
+    wellnessDisclaimer: "Nota o Bezpieczeństwie Wellness",
+    welcomeQr: "Instrukcja i Opinie Właścicieli",
+    cookieSettings: "Ustawienia Cookies",
+    wellnessNotice:
+      "Informacja o sprzęcie ogólnego wellness: Deski Evminov Spine Systems są klasyfikowane jako sprzęt General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Treści w serwisie mają charakter edukacyjny i nie służą diagnozowaniu ani leczeniu chorób. Przed rozpoczęciem ćwiczeń skonsultuj się z lekarzem.",
+    rights: "Wszelkie prawa zastrzeżone.",
+  },
+  mobileDock: {
+    chat: "Czat AI",
+    calc: "Kąt",
+    order: "Zamów",
+    call: "Zadzwoń",
+  },
+};
+
+const nl: SiteDictionary = {
+  meta: {
+    siteTitle: "Evminov Spine Systems | Hellend Evminov Rugdecompressiebord",
+    siteDescription:
+      "Origineel handgemaakt Evminov-bord van Karpatisch grenen voor hellende wervelkolomdecompressie onder 8°–35° met het hoofd omhoog. EU Direct levering (5–12 werkdagen, invoerrechtvrij) en 60 dagen thuisproef.",
+    keywords: [
+      "evminov bord kopen",
+      "rugdecompressie thuis",
+      "alternatief voor inversietafel",
+      "ischias oefeningen thuis",
+      "hernia l4 l5 oefeningen",
+      "evminov rugdecompressiebord",
+    ],
+  },
+  nav: {
+    products: "Borden",
+    calculator: "Hoekcalculator",
+    compare: "Vergelijk",
+    conditions: "Rugdoelen",
+    guides: "Gidsen",
+    shipping: "VS & EU Verzending",
+    centers: "Erfgoed 1996",
+    orderNow: "Bord Bestellen",
+    callUs: "Bel Ons",
+    skipToContent: "Direct naar hoofdinhoud",
+    hsaToggleLabel: "HSA/FSA ~30% Belastingvoordeel",
+    hsaToggleActive: "Geschatte HSA/FSA-nettoprijs (-30%)",
+    hsaToggleHint: "Schatting vóór belasting met LMN (VS)",
+  },
+  hero: {
+    badge: "Gepatenteerd sinds 1996 • EU Direct (5–12 dgn, $0 toeslag), VS & Canada",
+    title: "Hellende Wervelkolomdecompressie onder 8°–35°",
+    titleHighlight: "Met Het Hoofd Omhoog — Zonder Ondersteboven Hangen",
+    subtitle:
+      "Handgemaakte borden van veerkrachtig Karpatisch grenen voor milde rugontlasting en diepe rompspieren in 10 minuten per dag. Geen bloedstuwing naar het hoofd, geen belasting van de enkels.",
+    ctaPrimary: "Bord Configureren & Bestellen",
+    ctaSecondary: "Bereken Uw Hoek",
+    trustItems: [
+      "VS-patent 6,869,387 B2 & EU-patent EP 1 038 512 B1",
+      "Gratis Glisson-neklus meegeleverd",
+      "60 dagen thuis proberen & 1 jaar framegarantie",
+      "EU Direct (5–12 dgn, HS 9506.91 invoerrechtvrij) of VS Express",
+    ],
+    startingFrom: "Vanaf",
+    klarnaNote: "4 rentevrije tweewekelijkse termijnen vanaf",
+    hsaSavedNote: "Geschat netto na ~30% HSA/FSA-voordeel (VS)",
+  },
+  sections: {
+    calculatorTitle: "Interactieve Biomechanische Hoek- & Maatcalculator",
+    calculatorSubtitle:
+      "Vul uw gewicht, lengte en doel in om de exacte trekkracht (F = W × sin θ − wrijving), veilige starthoek en het ideale Evminov-bord te berekenen.",
+    catalogTitle: IS_CANADA
+      ? "Inklapbare Evminov-borden & Accessoires — Canada (CAD)"
+      : "Inklapbare Evminov-borden & Officiële Accessoires (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 6 officiële accessoires."
+      : "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 6 accessoires inclusief gratis Glisson-neklus.",
+    compareTitle: "Evminov-bord vs. Inversietafels, Back Stretchers & Klinieken",
+    compareSubtitle:
+      "Ontdek waarom rugspecialisten en krachtsporters kiezen voor ondersteunde hellende decompressie (8°–35°) in plaats van 90° ondersteboven hangen.",
+    conditionsTitle: "Gerichte Rugwellness-Programma's per Doel",
+    conditionsSubtitle:
+      "Ontdek milde hellende routines voor onderrugstijfheid, ischiascomfort, sportherstel, bureauhouding en jeugdhouding.",
+    videosTitle: "Officiële Evminov-methode & 16\" Wandmontage-video's",
+    videosSubtitle:
+      "Bekijk echte demonstraties van het Evminov USA-kanaal (@evminoviusa). Video's laden pas bij klikken voor maximale snelheid.",
+    galleryTitle: "20 Authentieke Evminov-Oefenprotocollen",
+    gallerySubtitle:
+      "Bewegingen met kleine amplitude terwijl de wervelkolom ondersteund en ontlast wordt op het veerkrachtige houten bord.",
+    patentsTitle: "30 Jaar Traditie & Internationale Patenten (Sinds 1996)",
+    patentsSubtitle:
+      "Beschermd in de Verenigde Staten, de Europese Unie, WIPO/PCT en Oekraïne — ontwikkeld door Vjatsjeslav Evminov voor dagelijkse rugverzorging.",
+    shippingTitle: "Verzekerde Verzending naar EU, alle 50 VS-staten, Canada & Wereldwijd",
+    shippingSubtitle:
+      "EU Direct verzending (5–12 werkdagen, $0 toeslag, invoerrechtvrije EU-Oekraïne-oorsprong HS 9506.91), CA Express vanuit Glendale, CA (1–4 werkdagen in de VS) of wereldwijde luchtkoerier (+$65 USD / +$90 CAD).",
+    guidesTitle: "Biomechanische Ruggidsen & Kennisbank",
+    guidesSubtitle:
+      "Diepgaande analyses over veiligheid van inversietafels, tussenwervelschijf-hydratatie, sportherstel, bureau-ergonomie en wandmontage.",
+    faqTitle: "Veelgestelde Vragen",
+    faqSubtitle:
+      "Duidelijke antwoorden over wandmontage, vrijstaande standaard zonder boren, EU Direct-verzending, HSA/FSA-facturen en contra-indicaties.",
+    finalCtaTitle: "Klaar voor 10 Minuten Dagelijkse Rugverlichting Thuis?",
+    finalCtaSubtitle:
+      "Configureer uw Evminov-bord op maat, kies voor EU Direct ($0 toeslag) of California Express en ontvang direct uw gespecificeerde factuur.",
+    finalCtaButton: "Reserveer Uw Evminov-bord",
+  },
+  productUi: {
+    directPriceLabel: "Directe Werkplaats- / EU-levering",
+    usExpressLabel: "Californië Magazijn Express (1–4 dgn)",
+    hsaEstimatedLabel: "Geschat HSA/FSA Netto (-30%)",
+    klarnaLabel: "4 tweewekelijkse termijnen van",
+    viewDetails: "Specificaties & Galerij",
+    orderModel: "Configureren & Bestellen",
+    addStand: "Boorvrije Standaard Toevoegen",
+    weightLimit: "Max. Belasting",
+    heightLimit: "Lengte Gebruiker",
+    material: "Houtsoort",
+    inclineRange: "Hellingsbereik",
+    storageProfile: "Opbergmaat",
+    whatsIncluded: "In de Doos",
+    finishes: "Beschikbare Afwerkingen",
+    specsTitle: "Technische Specificaties",
+    trialBadge: "60 Dagen Thuisproef • 1 Jaar Garantie",
+  },
+  calculatorUi: {
+    goalLabel: "Primair Rugdoel",
+    weightLabel: "Lichaamsgewicht",
+    heightLabel: "Lichaamslengte",
+    angleLabel: "Hellingshoek",
+    portableLabel: "Compact inklapbaar / reismodel nodig?",
+    netTraction: "Netto Axiale Trekkracht",
+    bodyweightPull: "Percentage Lichaamsgewicht",
+    discUnloading: "Axiale Drukvermindering",
+    recommendedRange: "Aanbevolen Hoekbereik",
+    recommendedBoard: "Best Passende Evminov-bord",
+    dailyDuration: "Aanbevolen Dagelijkse Duur",
+    ctaOrderPrefilled: "Bestel Deze Exacte Configuratie",
+    emailProtocolTitle: "Mail Mijn Hoekplan + 16\" Montage-checklist",
+    emailProtocolPlaceholder: "jij@voorbeeld.nl",
+    emailProtocolButton: "Gratis Plan Verzenden",
+    emailProtocolSuccess: "Verzonden! Controleer uw inbox voor uw persoonlijke Evminov-protocol.",
+  },
+  orderUi: {
+    pageTitle: "Configureer & Reserveer Uw Evminov-bord",
+    pageSubtitle:
+      "Geen risico vooraf. Reserveer rechtstreeks bij ons team in Glendale, Californië — wij bevestigen voorraad, verzending (EU Direct, VS Express of Wereldwijde Luchtkoerier) en sturen uw beveiligde betaallink.",
+    step1: "1. Kies Bord",
+    step2: "2. Verzending & Extra's",
+    step3: "3. Bezorggegevens",
+    selectModel: "Selecteer Model",
+    selectFinish: "Kies Houtafwerking",
+    selectShipping: "Verzendmethode",
+    shippingDirect: "EU Direct / Werkplaatsverzending (5–12 werkdagen EU / 10–16 dgn wereldwijd, $0 toeslag)",
+    shippingDirectDesc: "Beste prijs — invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91), rechtstreeks uit onze meesterwerkplaats.",
+    shippingExpress: "VS Express (Glendale, CA 1–4 dgn) / Wereldwijde Luchtkoerier (+$65 USD / +$90 CAD)",
+    shippingExpressDesc: "Snelle verzekerde UPS/FedEx-verzending in de VS of prioritaire wereldwijde luchtkoerier.",
+    addFreeStand: IS_CANADA
+      ? "Voeg demonteerbare vrijstaande ladderstandaard toe (+$395 CAD)"
+      : "Voeg demonteerbare vrijstaande ladderstandaard toe (+$275)",
+    addFreeStandDesc: "Geen gaten boren in muren — ideaal voor huurwoningen.",
+    hsaCheckbox: "Voeg gespecificeerde wellness-factuur en LMN-gids voor HSA/FSA toe",
+    nameLabel: "Volledige Naam",
+    emailLabel: "E-mailadres",
+    phoneLabel: "Telefoonnummer (Internationaal / VS)",
+    stateLabel: "Land / VS-Staat / Provincie",
+    addressLabel: "Plaats, Postcode & Bezorgadres",
+    notesLabel: "Lengte, gewicht of vragen (Optioneel)",
+    voiceDictate: "Inspreken met Stem",
+    voiceRecording: "Opname loopt… Klik om te stoppen",
+    submitReservation: "Bestelling Verzenden & Betaallink Aanvragen",
+    submitting: "Bestelling wordt verzonden…",
+    stripeNotice:
+      "Directe online kaartbetaling (Stripe, Apple Pay, Google Pay, Klarna) wordt afgerond voor onze Amerikaanse LLC. Door dit formulier in te dienen reserveert u uw bord direct en ontvangt u bevestiging via orders@evminovusa.com.",
+    successTitle: "Uw Evminov-reservering is bevestigd!",
+    successBody:
+      "We hebben een samenvatting gemaild en ons verzendteam in Glendale, CA geïnformeerd. Verwacht verzendbevestiging en betaallink binnen 1 werkdag.",
+    orderRef: "Referentienummer",
+    summaryTitle: "Besteloverzicht",
+    totalLabel: "Geschat Totaal",
+    estimatedHsaLabel: "Geschat Netto na ~30% HSA/FSA",
+    nextStep: "Volgende",
+    prevStep: "Terug",
+  },
+  chatUi: {
+    buttonLabel: "Vraag Rugadviseur",
+    title: "Evminov AI-Rugadviseur",
+    subtitle: "Bordmaat, montage (upload muurfoto!), EU Direct & hoeken",
+    placeholder: "Vraag naar bordmaat, wandmontage of verzending naar NL/BE…",
+    welcome:
+      "Hallo! Ik ben de Evminov Rugadviseur. Vraag me gerust naar Standaard 26 cm vs. Breed 30 cm vs. Inklapbaar, wandmontage (upload gerust een foto van uw muur!) of EU Direct verzending (5–12 werkdagen, $0 toeslag).",
+    photoHint: "Voeg muur- of kamerfoto toe",
+    send: "Verzenden",
+    disclaimer: "Alleen algemene wellness-informatie — geen medische diagnose.",
+  },
+  consentUi: {
+    title: "Privacy & Cookievoorkeuren",
+    body: "Wij gebruiken noodzakelijke cookies voor uw bestelconfiguratie en optionele analyses om de website te verbeteren. U kunt uw keuze altijd wijzigen.",
+    acceptAll: "Alles Accepteren",
+    necessaryOnly: "Alleen Noodzakelijk",
+    customize: "Aanpassen",
+    save: "Voorkeuren Opslaan",
+    analyticsLabel: "Analytics (GA4 & Microsoft Clarity)",
+    marketingLabel: "Marketing & Advertentiemeting",
+  },
+  footer: {
+    tagline:
+      "Originele gepatenteerde Evminov-borden voor hellende wervelkolomdecompressie onder 8°–35° met het hoofd omhoog. Sinds 1996 voor dagelijkse rugzorg in Nederland, België, de VS, Canada en Oekraïne.",
+    shopHeading: "Borden & Tools",
+    resourcesHeading: "Gidsen & Vergelijkingen",
+    legalHeading: "Beleid & Veiligheid",
+    contactHeading: "VS Operatiecentrum",
+    privacy: "Privacybeleid",
+    terms: "Gebruiksvoorwaarden",
+    shippingReturns: "Verzending & 60 Dagen Retour",
+    wellnessDisclaimer: "Wellness- & Veiligheidsverklaring",
+    welcomeQr: "Installatie & Ervaringen",
+    cookieSettings: "Cookie-instellingen",
+    wellnessNotice:
+      "Kennisgeving Algemene Wellness-uitrusting: Evminov Spine Systems-borden zijn geclassificeerd als General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Informatie op deze site is uitsluitend educatief en niet bedoeld om ziekten te diagnosticeren, behandelen, genezen of voorkomen. Raadpleeg een arts voordat u met nieuwe oefeningen begint.",
+    rights: "Alle rechten voorbehouden.",
+  },
+  mobileDock: {
+    chat: "AI-Hulp",
+    calc: "Hoek",
+    order: "Bestel",
+    call: "Bellen",
+  },
+};
+
 export const DICTIONARIES: Record<Locale, SiteDictionary> = {
   en,
   es,
   fr,
+  de,
+  pl,
+  nl,
   uk,
   ru,
-  de,
 };
 
 const CA_DICTIONARY_OVERRIDES: Record<
@@ -1530,6 +1950,26 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Express- & Direktversand in alle 13 kanadischen Provinzen",
     shippingSubtitle: "Abrechnung in CAD mit Zolldokumentation HS 9506.91.0030 sowie Belegen für Extended Health und CRA Zeile 33099.",
     contactHeading: "Kanada-Bestellungen & Nordamerika-Support",
+  },
+  pl: {
+    shippingNav: "Wysyłka Kanada (CAD)",
+    callUs: "Wsparcie Kanada",
+    hsaToggleLabel: "Extended Health / CRA -30%",
+    hsaToggleHint: "Oszacuj koszt netto po zwrocie z Extended Health lub uldze CRA Line 33099 (z zaleceniem lekarskim)",
+    heroBadge: "30 Lat Opatentowanej Metody • Ceny w CAD • 13 Prowincji",
+    shippingTitle: "Ekspresowa i Bezpośrednia Dostawa do Wszystkich 13 Prowincji Kanady",
+    shippingSubtitle: "Rozliczenie w CAD z odprawą HS 9506.91.0030 oraz rachunkami dla Extended Health i CRA Line 33099.",
+    contactHeading: "Zamówienia Kanada i Wsparcie w Ameryce Płn.",
+  },
+  nl: {
+    shippingNav: "Canada Verzending (CAD)",
+    callUs: "Canada Support",
+    hsaToggleLabel: "Extended Health / CRA -30%",
+    hsaToggleHint: "Schat de nettokosten na Extended Health-vergoeding of CRA Line 33099 (met voorschrift)",
+    heroBadge: "30 Jaar Gepatenteerde Methode • CAD-prijzen • Alle 13 Provincies",
+    shippingTitle: "Express- & Directe Levering naar Alle 13 Canadese Provincies",
+    shippingSubtitle: "Afrekening in CAD met douanecode HS 9506.91.0030 en facturen voor Extended Health of CRA Line 33099.",
+    contactHeading: "Canada Bestellingen & Noord-Amerika Support",
   },
 };
 

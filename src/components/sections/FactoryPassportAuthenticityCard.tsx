@@ -104,6 +104,48 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
       ? "Klare kanadische Zolldokumentation gemäß HS-Code 9506.91.0030 (Wellness- & Trainingsgerät)."
       : "US-Einzelbestellungen unter 800 USD profitieren von US Section 321 (De-minimis-Grenze) und HS-Code 9506.91.0030.",
   },
+  pl: {
+    badge: "Autentyczność i Identyfikowalność Producenta",
+    heading: "Jak Odróżnić Oryginalną Ławkę Jewminowa od Sztywnych Podróbek",
+    subtitle:
+      "Opatentowana sprężystość wielowarstwowej sosny karpackiej jest niemożliwa do podrobienia zwykłą sklejką. Każda przesyłka jest dokumentowana od zakładu po dostawę.",
+    checks: [
+      "Numerowany Paszport Fabryczny w pudełku zgodny z archiwum producenta + rejestracja 1-rocznej gwarancji",
+      "Tłoczone okrągłe godło Jewminowa na klejonej belce z karpackiej sosny i stalowe łączniki",
+      "Opatentowana bawełniana Pętla Glissona oraz aluminiowy wózek przesuwny w zestawie",
+      "Bezpośrednia dostawa z warsztatu na Ukrainie (5–12 dni do Polski i UE, 0% cła UE dla HS 9506.91) oraz przez hub w Glendale, CA",
+    ],
+    portalCta: "Zweryfikuj Numer i Portal Właściciela",
+    factoryCta: "Zakład Producenta (evminov.com)",
+    shippingBadge: "100% Ubezpieczona Dostawa Międzynarodowa",
+    shippingHeading: "Kompaktowe Opakowanie <=120 cm i Przejrzysta Odprawa",
+    shippingBody:
+      "Składane panele 2- i 3-częściowe podróżują we wzmocnionych paczkach poniżej 120 cm (100% ubezpieczenia na wypadek uszkodzenia w transporcie).",
+    deMinimisLine: IS_CANADA
+      ? "Przejrzysta faktura dla Kanady pod kodem HTS 9506.91.0030 (sprzęt kondycyjny wellness) — bez ukrytych dopłat."
+      : "0% cła w UE dla kodu HS 9506.91.0030 na mocy umowy UE–Ukraina; w USA obowiązuje próg Section 321 ($800 de minimis).",
+  },
+  nl: {
+    badge: "Authenticiteit & Fabrieksherkomst",
+    heading: "Zo Herkent u een Origineel Evminov Board vs. Stugge Imitaties",
+    subtitle:
+      "De gepatenteerde elasticiteit van meerlaags Karpatisch grenenhout is niet na te bootsen met gewoon multiplex. Elke zending is volledig traceerbaar.",
+    checks: [
+      "Genummerd Fabriekspaspoort in de doos voor online registratie van de 1-jaar garantie",
+      "Gegraveerd Evminov-embleem op gelamineerd Karpatisch grenen met stalen koppelingen",
+      "Gepatenteerde gewatteerde Glisson-neklus & aluminium schuifslede standaard inbegrepen",
+      "Rechtstreekse levering vanuit Oekraïne naar NL/BE/EU (5–12 werkdagen, 0% EU-invoerrecht HS 9506.91) en via onze Amerikaanse hub in Glendale, CA",
+    ],
+    portalCta: "Serienummer & Portaal Controleren",
+    factoryCta: "Fabrieksoorsprong (evminov.com)",
+    shippingBadge: "100% Verzekerde Internationale Verzending",
+    shippingHeading: "Compacte <=120 cm Verpakking & Duidelijke Douanedocumentatie",
+    shippingBody:
+      "Opvouwbare 2- en 3-delige panelen reizen in verstevigde exportverpakking onder 120 cm (100% verzekerd voor gratis vervanging bij transportschade).",
+    deMinimisLine: IS_CANADA
+      ? "Duidelijke Canadese facturatie onder HTS 9506.91.0030 (wellness- en trainingsapparatuur)."
+      : "0% EU-invoerrecht onder HS 9506.91.0030 (EU–Oekraïne-akkoord); voor VS-bestellingen geldt US Section 321 ($800 de minimis).",
+  },
   uk: {
     badge: "Справжність і Заводський Паспорт",
     heading: "Як відрізнити оригінальний Профілактор Євмінова від підробок",

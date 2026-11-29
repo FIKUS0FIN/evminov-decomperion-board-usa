@@ -65,6 +65,16 @@ const HERO_VIDEO_TEASER: Record<
     subtitle: "Echte Kopf-oben-Übungen & Wandaufbau im Video",
     badge: "2 Videos • 4:15",
   },
+  pl: {
+    title: "Zobacz Oficjalne Demo (4 min) i Montaż",
+    subtitle: "Prawdziwe ćwiczenia głową w górę i montaż na YouTube",
+    badge: "2 Filmy • 4:15",
+  },
+  nl: {
+    title: "Bekijk Officiële 4-Min Demo & Montagegids",
+    subtitle: "Echte hoofd-omhoog oefeningen & wandmontage op YouTube",
+    badge: "2 Video's • 4:15",
+  },
   uk: {
     title: "Дивитись офіційне відео-демо (4 хв) і монтаж",
     subtitle: "Реальні вправи головою вгору та встановлення вдома",

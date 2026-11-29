@@ -317,6 +317,124 @@ const CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Przepuklina L4–L5 i L5–S1",
+      title: "Domowe Odciążenie Kręgosłupa przy Przepuklinie i Wypuklinie Dysku L4–L5 / L5–S1",
+      eyebrow: "Wellness Odcinka Lędźwiowego • Strefa L4–S1",
+      summary:
+        "Dolne krążki lędźwiowe (L4–L5 i L5–S1) przenoszą ponad 60% osiowego obciążenia górnej części ciała i najczęściej ulegają wypuklinom oraz przepuklinom. Kontrolowana trakcja pod niskim kątem zmniejsza nacisk grawitacyjny, a delikatne mikroruchy aktywują głębokie stabilizatory.",
+      recommendedAngle: "10° – 18° Niskie Nachylenie",
+      dailyDuration: "10–12 min, 1–2× dziennie",
+      targetZone: "Odcinek Lędźwiowy L4–L5 i L5–S1",
+      mechanisms: [
+        {
+          title: "Dozowane Odciążenie Masą Własną",
+          detail:
+            "Leżenie na plecach pod kątem 10°–18° łagodnie obniża osiowy nacisk lędźwiowy — bez gwałtownych szarpnięć silnika czy napływu krwi do głowy.",
+        },
+        {
+          title: "Amortyzacja Sosny Karpackiej",
+          detail:
+            "W przeciwieństwie do sztywnych ławek stalowych klejona sosna karpacka mikroskopijnie ugina się z każdym oddechem, rozluźniając spięte mięśnie przykręgosłupowe.",
+        },
+        {
+          title: "Wzmacnianie Głębokiego Wielodzielnego",
+          detail:
+            "Gdy ustępuje sztywność, drobne przechyły miednicy w trakcie trakcji trenują głębokie stabilizatory odpowiadające za wyprostowaną postawę.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Tydzień 1–2 (Łagodne Odciążenie)",
+          angle: "8° – 12°",
+          action:
+            "Spokojne leżenie na plecach + oddychanie przeponowe i powolne krążenia stopami (8 min).",
+        },
+        {
+          phase: "Tydzień 3–4 (Mobilność)",
+          angle: "12° – 18°",
+          action:
+            "Dodaj łagodne przechyły miednicy oraz bezbolesne, naprzemienne ślizgi kolan.",
+        },
+        {
+          phase: "Miesiąc 2+ (Stabilizacja)",
+          angle: "18° – 25°",
+          action:
+            "Progresywne utrzymania mięśni głębokich o małej amplitudzie dla trwałego komfortu w ciągu dnia.",
+        },
+      ],
+      safetyNote:
+        "Zawsze skonsultuj się z lekarzem przed rozpoczęciem trakcji, jeśli występuje ostra ekstruzja krążka, postępujące osłabienie nogi lub drętwienie.",
+      faqs: [
+        {
+          q: "Jaki kąt startowy jest odpowiedni przy wrażliwych krążkach L4–L5?",
+          a: "Zacznij łagodnie od 8° do 12° przez 6–8 minut, aby mięśnie lędźwiowe rozluźniły się bez odruchowego skurczu. Zwiększaj kąt dopiero przy pełnym komforcie.",
+        },
+        {
+          q: "Wybrać montaż ścienny czy wolnostojący stojak?",
+          a: "Biomechanika jest identyczna. Wybierz montaż na ścianie (rozstaw słupków 16\") we własnym domu lub składany stojak bez wiercenia w wynajmowanym mieszkaniu.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Hernia L4–L5 & L5–S1",
+      title: "Thuis-Wervelkolomontlasting bij Hernia & Uitpuiling L4–L5 / L5–S1",
+      eyebrow: "Lumbale Wellness • Focus L4–S1",
+      summary:
+        "De onderste lumbale schijven (L4–L5 en L5–S1) dragen ruim 60% van de axiale bovenlichaamsbelasting en zijn het vaakst gevoelig voor uitpuilingen en hernia's. Gecontroleerde lage-hoek tractie vermindert zwaartekrachtdruk terwijl zachte microbewegingen diepe stabilisatoren activeren.",
+      recommendedAngle: "10° – 18° Lage Helling",
+      dailyDuration: "10–12 min, 1–2× per dag",
+      targetZone: "Onderrug L4–L5 & L5–S1",
+      mechanisms: [
+        {
+          title: "Gedoseerde Eigengewicht-Ontlasting",
+          detail:
+            "In rugligging bij 10°–18° daalt de axiale onderrugdruk geleidelijk — zonder abrupte motorkracht of bloeddrukstijging in het hoofd.",
+        },
+        {
+          title: "Vering door Karpaten-Grenen",
+          detail:
+            "Anders dan starre stalen banken veert gelamineerd Karpaten-grenen microscopisch mee op elke ademhaling en ontspant het gespannen rugspieren.",
+        },
+        {
+          title: "Training van de Diepe Multifidus",
+          detail:
+            "Zodra stijfheid afneemt, trainen kleine bekkenkantelingen onder tractie de diepe stabilisatoren voor een rechte lichaamshouding.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Week 1–2 (Milde Ontlasting)",
+          angle: "8° – 12°",
+          action:
+            "Ontspannen rugligging + rustige buikademhaling en langzame enkelcirkels (8 min).",
+        },
+        {
+          phase: "Week 3–4 (Mobiliteit)",
+          angle: "12° – 18°",
+          action:
+            "Voeg milde bekkenkantelingen en pijnvrije, afwisselende knieglijders toe.",
+        },
+        {
+          phase: "Maand 2+ (Stabilisatie)",
+          angle: "18° – 25°",
+          action:
+            "Progressieve core-stabilisatie met kleine uitslag voor blijvend dagelijks comfort.",
+        },
+      ],
+      safetyNote:
+        "Overleg altijd eerst met uw arts vóór het starten met tractieoefeningen bij acute schijfextrusie, toenemende beenzwakte of gevoelloosheid.",
+      faqs: [
+        {
+          q: "Welke starthoek is geschikt voor gevoelige L4–L5-tussenwervelschijven?",
+          a: "Begin mild op 8° tot 12° gedurende 6–8 minuten, zodat de onderrugspieren zonder beschermingsspasme ontspannen. Verhoog de hoek pas bij volledig comfort.",
+        },
+        {
+          q: "Kies ik voor wandmontage of de vrijstaande standaard?",
+          a: "De biomechanica is identiek. Kies wandmontage (16\" balkafstand) in een eigen woning of de demonteerbare boorvrije standaard in een huurwoning.",
+        },
+      ],
+    },
   },
   "sciatica-relief": {
     es: {
@@ -569,6 +687,106 @@ const CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Rwa Kulszowa i Ucisk Nerwu",
+      title: "Kontrolowana Trakcja Skośna dla Ulgi przy Rwie Kulszowej i Odciążenia Lędźwi",
+      eyebrow: "Napięcie Lędźwi i Nogi • Komfort Rwy Kulszowej",
+      summary:
+        "Promieniujące napięcie w pośladku i nodze często nasila się po długim siedzeniu. Łagodne odciążenie pod niskim kątem ze lekko ugiętymi kolanami wycisza tkanki lędźwiowe i mięsień gruszkowaty bez obciążania kostek.",
+      recommendedAngle: "10° – 18° Nachylenie",
+      dailyDuration: "10–12 min dziennie",
+      targetZone: "L4–S1 i Przebieg Nerwu Kulszowego",
+      mechanisms: [
+        {
+          title: "Zero Skręcania przy Kostkach",
+          detail:
+            "Klamry na kostkach w stołach inwersyjnych często skręcają miednicę i drażnią nerw. Górne uchwyty pozostawiają nogi i biodra całkowicie swobodne.",
+        },
+        {
+          title: "Delikatne Jednostronne Ślizgi Nogi",
+          detail:
+            "Lekkie ugięcie jednego kolana na gładkiej sośnie zmniejsza ciągnięcie tylnej taśmy uda podczas odciążania dolnych pleców.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Krok 1 (Wyciszenie)",
+          angle: "10° – 12°",
+          action:
+            "Połóż się ze lekko ugiętymi kolanami; rozluźnij barki i oddychaj głęboko przez 4 minuty.",
+        },
+        {
+          phase: "Krok 2 (Łagodne Ślizgi)",
+          angle: "12° – 16°",
+          action:
+            "Wykonaj powolne ruchy stopami oraz bezbolesne, naprzemienne ślizgi jednej nogi.",
+        },
+        {
+          phase: "Krok 3 (Odpoczynek i Zejście)",
+          angle: "10°",
+          action:
+            "Odpocznij biernie przez 2 minuty, a przed wstaniem powoli przetocz się na bok.",
+        },
+      ],
+      safetyNote:
+        "Przerwij sesję natychmiast, jeśli jakikolwiek ruch nasila ostry ból poniżej kolana, i skonsultuj z lekarzem silne drętwienie lub osłabienie.",
+      faqs: [
+        {
+          q: "Dlaczego skośna deska jest przyjemniejsza przy rwie kulszowej niż rozciąganie na podłodze?",
+          a: "Skłony na podłodze często ściskają krążki lędźwiowe. Deska Evminova najpierw zdejmuje grawitację osiową, pozwalając mięśniom rozluźnić się przy niskim ciśnieniu w dyskach.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Ischias & Zenuwirritatie",
+      title: "Gecontroleerde Schuine Tractie voor Ischias-Comfort & Onderrugontlasting",
+      eyebrow: "Onderrug- & Beenspanning • Ischias Comfort",
+      summary:
+        "Uitstralende spanning in bil en been verergert vaak door lang zitten. Milde lage-hoek ontlasting met licht gebogen knieën kalmeert onderrug- en piriformisweefsel zonder enkelbelasting.",
+      recommendedAngle: "10° – 18° Helling",
+      dailyDuration: "10–12 min per dag",
+      targetZone: "L4–S1 & Ischiasbaan",
+      mechanisms: [
+        {
+          title: "Geen Torsie bij de Enkels",
+          detail:
+            "Enkelklemmen van inversietafels verdraaien vaak het bekken en prikkelen de zenuw. De bovenste handgrepen laten benen en heupen vrij en ontspannen.",
+        },
+        {
+          title: "Milde Eenzijdige Beenglijder",
+          detail:
+            "Het licht buigen van één knie op het gladde grenen vermindert trekspanning op de hamstrings tijdens onderrugontlasting.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Stap 1 (Tot Rust Komen)",
+          angle: "10° – 12°",
+          action:
+            "Ga liggen met licht gebogen knieën; ontspan schouders en adem 4 minuten diep door.",
+        },
+        {
+          phase: "Stap 2 (Zacht Glijden)",
+          angle: "12° – 16°",
+          action:
+            "Voer langzame voetbewegingen en pijnvrij, afwisselend glijden met één been uit.",
+        },
+        {
+          phase: "Stap 3 (Rusten & Afstappen)",
+          angle: "10°",
+          action:
+            "Rust 2 minuten passief na en rol daarna behoedzaam via de zijkant af voordat u opstaat.",
+        },
+      ],
+      safetyNote:
+        "Stop de sessie direct als een beweging scherpe pijn onder de knie verergert en laat ernstige gevoelloosheid of krachtverlies medisch beoordelen.",
+      faqs: [
+        {
+          q: "Waarom is een schuine plank bij ischias prettiger dan vloerstrekkingen?",
+          a: "Vloeroefeningen comprimeren bij vooroverbuigen vaak de lumbale schijven. Het Evminov Board haalt eerst de axiale zwaartekracht weg, zodat spieren ontspannen bij lage schijfdruk.",
+        },
+      ],
+    },
   },
   "degenerative-disc-disease": {
     es: {
@@ -788,6 +1006,94 @@ const CONDITION_TRANSLATIONS: Record<
         {
           q: "Welches Evminov-Modell ist für Senioren am leichtesten zu handhaben?",
           a: "Das Select Erlenholz-Board wiegt nur 8,6–9,5 kg (19–21 lbs, rund 15 % leichter als Kiefer) und lässt sich mühelos verstellen.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Dyskopatia i Krążki",
+      title: "Codzienne Nawodnienie Krążków i Ruchomość przy Dyskopatii oraz Sztywności",
+      eyebrow: "Aktywna Długowieczność • Przeciw Porannej Sztywności",
+      summary:
+        "Krążki międzykręgowe dorosłych nie mają bezpośrednich naczyń krwionośnych i zyskują na regularnym odciążeniu oraz łagodnym ruchu przy dyskopatii i sztywności związanej z wiekiem. 5–10 minut dziennie przywraca płynną ruchomość.",
+      recommendedAngle: "8° – 15° Łagodne Nachylenie",
+      dailyDuration: "8–10 min dziennie",
+      targetZone: "Kręgosłup Lędźwiowy i Piersiowy",
+      mechanisms: [
+        {
+          title: "Wyjątkowo Łagodny Kąt bez Obciążania Krążenia",
+          detail:
+            "Kąty 8°–12° kojąco odciążają bez skoków ciśnienia krwi — szczególnie cenione po 55. roku życia w połączeniu z lekkim modelem z olchy.",
+        },
+        {
+          title: "Rytmiczne Mikroruchy Pompujące",
+          detail:
+            "Spokojny oddech i drobne ruchy stopami wspierają ruchomość kręgosłupa bez żadnych wstrząsów stawowych.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Poranny Reset",
+          angle: "8° – 12°",
+          action:
+            "5 minut odprężonego wydłużania na plecach, aby rozluźnić poranną sztywność.",
+        },
+        {
+          phase: "Wieczorny Relaks",
+          angle: "10° – 15°",
+          action:
+            "5 minut łagodnych przechyłów miednicy i spokojnego wyciszenia przed snem.",
+        },
+      ],
+      safetyNote:
+        "Osoby z zaawansowaną osteoporozą lub złamaniami kręgów potrzebują przed użyciem sprzętu trakcyjnego zgody lekarza.",
+      faqs: [
+        {
+          q: "Który model Evminova jest najlżejszy w obsłudze dla seniorów?",
+          a: "Model Select z drewna olchowego waży zaledwie 8,6–9,5 kg (19–21 lbs, ok. 15% lżejszy od sosny) i bardzo łatwo go regulować.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Discopathie & Slijtage",
+      title: "Dagelijkse Verzorging & Mobiliteit bij Discopathie & Stijfheid",
+      eyebrow: "Actieve Levenskwaliteit • Tegen Ochtendstijfheid",
+      summary:
+        "Tussenwervelschijven bij volwassenen hebben geen directe bloedvaten en profiteren bij degeneratieve discopathie en leeftijdsgerelateerde stijfheid van regelmatige ontlasting en zachte beweging. 5 tot 10 minuten per dag brengt soepele mobiliteit terug.",
+      recommendedAngle: "8° – 15° Milde Helling",
+      dailyDuration: "8–10 min per dag",
+      targetZone: "Lumbale & Thoracale Wervelkolom",
+      mechanisms: [
+        {
+          title: "Extra Milde Hoek Zonder Circulatiebelasting",
+          detail:
+            "Hoeken van 8°–12° ontlasten weldadig zonder bloeddrukpieken — bijzonder geliefd bij 55+ gebruikers met het lichte elzenhouten model.",
+        },
+        {
+          title: "Ritmische Pomp-Microbewegingen",
+          detail:
+            "Rustige ademhaling en kleine voetbewegingen stimuleren wervelkolommobiliteit zonder gewrichtsschokken.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Ochtend-Reset",
+          angle: "8° – 12°",
+          action:
+            "5 minuten ontspannen verlenging in rugligging om nachtelijke stijfheid los te maken.",
+        },
+        {
+          phase: "Avond-Ontspanning",
+          angle: "10° – 15°",
+          action:
+            "5 minuten milde bekkenkantelingen en rustig narusten voor het slapengaan.",
+        },
+      ],
+      safetyNote:
+        "Personen met gevorderde osteoporose of wervelfracturen hebben eerst medische goedkeuring nodig voordat zij tractieapparatuur gebruiken.",
+      faqs: [
+        {
+          q: "Welk Evminov-model is voor senioren het lichtst te hanteren?",
+          a: "Het Select Elzenhouten bord weegt slechts 8,6–9,5 kg (19–21 lbs, ca. 15% lichter dan grenen) en laat zich moeiteloos verstellen.",
         },
       ],
     },
@@ -1028,6 +1334,100 @@ const CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Codzienne Odciążenie Lędźwi",
+      title: "10-Minutowa Domowa Rutyna na Codzienne Napięcie Dolnego Odcinka Pleców",
+      eyebrow: "Codzienna Higiena Kręgosłupa • Rozwiązanie Uniwersalne",
+      summary:
+        "Niezależnie od tego, czy siedzisz 9 godzin przy biurku, czy pracujesz na stojąco: grawitacja ściska dolną część pleców. Dziesięć minut wieczorem na Desce Evminova przywraca zauważalną lekkość.",
+      recommendedAngle: "12° – 20° Nachylenie",
+      dailyDuration: "10 min dziennie",
+      targetZone: "Dolne Plecy i Biodra",
+      mechanisms: [
+        {
+          title: "Natychmiastowa Ulga po Pracy",
+          detail:
+            "W skośnym leżeniu na plecach w kilka minut odwracasz wielogodzinną kompresję bez wychodzenia z domu.",
+        },
+        {
+          title: "Rozluźnienie Psoas i Zginaczy Bioder",
+          detail:
+            "Łagodne ślizgi nóg wydłużają skrócone zginacze biodra, które na co dzień ciągną krzywiznę lędźwiową.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Rozluźnienie",
+          angle: "12° – 15°",
+          action: "4 minuty spokojnej trakcji na plecach ze swobodnym chwytem za wózek.",
+        },
+        {
+          phase: "Aktywacja",
+          angle: "15° – 20°",
+          action: "4 minuty łagodnych mostków pośladkowych i powolnego rowerka w powietrzu.",
+        },
+        {
+          phase: "Wyciszenie",
+          angle: "12°",
+          action: "2 minuty spokojnego oddechu przed powolnym wstaniem.",
+        },
+      ],
+      safetyNote:
+        "Wykonuj wszystkie ruchy płynnie i bez bólu; nigdy nie zeskakuj gwałtownie z deski po odciążeniu.",
+      faqs: [
+        {
+          q: "Jak szybko odczuwa się ulgę przy codziennej sztywności lędźwi?",
+          a: "Większość użytkowników czuje wyraźnie lżejsze plecy już po pierwszej 10-minutowej sesji; trwała stabilność buduje się w 3–4 tygodnie.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Dagelijkse Onderrug-Ontlasting",
+      title: "10-Minuten Thuisroutine tegen Dagelijkse Spanning in de Onderrug",
+      eyebrow: "Dagelijkse Wervelkolomhygiëne • Universele Oplossing",
+      summary:
+        "Of u nu 9 uur achter een bureau zit of een hele dienst staat: zwaartekracht drukt de onderrug samen. Tien minuten 's avonds op het Evminov Board herstelt merkbaar het comfort.",
+      recommendedAngle: "12° – 20° Helling",
+      dailyDuration: "10 min per dag",
+      targetZone: "Onderrug & Heupen",
+      mechanisms: [
+        {
+          title: "Directe Ontlasting na Werkdag",
+          detail:
+            "In schuine rugligging keert u urenlange compressie binnen enkele minuten thuis om.",
+        },
+        {
+          title: "Psoas- & Heupbuiger-Ontspanning",
+          detail:
+            "Zacht beenglijden verlengt strakke heupbuigers die anders blijvend aan de lumbale kromming trekken.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Loslaten",
+          angle: "12° – 15°",
+          action: "4 minuten ontspannen tractie in rugligging met losse greep aan de wagen.",
+        },
+        {
+          phase: "Activeren",
+          angle: "15° – 20°",
+          action: "4 minuten milde bilbruggen en langzaam fietsen in de lucht.",
+        },
+        {
+          phase: "Kalmeren",
+          angle: "12°",
+          action: "2 minuten rustige ademhaling voordat u langzaam opstaat.",
+        },
+      ],
+      safetyNote:
+        "Voer alle bewegingen vloeiend en pijnvrij uit; spring na ontlasting nooit abrupt van het bord af.",
+      faqs: [
+        {
+          q: "Hoe snel merkt u verlichting bij dagelijkse onderrugstijfheid?",
+          a: "De meeste gebruikers voelen al na de eerste 10-minutensessie een merkbaar lichtere rug; blijvende stabiliteit ontwikkelt zich in 3–4 weken.",
+        },
+      ],
+    },
   },
   "scoliosis-posture": {
     es: {
@@ -1250,6 +1650,94 @@ const CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Postawa Dzieci i Rodziny",
+      title: "Symetryczna Stacja Postawy dla Dzieci, Młodzieży i Rodziny (od 6 lat)",
+      eyebrow: "Wyrównanie Rodzinne • Wiek 6–85+",
+      summary:
+        "Ciężkie plecaki szkolne i ekrany wcześnie sprzyjają garbieniu. Na symetrycznej powierzchni sosnowej pod kątem 8°–14° dzieci i nastolatkowie trenują prostą postawę w 5–8 przyjemnych minut dziennie.",
+      recommendedAngle: "8° – 14° Niskie Nachylenie",
+      dailyDuration: "5–8 min dziennie (pod opieką)",
+      targetZone: "Symetria Całego Kręgosłupa",
+      mechanisms: [
+        {
+          title: "Dotykowe Sprzężenie Symetrii",
+          detail:
+            "Leżenie pośrodku na równej drewnianej powierzchni daje natychmiastową informację czuciową dla równych barków i bioder.",
+        },
+        {
+          title: "Rośnie Wraz z Całą Rodziną",
+          detail:
+            "Wózek z szybkim zatrzaskiem reguluje się w 5 sekund od 122 cm do 193 cm (206 cm w wersji Wide) — dla dzieci, rodziców i dziadków.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Zabawowa Rozgrzewka",
+          angle: "8° – 10°",
+          action:
+            "Przy ulubionej muzyce symetryczne wyciąganie ramion i spokojne ślizgi kolan.",
+        },
+        {
+          phase: "Wydłużenie Posturalne na Brzuchu",
+          angle: "10° – 14°",
+          action:
+            "Łagodne utrzymania „superman” (3–5 sek.) bez kompresji kręgosłupa.",
+        },
+      ],
+      safetyNote:
+        "Sesje dziecięce powinny odbywać się zawsze pod nadzorem dorosłych; skolioza strukturalna wymaga opieki ortopedy dziecięcego.",
+      faqs: [
+        {
+          q: "Od jakiego wieku dzieci mogą zaczynać nadzorowane ćwiczenia na Desce Evminova?",
+          a: "Zabawowe oswajanie pod bezpośrednią opieką dorosłych zaczyna się od 5–6 lat przy bardzo płaskim kącie 6°–10°.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Kinder- & Gezinshouding",
+      title: "Symmetrisch Houdingsstation voor Kinderen, Tieners & Gezin (vanaf 6 Jaar)",
+      eyebrow: "Gezinsuitlijning • Leeftijd 6–85+",
+      summary:
+        "Zware schooltassen en schermen werken vroeg een ronde rug in de hand. Op een symmetrisch grenen vlak bij 8°–14° trainen kinderen en tieners in 5–8 speelse minuten per dag een rechte houding.",
+      recommendedAngle: "8° – 14° Lage Helling",
+      dailyDuration: "5–8 min per dag (onder toezicht)",
+      targetZone: "Volledige Wervelkolomsymmetrie",
+      mechanisms: [
+        {
+          title: "Tactiele Symmetrie-Feedback",
+          detail:
+            "Centraal liggen op het egale houtoppervlak geeft directe proprioceptieve oriëntatie voor rechte schouders en heupen.",
+        },
+        {
+          title: "Groeit Mee met het Hele Gezin",
+          detail:
+            "De snelverstelbare wagen past zich in 5 seconden aan van 1,22 m tot 1,93 m (2,06 m bij het Wide-model) — voor kinderen, ouders en grootouders.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Speelse Warming-Up",
+          angle: "8° – 10°",
+          action:
+            "Op favoriete muziek symmetrisch armen strekken en rustig met de knieën glijden.",
+        },
+        {
+          phase: "Houdingsstrekking in Buikligging",
+          angle: "10° – 14°",
+          action:
+            "Milde 'superman'-houdingen (3–5 sec.) zonder wervelkolomcompressie.",
+        },
+      ],
+      safetyNote:
+        "Kindersessies moeten altijd onder toezicht van volwassenen plaatsvinden; structurele scoliose hoort onder kinderorthopedische zorg.",
+      faqs: [
+        {
+          q: "Vanaf welke leeftijd mogen kinderen begeleide oefeningen op het Evminov Board doen?",
+          a: "Speels wennen onder direct toezicht van volwassenen begint vanaf 5–6 jaar op een zeer vlakke hoek van 6°–10°.",
+        },
+      ],
+    },
   },
   "cervical-neck-traction": {
     es: {
@@ -1469,6 +1957,94 @@ const CONDITION_TRANSLATIONS: Record<
         {
           q: "Ist die Glisson-Schlinge bei jedem Evminov Board dabei oder separat erhältlich?",
           a: "Sie ist bei allen 5 Evminov Board-Modellen (Standard, 2-teilig Klappbar, 3-teilig Reise, Wide und Erle) GRATIS enthalten.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Szyja i Pętla Glissona",
+      title: "Łagodna Trakcja Szyjna i Ulga przy Szyi od Ekranów z Pętlą Glissona",
+      eyebrow: "Odcinek Szyjny • Pętla Glissona w Zestawie",
+      summary:
+        "Pochylenie głowy pod kątem 45° nad laptopem lub smartfonem zwiększa obciążenie odcinka szyjnego nawet do 22 kg. Każda Deska Evminova zawiera naszą wyściełaną Pętlę Glissona do precyzyjnego odciążenia karku.",
+      recommendedAngle: "8° – 12° Ultradelikatnie",
+      dailyDuration: "5–8 min dziennie",
+      targetZone: "Odcinek Szyjny C1–C7 i Kark",
+      mechanisms: [
+        {
+          title: "Wyściełane Podparcie Potylicy i Brody",
+          detail:
+            "Bawełniana uprząż równomiernie rozkłada łagodną siłę ciągu 3–5 kg bez ucisku na staw żuchwy.",
+        },
+        {
+          title: "Uzupełniające Otwarcie Klatki Piersiowej",
+          detail:
+            "Połącz odciążenie szyi z wyciągnięciem ramion nad głowę, aby otworzyć wysunięte do przodu barki.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Założenie Pętli",
+          angle: "8° – 10°",
+          action:
+            "Przymocuj wyściełaną Pętlę Glissona do górnego zaczepu i wygodnie ułóż potylicę oraz podbródek.",
+        },
+        {
+          phase: "Spokojne Wydłużenie",
+          angle: "8° – 12°",
+          action:
+            "Całkowicie rozluźnij barki na 5 minut przy spokojnym oddechu przez nos; bez gwałtownych skrętów głowy.",
+        },
+      ],
+      safetyNote:
+        "Z Pętlą Glissona nigdy nie przekraczaj niskich kątów (8°–12°) i zrezygnuj z trakcji szyjnej przy niestabilności, świeżych urazach lub zawrotach naczyniowych.",
+      faqs: [
+        {
+          q: "Czy Pętla Glissona jest w zestawie z każdą Deską Evminova, czy kupuje się ją osobno?",
+          a: "Jest dodawana GRATIS do wszystkich 5 modeli Deski Evminova (Standard, Składana 2-częściowa, Podróżna 3-częściowa, Wide i Olcha).",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Nek & Glisson-Lus",
+      title: "Milde Cervicale Tractie & Tech-Neck Verlichting met de Glisson-Lus",
+      eyebrow: "Cervicale Wervelkolom • Glisson-Lus Inbegrepen",
+      summary:
+        "Een kijkhoek van 45° op laptop of smartphone verhoogt de belasting op de nekwervels tot wel 22 kg. Elk Evminov Board bevat onze gevoerde Glisson-lus voor gedoseerde nekontlasting.",
+      recommendedAngle: "8° – 12° Ultramild",
+      dailyDuration: "5–8 min per dag",
+      targetZone: "Nekwervels C1–C7 & Schouders",
+      mechanisms: [
+        {
+          title: "Gevoerde Achterhoofd- & Kinondersteuning",
+          detail:
+            "De katoenen lus verdeelt een zachte trekkracht van 3–5 kg gelijkmatig zonder druk op de kaak.",
+        },
+        {
+          title: "Aanvullende Borstkas-Opening",
+          detail:
+            "Combineer nekontlasting met gestrekte armen boven het hoofd om naar voren geronde schouders te openen.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Lus Aanbrengen",
+          angle: "8° – 10°",
+          action:
+            "Bevestig de gevoerde Glisson-lus aan het bovenste anker en plaats achterhoofd en kin comfortabel.",
+        },
+        {
+          phase: "Milde Verlenging",
+          angle: "8° – 12°",
+          action:
+            "Laat de schouders 5 minuten volledig zakken bij rustige neusademhaling; geen abrupte hoofdbewegingen.",
+        },
+      ],
+      safetyNote:
+        "Overschrijd met de Glisson-lus nooit lage hoeken (8°–12°) en zie af van nektractie bij instabiliteit, recent letsel of vasculaire duizeligheid.",
+      faqs: [
+        {
+          q: "Zit de Glisson-lus bij elk Evminov Board of is hij apart verkrijgbaar?",
+          a: "Hij wordt GRATIS meegeleverd bij alle 5 Evminov Board-modellen (Standaard, 2-delig Inklapbaar, 3-delig Reismodel, Wide en Elzenhout).",
         },
       ],
     },
@@ -1716,6 +2292,104 @@ const CONDITION_TRANSLATIONS: Record<
         {
           q: "Warum ist das Evminov Board besser als das Aushängen an einer Klimmzugstange?",
           a: "Beim Hängen müssen Unterarme und Latissimus stark angespannt werden — und der Latissimus setzt direkt an der Lendenfaszie an, was volle Entspannung verhindert.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Sportowcy i Siłownia",
+      title: "Dekompresja po Martwym Ciągu i Przysiadach dla Sportowców i Domowych Siłowni",
+      eyebrow: "Siła i Wydolność • Do 150 kg (330 lbs)",
+      summary:
+        "Ciężkie przysiady, martwy ciąg, bieganie i BJJ mocno ściskają krążki lędźwiowe. W przeciwieństwie do zwisu na drążku — który napina mięśnie najszersze grzbietu — szeroka deska Wide całkowicie rozluźnia prostowniki pleców.",
+      recommendedAngle: "20° – 32° Nachylenie Atletyczne",
+      dailyDuration: "10–15 min po treningu",
+      targetZone: "Taśma Tylna i L4–S1",
+      mechanisms: [
+        {
+          title: "Zero Zmęczenia Chwytu i Najszerszych",
+          detail:
+            "Ponieważ tułów spoczywa na wzmocnionej desce szerszej o 30%, układ nerwowy natychmiast odpuszcza obronne napięcie w dole pleców.",
+        },
+        {
+          title: "Trening Core bez Kompresji Kręgosłupa",
+          detail:
+            "Wykonuj odwrotne brzuszki, wznosy nóg i mostki biodrowe na skośnej desce — dla maksymalnej stabilności tułowia bez sił ścinających.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Odciążenie po Treningu",
+          angle: "20° – 25°",
+          action:
+            "4 minuty biernego leżenia na plecach bezpośrednio po przysiadach lub martwym ciągu.",
+        },
+        {
+          phase: "Dwugłowe Uda i Biodra",
+          angle: "22° – 28°",
+          action:
+            "5 minut wyprostu bioder na brzuchu i łagodnego rozciągania tyłu uda.",
+        },
+        {
+          phase: "Finisz Core",
+          angle: "20° – 30°",
+          action: "3 minuty kontrolowanego treningu brzucha bez kompresji.",
+        },
+      ],
+      safetyNote:
+        "Zawodnicy powyżej 95 kg (210 lbs) lub 193 cm wzrostu powinni wybrać model Wide Heavy-Duty (do 150 kg / 330 lbs i 206 cm).",
+      faqs: [
+        {
+          q: "Dlaczego Deska Evminova jest lepsza niż zwis na drążku do podciągania?",
+          a: "Podczas zwisu przedramiona i mięsień najszerszy grzbietu muszą być mocno napięte — a najszerszy przyczepia się bezpośrednio do powięzi lędźwiowej, blokując pełne rozluźnienie.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Sporters & Krachttraining",
+      title: "Decompressie na Deadlifts & Squats voor Sporters en Thuisgyms",
+      eyebrow: "Kracht & Prestatie • Tot 150 kg (330 lbs)",
+      summary:
+        "Zware squats, deadlifts, hardlopen en BJJ drukken de lendenwervelschijven flink samen. Anders dan hangen aan een optrekstang — wat de latissimus aanspant — ontspant het Wide Board uw rugstrekkers volledig.",
+      recommendedAngle: "20° – 32° Atletische Helling",
+      dailyDuration: "10–15 min na de training",
+      targetZone: "Achterste Keten & L4–S1",
+      mechanisms: [
+        {
+          title: "Geen Grip- of Latissimusvermoeidheid",
+          detail:
+            "Doordat het bovenlichaam rust op het 30% bredere Heavy-Duty bord, laat het zenuwstelsel direct de beschermende onderrugspanning los.",
+        },
+        {
+          title: "Core-Training Zonder Wervelkolomcompressie",
+          detail:
+            "Voer reverse crunches, beenheffingen en heupbruggen uit op de schuine plank — voor maximale rompstabiliteit zonder schuifkrachten.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Post-Workout Ontlasting",
+          angle: "20° – 25°",
+          action:
+            "4 minuten passieve rugligging direct na squats of deadlifts.",
+        },
+        {
+          phase: "Hamstrings & Heupen",
+          angle: "22° – 28°",
+          action:
+            "5 minuten heupstrekking in buikligging en milde rek van de achterkant bovenbeen.",
+        },
+        {
+          phase: "Core-Afsluiting",
+          angle: "20° – 30°",
+          action: "3 minuten gecontroleerde buikspiertraining zonder compressie.",
+        },
+      ],
+      safetyNote:
+        "Sporters boven 95 kg (210 lbs) of 1,93 m lengte kiezen bij voorkeur het Wide Heavy-Duty Board (tot 150 kg / 330 lbs en 2,06 m).",
+      faqs: [
+        {
+          q: "Waarom is het Evminov Board beter dan hangen aan een optrekstang?",
+          a: "Bij hangen moeten onderarmen en latissimus stevig aanspannen — en de latissimus hecht direct aan op de onderrugfascie, wat volledige ontspanning verhindert.",
         },
       ],
     },
@@ -1968,6 +2642,106 @@ const CONDITION_TRANSLATIONS: Record<
         {
           q: "Passt das Evminov Board in eine kleine Wohnung oder ein Homeoffice?",
           a: "Ja. Das 2-teilige Klappmodell passt in einen Schrank oder unters Bett, und der freistehende Ständer benötigt unter 0,33 m² ganz ohne Bohrlöcher.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Praca Biurowa i Zdalna",
+      title: "7-Minutowy Reset Kręgosłupa: Odwróć 9 Godzin Siedzenia i Napięcie Karku",
+      eyebrow: "Ergonomia Domowego Biura • 7 Min Codziennie",
+      summary:
+        "Pochylone siedzenie przed ekranami zwiększa nacisk na krążki lędźwiowe nawet o 190% względem stania. Przechowuj Deskę Evminova za drzwiami gabinetu na szybką 7-minutową przerwę regeneracyjną.",
+      recommendedAngle: "14° – 22° Nachylenie",
+      dailyDuration: "7–10 min dziennie",
+      targetZone: "Szyja, Górne Plecy i Lędźwie",
+      mechanisms: [
+        {
+          title: "Otwarcie Klatki Piersiowej i Barków",
+          detail:
+            "Sięgnięcie w górę do wózka otwiera zaokrąglone od klawiatury barki i pogłębia oddech.",
+        },
+        {
+          title: "Idealna do Mieszkań i Domowych Biur",
+          detail:
+            "Składa się na 6 cm przy ścianie, 2-częściowa mieści się w szafie lub stoi na wolnostojącym stojaku bez wiercenia.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Min. 1–3",
+          angle: "15°",
+          action:
+            "Otwarcie odcinka piersiowego na plecach z uniesionymi ramionami i 10 powolnymi oddechami.",
+        },
+        {
+          phase: "Min. 4–5",
+          angle: "10°",
+          action:
+            "Łagodne odciążenie szyi z Pętlą Glissona przeciw sztywności od monitora.",
+        },
+        {
+          phase: "Min. 6–7",
+          angle: "16°",
+          action:
+            "Jednostronne ślizgi nóg dla rozluźnienia skróconych zginaczy biodra.",
+        },
+      ],
+      safetyNote:
+        "Doskonale uzupełnia biurka stojące i przerwy na ruch: codzienne 5–10 minut działa skuteczniej niż rzadkie długie sesje.",
+      faqs: [
+        {
+          q: "Czy Deska Evminova zmieści się w małym mieszkaniu lub domowym biurze?",
+          a: "Tak. 2-częściowy model składany mieści się w szafie lub pod łóżkiem, a wolnostojący stojak zajmuje poniżej 0,33 m² całkowicie bez wiercenia.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Kantoorwerk & Thuiswerken",
+      title: "7-Minuten Rug-Reset: Compenseer 9 Uur Zitten & Tech-Neck",
+      eyebrow: "Thuiswerk Ergonomie • Dagelijks 7 Min",
+      summary:
+        "Voorovergebogen zitten voor schermen verhoogt de tussenwervelschijfdruk in de onderrug tot wel 190% vergeleken met staan. Berg uw Evminov Board op achter de kantoordeur voor een reset van 7 minuten.",
+      recommendedAngle: "14° – 22° Helling",
+      dailyDuration: "7–10 min per dag",
+      targetZone: "Nek, Bovenrug & Onderrug",
+      mechanisms: [
+        {
+          title: "Borstkas- & Schouderopening",
+          detail:
+            "Omhoog grijpen naar de wagen opent de door het toetsenbord naar voren geronde schouders en verdiept de ademhaling.",
+        },
+        {
+          title: "Ideaal voor Appartementen & Thuiskantoren",
+          detail:
+            "Klapt 6 cm plat tegen de muur, 2-delig op te bergen in de kast of helemaal boorvrij op de vrijstaande standaard.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "Min. 1–3",
+          angle: "15°",
+          action:
+            "Bovenrug-opening in rugligging met geheven armen en 10 langzame ademhalingen.",
+        },
+        {
+          phase: "Min. 4–5",
+          angle: "10°",
+          action:
+            "Milde nekontlasting met de Glisson-lus tegen beeldschermstijfheid.",
+        },
+        {
+          phase: "Min. 6–7",
+          angle: "16°",
+          action:
+            "Eenzijdig beenglijden om verkorte heupbuigers los te maken.",
+        },
+      ],
+      safetyNote:
+        "Vult zit-stabureaus en beweegpauzes ideaal aan: dagelijks 5–10 minuten werkt duurzamer dan zelden lange sessies.",
+      faqs: [
+        {
+          q: "Past het Evminov Board in een klein appartement of thuiskantoor?",
+          a: "Ja. Het 2-delige inklapmodel past in een kast of onder het bed, en de vrijstaande standaard neemt minder dan 0,33 m² in zonder boorgaten.",
         },
       ],
     },

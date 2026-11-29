@@ -42,6 +42,22 @@ const PORTAL_META: Record<Locale, { title: string; description: string }> = {
       ? "Evminov Kanada Kundenportal: Live-Bestellstatus, EV-... Verknüpfung, Trainingstimer, Extended Health / CRA Unterlagen und 1-Jahres-Garantie."
       : "Evminov Kundenportal: Live-Bestellstatus, Trainingstimer, Wandmontage-Anleitung, HSA/FSA-Unterlagen und 1-Jahres-Garantie.",
   },
+  pl: {
+    title: IS_CANADA
+      ? "Portal Klienta i Pacjenta Kanada — Zamówienia, Timer i CRA"
+      : "Portal Klienta i Pacjenta — Zamówienia, Timer i Gwarancja",
+    description: IS_CANADA
+      ? "Portal Klienta Evminov Kanada: status zamówień na żywo, powiązanie EV-..., timer ćwiczeń, rachunki Extended Health / CRA i 1-roczna gwarancja."
+      : "Portal Klienta Evminov: status zamówień na żywo, powiązanie EV-..., timer sesji, instrukcja montażu, dokumenty HSA/FSA i 1-roczna gwarancja.",
+  },
+  nl: {
+    title: IS_CANADA
+      ? "Klanten- & Patiëntenportaal Canada — Bestellingen, Timer & CRA"
+      : "Klanten- & Patiëntenportaal — Bestellingen, Timer & Garantie",
+    description: IS_CANADA
+      ? "Evminov Canada Klantenportaal: live bestelstatus, EV-... koppeling, sessietimer, Extended Health / CRA-bonnen en 1 jaar garantie."
+      : "Evminov Klantenportaal: live bestelstatus, EV-... koppeling, sessietimer, montagehandleiding, HSA/FSA-documentatie en 1 jaar garantie.",
+  },
   uk: {
     title: IS_CANADA
       ? "Кабінет Клієнта і Пацієнта Канада — Замовлення, Таймер і CRA"

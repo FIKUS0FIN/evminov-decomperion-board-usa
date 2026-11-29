@@ -26,6 +26,8 @@ const BENEFITS_TOKEN: Record<Locale, string> = {
   es: "Seguro Extendido / HSA",
   fr: "Assurances Collectives / ARC",
   de: "Zusatzversicherung / HSA",
+  pl: "Extended Health / HSA",
+  nl: "Extended Health / HSA",
   uk: "Extended Health / CRA",
   ru: "Extended Health / CRA",
 };
@@ -72,6 +74,8 @@ function getZoneFocusTag(slug: string, lang: Locale): string {
       es: "Cada tabla incluye GRATIS el Lazo Cervical de Glisson acolchado para descarga suave de cuello y espalda alta a 8°–12°.",
       fr: "Chaque planche inclut GRATUITEMENT la Boucle Cervicale de Glisson matelassée pour la nuque et le haut du dos à 8°–12°.",
       de: "Jedes Board enthält GRATIS die gepolsterte Glisson-Schlaufe für sanfte HWS- & Schultergürtel-Entlastung bei 8°–12°.",
+      pl: "Każda deska zawiera GRATIS wyściełaną pętlę Glissona do łagodnego odciążenia szyi i obręczy barkowej pod kątem 8°–12°.",
+      nl: "Elk bord wordt GRATIS geleverd met de gevoerde Glisson-neklus voor zachte nek- en schouderontlasting onder 8°–12°.",
       uk: "Кожна дошка БЕЗКОШТОВНО комплектується бавовняною Петлею Гліссона для делікатного шийного витяжіння 8°–12°.",
       ru: "Каждая доска БЕСПЛАТНО комплектуется хлопковой Петлёй Глиссона для деликатной шейной разгрузки 8°–12°.",
     };
@@ -84,6 +88,8 @@ function getZoneFocusTag(slug: string, lang: Locale): string {
       es: "Quienes superen 100 kg (220 lbs) o 1,93 m pueden elegir el modelo Reforzado Ancho de 30 cm (hasta 150 kg / 330 lbs).",
       fr: "Les gabarits de plus de 100 kg (220 lbs) ou 1,93 m choisissent la largeur Renforcée 30 cm (homologuée 150 kg / 330 lbs).",
       de: "Personen über 100 kg (220 lbs) oder 1,93 m wählen das verstärkte 30-cm-Wide-Board (belastbar bis 150 kg / 330 lbs).",
+      pl: "Osoby powyżej 100 kg (220 lbs) lub 193 cm mogą wybrać Wzmocnioną Szeroką wersję 30 cm (udźwig do 150 kg / 330 lbs).",
+      nl: "Gebruikers boven 100 kg (220 lbs) of 1,93 m kiezen voor het Versterkte Brede model van 30 cm (belastbaar tot 150 kg / 330 lbs).",
       uk: "Користувачі вагою понад 100 кг або вище 193 см обирають Посилену Широку 30 см панель (витримує до 150 кг).",
       ru: "Пользователи тяжелее 100 кг или выше 193 см выбирают Усиленную Широкую 30 см панель (нагрузка до 150 кг).",
     };
@@ -95,6 +101,8 @@ function getZoneFocusTag(slug: string, lang: Locale): string {
     es: "El ancho Estándar 26 cm cubre hasta 100 kg (220 lbs); elige 3 Piezas (230–245 cm) para recorrido completo o 2 Piezas compacta.",
     fr: "La largeur Standard 26 cm convient jusqu'à 100 kg (220 lbs) ; optez pour la 3 Pièces (230–245 cm) ou la 2 Pièces compacte.",
     de: "Standard 26 cm passt bis 100 kg (220 lbs); wählen Sie 3-teilig (230–245 cm) für volle Länge oder 2-teilig für kompakte Räume.",
+    pl: "Standardowe 26 cm pasuje do 100 kg (220 lbs) i 193 cm; wybierz 3-częściową (230–245 cm) dla pełnego zakresu lub kompaktową 2-częściową.",
+    nl: "Standaard 26 cm is geschikt tot 100 kg (220 lbs) en 1,93 m; kies 3-delig (230–245 cm) voor volledige lengte of 2-delig voor compacte ruimtes.",
     uk: "Стандартна ширина 26 см підходить до 100 кг і 193 см; обирайте 3-секційну (230–245 см) для повного ходу або компактну 2-секційну.",
     ru: "Стандартная ширина 26 см подходит до 100 кг и 193 см; выбирайте 3-секционную (230–245 см) или компактную 2-секционную.",
   };
@@ -200,6 +208,52 @@ export function getRegionalMarketBrief(opts: {
           {
             q: "Wie montiert man das Board in kanadischen Beton-Condos ohne Bohren?",
             a: "Unser freistehender 4-teiliger Leiterständer (max. 123 cm) funktioniert komplett ohne Wandbohrungen in Miet- und Eigentumswohnungen.",
+          },
+        ],
+      },
+      pl: {
+        badge: "🇨🇦 Poradnik dla Kanady: Ceny CAD, Extended Health i CRA Line 33099",
+        heading: "Zakup w Kanadzie, Ubezpieczenie i Dostawa we Wszystkich Prowincjach",
+        intro:
+          "Na evminovcanada.com zamawiasz bezpośrednio w CAD ($620 CAD 2-częściowa / $635 CAD 3-częściowa Standard; $705–$735 CAD Szeroka 30 cm) z kompaktową wysyłką (≤120 cm) do wszystkich 10 prowincji i 3 terytoriów (~2 tygodnie, kod HS 9506.91).",
+        bullets: [
+          "Kanadyjskie Świadczenia i CRA Line 33099: Szczegółowy rachunek oraz wzór zlecenia dla Sun Life, Manulife, Canada Life, Desjardins, Blue Cross lub ulgi CRA Line 33099 (wymagane pisemne zalecenie lekarskie; odliczeniu podlega wyłącznie nierefundowana część).",
+          "Mieszkania Condo w Kanadzie i Koszty Klinik: Z 4-częściowym wolnostojącym stojakiem bez wiercenia ($395 CAD) zamontujesz deskę w betonowych condo w Toronto, Montrealu czy Vancouver, oszczędzając na wizytach ($110–$165 CAD/sesja poza OHIP/RAMQ).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Otwórz Generator Pokwitowania Kanada",
+        shippingCtaLabel: "Sprawdź Czas Dostawy wg Prowincji",
+        regionalFaqs: [
+          {
+            q: "Czy Deskę Jewminowa można rozliczyć w Sun Life, Manulife lub CRA Line 33099?",
+            a: "Kwalifikowalność zależy od zasad konkretnej polisy Extended Health oraz przepisów CRA. Wielu klientów w Kanadzie składa naszą szczegółową fakturę wraz z pisemnym skierowaniem od lekarza do ubezpieczyciela/HSA, a nierefundowaną kwotę wykazuje w pozycji CRA Line 33099.",
+          },
+          {
+            q: "Jak zamontować deskę w kanadyjskim condo bez wiercenia w betonie?",
+            a: "Wybierz nasz rozkładany 4-częściowy stojak wolnostojący (maks. 123 cm), który nie wymaga żadnego wiercenia w ścianie.",
+          },
+        ],
+      },
+      nl: {
+        badge: "🇨🇦 Canada Gids: CAD-Prijzen, Extended Health & CRA Line 33099",
+        heading: "Bestellen in Canada, Aanvullende Verzekering & Provinciale Levering",
+        intro:
+          "Op evminovcanada.com bestelt u direct in CAD ($620 CAD 2-delig / $635 CAD 3-delig Standaard; $705–$735 CAD Versterkt Breed) met compacte verzending (≤120 cm) naar alle 10 provincies en 3 territoria (~2 weken, HS 9506.91).",
+        bullets: [
+          "Canadese Vergoedingen & CRA Line 33099: Inclusief gespecificeerde wellness-factuur en voorbeeldbrief voor Sun Life, Manulife, Canada Life, Desjardins, Blue Cross of CRA Line 33099 (schriftelijk voorschrift vereist; alleen niet-vergoede kosten komen in aanmerking).",
+          "Canadese Condos & Kliniekbesparing: Perfect met de boorvrije 4-delige ladderstandaard ($395 CAD) voor betonnen appartementen in Toronto, Montréal en Vancouver — bespaar op sessies van $110–$165 CAD buiten OHIP/RAMQ.",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Open Canada Vergoedings- & LMN-Hulp",
+        shippingCtaLabel: "Bekijk Levertijden per Provincie",
+        regionalFaqs: [
+          {
+            q: "Komt het Evminov-bord in aanmerking voor Sun Life, Manulife of CRA Line 33099?",
+            a: "Vergoeding hangt af van uw polisvoorwaarden en CRA-regels. Veel Canadese kopers dienen onze gespecificeerde factuur met een schriftelijk medisch voorschrift in bij hun Extended Health / HSA en geven het niet-vergoede deel op bij CRA Line 33099.",
+          },
+          {
+            q: "Hoe plaats ik het bord in een Canadees appartement zonder in beton te boren?",
+            a: "Combineer elk demonteerbaar bord met onze vrijstaande 4-delige ladderstandaard (max. 123 cm) zonder enig boorwerk.",
           },
         ],
       },
@@ -350,6 +404,52 @@ export function getRegionalMarketBrief(opts: {
         {
           q: "Passt die Halterung an US-Trockenbauwände mit 16-Zoll-Holzständern?",
           a: "Ja — inklusive Stahlhalterung über 400 lbs für einen 2×4-Ständer, oder wählen Sie den freistehenden 4-teiligen Leiterständer ($275 USD) ohne Bohren.",
+        },
+      ],
+    },
+    pl: {
+      badge: "🇺🇸 Informacje dla USA & UE: Ceny USD, Oszczędność HSA/FSA i Wysyłka",
+      heading: "Zakup w USA (HSA/FSA ~25%–35%), Wysyłka Bezpośrednia UE i Montaż 16\"",
+      intro:
+        "Na evminovusa.com zamawiasz w USD ($455 2-częściowa / $480 3-częściowa Standard; $495–$510 Szeroka 30 cm) jako sprzęt ogólnego wellness (HTS 9506.91.0030) z dostawą we wszystkich 50 stanach USA (~2 tyg. lub Ekspres CA), bezpośrednią wysyłką UE (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91) oraz kurierem lotniczym na cały świat (+$65 USD / +$90 CAD).",
+      bullets: [
+        "Ulga HSA/FSA w USA (IRS Pub 502): Zaoszczędź ok. 25%–35% przed opodatkowaniem dzięki zaświadczeniu LMN od amerykańskiego lekarza, chiropraktyka lub fizjoterapeuty oraz naszej szczegółowej fakturze (zależnie od akceptacji planu).",
+        "Ściany w USA (16\") i Zwrot Kosztów: Zestaw do standardowych belek 16\" w cenie (lub wolnostojący stojak bez wiercenia za $275 USD) — tańszy niż 3–5 wizyt w klinice ($100–$225/sesja).",
+        zoneFocus,
+      ],
+      benefitsCtaLabel: "Utwórz Darmowy Wzór LMN (HSA/FSA)",
+      shippingCtaLabel: "Sprawdź Czasy Dostawy USA i UE",
+      regionalFaqs: [
+        {
+          q: "Jak zaoszczędzić ~25%–35% dzięki HSA lub FSA w USA?",
+          a: "Poproś lekarza, fizjoterapeutę lub chiropraktyka o Letter of Medical Necessity (LMN) na domowy sprzęt do odciążenia kręgosłupa (HTS 9506.91.0030) i przedłóż naszą szczegółową fakturę z evminovusa.com swojemu administratorowi planu.",
+        },
+        {
+          q: "Jak wygląda wysyłka do Polski / UE oraz montaż na ścianach w USA?",
+          a: "Do Polski i UE wysyłamy bezpośrednio z bezcłowym pochodzeniem UE–Ukraina (HS 9506.91, 5–12 dni roboczych, $0 dopłaty). W USA uchwyt pasuje na standardowy słupek 16\", a wynajmujący mogą dodać stojak wolnostojący ($275 USD) bez wiercenia.",
+        },
+      ],
+    },
+    nl: {
+      badge: "🇺🇸 VS & EU Info: USD-Prijzen, HSA/FSA-Voordeel & Snelle Verzending",
+      heading: "Bestellen in de VS (HSA/FSA ~25%–35%), EU Direct & 16\" Montage",
+      intro:
+        "Op evminovusa.com bestelt u in USD ($455 2-delig / $480 3-delig Standaard; $495–$510 Versterkt Breed) als General Wellness-uitrusting (HTS 9506.91.0030) met verzending naar alle 50 Amerikaanse staten, directe EU-verzending (5–12 werkdagen, $0 toeslag, invoerrechtvrije EU-Oekraïne-oorsprong HS 9506.91) en wereldwijde luchtkoerier (+$65 USD / +$90 CAD).",
+      bullets: [
+        "HSA/FSA-belastingvoordeel in de VS (IRS Pub 502): Bespaar circa 25%–35% vóór belasting met een Letter of Medical Necessity (LMN) van uw zorgverlener en onze gespecificeerde factuur (onder voorbehoud van goedkeuring).",
+        "Amerikaanse Wandmontage & Kliniekkosten: Inclusief beslag voor 16\" houten stijlen (of kies de boorvrije 4-delige standaard à $275 USD) — goedkoper dan 3–5 klinieksessies ($100–$225 per bezoek).",
+        zoneFocus,
+      ],
+      benefitsCtaLabel: "Maak Gratis VS HSA/FSA LMN-Sjabloon",
+      shippingCtaLabel: "Bekijk Levertijden VS & EU",
+      regionalFaqs: [
+        {
+          q: "Hoe besparen Amerikaanse kopers ~25%–35% via HSA of FSA?",
+          a: "Vraag uw arts, fysiotherapeut of chiropractor om een Letter of Medical Necessity (LMN) voor thuisapparatuur voor rugontlasting (HTS 9506.91.0030) en dien uw gespecificeerde factuur van evminovusa.com in bij uw HSA/FSA-beheerder.",
+        },
+        {
+          q: "Hoe werkt EU-verzending naar Nederland/België en wandmontage?",
+          a: "EU Direct verzendt in 5–12 werkdagen zonder extra kosten ($0 toeslag) onder de invoerrechtvrije EU-Oekraïne-oorsprongsregeling (HS 9506.91). Voor Amerikaanse gipswanden is 16\" bevestiging inbegrepen; huurders kunnen de boorvrije standaard ($275 USD) toevoegen.",
         },
       ],
     },

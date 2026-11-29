@@ -175,6 +175,108 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Kierowcy ciężarówek i zawodowi (CDL)",
+      title: "Odciążenie kręgosłupa dla kierowców zawodowych po 11 godzinach w trasie",
+      eyebrow: "Kierowcy dalekobieżni • Model 3-częściowy (<120 cm)",
+      summary:
+        "Kierowcy ciężarówek znoszą codziennie 8–11 godzin siedzącego ucisku i drgań drogi (4–6 Hz). Nasza 3-częściowa deska Evminova mieści się poniżej 120 cm w dwóch torbach i łagodnie odciąża odcinek L4–S1 głową do góry w 12 minut.",
+      recommendedAngle: "12° – 20° Po trasie",
+      dailyDuration: "10–15 min po zmianie",
+      targetZone: "Odcinek lędźwiowy L4–S1, biodra i nerw kulszowy",
+      mechanisms: [
+        {
+          title: "Wymiar transportowy poniżej 120 cm do kabiny lub garażu",
+          detail:
+            "Rozkłada się na 3 precyzyjnie łączone sekcje w dedykowanym zestawie 2 toreb — idealne do ciężarówki, kampera lub domu.",
+        },
+        {
+          title: "Zero napływu krwi do głowy po długich zmianach",
+          detail:
+            "Łagodne nachylenie 12°–20° głową do góry rozluźnia mięśnie biodrowo-lędźwiowe i dolny odcinek pleców bez ucisku na kostki.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Odciążenie po jeździe",
+          angle: "12° – 15°",
+          action: "4 minuty spokojnego leżenia na plecach z lekko ugiętymi kolanami i głębokim oddechem.",
+        },
+        {
+          phase: "2. Wyrównanie napięcia po pedałach",
+          angle: "14° – 18°",
+          action: "Naprzemienne łagodne ślizgi nóg rozluźniające asymetrię bioder od sprzęgła i gazu.",
+        },
+        {
+          phase: "3. Kark i barki po kierownicy",
+          angle: "10° – 12°",
+          action: "3 minuty z pętlą Glissona lub górnym chwytem dla rozluźnienia mięśni czworobocznych.",
+        },
+      ],
+      safetyNote:
+        "Kierowcy o wadze powyżej 100 kg powinni wybrać wzmocnioną szerokość 30 cm (nośność do 150 kg / 330 lbs).",
+      faqs: [
+        {
+          q: "Czy 3-częściową deskę można łatwo przechowywać w kabinie lub domu?",
+          a: "Tak — po rozłożeniu każdy element ma poniżej 120 cm i mieści się w zestawie 2 toreb transportowych.",
+        },
+        {
+          q: "Dlaczego to lepsze niż skłony na parkingu po trasie?",
+          a: "Skłony w przód po wielogodzinnym siedzeniu dodatkowo ściskają krążki międzykręgowe — pochyła deska najpierw usuwa nacisk osiowy.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Vrachtwagenchauffeurs (CDL)",
+      title: "Rugontlasting voor beroepschauffeurs na 11 uur wegschokken en zitten",
+      eyebrow: "Internationaal transport • 3-delig opvouwbaar model (<120 cm)",
+      summary:
+        "Chauffeurs vangen dagelijks 8–11 uur zittende compressie en wegtrillingen (4–6 Hz) op. Ons 3-delige Evminov Board past onder 120 cm in twee draagtassen en ontlast L4–S1 met het hoofd omhoog in 12 minuten.",
+      recommendedAngle: "12° – 20° Na de rit",
+      dailyDuration: "10–15 min na aankomst",
+      targetZone: "Onderrug L4–S1, heupbuigers & ischias",
+      mechanisms: [
+        {
+          title: "Compact formaat onder 120 cm voor cabine of garage",
+          detail:
+            "Demonteert in 3 nauwkeurig gekoppelde secties in de bijpassende 2-delige tassenset voor truck, camper of thuis.",
+        },
+        {
+          title: "Geen druk op het hoofd na lange ritten",
+          detail:
+            "Zachte helling van 12°–20° met het hoofd omhoog ontspant heupbuigers en onderrug zonder enkelklemmen.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Ontspanning na het rijden",
+          angle: "12° – 15°",
+          action: "4 minuten rugligging met licht gebogen knieën en rustige buikademhaling.",
+        },
+        {
+          phase: "2. Pedaal- en heupbalans",
+          angle: "14° – 18°",
+          action: "Afwisselend rustig uitschuiven van de benen om eenzijdige pedaalspanning los te laten.",
+        },
+        {
+          phase: "3. Nek & schouders van het stuur",
+          angle: "10° – 12°",
+          action: "3 minuten met de Glisson-lus of bovenste grepen voor ontspannen schouders.",
+        },
+      ],
+      safetyNote:
+        "Chauffeurs boven 100 kg kiezen bij voorkeur de Versterkte Brede uitvoering van 30 cm (geschikt tot 150 kg / 330 lbs).",
+      faqs: [
+        {
+          q: "Kan het 3-delige board compact in een cabine of thuis worden opgeborgen?",
+          a: "Ja, gedemonteerd blijft elk deel onder 120 cm en past netjes in de 2-delige draagtassenset.",
+        },
+        {
+          q: "Waarom werkt dit beter dan vooroverbuigen op een rustplaats?",
+          a: "Vooroverbuigen na uren zitten verhoogt de druk op de tussenwervelschijven; het schuine board haalt eerst de verticale druk weg.",
+        },
+      ],
+    },
     uk: {
       shortTitle: "Далекобійники та водії (CDL)",
       title: "Розвантаження спини для далекобійників: зняття 11-годинної вібрації та спазму попереку",
@@ -429,6 +531,108 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         {
           q: "Warum zusätzlich zu ergonomischem Stuhl und Stehpult?",
           a: "Auch im Stehen wirkt vertikale Schwerkraft — erst die Neigung auf dem Board entlastet die Bandscheiben spürbar.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Programiści i specjaliści IT",
+      title: "Protokół dla IT i programistów: reset szyi i lędźwi w 8 minut przy pracy zdalnej",
+      eyebrow: "Ergonomia IT • Montaż bez wiercenia do wynajmowanych mieszkań",
+      summary:
+        "Wielogodzinna praca przed kilkoma monitorami przeciąża odcinek szyjny C5–C7 i ściska lędźwie przez ponad 9 godzin dziennie. Osiem minut między spotkaniami z dołączoną pętlą Glissona i opcjonalnym stojakiem przywraca lekkość bez wiercenia w ścianach.",
+      recommendedAngle: "10° – 18° Przerwa biurowa",
+      dailyDuration: "8 min między blokami pracy",
+      targetZone: "Odcinek szyjny C5–C7, piersiowy i lędźwiowy",
+      mechanisms: [
+        {
+          title: "Pętla Glissona i otwarcie klatki piersiowej",
+          detail:
+            "Łączy delikatne odciążenie szyi pod kątem 8°–12° z górnym chwytem wózka, cofając zaokrąglone przed klawiaturą barki.",
+        },
+        {
+          title: "Wariant bez wiercenia dla najemców",
+          detail:
+            `Kompatybilna z 4-częściowym rozkładanym stojakiem drabinkowym (+${IS_CANADA ? "$395 CAD" : "$275"}), który ustawisz w każdym mieszkaniu.`,
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Odciążenie szyi pętlą Glissona",
+          angle: "8° – 12°",
+          action: "3 minuty spokojnego rozluźnienia odcinka C5–C7 w miękkiej pętli.",
+        },
+        {
+          phase: "2. Otwarcie barków i klatki",
+          angle: "14° – 18°",
+          action: "3 minuty z chwytem za górny wózek i głębokim oddechem w żebra.",
+        },
+        {
+          phase: "3. Rozluźnienie zginaczy bioder",
+          angle: "14° – 16°",
+          action: "2 minuty łagodnych ślizgów nóg przed powrotem do biurka.",
+        },
+      ],
+      safetyNote:
+        "W USA możliwość refundacji HSA/FSA (~25%–35% oszczędności) po uzyskaniu zaświadczenia LMN od lekarza i akceptacji planu.",
+      faqs: [
+        {
+          q: "Czy mogę korzystać z deski w wynajmowanym mieszkaniu bez wiercenia w ścianie?",
+          a: "Tak — wystarczy dobrać wolnostojący 4-częściowy stojak drabinkowy (maks. 123 cm), który nie wymaga żadnego wiercenia.",
+        },
+        {
+          q: "Dlaczego warto, skoro mam już fotel ergonomiczny i biurko do pracy na stojąco?",
+          a: "Nawet stojąc lub siedząc w najlepszym fotelu, działa pionowa grawitacja — dopiero pochyła pozycja na desce realnie odciąża krążki.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Software Engineers & IT",
+      title: "Rug- & nekprotocol voor IT en developers: reset van 8 minuten achter het bureau",
+      eyebrow: "Tech-ergonomie • Boorvrije optie voor huurwoningen",
+      summary:
+        "9+ uur achter meerdere schermen belast nekwervels C5–C7 en drukt de onderrug samen. Acht minuten tussen calls met de meegeleverde Glisson-lus en optionele vrijstaande standaard brengt verlichting zonder in muren te boren.",
+      recommendedAngle: "10° – 18° Bureau-reset",
+      dailyDuration: "8 min tussen werksprints",
+      targetZone: "Nek C5–C7, bovenrug & onderrug",
+      mechanisms: [
+        {
+          title: "Glisson-lus & borstopening",
+          detail:
+            "Combineert zachte nektractie op 8°–12° met hoge grepen op de slede om opgetrokken schouders van het toetsenbord te ontspannen.",
+        },
+        {
+          title: "Boorvrije opstelling voor huurappartementen",
+          detail:
+            `Te combineren met de 4-delige demontabele ladderstandaard (+${IS_CANADA ? "$395 CAD" : "$275"}) met een compact vloeroppervlak.`,
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Nekontlasting met Glisson-lus",
+          angle: "8° – 12°",
+          action: "3 minuten rustig ontspannen in de gevoerde lus voor verlichting van C5–C7.",
+        },
+        {
+          phase: "2. Schouder- en borstopening",
+          angle: "14° – 18°",
+          action: "3 minuten hoge greep met rustige, diepe ademhaling om de bovenrug te strekken.",
+        },
+        {
+          phase: "3. Heupbuigers losmaken",
+          angle: "14° – 16°",
+          action: "2 minuten zacht afwisselend beenglijden voordat u weer plaatsneemt.",
+        },
+      ],
+      safetyNote:
+        "Gespecificeerde factuur meegeleverd; in de VS vaak geschikt voor HSA/FSA-vergoeding (~25%–35%) met een LMN-verklaring van een zorgverlener.",
+      faqs: [
+        {
+          q: "Kan ik het board in een huurappartement gebruiken zonder te boren?",
+          a: "Ja, voeg eenvoudig de vrijstaande 4-delige ladderstandaard (max. 123 cm) toe.",
+        },
+        {
+          q: "Heeft dit meerwaarde naast een ergonomische stoel en zit-stabureau?",
+          a: "Ja: zowel zittend als staand blijft de verticale zwaartekracht actief; 8 minuten schuin liggen haalt die druk daadwerkelijk weg.",
         },
       ],
     },
@@ -689,6 +893,108 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         },
       ],
     },
+    pl: {
+      shortTitle: "Stomatolodzy i chirurdzy",
+      title: "Profilaktyka kręgosłupa dla stomatologów i chirurgów: kompensacja pracy w lupach",
+      eyebrow: "Ergonomia pracy lekarza • Stomatologia, endodoncja, mikrochirurgia",
+      summary:
+        "Stomatolodzy, higienistki i chirurdzy spędzają 7–10 godzin pochyleni pod kątem 30°–45° w lupach zabiegowych z jednostronną rotacją tułowia. Dziesięć minut wieczorem na symetrycznej desce z pętlą Glissona rozluźnia kark i równoważy górną część pleców.",
+      recommendedAngle: "8° – 14° Delikatna szyja",
+      dailyDuration: "8–10 min po pracy w gabinecie",
+      targetZone: "Odcinek szyjny C4–C7, mięśnie czworoboczne i rotatory",
+      mechanisms: [
+        {
+          title: "Symetryczne wyrównanie lewej i prawej strony",
+          detail:
+            "Leżenie osiowe na równej drewnianej płaszczyźnie niweluje jednostronne napięcia po godzinach pracy przy fotelu pacjenta.",
+        },
+        {
+          title: "Łagodne odciążenie szyi przy 8°–12°",
+          detail:
+            "Miękka bawełniana pętla Glissona zapewnia delikatny, kontrolowany naciąg rozluźniający napięte mięśnie karku.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Odciążenie karku po lupach",
+          angle: "8° – 10°",
+          action: "4 minuty spokojnego odpoczynku w pętli Glissona z całkowicie rozluźnionymi barkami.",
+        },
+        {
+          phase: "2. Symetryczne otwarcie klatki",
+          angle: "12° – 14°",
+          action: "3 minuty chwytu za górny wózek z równomiernym rozszerzaniem żeber po obu stronach.",
+        },
+        {
+          phase: "3. Głęboka stabilizacja postawy",
+          angle: "12°",
+          action: "2 minuty delikatnej aktywacji izometrycznej dla wytrzymałości przy zabiegach.",
+        },
+      ],
+      safetyNote:
+        "Kliniki stomatologiczne i zabiegowe wyposażające pokoje socjalne mogą skorzystać z rabatu 5%–15% w sekcji /clinics/.",
+      faqs: [
+        {
+          q: "Czy deskę można zamontować w pokoju socjalnym gabinetu?",
+          a: "Tak — złożona przy ścianie zajmuje zaledwie 6 cm lub może stać bez wiercenia na 4-częściowym stojaku drabinkowym.",
+        },
+        {
+          q: "Czy kąt 8°–12° jest bezpieczny po całym dniu pracy w ciężkich lupach?",
+          a: "Tak, łagodne nachylenie głową do góry przenosi zaledwie ok. 10%–14% masy ciała bez gwałtownego zwisu.",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Tandartsen & chirurgen",
+      title: "Ruggezondheid voor tandartsen en chirurgen: tegenwicht voor werken met loepbril",
+      eyebrow: "Praktijkduurzaamheid • Tandheelkunde, endodontie & microchirurgie",
+      summary:
+        "Tandartsen, mondhygiënisten en chirurgen werken 7–10 uur voorovergebogen op 30°–45° met een loepbril en eenzijdige rotatie. Tien minuten 's avonds op het vlakke houten deck met Glisson-lus ontspant nek en bovenrug.",
+      recommendedAngle: "8° – 14° Nekprecisie",
+      dailyDuration: "8–10 min na spreekuur",
+      targetZone: "Nek C4–C7, monnikskapspier & rotatoren",
+      mechanisms: [
+        {
+          title: "Symmetrische links-rechtsbalans",
+          detail:
+            "Gecentreerd liggen op het rechte houten deck corrigeert spierasymmetrie na uren werken aan één zijde van de behandelstoel.",
+        },
+        {
+          title: "Zachte nektractie bij 8°–12°",
+          detail:
+            "De gevoerde Glisson-lus geeft gecontroleerde, lichte ontlasting om overbelaste schouder- en nekspieren te kalmeren.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Nek ontlasten na loepwerk",
+          angle: "8° – 10°",
+          action: "4 minuten ontspannen in de Glisson-lus met losgelaten schouders.",
+        },
+        {
+          phase: "2. Symmetrische borstopening",
+          angle: "12° – 14°",
+          action: "3 minuten hoge greep met gelijkmatige ribexpansie aan beide zijden.",
+        },
+        {
+          phase: "3. Diepe houdingsstabiliteit",
+          angle: "12°",
+          action: "2 minuten milde isometrische activatie voor uithoudingsvermogen in de praktijk.",
+        },
+      ],
+      safetyNote:
+        "Tandarts- en chirurgiepraktijken die een teamruimte inrichten ontvangen 5%–15% partnerkorting via /clinics/.",
+      faqs: [
+        {
+          q: "Past het board in de pauzeruimte van een tandartspraktijk?",
+          a: "Ja, ingeklapt tegen de muur neemt het slechts 6 cm in of het staat vrij op de 4-delige ladderstandaard.",
+        },
+        {
+          q: "Is 8°–12° veilig bij stijve nekspieren door een zware loepbril?",
+          a: "Ja, de milde helling met het hoofd omhoog geeft slechts ~10%–14% trekkracht zonder omgekeerde druk.",
+        },
+      ],
+    },
     uk: {
       shortTitle: "Стоматологи та хірурги",
       title: "Здоров’я хребта для стоматологів і хірургів: компенсація нахилу в бінокулярах",
@@ -943,6 +1249,108 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         {
           q: "Gibt es Mengenpreise für Feuerwachen oder Dienststellen?",
           a: "Ja, 5%–15% Partner-Nachlass direkt über unseren Bereich /clinics/.",
+        },
+      ],
+    },
+    pl: {
+      shortTitle: "Weterani i służby mundurowe",
+      title: "Regeneracja kręgosłupa dla weteranów, strażaków i policji (do 150 kg / 330 lbs)",
+      eyebrow: "Służby mundurowe i weterani • Wzmocniona szerokość 30 cm",
+      summary:
+        "Lata noszenia kamizelek taktycznych, pasów służbowych, aparatów oddechowych i wstrząsów w pojazdach obciążają odcinek L4–S1 oraz stawy kolanowe i skokowe. Wzmocniona deska 30 cm (do 150 kg) odciąża kręgosłup głową do góry bez bolesnego ucisku kostek.",
+      recommendedAngle: "14° – 24° Wzmocniona",
+      dailyDuration: "10–15 min dziennie",
+      targetZone: "Odcinek lędźwiowy L4–S1, piersiowy i zginacze bioder",
+      mechanisms: [
+        {
+          title: "Zero obciążenia kolan i stawów skokowych",
+          detail:
+            "W przeciwieństwie do ławek inwersyjnych ciągnących za zużyte stawy, tułów spoczywa na desce głową do góry bez blokad na kostki.",
+        },
+        {
+          title: "Wzmocniony pokład 30 cm do dużych obciążeń",
+          detail:
+            "Zaprojektowany dla szerokich barków i wagi do 150 kg (330 lbs) — do użytku domowego oraz w remizach i siłowniach jednostek.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Odciążenie po ciężkim sprzęcie",
+          angle: "14° – 16°",
+          action: "5 minut spokojnego leżenia na plecach z chwytem za górne rączki po służbie.",
+        },
+        {
+          phase: "2. Rozluźnienie bioder po pasie taktycznym",
+          angle: "18° – 22°",
+          action: "5 minut łagodnego ślizgu ugiętymi nogami i delikatnych ruchów miednicy.",
+        },
+        {
+          phase: "3. Wzmocnienie głębokiego gorsetu mięśniowego",
+          angle: "20° – 24°",
+          action: "4 minuty ćwiczeń core bez osiowej kompresji stawów.",
+        },
+      ],
+      safetyNote:
+        "Osoby po operacjach lub stabilizacji kręgosłupa powinny skonsultować się z lekarzem i zaczynać łagodnie od 8°–12°.",
+      faqs: [
+        {
+          q: "Dlaczego strażacy i weterani wybierają szeroką deskę 30 cm zamiast ławki inwersyjnej?",
+          a: "Brak bólu w kostkach i kolanach oraz brak skoku ciśnienia w głowie — szeroka deska 30 cm stabilnie podpiera cały tułów głową do góry.",
+        },
+        {
+          q: "Czy oferujecie rabaty przy zakupie kilku zestawów dla jednostek lub remiz?",
+          a: "Tak, zapewniamy rabaty grupowe 5%–15% w sekcji dla klinik i obiektów (/clinics/).",
+        },
+      ],
+    },
+    nl: {
+      shortTitle: "Veteranen & hulpverleners",
+      title: "Rugherstel voor veteranen, brandweer en politie (tot 150 kg / 330 lbs)",
+      eyebrow: "Hulpverleners & veteranen • Versterkte Breedte 30 cm",
+      summary:
+        "Jarenlang dragen van tactische vesten, koppelriemen, adembescherming en schokken in voertuigen belasten L4–S1, knieën en enkels. Ons Versterkte Brede 30 cm board (tot 150 kg) ontlast rustig met het hoofd omhoog zonder enkelklemmen.",
+      recommendedAngle: "14° – 24° Zware belasting",
+      dailyDuration: "10–15 min per dag",
+      targetZone: "Onderrug L4–S1, bovenrug & heupbuigers",
+      mechanisms: [
+        {
+          title: "Geen trekkracht op knieën of enkels",
+          detail:
+            "In tegenstelling tot inversietafels die aan belaste gewrichten trekken, houdt u de handgrepen vast terwijl uw enkels vrij blijven.",
+        },
+        {
+          title: "Versterkt 30 cm breed deck",
+          detail:
+            "Gebouwd voor brede schouders en tot 150 kg (330 lbs) — ideaal voor thuis of op de kazerne.",
+        },
+      ],
+      routineSteps: [
+        {
+          phase: "1. Ontlasten na uitrusting",
+          angle: "14° – 16°",
+          action: "5 minuten rustige tractie in rugligging met greep aan de bovenste slede na een dienst.",
+        },
+        {
+          phase: "2. Spanning van heupriem loslaten",
+          angle: "18° – 22°",
+          action: "5 minuten met gebogen knieën en lichte bekkenkantelingen zonder piekbelasting.",
+        },
+        {
+          phase: "3. Core-stabiliteit zonder compressie",
+          angle: "20° – 24°",
+          action: "4 minuten gecontroleerde rompoefeningen voor duurzame belastbaarheid.",
+        },
+      ],
+      safetyNote:
+        "Overleg bij eerdere wervelkolomoperaties of implantaten eerst met uw arts en begin rustig op 8°–12°.",
+      faqs: [
+        {
+          q: "Waarom verkiezen brandweerlieden en veteranen 30 cm breedte boven een inversietafel?",
+          a: "Geen pijnlijke enkels of knieën en geen druk op het hoofd — het brede houten deck ondersteunt de volledige romp met het hoofd omhoog.",
+        },
+        {
+          q: "Zijn er staffelkortingen voor kazernes of korpsen?",
+          a: "Ja, 5%–15% partnerkorting bij meervoudige afname via /clinics/.",
         },
       ],
     },

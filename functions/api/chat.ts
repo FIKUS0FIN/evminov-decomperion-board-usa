@@ -13,7 +13,7 @@ interface Env {
   GEMINI_API_KEY?: string;
 }
 
-type ChatLocale = "en" | "es" | "fr" | "de" | "uk" | "ru";
+type ChatLocale = "en" | "es" | "fr" | "de" | "pl" | "nl" | "uk" | "ru";
 
 interface QuickLink {
   label: string;
@@ -28,6 +28,20 @@ function detectLocale(requestedLang: string | undefined, message: string): ChatL
   if (/[А-Яа-я]/.test(txt)) {
     return requestedLang === "ru" ? "ru" : "uk";
   }
+  if (
+    /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|\b(cześć|dzień dobry|kręgosłup|deska|profilaktor|cena|wysyłka|dostawa|polska)\b/i.test(
+      txt
+    )
+  ) {
+    return "pl";
+  }
+  if (
+    /\b(hallo|goedendag|rugklachten|wervelkolom|verzending|bezorging|prijs|nederland|belgië|alstublieft|dank je)\b/i.test(
+      txt
+    )
+  ) {
+    return "nl";
+  }
   if (/[äöüßÄÖÜ]|\b(und|oder|rücken|bandscheibe|gewicht|brett|preis)\b/i.test(txt)) {
     return "de";
   }
@@ -41,6 +55,8 @@ function detectLocale(requestedLang: string | undefined, message: string): ChatL
     requestedLang === "es" ||
     requestedLang === "fr" ||
     requestedLang === "de" ||
+    requestedLang === "pl" ||
+    requestedLang === "nl" ||
     requestedLang === "uk" ||
     requestedLang === "ru"
   ) {
@@ -98,7 +114,7 @@ function buildSystemPrompt(
   - Official Factory Accessories (USD): 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $275 | Mounting Hooks (for Stand or Swedish Wall) $35 | 2-Bag Carry Case Set (3-Piece) $105 | Single Carry Case Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm Wide $175).`;
 
   return `You are the Evminov Spine Systems Concierge for ${origin} (Patented since 1996, US Patent 6,869,387 B2, EU Patent EP 1 038 512 B1).
-CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the same language the user wrote in (detected language code: "${lang}" — English, Spanish, French, German, Ukrainian, or Russian). NEVER mix Cyrillic and Latin letters inside a single word (in Ukrainian write "3-секційний Профілактор Євмінова" / "2-секційна «Зубна щітка»"). Be warm, clear, concise (3–6 short sentences or crisp bullets), and helpful.
+CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the same language the user wrote in (detected language code: "${lang}" — English, Spanish, French, German, Polish, Dutch, Ukrainian, or Russian). NEVER mix Cyrillic and Latin letters inside a single word (in Ukrainian write "3-секційний Профілактор Євмінова" / "2-секційна «Зубна щітка»"; in Polish write "Deska Jewminowa / Profilaktor Jewminowa"; in Dutch write "Evminov-bord / rugdecompressiebord"). Be warm, clear, concise (3–6 short sentences or crisp bullets), and helpful.
 
 STRICT SIZING RULE:
 - Standard 26 cm width fits EVERY adult up to 100 kg (220 lbs) and 193 cm (6'4").
@@ -110,7 +126,7 @@ STRICT COMPLIANCE & VERIFIED FACTS (NEVER invent other prices, NEVER say "BackBr
 - ${pricesBlock}
 - Currency for this site: ${currency}.
 - Included FREE with every board: Cotton-padded Glisson Cervical Loop (for gentle 8°–12° neck relief), wall mounting bracket kit (fits 16" North American drywall wood studs or concrete/brick), illustrated exercise manual, official product passport, 60-Day Home Trial, and 1-Year Manufacturer Warranty.
-- Delivery & Checkout Status: All US & Canada orders ship in compact demountable panels via tracked international couriers in approximately 2 weeks. Direct online card checkout (Stripe) launches in the New Year — right now customers reserve their exact configuration online at ${origin}${getLocalePrefix(lang)}/order/ or message our specialist directly on WhatsApp (+1 747 306-0140) to lock in 2026 pricing, confirm stock, and receive a secure payment invoice + itemized HSA/FSA receipt.
+- Delivery & Global Shipping: US & Canada tracked international delivery (~2 weeks). Europe (all 27 EU countries including Poland, Netherlands, Germany, Belgium, France, plus UK, Switzerland & Norway) ships Direct from our official Ukraine workshop in 5–12 business days at the exact Direct base price ($480/$510 3-Piece, $455/$495 2-Piece USD, $0 extra shipping, 0% EU customs duty on HS 9506.91 under EU–Ukraine FTA). Worldwide long-haul air courier (Australia, New Zealand, UAE, Israel, Asia, LATAM) takes 10–18 business days at Direct base price + flat $65 USD ($90 CAD) freight surcharge. Direct online card checkout (Stripe) launches in the New Year — customers can reserve online at ${origin}${getLocalePrefix(lang)}/order/ or message WhatsApp (+1 747 306-0140) to lock in pricing & get a secure invoice.
 - Biomechanics & Safety: Unlike 90° inversion tables (Teeter), bulky Reverse Hyper machines, sudden Y-Strap / Ring Dinger neck pulls, or temporary inflatable air belts, the Evminov board uses gentle head-up 8°–35° inclines (head stays above heart -> zero upside-down blood rush or eye pressure spike, zero ankle clamping) + active deep paraspinal stabilizer micro-exercises. Traction formula: Net Pull ≈ Weight × sin(θ) − 8% friction (e.g., 180 lbs at 15° ≈ 33 lbs gentle unloading).
 - Clinical Wellness & Comparison Guides (${origin}${localePrefix}/guides/ & ${origin}${localePrefix}/compare/): Cover herniated vs. bulging discs (MRI terms / протрузія / остеохондроз), SI joint pain (ISG-Blockade) vs. sciatica, anterior pelvic tilt / tight psoas, thoracic upper-back knots, Reverse Hyper vs. Evminov, Y-Strap / Ring Dinger & lumbar belts, Wall Pilates & Reformers, plus SpineMED / DRX9000 clinic cost comparisons.
 - HSA / FSA & Canadian Benefits: US buyers often save ~25–35% pre-tax with a doctor's Letter of Medical Necessity (LMN) + our itemized receipt (great before Dec 31 FSA deadlines!). Canadian buyers can claim via Extended Health Benefits / CRA Medical Expense with a doctor's prescription.
@@ -230,6 +246,16 @@ function buildSmartFallback(
       { label: "Winkelrechner öffnen", href: calcUrl },
       { label: "WhatsApp-Beratung", href: waUrl, external: true },
     ],
+    pl: [
+      { label: `Skonfiguruj (${isWide ? "Szeroka 30 cm" : "Standard 26 cm"}) →`, href: orderUrl },
+      { label: "Kalkulator kąta nachylenia", href: calcUrl },
+      { label: "Zapytaj na WhatsApp", href: waUrl, external: true },
+    ],
+    nl: [
+      { label: `Configureer (${isWide ? "Breed 30 cm" : "Standaard 26 cm"}) →`, href: orderUrl },
+      { label: "Open Hoekcalculator", href: calcUrl },
+      { label: "Chat via WhatsApp", href: waUrl, external: true },
+    ],
     es: [
       { label: `Configurar (${isWide ? "Ancha 30 cm" : "Estándar 26 cm"}) →`, href: orderUrl },
       { label: "Calculadora de Ángulo", href: calcUrl },
@@ -254,6 +280,10 @@ function buildSmartFallback(
       tractionNote = ` Для веса ${metrics.weightKg} кг (${metrics.weightLbs} lbs) на мягком угле ${angle}° чистое осевое вытяжение составляет ~${pullKg} кг (~${pullLbs} lbs).`;
     } else if (lang === "de") {
       tractionNote = ` Bei ${metrics.weightKg} kg (${metrics.weightLbs} lbs) erzeugt ein sanfter ${angle}°-Winkel ca. ${pullKg} kg (${pullLbs} lbs) ruhige Axialtraktion.`;
+    } else if (lang === "pl") {
+      tractionNote = ` Dla wagi ${metrics.weightKg} kg (${metrics.weightLbs} lbs) łagodny kąt ${angle}° daje ok. ${pullKg} kg (${pullLbs} lbs) delikatnego odciążenia osiowego bez przeciążenia.`;
+    } else if (lang === "nl") {
+      tractionNote = ` Bij ${metrics.weightKg} kg (${metrics.weightLbs} lbs) zorgt een zachte helling van ${angle}° voor ca. ${pullKg} kg (${pullLbs} lbs) rustige axiale trekkracht.`;
     } else if (lang === "es") {
       tractionNote = ` Para ${metrics.weightKg} kg (${metrics.weightLbs} lbs) a un ángulo suave de ${angle}°, la tracción axial estimada es de ~${pullKg} kg (~${pullLbs} lbs).`;
     } else if (lang === "fr") {
@@ -312,6 +342,28 @@ function buildSmartFallback(
           : `для веса до 100 кг подойдёт **Стандартная ширина 26 см** — 3-секционная 230–245 см (${price3Std}) или компактная 2-секционная «Зубная щётка» (${price2Std}).`
       }${tractionNote} В комплекте бесплатно Петля Глиссона, крепление в стену и гарантия 1 год (доставка ~2 недели). Для безсверлильной установки есть разборная стойка-лесенка (${standPriceText}). Пока онлайн-оплата картой запускается с Нового года, можно забронировать заказ и зафиксировать цену сейчас или написать в WhatsApp!`,
       quickLinks: linksByLang.ru,
+    };
+  }
+
+  if (lang === "pl") {
+    return {
+      reply: `**Rekomendacja (${currency}):** ${
+        isWide
+          ? `powyżej 100 kg (do 150 kg / 330 lbs) lub 193 cm wzrostu polecamy **Wzmocnioną szeroką 30 cm** — 3-częściową 230–245 cm (${price3Wide}) lub kompaktową 2-częściową (${price2Wide}).`
+          : `do 100 kg idealna będzie **Standardowa szerokość 26 cm** — 3-częściowa 230–245 cm (${price3Std}) lub kompaktowa 2-częściowa (${price2Std}).`
+      }${tractionNote} W zestawie gratis pętla Glissona do szyi, uchwyt ścienny i 1 rok gwarancji. Wysyłka do Polski i całej UE bezpośrednio z Ukrainy w 5–12 dni roboczych ($0 dopłaty, 0% cła UE dla kodu HS 9506.91), a na cały świat (AU/ZEA/IL) +${isCanada ? "$90 CAD" : "$65 USD"} kurierem lotniczym. Opcjonalny stojak-drabinka bez wiercenia: ${standPriceText}.`,
+      quickLinks: linksByLang.pl,
+    };
+  }
+
+  if (lang === "nl") {
+    return {
+      reply: `**Aanbeveling (${currency}):** ${
+        isWide
+          ? `boven 100 kg (tot 150 kg / 330 lbs) of 193 cm raden we het **Versterkt Breed 30 cm** model aan — 3-delig 230–245 cm (${price3Wide}) of compact 2-delig (${price2Wide}).`
+          : `tot 100 kg is **Standaard 26 cm** ideaal — 3-delig 230–245 cm (${price3Std}) of compact 2-delig (${price2Std}).`
+      }${tractionNote} Altijd gratis inbegrepen: Glisson-neklus, wandmontageset, 60 dagen thuisproef en 1 jaar garantie. Directe levering naar Nederland, België en de hele EU vanuit Oekraïne in 5–12 werkdagen ($0 extra verzendkosten, 0% EU-invoerrechten HS 9506.91); wereldwijde luchtkoerier +${isCanada ? "$90 CAD" : "$65 USD"}. Vrijstaande ladderstandaard zonder boren: ${standPriceText}.`,
+      quickLinks: linksByLang.nl,
     };
   }
 

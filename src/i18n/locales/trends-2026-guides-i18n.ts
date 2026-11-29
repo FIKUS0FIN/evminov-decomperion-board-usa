@@ -190,6 +190,124 @@ export const TRENDS_2026_GUIDES_TRANSLATIONS: GuideTranslationTable = {
         },
       ],
     },
+    pl: {
+      title: "Ból Stawu Krzyżowo-Biodrowego (SI) vs. Rwa Kulszowa: Autotest i Bezpieczne Odciążenie",
+      category: "Rwa Kulszowa i Mięsień Gruszkowaty",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania Ergonomii Miednicy i Odcinka Lędźwiowego",
+        credentials: "30 lat dokumentacji Metody Evminova (Od 1996)",
+      },
+      excerpt:
+        "Jednostronny ból w okolicy dołka krzyżowego bywa często mylony z rwą kulszową. Dowiedz się, jak odróżnić dysfunkcję stawu krzyżowo-biodrowego (SI) i odciążyć miednicę bez jej skręcania.",
+      sections: [
+        {
+          id: "location-and-pattern",
+          heading: "1. Gdzie boli: dołek krzyżowy (staw SI) vs. ścieżka poniżej kolana",
+          paragraphs: [
+            "Prawdziwa rwa korzeniowa z dysku (L4–L5 lub L5–S1) zazwyczaj promieniuje wyraźną linią po nodze poniżej kolana do łydki lub stopy.",
+            "Podrażnienie stawu krzyżowo-biodrowego (SI) lokalizuje się punktowo nad kostnym dołkiem z boku kości krzyżowej — najbardziej dokucza przy przewracaniu się w łóżku, wstawaniu z krzesła lub wchodzeniu po schodach.",
+          ],
+          bullets: [
+            "Wskazówka stawu SI: punktowa wrażliwość nad dołkiem krzyżowym podczas stania na jednej nodze.",
+            "Wskazówka rwy dyskowej: ciągnięcie lub mrowienie schodzące poniżej kolana aż do łydki lub palców stopy.",
+          ],
+        },
+        {
+          id: "why-ankle-clamps-aggravate-si",
+          heading: "2. Dlaczego klamry na kostkach pod kątem 90° mogą skręcać staw SI",
+          paragraphs: [
+            "Wiszenie głową w dół przenosi asymetryczne napięcie bioder przez stawy skokowe prosto na więzadła stawu SI. W pozycji głową w górę pod kątem 8°–14° na Desce Evminova miednica spoczywa równo na sprężystej sośnie — ze lekko ugiętymi kolanami i bez skręcania stawów.",
+          ],
+        },
+        {
+          id: "symmetrical-si-reset",
+          heading: "3. Łagodny symetryczny protokół 8°–14° przy napięciu stawu SI",
+          paragraphs: [
+            "Ćwicz spokojnie i obustronnie symetrycznie — unikaj głębokich jednostronnych skrętów.",
+          ],
+          bullets: [
+            "Spokojne leżenie ze zgiętymi kolanami (4 min przy 8°–12°): oprzyj obie stopy, aby kość krzyżowa równo przylegała do drewna.",
+            "Obustronny impuls kolan (2 min przy 10°): ściskaj lekko miękką poduszkę między kolanami przez 5 sek. dla symetrii miednicy.",
+            "Zejście bokiem: zawsze opuszczaj deskę powoli przez bok.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy dysfunkcja stawu SI i wypuklina L5–S1 mogą występować razem?",
+          a: "Tak — kompensacyjna postawa przy L5–S1 często przeciąża staw SI. Symetryczne odciążenie 8°–14° ze zgiętymi kolanami odciąża oba obszary.",
+        },
+        {
+          q: "Czy przy podrażnieniu stawu SI należy unikać stromych kątów 25°–35°?",
+          a: "Tak — pozostań przy łagodnych 8°–14° w spokojnej symetrycznej pozycji i skonsultuj stabilność miednicy z fizjoterapeutą.",
+        },
+        {
+          q: "Czy Deska Evminova zastępuje diagnozę lekarską stawu SI?",
+          a: "Nie — jest to sprzęt ogólnokondycyjny i wellness (kod HTS 9506.91.0030) wspierający bezpieczną domową mobilność obok konsultacji ze specjalistą.",
+        },
+      ],
+    },
+    nl: {
+      title: "SI-Gewrichtspijn vs. Ischias: Zelfcheck & Veilig Symmetrisch Ontlasten",
+      category: "Ischias & Piriformis",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Bekken- & Onderrug Ergonomie Onderzoek",
+        credentials: "30 Jaar Evminov-Methode Documentatie (Sinds 1996)",
+      },
+      excerpt:
+        "Eenzijdige pijn bij het kuiltje naast het heiligbeen wordt vaak verward met lumbale ischias. Leer het verschil met SI-gewrichtsdisfunctie herkennen en ontlast het bekken zonder torsie.",
+      sections: [
+        {
+          id: "location-and-pattern",
+          heading: "1. Waar het pijn doet: heiligbeenkuiltje (SI) vs. zenuwbaan onder de knie",
+          paragraphs: [
+            "Echte hernia-ischias (L4–L5 of L5–S1) straalt meestal langs een duidelijke baan voorbij de knie uit naar de kuit, het scheenbeen of de voet.",
+            "SI-gewrichtsirritatie zit puntsgewijs op het botkuiltje naast het heiligbeen en speelt vooral op bij omdraaien in bed, opstaan uit een stoel of traplopen.",
+          ],
+          bullets: [
+            "SI-gewrichtssignaal: plaatselijke gevoeligheid op het heiligbeenkuiltje bij staan op één been.",
+            "Ischias-signaal: uitstralende trek of tinteling tot voorbij de knie naar kuit of tenen.",
+          ],
+        },
+        {
+          id: "why-ankle-clamps-aggravate-si",
+          heading: "2. Waarom 90° enkelklemmen het SI-gewricht kunnen torderen",
+          paragraphs: [
+            "Ondersteboven hangen trekt aan de enkels en brengt asymmetrische heupspanning direct over op de SI-banden. Bij 8°–14° hoofd-omhoog op het Evminov Board rust het bekken gelijkmatig op verend grenen — met licht gebogen knieën zonder gewrichtstorsie.",
+          ],
+        },
+        {
+          id: "symmetrical-si-reset",
+          heading: "3. Mild 8°–14° symmetrieprotocol bij SI-spanning",
+          paragraphs: [
+            "Werk rustig en tweezijdig symmetrisch — vermijd diepe eenzijdige draaiingen.",
+          ],
+          bullets: [
+            "Rustige rugligging met gebogen knieën (4 min bij 8°–12°): zet beide voeten neer zodat het heiligbeen vlak op het hout rust.",
+            "Tweezijdige knie-impuls (2 min bij 10°): druk een zacht kussen 5 sec. licht tussen de knieën voor bekkensymmetrie.",
+            "Zijwaarts afrollen: stap altijd rustig via de zijkant af.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Kunnen SI-gewrichtspijn en een L5–S1-uitpuiling tegelijk voorkomen?",
+          a: "Ja — een compenserende houding bij L5–S1 overbelast vaak het SI-gewricht. Symmetrische 8°–14° ontlasting met gebogen knieën ontziet beide zones.",
+        },
+        {
+          q: "Moet je steile hoeken van 25°–35° vermijden bij SI-irritatie?",
+          a: "Ja — blijf bij milde 8°–14° in een rustige symmetrische houding en laat de bekkenstabiliteit beoordelen door een fysiotherapeut.",
+        },
+        {
+          q: "Vervangt het Evminov Board een medische SI-diagnose?",
+          a: "Nee — het is algemene wellness- en rugconditioneringsapparatuur (HTS 9506.91.0030) voor veilige thuismobiliteit naast professioneel advies.",
+        },
+      ],
+    },
     uk: {
       title: "Біль у Крижово-Клубовому Суглобі (ККС / SI Joint) чи Ішіас: Самоперевірка та Розвантаження",
       category: "Ішіас і грушоподібний м'яз",
@@ -475,6 +593,116 @@ export const TRENDS_2026_GUIDES_TRANSLATIONS: GuideTranslationTable = {
         },
       ],
     },
+    pl: {
+      title: "Wypuklina (Protruzja) vs. Przepuklina (Ekstruzja) Dysku na MRI: Zrozumienie Opisu",
+      category: "Biomechanika Odcinka Lędźwiowego",
+      readTime: "8 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania Wellness Kręgosłupa",
+        credentials: "30 lat dokumentacji Metody Evminova (Od 1996)",
+      },
+      excerpt:
+        "Słowa takie jak „wypuklina”, „protruzja” czy „ekstruzja” w wyniku rezonansu MRI często budzą niepokój. Wyjaśniamy je prostym językiem i pokazujemy bezpieczne kąty odciążenia 8°–16°.",
+      sections: [
+        {
+          id: "mri-terminology-plain-english",
+          heading: "1. Wypuklina dysku (Bulge / Protruzja) vs. Przepuklina (Ekstruzja)",
+          paragraphs: [
+            "Według międzynarodowej nomenklatury radiologicznej szerokopodstawne uwypuklenie (bulge) oznacza równomierne przesunięcie brzegu dysku przy zachowanym zewnętrznym pierścieniu włóknistym — bardzo częste nawet u osób bez objawów.",
+            "Przepuklina (ogniskowa protruzja lub ekstruzja) uwypukla się bardziej miejscowo. Wiele nieostrych przypadków dobrze uspokaja się zachowawczo dzięki rozsądnej redukcji nacisku.",
+          ],
+          bullets: [
+            "Szerokopodstawne uwypuklenie (Bulge): >25% obwodu, zewnętrzny pierścień zachowany.",
+            "Ogniskowa protruzja: miejscowe uwypuklenie (<25%) o szerszej podstawie.",
+            "Ekstruzja / Sekwestracja: przemieszczenie jądra miażdżystego — wymagana zgoda lekarza przed ćwiczeniami.",
+          ],
+        },
+        {
+          id: "osmotic-unloading-biomechanics",
+          heading: "2. Jak spokojne odciążenie 8°–16° wspiera komfort krążków",
+          paragraphs: [
+            "Spokojne leżenie na plecach pod kątem 8°–16° na Desce Evminova (230–245 cm) łagodnie zdejmuje osiową grawitację z L4–S1 przy pełnym podparciu drewnianą płytą i bez obciążania układu krążenia głowy.",
+          ],
+        },
+        {
+          id: "clinical-red-flags",
+          heading: "3. Neurologiczne objawy alarmowe wymagające pilnej konsultacji",
+          paragraphs: [
+            "Natychmiast skontaktuj się z lekarzem w przypadku opadania stopy, drętwienia w okolicy krocza lub zaburzeń pracy pęcherza i jelit.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Czy wypuklina lub mała przepuklina może wyciszyć się bez operacji?",
+          a: "Tak — przeglądy badań pokazują, że większość nieostrych dolegliwości dyskowych stabilizuje się dobrze przy zachowawczej pielęgnacji i kontroli obciążeń.",
+        },
+        {
+          q: "Czy przy protruzji w opisie MRI zaczynać od stromego kąta 30°?",
+          a: "Nie — po zgodzie lekarza zawsze rozpoczynaj łagodnie od 8°–12° przez 6–8 minut ze zgiętymi kolanami.",
+        },
+        {
+          q: "Dlaczego 3-częściowa deska 230–245 cm tak dobrze sprawdza się przy L4–S1?",
+          a: "Pełna długość podtrzymuje nogi, miednicę i tułów w neutralnej osi, a w paczce zajmuje poniżej 120 cm.",
+        },
+      ],
+    },
+    nl: {
+      title: "Uitpuilende Schijf (Bulging Disc) vs. Hernia op de MRI Begrijpen",
+      category: "Lumbale Biomechanica",
+      readTime: "8 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Onderzoek naar Rugwelzijn",
+        credentials: "30 Jaar Evminov-Methode Documentatie (Sinds 1996)",
+      },
+      excerpt:
+        "Termen als 'bulging disc', 'protrusie' of 'extrusie' op een MRI-uitslag roepen vaak vragen op. Hier vindt u een heldere uitleg en veilige 8°–16° ontlastingshoeken.",
+      sections: [
+        {
+          id: "mri-terminology-plain-english",
+          heading: "1. Bulging Disc (Protrusie) vs. Hernia (Extrusie)",
+          paragraphs: [
+            "Volgens de internationale wervelkolomnomenclatuur duidt een brede uitpuiling (bulge) op een gelijkmatig meegeven van de schijf met een intacte buitenste vezelring — iets wat ook vaak voorkomt zonder klachten.",
+            "Een hernia (focale protrusie of extrusie) puilt plaatselijker uit. Veel niet-acute bevindingen komen conservatief goed tot rust met verstandige drukontlasting.",
+          ],
+          bullets: [
+            "Brede uitpuiling (Bulge): >25% van de omtrek, buitenste ring intact.",
+            "Focale protrusie: lokale uitstulping (<25%) met brede basis.",
+            "Extrusie / Sekwester: uittreding van kernweefsel — altijd eerst medische goedkeuring vragen.",
+          ],
+        },
+        {
+          id: "osmotic-unloading-biomechanics",
+          heading: "2. Hoe rustige 8°–16° ontlasting het comfort van de tussenwervelschijf ondersteunt",
+          paragraphs: [
+            "Vlakke rugligging bij 8°–16° op het 230–245 cm Evminov Board haalt zachtjes axiale zwaartekracht van L4–S1 af, met volledige houten ondersteuning en hoofd-omhoog circulatiecomfort.",
+          ],
+        },
+        {
+          id: "clinical-red-flags",
+          heading: "3. Neurologische alarmsignalen voor direct medisch advies",
+          paragraphs: [
+            "Zoek direct medische hulp bij een klapvoet, gevoelloosheid in het rijbroekgebied of problemen met blaas- of darmcontrole.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Kan een uitpuilende schijf of kleine hernia zonder operatie tot rust komen?",
+          a: "Ja — klinische overzichtsstudies tonen aan dat de meeste niet-acute schijfklachten conservatief goed stabiliseren.",
+        },
+        {
+          q: "Moet u bij een MRI-protrusie direct steil op 30° beginnen?",
+          a: "Nee — start na medisch akkoord altijd mild op 8°–12° gedurende 6–8 minuten met gebogen knieën.",
+        },
+        {
+          q: "Waarom is het 3-delige 230–245 cm bord bijzonder geschikt voor L4–S1?",
+          a: "De volledige lengte ondersteunt benen, bekken en bovenlichaam doorlopend neutraal en wordt compact onder 120 cm geleverd.",
+        },
+      ],
+    },
     uk: {
       title: "Протрузія чи Міжхребцева Грижа на МРТ (Екструзія): Розшифровка та Безпечні Кути",
       category: "Біомеханіка Попереку",
@@ -740,6 +968,108 @@ export const TRENDS_2026_GUIDES_TRANSLATIONS: GuideTranslationTable = {
         },
       ],
     },
+    pl: {
+      title: "Przodopochylenie Miednicy i Napięty Mięsień Lędźwiowy (Psoas): Reset w 10 Minut",
+      category: "Ergonomia Biurowa",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania Ergonomii Biurowej i Postawy",
+        credentials: "30 lat dokumentacji Metody Evminova (Od 1996)",
+      },
+      excerpt:
+        "Skrócone zginacze bioder po długim siedzeniu ciągną kręgi lędźwiowe T12–L5 w bolesną hiperlordozę. Zobacz, jak delikatnie rozluźnić mięsień psoas w leżeniu skośnym bez ściskania stawów.",
+      sections: [
+        {
+          id: "psoas-lumbar-anatomy",
+          heading: "1. Połączenie psoas–lędźwie: dlaczego siedzenie pogłębia przodopochylenie",
+          paragraphs: [
+            "Mięsień lędźwiowy większy (psoas major) przyczepia się bezpośrednio do kręgów T12–L5. Po 8–10 godzinach w fotelu przy wstawaniu ciągnie miednicę do przodu i ściska dolny odcinek lędźwiowy.",
+          ],
+          bullets: [
+            "Sztywność przy wstawaniu z krzesła: klasyczny sygnał skróconych zginaczy biodra.",
+            "Dlaczego głębokie wykroki na podłodze bywają nieprzyjemne: często jeszcze mocniej wypychają miednicę w pogłębioną lordozę.",
+          ],
+        },
+        {
+          id: "inclined-psoas-protocol",
+          heading: "2. 10-minutowy reset miednicy i mięśnia psoas pod kątem 10°–18°",
+          paragraphs: [
+            "Na Desce Evminova najpierw znika obciążenie osiowe, dzięki czemu miednica układa się płasko na sośnie.",
+          ],
+          bullets: [
+            "Wypłaszczenie lędźwi na wydechu (3 min przy 10°–14°): delikatnie przybliż dolne plecy do drewna.",
+            "Naprzemienne ślizgi piętami (4 min przy 12°–18°): powoli prostuj jedną piętę, utrzymując drugie kolano ugięte dla kontroli miednicy.",
+            "Łagodna aktywacja pośladków i core (3 min przy 12°–16°): drobne przechyły miednicy bez kompresji.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Dlaczego rozciąganie zginaczy biodra na podłodze często wywołuje ból w dolnych plecach?",
+          a: "Bez stabilizacji tułowia segment L4–S1 zapada się w nadmierne wygięcie. Na skośnej desce lędźwie pozostają odciążone i stabilnie podparte.",
+        },
+        {
+          q: "Jak 2-częściowa składana deska sprawdza się w domowym biurze?",
+          a: "Zajmuje tylko 6 cm przy ścianie lub stoi na bezinwazyjnym stojaku — gotowa na szybkie 10 minut po pracy.",
+        },
+        {
+          q: "Jak często warto wykonywać ten reset?",
+          a: "Codzienne 8–10 minut wieczorem przynosi przy pracy biurowej najbardziej przewidywalne rozluźnienie.",
+        },
+      ],
+    },
+    nl: {
+      title: "Bekkenkanteling (Anterior Pelvic Tilt) & Strakke Psoas: 10-Minuten Reset",
+      category: "Kantoorergonomie",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Kantoorergonomie & Houdingsonderzoek",
+        credentials: "30 Jaar Evminov-Methode Documentatie (Sinds 1996)",
+      },
+      excerpt:
+        "Verkorte heupbuigers door lang zitten trekken rechtstreeks aan de lendenwervels T12–L5 in een holle rug. Zo ontspant u de psoas behoedzaam in schuine rugligging zonder facetdruk.",
+      sections: [
+        {
+          id: "psoas-lumbar-anatomy",
+          heading: "1. De psoas-connectie: waarom zitten een holle rug versterkt",
+          paragraphs: [
+            "De musculus psoas major hecht direct aan op T12–L5. Na 8–10 uur in een bureaustoel trekt hij bij het opstaan het bekken naar voren en drukt de onderste lendenwervels samen.",
+          ],
+          bullets: [
+            "Opstartstijfheid bij het opstaan: kenmerkend teken van verkorte heupbuigers.",
+            "Waarom diepe uitvalspassen vaak knellen: ze drukken het bekken vaak nog verder in een holle rug.",
+          ],
+        },
+        {
+          id: "inclined-psoas-protocol",
+          heading: "2. 10-minuten bekken- & psoas-reset bij 10°–18°",
+          paragraphs: [
+            "Op het Evminov Board valt eerst de axiale belasting weg, zodat het bekken vlak op het grenenhout kan rusten.",
+          ],
+          bullets: [
+            "Onderrug afvlakken op de uitademing (3 min bij 10°–14°): laat de onderrug zachtjes tegen het hout zakken.",
+            "Afwisselend beenglijden (4 min bij 12°–18°): strek één hiel langzaam uit terwijl de andere knie gebogen blijft.",
+            "Milde bil- & core-activatie (3 min bij 12°–16°): kleine bekkenkantelingen zonder druk.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Waarom doet het rekken van de heupbuigers op de vloer vaak pijn in de onderrug?",
+          a: "Zonder rompstabilisatie zakt L4–S1 in een holle boog. Op de schuine plank blijft de onderrug ontlast en ondersteund.",
+        },
+        {
+          q: "Hoe past het 2-delige inklapbord in een thuiskantoor?",
+          a: "Met slechts 6 cm wanddikte of op de boorvrije standaard voor een snelle 10-minuten sessie na werktijd.",
+        },
+        {
+          q: "Hoe vaak doet u deze reset het best?",
+          a: "Dagelijks 8–10 minuten 's avonds geeft bij bureauwerk de meest betrouwbare ontspanning.",
+        },
+      ],
+    },
     uk: {
       title: "Гіперлордоз (Нахил Таза Вперед) і Спазм Попереково-Клубового М'яза (Psoas)",
       category: "Офісна Ергономіка",
@@ -994,6 +1324,108 @@ export const TRENDS_2026_GUIDES_TRANSLATIONS: GuideTranslationTable = {
         {
           q: "Reicht das 2-teilige Klappboard für Schultern und BWS?",
           a: "Ja — es ist unsere beliebteste kompakte Haltungsstation für Zuhause.",
+        },
+      ],
+    },
+    pl: {
+      title: "Sztywność Odcinka Piersiowego (T1–T12) i Napięcia Między Łopatkami",
+      category: "Profilaktyczna Higiena Kręgosłupa",
+      readTime: "7 min czytania",
+      author: {
+        name: "Zespół Redakcyjny Biomechaniki Evminov",
+        role: "Badania Odcinka Piersiowego i Postawy",
+        credentials: "30 lat dokumentacji Metody Evminova (Od 1996)",
+      },
+      excerpt:
+        "Uporczywe „węzły” między łopatkami wynikają zwykle z zaokrąglonych barków i spiętych mięśni piersiowych. Dlaczego osiowe wydłużenie na drewnie działa lepiej niż twarde koła.",
+      sections: [
+        {
+          id: "rhomboid-knot-myth",
+          heading: "1. Dlaczego punkty bolesne między łopatkami są zwykle nadmiernie rozciągnięte",
+          paragraphs: [
+            "Skrócone mięśnie klatki piersiowej od pracy przy ekranie ciągną odcinek T1–T12 do przodu, przez co mięśnie równoległoboczne są stale naciągnięte. Twarde rolowanie daje tylko krótką ulgę bez rzeczywistego wydłużenia kręgosłupa.",
+          ],
+          bullets: [
+            "Przyczyna: zaokrąglone plecy od siedzenia blokują klatkę piersiową.",
+            "Trwałe rozwiązanie: osiowe wydłużenie + sięgnięcie ramion nad głowę + Pętla Glissona dla C7–T1.",
+          ],
+        },
+        {
+          id: "thoracic-pine-opening-routine",
+          heading: "2. Otwarcie odcinka piersiowego 10°–18° i rutyna Glissona na sośnie karpackiej",
+          paragraphs: [
+            "Z wyprostowanymi rękami na górnym wózku łopatki opadają płasko na drewno bez punktowego ucisku na wyrostki kolczyste.",
+          ],
+          bullets: [
+            "Wyciągnięcie nad głową (4 min przy 10°–16°): oddychaj głęboko w boczne żebra.",
+            "Spokojny ruch „aniołków” (3 min przy 10°–14°): prowadź łokcie szeroko wzdłuż deski, otwierając klatkę.",
+            "Połącz z bezpłatną Pętlą Glissona (3 min przy 8°–12°): odciąża przejście C7–T1.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Dlaczego sztywność między łopatkami szybko wraca po wałku lub kole do pleców?",
+          a: "Krótkie chrupnięcie działa tylko miejscowo; codzienne osiowe wydłużenie i łagodne wzmocnienie grzbietu trwale zmieniają postawę.",
+        },
+        {
+          q: "Czy można w 10 minut odciążyć zarówno górną, jak i dolną część pleców?",
+          a: "Tak — dzięki pełnemu podparciu drewnem i bezpłatnej Pętli Glissona jedna sesja obejmuje odcinek lędźwiowy, piersiowy i szyjny.",
+        },
+        {
+          q: "Czy składana deska 2-częściowa wystarcza do pracy nad barkami i odcinkiem piersiowym?",
+          a: "Tak — to nasza najpopularniejsza kompaktowa stacja do codziennej higieny postawy w domu.",
+        },
+      ],
+    },
+    nl: {
+      title: "Thoracale Stijfheid & Spanning Tussen de Schouderbladen (T1–T12) Oplossen",
+      category: "Preventieve Wervelkolomhygiëne",
+      readTime: "7 min leestijd",
+      author: {
+        name: "Evminov Redactie voor Biomechanica",
+        role: "Bovenrug- & Houdingsonderzoek",
+        credentials: "30 Jaar Evminov-Methode Documentatie (Sinds 1996)",
+      },
+      excerpt:
+        "Hardnekkige 'knopen' tussen de schouderbladen ontstaan meestal door naar voren hangende schouders en strakke borstspieren. Waarom axiale verlenging op hout beter helpt dan harde rugwielen.",
+      sections: [
+        {
+          id: "rhomboid-knot-myth",
+          heading: "1. Waarom spierknopen tussen de schouderbladen meestal overrekt zijn",
+          paragraphs: [
+            "Verkorte borstspieren door beeldschermwerk trekken T1–T12 naar voren, waardoor de rhomboideus-spieren voortdurend op spanning staan. Hard rollen geeft slechts tijdelijke verlichting zonder echte wervelverlenging.",
+          ],
+          bullets: [
+            "Oorzaak: ronde rug door zittend werk blokkeert de borstkas.",
+            "Duurzame aanpak: axiale verlenging + armen boven het hoofd strekken + Glisson-lus voor C7–T1.",
+          ],
+        },
+        {
+          id: "thoracic-pine-opening-routine",
+          heading: "2. 10°–18° Bovenrug-opening & Glisson-routine op Karpaten-grenen",
+          paragraphs: [
+            "Met gestrekte armen aan de bovenste wagen zakken de schouderbladen vlak op het hout zonder harde drukpunten op de werveluitsteeksels.",
+          ],
+          bullets: [
+            "Strekken boven het hoofd (4 min bij 10°–16°): adem diep in de flanken.",
+            "Rustige 'sneeuwengel'-beweging (3 min bij 10°–14°): leid de ellebogen wijd langs de plank om de borst te openen.",
+            "Combineer gratis Glisson-lus (3 min bij 8°–12°): ontlast de overgang C7–T1.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          q: "Waarom keert de bovenrugstijfheid snel terug na een foam roller of rugwiel?",
+          a: "Kort kraken werkt alleen lokaal; dagelijkse axiale verlenging plus milde rugversterking veranderen blijvend de houding.",
+        },
+        {
+          q: "Kunnen boven- en onderrug in één sessie van 10 minuten worden ontlast?",
+          a: "Ja — dankzij de volledige houten ondersteuning en gratis Glisson-lus dekt één routine onderrug, bovenrug en nek.",
+        },
+        {
+          q: "Is het 2-delige inklapbord voldoende voor schouders en bovenrug?",
+          a: "Ja — dat is ons populairste compacte houdingsstation voor dagelijks gebruik thuis.",
         },
       ],
     },

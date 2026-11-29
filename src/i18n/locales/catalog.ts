@@ -12,6 +12,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Світла Натуральна Сосна",
     ru: "Светлая Натуральная Сосна",
     de: "Helle Naturkiefer",
+    pl: "Jasna Naturalna Sosna",
+    nl: "Licht Natuurlijk Grenen",
   },
   "Dark Walnut Pine": {
     en: "Dark Walnut Pine",
@@ -20,6 +22,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Темний Горіх (Сосна)",
     ru: "Тёмный Орех (Сосна)",
     de: "Dunkler Walnuss-Ton (Kiefer)",
+    pl: "Ciemny Orzech (Sosna)",
+    nl: "Donker Walnoot (Grenen)",
   },
   "Gym Stealth Black": {
     en: "Gym Stealth Black",
@@ -28,6 +32,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Спортивний Матовий Чорний",
     ru: "Спортивный Матовый Чёрный",
     de: "Sport-Mattschwarz",
+    pl: "Sportowy Matowy Czarny",
+    nl: "Sport Matzwart",
   },
   "Natural Warm Amber Alder": {
     en: "Natural Warm Amber Alder",
@@ -36,6 +42,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Тепла Бурштинова Вільха",
     ru: "Тёплая Янтарная Ольха",
     de: "Warmer Bernstein (Erle)",
+    pl: "Ciepły Bursztyn (Olcha)",
+    nl: "Warm Amber (Elzenhout)",
   },
   "Royal Cognac Alder": {
     en: "Royal Cognac Alder",
@@ -44,6 +52,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Королівський Коньяк (Вільха)",
     ru: "Королевский Коньяк (Ольха)",
     de: "Royal Cognac (Erle)",
+    pl: "Królewski Koniak (Olcha)",
+    nl: "Royal Cognac (Elzenhout)",
   },
   "Natural Beech": {
     en: "Natural Beech",
@@ -52,6 +62,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "Натуральний Бук",
     ru: "Натуральный Бук",
     de: "Naturbuche",
+    pl: "Naturalny Buk",
+    nl: "Natuurlijk Beuken",
   },
   "Matching Pine Tone": {
     en: "Matching Pine Tone",
@@ -60,6 +72,8 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     uk: "У Тон Сосни",
     ru: "В Тон Сосны",
     de: "Passender Kiefernton",
+    pl: "Dopasowany Odcień Sosny",
+    nl: "Bijpassende Grenentint",
   },
 };
 
@@ -308,6 +322,86 @@ const PRODUCT_PATCHES: Record<
         },
       ],
     },
+    pl: {
+      badge: "Klasyczny Oryginał • 1-częściowa lita",
+      subtitle:
+        "Klasyczna, jednoczęściowa, nieskładana deska z rezonującej sosny karpackiej zapewniająca równomierną sprężystość do codziennego odciążania kręgosłupa w domu lub studiu.",
+      keyFeature:
+        "Monolityczny wielowarstwowy rdzeń z sosny karpackiej z przesuwnym wózkiem ze stopu lotniczego, darmową pętlą szyjną Glissona i uchwytem pod słupki 16\".",
+      heightLimitLabel: "Do 193 cm (6'4\")",
+      boardWeightLabel: "10,5–11,3 kg (23–25 lbs)",
+      material: "Wielowarstwowa rezonująca sosna karpacka (Jasna lub Ciemna)",
+      construction: "Jednoczęściowa lita monolityczna deska",
+      mobility: "Montaż ścienny (składa się płasko na 6 cm / 2,4\")",
+      inclineRange: "Od 8° do 90° (plus łagodna trakcja odwrotna -25°)",
+      foldedDepth: "Smukły profil 6 cm (2,4\") przy ścianie",
+      includes: [
+        "Opatentowana pętla Glissona do łagodnego odciążenia szyi (W zestawie gratis)",
+        "Regulowany wózek ze stopu lotniczego z trzpieniem szybkiej blokady",
+        "Wytrzymały wspornik ścienny pod słupki 16\" oraz kotwy 180+ kg",
+        "Cyfrowy 30-dniowy program wideo dla kręgosłupa i ilustrowana instrukcja",
+        "60-dniowy test domowy i 1 rok gwarancji na konstrukcję ramy",
+      ],
+      galleryLabels: [
+        "Pełna lita deska sosnowa",
+        "Sesja odciążenia pod kątem",
+        "Przegląd elementów zestawu",
+        "Detal wózka i kotwy ściennej",
+        "Wspornik ścienny pod słupki 16\"",
+        "Wykończenie Jasna Naturalna Sosna",
+        "Wykończenie Ciemny Orzech",
+      ],
+      faqs: [
+        {
+          q: "Ile miejsca na ścianie wymaga standardowa lita deska?",
+          a: "Deska ma ok. 2,40 m długości i 26,5 cm szerokości. Po złożeniu pionowo przy ścianie odstaje zaledwie na 6 cm (2,4 cala) i łatwo mieści się za drzwiami.",
+        },
+        {
+          q: "Czy deskę można zamontować na standardowych ścianach gipsowo-kartonowych?",
+          a: "Tak. Zestaw zawiera wspornik zaprojektowany pod drewniane słupki 16\" oraz kołki do betonu i cegły. W wynajmowanych mieszkaniach można też użyć wolnostojącego stojaka bez wiercenia.",
+        },
+      ],
+    },
+    nl: {
+      badge: "Klassiek Origineel • 1-delig massief",
+      subtitle:
+        "Klassieke, eendelige, niet-opvouwbare plank van resonerend Karpatengrenen met gelijkmatige elastische vering voor dagelijkse wervelkolomontlasting thuis of in de studio.",
+      keyFeature:
+        "Monolithische meerlaagse kern van Karpatengrenen met verstelbare lichtmetalen slede, gratis Glisson-neklus en 16\" houten staander muurbevestiging.",
+      heightLimitLabel: "Tot 193 cm (6'4\")",
+      boardWeightLabel: "10,5–11,3 kg (23–25 lbs)",
+      material: "Meerlaags resonerend Karpatengrenen (Licht of Donker)",
+      construction: "Eendelige massieve monolithische plank",
+      mobility: "Vaste wandmontage (klapt plat in tot 6 cm / 2,4\")",
+      inclineRange: "8° tot 90° (plus milde omgekeerde tractie -25°)",
+      foldedDepth: "Slank profiel van 6 cm (2,4\") tegen de muur",
+      includes: [
+        "Gepatenteerde Glisson-lus voor zachte nektractie (Gratis meegeleverd)",
+        "Verstelbare slede van vliegtuiglegering met snelvergrendelingspen",
+        "Zware wandbeugel voor 16\" houten staanders & 180+ kg ankers",
+        "Digitaal 30-dagen rugvideoprogramma & geïllustreerde handleiding",
+        "60 dagen thuisproef & 1 jaar constructiegarantie",
+      ],
+      galleryLabels: [
+        "Volledig massief grenen board",
+        "Schuine decompressiesessie",
+        "Overzicht van board-onderdelen",
+        "Detail van slede & wandanker",
+        "16\" staander wandbeugel",
+        "Afwerking Licht Natuurlijk Grenen",
+        "Afwerking Donker Walnoot",
+      ],
+      faqs: [
+        {
+          q: "Hoeveel wandruimte heeft het Standaard Massieve Board nodig?",
+          a: "Het board is ca. 2,40 m lang en 26,5 cm breed. Verticaal ingeklapt tegen de muur steekt het slechts 6 cm (2,4 inch) uit en past het eenvoudig achter een deur.",
+        },
+        {
+          q: "Kan het Standaard Board worden gemonteerd op standaard gipsplaatwanden?",
+          a: "Ja. Elke levering bevat een beugel voor 16-inch houten staanders plus ankers voor beton of baksteen. Huurders kunnen het combineren met de boorvrije vrijstaande standaard.",
+        },
+      ],
+    },
   },
   "2-piece-folding-board": {
     es: {
@@ -492,6 +586,84 @@ const PRODUCT_PATCHES: Record<
         {
           q: "Welche Breiten- und Farbvarianten gibt es beim 2-teiligen Board?",
           a: "Das Modell ist ausschließlich 2-teilig zerlegbar erhältlich – in Standardbreite 26 cm (bis 100 kg) oder verstärkt 30 cm (über 100 kg), jeweils in Hell oder Dunkel.",
+        },
+      ],
+    },
+    pl: {
+      badge: "Kompaktowa 2-częściowa • 26 cm Standard / 30 cm Wzmocniona",
+      subtitle:
+        "Kompaktowy model 2-częściowy („Szczoteczka do kręgosłupa”, wyłącznie w 2 rozkładanych sekcjach) do codziennej profilaktyki w domu. Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Olcha lub Ciemny Orzech.",
+      keyFeature:
+        "Wyłącznie 2 rozkładane sekcje: Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg), Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy (5–12 dni roboczych w Europie za $0 dopłaty, ~2 tyg. USA/Kanada, 10–18 dni świat +$65 USD / +$90 CAD), 1 rok gwarancji.",
+      heightLimitLabel: "Kompaktowa 2-częściowa (do 193 cm / Szeroka 206 cm)",
+      boardWeightLabel: "Szerokość: 26 cm Standard / 30 cm Wzmocniona",
+      material: "Drewno rezonujące Jasna Olcha lub Ciemny Orzech (Sosna) ze stalowym łącznikiem",
+      construction: "2-częściowy panel rozkładany (26 cm lub 30 cm)",
+      mobility: "Kompaktowe przechowywanie • Wysyłka z Ukrainy (5–12 dni rob. w Europie / ~2 tyg. USA i Kanada)",
+      inclineRange: "Od 8° do 90°",
+      foldedDepth: "2 kompaktowe połowy (pasuje do pojedynczego pokrowca)",
+      includes: [
+        IS_CANADA
+          ? "Szerokość do wyboru: Standard 26 cm ($620 Bezpośrednio / $770 Express CAD) lub Wzmocniona 30 cm ($705 / $830 CAD, >100 kg)"
+          : "Szerokość do wyboru: Standard 26 cm ($455 Bezpośrednio z Ukrainy / $565 Express USD) lub Wzmocniona 30 cm ($495 / $595 USD, >100 kg / do 150 kg)",
+        "Wykończenie do wyboru: Jasna (Ciepły Bursztyn Olcha) lub Ciemna (Ciemny Orzech Sosna)",
+        "Pętla Glissona gratis, zestaw montażowy, instrukcja i oficjalny paszport produktu",
+        "Kompatybilna z pojedynczym pokrowcem, 4-częściowym stojakiem (maks. 123 cm) i hakami",
+        "Wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD) • 60 dni testu i 1 rok gwarancji",
+      ],
+      galleryLabels: [
+        "2-częściowa składana deska Evminova",
+        "Wykończenia Jasne i Ciemne",
+        "Wykończenie Ciemny Orzech",
+        "Miękkie wielopozycyjne uchwyty",
+        "Opcjonalne haki na stojak / drabinkę",
+        "Darmowa pętla szyjna Glissona",
+      ],
+      faqs: [
+        {
+          q: "Jakie szerokości, kolory i opcje wysyłki ma model 2-częściowy?",
+          a: IS_CANADA
+            ? "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($620 / $770 CAD) lub Wzmocnionej Szerokiej 30 cm ($705 / $830 CAD, >100 kg / do 150 kg), w kolorze Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. Kanada/USA, 10–18 dni świat (+$90 CAD)."
+            : "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($455 z Ukrainy / $565 Express USD) lub Wzmocnionej Szerokiej 30 cm ($495 / $595 USD, >100 kg / do 150 kg), w kolorze Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD).",
+        },
+      ],
+    },
+    nl: {
+      badge: "Compact 2-delig • 26 cm Standaard / 30 cm Versterkt",
+      subtitle:
+        "Compact 2-delig Evminov-model (uitsluitend in 2 demontabele delen) voor dagelijkse thuisverzorging van de rug. Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Elzenhout of Donker Walnootgrenen.",
+      keyFeature:
+        "Uitsluitend 2 demontabele secties: Standaard 26 cm of Versterkt Breed 30 cm (>100 kg), Licht Elzenhout of Donker Walnootgrenen. Directe verzending vanuit Oekraïne (5–12 werkdagen in Europa voor $0 extra, ~2 wkn VS/Canada, 10–18 dagen wereldwijd +$65 USD / +$90 CAD), 1 jaar garantie.",
+      heightLimitLabel: "Compact 2-delig (Tot 193 cm / Breed 206 cm)",
+      boardWeightLabel: "Breedte: 26 cm Standaard / 30 cm Versterkt",
+      material: "Resonerend hout Licht Elzenhout of Donker Walnootgrenen met stalen koppeling",
+      construction: "2-delig demontabel paneel (26 cm of 30 cm)",
+      mobility: "Compact opbergen • Directe verzending uit Oekraïne (5–12 werkdagen EU / ~2 wkn VS & CA)",
+      inclineRange: "8° tot 90°",
+      foldedDepth: "2 compacte helften (past in enkele draagtas)",
+      includes: [
+        IS_CANADA
+          ? "Breedtekeuze: Standaard 26 cm ($620 Direct / $770 Express CAD) of Versterkt Breed 30 cm ($705 / $830 CAD, >100 kg)"
+          : "Breedtekeuze: Standaard 26 cm ($455 Direct uit Oekraïne / $565 Express USD) of Versterkt Breed 30 cm ($495 / $595 USD, >100 kg / tot 150 kg)",
+        "Afwerkingskeuze: Licht (Warm Amber Elzenhout) of Donker (Donker Walnootgrenen)",
+        "Gratis Glisson-lus, wandbevestiging, handleiding & officieel productpaspoort",
+        "Geschikt voor enkele draagtas, 4-delige ladderstandaard (max. 123 cm) & montagehaken",
+        "Verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD) • 60 dagen proef & 1 jaar garantie",
+      ],
+      galleryLabels: [
+        "2-delig opvouwbaar Evminov Board",
+        "Lichte & donkere houtafwerkingen",
+        "Afwerking Donker Walnootgrenen",
+        "Gevoerde meervoudige handgrepen",
+        "Optionele haken voor standaard / wandrek",
+        "Gratis Glisson-neklus",
+      ],
+      faqs: [
+        {
+          q: "Welke breedtes, houtkleuren en levertijden heeft het 2-delige model?",
+          a: IS_CANADA
+            ? "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($620 / $770 CAD) of Versterkt Breed 30 cm ($705 / $830 CAD, >100 kg / tot 150 kg), in Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn Canada/VS, 10–18 dagen wereldwijd (+$90 CAD)."
+            : "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($455 uit Oekraïne / $565 Express USD) of Versterkt Breed 30 cm ($495 / $595 USD, >100 kg / tot 150 kg), in Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD).",
         },
       ],
     },
@@ -682,6 +854,84 @@ const PRODUCT_PATCHES: Record<
         },
       ],
     },
+    pl: {
+      badge: "Flagowy model 3-częściowy (230–245 cm) • 26 / 30 cm",
+      subtitle:
+        "Pełnowymiarowa deska Evminova (230–245 cm) wykonana wyłącznie w 3 rozkładanych sekcjach (<120 cm w paczce). Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Olcha lub Ciemny Orzech.",
+      keyFeature:
+        "3-częściowy panel (230–245 cm): Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg / 150 kg), Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
+      heightLimitLabel: "Panel 230–245 cm (do 193 cm / Szeroka 206 cm)",
+      boardWeightLabel: "Szerokość: 26 cm Standard / 30 cm Wzmocniona",
+      material: "Drewno rezonujące Jasna Olcha lub Ciemny Orzech (Sosna) z podwójnymi łącznikami",
+      construction: "3-częściowy panel rozkładany (230–245 cm • 26 lub 30 cm)",
+      mobility: "Wysyłka z Ukrainy: 5–12 dni rob. Europa ($0) • ~2 tyg. USA/Kanada • 10–18 dni świat",
+      inclineRange: "Od 8° do 90°",
+      foldedDepth: "3 rozkładane sekcje (<120 cm w transporcie międzynarodowym)",
+      includes: [
+        IS_CANADA
+          ? "Szerokość do wyboru: Standard 26 cm ($635 Bezpośrednio / $777 Express CAD) lub Wzmocniona 30 cm ($735 / $835 CAD, >100 kg)"
+          : "Szerokość do wyboru: Standard 26 cm ($480 Bezpośrednio z Ukrainy / $595 Express USD) lub Wzmocniona 30 cm ($510 / $630 USD, >100 kg / do 150 kg)",
+        "Wykończenie do wyboru: Jasna (Ciepły Bursztyn Olcha) lub Ciemna (Ciemny Orzech Sosna)",
+        "Pętla Glissona gratis, zestaw montażowy, instrukcja i oficjalny paszport produktu",
+        "Kompatybilna z 4-częściowym stojakiem (maks. 123 cm), hakami, zestawem 2 toreb i panelami ściennymi",
+        "5–12 dni roboczych w Europie ($0 dopłaty) • ~2 tyg. USA/Kanada • 10–18 dni świat (+$65 USD / +$90 CAD) • 60 dni testu i 1 rok gwarancji",
+      ],
+      galleryLabels: [
+        "3-częściowa deska Evminova (230–245 cm)",
+        "Wykończenia Jasne i Ciemne",
+        "Opcjonalny zestaw 2 toreb transportowych",
+        "Opcjonalne haki na stojak / drabinkę",
+        "Precyzyjne sworznie łączące",
+        "Darmowa pętla szyjna Glissona",
+      ],
+      faqs: [
+        {
+          q: "Dlaczego pełnowymiarowa deska wysyłana jest w 3 częściach i ile trwa dostawa?",
+          a: IS_CANADA
+            ? "Międzynarodowi kurierzy ograniczają długość paczek do 120 cm. 3-częściowa konstrukcja zachowuje pełne 230–245 cm długości roboczej i dociera z Ukrainy w ~2 tygodnie do Kanady/USA, 5–12 dni roboczych w Europie ($0 dopłaty) oraz 10–18 dni na świecie (+$90 CAD)."
+            : "Międzynarodowi kurierzy ograniczają długość paczek do 120 cm. 3-częściowa konstrukcja zachowuje pełne 230–245 cm długości roboczej i dociera z Ukrainy w 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tygodnie do USA/Kanady oraz 10–18 dni na świecie (+$65 USD).",
+        },
+      ],
+    },
+    nl: {
+      badge: "VS & Canada Vlaggenschip • 3-delig (230–245 cm) • 26 / 30 cm",
+      subtitle:
+        "Volledige 230–245 cm Evminov-plank uitsluitend uitgevoerd in 3 demontabele secties (<120 cm pakketlengte). Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Elzenhout of Donker Walnootgrenen.",
+      keyFeature:
+        "3-delig demontabel paneel (230–245 cm): Standaard 26 cm of Versterkt Breed 30 cm (>100 kg / 150 kg), Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
+      heightLimitLabel: "Paneel 230–245 cm (Tot 193 cm / Breed 206 cm)",
+      boardWeightLabel: "Breedte: 26 cm Standaard / 30 cm Versterkt",
+      material: "Resonerend hout Licht Elzenhout of Donker Walnootgrenen met dubbele stalen koppelingen",
+      construction: "3-delig demontabel paneel (230–245 cm • 26 of 30 cm)",
+      mobility: "Verzending uit Oekraïne: 5–12 werkdagen Europa ($0) • ~2 wkn VS/Canada • 10–18 dagen wereldwijd",
+      inclineRange: "8° tot 90°",
+      foldedDepth: "3 demontabele delen (<120 cm voor internationaal pakketvervoer)",
+      includes: [
+        IS_CANADA
+          ? "Breedtekeuze: Standaard 26 cm ($635 Direct / $777 Express CAD) of Versterkt Breed 30 cm ($735 / $835 CAD, >100 kg)"
+          : "Breedtekeuze: Standaard 26 cm ($480 Direct uit Oekraïne / $595 Express USD) of Versterkt Breed 30 cm ($510 / $630 USD, >100 kg / tot 150 kg)",
+        "Afwerkingskeuze: Licht (Warm Amber Elzenhout) of Donker (Donker Walnootgrenen)",
+        "Gratis Glisson-lus, wandbevestiging, handleiding & officieel productpaspoort",
+        "Geschikt voor 4-delige ladderstandaard (max. 123 cm), montagehaken, 2-delige tassenset & wandpanelen",
+        "5–12 werkdagen in Europa ($0 extra) • ~2 wkn VS/Canada • 10–18 dagen wereldwijd (+$65 USD / +$90 CAD) • 60 dagen proef & 1 jaar garantie",
+      ],
+      galleryLabels: [
+        "3-delig Evminov Board (230–245 cm)",
+        "Lichte & donkere houtafwerkingen",
+        "Optionele 2-delige draagtassenset",
+        "Optionele haken voor standaard / wandrek",
+        "Nauwkeurige koppelpennen",
+        "Gratis Glisson-neklus",
+      ],
+      faqs: [
+        {
+          q: "Waarom wordt de volledige lengte in 3 delen geleverd en wat is de levertijd?",
+          a: IS_CANADA
+            ? "Internationale pakketvervoerders hanteren een maximumlengte van 120 cm. Het 3-delige ontwerp levert de volledige 230–245 cm trainingslengte en arriveert vanuit Oekraïne in ~2 weken in Canada/VS, 5–12 werkdagen in Europa ($0 extra) en 10–18 dagen wereldwijd (+$90 CAD)."
+            : "Internationale pakketvervoerders hanteren een maximumlengte van 120 cm. Het 3-delige ontwerp levert de volledige 230–245 cm trainingslengte en arriveert vanuit Oekraïne in 5–12 werkdagen in Europa ($0 extra), ~2 weken in de VS/Canada en 10–18 dagen wereldwijd (+$65 USD).",
+        },
+      ],
+    },
   },
   "wide-heavy-duty-board": {
     es: {
@@ -851,6 +1101,74 @@ const PRODUCT_PATCHES: Record<
         {
           q: "Wann sollte ich das Breite Heavy-Duty Modell statt des Standard-Boards wählen?",
           a: "Wählen Sie das Breite Modell, wenn Sie über 95 kg wiegen (bis 150 kg / 330 lbs), größer als 193 cm sind (bis 206 cm / 6'9\"), breite sportliche Schultern haben oder schwer mit der Langhantel trainieren.",
+        },
+      ],
+    },
+    pl: {
+      badge: "Wzmocniona • Dla sportowców i szerszej budowy (do 150 kg / 330 lbs)",
+      subtitle:
+        "O 30% szersza wielowarstwowa płyta (30 cm) i wzmocniony wózek z podwójnym trzpieniem o nośności do 150 kg (330 lbs) i 206 cm wzrostu — stworzona dla sportowców siłowych, szerokich barków i wysokich osób.",
+      keyFeature:
+        "Maksymalny komfort barków i sztywność osiowa dla trójboistów, crossfitterów oraz osób powyżej 100 kg lub 193 cm wzrostu.",
+      heightLimitLabel: "Do 206 cm (6'9\")",
+      boardWeightLabel: "13,6 kg (30 lbs)",
+      material: "Wzmocniony wielowarstwowy rdzeń z wysokowytrzymałej sosny karpackiej",
+      construction: "Poszerzony wzmocniony panel Heavy-Duty (30 cm)",
+      mobility: "Wzmocniony montaż na słupkach 16\" lub wolnostojącym stojaku",
+      inclineRange: "Od 8° do 90°",
+      foldedDepth: "Wzmocniony profil przyścienny 7 cm (2,8\")",
+      includes: [
+        "Wzmocniona pętla Glissona z szeroką ergonomiczną podkładką (W zestawie gratis)",
+        "Poszerzony wózek ze stopu lekkiego z podwójnymi trzpieniami blokującymi",
+        "Zestaw montażowy Heavy-Duty na słupki 16\" oraz kołki do muru",
+        "Poradnik regeneracji kręgosłupa po martwym ciągu i przysiadach",
+        "60-dniowy test domowy i 1 rok gwarancji na konstrukcję ramy",
+      ],
+      galleryLabels: [
+        "Szeroka wzmocniona deska Heavy-Duty",
+        "Specyfikacja szerokiego pokładu 30 cm",
+        "Podwójny trzpień zabezpieczający",
+        "Usłojenie wzmocnionego rdzenia",
+        "Wzmocniony zestaw montażowy",
+      ],
+      faqs: [
+        {
+          q: "Kiedy wybrać Wzmocnioną Szeroką wersję 30 cm zamiast Standardowej 26 cm?",
+          a: "Wybierz wersję Szeroką 30 cm, jeśli ważysz powyżej 100 kg (do 150 kg / 330 lbs), masz powyżej 193 cm wzrostu (do 206 cm / 6'9\"), szerokie barki lub trenujesz siłowo ze sztangą.",
+        },
+      ],
+    },
+    nl: {
+      badge: "Heavy-Duty • Sporters & Brede Bouw (Tot 150 kg / 330 lbs)",
+      subtitle:
+        "30% breder meerlaags deck (30 cm) en versterkte slede met dubbele borgpen tot 150 kg (330 lbs) en 206 cm — gebouwd voor krachtsporters, brede schouders en lange gebruikers.",
+      keyFeature:
+        "Maximaal schoudercomfort en axiale stijfheid voor powerlifters, CrossFit-atleten en gebruikers boven 100 kg of 193 cm.",
+      heightLimitLabel: "Tot 206 cm (6'9\")",
+      boardWeightLabel: "13,6 kg (30 lbs)",
+      material: "Versterkte hoogwaardige meerlaagse kern van Karpatengrenen",
+      construction: "Extra breed Heavy-Duty paneel (30 cm)",
+      mobility: "Versterkte 16\" staandermontage of vrijstaande standaard",
+      inclineRange: "8° tot 90°",
+      foldedDepth: "Versterkt wandprofiel van 7 cm (2,8\")",
+      includes: [
+        "Versterkte Glisson-lus met brede ergonomische vulling (Gratis meegeleverd)",
+        "Extra brede slede van vliegtuiglegering met dubbele borgpennen",
+        "Zware 16\" staander-montageset & muurankers voor metselwerk",
+        "Atletengids voor rugherstel na deadlifts en squats",
+        "60 dagen thuisproef & 1 jaar constructiegarantie",
+      ],
+      galleryLabels: [
+        "Breed Heavy-Duty Board",
+        "Specificatie van breed 30 cm deck",
+        "Dubbele veiligheidsborgpen",
+        "Houtnerf van versterkte kern",
+        "Zware montageset",
+      ],
+      faqs: [
+        {
+          q: "Wanneer kies ik de Versterkte Brede 30 cm uitvoering boven Standaard 26 cm?",
+          a: "Kies de Brede 30 cm uitvoering als u meer dan 100 kg weegt (tot 150 kg / 330 lbs), langer bent dan 193 cm (tot 206 cm / 6'9\"), brede schouders heeft of zwaar met gewichten traint.",
         },
       ],
     },
@@ -1026,6 +1344,74 @@ const PRODUCT_PATCHES: Record<
         },
       ],
     },
+    pl: {
+      badge: "Edycja limitowana • Olcha o ok. 15% lżejsza",
+      subtitle:
+        "Ręcznie wykonana z sezonowanej olchy ukraińskiej — około 15% lżejsza od sosny dla lekkiej zmiany kąta, z jedwabistym usłojeniem w kolorze ciepłego bursztynu.",
+      keyFeature:
+        "Delikatniejsza sprężystość i niska waga 8,6–9,5 kg (19–21 lbs) — chętnie wybierana przez seniorów, do łagodnych sesji szyjnych i stylowych wnętrz.",
+      heightLimitLabel: "Do 193 cm (6'4\")",
+      boardWeightLabel: "8,6–9,5 kg (~15% lżejsza od sosny)",
+      material: "Wyselekcjonowana sezonowana olcha ukraińska (Ciepły Bursztyn / Koniak)",
+      construction: "Rzemieślnicza lita deska z sezonowanej olchy",
+      mobility: "Lekka regulacja kąta bez wysiłku",
+      inclineRange: "Od 8° do 90° (plus łagodna trakcja odwrotna -25°)",
+      foldedDepth: "Smukły profil przyścienny 6 cm (2,4\")",
+      includes: [
+        "Opatentowana pętla Glissona z ciepłym wykończeniem (W zestawie gratis)",
+        "Polerowany wózek ze stopu lekkiego o niezwykle płynnym przesuwie",
+        "Zestaw montażowy na słupki 16\" z ozdobnymi zaślepkami",
+        "Cyfrowy 30-dniowy program wideo i instrukcja startowa",
+        "60-dniowy test domowy i 1 rok gwarancji rzemieślniczej",
+      ],
+      galleryLabels: [
+        "Jedwabiste usłojenie olchy",
+        "Ciepłe wykończenie koniakowe",
+        "Rzemieślniczy profil",
+        "Lekka i płynna regulacja",
+        "Kunszt obróbki drewna",
+      ],
+      faqs: [
+        {
+          q: "Czym drewno olchowe różni się od sosny karpackiej?",
+          a: "Olcha jest o około 15% lżejsza (8,6–9,5 kg wobec 10,5–11,3 kg), ma jednolity ciepły bursztynowy rysunek i nieco łagodniejsze ugięcie — idealna dla osób do 100 kg (220 lbs) często zmieniających ustawienie deski.",
+        },
+      ],
+    },
+    nl: {
+      badge: "Gelimiteerde editie • ~15% lichter elzenhout",
+      subtitle:
+        "Handgemaakt van gedroogd Oekraïens elzenhout — circa 15% lichter dan grenen voor moeiteloos verstellen, met een zijdezachte warm-amberkleurige nerf.",
+      keyFeature:
+        "Zachtere vering en lichtgewicht bediening van 8,6–9,5 kg (19–21 lbs) — geliefd bij senioren, voor milde nekroutines en stijlvolle interieurs.",
+      heightLimitLabel: "Tot 193 cm (6'4\")",
+      boardWeightLabel: "8,6–9,5 kg (~15% lichter dan grenen)",
+      material: "Geselecteerd gedroogd Oekraïens elzenhout (Warm Amber / Cognac)",
+      construction: "Handgemaakte massieve elzenhouten plank",
+      mobility: "Moeiteloze, lichte hoekverstelling",
+      inclineRange: "8° tot 90° (plus milde omgekeerde tractie -25°)",
+      foldedDepth: "Slank wandprofiel van 6 cm (2,4\")",
+      includes: [
+        "Gepatenteerde Glisson-lus met warme amberafwerking (Gratis meegeleverd)",
+        "Gepolijste lichtmetalen slede met uiterst soepele loop",
+        "16\" staander-montageset met decoratieve afdekkapjes",
+        "Digitaal 30-dagen videoprogramma & snelstartchecklist",
+        "60 dagen thuisproef & 1 jaar ambachtelijke garantie",
+      ],
+      galleryLabels: [
+        "Zijdezachte elzenhoutnerf",
+        "Warme cognacafwerking",
+        "Ambachtelijk profiel",
+        "Lichte, soepele hantering",
+        "Houtbewerking op topniveau",
+      ],
+      faqs: [
+        {
+          q: "Waarin verschilt elzenhout van Karpatengrenen?",
+          a: "Elzenhout is ongeveer 15% lichter (8,6–9,5 kg versus 10,5–11,3 kg), heeft een fijne gelijkmatige warm-amberkleurige nerf en geeft iets zachtere vering — ideaal tot 100 kg (220 lbs) bij frequent verplaatsen.",
+        },
+      ],
+    },
   },
   "free-standing-stand": {
     es: {
@@ -1173,6 +1559,64 @@ const PRODUCT_PATCHES: Record<
         },
       ],
     },
+    pl: {
+      badge: "Dla najemców i mieszkań • Zero wiercenia w ścianie",
+      subtitle:
+        "Solidny wolnostojący 4-częściowy stojak drabinkowy (maks. wysokość 123 cm) z drewna bukowego i stali malowanej proszkowo umożliwiający regulację kąta 8°–90° bez wiercenia w ścianach.",
+      keyFeature:
+        "Montaż i demontaż w 3 minuty bez narzędzi, gumowe stopki chroniące podłogę, nośność do 159 kg (350 lbs) — pasuje do każdej deski Evminova (26 cm i 30 cm).",
+      heightLimitLabel: "Kompatybilny ze wszystkimi deskami Evminova",
+      boardWeightLabel: "10,9 kg (24 lbs)",
+      material: "Sezonowane drewno bukowe i stalowa rama malowana proszkowo",
+      construction: "Wolnostojący rozkładany stojak drabinkowy",
+      mobility: "Składanie i rozkładanie bez narzędzi w 3 minuty",
+      inclineRange: "Pełny zakres szczebli od 8° do 90°",
+      foldedDepth: "Zajmuje mniej niż 0,33 m² (3,5 sq ft) powierzchni podłogi",
+      includes: [
+        "Beznarzędziowe trzpienie blokujące i okucia zabezpieczające",
+        "Nierysujące gumowane nakładki ochronne na podłogę",
+        "Ilustrowana instrukcja montażu i wideo QR krok po kroku",
+      ],
+      galleryLabels: [
+        "Wolnostojące ustawienie w mieszkaniu",
+        "Kompatybilny z każdą deską Evminova",
+      ],
+      faqs: [
+        {
+          q: "Czy wolnostojący stojak rysuje parkiet lub drewnianą podłogę?",
+          a: "Nie. Wyposażony jest w szerokie, niebrudzące gumowe nakładki ochronne, które zabezpieczają parkiet, panele, płytki i wykładzinę przy zachowaniu pełnej stabilności.",
+        },
+      ],
+    },
+    nl: {
+      badge: "Voor huurders & appartementen • Zonder boren",
+      subtitle:
+        "Stevige vrijstaande 4-delige ladderstandaard (max. hoogte 123 cm) van beukenhout en gepoedercoat staal voor volledige hoekverstelling van 8°–90° zonder één gat in de muur te boren.",
+      keyFeature:
+        "Zonder gereedschap op te bouwen in 3 minuten, krasvrije rubberen voetjes, belastbaar tot 159 kg (350 lbs) — geschikt voor elk Standaard 26 cm en Versterkt 30 cm Evminov Board.",
+      heightLimitLabel: "Geschikt voor alle Evminov Boards",
+      boardWeightLabel: "10,9 kg (24 lbs)",
+      material: "Ovengedroogd beukenhout & gepoedercoat stalen frame",
+      construction: "Vrijstaande demontabele ladderstandaard",
+      mobility: "Op- en afbouw zonder gereedschap in 3 minuten",
+      inclineRange: "Volledig sportenbereik van 8° tot 90°",
+      foldedDepth: "Minder dan 0,33 m² (3,5 sq ft) vloeroppervlak",
+      includes: [
+        "Gereedschapsloze borgpennen & veiligheidsbeslag",
+        "Krasvrije rubberen vloerbeschermers",
+        "Geïllustreerde montagehandleiding & QR-video's stap voor stap",
+      ],
+      galleryLabels: [
+        "Vrijstaande opstelling in appartement",
+        "Geschikt voor alle Evminov Boards",
+      ],
+      faqs: [
+        {
+          q: "Maakt de vrijstaande ladderstandaard krassen op parket- of houten vloeren?",
+          a: "Nee. De standaard heeft brede, niet-afgevende rubberen beschermdoppen die parket, laminaat, tegels en tapijt beschermen en tegelijk volledige stabiliteit bieden.",
+        },
+      ],
+    },
   },
 };
 
@@ -1189,6 +1633,10 @@ export function formatWeightLimit(weightLbs: number, lang: Locale): string {
       return `До ${kg} кг (${weightLbs} lbs)`;
     case "de":
       return `Bis ${kg} kg (${weightLbs} lbs)`;
+    case "pl":
+      return `Do ${kg} kg (${weightLbs} lbs)`;
+    case "nl":
+      return `Tot ${kg} kg (${weightLbs} lbs)`;
     case "en":
     default:
       return `Up to ${weightLbs} lbs`;
@@ -1610,6 +2058,106 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
       },
     ],
   },
+  pl: {
+    eyebrow: "Ręcznie wykonane z sosny karpackiej i wyselekcjonowanej olchy ukraińskiej",
+    mostPopular: "Najpopularniejsza",
+    klarnaAprSuffix: "(szac. 0% RRSO)",
+    matrixEyebrow: "Porównanie specyfikacji obok siebie",
+    matrixTitle:
+      "Jak wybrać swoją deskę Evminova: kluczowe różnice w jednym miejscu",
+    matrixCalcCta: "Nie masz pewności? Użyj 30-sekundowego kalkulatora rozmiaru",
+    tableHeaders: {
+      model: "Model",
+      construction: "Konstrukcja",
+      maxWeightHeight: "Maks. waga / wzrost",
+      boardWeight: "Waga deski",
+      bestFor: "Najlepsza dla",
+      directExpress: "Bezpośrednio / Express CA",
+    },
+    boxTitle: "Pełna zawartość pudełka i detale osprzętu",
+    boxSubtitle:
+      "Każda deska Evminova dociera gotowa do montażu z pętlą szyjną Glissona, wózkiem ze stopu lekkiego i zestawem pod słupki 16\".",
+    boxItems: [
+      {
+        src: BOX_ITEM_SRCS[0],
+        alt: "Miękka bawełniana pętla szyjna Glissona dołączona gratis do deski Evminova",
+        tag: "W zestawie gratis",
+        title: "Pętla szyjna Glissona",
+        desc: "Miękka uprząż do łagodnego odciążenia szyi pod kątem 8°–12° i redukcji napięcia od ekranów.",
+      },
+      {
+        src: BOX_ITEM_SRCS[1],
+        alt: "Przesuwny wózek ze stopu lotniczego z trzpieniem zabezpieczającym",
+        tag: "Precyzyjny osprzęt",
+        title: "Wózek płynnego przesuwu ze stopu",
+        desc: "Płynnie porusza się po drewnianej prowadnicy i blokuje w 5 sekund dla wzrostu od 122 do 206 cm (4'0\"–6'9\").",
+      },
+      {
+        src: BOX_ITEM_SRCS[2],
+        alt: "Miękkie nakładki na stopy i uchwyty do ćwiczeń na wózku Evminova",
+        tag: "Miękki komfort",
+        title: "Miękkie nakładki na stopy i dłonie",
+        desc: "Amortyzujące tuleje zapewniające wygodę podczas ćwiczeń core i łagodnej trakcji odwrotnej.",
+      },
+      {
+        src: BOX_ITEM_SRCS[3],
+        alt: "Wzmocnione przeszycia i regulowane paski pętli szyjnej Evminova",
+        tag: "Uniwersalne dopasowanie",
+        title: "Regulowane paski i zestaw kotwiczący",
+        desc: "Wytrzymały wspornik ścienny pod słupki 16\", pleciona linka stalowa i ilustrowana instrukcja w komplecie.",
+      },
+    ],
+  },
+  nl: {
+    eyebrow: "Handgemaakt van Karpatengrenen & geselecteerd Oekraïens elzenhout",
+    mostPopular: "Meest gekozen",
+    klarnaAprSuffix: "(geschat 0% JKP)",
+    matrixEyebrow: "Specificaties naast elkaar vergeleken",
+    matrixTitle:
+      "Zo kiest u uw Evminov Board: de belangrijkste verschillen in één oogopslag",
+    matrixCalcCta: "Twijfelt u? Gebruik de maatcalculator van 30 seconden",
+    tableHeaders: {
+      model: "Model",
+      construction: "Constructie",
+      maxWeightHeight: "Max. gewicht / lengte",
+      boardWeight: "Boardgewicht",
+      bestFor: "Ideaal voor",
+      directExpress: "Direct / CA Express",
+    },
+    boxTitle: "Volledige doosinhoud & hardware-details",
+    boxSubtitle:
+      "Elk Evminov Board wordt montageklaar geleverd met Glisson-neklus, lichtmetalen slede en 16\" houten staander-bevestigingsset.",
+    boxItems: [
+      {
+        src: BOX_ITEM_SRCS[0],
+        alt: "Zacht gevoerde katoenen Glisson-lus voor nektractie gratis meegeleverd bij Evminov Board",
+        tag: "Gratis meegeleverd",
+        title: "Glisson-neklus",
+        desc: "Zacht gevoerde neksteun voor milde 8°–12° nekwervelontlasting en verlichting van schermspanning.",
+      },
+      {
+        src: BOX_ITEM_SRCS[1],
+        alt: "Soepel glijdende slede van vliegtuiglegering met veiligheidsborgpen",
+        tag: "Precisiehardware",
+        title: "Soepel glijdende lichtmetalen slede",
+        desc: "Glijdt moeiteloos over de houten rail en vergrendelt in 5 seconden voor lengtes van 122 tot 206 cm (4'0\"–6'9\").",
+      },
+      {
+        src: BOX_ITEM_SRCS[2],
+        alt: "Zacht gevoerde voet- en handgreephoezen op de Evminov-slede",
+        tag: "Gevoerd comfort",
+        title: "Zachte voet- & handgreephoezen",
+        desc: "Dempende steunhoezen voor comfortabele core-training en milde omgekeerde tractieoefeningen.",
+      },
+      {
+        src: BOX_ITEM_SRCS[3],
+        alt: "Versterkte stiksels en verstelbare banden van de Evminov-neklus",
+        tag: "Universele pasvorm",
+        title: "Verstelbare banden & ankerset",
+        desc: "Zware 16\" houten staander-muurbeugel, gevlochten ankerkabel en geïllustreerde montagehandleiding inbegrepen.",
+      },
+    ],
+  },
 };
 
 export interface ProductDetailCopy {
@@ -1704,6 +2252,32 @@ export const PRODUCT_DETAIL_COPY: Record<Locale, ProductDetailCopy> = {
     faqsHeading: "Fragen & Antworten zum Modell",
     relatedHeading: "Weitere Evminov Modelle vergleichen",
     fromPrefix: "Ab",
+  },
+  pl: {
+    hsaAppliedBtn: "HSA/FSA -30% zastosowano",
+    hsaApplyBtn: "Zastosuj ~30% HSA/FSA",
+    klarnaAprSuffix: "(szac. 0% RRSO)",
+    shipsEverywhere: "Wysyłka do 50 stanów USA, Kanady i całej UE",
+    skuLabel: "Kod SKU",
+    constructionLabel: "Konstrukcja",
+    boardWeightLabel: "Waga deski",
+    mountingLabel: "Montaż",
+    faqsHeading: "Pytania i odpowiedzi dotyczące modelu",
+    relatedHeading: "Porównaj inne modele Evminova",
+    fromPrefix: "Od",
+  },
+  nl: {
+    hsaAppliedBtn: "HSA/FSA -30% toegepast",
+    hsaApplyBtn: "~30% HSA/FSA toepassen",
+    klarnaAprSuffix: "(geschat 0% JKP)",
+    shipsEverywhere: "Verzending naar alle 50 VS-staten, Canada & EU",
+    skuLabel: "Artikelnummer (SKU)",
+    constructionLabel: "Constructie",
+    boardWeightLabel: "Boardgewicht",
+    mountingLabel: "Montage",
+    faqsHeading: "Vragen & antwoorden over dit model",
+    relatedHeading: "Vergelijk andere Evminov-modellen",
+    fromPrefix: "Vanaf",
   },
 };
 
@@ -2073,6 +2647,120 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
         "Kompaktes 2-teiliges Evminov Board (26 cm Standard oder 30 cm Verstärkt, Hell/Dunkel) inkl. Glisson-Schlaufe — 1 Jahr Garantie.",
     },
   },
+  pl: {
+    goals: {
+      hernia: "Komfort krążków L4–S1",
+      sciatica: "Ulga rwy kulszowej i nóg",
+      posture: "Praca biurowa i szyja",
+      athlete: "Regeneracja sportowców",
+      pediatric: "Postawa dzieci i rodziny",
+    },
+    safeWindowLabel: "Bezpieczny zakres",
+    lbsUnit: "lbs",
+    kgUnit: "kg",
+    cmUnit: "cm",
+    minUnit: "min",
+    pullUnit: "lb",
+    svgTitle: "Geometria nachylenia na żywo",
+    svgHeadUpright: "Głowa w górze (zero napływu krwi)",
+    svgSmoothPull: "Łagodny ciąg",
+    emailPlaceholder: "twoj@email.pl",
+    shareBtn: "Udostępnij / skopiuj mój plan kąta",
+    shareCopiedBtn: "Link skopiowany — wyślij fizjoterapeucie lub rodzinie!",
+    shareTitle: "Mój plan kąta i deski Evminova",
+    inclineRecs: {
+      hernia: {
+        label: "Komfort krążków lędźwiowych i odciążenie L4–S1",
+        description:
+          "Łagodna trakcja pod niskim kątem płynnie zmniejszająca osiowy ucisk na krążki bez wywoływania obronnego napięcia mięśni.",
+      },
+      sciatica: {
+        label: "Nerw kulszowy i mobilność dolnego odcinka pleców",
+        description:
+          "Stopniowe wydłużanie odcinka lędźwiowego połączone ze spokojnym oddechem i delikatnymi ćwiczeniami miednicy.",
+      },
+      athlete: {
+        label: "Sportowa regeneracja kręgosłupa po treningu",
+        description:
+          "Odciąża zmęczenie osiowe kręgosłupa po ciężkim martwym ciągu, przysiadach, bieganiu czy sportach walki.",
+      },
+      pediatric: {
+        label: "Postawa młodzieży i symetria (od 6 lat)",
+        description:
+          "Ultradelikatne, symetryczne ćwiczenia pod nadzorem dorosłych przeciw garbieniu od plecaka i ekranów.",
+      },
+      posture: {
+        label: "Postawa przy biurku i ulga dla szyi",
+        description:
+          "Równoważy wielogodzinne siedzenie, otwiera zaokrąglone barki i wspiera trakcję szyjną pętlą Glissona.",
+      },
+    },
+    boardReasons: {
+      "wide-heavy-duty-board":
+        "Wzmocniona szerokość 30 cm dla wagi >100 kg (do 150 kg / 330 lbs), Jasna Olcha lub Ciemny Orzech — wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
+      "3-piece-travel-board":
+        "Pełnowymiarowa deska 230–245 cm w 3 częściach (26 cm Standard lub 30 cm Wzmocniona, Jasna Olcha / Ciemny Orzech) — 5–12 dni roboczych w Europie ($0), ~2 tyg. USA/Kanada, 10–18 dni świat.",
+      "standard-pine-board":
+        "Kompaktowa 2-częściowa deska Evminova (26 cm Standard lub 30 cm Wzmocniona, Jasna Olcha / Ciemny Orzech) z pętlą Glissona — 5–12 dni rob. w Europie ($0), ~2 tyg. USA/Kanada, 1 rok gwarancji.",
+    },
+  },
+  nl: {
+    goals: {
+      hernia: "L4–S1 tussenwervelschijf-comfort",
+      sciatica: "Ischias- & beenverlichting",
+      posture: "Bureau & schermnek",
+      athlete: "Herstel voor sporters",
+      pediatric: "Jeugd- & gezinshouding",
+    },
+    safeWindowLabel: "Veilig bereik",
+    lbsUnit: "lbs",
+    kgUnit: "kg",
+    cmUnit: "cm",
+    minUnit: "min",
+    pullUnit: "lb",
+    svgTitle: "Live hellingsgeometrie",
+    svgHeadUpright: "Hoofd omhoog (geen druk naar het hoofd)",
+    svgSmoothPull: "Zachte trekkracht",
+    emailPlaceholder: "uw@email.nl",
+    shareBtn: "Deel / kopieer mijn hoekplan",
+    shareCopiedBtn: "Link gekopieerd — deel met uw fysiotherapeut of familie!",
+    shareTitle: "Mijn Evminov-hoek- & boardplan",
+    inclineRecs: {
+      hernia: {
+        label: "Lumbaal schijfcomfort & L4–S1 ontlasting",
+        description:
+          "Milde tractie onder een lage hoek om de axiale druk soepel te verlichten zonder beschermende spierspanning uit te lokken.",
+      },
+      sciatica: {
+        label: "Ischiaszenuw & mobiliteit van de onderrug",
+        description:
+          "Geleidelijke verlenging van de onderrug gecombineerd met rustige ademhaling en lichte bekkenmobilisatie.",
+      },
+      athlete: {
+        label: "Sportief rugherstel na de training",
+        description:
+          "Ontlast axiale vermoeidheid van de wervelkolom na zware deadlifts, squats, hardlopen of vechtsport.",
+      },
+      pediatric: {
+        label: "Jeugdhouding & symmetrie (vanaf 6 jaar)",
+        description:
+          "Zeer zachte symmetrische routines onder toezicht van volwassenen tegen schooltas- en schermhouding.",
+      },
+      posture: {
+        label: "Bureauhouding & nekverlichting",
+        description:
+          "Compenseert urenlang zitten, opent ronde schouders en ondersteunt zachte nektractie met de Glisson-lus.",
+      },
+    },
+    boardReasons: {
+      "wide-heavy-duty-board":
+        "Versterkt Breed 30 cm deck voor >100 kg (tot 150 kg / 330 lbs), Licht Elzenhout of Donker Walnootgrenen — directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
+      "3-piece-travel-board":
+        "Volledig 230–245 cm Evminov Board in 3 demontabele delen (26 cm Standaard of 30 cm Versterkt, Licht Elzenhout / Donker Walnoot) — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 10–18 dagen wereldwijd.",
+      "standard-pine-board":
+        "Compact 2-delig Evminov Board (26 cm Standaard of 30 cm Versterkt, Licht Elzenhout / Donker Walnoot) incl. Glisson-lus — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 1 jaar garantie.",
+    },
+  },
 };
 
 export function buildCalculatorShareText(
@@ -2094,6 +2782,10 @@ export function buildCalculatorShareText(
       return `Мой план наклона Evminov: угол ${angle}° (мягкая тяга ${pullKg} кг / ${pullLbs} lb, ~${unloadingPct}% разгрузки) — рекомендуемая доска: ${boardName}.`;
     case "de":
       return `Mein Evminov Winkelplan: ${angle}° Neigung (${pullKg} kg / ${pullLbs} lb sanfter axialer Zug, ~${unloadingPct} % Entlastung) – empfohlenes Board: ${boardName}.`;
+    case "pl":
+      return `Mój plan kąta Evminova: nachylenie ${angle}° (${pullKg} kg / ${pullLbs} lb łagodnego ciągu osiowego, ~${unloadingPct}% odciążenia) — rekomendowana deska: ${boardName}.`;
+    case "nl":
+      return `Mijn Evminov-hoekplan: ${angle}° helling (${pullKg} kg / ${pullLbs} lb soepele axiale trekkracht, ~${unloadingPct}% ontlasting) — aanbevolen board: ${boardName}.`;
     case "en":
     default:
       return `My Evminov spine angle plan: ${angle}° incline (${pullLbs} lb smooth axial pull, ~${unloadingPct}% unloading) — recommended board: ${boardName}.`;
@@ -2117,6 +2809,10 @@ export function buildCalculatorSvgAria(
       return `Доска Евминова под углом ${angle} градусов создаёт ${pullKg} кг (${pullLbs} фунтов) плавной осевой тяги`;
     case "de":
       return `Evminov Board im Winkel von ${angle} Grad mit ${pullKg} kg (${pullLbs} lb) sanfter axialer Zugkraft`;
+    case "pl":
+      return `Deska Evminova nachylona pod kątem ${angle} stopni generująca ${pullKg} kg (${pullLbs} lb) łagodnej siły ciągu osiowego`;
+    case "nl":
+      return `Evminov Board onder een hoek van ${angle} graden met ${pullKg} kg (${pullLbs} lb) soepele axiale trekkracht`;
     case "en":
     default:
       return `Evminov board tilted at ${angle} degrees producing ${pullLbs} pounds of smooth axial traction`;
@@ -2212,6 +2908,30 @@ export const ACCESSORIES_SECTION_COPY: Record<Locale, AccessoriesSectionCopy> = 
     wizardHeading: "Официальные аксессуары (опционально)",
     wizardHint:
       "Отметьте нужные аксессуары: стойка-лесенка (4 части, макс. 123 см), крючки, чехлы или защитная панель на стену из 2 частей.",
+  },
+  pl: {
+    eyebrow: "Oficjalne akcesoria (6 pozycji)",
+    title: "Stojaki drabinkowe, haki montażowe, pokrowce i panele ochronne na ścianę",
+    subtitle:
+      "Uzupełnij swoją 3-częściową (230–245 cm) lub 2-częściową deskę Evminova o oryginalne akcesoria fabryczne — zaprojektowane dla szerokości Standard 26 cm i Wzmocnionej Szerokiej 30 cm.",
+    shippingBanner:
+      "Wysyłka bezpośrednio z Ukrainy trwa 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tygodnie w USA i Kanadzie oraz 10–18 dni na świecie (+$65 USD / +$90 CAD) • 1 rok gwarancji.",
+    addToOrder: "Dodaj do zamówienia",
+    wizardHeading: "Oficjalne akcesoria i dodatki (opcjonalnie)",
+    wizardHint:
+      "Wybierz akcesoria do wysyłki z deską (4-częściowy stojak drabinkowy maks. 123 cm, haki montażowe, pokrowce lub 2-częściowe panele ochronne na ścianę).",
+  },
+  nl: {
+    eyebrow: "Officiële accessoires (6 artikelen)",
+    title: "Ladderstandaards, montagehaken, draagtassen & wandbeschermingspanelen",
+    subtitle:
+      "Maak uw 3-delige (230–245 cm) of 2-delige Evminov Board compleet met originele fabrieksaccessoires — geschikt voor zowel Standaard 26 cm als Versterkt Breed 30 cm.",
+    shippingBanner:
+      "Directe verzending uit Oekraïne duurt 5–12 werkdagen in Europa ($0 extra), ~2 weken in de VS & Canada en 10–18 dagen wereldwijd (+$65 USD / +$90 CAD) • 1 jaar garantie.",
+    addToOrder: "Toevoegen aan bestelling",
+    wizardHeading: "Officiële accessoires & uitbreidingen (optioneel)",
+    wizardHint:
+      "Kies accessoires om mee te sturen met uw board (4-delige ladderstandaard max. 123 cm, montagehaken, draagtassen of 2-delige wandbeschermingspanelen).",
   },
 };
 
@@ -2521,5 +3241,95 @@ export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = {
     calcPrefillPrefix: "Rechner-Profil:",
     calcGoalWord: "Ziel",
     calcAngleWord: "Startwinkel",
+  },
+  pl: {
+    pageSubtitle:
+      "Zero ryzyka z góry. Zarezerwuj deskę bezpośrednio u naszego zespołu — potwierdzimy dostępność, dokładną wysyłkę (5–12 dni roboczych w Europie z Ukrainy za $0 dopłaty, ~2 tyg. USA/Kanada, 10–18 dni świat +$65 USD / +$90 CAD) i prześlemy bezpieczny link do płatności lub dokumentację HSA/FSA.",
+    shippingDirect: "Bezpośrednia wysyłka z Ukrainy (5–12 dni roboczych w Europie $0 / ~2 tyg. USA i Kanada / 10–18 dni świat)",
+    shippingDirectDesc:
+      "Najlepsza cena — wysyłka bezpośrednio z naszego warsztatu na Ukrainie ($0 dopłaty w Europie, +$65 USD / +$90 CAD pozostałe kierunki światowe).",
+    shippingExpress: "Express USA / Kanada (priorytet kurierski)",
+    shippingExpressDesc:
+      "Przyspieszona, ubezpieczona dostawa kurierska do 50 stanów USA i prowincji Kanady.",
+    addFreeStand: `Dodaj 4-częściowy wolnostojący stojak drabinkowy (+${IS_CANADA ? "$395 CAD" : "$275"})`,
+    addFreeStandDesc:
+      "Bez wiercenia w ścianie — idealny do mieszkań i lokali na wynajem.",
+    hsaCheckbox:
+      "Dołącz szczegółowy rachunek za sprzęt wellness i przewodnik LMN do refundacji HSA/FSA",
+    stripeNotice:
+      `Bezpośrednie płatności kartą online przez Stripe startują na początku przyszłego roku. Wysłanie formularza natychmiast rezerwuje wybraną deskę bez opłat wstępnych — operator prześle potwierdzenie i instrukcje płatności z ${SITE_CONFIG.ordersEmail} (lub przez WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Wysłaliśmy podsumowanie potwierdzenia na Twój e-mail i powiadomiliśmy nasz zespół logistyczny. Weryfikację wysyłki oraz link do płatności otrzymasz w ciągu 1 dnia roboczego.",
+    orderRef: "Numer referencyjny",
+    estimatedHsaLabel: "Szac. netto po ~30% HSA/FSA",
+    micError: "Brak zgody na mikrofon lub mikrofon jest niedostępny w tej przeglądarce.",
+    validationNameEmail: "Podaj swoje imię i nazwisko oraz adres e-mail.",
+    submitErrorFallback: "Nie udało się wysłać rezerwacji.",
+    submitErrorCatch: "Nie udało się wysłać zgłoszenia zamówienia.",
+    needFasterHelp: "Potrzebujesz szybszej pomocy? Napisz do nas na",
+    orEmail: "lub wyślij e-mail na",
+    directShort: "Bezpośrednia",
+    caExpressShort: "Express",
+    usStatesOptgroup: "Stany Zjednoczone (wszystkie 50 stanów)",
+    intlOptgroup: "Dostawa międzynarodowa",
+    intlCanada: "Kanada (CAD / USD)",
+    intlEu: "Unia Europejska (5–12 dni rob., $0 dopłaty)",
+    intlUk: "Wielka Brytania",
+    intlUkraine: "Ukraina",
+    intlOther: "Inny kraj (40+ krajów, 10–18 dni)",
+    phonePlaceholder: "+1 (747) 000-0000",
+    finishLabel: "Wykończenie",
+    standItemLabel: "4-częściowy stojak drabinkowy",
+    klarnaInstallments: "Szac. 4× raty co 2 tygodnie:",
+    trialWarrantyLine: "60-dniowy test domowy i 1 rok gwarancji na ramę",
+    trackingLine: "Ubezpieczone śledzenie przesyłki kurierskiej",
+    calcPrefillPrefix: "Profil z kalkulatora:",
+    calcGoalWord: "cel",
+    calcAngleWord: "kąt startowy",
+  },
+  nl: {
+    pageSubtitle:
+      "Geen risico vooraf. Reserveer uw board rechtstreeks bij ons team — wij bevestigen de voorraad, de exacte verzending (5–12 werkdagen in Europa uit Oekraïne voor $0 extra, ~2 wkn VS/Canada, 10–18 dagen wereldwijd +$65 USD / +$90 CAD) en sturen uw veilige betaallink of HSA/FSA-documentatie.",
+    shippingDirect: "Directe verzending uit Oekraïne (5–12 werkdagen Europa $0 / ~2 wkn VS & Canada / 10–18 dagen wereldwijd)",
+    shippingDirectDesc:
+      "Beste prijs — rechtstreeks verzonden vanuit onze meesterwerkplaats in Oekraïne ($0 extra in Europa, +$65 USD / +$90 CAD wereldwijd).",
+    shippingExpress: "Express VS / Canada (prioritaire koerier)",
+    shippingExpressDesc:
+      "Versnelde, verzekerde koerierslevering in alle 50 VS-staten en Canadese provincies.",
+    addFreeStand: `Voeg 4-delige vrijstaande ladderstandaard toe (+${IS_CANADA ? "$395 CAD" : "$275"})`,
+    addFreeStandDesc:
+      "Zonder boren in de muur — ideaal voor appartementen en huurwoningen.",
+    hsaCheckbox:
+      "Gespecificeerde wellness-factuur & LMN-gids voor HSA/FSA-declaratie bijvoegen",
+    stripeNotice:
+      `Direct online afrekenen met betaalkaart via Stripe start begin volgend jaar. Door dit formulier te verzenden reserveert u uw opvouwbare board direct zonder kosten vooraf — onze medewerker mailt uw bevestiging en betaalinstructies vanaf ${SITE_CONFIG.ordersEmail} (of stuur een bericht via WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "We hebben een bevestigingsoverzicht naar uw e-mailadres gestuurd en ons logistieke team ingelicht. U ontvangt binnen 1 werkdag verzendbevestiging en uw betaallink.",
+    orderRef: "Referentie-ID",
+    estimatedHsaLabel: "Gesch. netto na ~30% HSA/FSA",
+    micError: "Microfoontoestemming geweigerd of niet beschikbaar in deze browser.",
+    validationNameEmail: "Vul uw naam en e-mailadres in.",
+    submitErrorFallback: "Kan reservering niet verzenden.",
+    submitErrorCatch: "Kan bestelaanvraag niet verzenden.",
+    needFasterHelp: "Sneller hulp nodig? Stuur ons een bericht via",
+    orEmail: "of mail naar",
+    directShort: "Direct",
+    caExpressShort: "Express",
+    usStatesOptgroup: "Verenigde Staten (alle 50 staten)",
+    intlOptgroup: "Internationale levering",
+    intlCanada: "Canada (CAD / USD)",
+    intlEu: "Europese Unie (5–12 werkdagen, $0 extra)",
+    intlUk: "Verenigd Koninkrijk",
+    intlUkraine: "Oekraïne",
+    intlOther: "Ander land (40+ landen, 10–18 dagen)",
+    phonePlaceholder: "+1 (747) 000-0000",
+    finishLabel: "Afwerking",
+    standItemLabel: "4-delige vrijstaande ladderstandaard",
+    klarnaInstallments: "Gesch. 4× tweewekelijkse termijnen:",
+    trialWarrantyLine: "60 dagen thuisproef & 1 jaar framegarantie",
+    trackingLine: "Verzekerde koerierstracking",
+    calcPrefillPrefix: "Calculatorprofiel:",
+    calcGoalWord: "doel",
+    calcAngleWord: "starthoek",
   },
 };
