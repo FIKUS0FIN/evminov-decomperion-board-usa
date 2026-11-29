@@ -73,6 +73,138 @@ function expectedLangForPath(pathname) {
   return "en";
 }
 
+const ISO_8601_DATE_OR_DATETIME_RE =
+  /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/;
+const ISO_8601_DATETIME_TZ_RE =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+function hasSchemaType(node, typeName) {
+  const t = node?.["@type"];
+  return t === typeName || (Array.isArray(t) && t.includes(typeName));
+}
+
+function auditReturnPolicy(policy, relContext) {
+  if (!policy || typeof policy !== "object") return;
+  const fees = policy.returnFees;
+  if (fees === "https://schema.org/ReturnShippingFees") {
+    const amt = policy.returnShippingFeesAmount;
+    const hasValue =
+      amt &&
+      typeof amt === "object" &&
+      amt.value !== undefined &&
+      amt.value !== null &&
+      String(amt.value).trim() !== "" &&
+      typeof amt.currency === "string" &&
+      amt.currency.trim() !== "";
+    if (!hasValue) {
+      recordError(
+        relContext,
+        'MerchantReturnPolicy with ReturnShippingFees is missing "returnShippingFeesAmount" (value + currency)'
+      );
+    }
+  } else if (
+    fees === "https://schema.org/ReturnFeesCustomerResponsibility" ||
+    fees === "https://schema.org/FreeReturn"
+  ) {
+    if (policy.returnShippingFeesAmount !== undefined) {
+      recordError(
+        relContext,
+        `MerchantReturnPolicy with ${fees} must not set "returnShippingFeesAmount"`
+      );
+    }
+  }
+}
+
+function auditJsonLdTree(node, relContext) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) auditJsonLdTree(item, relContext);
+    return;
+  }
+
+  if (hasSchemaType(node, "VideoObject")) {
+    const uploadDate = node.uploadDate;
+    if (typeof uploadDate !== "string" || !ISO_8601_DATETIME_TZ_RE.test(uploadDate)) {
+      recordError(
+        relContext,
+        `VideoObject "uploadDate" must be ISO 8601 with time and timezone, found "${String(uploadDate)}"`
+      );
+    } else {
+      const parsedTs = Date.parse(uploadDate);
+      if (!Number.isFinite(parsedTs) || parsedTs > Date.now()) {
+        recordError(
+          relContext,
+          `VideoObject "uploadDate" is invalid or in the future: "${uploadDate}"`
+        );
+      }
+    }
+  }
+
+  if (hasSchemaType(node, "Product")) {
+    const offersList = Array.isArray(node.offers)
+      ? node.offers
+      : node.offers && typeof node.offers === "object"
+        ? [node.offers]
+        : [];
+    if (offersList.length === 0) {
+      recordError(relContext, 'Product schema is missing non-empty "offers"');
+    }
+    const agg = node.aggregateRating;
+    if (
+      !agg ||
+      typeof agg !== "object" ||
+      !agg.ratingValue ||
+      (!agg.reviewCount && !agg.ratingCount)
+    ) {
+      recordError(relContext, 'Product schema is missing valid "aggregateRating"');
+    }
+    if (!Array.isArray(node.review) || node.review.length === 0) {
+      recordError(relContext, 'Product schema is missing non-empty "review" array');
+    }
+
+    for (const offer of offersList) {
+      if (!offer || typeof offer !== "object") continue;
+      if (hasSchemaType(offer, "AggregateOffer")) {
+        for (const reqField of ["lowPrice", "highPrice", "offerCount", "priceCurrency"]) {
+          if (
+            offer[reqField] === undefined ||
+            offer[reqField] === null ||
+            String(offer[reqField]).trim() === ""
+          ) {
+            recordError(
+              relContext,
+              `AggregateOffer in Product schema is missing "${reqField}"`
+            );
+          }
+        }
+      }
+      if (hasSchemaType(offer, "Offer") && offer.priceValidUntil !== undefined) {
+        if (
+          typeof offer.validFrom !== "string" ||
+          !ISO_8601_DATE_OR_DATETIME_RE.test(offer.validFrom)
+        ) {
+          recordError(
+            relContext,
+            'Product Offer with "priceValidUntil" is missing valid ISO 8601 "validFrom"'
+          );
+        }
+      }
+      if (offer.hasMerchantReturnPolicy) {
+        const policies = Array.isArray(offer.hasMerchantReturnPolicy)
+          ? offer.hasMerchantReturnPolicy
+          : [offer.hasMerchantReturnPolicy];
+        for (const p of policies) auditReturnPolicy(p, relContext);
+      }
+    }
+  }
+
+  for (const val of Object.values(node)) {
+    if (val && typeof val === "object") {
+      auditJsonLdTree(val, relContext);
+    }
+  }
+}
+
 function auditHtml(html, expectedCanonical, relContext) {
   const parsed = new URL(expectedCanonical);
   const expectedLang = expectedLangForPath(parsed.pathname);
@@ -174,6 +306,7 @@ function auditHtml(html, expectedCanonical, relContext) {
     try {
       const parsedJson = JSON.parse(m[1].trim());
       if (parsedJson["@type"] === "FAQPage") faqSchemaCount++;
+      auditJsonLdTree(parsedJson, relContext);
     } catch (err) {
       recordError(relContext, `Invalid JSON-LD: ${err.message}`);
     }

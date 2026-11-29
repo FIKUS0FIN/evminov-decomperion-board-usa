@@ -13,6 +13,8 @@ import {
 } from "@/data/products";
 import { PRODUCT_RATING_SUMMARY } from "@/data/reviews";
 import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
+import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
+import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 import {
   calculateHsaPrice,
   formatKlarnaBiWeekly,
@@ -294,7 +296,7 @@ export function ProductDetailView({
       ? PRODUCT_RATING_SUMMARY[
           product.slug as "3-piece-travel-board" | "2-piece-folding-board"
         ]
-      : { ratingValue: "4.9", reviewCount: 192 };
+      : { ratingValue: "4.9", reviewCount: 296 };
   const wideDelta = Math.max(
     0,
     getProductPrice(product, "wide", shipping) -
@@ -371,7 +373,7 @@ export function ProductDetailView({
                   ))}
                 </span>
                 <span>
-                  {ratingStats.ratingValue} ({ratingStats.reviewCount}+)
+                  {ratingStats.ratingValue} ★ ({ratingStats.reviewCount}+ verified evaluations & official stores)
                 </span>
               </a>
             </div>
@@ -598,6 +600,10 @@ export function ProductDetailView({
             ))}
           </dl>
         </section>
+
+        {/* Authenticity & Real Workshop Gallery */}
+        <FactoryPassportAuthenticityCard lang={lang} />
+        <AuthenticWorkshopGallery lang={lang} compact />
 
         {/* Official @evminoviusa Video Walkthroughs */}
         <section className="mt-12">

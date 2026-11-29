@@ -31,6 +31,15 @@ import { openCookieSettings } from "@/lib/consent";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
 import { getFooterContent } from "@/i18n/locales/chrome";
 
+const OPERATOR_LINE: Record<Locale, string> = {
+  en: "Operated by Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+  es: "Operado por Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+  fr: "Exploité par Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+  de: "Betrieben von Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+  uk: "Оператор у США та Канаді: Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+  ru: "Оператор в США и Канаде: Apex Root LLC • 4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+};
+
 const REGION_SWITCHER_COPY: Record<
   Locale,
   { label: string; usStore: string; caStore: string }
@@ -565,6 +574,7 @@ export function Footer({ lang }: { lang: Locale }) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
           <p>
             © {SITE_CONFIG.foundingYear}–2026 {SITE_CONFIG.brandName}. {f.rights}{" "}
+            <span className="block text-slate-500 sm:inline sm:ml-2">{OPERATOR_LINE[lang]}</span>{" "}
             <span className="text-slate-500">{fc.architectureCredit}</span>
           </p>
 

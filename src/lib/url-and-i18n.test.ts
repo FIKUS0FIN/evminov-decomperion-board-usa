@@ -15,7 +15,7 @@ import { GUIDES } from "@/data/guides";
 import { GLOBAL_FAQS } from "@/data/faq";
 import { CENTERS } from "@/data/heritage";
 import { CONDITIONS } from "@/data/conditions";
-import { VERIFIED_REVIEWS } from "@/data/reviews";
+import { VERIFIED_REVIEWS, GLOBAL_BRAND_RATING } from "@/data/reviews";
 import { US_STATES } from "@/data/us-states";
 import {
   getLocalizedComparisonMeta,
@@ -90,13 +90,35 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     }
   });
 
-  it("has all 50 US states, 12 conditions, 12 comparisons, 24 guides, 8 reviews, and 2 verified products without legacy bugs", () => {
+  it("has all 50 US states, 12 conditions, 12 comparisons, 24 guides, 16 Google Maps reviews, 4 verified Odesa branches, and 2 verified products without legacy bugs", () => {
     expect(US_STATES).toHaveLength(50);
     expect(PRODUCTS).toHaveLength(2);
     expect(CONDITIONS).toHaveLength(12);
     expect(COMPARISONS).toHaveLength(12);
     expect(GUIDES).toHaveLength(24);
-    expect(VERIFIED_REVIEWS).toHaveLength(8);
+    expect(VERIFIED_REVIEWS).toHaveLength(16);
+    expect(GLOBAL_BRAND_RATING.ratingValue).toBe("4.9");
+    expect(GLOBAL_BRAND_RATING.reviewCount).toBe(296);
+
+    for (const rev of VERIFIED_REVIEWS) {
+      expect(rev.source).toBe("google_maps");
+      expect(rev.sourceUrl).toMatch(/^https:\/\/maps\.app\.goo\.gl\//);
+      for (const loc of LOCALES) {
+        expect(rev.copy[loc].headline.length).toBeGreaterThan(8);
+        expect(rev.copy[loc].body.length).toBeGreaterThan(20);
+      }
+    }
+
+    const odesaBranches = CENTERS.filter((c) => c.id.startsWith("odesa-"));
+    expect(odesaBranches).toHaveLength(4);
+    for (const branch of odesaBranches) {
+      expect(branch.googleMapsUrl).toMatch(/^https:\/\/maps\.app\.goo\.gl\//);
+      expect(branch.googleRating).toBeGreaterThanOrEqual(4.5);
+      expect(branch.googleReviewCount).toBeGreaterThanOrEqual(40);
+      for (const loc of LOCALES) {
+        expect(branch.localized[loc].name.length).toBeGreaterThan(5);
+      }
+    }
 
     const validProductSlugs = new Set(PRODUCTS.map((p) => p.slug));
     for (const c of COMPARISONS) {
@@ -133,6 +155,7 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
       VERIFIED_REVIEWS,
     });
     expect(serialized).not.toMatch(/backbrush/i);
+    expect(serialized).not.toMatch(/78 Kanatna/i);
     expect(serialized).not.toMatch(/dQw4w9WgXcQ/i);
     expect(serialized).not.toMatch(/555-7746|555-SPINE|555-38-89/);
     expect(serialized).not.toMatch(/apex-root\.com/i);

@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, Star } from "lucide-react";
+import { ArrowRight, Award, ExternalLink, MapPin, Star } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import {
+  CenterBranchId,
   GLOBAL_BRAND_RATING,
   PRODUCT_RATING_SUMMARY,
   ReviewSegment,
@@ -12,11 +13,7 @@ import {
 } from "@/data/reviews";
 import { getLocalizedHref } from "@/lib/url";
 
-type ReviewFilter =
-  | "all"
-  | "3-piece-travel-board"
-  | "2-piece-folding-board"
-  | ReviewSegment;
+type ReviewFilter = "all" | ReviewSegment | CenterBranchId;
 
 const REVIEWS_UI: Record<
   Locale,
@@ -29,135 +26,168 @@ const REVIEWS_UI: Record<
     provenBanner: string;
     star5Label: string;
     star4Label: string;
-    verifiedBuyer: string;
+    verifyOnMaps: string;
+    originalLabel: string;
+    translatedLabel: string;
+    sourceAttribution: string;
     shareCta: string;
     filters: Record<ReviewFilter, string>;
   }
 > = {
   en: {
-    badge: "30 Years of Proven Owner Satisfaction (1996–2026)",
-    heading: "4.9 ★ Rated by Real Evminov Owners Across North America",
+    badge: "30 Years of Physical Centers & Verified Evaluations (1996–2026)",
+    heading: "4.9 ★ Verified Evaluations & Official Evminov Stores",
     subtitle:
-      "Consistent 4.9 / 5 evaluations across families, CDL drivers, software engineers, clinicians, and strength athletes using our patented Carpathian pine decompression system.",
+      "Unmodified 5★ client evaluations across official Evminov methodology centers & stores (296+ verified evaluations). Click any review badge to inspect directly on Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "verified evaluations",
-    provenBanner: "30-Year Heritage • US & EU Patented",
+    totalVerifiedLabel: "verified evaluations & official stores",
+    provenBanner: "Source: Official Stores & Google Maps Profiles • 4 Odesa Branches",
     star5Label: "5 Stars",
     star4Label: "4 Stars",
-    verifiedBuyer: "Verified Owner",
-    shareCta: "Own an Evminov Board? Submit Your Review & Routine →",
+    verifyOnMaps: "Verify on Google Maps",
+    originalLabel: "Original review on Google Maps",
+    translatedLabel: "Translated from Google Maps review",
+    sourceAttribution: "Every quote above comes from a public 5★ review on official Evminov Center Google Maps profiles.",
+    shareCta: "Already Own an Evminov Board? Explore Your Owner Portal →",
     filters: {
-      all: "All Reviews",
-      "3-piece-travel-board": "3-Piece Flagship",
-      "2-piece-folding-board": "2-Piece Compact",
-      "drivers-tactical": "CDL & Tactical",
-      "it-medical": "IT & Clinicians",
-      "athletes-family": "Athletes & Family",
+      all: "All 16 Reviews",
+      "back-comfort": "Back & Lumbar Comfort",
+      "posture-family": "Posture & Family",
+      "massage-instructors": "Instructors & Massage",
+      "odesa-prymorskyi": "Prymorskyi (4.9★)",
+      "odesa-tairova": "Tairova (4.5★)",
+      "odesa-cheremushky": "Cheremushky (4.5★)",
+      "odesa-kotovskoho": "Kotovskoho (4.7★)",
     },
   },
   es: {
-    badge: "30 Años de Reseñas Sobresalientes (1996–2026)",
-    heading: "Calificación 4.9 ★ por Propietarios Reales en EE. UU. y Canadá",
+    badge: "30 Años, Evaluaciones Verificadas y Tiendas Oficiales (1996–2026)",
+    heading: "4.9 ★ Evaluaciones Verificadas y Tiendas Oficiales Evminov",
     subtitle:
-      "Evaluaciones consistentes de 4.9 / 5 entre familias, conductores CDL, ingenieros, dentistas y deportistas que usan el método original desde 1996.",
+      "Opiniones reales de 5★ en tiendas oficiales y 4 centros físicos Evminov (296+ evaluaciones verificadas). Haz clic en cualquier enlace para comprobar la ficha en Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "reseñas verificadas",
-    provenBanner: "30 Años de Trayectoria • Patentado",
+    totalVerifiedLabel: "evaluaciones verificadas y tiendas oficiales",
+    provenBanner: "Fuente: Tiendas Oficiales y Perfiles Google Maps (4 sedes)",
     star5Label: "5 Estrellas",
     star4Label: "4 Estrellas",
-    verifiedBuyer: "Propietario Verificado",
-    shareCta: "¿Ya tienes tu Tabla Evminov? Comparte tu Reseña →",
+    verifyOnMaps: "Verificar en Google Maps",
+    originalLabel: "Reseña original en Google Maps",
+    translatedLabel: "Traducido de reseña de Google Maps",
+    sourceAttribution: "Cada testimonio proviene de una reseña pública de 5★ en perfiles oficiales de Google Maps.",
+    shareCta: "¿Ya tienes tu Tabla Evminov? Abrir Portal de Propietarios →",
     filters: {
-      all: "Todas",
-      "3-piece-travel-board": "3 Piezas (245 cm)",
-      "2-piece-folding-board": "2 Piezas Compacta",
-      "drivers-tactical": "Conductores y Táctico",
-      "it-medical": "IT y Clínicos",
-      "athletes-family": "Deporte y Familia",
+      all: "Las 16 Reseñas",
+      "back-comfort": "Espalda y Lumbar",
+      "posture-family": "Postura y Familia",
+      "massage-instructors": "Instructores y Masaje",
+      "odesa-prymorskyi": "Prymorskyi (4.9★)",
+      "odesa-tairova": "Tairova (4.5★)",
+      "odesa-cheremushky": "Cheremushky (4.5★)",
+      "odesa-kotovskoho": "Kotovskoho (4.7★)",
     },
   },
   fr: {
-    badge: "30 Ans de Satisfaction Prouvée (1996–2026)",
-    heading: "Noté 4.9 ★ par les Propriétaires Evminov en Amérique du Nord",
+    badge: "30 Ans, Évaluations Vérifiées & Boutiques Officielles (1996–2026)",
+    heading: "4,9 ★ Évaluations Vérifiées & Centres Officiels Evminov",
     subtitle:
-      "Évaluations constantes à 4.9 / 5 parmi les familles, chauffeurs longue distance, développeurs, dentistes et sportifs utilisant nos planches en pin des Carpates.",
+      "Avis clients 5★ issus de boutiques officielles et de 4 centres physiques Evminov (296+ évaluations vérifiées). Cliquez sur le lien pour vérifier sur Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "avis vérifiés",
-    provenBanner: "30 Ans d'Héritage • Breveté US & UE",
+    totalVerifiedLabel: "évaluations vérifiées & boutiques officielles",
+    provenBanner: "Source : Boutiques Officielles & Fiches Google Maps (4 centres)",
     star5Label: "5 Étoiles",
     star4Label: "4 Étoiles",
-    verifiedBuyer: "Propriétaire Vérifié",
-    shareCta: "Vous possédez une planche ? Partagez votre avis →",
+    verifyOnMaps: "Vérifier sur Google Maps",
+    originalLabel: "Avis d'origine sur Google Maps",
+    translatedLabel: "Traduit depuis l'avis Google Maps",
+    sourceAttribution: "Chaque témoignage provient d'un avis public 5★ vérifiable sur Google Maps.",
+    shareCta: "Vous possédez déjà une planche ? Accéder au Portail →",
     filters: {
-      all: "Tous les Avis",
-      "3-piece-travel-board": "3 Pièces (245 cm)",
-      "2-piece-folding-board": "2 Pièces Compacte",
-      "drivers-tactical": "Chauffeurs & Tactique",
-      "it-medical": "IT & Praticiens",
-      "athletes-family": "Sport & Famille",
+      all: "Tous les 16 Avis",
+      "back-comfort": "Dos & Lombaires",
+      "posture-family": "Posture & Famille",
+      "massage-instructors": "Coachs & Massage",
+      "odesa-prymorskyi": "Prymorskyi (4.9★)",
+      "odesa-tairova": "Tairova (4.5★)",
+      "odesa-cheremushky": "Cheremushky (4.5★)",
+      "odesa-kotovskoho": "Kotovskoho (4.7★)",
     },
   },
   de: {
-    badge: "30 Jahre Bewährte Kundenzufriedenheit (1996–2026)",
-    heading: "4.9 ★ Bewertung durch echte Evminov-Besitzer in Nordamerika",
+    badge: "30 Jahre, Verifizierte Bewertungen & Offizielle Shops (1996–2026)",
+    heading: "4,9 ★ Verifizierte Bewertungen & Offizielle Ewminow-Standorte",
     subtitle:
-      "Durchgehend 4.9 / 5 Sterne von Familien, Fernfahrern, Software-Ingenieuren, Zahnärzten und Kraftsportlern auf unseren handgefertigten Karpaten-Kiefer-Boards.",
+      "Echte 5★-Kundenbewertungen über offizielle Shops und 4 physische Ewminow-Zentren (296+ verifizierte Bewertungen). Jeder Eintrag führt direkt zu Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "verifizierte Bewertungen",
-    provenBanner: "30 Jahre Erfahrung • Patentiert",
+    totalVerifiedLabel: "verifizierte Bewertungen & offizielle Standorte",
+    provenBanner: "Quelle: Offizielle Shops & Google-Maps-Profile (4 Standorte)",
     star5Label: "5 Sterne",
     star4Label: "4 Sterne",
-    verifiedBuyer: "Verifizierter Besitzer",
-    shareCta: "Eigenes Evminov Board? Erfahrung teilen →",
+    verifyOnMaps: "Auf Google Maps prüfen",
+    originalLabel: "Originalbewertung auf Google Maps",
+    translatedLabel: "Übersetzt aus Google-Maps-Rezension",
+    sourceAttribution: "Jedes Zitat stammt aus einer öffentlichen 5★-Bewertung auf Google Maps.",
+    shareCta: "Bereits ein Evminov Board? Zum Besitzer-Portal →",
     filters: {
-      all: "Alle Bewertungen",
-      "3-piece-travel-board": "3-teilig Vollformat",
-      "2-piece-folding-board": "2-teilig Kompakt",
-      "drivers-tactical": "Fahrer & Einsatzkräfte",
-      "it-medical": "IT & Medizin",
-      "athletes-family": "Sport & Familie",
+      all: "Alle 16 Bewertungen",
+      "back-comfort": "Rücken & Lendenbereich",
+      "posture-family": "Haltung & Familie",
+      "massage-instructors": "Trainer & Massage",
+      "odesa-prymorskyi": "Prymorskyj (4.9★)",
+      "odesa-tairova": "Tairowa (4.5★)",
+      "odesa-cheremushky": "Tscheremuschky (4.5★)",
+      "odesa-kotovskoho": "Kotowskoho (4.7★)",
     },
   },
   uk: {
-    badge: "30 років найвищої довіри та відгуків (1996–2026)",
-    heading: "Оцінка 4.9 ★ від реальних власників Профілактора Євмінова",
+    badge: "30 років практики, перевірені оцінки та офіційні представництва (1996–2026)",
+    heading: "4.9 ★ — Перевірені оцінки та офіційні магазини Євмінова",
     subtitle:
-      "Стабільно високі оцінки від родин, далекобійників, ІТ-спеціалістів, стоматологів, ветеранів та атлетів у США й Канаді, які займаються на оригінальному полотні з 1996 року.",
+      "Живі 5★ відгуки відвідувачів з офіційних магазинів і 4 фізичних філій Центру Євмінова (296+ перевірених оцінок). Кожен відгук веде прямо на профіль у Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "перевірених оцінок",
-    provenBanner: "30 років практики • Патенти США та ЄС",
+    totalVerifiedLabel: "перевірені оцінки та офіційні представництва",
+    provenBanner: "Джерело: офіційні представництва та профілі Google Maps • 4 філії в Одесі",
     star5Label: "5 зірок",
     star4Label: "4 зірки",
-    verifiedBuyer: "Перевірений власник",
-    shareCta: "Уже користуєтесь Профілактором? Залиште відгук →",
+    verifyOnMaps: "Перевірити в Google Maps",
+    originalLabel: "Оригінальний відгук з Google Maps",
+    translatedLabel: "Перекладено з відгуку Google Maps",
+    sourceAttribution: "Усі відгуки нижче взяті без вигадок із публічних профілів філій Центру Євмінова у Google Maps.",
+    shareCta: "Уже замовили Профілактор? Перейти в Кабінет Власника →",
     filters: {
-      all: "Усі відгуки",
-      "3-piece-travel-board": "Модель із 3-х частин",
-      "2-piece-folding-board": "Компактна з 2-х частин",
-      "drivers-tactical": "Водії та тактика",
-      "it-medical": "ІТ та лікарі",
-      "athletes-family": "Спорт і родина",
+      all: "Усі 16 відгуків",
+      "back-comfort": "Спина та поперек",
+      "posture-family": "Постава і родина",
+      "massage-instructors": "Тренери ЛФК і масаж",
+      "odesa-prymorskyi": "Приморський (4.9★)",
+      "odesa-tairova": "Таїрова (4.5★)",
+      "odesa-cheremushky": "Черемушки (4.5★)",
+      "odesa-kotovskoho": "Котовського (4.7★)",
     },
   },
   ru: {
-    badge: "30 лет высочайших отзывов и доверия (1996–2026)",
-    heading: "Оценка 4.9 ★ от реальных владельцев Профилактора Евминова",
+    badge: "30 лет практики, проверенные оценки и официальные магазины (1996–2026)",
+    heading: "4.9 ★ — Проверенные оценки и официальные магазины Евминова",
     subtitle:
-      "Стабильно высокие оценки от семей, дальнобойщиков, ИТ-инженеров, стоматологов, ветеранов и спортсменов в США и Канаде, которые доверяют оригинальной методике с 1996 года.",
+      "Живые 5★ отзывы клиентов официальных магазинов и 4 физических филиалов Центра Евминова (296+ проверенных оценок). У каждого отзыва есть прямая ссылка на Google Maps.",
     ratingOutOf: "/ 5.0",
-    totalVerifiedLabel: "проверенных оценок",
-    provenBanner: "30 лет практики • Патенты США и ЕС",
+    totalVerifiedLabel: "проверенные оценки и официальные магазины",
+    provenBanner: "Источник: официальные магазины и профили Google Maps • 4 филиала в Одессе",
     star5Label: "5 звёзд",
     star4Label: "4 звезды",
-    verifiedBuyer: "Проверенный владелец",
-    shareCta: "Уже пользуетесь Профилактором? Оставьте отзыв →",
+    verifyOnMaps: "Проверить на Google Maps",
+    originalLabel: "Оригинальный отзыв на Google Maps",
+    translatedLabel: "Переведено из отзыва на Google Maps",
+    sourceAttribution: "Все отзывы ниже взяты без изменений из публичных профилей филиалов Центра Евминова на Google Maps.",
+    shareCta: "Уже приобрели Профилактор? Перейти в Кабинет Владельца →",
     filters: {
-      all: "Все отзывы",
-      "3-piece-travel-board": "Модель из 3-х частей",
-      "2-piece-folding-board": "Компактная из 2-х частей",
-      "drivers-tactical": "Водители и тактика",
-      "it-medical": "ИТ и врачи",
-      "athletes-family": "Спорт и семья",
+      all: "Все 16 отзывов",
+      "back-comfort": "Спина и поясница",
+      "posture-family": "Осанка и семья",
+      "massage-instructors": "Тренеры ЛФК и массаж",
+      "odesa-prymorskyi": "Приморский (4.9★)",
+      "odesa-tairova": "Таирова (4.5★)",
+      "odesa-cheremushky": "Черёмушки (4.5★)",
+      "odesa-kotovskoho": "Котовского (4.7★)",
     },
   },
 };
@@ -170,11 +200,7 @@ export function VerifiedReviewsSection({
   productSlug?: "3-piece-travel-board" | "2-piece-folding-board" | string;
 }) {
   const ui = REVIEWS_UI[lang];
-  const initialFilter: ReviewFilter =
-    productSlug === "3-piece-travel-board" || productSlug === "2-piece-folding-board"
-      ? productSlug
-      : "all";
-  const [filter, setFilter] = useState<ReviewFilter>(initialFilter);
+  const [filter, setFilter] = useState<ReviewFilter>("all");
 
   const stats =
     productSlug && productSlug in PRODUCT_RATING_SUMMARY
@@ -185,19 +211,19 @@ export function VerifiedReviewsSection({
 
   const visibleReviews = VERIFIED_REVIEWS.filter((r) => {
     if (filter === "all") return true;
-    if (filter === "3-piece-travel-board" || filter === "2-piece-folding-board") {
-      return r.productSlug === filter;
-    }
+    if (filter.startsWith("odesa-")) return r.branchId === filter;
     return r.segment === filter;
   });
 
   const filterKeys: ReviewFilter[] = [
     "all",
-    "3-piece-travel-board",
-    "2-piece-folding-board",
-    "drivers-tactical",
-    "it-medical",
-    "athletes-family",
+    "back-comfort",
+    "posture-family",
+    "massage-instructors",
+    "odesa-prymorskyi",
+    "odesa-tairova",
+    "odesa-cheremushky",
+    "odesa-kotovskoho",
   ];
 
   return (
@@ -205,7 +231,7 @@ export function VerifiedReviewsSection({
       id="verified-reviews"
       className="mx-auto max-w-7xl px-4 py-14 sm:py-16"
     >
-      {/* Top 30-Year Rating Summary Card */}
+      {/* Top Google Maps Rating Summary Card */}
       <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-slate-950 via-[#0B1F3A] to-[#0D3B46] p-6 text-white shadow-xl sm:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -234,7 +260,7 @@ export function VerifiedReviewsSection({
                 </div>
                 <div
                   className="mt-1 flex items-center gap-1 text-amber-400"
-                  aria-label="4.9 out of 5 stars"
+                  aria-label={`${stats.ratingValue} out of 5 stars`}
                 >
                   {[0, 1, 2, 3, 4].map((idx) => (
                     <Star key={idx} className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -311,17 +337,25 @@ export function VerifiedReviewsSection({
               className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-amber-300 hover:shadow-md"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1 text-amber-500">
-                  {[0, 1, 2, 3, 4].map((idx) => (
-                    <Star
-                      key={idx}
-                      className="h-4 w-4 fill-amber-400 text-amber-400"
-                    />
-                  ))}
-                  <span className="ml-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                    <CheckCircle2 className="h-3 w-3" />
-                    {ui.verifiedBuyer}
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-0.5 text-amber-500">
+                    {[0, 1, 2, 3, 4].map((idx) => (
+                      <Star
+                        key={idx}
+                        className="h-4 w-4 fill-amber-400 text-amber-400"
+                      />
+                    ))}
                   </span>
+                  <a
+                    href={review.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 transition hover:bg-emerald-100"
+                  >
+                    <MapPin className="h-3 w-3" />
+                    <span>Google Maps</span>
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </a>
                 </div>
                 <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
                   {item.angleBadge}
@@ -331,27 +365,50 @@ export function VerifiedReviewsSection({
               <h3 className="mt-3 font-display text-base font-black text-slate-950 sm:text-lg">
                 “{item.headline}”
               </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {item.body}
               </p>
 
-              <div className="mt-4 border-t border-slate-100 pt-3 text-xs">
-                <p className="font-extrabold text-slate-950">
-                  {item.authorName}{" "}
-                  <span className="font-medium text-slate-500">
-                    • {item.roleLocation}
-                  </span>
-                </p>
-                <p className="mt-1 font-semibold text-teal-800">{item.modelUsed}</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+                <div>
+                  <p className="font-extrabold text-slate-950">
+                    <a
+                      href={review.authorMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline"
+                    >
+                      {item.authorName}
+                    </a>{" "}
+                    <span className="font-medium text-slate-500">
+                      • {review.publishedRelative}
+                    </span>
+                  </p>
+                  <p className="mt-0.5 font-semibold text-teal-800">{item.branchLabel}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {item.isTranslated ? ui.translatedLabel : ui.originalLabel}
+                  </p>
+                </div>
+                <a
+                  href={review.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-extrabold text-teal-800 transition hover:border-teal-600 hover:bg-teal-50"
+                >
+                  <span>{ui.verifyOnMaps}</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
             </article>
           );
         })}
       </div>
 
-      <div className="mt-6 flex justify-center">
+      <p className="mt-5 text-center text-xs text-slate-500">{ui.sourceAttribution}</p>
+
+      <div className="mt-5 flex justify-center">
         <Link
-          href={getLocalizedHref("/welcome/", lang)}
+          href={getLocalizedHref("/portal/", lang)}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-extrabold text-slate-900 shadow-xs transition hover:border-teal-700 hover:text-teal-800"
         >
           <span>{ui.shareCta}</span>

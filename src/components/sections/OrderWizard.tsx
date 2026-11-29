@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, LogOut, MessageCircle, Mic, MicOff, ShieldCheck, Truck } from "lucide-react";
+import { CheckCircle2, Lock, LogOut, MessageCircle, Mic, MicOff, ShieldCheck, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { useAuth } from "@/components/auth/useAuth";
+import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 import { getLocalizedHref } from "@/lib/url";
 import {
   ACCESSORIES_SECTION_COPY,
@@ -203,6 +204,39 @@ const CONFIG_COPY: Record<
 };
 
 const ORDER_DRAFT_STORAGE_KEY = "evminov_order_draft_v1";
+
+const STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
+  en: {
+    title: "256-Bit Encrypted Stripe Checkout & LMN Documentation",
+    subtitle:
+      "Supports Card, Apple Pay, Google Pay, Link & Klarna • Official Apex Root LLC US/CA itemized receipt • HSA/FSA eligible with provider LMN",
+  },
+  es: {
+    title: "Pago Cifrado en Stripe 256-bit y Recibo HSA/FSA",
+    subtitle:
+      "Tarjeta, Apple Pay, Google Pay, Link y Klarna • Recibo oficial de Apex Root LLC • Apto para HSA/FSA con carta LMN médica",
+  },
+  fr: {
+    title: "Paiement Sécurisé Stripe 256-bit & Reçu Détaillé",
+    subtitle:
+      "Carte, Apple Pay, Google Pay, Link et Klarna • Facture officielle Apex Root LLC • Compatible remboursements santé avec LMN",
+  },
+  de: {
+    title: "Verschlüsselter Stripe-Checkout & LMN-Beleg",
+    subtitle:
+      "Karte, Apple Pay, Google Pay, Link & Klarna • Offizielle Apex Root LLC Rechnung • HSA/FSA-fähig mit ärztlichem LMN",
+  },
+  uk: {
+    title: "Захищена оплата через Stripe (256-bit) та документи для HSA/FSA",
+    subtitle:
+      "Підтримка карт, Apple Pay, Google Pay, Link і Klarna • Офіційний інвойс Apex Root LLC • Документи для HSA/FSA за наявності LMN",
+  },
+  ru: {
+    title: "Защищённая оплата Stripe (256-bit) и документы для HSA/FSA",
+    subtitle:
+      "Карты, Apple Pay, Google Pay, Link и Klarna • Официальный счёт Apex Root LLC • Подходит для HSA/FSA при наличии LMN",
+  },
+};
 
 export function OrderWizard({ lang }: { lang: Locale }) {
   const t = getDictionary(lang).orderUi;
@@ -609,7 +643,8 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   }
 
   return (
-    <div id="order-form" className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <>
+      <div id="order-form" className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:p-8 lg:col-span-8">
         {/* 4-Step Stepper */}
         <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1173,6 +1208,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                     </p>
                   )}
 
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
+                    <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
+                      <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                      <span>{STRIPE_TRUST_COPY[lang].title}</span>
+                    </p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
+                      {STRIPE_TRUST_COPY[lang].subtitle}
+                    </p>
+                  </div>
+
                   <div className="flex gap-3">
                     <button
                       type="button"
@@ -1243,6 +1288,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             <Truck className="h-4 w-4 text-emerald-400" />
             <span>{ow.trackingLine}</span>
           </li>
+          <li className="flex items-start gap-2 text-[11px] text-emerald-300">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <span>{STRIPE_TRUST_COPY[lang].title}</span>
+          </li>
         </ul>
 
         <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-xs text-slate-300">
@@ -1299,5 +1348,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         </div>
       </aside>
     </div>
+
+    <div className="mt-10">
+      <FactoryPassportAuthenticityCard lang={lang} />
+    </div>
+    </>
   );
 }

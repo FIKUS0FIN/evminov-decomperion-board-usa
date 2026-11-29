@@ -38,6 +38,8 @@ import { OrderWizard } from "@/components/sections/OrderWizard";
 import { WelcomeReviewHub } from "@/components/sections/WelcomeReviewHub";
 import { CalculatorWebAppJsonLd } from "@/components/seo/JsonLd";
 import { CentersHeritagePage } from "@/components/pages/CentersHeritagePage";
+import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
+import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 
 export function ProductsHubView({ lang }: { lang: Locale }) {
   return <ProductCatalogSection lang={lang} headingLevel="h1" />;
@@ -276,6 +278,11 @@ export function ShippingHubView({ lang }: { lang: Locale }) {
           </p>
           <p className="mt-2 text-xs text-slate-600">{sc.euDesc}</p>
         </div>
+      </div>
+
+      <div className="mt-8">
+        <FactoryPassportAuthenticityCard lang={lang} />
+        <AuthenticWorkshopGallery lang={lang} compact />
       </div>
 
       <h2 className="mt-12 font-display text-2xl font-black text-slate-950">

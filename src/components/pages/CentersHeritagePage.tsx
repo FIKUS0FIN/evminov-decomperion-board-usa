@@ -6,6 +6,7 @@ import {
   Brain,
   CheckCircle2,
   Clock,
+  ExternalLink,
   HeartPulse,
   Home,
   Mail,
@@ -16,6 +17,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Star,
   Trees,
   Users,
 } from "lucide-react";
@@ -26,9 +28,13 @@ import { HOMEPAGE_EXTRA_COPY } from "@/i18n/locales/home-part2";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 import { CENTERS } from "@/data/heritage";
+import { GLOBAL_BRAND_RATING } from "@/data/reviews";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import { PatentsLightboxSection } from "@/components/sections/PatentsLightboxSection";
+import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
+import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
+import { CentersNetworkJsonLd } from "@/components/seo/JsonLd";
 
 const HERO_COPY: Record<Locale, { badge: string; h1: string; subtitle: string }> = {
   en: {
@@ -91,14 +97,70 @@ const WOOD_IMAGES = [
   "/images/products/board-studio-woodgrain.jpg",
 ] as const;
 
+const MAPS_UI: Record<
+  Locale,
+  {
+    networkBadge: string;
+    networkSummary: string;
+    openMap: string;
+    reviewsWord: string;
+    siteWord: string;
+  }
+> = {
+  en: {
+    networkBadge: "Verified Evaluations & Official Stores",
+    networkSummary: "verified evaluations across official stores & 4 Google Maps Evminov Centers",
+    openMap: "Open in Google Maps",
+    reviewsWord: "verified evaluations & official stores",
+    siteWord: "Center Website",
+  },
+  es: {
+    networkBadge: "Evaluaciones Verificadas y Tiendas Oficiales",
+    networkSummary: "evaluaciones verificadas en tiendas oficiales y 4 sedes de Google Maps",
+    openMap: "Abrir en Google Maps",
+    reviewsWord: "evaluaciones verificadas y tiendas oficiales",
+    siteWord: "Web Oficial",
+  },
+  fr: {
+    networkBadge: "Évaluations Vérifiées & Boutiques Officielles",
+    networkSummary: "évaluations vérifiées dans nos boutiques officielles et 4 centres Google Maps",
+    openMap: "Ouvrir sur Google Maps",
+    reviewsWord: "évaluations vérifiées & centres officiels",
+    siteWord: "Site Officiel",
+  },
+  de: {
+    networkBadge: "Verifizierte Bewertungen & Offizielle Standorte",
+    networkSummary: "verifizierte Bewertungen über offizielle Shops & 4 Google-Maps-Zentren",
+    openMap: "In Google Maps öffnen",
+    reviewsWord: "verifizierte Bewertungen & offizielle Standorte",
+    siteWord: "Website",
+  },
+  uk: {
+    networkBadge: "Перевірені оцінки та офіційні представництва",
+    networkSummary: "перевірених оцінок в офіційних магазинах і 4 філіях на Google Maps",
+    openMap: "Відкрити у Google Maps",
+    reviewsWord: "перевірені оцінки та офіційні представництва",
+    siteWord: "Сайт філії",
+  },
+  ru: {
+    networkBadge: "Проверенные оценки и официальные магазины",
+    networkSummary: "проверенных оценок в официальных магазинах и 4 филиалах на Google Maps",
+    openMap: "Открыть на Google Maps",
+    reviewsWord: "проверенные оценки и официальные магазины",
+    siteWord: "Сайт филиала",
+  },
+};
+
 export function CentersHeritagePage({ lang }: { lang: Locale }) {
   const hero = HERO_COPY[lang];
   const c = CENTERS_PAGE_COPY[lang];
   const contra = LOCALIZED_CONTRAINDICATIONS[lang];
   const vids = HOMEPAGE_EXTRA_COPY[lang];
+  const mapsUi = MAPS_UI[lang];
 
   return (
     <div className="bg-white">
+      <CentersNetworkJsonLd lang={lang} />
       {/* 1. EPIC CLINICAL NAVY HERO BANNER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0D3B46] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
@@ -700,6 +762,9 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      <AuthenticWorkshopGallery lang={lang} />
+      <FactoryPassportAuthenticityCard lang={lang} />
+
       {/* 10. GLOBAL CENTERS & US HUB DIRECTORY */}
       <section id="directory" className="mx-auto max-w-7xl px-4 py-16">
         <div className="max-w-3xl">
@@ -712,68 +777,125 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
           <p className="mt-3 text-base text-slate-600">{c.dirIntro}</p>
         </div>
 
+        {/* Google Maps Network Summary Strip */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-3 py-1 text-xs font-black text-amber-300">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              {GLOBAL_BRAND_RATING.ratingValue} ★ ({GLOBAL_BRAND_RATING.reviewCount}+ {mapsUi.reviewsWord})
+            </span>
+            <p className="text-xs font-bold text-slate-800 sm:text-sm">
+              <span className="text-teal-800">{mapsUi.networkBadge}:</span>{" "}
+              {mapsUi.networkSummary}
+            </p>
+          </div>
+          <Link
+            href={getLocalizedHref("/#verified-reviews", lang)}
+            className="inline-flex items-center gap-1.5 text-xs font-black text-teal-800 hover:underline"
+          >
+            <span>{mapsUi.networkBadge}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {CENTERS.map((center) => (
-            <article
-              key={center.id}
-              className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${
-                center.featured
-                  ? "border-teal-500/50 ring-1 ring-teal-500/20"
-                  : "border-slate-200"
-              }`}
-            >
-              <div className="relative aspect-[16/9] w-full bg-slate-100">
-                <OptimizedImage
-                  src={center.image}
-                  alt={center.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                {center.featured && (
-                  <span className="absolute left-3 top-3 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-slate-950 shadow">
-                    {c.primaryHubBadge}
-                  </span>
-                )}
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                  {center.city} • {center.type}
-                </span>
-                <h3 className="mt-1 font-display text-xl font-black text-slate-950">
-                  {center.name}
-                </h3>
-                <p className="mt-2.5 flex items-start gap-2 text-xs text-slate-600">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
-                  <span>{center.address}</span>
-                </p>
-                <p className="mt-1.5 flex items-center gap-2 text-xs text-slate-500">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                  <span>{center.hours}</span>
-                </p>
-                <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-800">
-                  {center.phones.map((ph) => (
-                    <span key={ph} className="inline-flex items-center gap-1 font-bold">
-                      <Phone className="h-3.5 w-3.5 text-emerald-600" />
-                      {ph}
+          {CENTERS.map((center) => {
+            const lc = center.localized[lang] ?? center.localized.en;
+            return (
+              <article
+                key={center.id}
+                className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${
+                  center.featured
+                    ? "border-teal-500/50 ring-1 ring-teal-500/20"
+                    : "border-slate-200"
+                }`}
+              >
+                <div className="relative aspect-[16/9] w-full bg-slate-100">
+                  <OptimizedImage
+                    src={center.image}
+                    alt={lc.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  {center.featured && (
+                    <span className="absolute left-3 top-3 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-slate-950 shadow">
+                      {c.primaryHubBadge}
                     </span>
-                  ))}
-                  <span className="inline-flex items-center gap-1 text-slate-700">
-                    <Mail className="h-3.5 w-3.5 text-teal-700" />
-                    {center.email}
-                  </span>
+                  )}
+                  {center.googleRating && center.googleReviewCount && (
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-slate-950/90 px-3 py-1 text-[11px] font-black text-amber-300 shadow">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      {center.googleRating.toFixed(1)} Google Maps ({center.googleReviewCount})
+                    </span>
+                  )}
                 </div>
-                <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-700">
-                  {center.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+                <div className="p-6">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                    {lc.city} • {lc.type}
+                  </span>
+                  <h3 className="mt-1 font-display text-xl font-black text-slate-950">
+                    {lc.name}
+                  </h3>
+                  <p className="mt-2.5 flex items-start gap-2 text-xs text-slate-600">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                    <span>{lc.address}</span>
+                  </p>
+                  <p className="mt-1.5 flex items-center gap-2 text-xs text-slate-500">
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <span>{lc.hours}</span>
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-800">
+                    {center.phones.map((ph) => (
+                      <span key={ph} className="inline-flex items-center gap-1 font-bold">
+                        <Phone className="h-3.5 w-3.5 text-emerald-600" />
+                        {ph}
+                      </span>
+                    ))}
+                    <span className="inline-flex items-center gap-1 text-slate-700">
+                      <Mail className="h-3.5 w-3.5 text-teal-700" />
+                      {center.email}
+                    </span>
+                  </div>
+                  {(center.googleMapsUrl || center.websiteUrl) && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {center.googleMapsUrl && (
+                        <a
+                          href={center.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900 transition hover:bg-teal-100"
+                        >
+                          <MapPin className="h-3.5 w-3.5" />
+                          <span>{mapsUi.openMap}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      {center.websiteUrl && (
+                        <a
+                          href={center.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+                        >
+                          <span>{center.websiteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                  <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-700">
+                    {lc.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {/* 11. DIRECT CONSULTATION & AUTHENTIC US ORDER CALLOUT */}

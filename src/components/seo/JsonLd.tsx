@@ -8,6 +8,7 @@ import {
 } from "@/data/products";
 import { GuideItem, getGuideWordCount } from "@/data/guides";
 import { PRODUCT_RATING_SUMMARY, getReviewsForProduct } from "@/data/reviews";
+import { CENTERS } from "@/data/heritage";
 import { ComparisonPageData } from "@/data/comparisons";
 import { ConditionPageData } from "@/data/conditions";
 import { Locale, LOCALE_META } from "@/i18n/types";
@@ -99,6 +100,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
         sameAs: [
           SITE_CONFIG.youtubeChannelUrl,
           "https://evminov.com/",
+          "https://evminov.od.ua/",
           `${US_ORIGIN}/`,
           `${CA_ORIGIN}/`,
         ],
@@ -245,7 +247,7 @@ export function ProductJsonLd({
       "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: SITE_CONFIG.compliance.trialDays,
     returnMethod: "https://schema.org/ReturnByMail",
-    returnFees: "https://schema.org/ReturnShippingFees",
+    returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
     refundType: "https://schema.org/FullRefund",
   };
 
@@ -315,7 +317,7 @@ export function ProductJsonLd({
       ? PRODUCT_RATING_SUMMARY[
           product.slug as "3-piece-travel-board" | "2-piece-folding-board"
         ]
-      : { ratingValue: "4.9", reviewCount: 192, bestRating: "5", worstRating: "1" };
+      : { ratingValue: "4.9", reviewCount: 296, bestRating: "5", worstRating: "1" };
 
   const productReviews = getReviewsForProduct(product.slug).map((rev) => {
     const c = rev.copy[lang];
@@ -325,6 +327,11 @@ export function ProductJsonLd({
         "@type": "Person",
         name: c.authorName,
       },
+      publisher: {
+        "@type": "Organization",
+        name: "Google Maps",
+      },
+      url: rev.sourceUrl,
       datePublished: rev.datePublished,
       name: c.headline,
       reviewBody: c.body,
@@ -372,6 +379,7 @@ export function ProductJsonLd({
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
+        validFrom: "2026-01-01T00:00:00Z",
         priceValidUntil: "2027-12-31",
         url: canonical,
         seller: { "@id": `${origin}/#organization` },
@@ -387,6 +395,7 @@ export function ProductJsonLd({
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
+        validFrom: "2026-01-01T00:00:00Z",
         priceValidUntil: "2027-12-31",
         url: `${canonical}?width=wide`,
         seller: { "@id": `${origin}/#organization` },
@@ -402,6 +411,7 @@ export function ProductJsonLd({
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
+        validFrom: "2026-01-01T00:00:00Z",
         priceValidUntil: "2027-12-31",
         url: canonical,
         seller: { "@id": `${origin}/#organization` },
@@ -417,6 +427,7 @@ export function ProductJsonLd({
         priceCurrency: SITE_CONFIG.currency,
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
+        validFrom: "2026-01-01T00:00:00Z",
         priceValidUntil: "2027-12-31",
         url: `${canonical}?width=wide`,
         seller: { "@id": `${origin}/#organization` },
@@ -807,6 +818,56 @@ export function ClinicsB2bJsonLd({
         },
       },
     ],
+  };
+
+  return <JsonLdScript data={schema} />;
+}
+
+export function CentersNetworkJsonLd({ lang }: { lang: Locale }) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const centersUrl = getCanonicalUrl("/centers/", lang);
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${centersUrl}#centers-network`,
+    name: "Verified Evminov Spine Centers & Global Fulfillment Network",
+    url: centersUrl,
+    inLanguage: getRegionalHreflang(lang),
+    itemListElement: CENTERS.map((center, index) => {
+      const loc = center.localized[lang] ?? center.localized.en;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "ExerciseGym",
+          "@id": `${centersUrl}#center-${center.id}`,
+          name: loc.name,
+          url: center.websiteUrl || centersUrl,
+          telephone: center.phones[0],
+          email: center.email,
+          openingHours: loc.hours,
+          image: `${origin}${center.image}`,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: loc.address,
+            addressLocality: loc.city,
+          },
+          ...(center.googleMapsUrl ? { hasMap: center.googleMapsUrl } : {}),
+          ...(center.googleRating && center.googleReviewCount
+            ? {
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: String(center.googleRating),
+                  reviewCount: String(center.googleReviewCount),
+                  bestRating: "5",
+                  worstRating: "1",
+                },
+              }
+            : {}),
+        },
+      };
+    }),
   };
 
   return <JsonLdScript data={schema} />;

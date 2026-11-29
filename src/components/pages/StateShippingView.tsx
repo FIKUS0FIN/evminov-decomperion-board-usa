@@ -238,8 +238,11 @@ export function StateShippingView({
         <section className="mt-10 grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-display text-2xl font-black text-slate-950">
-              Verified North American Owner Evaluations for {state.region} Households
+              Verified Evminov Center Reviews for {state.region} Households
             </h2>
+            <p className="text-xs text-slate-600">
+              Unmodified 5★ Google Maps client evaluations from official Evminov methodology centers matched to common {state.region} routines.
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {matchedReviews.map((rev) => {
                 const c = rev.copy.en;
@@ -262,9 +265,24 @@ export function StateShippingView({
                     <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
                       “{c.body}”
                     </p>
-                    <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] font-bold text-slate-800">
-                      {c.authorName} • <span className="font-normal text-slate-500">{c.roleLocation}</span>
-                    </p>
+                    <div className="mt-3 border-t border-slate-100 pt-2 text-[11px]">
+                      <p className="font-bold text-slate-800">
+                        {c.authorName} • <span className="font-normal text-slate-500">{c.branchLabel}</span>
+                      </p>
+                      <div className="mt-1 flex items-center justify-between gap-2 text-[10px]">
+                        <span className="text-slate-400">
+                          {c.isTranslated ? "Translated from Google Maps review" : "Original Google Maps review"}
+                        </span>
+                        <a
+                          href={rev.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-teal-700 hover:underline"
+                        >
+                          Verify on Google Maps ↗
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

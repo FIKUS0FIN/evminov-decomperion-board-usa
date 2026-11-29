@@ -166,9 +166,12 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       totalUsd >= 100 &&
       totalUsd <= 5000
     ) {
+      // Intentionally omit payment_method_types so Stripe Dynamic Payment Methods
+      // automatically surfaces Card, Apple Pay, Google Pay, Link, Klarna, and Affirm.
       const stripeBody = new URLSearchParams({
         mode: "payment",
         customer_email: email,
+        billing_address_collection: "auto",
         success_url: `${siteOrigin}/welcome/?order=${orderRef}`,
         cancel_url: `${siteOrigin}/order/?product=${encodeURIComponent(product)}&step=3`,
         "line_items[0][price_data][currency]": stripeCurrency,

@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/types";
+
 export interface PatentDoc {
   id: string;
   docNumber: string;
@@ -7,6 +9,15 @@ export interface PatentDoc {
   image: string;
   caption: string;
   registryUrl: string;
+}
+
+export interface CenterLocalizedFields {
+  name: string;
+  city: string;
+  address: string;
+  hours: string;
+  type: string;
+  features: string[];
 }
 
 export interface CenterLocation {
@@ -21,6 +32,11 @@ export interface CenterLocation {
   features: string[];
   image: string;
   featured: boolean;
+  googleMapsUrl?: string;
+  googleRating?: number;
+  googleReviewCount?: number;
+  websiteUrl?: string;
+  localized: Record<Locale, CenterLocalizedFields>;
 }
 
 export interface ExerciseProtocolItem {
@@ -89,6 +105,16 @@ export const PATENTS: PatentDoc[] = [
     registryUrl: "/images/patents/moh-medical-license.png",
   },
   {
+    id: "ua-sanitary-cert",
+    docNumber: "UA Sanitary № 12.2-18-1/21373",
+    title: "State Sanitary-Epidemiological Conclusion",
+    badge: "Ukraine Product Safety",
+    office: "State Consumer & Sanitary Authority (Kyiv)",
+    image: "/images/patents/sanitary-expertise-certificate-p1.jpg",
+    caption: "Official Ukrainian State Sanitary-Epidemiological Conclusion confirming safe materials and residential/center manufacturing compliance.",
+    registryUrl: "/images/patents/sanitary-expertise-certificate-p2.jpg",
+  },
+  {
     id: "cn-patent",
     docNumber: "CN 1292706A",
     title: "National Intellectual Property Administration",
@@ -130,10 +156,91 @@ export const CENTERS: CenterLocation[] = [
       "1–4 Business Day Insured UPS / FedEx Ground Across All 50 US States",
       "16\" Wood Stud Wall Mounting & Free-Standing Stand Guidance",
       "HSA / FSA Itemized Receipt & LMN Documentation Support",
-      "Multilingual Support (EN, ES, FR, UK, RU)",
+      "Multilingual Support (EN, ES, FR, DE, UK, RU)",
     ],
     image: "/images/authentic/clinic-rehab-center-2.jpg",
     featured: true,
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=4525+San+Fernando+Rd+Unit+H+Glendale+CA+91204",
+    localized: {
+      en: {
+        name: "North American Operations & Fulfillment Hub",
+        city: "Glendale, California (USA)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Mon–Fri: 9:00 AM – 6:00 PM PST",
+        type: "US Fulfillment, Sizing & Support Hub",
+        features: [
+          "1–4 Business Day Insured UPS / FedEx Ground Across All 50 US States",
+          "16\" Wood Stud Wall Mounting & Free-Standing Stand Guidance",
+          "HSA / FSA Itemized Receipt & LMN Documentation Support",
+          "Multilingual Support (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+      es: {
+        name: "Centro de Operaciones y Envíos de Norteamérica",
+        city: "Glendale, California (EE. UU.)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Lun–Vie: 9:00 AM – 6:00 PM PST",
+        type: "Centro de Distribución, Asesoría y Soporte en EE. UU.",
+        features: [
+          "Envío asegurado UPS / FedEx Ground de 1 a 4 días hábiles a los 50 estados",
+          "Guía de montaje en montantes de madera de 16\" y soporte independiente",
+          "Soporte de recibo detallado HSA / FSA y documentación LMN",
+          "Atención multilingüe (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+      fr: {
+        name: "Centre d'Opérations et d'Expédition Amérique du Nord",
+        city: "Glendale, Californie (États-Unis)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Lun–Ven : 9 h 00 – 18 h 00 PST",
+        type: "Hub Logistique, Conseil & Support Amérique du Nord",
+        features: [
+          "Livraison assurée UPS / FedEx aux États-Unis et expédition suivie au Canada",
+          "Guide de fixation sur montants 16\" ou support autoportant sans perçage",
+          "Facture détaillée conforme aux avantages santé et reçus médicaux",
+          "Support multilingue (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+      de: {
+        name: "Nordamerika-Logistik- und Beratungszentrum",
+        city: "Glendale, Kalifornien (USA)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Mo–Fr: 9:00 – 18:00 Uhr PST",
+        type: "US-Fulfillment, Größenberatung & Support-Hub",
+        features: [
+          "Versicherter UPS-/FedEx-Versand in alle 50 US-Bundesstaaten & Kanada",
+          "Montageanleitung für 16-Zoll-Holzständerwerk & Standgestell",
+          "Detaillierte Rechnungsdokumentation für HSA / FSA (mit LMN)",
+          "Mehrsprachiger Support (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+      uk: {
+        name: "Операційний та Логістичний Хаб Північної Америки",
+        city: "Глендейл, Каліфорнія (США)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Пн–Пт: 9:00 – 18:00 PST",
+        type: "Американський хаб відвантаження, підбору та підтримки",
+        features: [
+          "Застрахована курʼєрська доставка по всіх 50 штатах США та в Канаду",
+          "Інструкції з кріплення до US-стійок 16\" або окремої стійки-драбинки",
+          "Деталізовані чеки для HSA / FSA відшкодування (з LMN від лікаря)",
+          "Багатомовна підтримка (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+      ru: {
+        name: "Операционный и Логистический Хаб Северной Америки",
+        city: "Глендейл, Калифорния (США)",
+        address: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+        hours: "Пн–Пт: 9:00 – 18:00 PST",
+        type: "Американский хаб отгрузки, подбора и поддержки",
+        features: [
+          "Застрахованная курьерская доставка по всем 50 штатам США и в Канаду",
+          "Инструкции по монтажу на US-стойки 16\" или напольную стойку-лесенку",
+          "Детализированные чеки для HSA / FSA возмещения (с LMN от врача)",
+          "Многоязычная поддержка (EN, ES, FR, DE, UK, RU)",
+        ],
+      },
+    },
   },
   {
     id: "kyiv-central",
@@ -147,10 +254,466 @@ export const CENTERS: CenterLocation[] = [
     features: [
       "30 Years of Continuous Evminov Methodology Heritage",
       "Certified Method Instructors & Board Calibration",
-      "Specialized Veteran & Athletic Conditioning Programs",
+      "Direct Kyiv Woodcraft Engineering Since 1996",
     ],
     image: "/images/authentic/clinic-rehab-center-1.jpg",
     featured: true,
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=9+Kostolna+St+Kyiv+01001+Ukraine",
+    websiteUrl: "https://evminov.com/",
+    localized: {
+      en: {
+        name: "Historic Flagship Evminov Center (Est. 1996)",
+        city: "Kyiv, Ukraine",
+        address: "9 Kostolna Street, Shevchenkivskyi District, Kyiv, 01001, Ukraine",
+        hours: "Mon–Fri: 9:00 AM – 7:00 PM • Sat: 10:00 AM – 4:00 PM",
+        type: "Original Methodology Headquarters",
+        features: [
+          "30 Years of Continuous Evminov Methodology Heritage",
+          "Certified Method Instructors & Board Calibration",
+          "Direct Kyiv Woodcraft Engineering Since 1996",
+        ],
+      },
+      es: {
+        name: "Centro Histórico Principal Evminov (Est. 1996)",
+        city: "Kiev, Ucrania",
+        address: "Calle Kostolna, 9, distrito Shevchenkivskyi, Kiev, 01001, Ucrania",
+        hours: "Lun–Vie: 9:00 AM – 7:00 PM • Sáb: 10:00 AM – 4:00 PM",
+        type: "Sede Histórica de la Metodología Original",
+        features: [
+          "30 años de continuidad de la metodología Evminov desde 1996",
+          "Instructores certificados y calibración del equipo",
+          "Producción original artesanal en Kiev",
+        ],
+      },
+      fr: {
+        name: "Centre Historique Principal Evminov (Fondé en 1996)",
+        city: "Kiev, Ukraine",
+        address: "9, rue Kostolna, district Shevchenkivskyi, Kiev, 01001, Ukraine",
+        hours: "Lun–Ven : 9 h 00 – 19 h 00 • Sam : 10 h 00 – 16 h 00",
+        type: "Siège Historique de la Méthode Originale",
+        features: [
+          "30 ans d'héritage continu de la méthode Evminov",
+          "Instructeurs certifiés et réglage personnalisé des planches",
+          "Fabrication artisanale d'origine à Kiev depuis 1996",
+        ],
+      },
+      de: {
+        name: "Historisches Stammzentrum Ewminow (gegr. 1996)",
+        city: "Kiew, Ukraine",
+        address: "Kostolna-Straße 9, Kiew, 01001, Ukraine",
+        hours: "Mo–Fr: 9:00 – 19:00 Uhr • Sa: 10:00 – 16:00 Uhr",
+        type: "Stammsitz der Originalmethode",
+        features: [
+          "30 Jahre ununterbrochene Ewminow-Methodik seit 1996",
+          "Zertifizierte Methodik-Trainer & Board-Kalibrierung",
+          "Original-Fertigung und Qualitätskontrolle in Kiew",
+        ],
+      },
+      uk: {
+        name: "Історичний Флагманський Центр Євмінова (з 1996 р.)",
+        city: "Київ, Україна",
+        address: "вул. Костьольна, 9, Шевченківський район, Київ, 01001, Україна",
+        hours: "Пн–Пт: 9:00 – 19:00 • Сб: 10:00 – 16:00",
+        type: "Центральний штаб оригінальної методики",
+        features: [
+          "30 років безперервної історії Методики Євмінова з 1996 року",
+          "Сертифіковані інструктори ЛФК та калібрування Профілакторів",
+          "Пряме київське виробництво з контролем серійного паспорта",
+        ],
+      },
+      ru: {
+        name: "Исторический Флагманский Центр Евминова (с 1996 г.)",
+        city: "Киев, Украина",
+        address: "ул. Костёльная, 9, Шевченковский район, Киев, 01001, Украина",
+        hours: "Пн–Пт: 9:00 – 19:00 • Сб: 10:00 – 16:00",
+        type: "Центральный штаб оригинальной методики",
+        features: [
+          "30 лет непрерывной истории Методики Евминова с 1996 года",
+          "Сертифицированные инструкторы ЛФК и калибровка Профилакторов",
+          "Оригинальное киевское производство с паспортом изделия",
+        ],
+      },
+    },
+  },
+  {
+    id: "odesa-prymorskyi",
+    name: "Evminov Center — Prymorskyi District (Central Odesa)",
+    city: "Odesa, Ukraine",
+    address: "17 Preobrazhenska St, Odesa, Odesa Oblast, 65000, Ukraine",
+    phones: ["+380 98 900 9293"],
+    email: "info@evminov.com",
+    hours: "Mon, Wed–Fri: 8:00 AM – 8:00 PM • Tue: 9:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+    type: "Verified Official Regional Branch",
+    features: [
+      "Certified Therapeutic Exercise (LFK), Posture Conditioning & Massage",
+      "Individualized Board Inclination & Session Guidance",
+      "Verified 4.9★ Google Maps Rating (43 Reviews)",
+    ],
+    image: "/images/centers/odesa-center-rehab.jpg",
+    featured: true,
+    googleMapsUrl: "https://maps.app.goo.gl/ukqKcCcqU5QWjFH99",
+    googleRating: 4.9,
+    googleReviewCount: 43,
+    websiteUrl: "https://evminov.od.ua/",
+    localized: {
+      en: {
+        name: "Evminov Center — Prymorskyi District (Central Odesa)",
+        city: "Odesa, Ukraine",
+        address: "17 Preobrazhenska St, Odesa, Odesa Oblast, 65000, Ukraine",
+        hours: "Mon, Wed–Fri: 8:00 AM – 8:00 PM • Tue: 9:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+        type: "Verified Official Regional Branch",
+        features: [
+          "Certified Therapeutic Exercise (LFK), Posture Conditioning & Massage",
+          "Individualized Board Inclination & Session Guidance",
+          "Verified 4.9★ Google Maps Rating (43 Reviews)",
+        ],
+      },
+      es: {
+        name: "Centro Evminov — Distrito Prymorskyi (Centro de Odesa)",
+        city: "Odesa, Ucrania",
+        address: "Calle Preobrazhenska, 17, Odesa, 65000, Ucrania",
+        hours: "Lun, Mié–Vie: 8:00 – 20:00 • Mar: 9:00 – 20:00 • Sáb–Dom: 9:00 – 18:00",
+        type: "Sucursal Regional Oficial Verificada",
+        features: [
+          "Gimnasia postural certificada, masaje y kinesiología",
+          "Ajuste individual de inclinación en tabla Evminov",
+          "Calificación verificada 4.9★ en Google Maps (43 reseñas)",
+        ],
+      },
+      fr: {
+        name: "Centre Evminov — District Prymorskyi (Centre d'Odessa)",
+        city: "Odessa, Ukraine",
+        address: "17, rue Preobrazhenska, Odessa, 65000, Ukraine",
+        hours: "Lun, Mer–Ven : 8 h – 20 h • Mar : 9 h – 20 h • Sam–Dim : 9 h – 18 h",
+        type: "Centre Régional Officiel Vérifié",
+        features: [
+          "Kinésithérapie douce, posture du dos et massage thérapeutique",
+          "Réglage personnalisé de l'inclinaison de la planche",
+          "Note Google Maps vérifiée 4,9★ (43 avis)",
+        ],
+      },
+      de: {
+        name: "Ewminow-Zentrum — Bezirk Prymorskyj (Zentrum Odessa)",
+        city: "Odessa, Ukraine",
+        address: "Preobraschenska-Str. 17, Odessa, 65000, Ukraine",
+        hours: "Mo, Mi–Fr: 8:00 – 20:00 • Di: 9:00 – 20:00 • Sa–So: 9:00 – 18:00",
+        type: "Verifiziertes Offizielles Regionalzentrum",
+        features: [
+          "Zertifizierte Bewegungstherapie, Haltungstraining & Massage",
+          "Individuelle Neigungseinstellung am Ewminow-Board",
+          "Verifizierte 4,9★ Google-Maps-Bewertung (43 Rezensionen)",
+        ],
+      },
+      uk: {
+        name: "Центр Євмінова — Приморський район (Центр Одеси)",
+        city: "Одеса, Україна",
+        address: "вул. Преображенська, 17, Одеса, 65000, Україна",
+        hours: "Пн, Ср–Пт: 8:00 – 20:00 • Вт: 9:00 – 20:00 • Сб–Нд: 9:00 – 18:00",
+        type: "Офіційна верифікована філія",
+        features: [
+          "Сертифікована ЛФК, заняття на Профілакторі Євмінова та масаж",
+          "Індивідуальний підбір кута нахилу та програми постави",
+          "Підтверджений рейтинг Google Maps 4.9★ (43 відгуки)",
+        ],
+      },
+      ru: {
+        name: "Центр Евминова — Приморский район (Центр Одессы)",
+        city: "Одесса, Украина",
+        address: "ул. Преображенская, 17, Одесса, 65000, Украина",
+        hours: "Пн, Ср–Пт: 8:00 – 20:00 • Вт: 9:00 – 20:00 • Сб–Вс: 9:00 – 18:00",
+        type: "Официальный верифицированный филиал",
+        features: [
+          "Сертифицированная ЛФК, занятия на Профилакторе Евминова и массаж",
+          "Индивидуальный подбор угла наклона и программы осанки",
+          "Подтверждённый рейтинг Google Maps 4.9★ (43 отзыва)",
+        ],
+      },
+    },
+  },
+  {
+    id: "odesa-tairova",
+    name: "Evminov Center — Tairova (Kyivskyi District, Odesa)",
+    city: "Odesa, Ukraine",
+    address: "62 Levitana St, Kaskad Residential Complex, Office 5N, Odesa, 65000, Ukraine",
+    phones: ["+380 98 900 9293"],
+    email: "info@evminov.com",
+    hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+    type: "Verified Official Regional Branch",
+    features: [
+      "Youth & Adult Posture Conditioning on Original Evminov Boards",
+      "Supervised Instructor Sessions & Massage Support",
+      "Verified 4.5★ Google Maps Rating (87 Reviews)",
+    ],
+    image: "/images/authentic/clinic-rehab-center-1.jpg",
+    featured: true,
+    googleMapsUrl: "https://maps.app.goo.gl/XcD6mPdNJsCEu1GY7",
+    googleRating: 4.5,
+    googleReviewCount: 87,
+    websiteUrl: "https://evminov.od.ua/",
+    localized: {
+      en: {
+        name: "Evminov Center — Tairova (Kyivskyi District, Odesa)",
+        city: "Odesa, Ukraine",
+        address: "62 Levitana St, Kaskad Residential Complex, Office 5N, Odesa, 65000, Ukraine",
+        hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+        type: "Verified Official Regional Branch",
+        features: [
+          "Youth & Adult Posture Conditioning on Original Evminov Boards",
+          "Supervised Instructor Sessions & Massage Support",
+          "Verified 4.5★ Google Maps Rating (87 Reviews)",
+        ],
+      },
+      es: {
+        name: "Centro Evminov — Tairova (Distrito Kyivskyi, Odesa)",
+        city: "Odesa, Ucrania",
+        address: "Calle Levitana, 62, Complejo Kaskad, oficina 5N, Odesa, 65000, Ucrania",
+        hours: "Lun–Vie: 8:00 – 20:00 • Sáb–Dom: 9:00 – 18:00",
+        type: "Sucursal Regional Oficial Verificada",
+        features: [
+          "Sesiones juveniles y adultas en tablas originales Evminov",
+          "Instructores supervisados y masaje postural",
+          "Calificación verificada 4.5★ en Google Maps (87 reseñas)",
+        ],
+      },
+      fr: {
+        name: "Centre Evminov — Tairova (District Kyivskyi, Odessa)",
+        city: "Odessa, Ukraine",
+        address: "62, rue Levitana, Résidence Kaskad, bureau 5N, Odessa, 65000, Ukraine",
+        hours: "Lun–Ven : 8 h – 20 h • Sam–Dim : 9 h – 18 h",
+        type: "Centre Régional Officiel Vérifié",
+        features: [
+          "Séances encadrées adultes & jeunes sur planches Evminov d'origine",
+          "Accompagnement personnalisé par des instructeurs certifiés",
+          "Note Google Maps vérifiée 4,5★ (87 avis)",
+        ],
+      },
+      de: {
+        name: "Ewminow-Zentrum — Tairowa (Bezirk Kyjiwskyj, Odessa)",
+        city: "Odessa, Ukraine",
+        address: "Lewitana-Str. 62, Wohnkomplex Kaskad, Büro 5N, Odessa, 65000, Ukraine",
+        hours: "Mo–Fr: 8:00 – 20:00 • Sa–So: 9:00 – 18:00",
+        type: "Verifiziertes Offizielles Regionalzentrum",
+        features: [
+          "Jugend- und Erwachsenentraining auf originalen Ewminow-Boards",
+          "Betreute LFK-Einheiten & Rückenmassage",
+          "Verifizierte 4,5★ Google-Maps-Bewertung (87 Rezensionen)",
+        ],
+      },
+      uk: {
+        name: "Центр Євмінова на Таїрова (Київський район, Одеса)",
+        city: "Одеса, Україна",
+        address: "вул. Левітана, 62, ЖК «Каскад», офіс 5Н, Одеса, 65000, Україна",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Нд: 9:00 – 18:00",
+        type: "Офіційна верифікована філія",
+        features: [
+          "Заняття для дітей та дорослих на оригінальних Профілакторах Євмінова",
+          "Персональний супровід інструкторів ЛФК і масаж",
+          "Підтверджений рейтинг Google Maps 4.5★ (87 відгуків)",
+        ],
+      },
+      ru: {
+        name: "Центр Евминова на Таирова (Киевский район, Одесса)",
+        city: "Одесса, Украина",
+        address: "ул. Левитана, 62, ЖК «Каскад», офис 5Н, Одесса, 65000, Украина",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Вс: 9:00 – 18:00",
+        type: "Официальный верифицированный филиал",
+        features: [
+          "Занятия для детей и взрослых на оригинальных Профилакторах Евминова",
+          "Персональное сопровождение инструкторов ЛФК и массаж",
+          "Подтверждённый рейтинг Google Maps 4.5★ (87 отзывов)",
+        ],
+      },
+    },
+  },
+  {
+    id: "odesa-cheremushky",
+    name: "Evminov Center — Cheremushky (Malynovskyi District, Odesa)",
+    city: "Odesa, Ukraine",
+    address: "23/1 Kosmonavtiv St, Odesa, Odesa Oblast, 65000, Ukraine",
+    phones: ["+380 98 900 9293"],
+    email: "info@evminov.com",
+    hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+    type: "Verified Official Regional Branch",
+    features: [
+      "Lumbar Comfort Exercises & Guided Kinesitherapy",
+      "Experienced LFK Coaches & Back Massage Specialists",
+      "Verified 4.5★ Google Maps Rating (66 Reviews)",
+    ],
+    image: "/images/centers/odesa-center-rehab.jpg",
+    featured: true,
+    googleMapsUrl: "https://maps.app.goo.gl/qwaztC6WijN5H3ma9",
+    googleRating: 4.5,
+    googleReviewCount: 66,
+    websiteUrl: "https://evminov.od.ua/",
+    localized: {
+      en: {
+        name: "Evminov Center — Cheremushky (Malynovskyi District, Odesa)",
+        city: "Odesa, Ukraine",
+        address: "23/1 Kosmonavtiv St, Odesa, Odesa Oblast, 65000, Ukraine",
+        hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+        type: "Verified Official Regional Branch",
+        features: [
+          "Lumbar Comfort Exercises & Guided Kinesitherapy",
+          "Experienced LFK Coaches & Back Massage Specialists",
+          "Verified 4.5★ Google Maps Rating (66 Reviews)",
+        ],
+      },
+      es: {
+        name: "Centro Evminov — Cheremushky (Distrito Malynovskyi, Odesa)",
+        city: "Odesa, Ucrania",
+        address: "Calle Kosmonavtiv, 23/1, Odesa, 65000, Ucrania",
+        hours: "Lun–Vie: 8:00 – 20:00 • Sáb–Dom: 9:00 – 18:00",
+        type: "Sucursal Regional Oficial Verificada",
+        features: [
+          "Ejercicios de alivio lumbar y kinesioterapia guiada",
+          "Entrenadores LFK y especialistas en masaje de espalda",
+          "Calificación verificada 4.5★ en Google Maps (66 reseñas)",
+        ],
+      },
+      fr: {
+        name: "Centre Evminov — Cheremushky (District Malynovskyi, Odessa)",
+        city: "Odessa, Ukraine",
+        address: "23/1, rue Kosmonavtiv, Odessa, 65000, Ukraine",
+        hours: "Lun–Ven : 8 h – 20 h • Sam–Dim : 9 h – 18 h",
+        type: "Centre Régional Officiel Vérifié",
+        features: [
+          "Exercices lombaires doux et kinésithérapie encadrée",
+          "Spécialistes du massage du dos et coachs certifiés",
+          "Note Google Maps vérifiée 4,5★ (66 avis)",
+        ],
+      },
+      de: {
+        name: "Ewminow-Zentrum — Tscheremuschky (Odessa)",
+        city: "Odessa, Ukraine",
+        address: "Kosmonawtiw-Str. 23/1, Odessa, 65000, Ukraine",
+        hours: "Mo–Fr: 8:00 – 20:00 • Sa–So: 9:00 – 18:00",
+        type: "Verifiziertes Offizielles Regionalzentrum",
+        features: [
+          "Lendenwirbel-Entlastungsübungen & geführte Kinesiotherapie",
+          "Erfahrene LFK-Trainer und Massagespezialisten",
+          "Verifizierte 4,5★ Google-Maps-Bewertung (66 Rezensionen)",
+        ],
+      },
+      uk: {
+        name: "Центр Євмінова на Черемушках (Малиновський район, Одеса)",
+        city: "Одеса, Україна",
+        address: "вул. Космонавтів, 23/1, Одеса, 65000, Україна",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Нд: 9:00 – 18:00",
+        type: "Офіційна верифікована філія",
+        features: [
+          "Вправи для комфорту попереку та керована кінезіотерапія",
+          "Досвідчені тренери ЛФК і спеціалісти з масажу спини",
+          "Підтверджений рейтинг Google Maps 4.5★ (66 відгуків)",
+        ],
+      },
+      ru: {
+        name: "Центр Евминова на Черёмушках (Малиновский район, Одесса)",
+        city: "Одесса, Украина",
+        address: "ул. Космонавтов, 23/1, Одесса, 65000, Украина",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Вс: 9:00 – 18:00",
+        type: "Официальный верифицированный филиал",
+        features: [
+          "Упражнения для комфорта поясницы и управляемая кинезиотерапия",
+          "Опытные тренеры ЛФК и специалисты по массажу спины",
+          "Подтверждённый рейтинг Google Maps 4.5★ (66 отзывов)",
+        ],
+      },
+    },
+  },
+  {
+    id: "odesa-kotovskoho",
+    name: "Evminov Center — Kotovskoho (Peresypskyi District, Odesa)",
+    city: "Odesa, Ukraine",
+    address: "24 Heroiv oborony Odesy St, Odesa, Odesa Oblast, 65000, Ukraine",
+    phones: ["+380 98 900 9293"],
+    email: "info@evminov.com",
+    hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+    type: "Verified Official Regional Branch",
+    features: [
+      "Group & Individual Spine Conditioning Classes (Children & Adults)",
+      "Highest Local Review Volume — Verified 4.7★ Google Maps Rating (100 Reviews)",
+      "Home Board Fitting & Consultation Support",
+    ],
+    image: "/images/authentic/clinic-rehab-center-2.jpg",
+    featured: true,
+    googleMapsUrl: "https://maps.app.goo.gl/J4jYHXmb6WYDHYTZA",
+    googleRating: 4.7,
+    googleReviewCount: 100,
+    websiteUrl: "https://evminov.od.ua/",
+    localized: {
+      en: {
+        name: "Evminov Center — Kotovskoho (Peresypskyi District, Odesa)",
+        city: "Odesa, Ukraine",
+        address: "24 Heroiv oborony Odesy St, Odesa, Odesa Oblast, 65000, Ukraine",
+        hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
+        type: "Verified Official Regional Branch",
+        features: [
+          "Group & Individual Spine Conditioning Classes (Children & Adults)",
+          "Highest Local Review Volume — Verified 4.7★ Google Maps Rating (100 Reviews)",
+          "Home Board Fitting & Consultation Support",
+        ],
+      },
+      es: {
+        name: "Centro Evminov — Kotovskoho (Distrito Peresypskyi, Odesa)",
+        city: "Odesa, Ucrania",
+        address: "Calle Heroiv oborony Odesy, 24, Odesa, 65000, Ucrania",
+        hours: "Lun–Vie: 8:00 – 20:00 • Sáb–Dom: 9:00 – 18:00",
+        type: "Sucursal Regional Oficial Verificada",
+        features: [
+          "Clases grupales e individuales para niños y adultos",
+          "Mayor volumen de opiniones — 4.7★ en Google Maps (100 reseñas)",
+          "Asesoría de montaje y técnica en el hogar",
+        ],
+      },
+      fr: {
+        name: "Centre Evminov — Kotovskoho (District Peresypskyi, Odessa)",
+        city: "Odessa, Ukraine",
+        address: "24, rue Heroiv oborony Odesy, Odessa, 65000, Ukraine",
+        hours: "Lun–Ven : 8 h – 20 h • Sam–Dim : 9 h – 18 h",
+        type: "Centre Régional Officiel Vérifié",
+        features: [
+          "Séances collectives et individuelles (enfants et adultes)",
+          "Note Google Maps vérifiée 4,7★ (100 avis vérifiés)",
+          "Conseils d'installation à domicile",
+        ],
+      },
+      de: {
+        name: "Ewminow-Zentrum — Kotowskoho (Bezirk Peressypskyj, Odessa)",
+        city: "Odessa, Ukraine",
+        address: "Heroiw oborony Odesy Str. 24, Odessa, 65000, Ukraine",
+        hours: "Mo–Fr: 8:00 – 20:00 • Sa–So: 9:00 – 18:00",
+        type: "Verifiziertes Offizielles Regionalzentrum",
+        features: [
+          "Gruppen- und Einzeltraining für Kinder und Erwachsene",
+          "Verifizierte 4,7★ Google-Maps-Bewertung (100 Rezensionen)",
+          "Individuelle Heimboard-Beratung",
+        ],
+      },
+      uk: {
+        name: "Центр Євмінова на селищі Котовського (Пересипський район, Одеса)",
+        city: "Одеса, Україна",
+        address: "вул. Героїв оборони Одеси, 24, Одеса, 65000, Україна",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Нд: 9:00 – 18:00",
+        type: "Офіційна верифікована філія",
+        features: [
+          "Групові та індивідуальні заняття ЛФК для дітей і дорослих",
+          "Підтверджений рейтинг Google Maps 4.7★ (100 відгуків)",
+          "Консультації щодо домашніх занять на Профілакторі",
+        ],
+      },
+      ru: {
+        name: "Центр Евминова на посёлке Котовского (Пересыпский район, Одесса)",
+        city: "Одесса, Украина",
+        address: "ул. Героев обороны Одессы, 24, Одесса, 65000, Украина",
+        hours: "Пн–Пт: 8:00 – 20:00 • Сб–Вс: 9:00 – 18:00",
+        type: "Официальный верифицированный филиал",
+        features: [
+          "Групповые и индивидуальные занятия ЛФК для детей и взрослых",
+          "Подтверждённый рейтинг Google Maps 4.7★ (100 отзывов)",
+          "Консультации по домашним занятиям на Профилакторе",
+        ],
+      },
+    },
   },
   {
     id: "lviv-branch",
@@ -164,19 +727,63 @@ export const CENTERS: CenterLocation[] = [
     features: ["Certified Evminov Instructors", "Youth Posture & Athletic Recovery Sessions"],
     image: "/images/centers/lviv-center-rehab.jpg",
     featured: false,
-  },
-  {
-    id: "odesa-branch",
-    name: "Southern Regional Center",
-    city: "Odesa, Ukraine",
-    address: "78 Kanatna St, Odesa, Ukraine",
-    phones: ["+380 (48) 722-61-54"],
-    email: "info@evminov.com",
-    hours: "Mon–Fri: 8:00 AM – 8:00 PM • Sat–Sun: 9:00 AM – 6:00 PM",
-    type: "Regional Partner Center",
-    features: ["Official Evminov Regional Branch", "Home Board Fitting & Consultations"],
-    image: "/images/centers/odesa-center-rehab.jpg",
-    featured: false,
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=20+Zaliznychna+St+Lviv+Ukraine",
+    localized: {
+      en: {
+        name: "Western Ukraine Regional Center",
+        city: "Lviv, Ukraine",
+        address: "20 Zaliznychna St, Lviv, Ukraine",
+        hours: "Mon–Fri: 9:00 AM – 7:00 PM • Sat: 10:00 AM – 3:00 PM",
+        type: "Regional Partner Center",
+        features: ["Certified Evminov Instructors", "Youth Posture & Athletic Recovery Sessions"],
+      },
+      es: {
+        name: "Centro Regional de Ucrania Occidental",
+        city: "Leópolis, Ucrania",
+        address: "Calle Zaliznychna, 20, Leópolis, Ucrania",
+        hours: "Lun–Vie: 9:00 – 19:00 • Sáb: 10:00 – 15:00",
+        type: "Centro Regional Asociado",
+        features: ["Instructores certificados Evminov", "Sesiones de postura juvenil y recuperación atlética"],
+      },
+      fr: {
+        name: "Centre Régional Ouest de l'Ukraine",
+        city: "Lviv, Ukraine",
+        address: "20, rue Zaliznychna, Lviv, Ukraine",
+        hours: "Lun–Ven : 9 h – 19 h • Sam : 10 h – 15 h",
+        type: "Centre Régional Partenaire",
+        features: ["Instructeurs Evminov certifiés", "Séances posture jeunesse & récupération sportive"],
+      },
+      de: {
+        name: "Regionalzentrum Westukraine",
+        city: "Lwiw, Ukraine",
+        address: "Salisnytschna-Str. 20, Lwiw, Ukraine",
+        hours: "Mo–Fr: 9:00 – 19:00 • Sa: 10:00 – 15:00",
+        type: "Regionales Partnerzentrum",
+        features: ["Zertifizierte Ewminow-Trainer", "Jugend-Haltungstraining & sportliche Regeneration"],
+      },
+      uk: {
+        name: "Регіональний Центр Євмінова (Західна Україна)",
+        city: "Львів, Україна",
+        address: "вул. Залізнична, 20, Львів, Україна",
+        hours: "Пн–Пт: 9:00 – 19:00 • Сб: 10:00 – 15:00",
+        type: "Регіональний партнерський центр",
+        features: [
+          "Сертифіковані інструктори методики Євмінова",
+          "Програми формування постави для молоді та відновлення атлетів",
+        ],
+      },
+      ru: {
+        name: "Региональный Центр Евминова (Западная Украина)",
+        city: "Львов, Украина",
+        address: "ул. Железнодорожная, 20, Львов, Украина",
+        hours: "Пн–Пт: 9:00 – 19:00 • Сб: 10:00 – 15:00",
+        type: "Региональный партнёрский центр",
+        features: [
+          "Сертифицированные инструкторы методики Евминова",
+          "Программы осанки для молодёжи и восстановления спортсменов",
+        ],
+      },
+    },
   },
   {
     id: "eu-network",
@@ -187,9 +794,59 @@ export const CENTERS: CenterLocation[] = [
     email: "support@evminovusa.com",
     hours: "Mon–Fri: 8:30 AM – 6:30 PM CET",
     type: "European Distribution & Onboarding",
-    features: ["Direct EU Shipping (EUR)", "Multilingual Onboarding (EN, FR, UK, PL, IT)"],
+    features: ["Direct EU Shipping", "Multilingual Onboarding (EN, FR, DE, UK, PL, IT)"],
     image: "/images/centers/poland-center-rehab.jpg",
     featured: false,
+    localized: {
+      en: {
+        name: "European Partner Network (EU)",
+        city: "Warsaw & Krakow, Poland / Italy",
+        address: "Evminov EU Distribution & Partner Centers (Poland & Italy)",
+        hours: "Mon–Fri: 8:30 AM – 6:30 PM CET",
+        type: "European Distribution & Onboarding",
+        features: ["Tracked EU Delivery Logistics", "Multilingual Onboarding (EN, FR, DE, UK, PL, IT)"],
+      },
+      es: {
+        name: "Red Europea de Centros Asociados (UE)",
+        city: "Varsovia y Cracovia, Polonia / Italia",
+        address: "Centros asociados y distribución Evminov UE (Polonia e Italia)",
+        hours: "Lun–Vie: 8:30 – 18:30 CET",
+        type: "Distribución y Asesoría en Europa",
+        features: ["Logística de envío en la UE", "Acompañamiento multilingüe"],
+      },
+      fr: {
+        name: "Réseau Européen de Partenaires (UE)",
+        city: "Varsovie & Cracovie, Pologne / Italie",
+        address: "Centres partenaires & logistique UE Evminov (Pologne & Italie)",
+        hours: "Lun–Ven : 8 h 30 – 18 h 30 CET",
+        type: "Logistique & Accompagnement Europe",
+        features: ["Expédition suivie dans l'UE", "Support multilingue (EN, FR, DE, UK, PL, IT)"],
+      },
+      de: {
+        name: "Europäisches Partnernetzwerk (EU)",
+        city: "Warschau & Krakau, Polen / Italien",
+        address: "Ewminow-EU-Logistik & Partnerzentren (Polen & Italien)",
+        hours: "Mo–Fr: 8:30 – 18:30 Uhr MEZ",
+        type: "Europäischer Vertrieb & Beratung",
+        features: ["EU-weiter Kurierversand", "Mehrsprachige Einführung (EN, FR, DE, UK, PL, IT)"],
+      },
+      uk: {
+        name: "Європейська Партнерська Мережа (ЄС)",
+        city: "Варшава та Краків, Польща / Італія",
+        address: "Центри та дистрибуція Євмінова в ЄС (Польща та Італія)",
+        hours: "Пн–Пт: 8:30 – 18:30 CET",
+        type: "Європейська логістика та підтримка",
+        features: ["Відстежувана доставка по Євросоюзу", "Багатомовна підтримка"],
+      },
+      ru: {
+        name: "Европейская Партнёрская Сеть (ЕС)",
+        city: "Варшава и Краков, Польша / Италия",
+        address: "Центры и дистрибуция Евминова в ЕС (Польша и Италия)",
+        hours: "Пн–Пт: 8:30 – 18:30 CET",
+        type: "Европейская логистика и поддержка",
+        features: ["Отслеживаемая доставка по Евросоюзу", "Многоязычная поддержка"],
+      },
+    },
   },
 ];
 

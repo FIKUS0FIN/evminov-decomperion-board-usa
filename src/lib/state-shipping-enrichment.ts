@@ -251,7 +251,7 @@ function getRelevantProtocolsAndReviews(
 } {
   if (TECH_HUB_STATES.has(state.code)) {
     return {
-      reviewIds: ["rev-swe-seattle", "rev-dentist-toronto"],
+      reviewIds: ["gmap-prymorskyi-irina-posture", "gmap-tairova-karina-l"],
       links: [
         {
           href: "/conditions/software-engineers-it-neck-back-protocol/",
@@ -273,7 +273,7 @@ function getRelevantProtocolsAndReviews(
   }
   if (FREIGHT_CORRIDOR_STATES.has(state.code)) {
     return {
-      reviewIds: ["rev-cdl-chicago", "rev-lifter-austin"],
+      reviewIds: ["gmap-cheremushky-olya-savchenko", "gmap-cheremushky-daryna-navrotska"],
       links: [
         {
           href: "/conditions/cdl-truck-drivers-spine-decompression/",
@@ -295,7 +295,7 @@ function getRelevantProtocolsAndReviews(
   }
   if (WARM_OR_COASTAL_STATES.has(state.code)) {
     return {
-      reviewIds: ["rev-veteran-tampa", "rev-family-montreal"],
+      reviewIds: ["gmap-prymorskyi-maryna-podrugina", "gmap-kotovskoho-tatiana-vasylchenko"],
       links: [
         {
           href: "/guides/inversion-table-alternative-high-blood-pressure-seniors/",
@@ -316,7 +316,7 @@ function getRelevantProtocolsAndReviews(
     };
   }
   return {
-    reviewIds: ["rev-nurse-sacramento", "rev-heritage-brooklyn"],
+    reviewIds: ["gmap-tairova-viktoriia-pieganova", "gmap-kotovskoho-oleksandr-boiko"],
     links: [
       {
         href: "/guides/hsa-fsa-spinal-decompression-lmn-guide/",

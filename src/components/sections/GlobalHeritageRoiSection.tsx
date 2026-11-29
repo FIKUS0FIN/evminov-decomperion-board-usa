@@ -2,13 +2,57 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Calculator, Globe2, TrendingDown } from "lucide-react";
+import { ArrowRight, Calculator, ExternalLink, Globe2, MapPin, Star, TrendingDown } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { GLOBAL_ROI_COPY } from "@/i18n/locales/home-part1";
+import { CENTERS } from "@/data/heritage";
+import { GLOBAL_BRAND_RATING } from "@/data/reviews";
 import { getLocalizedHref } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
 import { PRODUCTS } from "@/data/products";
 import { EvminovLogo } from "@/components/brand/EvminovLogo";
+
+const NETWORK_STRIP_COPY: Record<
+  Locale,
+  { badge: string; title: string; allCentersCta: string; reviewsWord: string }
+> = {
+  en: {
+    badge: "Official Stores & Physical Network",
+    title: "Verified Evaluations & Official Evminov Spine Centers (Inspect on Google Maps)",
+    allCentersCta: "All Centers & Kyiv HQ",
+    reviewsWord: "verified evaluations & official stores",
+  },
+  es: {
+    badge: "Tiendas Oficiales y Red Física",
+    title: "Evaluaciones Verificadas y Centros Oficiales Evminov (Google Maps)",
+    allCentersCta: "Todos los Centros",
+    reviewsWord: "evaluaciones verificadas y tiendas oficiales",
+  },
+  fr: {
+    badge: "Boutiques Officielles & Réseau Physique",
+    title: "Évaluations Vérifiées & Centres Officiels Evminov (Google Maps)",
+    allCentersCta: "Tous les Centres",
+    reviewsWord: "évaluations vérifiées & centres officiels",
+  },
+  de: {
+    badge: "Offizielle Shops & Zentren-Netzwerk",
+    title: "Verifizierte Bewertungen & Offizielle Ewminow-Zentren (Google Maps)",
+    allCentersCta: "Alle Zentren & Kiew",
+    reviewsWord: "verifizierte Bewertungen & offizielle Standorte",
+  },
+  uk: {
+    badge: "Офіційні представництва та мережа центрів",
+    title: "Перевірені оцінки та офіційні Центри Євмінова (профілі в Google Maps)",
+    allCentersCta: "Усі центри та Київ",
+    reviewsWord: "перевірені оцінки та офіційні представництва",
+  },
+  ru: {
+    badge: "Официальные магазины и сеть центров",
+    title: "Проверенные оценки и официальные Центры Евминова (на Google Maps)",
+    allCentersCta: "Все центры и Киев",
+    reviewsWord: "проверенные оценки и официальные магазины",
+  },
+};
 
 export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
   const c = GLOBAL_ROI_COPY[lang];
@@ -196,6 +240,63 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Physical Evminov Center Network Strip (Google Maps Verified) */}
+        <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-extrabold text-amber-900">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                {GLOBAL_BRAND_RATING.ratingValue}★ • {GLOBAL_BRAND_RATING.reviewCount}+{" "}
+                {NETWORK_STRIP_COPY[lang].reviewsWord}
+              </span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                {NETWORK_STRIP_COPY[lang].badge}
+              </span>
+            </div>
+            <Link
+              href={getLocalizedHref("/centers/#directory", lang)}
+              className="inline-flex items-center gap-1.5 text-xs font-black text-teal-800 hover:underline"
+            >
+              <span>{NETWORK_STRIP_COPY[lang].allCentersCta}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <p className="mt-2 font-display text-base font-black text-slate-950 sm:text-lg">
+            {NETWORK_STRIP_COPY[lang].title}
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {CENTERS.filter((center) => center.googleRating && center.googleMapsUrl).map((center) => {
+              const lc = center.localized[lang] ?? center.localized.en;
+              return (
+                <a
+                  key={center.id}
+                  href={center.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-xs transition hover:border-teal-600 hover:bg-white hover:shadow-sm"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 font-black text-amber-700">
+                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                        {center.googleRating?.toFixed(1)} ({center.googleReviewCount})
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-teal-700" />
+                    </div>
+                    <p className="mt-2 font-display text-sm font-black text-slate-950">
+                      {lc.name}
+                    </p>
+                  </div>
+                  <p className="mt-2 flex items-start gap-1.5 text-[11px] text-slate-600">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
+                    <span>{lc.address}</span>
+                  </p>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

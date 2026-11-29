@@ -51,6 +51,8 @@ export const SITE_CONFIG = {
   },
   socialProfiles: [
     "https://www.youtube.com/channel/UCwsC2K28uWYijzAKnZljzsw",
+    "https://evminov.com/",
+    "https://evminov.od.ua/",
     "https://evminovusa.com/",
     "https://evminovcanada.com/",
   ],

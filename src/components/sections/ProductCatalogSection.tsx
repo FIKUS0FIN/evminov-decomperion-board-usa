@@ -60,12 +60,12 @@ const ARIA_NEXT_PHOTO: Record<Locale, string> = {
 };
 
 const RATING_SUFFIX: Record<Locale, string> = {
-  en: "reviews • 30-yr method",
-  es: "reseñas • 30 años",
-  fr: "avis • méthode 30 ans",
-  de: "Bewertungen • seit 1996",
-  uk: "відгуків • 30 років",
-  ru: "отзывов • 30 лет",
+  en: "verified evaluations & official stores",
+  es: "evaluaciones verificadas y tiendas oficiales",
+  fr: "évaluations vérifiées & boutiques officielles",
+  de: "verifizierte Bewertungen & offizielle Shops",
+  uk: "перевірені оцінки та офіційні представництва",
+  ru: "проверенные оценки и официальные магазины",
 };
 
 export function ProductCard({
