@@ -7,7 +7,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   es: [
     {
       question: "¿Cómo se monta la tabla Evminov en paredes estándar de EE. UU. (tablaroca y vigas de 16\")?",
-      answer: "Las paredes de EE. UU. tienen vigas de madera cada 16 pulgadas detrás de la tablaroca. Cada tabla incluye soporte de acero (>400 lb) y tornillos: localice una sola viga, fíjelo en ~15 min y pliegue la tabla a 6 cm. Los inquilinos pueden añadir el Soporte Independiente ($275) sin taladrar.",
+      answer: `Las paredes de Norteamérica tienen vigas de madera cada 16 pulgadas detrás de la tablaroca. Cada tabla incluye soporte de acero (>400 lb) y tornillos: localice una sola viga, fíjelo en ~15 min y pliegue la tabla a 6 cm. Los inquilinos pueden añadir el Soporte Independiente (${IS_CANADA ? "$395 CAD" : "$275"}) sin taladrar.`,
     },
     {
       question: "¿Puedo usar fondos HSA o FSA antes de impuestos en Estados Unidos?",
@@ -19,7 +19,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "¿Cuánto tiempo y dinero ahorra frente a visitas recurrentes a clínicas?",
-      answer: "2 visitas semanales a $80–$120 suman $3,500–$6,000+ al año más 200+ horas de traslados. Una tabla Evminov de $475 (garantía 1 año) se paga en 4–6 sesiones y sirve a toda la familia.",
+      answer: `2 visitas semanales a $80–$120 suman $3,500–$6,000+ al año más 200+ horas de traslados. Una tabla Evminov desde ${IS_CANADA ? "$620 CAD" : "$455"} (garantía 1 año) se paga en 4–6 sesiones y sirve a toda la familia.`,
     },
     {
       question: "¿Cómo ayuda la tabla Evminov a quienes trabajan sentados 8+ horas al día?",
@@ -35,7 +35,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "¿Por qué se llama el método «Cepillo de Dientes para la Columna»?",
-      answer: "Cepillamos 32 dientes cada día, pero descuidamos 32–34 vértebras. Una tabla de $475 usada 20 años por una familia de 3 cuesta unos $7.50 por persona al año.",
+      answer: `Cepillamos 32 dientes cada día, pero descuidamos 32–34 vértebras. Una tabla desde ${IS_CANADA ? "$620 CAD" : "$455"} usada 20 años por una familia de 3 cuesta unos ${IS_CANADA ? "$10.30 CAD" : "$7.60"} por persona al año.`,
     },
     {
       question: "¿En qué consiste la Prueba en Casa de 60 Días y Garantía de 1 Año?",
@@ -47,11 +47,11 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "¿Qué modelo elegir si mido más de 1,93 m (6'4\") o peso más de 95 kg (210 lb)?",
-      answer: "Elija la Tabla Ancha Heavy-Duty ($500 directo / $635 CA Express), 30% más ancha y reforzada hasta 150 kg (330 lb) y 2,06 m (6'9\").",
+      answer: `Elija la Tabla Ancha Reforzada 30 cm (${IS_CANADA ? "$705–$735 CAD directo / $830–$835 CAD Express" : "$495–$510 directo / $595–$630 Express"}), más ancha y reforzada para usuarios de más de 100 kg (hasta 150 kg / 330 lb) y 2,06 m (6'9").`,
     },
     {
       question: "¿Cuál es la diferencia entre Pino de los Cárpatos y Aliso Ucraniano Selecto?",
-      answer: "El Pino es firme e ideal para uso diario y atletas (10,5–11,5 kg). El Aliso Selecto ($525/$665) es ~15% más ligero (8,6–9,5 kg) con flexibilidad ligeramente más suave, preferido por mayores y rutinas cervicales.",
+      answer: `Cada modelo plegable está disponible en acabado Claro (ámbar cálido) u Oscuro (nogal oscuro) al mismo precio por tamaño y ancho (${IS_CANADA ? "$620–$735 CAD Directo / $770–$835 CAD Express" : "$455–$510 Directo / $565–$630 Express"}). Ambos usan madera resonante laminada multicapa con idéntica flexibilidad biomecánica.`,
     },
     {
       question: "¿Viene incluido el Lazo de Glisson patentado para el cuello?",
@@ -69,7 +69,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   fr: [
     {
       question: "Comment fixer la planche Evminov sur les murs US (placo & montants bois 16\") ?",
-      answer: "Chaque planche inclut un support acier (>180 kg) et tire-fonds pour un seul montant bois 16\" (montage ~15 min, pliage plat 6 cm). Les locataires peuvent choisir le Support Autoportant (275 $) sans perçage.",
+      answer: `Chaque planche inclut un support acier (>180 kg) et tire-fonds pour un seul montant bois 16" (montage ~15 min, pliage plat 6 cm). Les locataires peuvent choisir le Support Autoportant (${IS_CANADA ? "395 $ CAD" : "275 $"}) sans perçage.`,
     },
     {
       question: "Puis-je utiliser mes fonds HSA ou FSA aux États-Unis ?",
@@ -81,7 +81,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Combien économise-t-on par rapport aux séances répétées en clinique ?",
-      answer: "2 séances/semaine à 80–120 $ coûtent 3 500–6 000 $/an. Une planche à 475 $ (garantie 1 an) est amortie en 4 à 6 séances pour toute la famille.",
+      answer: `2 séances/semaine à 80–120 $ coûtent 3 500–6 000 $/an. Une planche dès ${IS_CANADA ? "620 $ CAD" : "455 $"} (garantie 1 an) est amortie en 4 à 6 séances pour toute la famille.`,
     },
     {
       question: "Comment aide-t-elle les télétravailleurs assis 8h+ par jour ?",
@@ -97,7 +97,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Pourquoi parle-t-on de « Brosse à Dents de la Colonne » ?",
-      answer: "Nous brossons 32 dents par jour mais négligeons 32–34 vertèbres. Sur 20 ans pour une famille de 3, la planche à 475 $ revient à ~7,50 $/personne/an.",
+      answer: `Nous brossons 32 dents par jour mais négligeons 32–34 vertèbres. Sur 20 ans pour une famille de 3, la planche dès ${IS_CANADA ? "620 $ CAD" : "455 $"} revient à ~${IS_CANADA ? "10,30 $ CAD" : "7,60 $"}/personne/an.`,
     },
     {
       question: "Comment fonctionnent l'Essai 60 Jours et la Garantie 1 An ?",
@@ -109,11 +109,11 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Quel modèle choisir au-dessus d'1,93 m ou 95 kg ?",
-      answer: "Optez pour la Planche Large Heavy-Duty (500 $ direct / 635 $ CA Express), +30 % plus large, certifiée jusqu'à 150 kg et 2,06 m.",
+      answer: `Optez pour la Planche Large Renforcée 30 cm (${IS_CANADA ? "705 $–735 $ CAD direct / 830 $–835 $ CAD Express" : "495 $–510 $ direct / 595 $–630 $ Express"}), plus large et certifiée pour les gabarits de plus de 100 kg (jusqu'à 150 kg et 2,06 m).`,
     },
     {
       question: "Quelle différence entre Pin des Carpates et Aulne Sélectionné ?",
-      answer: "Le Pin est ferme et polyvalent (10,5–11,5 kg). L'Aulne (525 $/665 $) est ~15 % plus léger (8,6–9,5 kg) et légèrement plus souple, idéal pour seniors et nuque.",
+      answer: `Chaque modèle pliable est proposé en finition Claire (ambre chaud) ou Foncée (noyer foncé) au même tarif par format et largeur (${IS_CANADA ? "620 $–735 $ CAD Direct / 770 $–835 $ CAD Express" : "455 $–510 $ Direct / 565 $–630 $ Express"}). Les deux finitions offrent exactement la même flexibilité biomécanique multicouche.`,
     },
     {
       question: "La boucle de Glisson cervicale est-elle incluse ?",
@@ -131,7 +131,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   uk: [
     {
       question: "Як кріпиться дошка Євмінова до стандартних стін у США (гіпсокартон і стійки 16\")?",
-      answer: "У стінах США дерев'яні стійки розташовані кожні 16 дюймів. Кожна дошка має сталевий кронштейн (400+ lb) та гвинти: знайдіть одну стійку, закріпіть за ~15 хв і складайте дошку впритул до стіни (6 см). Для орендарів є Підлогова Стійка ($275) без свердління.",
+      answer: `У стінах США й Канади дерев'яні стійки розташовані кожні 16 дюймів. Кожна дошка має сталевий кронштейн (400+ lb) та гвинти: знайдіть одну стійку, закріпіть за ~15 хв і складайте дошку впритул до стіни (6 см). Для орендарів є Підлогова Стійка (${IS_CANADA ? "$395 CAD" : "$275"}) без свердління.`,
     },
     {
       question: "Чи можна оплатити коштами HSA або FSA у США?",
@@ -143,7 +143,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Скільки часу й грошей економить домашня декомпресія порівняно з клініками?",
-      answer: "2 візити на тиждень по $80–$120 — це $3,500–$6,000+ на рік і 200+ годин у дорозі. Разова покупка дошки за $475 (гарантія 1 рік) окупається за 4–6 сеансів і служить всій родині.",
+      answer: `2 візити на тиждень по $80–$120 — це $3,500–$6,000+ на рік і 200+ годин у дорозі. Разова покупка дошки від ${IS_CANADA ? "$620 CAD" : "$455"} (гарантія 1 рік) окупається за 4–6 сеансів і служить всій родині.`,
     },
     {
       question: "Як дошка допомагає офісним та віддаленим працівникам (8+ годин сидіння)?",
@@ -159,7 +159,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Чому методику називають «Зубною щіткою для хребта»?",
-      answer: "Ми чистимо 32 зуби щодня, але ігноруємо 32–34 хребці. Дошка за $475 на 20 років для родини з 3 осіб коштує ~$7.50 на людину на рік (менше 3 центів на день).",
+      answer: `Ми чистимо 32 зуби щодня, але ігноруємо 32–34 хребці. Дошка від ${IS_CANADA ? "$620 CAD" : "$455"} на 20 років для родини з 3 осіб коштує ~${IS_CANADA ? "$10.30 CAD" : "$7.60"} на людину на рік.`,
     },
     {
       question: "Як працюють 60-Денний Тест-Період та 1-Річна Гарантія?",
@@ -171,11 +171,11 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Яку модель обрати при зрості понад 193 см (6'4\") або вазі понад 95 кг (210 lb)?",
-      answer: "Обирайте Широку Посилену Дошку ($500 напряму / $635 CA Express) — на 30% ширша, розрахована до 150 кг (330 lb) та зросту до 206 см (6'9\").",
+      answer: `Обирайте Широку Посилену Дошку 30 см (${IS_CANADA ? "$705–$735 CAD напряму / $830–$835 CAD Express" : "$495–$510 напряму / $595–$630 Express"}) — розрахована на вагу понад 100 кг (до 150 кг / 330 lb) та зріст до 206 см (6'9").`,
     },
     {
       question: "У чому різниця між Карпатською Сосною та Добірною Вільхою?",
-      answer: "Сосна щільніша й універсальна (10,5–11,5 кг). Добірна Вільха ($525/$665) на ~15% легша (8,6–9,5 кг), має теплу текстуру та м'якший прогин — популярна серед людей 55+ та для шийної тракції.",
+      answer: `Кожна розбірна модель доступна у Світлому (теплий бурштин) або Темному (темний горіх) кольорі за однаковою ціною для обраного розміру й ширини (${IS_CANADA ? "$620–$735 CAD напряму / $770–$835 CAD Express" : "$455–$510 напряму / $565–$630 Express"}). Обидва варіанти мають однакову багатошарову біомеханічну амортизацію.`,
     },
     {
       question: "Чи входить Петля Гліссона для шиї в комплект?",
@@ -193,7 +193,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   ru: [
     {
       question: "Как крепится доска Евминова к стандартным стенам в США (гипсокартон и стойки 16\")?",
-      answer: "В стенах США деревянные стойки идут каждые 16 дюймов. Каждая доска включает стальной кронштейн (400+ lb) и винты: найдите одну стойку, закрепите за ~15 мин и складывайте доску к стене (6 см). Для арендаторов есть Напольная Стойка ($275) без сверления.",
+      answer: `В стенах США и Канады деревянные стойки идут каждые 16 дюймов. Каждая доска включает стальной кронштейн (400+ lb) и винты: найдите одну стойку, закрепите за ~15 мин и складывайте доску к стене (6 см). Для арендаторов есть Напольная Стойка (${IS_CANADA ? "$395 CAD" : "$275"}) без сверления.`,
     },
     {
       question: "Можно ли оплатить средствами HSA или FSA в США?",
@@ -205,7 +205,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Сколько времени и денег экономит домашняя декомпрессия по сравнению с клиниками?",
-      answer: "2 визита в неделю по $80–$120 — это $3,500–$6,000+ в год и 200+ часов в дороге. Разовая покупка доски за $475 (гарантия 1 год) окупается за 4–6 сеансов для всей семьи.",
+      answer: `2 визита в неделю по $80–$120 — это $3,500–$6,000+ в год и 200+ часов в дороге. Разовая покупка доски от ${IS_CANADA ? "$620 CAD" : "$455"} (гарантия 1 год) окупается за 4–6 сеансов для всей семьи.`,
     },
     {
       question: "Как доска помогает офисным и удалённым сотрудникам (8+ часов сидения)?",
@@ -221,7 +221,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Почему методику называют «Зубной щёткой для позвоночника»?",
-      answer: "Мы чистим 32 зуба каждый день, но забываем о 32–34 позвонках. Доска за $475 на 20 лет для семьи из 3 человек стоит ~$7.50 на человека в год.",
+      answer: `Мы чистим 32 зуба каждый день, но забываем о 32–34 позвонках. Доска от ${IS_CANADA ? "$620 CAD" : "$455"} на 20 лет для семьи из 3 человек стоит ~${IS_CANADA ? "$10.30 CAD" : "$7.60"} на человека в год.`,
     },
     {
       question: "Как работают 60-Дневный Тест-Период и 1-Летняя Гарантия?",
@@ -233,11 +233,11 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Какую модель выбрать при росте выше 193 см (6'4\") или весе свыше 95 кг (210 lb)?",
-      answer: "Выбирайте Широкую Усиленную Доску ($500 напрямую / $635 CA Express) — на 30% шире, рассчитана до 150 кг (330 lb) и роста до 206 см (6'9\").",
+      answer: `Выбирайте Широкую Усиленную Доску 30 см (${IS_CANADA ? "$705–$735 CAD напрямую / $830–$835 CAD Express" : "$495–$510 напрямую / $595–$630 Express"}) — рассчитана на вес более 100 кг (до 150 кг / 330 lb) и рост до 206 см (6'9").`,
     },
     {
       question: "В чём разница между Карпатской Сосной и Отборной Ольхой?",
-      answer: "Сосна плотнее и универсальнее (10,5–11,5 кг). Отборная Ольха ($525/$665) на ~15% легче (8,6–9,5 кг), с тёплой текстурой и мягким прогибом — популярна у людей 55+ и для шейной тракции.",
+      answer: `Каждая разборная модель доступна в Светлом (тёплый янтарь) или Тёмном (тёмный орех) цвете по единой цене для выбранного размера и ширины (${IS_CANADA ? "$620–$735 CAD напрямую / $770–$835 CAD Express" : "$455–$510 напрямую / $565–$630 Express"}). Оба варианта имеют одинаковую многослойную биомеханическую амортизацию.`,
     },
     {
       question: "Входит ли Петля Глиссона для шеи в комплект?",
@@ -255,7 +255,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   de: [
     {
       question: "Wie wird das Evminov Board an US-Standardwänden (Trockenbau & 16\"-Holzständer) montiert?",
-      answer: "US-Wände haben alle 16 Zoll Holzständer hinter dem Trockenbau. Jedes Board enthält eine Stahlhalterung (>180 kg / 400+ lb) und Schrauben: einen Ständer orten, in ca. 15 Min. montieren und das Board auf 6 cm (2,4\") flach an die Wand klappen. Mieter können den Freistehenden Ständer ($275) ohne Bohren nutzen.",
+      answer: `Nordamerikanische Wände haben alle 16 Zoll Holzständer hinter dem Trockenbau. Jedes Board enthält eine Stahlhalterung (>180 kg / 400+ lb) und Schrauben: einen Ständer orten, in ca. 15 Min. montieren und das Board auf 6 cm (2,4") flach an die Wand klappen. Mieter können den Freistehenden Ständer (${IS_CANADA ? "$395 CAD" : "$275"}) ohne Bohren nutzen.`,
     },
     {
       question: "Kann ich in den USA steuerbegünstigte HSA- oder FSA-Mittel nutzen?",
@@ -267,7 +267,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Wie viel Zeit und Geld spart man gegenüber laufenden Praxisbesuchen?",
-      answer: "Zwei Termine pro Woche à $80–$120 summieren sich auf $3,500–$6,000+ pro Jahr plus über 200 Stunden Fahrtzeit. Ein einmaliges Evminov Board ab $475 (1 Jahr Garantie) amortisiert sich nach 4–6 Sitzungen für die ganze Familie.",
+      answer: `Zwei Termine pro Woche à $80–$120 summieren sich auf $3,500–$6,000+ pro Jahr plus über 200 Stunden Fahrtzeit. Ein einmaliges Evminov Board ab ${IS_CANADA ? "$620 CAD" : "$455"} (1 Jahr Garantie) amortisiert sich nach 4–6 Sitzungen für die ganze Familie.`,
     },
     {
       question: "Wie hilft das Evminov Board bei 8+ Stunden täglicher Schreibtischarbeit?",
@@ -283,7 +283,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Warum wird die Methode „Zahnbürste für die Wirbelsäule“ genannt?",
-      answer: "Wir pflegen täglich 32 Zähne, vernachlässigen aber 32–34 Wirbel. Ein $475-Board, das eine 3-köpfige Familie 20 Jahre lang nutzt, kostet nur ca. $7,50 pro Person und Jahr.",
+      answer: `Wir pflegen täglich 32 Zähne, vernachlässigen aber 32–34 Wirbel. Ein Board ab ${IS_CANADA ? "$620 CAD" : "$455"}, das eine 3-köpfige Familie 20 Jahre lang nutzt, kostet nur ca. ${IS_CANADA ? "$10.30 CAD" : "$7.60"} pro Person und Jahr.`,
     },
     {
       question: "Wie funktionieren der 60-Tage-Heimtest und die 1-Jahres-Garantie?",
@@ -295,11 +295,11 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Welches Modell passt bei über 193 cm (6'4\") Größe oder über 95 kg (210 lbs) Gewicht?",
-      answer: "Wählen Sie das Breite Heavy-Duty Board ($500 Direkt / $635 CA Express) – 30 % breiter und verstärkt bis 150 kg (330 lbs) und 206 cm (6'9\").",
+      answer: `Wählen Sie das Breite Verstärkte 30-cm-Board (${IS_CANADA ? "$705–$735 CAD Direkt / $830–$835 CAD Express" : "$495–$510 Direkt / $595–$630 Express"}) – verstärkt für über 100 kg (bis 150 kg / 330 lbs) und 206 cm (6'9").`,
     },
     {
       question: "Was ist der Unterschied zwischen Karpatenkiefer und Erlesener Ukrainischer Erle?",
-      answer: "Karpatenkiefer bietet straffe Federung für Alltag und Sport (10,5–11,3 kg). Erlesene Erle ($525 Direkt / $665 CA Express) ist ca. 15 % leichter (8,6–9,5 kg) und etwas weicher – beliebt bei Senioren und für sanfte Nackenroutinen.",
+      answer: `Jedes klappbare Modell gibt es in Hell (warmer Bernsteinton) oder Dunkel (dunkler Nussbaum) zum gleichen Preis pro Größe und Breite (${IS_CANADA ? "$620–$735 CAD Direkt / $770–$835 CAD Express" : "$455–$510 Direkt / $565–$630 Express"}). Beide Ausführungen bieten identische mehrschichtige Resonanz-Federung.`,
     },
     {
       question: "Ist die patentierte Glisson-Schlaufe für den Nacken enthalten?",
@@ -321,7 +321,7 @@ const CA_FAQ_OVERRIDES: Record<Locale, Record<number, FaqItem>> = {
     0: {
       question: "How is the Evminov board mounted in Canadian homes & condos (16\" framing, steel studs, or concrete)?",
       answer:
-        "Most Canadian single-family homes use 16-inch stud centers and include our >400 lb heavy-duty bracket and wood lag screws (~15-minute install). For Toronto, Vancouver, and Montreal high-rise condos with metal studs, concrete walls, or strict landlord rules, add the 4-piece Free-Standing Frame ($275 USD / CAD equivalent) — zero drilling into walls.",
+        `Most Canadian single-family homes use 16-inch stud centers and include our >400 lb heavy-duty bracket and wood lag screws (~15-minute install). For Toronto, Vancouver, and Montreal high-rise condos with metal studs, concrete walls, or strict landlord rules, add the 4-piece Free-Standing Frame (${IS_CANADA ? "$395 CAD" : "$275 USD"}) — zero drilling into walls.`,
     },
     1: {
       question: "Can I claim the Evminov board with Canadian Extended Health insurance or CRA Line 33099?",

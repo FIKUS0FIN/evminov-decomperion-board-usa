@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Home, MapPin, Receipt, ShieldCheck, Star, Tru
 import { UsStateShippingData, US_STATES } from "@/data/us-states";
 import { CaProvinceShippingData, CA_PROVINCES } from "@/data/ca-provinces";
 import { IS_CANADA } from "@/lib/region-config";
-import { PRODUCTS } from "@/data/products";
+import { PRODUCTS, STAND_PRICE } from "@/data/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { buildPrefilledOrderUrl, getCanonicalUrl } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
@@ -18,7 +18,7 @@ export function StateShippingView({
 }: {
   state: UsStateShippingData | CaProvinceShippingData;
 }) {
-  const standPriceLabel = formatUSD(275);
+  const standPriceLabel = formatUSD(STAND_PRICE);
   const intel = getStateRegionalIntelligence(state, IS_CANADA);
   const matchedReviews = getMatchedReviewsForState(intel.recommendedReviewIds);
   const stateFaqs = IS_CANADA

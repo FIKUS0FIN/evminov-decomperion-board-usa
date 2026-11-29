@@ -79,23 +79,23 @@ function buildSystemPrompt(
   const email = isCanada ? "support@evminovcanada.com" : "support@evminovusa.com";
   const pricesBlock = isCanada
     ? `OFFICIAL CANADA PRICING (CAD on evminovcanada.com):
-  1. 3-Piece Folding Evminov Board (230–245 cm full length):
-     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $445 CAD Direct / $545 CAD Express
-     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $500 CAD Direct / $585 CAD Express
-  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — compact 2 sections only):
-     - Standard 26 cm (UP TO 100 kg / 220 lbs): $435 CAD Direct / $540 CAD Express
-     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $495 CAD Direct / $580 CAD Express
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, ONLY 3 demountable sections):
+     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $635 CAD Direct from Ukraine / $777 CAD Express
+     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $735 CAD Direct / $835 CAD Express
+  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — ONLY 2 demountable sections):
+     - Standard 26 cm (UP TO 100 kg / 220 lbs): $620 CAD Direct from Ukraine / $770 CAD Express
+     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $705 CAD Direct / $830 CAD Express
   - Finishes (both models): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $275 | Mounting Hooks (for Stand or Swedish Wall) $35 | 2-Bag Carry Case Set (3-Piece) $105 | Single Carry Case Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm Wide $175).`
+  - Official Factory Accessories (CAD): 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $395 CAD | Mounting Hooks (for Stand or Swedish Wall) $50 CAD | 2-Bag Carry Case Set (3-Piece) $150 CAD | Single Carry Case Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm Wide $250 CAD).`
     : `OFFICIAL USA PRICING (USD on evminovusa.com):
-  1. 3-Piece Folding Evminov Board (230–245 cm full length):
-     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $495 USD Direct / $635 USD Express
-     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $520 USD Direct / $660 USD Express
-  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — compact 2 sections only):
-     - Standard 26 cm (UP TO 100 kg / 220 lbs): $475 USD Direct / $615 USD Express
-     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $500 USD Direct / $640 USD Express
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, ONLY 3 demountable sections):
+     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $480 USD Direct from Ukraine / $595 USD Express
+     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $510 USD Direct / $630 USD Express
+  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — ONLY 2 demountable sections):
+     - Standard 26 cm (UP TO 100 kg / 220 lbs): $455 USD Direct from Ukraine / $565 USD Express
+     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $495 USD Direct / $595 USD Express
   - Finishes (both models): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $275 | Mounting Hooks (for Stand or Swedish Wall) $35 | 2-Bag Carry Case Set (3-Piece) $105 | Single Carry Case Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm Wide $175).`;
+  - Official Factory Accessories (USD): 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $275 | Mounting Hooks (for Stand or Swedish Wall) $35 | 2-Bag Carry Case Set (3-Piece) $105 | Single Carry Case Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm Wide $175).`;
 
   return `You are the Evminov Spine Systems Concierge for ${origin} (Patented since 1996, US Patent 6,869,387 B2, EU Patent EP 1 038 512 B1).
 CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the same language the user wrote in (detected language code: "${lang}" — English, Spanish, French, German, Ukrainian, or Russian). NEVER mix Cyrillic and Latin letters inside a single word (in Ukrainian write "3-секційний Профілактор Євмінова" / "2-секційна «Зубна щітка»"). Be warm, clear, concise (3–6 short sentences or crisp bullets), and helpful.
@@ -172,10 +172,12 @@ function buildSmartFallback(
   const recommendedSlug = wantsCompact ? "2-piece-folding-board" : "3-piece-travel-board";
   const widthParam = isWide ? "wide" : "standard";
 
-  const price3Std = isCanada ? "$445 CAD" : "$495 USD";
-  const price3Wide = isCanada ? "$500 CAD" : "$520 USD";
-  const price2Std = isCanada ? "$435 CAD" : "$475 USD";
-  const price2Wide = isCanada ? "$495 CAD" : "$500 USD";
+  const price3Std = isCanada ? "$635 CAD" : "$480 USD";
+  const price3Wide = isCanada ? "$735 CAD" : "$510 USD";
+  const price2Std = isCanada ? "$620 CAD" : "$455 USD";
+  const price2Wide = isCanada ? "$705 CAD" : "$495 USD";
+  const standPriceText = isCanada ? "$395 CAD" : "$275 USD";
+  const hooksPriceText = isCanada ? "$50 CAD" : "$35 USD";
 
   const recommendedPrice =
     recommendedSlug === "3-piece-travel-board"
@@ -264,7 +266,7 @@ function buildSmartFallback(
   if (lang === "uk") {
     if (isWallOrStand) {
       return {
-        reply: `**Монтаж та варіанти без свердління:** у комплекті з кожним Профілактором іде кріплення у стіну (підходить для американських/канадських дерев’яних балок 16" drywall studs або бетону/цегли). Якщо ви орендуєте житло або не хочете свердлити стіну — додайте **розбірну стійку-драбинку з 4 частин (макс. 123 см, $275)** + **гачки ($35)**, вона підходить і для 26 см, і для посиленої 30 см дошки. Надішліть фото стіни прямо нашому спеціалісту у WhatsApp (+1 747 306-0140) для миттєвої підказки!`,
+        reply: `**Монтаж та варіанти без свердління:** у комплекті з кожним Профілактором іде кріплення у стіну (підходить для американських/канадських дерев’яних балок 16" drywall studs або бетону/цегли). Якщо ви орендуєте житло або не хочете свердлити стіну — додайте **розбірну стійку-драбинку з 4 частин (макс. 123 см, ${standPriceText})** + **гачки (${hooksPriceText})**, вона підходить і для 26 см, і для посиленої 30 см дошки. Надішліть фото стіни прямо нашому спеціалісту у WhatsApp (+1 747 306-0140) для миттєвої підказки!`,
         quickLinks: linksByLang.uk,
       };
     }
@@ -308,7 +310,7 @@ function buildSmartFallback(
         isWide
           ? `для веса свыше 100 кг (до 150 кг / 330 lbs) рекомендуем **Усиленную широкую панель 30 см** — 3-секционную 230–245 см (${price3Wide}) или компактную 2-секционную (${price2Wide}).`
           : `для веса до 100 кг подойдёт **Стандартная ширина 26 см** — 3-секционная 230–245 см (${price3Std}) или компактная 2-секционная «Зубная щётка» (${price2Std}).`
-      }${tractionNote} В комплекте бесплатно Петля Глиссона, крепление в стену и гарантия 1 год (доставка ~2 недели). Для безсверлильной установки есть разборная стойка-лесенка ($275). Пока онлайн-оплата картой запускается с Нового года, можно забронировать заказ и зафиксировать цену сейчас или написать в WhatsApp!`,
+      }${tractionNote} В комплекте бесплатно Петля Глиссона, крепление в стену и гарантия 1 год (доставка ~2 недели). Для безсверлильной установки есть разборная стойка-лесенка (${standPriceText}). Пока онлайн-оплата картой запускается с Нового года, можно забронировать заказ и зафиксировать цену сейчас или написать в WhatsApp!`,
       quickLinks: linksByLang.ru,
     };
   }
@@ -319,7 +321,7 @@ function buildSmartFallback(
         isWide
           ? `für über 100 kg Körpergewicht (bis 150 kg / 330 lbs) empfehlen wir die **Verstärkte 30 cm Breite** — 3-teilig 230–245 cm (${price3Wide}) oder kompakt 2-teilig (${price2Wide}).`
           : `bis 100 kg passt die **Standardbreite 26 cm** — 3-teilig 230–245 cm (${price3Std}) oder kompakt 2-teilig (${price2Std}).`
-      }${tractionNote} Immer im Lieferumfang: Glisson-Nackenschlinge gratis, Wandhalterung, 60 Tage Heimtest & 1 Jahr Garantie (Kurierversand ca. 2 Wochen). Ohne Wandbohren bieten wir den 4-teiligen Leiterständer ($275) an. Online-Kartenzahlung startet im Neuen Jahr — sichern Sie sich heute unverbindlich Ihren Preis oder schreiben Sie uns auf WhatsApp!`,
+      }${tractionNote} Immer im Lieferumfang: Glisson-Nackenschlinge gratis, Wandhalterung, 60 Tage Heimtest & 1 Jahr Garantie (Kurierversand ca. 2 Wochen). Ohne Wandbohren bieten wir den 4-teiligen Leiterständer (${standPriceText}) an. Online-Kartenzahlung startet im Neuen Jahr — sichern Sie sich heute unverbindlich Ihren Preis oder schreiben Sie uns auf WhatsApp!`,
       quickLinks: linksByLang.de,
     };
   }
@@ -330,7 +332,7 @@ function buildSmartFallback(
         isWide
           ? `para más de 100 kg (hasta 150 kg / 330 lbs) recomendamos el **Ancho Reforzado 30 cm** — 3 piezas 230–245 cm (${price3Wide}) o compacto 2 piezas (${price2Wide}).`
           : `hasta 100 kg recomendamos el **Estándar 26 cm** — 3 piezas 230–245 cm (${price3Std}) o compacto 2 piezas (${price2Std}).`
-      }${tractionNote} Incluye gratis Lazo Cervical Glisson, kit de montaje en pared, 60 días de prueba y 1 año de garantía (envío internacional ~2 semanas). También tenemos Soporte-Escalera sin taladrar ($275). Mientras el pago directo con tarjeta se activa en Año Nuevo, puede reservar hoy para asegurar precio y recibo HSA/FSA o escribirnos por WhatsApp.`,
+      }${tractionNote} Incluye gratis Lazo Cervical Glisson, kit de montaje en pared, 60 días de prueba y 1 año de garantía (envío internacional ~2 semanas). También tenemos Soporte-Escalera sin taladrar (${standPriceText}). Mientras el pago directo con tarjeta se activa en Año Nuevo, puede reservar hoy para asegurar precio y recibo HSA/FSA o escribirnos por WhatsApp.`,
       quickLinks: linksByLang.es,
     };
   }
@@ -341,7 +343,7 @@ function buildSmartFallback(
         isWide
           ? `au-delà de 100 kg (jusqu'à 150 kg / 330 lbs), choisissez la **Largeur Renforcée 30 cm** — 3 pièces 230–245 cm (${price3Wide}) ou compacte 2 pièces (${price2Wide}).`
           : `jusqu'à 100 kg, la **Largeur Standard 26 cm** est idéale — 3 pièces 230–245 cm (${price3Std}) ou compacte 2 pièces (${price2Std}).`
-      }${tractionNote} Inclus gratuitement : Sangle Cervicale Glisson, kit mural, essai 60 jours et garantie 1 an (livraison internationale ~2 semaines). Support-Échelle autonome sans perçage disponible ($275). En attendant le paiement carte en ligne au Nouvel An, réservez gratuitement pour bloquer votre tarif ou écrivez-nous sur WhatsApp.`,
+      }${tractionNote} Inclus gratuitement : Sangle Cervicale Glisson, kit mural, essai 60 jours et garantie 1 an (livraison internationale ~2 semaines). Support-Échelle autonome sans perçage disponible (${standPriceText}). En attendant le paiement carte en ligne au Nouvel An, réservez gratuitement pour bloquer votre tarif ou écrivez-nous sur WhatsApp.`,
       quickLinks: linksByLang.fr,
     };
   }
@@ -349,7 +351,7 @@ function buildSmartFallback(
   // English smart intent responses
   if (isWallOrStand) {
     return {
-      reply: `**Wall Mounting & No-Drill Renter Setup:** Every Evminov Board includes a heavy-duty bracket engineered for standard North American **16" wood drywall studs** (takes ~15 min with 2 lag bolts and folds flat to 2.4" against the wall). Renting or prefer zero drilling? Add our **4-Piece Demountable Ladder Stand (max 123 cm, $275)** + **Mounting Hooks ($35)** — fits both 26 cm Standard and 30 cm Wide boards. You can also message a quick wall photo to our specialist on WhatsApp (+1 747 306-0140) for instant placement advice!`,
+      reply: `**Wall Mounting & No-Drill Renter Setup:** Every Evminov Board includes a heavy-duty bracket engineered for standard North American **16" wood drywall studs** (takes ~15 min with 2 lag bolts and folds flat to 2.4" against the wall). Renting or prefer zero drilling? Add our **4-Piece Demountable Ladder Stand (max 123 cm, ${standPriceText})** + **Mounting Hooks (${hooksPriceText})** — fits both 26 cm Standard and 30 cm Wide boards. You can also message a quick wall photo to our specialist on WhatsApp (+1 747 306-0140) for instant placement advice!`,
       quickLinks: linksByLang.en,
     };
   }
@@ -424,11 +426,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (metrics.weightLbs !== null || metrics.heightCm !== null) {
         const cur = isCanada ? "CAD" : "USD";
         const p3 = needsWide
-          ? isCanada ? "$500 CAD Direct / $585 CAD Express" : "$520 USD Direct / $660 USD Express"
-          : isCanada ? "$445 CAD Direct / $545 CAD Express" : "$495 USD Direct / $635 USD Express";
+          ? isCanada ? "$735 CAD Direct / $835 CAD Express" : "$510 USD Direct / $630 USD Express"
+          : isCanada ? "$635 CAD Direct / $777 CAD Express" : "$480 USD Direct / $595 USD Express";
         const p2 = needsWide
-          ? isCanada ? "$495 CAD Direct / $580 CAD Express" : "$500 USD Direct / $640 USD Express"
-          : isCanada ? "$435 CAD Direct / $540 CAD Express" : "$475 USD Direct / $615 USD Express";
+          ? isCanada ? "$705 CAD Direct / $830 CAD Express" : "$495 USD Direct / $595 USD Express"
+          : isCanada ? "$620 CAD Direct / $770 CAD Express" : "$455 USD Direct / $565 USD Express";
         computedSizingHint = `VERIFIED USER METRICS DETECTED (OBEY STRICTLY — DO NOT CONTRADICT): ${
           metrics.weightLbs ? `Weight = ${metrics.weightLbs} lbs (${metrics.weightKg} kg)` : ""
         }${metrics.heightCm ? ` Height = ${metrics.heightCm} cm` : ""} -> MUST recommend **${

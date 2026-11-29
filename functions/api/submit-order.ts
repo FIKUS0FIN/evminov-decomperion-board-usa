@@ -272,7 +272,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         : lang === "ru"
         ? "Стандартная ширина 26 см (до 100 кг)"
         : "Standard Width 26 cm (up to 100 kg / 220 lbs)";
-      const calcPrice = Number(calcRaw.priceUsd || totalUsd || 475);
+      const calcPrice = Number(calcRaw.priceUsd || totalUsd || 455);
       const calcOrderPath = String(calcRaw.prefilledOrderPath || `${localePrefix}/order/?product=${encodeURIComponent(product)}&angle=${calcAngle}&goal=${calcGoal}&step=1#order-form`);
       const calcOrderUrl = calcOrderPath.startsWith("http") ? calcOrderPath : `${siteOrigin}${calcOrderPath}`;
       const calcReopenUrl = `${siteOrigin}${localePrefix}/calculator/?goal=${encodeURIComponent(String(calcRaw.goal || "hernia"))}&weight=${calcWeightLbs}&angle=${calcAngle}`;

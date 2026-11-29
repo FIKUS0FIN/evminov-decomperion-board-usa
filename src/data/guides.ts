@@ -1,3 +1,5 @@
+import { IS_CANADA } from "@/lib/region-config";
+
 export interface GuideSection {
   id: string;
   heading: string;
@@ -321,7 +323,7 @@ export const GUIDES: GuideItem[] = [
     faqs: [
       {
         q: "Can renters use the Evminov board without drilling apartment walls?",
-        a: "Yes! Pair any board with our Demountable Free-Standing Ladder Stand ($275), which requires zero wall holes and occupies less than 3.5 sq ft.",
+        a: `Yes! Pair any board with our Demountable Free-Standing Ladder Stand (${IS_CANADA ? "$395 CAD" : "$275"}), which requires zero wall holes and occupies less than 3.5 sq ft.`,
       },
     ],
   },
@@ -403,7 +405,7 @@ export const GUIDES: GuideItem[] = [
         bullets: [
           "3-Piece Folding Evminov Board (230–245 cm): Full clinical length in 3 compact sections — Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), Light or Dark finish.",
           "2-Piece Folding Evminov Board ('Spine Toothbrush' — 2 sections only): Ultra-compact home model in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
-          "Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, $275), Stand/Swedish Wall Hooks ($35), 2-Bag Case Set ($105), Single Case Bag ($105), and 2-Piece Wall Protection Panels (Standard 26 cm $155 / Wide 30 cm $175).",
+          `Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, ${IS_CANADA ? "$395 CAD" : "$275"}), Stand/Swedish Wall Hooks (${IS_CANADA ? "$50 CAD" : "$35"}), 2-Bag Case Set (${IS_CANADA ? "$150 CAD" : "$105"}), Single Case Bag (${IS_CANADA ? "$150 CAD" : "$105"}), and 2-Piece Wall Protection Panels (Standard 26 cm ${IS_CANADA ? "$220 CAD" : "$155"} / Wide 30 cm ${IS_CANADA ? "$250 CAD" : "$175"}).`,
         ],
       },
       {
@@ -411,7 +413,7 @@ export const GUIDES: GuideItem[] = [
         heading: "2. Installing on Standard US 16\" Drywall Wood Studs (Or No-Drill Stand)",
         paragraphs: [
           "American homes frame drywall over vertical wooden studs spaced 16 inches on center. Mounting takes ~15 minutes: locate a single solid stud using a stud finder, drill two pilot holes at your height mark, and fasten the included heavy-duty bracket with two lag bolts. The board hangs securely by its braided cable and folds flat to 2.4\" when unused.",
-          "Renting an apartment? Add the Demountable Free-Standing Ladder Stand ($275) — zero wall holes, zero deposit risk, 3-minute tool-free setup.",
+          `Renting an apartment? Add the Demountable Free-Standing Ladder Stand (${IS_CANADA ? "$395 CAD" : "$275"}) — zero wall holes, zero deposit risk, 3-minute tool-free setup.`,
         ],
       },
       {
@@ -514,7 +516,7 @@ export const GUIDES: GuideItem[] = [
         ],
         bullets: [
           "Estimated pre-tax tax savings: ~25%–35% depending on your federal & state tax bracket.",
-          "3-Piece Evminov Board ($495 USD direct) drops to roughly ~$346 net effective cost after ~30% HSA/FSA savings.",
+          `3-Piece Evminov Board (${IS_CANADA ? "$635 CAD direct" : "$480 USD direct"}) drops to roughly ~${IS_CANADA ? "$445 CAD" : "$336"} net effective cost after ~30% ${IS_CANADA ? "Extended Health / CRA" : "HSA/FSA"} savings.`,
           "Every order includes an itemized wellness equipment receipt from Evminov Spine Systems immediately upon confirmation.",
         ],
       },
@@ -600,18 +602,18 @@ export const GUIDES: GuideItem[] = [
         bullets: [
           "1. 3-Piece Folding Evminov Board (230–245 cm full length): Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).",
           "2. 2-Piece Folding Evminov Board ('Spine Toothbrush' — 2 sections only): Compact home model in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
-          "3. 4-Piece Demountable Ladder Stand (max height 123 cm, $275): Freestanding no-drill stand compatible with both 26 cm Standard and 30 cm Reinforced Wide Evminov Boards.",
-          "4. Evminov Board Mounting Hooks ($35): Heavy-duty steel hooks for attaching your board to the 4-Piece Ladder Stand or any Swedish Wall.",
-          "5. 2-Bag Protective Carry Case Set ($105): Dual-bag storage & transport set tailored for the 3-Piece Evminov Board.",
-          "6. Single Protective Carry Case Bag ($105): One fitted carry bag tailored for the 2-Piece 'Spine Toothbrush' Board.",
-          "7. 2-Piece Wall Protection Panels: Protective wall backing for Standard 26 cm ($155) and Reinforced Wide 30 cm ($175) Evminov Boards.",
+          `3. 4-Piece Demountable Ladder Stand (max height 123 cm, ${IS_CANADA ? "$395 CAD" : "$275"}): Freestanding no-drill stand compatible with both 26 cm Standard and 30 cm Reinforced Wide Evminov Boards.`,
+          `4. Evminov Board Mounting Hooks (${IS_CANADA ? "$50 CAD" : "$35"}): Heavy-duty steel hooks for attaching your board to the 4-Piece Ladder Stand or any Swedish Wall.`,
+          `5. 2-Bag Protective Carry Case Set (${IS_CANADA ? "$150 CAD" : "$105"}): Dual-bag storage & transport set tailored for the 3-Piece Evminov Board.`,
+          `6. Single Protective Carry Case Bag (${IS_CANADA ? "$150 CAD" : "$105"}): One fitted carry bag tailored for the 2-Piece 'Spine Toothbrush' Board.`,
+          `7. 2-Piece Wall Protection Panels: Protective wall backing for Standard 26 cm (${IS_CANADA ? "$220 CAD" : "$155"}) and Reinforced Wide 30 cm (${IS_CANADA ? "$250 CAD" : "$175"}) Evminov Boards.`,
         ],
       },
       {
         id: "width-and-finish-guide",
         heading: "3. How to Choose: 26 cm Standard vs. 30 cm Reinforced Wide & Light vs. Dark",
         paragraphs: [
-          "Picking the right width takes 10 seconds: if you weigh up to 100 kg (220 lbs) and are up to 6'4\" (193 cm), the Standard 26 cm deck matches the original Kyiv Center ergonomics. If you weigh over 100 kg (rated up to 150 kg / 330 lbs), have broad athletic shoulders, or are taller than 6'4\" (up to 6'9\"), choose the Reinforced Wide 30 cm panel (+$25 USD / +$35 CAD).",
+          `Picking the right width takes 10 seconds: if you weigh up to 100 kg (220 lbs) and are up to 6'4" (193 cm), the Standard 26 cm deck matches the original Kyiv Center ergonomics. If you weigh over 100 kg (rated up to 150 kg / 330 lbs), have broad athletic shoulders, or are taller than 6'4" (up to 6'9"), choose the Reinforced Wide 30 cm panel (${IS_CANADA ? "+$85–$100 CAD" : "+$30–$40 USD"}).`,
           "Both widths come in Light (Natural Warm Amber Alder) and Dark (Dark Walnut Pine) finishes — identical biomechanical flex, chosen simply to match your home decor.",
         ],
       },
@@ -1225,7 +1227,7 @@ export const GUIDES: GuideItem[] = [
     title: "DRX9000 & Clinic Spinal Decompression Cost vs. Home Evminov Board (2026 USA & Canada Breakdown)",
     metaTitle: "Spinal Decompression Cost (DRX9000 vs. Home Evminov) 2026",
     metaDescription:
-      "Compare $2,500–$5,000+ US & Canada clinic spinal decompression packages (DRX9000) vs. owning a patented Evminov Board ($475–$520 USD / $435–$500 CAD) with HSA/FSA itemized receipt.",
+      `Compare $2,500–$5,000+ US & Canada clinic spinal decompression packages (DRX9000) vs. owning a patented Evminov Board (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) with ${IS_CANADA ? "Extended Health" : "HSA/FSA"} itemized receipt.`,
     category: "Buyer's Guide",
     datePublished: "2026-11-28",
     dateModified: "2026-11-28",
@@ -1256,7 +1258,7 @@ export const GUIDES: GuideItem[] = [
         id: "home-ownership-math",
         heading: "2. One-Time Home Ownership + Year-Round Family Use",
         paragraphs: [
-          "Owning an original folding Evminov Board costs a one-time $475–$520 USD ($435–$500 CAD) Direct with 1-Year Manufacturer Warranty and 60-Day Home Trial — less than the cost of 3 to 5 clinic appointments.",
+          `Owning an original folding Evminov Board costs a one-time ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct with 1-Year Manufacturer Warranty and 60-Day Home Trial — less than the cost of 3 to 5 clinic appointments.`,
           "Better yet, you can decompress every single evening right before bed (no car ride afterward!) and combine gentle 8°–25° unloading with active stabilizer micro-movements for every member of your household. US buyers with an HSA/FSA and doctor Letter of Medical Necessity (LMN) often save another ~25%–35% pre-tax.",
         ],
       },

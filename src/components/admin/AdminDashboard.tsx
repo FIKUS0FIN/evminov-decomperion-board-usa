@@ -90,19 +90,19 @@ Because international carriers enforce a 120 cm parcel limit, our US lineup ship
 
 1. 3-Piece Folding Evminov Board (230–245 cm):
 https://evminovusa.com/products/3-piece-travel-board/
-• Standard Width (26 cm, up to 100 kg / 220 lbs) — $495 Direct / $635 Express
-• Reinforced Wide (30 cm, for >100 kg / up to 330 lbs) — $520 Direct / $660 Express
+• Standard Width (26 cm, up to 100 kg / 220 lbs) — $480 Direct (from Ukraine) / $595 Express USD
+• Reinforced Wide (30 cm, for >100 kg / up to 330 lbs) — $510 Direct / $630 Express USD
 • Light or Dark wood finish
 
 2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 sections only):
 https://evminovusa.com/products/2-piece-folding-board/
-• Standard Width (26 cm) — $475 Direct / $615 Express
-• Reinforced Wide (30 cm) — $500 Direct / $640 Express
+• Standard Width (26 cm) — $455 Direct (from Ukraine) / $565 Express USD
+• Reinforced Wide (30 cm) — $495 Direct / $595 Express USD
 • Light or Dark wood finish
 
 Every board includes the Glisson Cervical Loop, wall mounting hardware, illustrated manual, official product passport, and a 1-Year Warranty.
 
-Optional official accessories:
+Optional official accessories (USD):
 • 4-Piece Demountable Ladder Stand (max height 123 cm, fits 26 cm & 30 cm boards) — $275
 • Mounting Hooks for Ladder Stand or Swedish Wall — $35
 • 2-Bag Protective Carry Case Set (3-Piece Board) — $105 / Single Carry Bag (2-Piece Board) — $105
@@ -125,17 +125,23 @@ Because international carriers enforce a 120 cm parcel limit, orders to Canada s
 
 1. 3-Piece Folding Evminov Board (230–245 cm):
 https://evminovcanada.com/products/3-piece-travel-board/
-• Standard Width (26 cm, up to 100 kg / 220 lbs) — $445 Direct / $545 Express CAD
-• Reinforced Wide (30 cm, >100 kg / up to 330 lbs) — $500 Direct / $585 Express CAD
+• Standard Width (26 cm, up to 100 kg / 220 lbs) — $635 Direct (from Ukraine) / $777 Express CAD
+• Reinforced Wide (30 cm, >100 kg / up to 330 lbs) — $735 Direct / $835 Express CAD
 • Light or Dark wood finish
 
 2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 sections only):
 https://evminovcanada.com/products/2-piece-folding-board/
-• Standard Width (26 cm) — $435 Direct / $540 Express CAD
-• Reinforced Wide (30 cm) — $495 Direct / $580 Express CAD
+• Standard Width (26 cm) — $620 Direct (from Ukraine) / $770 Express CAD
+• Reinforced Wide (30 cm) — $705 Direct / $830 Express CAD
 • Light or Dark wood finish
 
 Every board includes the Glisson Cervical Loop, wall mounting kit, illustrated manual, official product passport, and a 1-Year Warranty.
+
+Optional official accessories (CAD):
+• 4-Piece Demountable Ladder Stand (max height 123 cm, fits 26 cm & 30 cm boards) — $395 CAD
+• Mounting Hooks for Ladder Stand or Swedish Wall — $50 CAD
+• 2-Bag Protective Carry Case Set (3-Piece Board) — $150 CAD / Single Carry Bag (2-Piece Board) — $150 CAD
+• 2-Piece Wall Protection Panel: Standard 26 cm ($220 CAD) or Reinforced Wide 30 cm ($250 CAD)
 
 For fastest confirmation, message us on WhatsApp:
 https://wa.me/17473060140 (+1 747 306-0140)
@@ -203,23 +209,49 @@ function getWhatsAppUrl(phone: string): string | null {
   return `https://wa.me/${normalized}`;
 }
 
+const REGIONAL_BOARD_PRICING: Record<
+  "USD" | "CAD",
+  Record<string, { stdDirect: number; stdExpress: number; wideDirect: number; wideExpress: number }>
+> = {
+  USD: {
+    "3-piece-travel-board": { stdDirect: 480, stdExpress: 595, wideDirect: 510, wideExpress: 630 },
+    "2-piece-folding-board": { stdDirect: 455, stdExpress: 565, wideDirect: 495, wideExpress: 595 },
+  },
+  CAD: {
+    "3-piece-travel-board": { stdDirect: 635, stdExpress: 777, wideDirect: 735, wideExpress: 835 },
+    "2-piece-folding-board": { stdDirect: 620, stdExpress: 770, wideDirect: 705, wideExpress: 830 },
+  },
+};
+
 function computeBundlePricing(
   productSlug: string,
   width: "standard" | "wide",
   shipping: "express" | "direct",
-  accessories: OfficialAccessoryId[]
+  accessories: OfficialAccessoryId[],
+  currency: "USD" | "CAD" = SITE_CONFIG.currency
 ): { total: number; productLabel: string; notesLabel: string } {
   const prod = PRODUCTS.find((p) => p.slug === productSlug) || PRODUCTS[0];
-  const basePrice = getProductPrice(prod, width, shipping);
+  const tier = REGIONAL_BOARD_PRICING[currency][prod.slug];
+  const basePrice = tier
+    ? width === "wide"
+      ? shipping === "express"
+        ? tier.wideExpress
+        : tier.wideDirect
+      : shipping === "express"
+      ? tier.stdExpress
+      : tier.stdDirect
+    : getProductPrice(prod, width, shipping);
   const accItems = OFFICIAL_ACCESSORIES.filter((a) => accessories.includes(a.id));
-  const accTotal = accItems.reduce((sum, a) => sum + a.priceUsd, 0);
+  const getAccPrice = (a: (typeof OFFICIAL_ACCESSORIES)[number]) =>
+    currency === "CAD" ? a.priceCad : a.priceUsdBase;
+  const accTotal = accItems.reduce((sum, a) => sum + getAccPrice(a), 0);
   const widthLabel = width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm";
   return {
     total: basePrice + accTotal,
     productLabel: `${prod.name} (${widthLabel})`,
     notesLabel:
       accItems.length > 0
-        ? `Accessories: ${accItems.map((a) => `${a.name.en} ($${a.priceUsd})`).join(", ")}`
+        ? `Accessories (${currency}): ${accItems.map((a) => `${a.name.en} ($${getAccPrice(a)})`).join(", ")}`
         : "",
   };
 }
@@ -256,6 +288,7 @@ export function AdminDashboard() {
   const [editFinish, setEditFinish] = useState("Light Natural Pine");
   const [editShippingMethod, setEditShippingMethod] = useState<"express" | "direct">("express");
   const [editAccessories, setEditAccessories] = useState<OfficialAccessoryId[]>([]);
+  const [editCurrency, setEditCurrency] = useState<"USD" | "CAD">(SITE_CONFIG.currency);
   const [editCustomerNotes, setEditCustomerNotes] = useState("");
   const [notifyCustomer, setNotifyCustomer] = useState(true);
   const [savingOrder, setSavingOrder] = useState(false);
@@ -273,6 +306,7 @@ export function AdminDashboard() {
   const [mFinish, setMFinish] = useState("Light Natural Pine");
   const [mShipping, setMShipping] = useState<"express" | "direct">("express");
   const [mAccessories, setMAccessories] = useState<OfficialAccessoryId[]>([]);
+  const [mCurrency, setMCurrency] = useState<"USD" | "CAD">(SITE_CONFIG.currency);
   const [mState, setMState] = useState(IS_CANADA ? "Ontario (ON)" : "California (CA)");
   const [mAddress, setMAddress] = useState("");
   const [mNotes, setMNotes] = useState("");
@@ -455,17 +489,18 @@ export function AdminDashboard() {
       editProductSlug,
       editWidth,
       editShippingMethod,
-      editAccessories
+      editAccessories,
+      editCurrency
     );
     setEditProductName(calc.productLabel);
     setEditTotalUsd(String(calc.total));
     if (calc.notesLabel) {
       setEditCustomerNotes((prev) => {
-        const cleaned = prev.replace(/Accessories:[^\n]*/gi, "").trim();
+        const cleaned = prev.replace(/Accessories(?:\s*\([^)]+\))?:[^\n]*/gi, "").trim();
         return cleaned ? `${cleaned}\n${calc.notesLabel}` : calc.notesLabel;
       });
     }
-    setToast(`Перераховано: $${calc.total} ${SITE_CONFIG.currency}`);
+    setToast(`Перераховано: $${calc.total} ${editCurrency}`);
   };
 
   const submitOrderPatch = async (overrideMessage?: string) => {
@@ -572,7 +607,7 @@ export function AdminDashboard() {
     e.preventDefault();
     setCreatingManual(true);
     try {
-      const calc = computeBundlePricing(mProduct, mWidth, mShipping, mAccessories);
+      const calc = computeBundlePricing(mProduct, mWidth, mShipping, mAccessories, mCurrency);
       const combinedNotes = [mNotes.trim(), calc.notesLabel]
         .filter(Boolean)
         .join(" | ");
@@ -1352,18 +1387,29 @@ export function AdminDashboard() {
 
                   {/* Full Order Composition Editor */}
                   <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-xs">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
                         Склад замовлення
                       </span>
-                      <button
-                        type="button"
-                        onClick={handleRecalcSelectedOrder}
-                        className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 hover:bg-teal-100"
-                      >
-                        <Calculator className="h-3 w-3" />
-                        <span>Перерахувати за прайсом</span>
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <select
+                          aria-label="Валюта прайсу"
+                          value={editCurrency}
+                          onChange={(e) => setEditCurrency(e.target.value as "USD" | "CAD")}
+                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-800"
+                        >
+                          <option value="USD">USD</option>
+                          <option value="CAD">CAD</option>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={handleRecalcSelectedOrder}
+                          className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 hover:bg-teal-100"
+                        >
+                          <Calculator className="h-3 w-3" />
+                          <span>Перерахувати за прайсом</span>
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -1467,7 +1513,7 @@ export function AdminDashboard() {
                                 className="h-3.5 w-3.5 accent-teal-700"
                               />
                               <span className="truncate font-semibold text-slate-800">
-                                {acc.name.uk} (${acc.priceUsd})
+                                {acc.name.uk} (${editCurrency === "CAD" ? `${acc.priceCad} CAD` : acc.priceUsdBase})
                               </span>
                             </label>
                           );
@@ -1959,7 +2005,7 @@ export function AdminDashboard() {
                     const nextSlug = e.target.value;
                     setMProduct(nextSlug);
                     setMTotal(
-                      String(computeBundlePricing(nextSlug, mWidth, mShipping, mAccessories).total)
+                      String(computeBundlePricing(nextSlug, mWidth, mShipping, mAccessories, mCurrency).total)
                     );
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
@@ -1979,7 +2025,7 @@ export function AdminDashboard() {
                     const nextW = e.target.value as "standard" | "wide";
                     setMWidth(nextW);
                     setMTotal(
-                      String(computeBundlePricing(mProduct, nextW, mShipping, mAccessories).total)
+                      String(computeBundlePricing(mProduct, nextW, mShipping, mAccessories, mCurrency).total)
                     );
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
@@ -1996,7 +2042,7 @@ export function AdminDashboard() {
                     const nextShip = e.target.value as "express" | "direct";
                     setMShipping(nextShip);
                     setMTotal(
-                      String(computeBundlePricing(mProduct, mWidth, nextShip, mAccessories).total)
+                      String(computeBundlePricing(mProduct, mWidth, nextShip, mAccessories, mCurrency).total)
                     );
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
@@ -2023,14 +2069,34 @@ export function AdminDashboard() {
               </div>
               <div>
                 <label className="block font-bold text-slate-700">
-                  Сума ($ {SITE_CONFIG.currency})
+                  Сума і валюта прайсу
                 </label>
-                <input
-                  type="number"
-                  value={mTotal}
-                  onChange={(e) => setMTotal(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-bold text-teal-800"
-                />
+                <div className="mt-1 flex gap-2">
+                  <select
+                    aria-label="Валюта нового замовлення"
+                    value={mCurrency}
+                    onChange={(e) => {
+                      const nextCur = e.target.value as "USD" | "CAD";
+                      setMCurrency(nextCur);
+                      setMTotal(
+                        String(
+                          computeBundlePricing(mProduct, mWidth, mShipping, mAccessories, nextCur)
+                            .total
+                        )
+                      );
+                    }}
+                    className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 font-bold text-slate-800"
+                  >
+                    <option value="USD">USD</option>
+                    <option value="CAD">CAD</option>
+                  </select>
+                  <input
+                    type="number"
+                    value={mTotal}
+                    onChange={(e) => setMTotal(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold text-teal-800"
+                  />
+                </div>
               </div>
 
               <div className="sm:col-span-2">
@@ -2053,14 +2119,20 @@ export function AdminDashboard() {
                             setMAccessories(nextAcc);
                             setMTotal(
                               String(
-                                computeBundlePricing(mProduct, mWidth, mShipping, nextAcc).total
+                                computeBundlePricing(
+                                  mProduct,
+                                  mWidth,
+                                  mShipping,
+                                  nextAcc,
+                                  mCurrency
+                                ).total
                               )
                             );
                           }}
                           className="h-4 w-4 accent-teal-700"
                         />
                         <span className="font-semibold text-slate-800">
-                          {acc.name.uk} (${acc.priceUsd})
+                          {acc.name.uk} (${mCurrency === "CAD" ? `${acc.priceCad} CAD` : acc.priceUsdBase})
                         </span>
                       </label>
                     );

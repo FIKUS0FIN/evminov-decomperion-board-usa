@@ -247,8 +247,8 @@ export function convertHtmlToMarkdown(
     .trim();
 
   const pricingLine = isCanada
-    ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($445 Direct / $545 Express Std 26 cm; $500 / $585 Wide 30 cm) | 2-Piece Spine Toothbrush ($435 / $540 Std; $495 / $580 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175)."
-    : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($495 Direct / $635 Express Std 26 cm; $520 / $660 Wide 30 cm) | 2-Piece Spine Toothbrush ($475 / $615 Std; $500 / $640 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175).";
+    ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($395), Hooks ($50), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
+    : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175 USD).";
 
   const agentBlock = [
     "",

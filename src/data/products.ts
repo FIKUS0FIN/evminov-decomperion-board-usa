@@ -65,10 +65,18 @@ export type OfficialAccessoryId =
   | "wall-panel-standard-2pc"
   | "wall-panel-wide-2pc";
 
+export const STAND_PRICE = IS_CANADA ? 395 : 275;
+export const HOOKS_PRICE = IS_CANADA ? 50 : 35;
+export const CARRY_CASE_PRICE = IS_CANADA ? 150 : 105;
+export const WALL_PANEL_STD_PRICE = IS_CANADA ? 220 : 155;
+export const WALL_PANEL_WIDE_PRICE = IS_CANADA ? 250 : 175;
+
 export interface OfficialAccessory {
   id: OfficialAccessoryId;
   sku: string;
   priceUsd: number;
+  priceUsdBase: number;
+  priceCad: number;
   image: string;
   compatibleWith: "all" | "3-piece-travel-board" | "2-piece-folding-board";
   tag: Record<Locale, string>;
@@ -81,7 +89,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "ladder-stand-4pc",
     sku: "EV-STAND-4PC-123",
-    priceUsd: 275,
+    priceUsd: STAND_PRICE,
+    priceUsdBase: 275,
+    priceCad: 395,
     image: "/images/authentic/evminov-board-profile.jpg",
     compatibleWith: "all",
     tag: {
@@ -120,7 +130,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "mounting-hooks",
     sku: "EV-HOOKS-LADDER",
-    priceUsd: 35,
+    priceUsd: HOOKS_PRICE,
+    priceUsdBase: 35,
+    priceCad: 50,
     image: "/images/products/board-wall-mount-hardware.jpg",
     compatibleWith: "all",
     tag: {
@@ -159,7 +171,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "carry-case-2bag-3pc",
     sku: "EV-CASE-2BAG-3PC",
-    priceUsd: 105,
+    priceUsd: CARRY_CASE_PRICE,
+    priceUsdBase: 105,
+    priceCad: 150,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -198,7 +212,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "carry-case-1bag-2pc",
     sku: "EV-CASE-1BAG-2PC",
-    priceUsd: 105,
+    priceUsd: CARRY_CASE_PRICE,
+    priceUsdBase: 105,
+    priceCad: 150,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "2-piece-folding-board",
     tag: {
@@ -237,7 +253,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "wall-panel-standard-2pc",
     sku: "EV-WALL-PANEL-26",
-    priceUsd: 155,
+    priceUsd: WALL_PANEL_STD_PRICE,
+    priceUsdBase: 155,
+    priceCad: 220,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -276,7 +294,9 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "wall-panel-wide-2pc",
     sku: "EV-WALL-PANEL-30",
-    priceUsd: 175,
+    priceUsd: WALL_PANEL_WIDE_PRICE,
+    priceUsdBase: 175,
+    priceCad: 250,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -334,28 +354,28 @@ export const PRODUCTS: ProductItem[] = [
     subtitle:
       "Full-length 230–245 cm (90.5\"–96.5\") Evminov Board engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark wood finish.",
     keyFeature:
-      "3 demountable sections (230–245 cm total) with precision steel couplers. Available in Standard 26 cm or Reinforced Wide 30 cm (>100 kg), Light or Dark finish. 1-Year Warranty.",
-    directPriceUsd: IS_CANADA ? 445 : 495,
-    expressPriceUsd: IS_CANADA ? 545 : 635,
-    wideDirectPriceUsd: IS_CANADA ? 500 : 520,
-    wideExpressPriceUsd: IS_CANADA ? 585 : 660,
-    wideSurchargeUsd: IS_CANADA ? 55 : 25,
+      "3 demountable sections only (230–245 cm total) with precision steel couplers. Available in Standard 26 cm or Reinforced Wide 30 cm (>100 kg), Light or Dark finish. 1-Year Warranty.",
+    directPriceUsd: IS_CANADA ? 635 : 480,
+    expressPriceUsd: IS_CANADA ? 777 : 595,
+    wideDirectPriceUsd: IS_CANADA ? 735 : 510,
+    wideExpressPriceUsd: IS_CANADA ? 835 : 630,
+    wideSurchargeUsd: IS_CANADA ? 100 : 30,
     standIncluded: false,
     standOptional: true,
-    standAddUsd: 275,
+    standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
     heightLimitLabel: "Board 230–245 cm (Users up to 6'4\" / Wide 6'9\")",
     boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
     material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with dual steel couplers",
-    construction: "3-Piece Demountable Panel (230–245 cm) • 26 cm or 30 cm Width",
+    construction: "3-Piece Demountable Panel Only (230–245 cm) • 26 cm or 30 cm Width",
     mobility: "International Courier Ready (~2 weeks US & Canada) • 6 Official Accessories",
     inclineRange: "8° to 90°",
     foldedDepth: "3 demountable sections (under 120 cm packed for international parcel transit)",
     includes: [
       IS_CANADA
-        ? "Width choice: Standard 26 cm ($445 Direct / $545 Express) or Reinforced Wide 30 cm ($500 Direct / $585 Express, for >100 kg)"
-        : "Width choice: Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (+$25, for >100 kg / up to 330 lbs)",
+        ? "Width choice: Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) or Reinforced Wide 30 cm ($735 Direct / $835 Express CAD, for >100 kg)"
+        : "Width choice: Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) or Reinforced Wide 30 cm ($510 Direct / $630 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
       "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
       "Compatible with 4-Piece Ladder Stand (max 123 cm), Mounting Hooks, 2-Bag Case Set & 2-Piece Wall Protection Panels",
@@ -380,8 +400,8 @@ export const PRODUCTS: ProductItem[] = [
       {
         q: "Should I choose Standard 26 cm or Reinforced Wide 30 cm?",
         a: IS_CANADA
-          ? "Choose Standard 26 cm ($445 Direct from Ukraine / $545 Express) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($500 Direct / $585 Express) if you weigh over 100 kg (up to 150 kg / 330 lbs). Both widths are available in Light and Dark finishes."
-          : "Choose Standard 26 cm if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm (+$25 USD) if you weigh over 100 kg (rated up to 150 kg / 330 lbs) or prefer extra shoulder width. Both widths are available in Light and Dark finishes and fit our 4-Piece Demountable Ladder Stand.",
+          ? "Choose Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($735 Direct / $835 Express CAD) if you weigh over 100 kg (up to 150 kg / 330 lbs). Both widths are available in Light and Dark finishes."
+          : "Choose Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($510 Direct / $630 Express USD) if you weigh over 100 kg (rated up to 150 kg / 330 lbs) or prefer extra shoulder width. Both widths are available in Light and Dark finishes and fit our 4-Piece Demountable Ladder Stand.",
       },
     ],
   },
@@ -405,14 +425,14 @@ export const PRODUCTS: ProductItem[] = [
       "Compact 2-section Evminov model (available exclusively in 2 demountable sections) for daily home spine hygiene and fast closet storage. Choose Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish.",
     keyFeature:
       "Built exclusively in 2 precision demountable sections. Available in Standard 26 cm or Reinforced Wide 30 cm (>100 kg), Light or Dark finish. Optional Single Carry Bag & 4-Piece Ladder Stand.",
-    directPriceUsd: IS_CANADA ? 435 : 475,
-    expressPriceUsd: IS_CANADA ? 540 : 615,
-    wideDirectPriceUsd: IS_CANADA ? 495 : 500,
-    wideExpressPriceUsd: IS_CANADA ? 580 : 640,
-    wideSurchargeUsd: IS_CANADA ? 60 : 25,
+    directPriceUsd: IS_CANADA ? 620 : 455,
+    expressPriceUsd: IS_CANADA ? 770 : 565,
+    wideDirectPriceUsd: IS_CANADA ? 705 : 495,
+    wideExpressPriceUsd: IS_CANADA ? 830 : 595,
+    wideSurchargeUsd: IS_CANADA ? 85 : 40,
     standIncluded: false,
     standOptional: true,
-    standAddUsd: 275,
+    standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
     heightLimitLabel: "Compact 2-Piece (Users up to 6'4\" / Wide 6'9\")",
@@ -424,11 +444,11 @@ export const PRODUCTS: ProductItem[] = [
     foldedDepth: "2 compact demountable halves (fits closets, under bed, or single carry bag)",
     includes: [
       IS_CANADA
-        ? "Width choice: Standard 26 cm ($435 Direct / $540 Express) or Reinforced Wide 30 cm ($495 Direct / $580 Express, for >100 kg)"
-        : "Width choice: Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (+$25, for >100 kg / up to 330 lbs)",
+        ? "Width choice: Standard 26 cm ($620 Direct from Ukraine / $770 Express CAD) or Reinforced Wide 30 cm ($705 Direct / $830 Express CAD, for >100 kg)"
+        : "Width choice: Standard 26 cm ($455 Direct from Ukraine / $565 Express USD) or Reinforced Wide 30 cm ($495 Direct / $595 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
       "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
-      "Compatible with Single Carry Case Bag ($105), 4-Piece Ladder Stand (max 123 cm), and Mounting Hooks ($35)",
+      `Compatible with Single Carry Case Bag ($${CARRY_CASE_PRICE}), 4-Piece Ladder Stand (max 123 cm, $${STAND_PRICE}), and Mounting Hooks ($${HOOKS_PRICE})`,
       "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
     ],
     finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],

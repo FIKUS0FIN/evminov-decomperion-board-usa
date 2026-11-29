@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, FileText, Printer, ShieldCheck } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { getProductPrice, PRODUCTS } from "@/data/products";
+import { getProductPrice, PRODUCTS, STAND_PRICE } from "@/data/products";
 import { IS_CANADA } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { buildPrefilledOrderUrl } from "@/lib/url";
@@ -70,7 +70,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Panel Width & Optional No-Drill Stand",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Reinforced Wide 30 cm (>100 kg)",
-    standToggle: "Include 4-Piece Demountable Ladder Stand (+$275)",
+    standToggle: IS_CANADA
+      ? "Include 4-Piece Demountable Ladder Stand (+$395 CAD)"
+      : "Include 4-Piece Demountable Ladder Stand (+$275)",
     patientLabel: "Patient Name (Optional — stays in browser only)",
     patientPlaceholder: "e.g., Jordan Taylor",
     providerLabel: "Healthcare Provider / Clinic (Optional)",
@@ -144,7 +146,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ancho del Panel y Soporte Opcional",
     stdWidth: "Estándar 26 cm (≤100 kg)",
     wideWidth: "Reforzada 30 cm (>100 kg)",
-    standToggle: "Incluir Soporte-Escalera 4 Piezas (+$275)",
+    standToggle: IS_CANADA
+      ? "Incluir Soporte-Escalera 4 Piezas (+$395 CAD)"
+      : "Incluir Soporte-Escalera 4 Piezas (+$275)",
     patientLabel: "Nombre del Paciente (Opcional — solo local)",
     patientPlaceholder: "Ej.: Carlos Mendoza",
     providerLabel: "Médico / Clínica (Opcional)",
@@ -215,7 +219,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Largeur & Support Autoportant",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Renforcée 30 cm (>100 kg)",
-    standToggle: "Ajouter le Support-Échelle 4 Pièces (+$275)",
+    standToggle: IS_CANADA
+      ? "Ajouter le Support-Échelle 4 Pièces (+395 $ CAD)"
+      : "Ajouter le Support-Échelle 4 Pièces (+$275)",
     patientLabel: "Nom du Patient (Optionnel — local)",
     patientPlaceholder: "Ex. : Marc Tremblay",
     providerLabel: "Praticien / Clinique (Optionnel)",
@@ -286,7 +292,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Breite & Optionaler Ständer",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Verstärkt 30 cm (>100 kg)",
-    standToggle: "Mit 4-teiligem Leiterständer (+$275)",
+    standToggle: IS_CANADA
+      ? "Mit 4-teiligem Leiterständer (+$395 CAD)"
+      : "Mit 4-teiligem Leiterständer (+$275)",
     patientLabel: "Patientenname (Optional — nur lokal)",
     patientPlaceholder: "z. B. Lukas Weber",
     providerLabel: "Arzt / Praxis (Optional)",
@@ -361,7 +369,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ширина панелі та стійка-драбинка",
     stdWidth: "Стандартна 26 см (до 100 кг)",
     wideWidth: "Посилена 30 см (понад 100 кг)",
-    standToggle: "Додати розбірну стійку-драбинку (+275)",
+    standToggle: IS_CANADA
+      ? "Додати розбірну стійку-драбинку (+395 CAD)"
+      : "Додати розбірну стійку-драбинку (+275)",
     patientLabel: "ПІБ пацієнта (необов’язково — зберігається лише у вас)",
     patientPlaceholder: "Наприклад: Олена Коваленко",
     providerLabel: "Лікар / Клініка (необов’язково)",
@@ -439,7 +449,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ширина панели и стойка-лесенка",
     stdWidth: "Стандартная 26 см (до 100 кг)",
     wideWidth: "Усиленная 30 см (свыше 100 кг)",
-    standToggle: "Добавить разборную стойку-лесенку (+275)",
+    standToggle: IS_CANADA
+      ? "Добавить разборную стойку-лесенку (+395 CAD)"
+      : "Добавить разборную стойку-лесенку (+275)",
     patientLabel: "ФИО пациента (необязательно — остаётся только у вас)",
     patientPlaceholder: "Например: Алексей Соколов",
     providerLabel: "Врач / Клиника (необязательно)",
@@ -526,7 +538,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
   const selectedProduct =
     PRODUCTS.find((p) => p.slug === productSlug) || PRODUCTS[0];
   const basePrice = getProductPrice(selectedProduct, width, "direct");
-  const totalQuote = basePrice + (includeStand ? 275 : 0);
+  const totalQuote = basePrice + (includeStand ? STAND_PRICE : 0);
   const estimatedNet = calculateHsaPrice(totalQuote);
   const estimatedSavings = totalQuote - estimatedNet;
 
@@ -543,7 +555,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
   }, [lang]);
 
   const widthText = width === "wide" ? c.wideWidth : c.stdWidth;
-  const boardSummary = `${selectedProduct.localizedNames[lang] || selectedProduct.name} • ${widthText}${includeStand ? ` + ${c.standToggle.replace(" (+$275)", "").replace(" (+275)", "")}` : ""}`;
+  const boardSummary = `${selectedProduct.localizedNames[lang] || selectedProduct.name} • ${widthText}${includeStand ? ` + ${c.standToggle.replace(/\s*\(\+[^)]+\)/, "")}` : ""}`;
 
   const plainLetterText = useMemo(
     () =>

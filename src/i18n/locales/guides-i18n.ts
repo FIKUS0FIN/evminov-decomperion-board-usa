@@ -1,5 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { GuideItem } from "@/data/guides";
+import { IS_CANADA } from "@/lib/region-config";
 import { TRENDS_2026_GUIDES_TRANSLATIONS } from "@/i18n/locales/trends-2026-guides-i18n";
 
 type GuidePatch = Pick<
@@ -1046,7 +1047,7 @@ const GUIDE_TRANSLATIONS: Record<
       faqs: [
         {
           q: "¿Pueden los inquilinos usar la tabla Evminov sin perforar paredes?",
-          a: "¡Sí! Añada el Soporte Independiente Desmontable ($275): cero agujeros y menos de 0,33 m².",
+          a: `¡Sí! Añada el Soporte Independiente Desmontable (${IS_CANADA ? "$395 CAD" : "$275"}): cero agujeros y menos de 0,33 m².`,
         },
       ],
     },
@@ -1086,7 +1087,7 @@ const GUIDE_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Les locataires peuvent-ils l'utiliser sans percer les murs ?",
-          a: "Oui ! Le support autoportant démontable (275 $) ne nécessite aucun perçage et occupe moins de 0,33 m².",
+          a: `Oui ! Le support autoportant démontable (${IS_CANADA ? "395 $ CAD" : "275 $"}) ne nécessite aucun perçage et occupe moins de 0,33 m².`,
         },
       ],
     },
@@ -1126,7 +1127,7 @@ const GUIDE_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Чи можуть орендарі користуватися дошкою без свердління стін?",
-          a: "Так! Розбірна підлогова стійка ($275) не потребує жодного отвору та займає менше 0,33 м².",
+          a: `Так! Розбірна підлогова стійка (${IS_CANADA ? "$395 CAD" : "$275"}) не потребує жодного отвору та займає менше 0,33 м².`,
         },
       ],
     },
@@ -1166,7 +1167,7 @@ const GUIDE_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Могут ли арендаторы пользоваться доской без сверления стен?",
-          a: "Да! Разборная напольная стойка ($275) не требует отверстий и занимает менее 0,33 м².",
+          a: `Да! Разборная напольная стойка (${IS_CANADA ? "$395 CAD" : "$275"}) не требует отверстий и занимает менее 0,33 м².`,
         },
       ],
     },
@@ -1206,7 +1207,7 @@ const GUIDE_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Können Mieter das Evminov Board ohne Bohren in die Wand nutzen?",
-          a: "Ja! Mit dem zerlegbaren freistehenden Ständer ($275 Direkt / $345 CA Express) bleiben Wände komplett unversehrt auf unter 0,33 m² Stellfläche.",
+          a: `Ja! Mit dem zerlegbaren freistehenden Ständer (${IS_CANADA ? "$395 CAD" : "$275"}) bleiben Wände komplett unversehrt auf unter 0,33 m² Stellfläche.`,
         },
       ],
     },
@@ -1237,7 +1238,7 @@ const GUIDE_TRANSLATIONS: Record<
           id: "thirty-two-vertebrae",
           heading: "2. Economía de la Prevención Diaria de 10 Minutos",
           paragraphs: [
-            "Vyacheslav Evminov creó el concepto «Higiene Diaria de la Columna» en los años 90. Una tabla artesanal de $475 dura más de 20 años y sirve a toda una familia de tres — unos $7.50 por persona al año.",
+            `Vyacheslav Evminov creó el concepto «Higiene Diaria de la Columna» en los años 90. Una tabla artesanal desde ${IS_CANADA ? "$620 CAD" : "$455"} dura más de 20 años y sirve a toda una familia de tres — unos ${IS_CANADA ? "$10.30 CAD" : "$7.60"} por persona al año.`,
           ],
         },
       ],
@@ -1273,7 +1274,7 @@ const GUIDE_TRANSLATIONS: Record<
           id: "thirty-two-vertebrae",
           heading: "2. L'Économie de 10 Minutes de Prévention Quotidienne",
           paragraphs: [
-            "Une planche artisanale à 475 $ dure plus de 20 ans et s'adapte à une famille de trois personnes — soit environ 7,50 $ par personne et par an.",
+            `Une planche artisanale dès ${IS_CANADA ? "620 $ CAD" : "455 $"} dure plus de 20 ans et s'adapte à une famille de trois personnes — soit environ ${IS_CANADA ? "10,30 $ CAD" : "7,60 $"} par personne et par an.`,
           ],
         },
       ],
@@ -1309,7 +1310,7 @@ const GUIDE_TRANSLATIONS: Record<
           id: "thirty-two-vertebrae",
           heading: "2. Економіка Щоденної 10-Хвилинної Профілактики",
           paragraphs: [
-            "В'ячеслав Євмінов запровадив принцип «Щоденної Гігієни Хребта» у 1990-х. Одна дошка за $475 служить понад 20 років і підходить для родини з трьох осіб — близько $7,50 на людину на рік.",
+            `В'ячеслав Євмінов запровадив принцип «Щоденної Гігієни Хребта» у 1990-х. Одна дошка від ${IS_CANADA ? "$620 CAD" : "$455"} служить понад 20 років і підходить для родини з трьох осіб — близько ${IS_CANADA ? "$10,30 CAD" : "$7,60"} на людину на рік.`,
           ],
         },
       ],
@@ -1345,7 +1346,7 @@ const GUIDE_TRANSLATIONS: Record<
           id: "thirty-two-vertebrae",
           heading: "2. Экономика Ежедневной 10-Минутной Профилактики",
           paragraphs: [
-            "Вячеслав Евминов ввёл принцип «Ежедневной Гигиены Позвоночника» в 1990-х. Одна доска за $475 служит более 20 лет и подходит для семьи из трёх человек — около $7,50 на человека в год.",
+            `Вячеслав Евминов ввёл принцип «Ежедневной Гигиены Позвоночника» в 1990-х. Одна доска от ${IS_CANADA ? "$620 CAD" : "$455"} служит более 20 лет и подходит для семьи из трёх человек — около ${IS_CANADA ? "$10,30 CAD" : "$7,60"} на человека в год.`,
           ],
         },
       ],
@@ -1381,7 +1382,7 @@ const GUIDE_TRANSLATIONS: Record<
           id: "thirty-two-vertebrae",
           heading: "2. Wirtschaftlichkeit täglicher 10-Minuten-Prävention",
           paragraphs: [
-            "Wjatscheslaw Evminov prägte in den 1990er-Jahren das Konzept der „täglichen Wirbelsäulen-Hygiene“. Ein handgefertigtes Board für $475 hält über 20 Jahre und dient einer dreiköpfigen Familie — rund $7.50 pro Person und Jahr.",
+            `Wjatscheslaw Evminov prägte in den 1990er-Jahren das Konzept der „täglichen Wirbelsäulen-Hygiene“. Ein handgefertigtes Board ab ${IS_CANADA ? "$620 CAD" : "$455"} hält über 20 Jahre und dient einer dreiköpfigen Familie — rund ${IS_CANADA ? "$10.30 CAD" : "$7.60"} pro Person und Jahr.`,
           ],
         },
       ],
@@ -1409,16 +1410,16 @@ const GUIDE_TRANSLATIONS: Record<
       sections: [
         {
           id: "choosing-your-model",
-          heading: "1. Elegir Entre los 5 Modelos de Tabla Evminov",
+          heading: "1. Elegir Entre los 2 Modelos Plegables y 6 Accesorios Oficiales",
           paragraphs: [
-            "Elegir la tabla adecuada depende de tres factores: su estatura/peso, su espacio disponible y si planea transportarla.",
+            "Elegir la tabla adecuada depende de tres factores: su estatura/peso (hasta 100 kg o >100 kg), su espacio disponible y si planea transportarla. Todos los modelos vienen en acabado Claro u Oscuro al mismo precio.",
           ],
           bullets: [
-            "Pino Sólido Estándar ($475 directo / $615 CA Express): Ideal para pared permanente hasta 1,93 m y 95 kg.",
-            "Plegable 2 Piezas ($475 / $615): Se divide en dos mitades en 30 segundos para clóset o bajo cama (hasta 100 kg).",
-            "Viaje 3 Piezas ($495 / $635): Cabe en bolsa de 79 cm con correa para puerta (hasta 100 kg).",
-            "Ancha Heavy-Duty ($500 / $635): +30% anchura reforzada hasta 150 kg y 2,06 m.",
-            "Aliso Selecto ($525 / $665): ~15% más ligera (8,6–9,5 kg) para ajuste sin esfuerzo.",
+            `Plegable 3 Piezas 230–245 cm — Estándar 26 cm (${IS_CANADA ? "$635 CAD directo / $777 CAD Express" : "$480 directo / $595 Express"}): Para hasta 100 kg (220 lb) y 1,93 m; incluye 3 paneles desmontables y correa.`,
+            `Plegable 3 Piezas Reforzada 30 cm (${IS_CANADA ? "$735 CAD directo / $835 CAD Express" : "$510 directo / $630 Express"}): Para usuarios de >100 kg (hasta 150 kg / 330 lb) y hombros anchos.`,
+            `«Cepillo Dental» Plegable 2 Piezas — Estándar 26 cm (${IS_CANADA ? "$620 CAD directo / $770 CAD Express" : "$455 directo / $565 Express"}): Formato compacto en 2 paneles desmontables.`,
+            `«Cepillo Dental» 2 Piezas Reforzada 30 cm (${IS_CANADA ? "$705 CAD directo / $830 CAD Express" : "$495 directo / $595 Express"}): Panel ancho compacto de 2 piezas para >100 kg.`,
+            `Accesorios Oficiales: Soporte-Escalera 4 Piezas (${IS_CANADA ? "$395 CAD" : "$275"}), Ganchos (${IS_CANADA ? "$50 CAD" : "$35"}), Funda 2 Bolsas 3P o 1 Bolsa 2P (${IS_CANADA ? "$150 CAD" : "$105"}) y Paneles Protectores de Pared 2P (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
           ],
         },
         {
@@ -1426,7 +1427,7 @@ const GUIDE_TRANSLATIONS: Record<
           heading: "2. Instalación en Vigas Estándar de 16\" (O Soporte Sin Taladro)",
           paragraphs: [
             "El montaje toma ~15 minutos: localice una sola viga de madera con un detector, perfore dos guías y fije el soporte incluido. Cuando no la use, queda plana a 6 cm de la pared.",
-            "¿Alquila apartamento? Añada el Soporte Desmontable Independiente ($275) sin agujeros en la pared.",
+            `¿Alquila apartamento? Añada el Soporte Desmontable Independiente 4 Piezas (${IS_CANADA ? "$395 CAD" : "$275"}) sin agujeros en la pared.`,
           ],
         },
         {
@@ -1459,16 +1460,16 @@ const GUIDE_TRANSLATIONS: Record<
       sections: [
         {
           id: "choosing-your-model",
-          heading: "1. Choisir Parmi les 5 Modèles Evminov",
+          heading: "1. Choisir Parmi les 2 Planches Pliantes & 6 Accessoires Officiels",
           paragraphs: [
-            "Le choix repose sur trois critères simples : taille/poids, espace disponible et besoin de portabilité.",
+            "Le choix repose sur votre taille/poids (jusqu'à 100 kg ou >100 kg), votre espace et le transport. Chaque modèle existe en finition Claire ou Foncée au même prix.",
           ],
           bullets: [
-            "Pin Massif Standard (475 $ / 615 $ CA Express) : Fixation murale idéale jusqu'à 1,93 m et 95 kg.",
-            "Pliante 2 Pièces (475 $ / 615 $) : Se sépare en deux en 30 s pour placard ou sous-lit (100 kg).",
-            "Voyage 3 Pièces (495 $ / 635 $) : Sac 79 cm avec sangle de porte (100 kg).",
-            "Large Heavy-Duty (500 $ / 635 $) : +30 % de largeur renforcée jusqu'à 150 kg et 2,06 m.",
-            "Aulne Sélectionné (525 $ / 665 $) : ~15 % plus légère (8,6–9,5 kg) pour une manipulation facile.",
+            `Pliante 3 Pièces 230–245 cm — Standard 26 cm (${IS_CANADA ? "635 $ CAD direct / 777 $ CAD Express" : "480 $ direct / 595 $ Express"}) : Jusqu'à 100 kg et 1,93 m (3 panneaux démontables).`,
+            `Pliante 3 Pièces Renforcée 30 cm (${IS_CANADA ? "735 $ CAD direct / 835 $ CAD Express" : "510 $ direct / 630 $ Express"}) : Pour >100 kg (jusqu'à 150 kg) et gabarits larges.`,
+            `« Brosse à Dents » Pliante 2 Pièces — Standard 26 cm (${IS_CANADA ? "620 $ CAD direct / 770 $ CAD Express" : "455 $ direct / 565 $ Express"}) : Modèle compact en 2 panneaux démontables.`,
+            `« Brosse à Dents » 2 Pièces Renforcée 30 cm (${IS_CANADA ? "705 $ CAD direct / 830 $ CAD Express" : "495 $ direct / 595 $ Express"}) : Format compact 2 pièces élargi pour >100 kg.`,
+            `Accessoires Officiels : Support-Échelle 4 Pièces (${IS_CANADA ? "395 $ CAD" : "275 $"}), Crochets (${IS_CANADA ? "50 $ CAD" : "35 $"}), Housses 3P ou 2P (${IS_CANADA ? "150 $ CAD" : "105 $"}), Panneaux Muraux 2P (${IS_CANADA ? "220 $ / 250 $ CAD" : "155 $ / 175 $"}).`,
           ],
         },
         {
@@ -1476,7 +1477,7 @@ const GUIDE_TRANSLATIONS: Record<
           heading: "2. Fixation Murale sur Montant 16\" (Ou Support Sans Perçage)",
           paragraphs: [
             "L'installation prend ~15 minutes sur un seul montant bois. Repliée, la planche ne dépasse que de 6 cm.",
-            "Locataire ? Ajoutez le support autoportant démontable (275 $) sans aucun trou.",
+            `Locataire ? Ajoutez le support autoportant démontable (${IS_CANADA ? "395 $ CAD" : "275 $"}) sans aucun trou.`,
           ],
         },
         {
@@ -1509,24 +1510,24 @@ const GUIDE_TRANSLATIONS: Record<
       sections: [
         {
           id: "choosing-your-model",
-          heading: "1. Як Обрати Серед 5 Моделей Дошки Євмінова",
+          heading: "1. Як Обрати Серед 2 Розбірних Дошок та 6 Офіційних Аксесуарів",
           paragraphs: [
-            "Вибір залежить від трьох параметрів: ваш зріст і вага, площа житла та потреба в перевезенні.",
+            "Вибір залежить від зросту й ваги (до 100 кг або >100 кг), площі житла та потреби в перевезенні. Обидві моделі доступні у Світлому або Темному кольорі за однаковою ціною.",
           ],
           bullets: [
-            "Стандартна Сосна ($475 напряму / $615 CA Express): Найкраща для стіни до 193 см і 95 кг.",
-            "Складна 2-Секційна ($475 / $615): Розкладається за 30 секунд для шафи або під ліжко (до 100 кг).",
-            "Дорожня 3-Секційна ($495 / $635): Сумка 79 см із дверним кріпленням (до 100 кг).",
-            "Широка Посилена ($500 / $635): На 30% ширша, до 150 кг і 206 см.",
-            "Добірна Вільха ($525 / $665): На ~15% легша (8,6–9,5 кг) для легкого регулювання.",
+            `Профілактор з 3 частин 230–245 см — Стандарт 26 см (${IS_CANADA ? "$635 CAD напряму / $777 CAD Express" : "$480 напряму / $595 Express"}): До 100 кг і 193 см; 3 розбірні панелі.`,
+            `Профілактор з 3 частин — Посилений 30 см (${IS_CANADA ? "$735 CAD напряму / $835 CAD Express" : "$510 напряму / $630 Express"}): Для ваги понад 100 кг (до 150 кг) та широких плечей.`,
+            `«Зубна щітка» з 2 частин — Стандарт 26 см (${IS_CANADA ? "$620 CAD напряму / $770 CAD Express" : "$455 напряму / $565 Express"}): Компактна модель з 2 розбірних частин.`,
+            `«Зубна щітка» з 2 частин — Посилена 30 см (${IS_CANADA ? "$705 CAD напряму / $830 CAD Express" : "$495 напряму / $595 Express"}): Компактна посилена панель 30 см для >100 кг.`,
+            `Офіційні аксесуари: Стійка-драбинка 4-секційна (${IS_CANADA ? "$395 CAD" : "$275"}), Гачки (${IS_CANADA ? "$50 CAD" : "$35"}), Чохли 2-сумочний 3Ч / 1-сумочний 2Ч (${IS_CANADA ? "$150 CAD" : "$105"}), Захисні панелі на стіну (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
           ],
         },
         {
           id: "us-wall-mounting",
-          heading: "2. Монтаж у Стандартну Стійку США 16\" (Або Стійка без Свердління)",
+          heading: "2. Монтаж у Стандартну Стійку 16\" (Або Підлогова Стійка без Свердління)",
           paragraphs: [
             "Монтаж займає ~15 хвилин: знайдіть одну дерев'яну стійку детектором, просвердліть 2 отвори та закріпіть кронштейн із комплекту. У складеному стані дошка займає лише 6 см від стіни.",
-            "Орендуєте житло? Додайте Розбірну Підлогову Стійку ($275) — нуль отворів у стінах.",
+            `Орендуєте житло? Додайте Розбірну Підлогову Стійку (${IS_CANADA ? "$395 CAD" : "$275"}) — нуль отворів у стінах.`,
           ],
         },
         {
@@ -1559,24 +1560,24 @@ const GUIDE_TRANSLATIONS: Record<
       sections: [
         {
           id: "choosing-your-model",
-          heading: "1. Как Выбрать Среди 5 Моделей Доски Евминова",
+          heading: "1. Как Выбрать Среди 2 Разборных Моделей и 6 Официальных Аксессуаров",
           paragraphs: [
-            "Выбор зависит от трёх параметров: ваш рост и вес, площадь жилья и необходимость перевозки.",
+            "Выбор зависит от роста и веса (до 100 кг или >100 кг), площади жилья и перевозки. Обе модели доступны в Светлом или Тёмном исполнении по единой цене.",
           ],
           bullets: [
-            "Стандартная Сосна ($475 напрямую / $615 CA Express): Лучшая для стены до 193 см и 95 кг.",
-            "Складная 2-Секционная ($475 / $615): Разбирается за 30 секунд для шкафа или под кровать (до 100 кг).",
-            "Дорожная 3-Секционная ($495 / $635): Сумка 79 см с дверным креплением (до 100 кг).",
-            "Широкая Усиленная ($500 / $635): На 30% шире, до 150 кг и 206 см.",
-            "Отборная Ольха ($525 / $665): На ~15% легче (8,6–9,5 кг) для лёгкой регулировки.",
+            `Профилактор из 3 частей 230–245 см — Стандарт 26 см (${IS_CANADA ? "$635 CAD напрямую / $777 CAD Express" : "$480 напрямую / $595 Express"}): До 100 кг и 193 см; 3 разборные панели.`,
+            `Профилактор из 3 частей — Усиленный 30 см (${IS_CANADA ? "$735 CAD напрямую / $835 CAD Express" : "$510 напрямую / $630 Express"}): Для веса более 100 кг (до 150 кг) и широких плеч.`,
+            `«Зубная щётка» из 2 частей — Стандарт 26 см (${IS_CANADA ? "$620 CAD напрямую / $770 CAD Express" : "$455 напрямую / $565 Express"}): Компактная модель из 2 разборных частей.`,
+            `«Зубная щётка» из 2 частей — Усиленная 30 см (${IS_CANADA ? "$705 CAD напрямую / $830 CAD Express" : "$495 напрямую / $595 Express"}): Компактная широкая модель 30 см для >100 кг.`,
+            `Официальные аксессуары: Стойка-лесенка 4-секционная (${IS_CANADA ? "$395 CAD" : "$275"}), Крючки (${IS_CANADA ? "$50 CAD" : "$35"}), Чехлы 2 сумки / 1 сумка ЗЩ (${IS_CANADA ? "$150 CAD" : "$105"}), Защита на стену (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
           ],
         },
         {
           id: "us-wall-mounting",
-          heading: "2. Монтаж в Стандартную Стойку США 16\" (Или Стойка без Сверления)",
+          heading: "2. Монтаж в Стандартную Стойку 16\" (Или Стойка без Сверления)",
           paragraphs: [
             "Монтаж занимает ~15 минут: найдите одну деревянную стойку детектором, просверлите 2 отверстия и закрепите кронштейн. В сложенном виде доска занимает всего 6 см от стены.",
-            "Арендуете жильё? Добавьте Разборную Напольную Стойку ($275) — ноль отверстий в стенах.",
+            `Арендуете жильё? Добавьте Разборную Напольную Стойку (${IS_CANADA ? "$395 CAD" : "$275"}) — ноль отверстий в стенах.`,
           ],
         },
         {
@@ -1609,24 +1610,24 @@ const GUIDE_TRANSLATIONS: Record<
       sections: [
         {
           id: "choosing-your-model",
-          heading: "1. Das richtige unter den 5 Evminov Board-Modellen wählen",
+          heading: "1. Die 2 Klappmodelle & 6 Offiziellen Zubehörteile im Überblick",
           paragraphs: [
-            "Die optimale Wahl hängt von drei Faktoren ab: Ihrer Körpergröße und Ihrem Gewicht, Ihrem Platzangebot sowie dem Bedarf an Transportierbarkeit.",
+            "Die optimale Wahl hängt von Ihrer Körpergröße, Ihrem Gewicht (bis 100 kg oder >100 kg) und Ihrem Platzangebot ab. Beide Modelle sind zum gleichen Preis in Hell oder Dunkel erhältlich.",
           ],
           bullets: [
-            "Standard Massiv-Kiefer ($475 Direkt / $615 CA Express): Ideal für dauerhafte Wandmontage bis 1,93 m und 95 kg (210 lbs).",
-            "2-teilig Klappbar ($475 / $615): In 30 Sekunden in zwei Hälften teilbar für Schrank oder unter dem Bett (bis 100 kg / 220 lbs).",
-            "3-teilig Reise ($495 / $635): Passt in eine 79-cm-Reisetasche inkl. Türanker (bis 100 kg / 220 lbs).",
-            "Wide Heavy-Duty ($500 / $635): +30 % breiter und verstärkt bis 150 kg (330 lbs) und 2,06 m (6'9\").",
-            "Select Erlenholz ($525 / $665): ~15 % leichter (8,6–9,5 kg / 19–21 lbs) für müheloses Verstellen.",
+            `3-teilig Klappbar 230–245 cm — Standard 26 cm (${IS_CANADA ? "$635 CAD Direkt / $777 CAD Express" : "$480 Direkt / $595 Express"}): Bis 100 kg (220 lbs) und 1,93 m; 3 zerlegbare Elemente.`,
+            `3-teilig Klappbar — Verstärkt 30 cm (${IS_CANADA ? "$735 CAD Direkt / $835 CAD Express" : "$510 Direkt / $630 Express"}): Für über 100 kg (bis 150 kg / 330 lbs) und breite Schultern.`,
+            `2-teilige „Spine Toothbrush“ — Standard 26 cm (${IS_CANADA ? "$620 CAD Direkt / $770 CAD Express" : "$455 Direkt / $565 Express"}): Kompaktes 2-teiliges Klappmodell.`,
+            `2-teilige „Spine Toothbrush“ — Verstärkt 30 cm (${IS_CANADA ? "$705 CAD Direkt / $830 CAD Express" : "$495 Direkt / $595 Express"}): Kompakte 30-cm-Wide-Version für >100 kg.`,
+            `Offizielles Zubehör: 4-tlg. Leiterständer (${IS_CANADA ? "$395 CAD" : "$275"}), Haken (${IS_CANADA ? "$50 CAD" : "$35"}), Taschensets (${IS_CANADA ? "$150 CAD" : "$105"}), 2-tlg. Wandschutzplatten (${IS_CANADA ? "$220 / $250 CAD" : "$155 / $175"}).`,
           ],
         },
         {
           id: "us-wall-mounting",
-          heading: "2. Montage an US-Standard-Holzständern (16\") oder Ständer ohne Bohren",
+          heading: "2. Montage an Standard-Holzständern (16\") oder Ständer ohne Bohren",
           paragraphs: [
             "Die Montage dauert ~15 Minuten: Einen einzelnen Holzständer per Ortungsgerät finden, zwei Führungslöcher bohren und die enthaltene Halterung verschrauben. Zusammengeklappt liegt das Board nur 6 cm flach an der Wand.",
-            "Sie wohnen zur Miete? Ergänzen Sie den zerlegbaren freistehenden Ständer ($275 Direkt / $345 CA Express) — ganz ohne Bohrlöcher.",
+            `Sie wohnen zur Miete? Ergänzen Sie den zerlegbaren freistehenden Ständer (${IS_CANADA ? "$395 CAD" : "$275"}) — ganz ohne Bohrlöcher.`,
           ],
         },
         {
@@ -1960,7 +1961,7 @@ const GUIDE_TRANSLATIONS: Record<
           ],
           bullets: [
             "Орієнтовна економія на податках: ~25–35% залежно від вашої податкової ставки.",
-            "3-секційний Профілактор ($495 USD) обходиться орієнтовно в ~$346 після ~30% економії HSA/FSA.",
+            `3-секційний Профілактор (${IS_CANADA ? "$635 CAD" : "$480 USD"}) обходиться орієнтовно в ~${IS_CANADA ? "$445 CAD" : "$336"} після ~30% економії ${IS_CANADA ? "Extended Health" : "HSA/FSA"}.`,
             "Деталізований чек і готовий шаблон LMN доступні одразу у вашому Клієнтському Порталі.",
           ],
         },
@@ -3229,7 +3230,7 @@ const GUIDE_TRANSLATIONS: Record<
       category: "Guía de Compra",
       readTime: "8 min de lectura",
       author: { name: "Equipo Económico Evminov Norteamérica", role: "Análisis de Costos EE. UU. y Canadá", credentials: "Evminov Norteamérica" },
-      excerpt: "Las terapias clínicas como DRX9000 suelen costar $2,400–$5,000+ por 20–30 citas sin incluir traslados. Compara esa inversión con tener una tabla Evminov propia en casa ($475–$520 USD / $435–$500 CAD).",
+      excerpt: `Las terapias clínicas como DRX9000 suelen costar $2,400–$5,000+ por 20–30 citas sin incluir traslados. Compara esa inversión con tener una tabla Evminov propia en casa (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
       sections: [
         {
           id: "clinic-cost-reality",
@@ -3239,7 +3240,7 @@ const GUIDE_TRANSLATIONS: Record<
         {
           id: "home-ownership-math",
           heading: "2. Pago Único en Casa + Uso Diario Antes de Dormir + HSA/FSA",
-          paragraphs: ["Una tabla plegable original Evminov cuesta $475–$520 USD ($435–$500 CAD) una sola vez con 1 año de garantía y 60 días de prueba — menos que 4 visitas clínicas — y permite sesiones nocturnas de 10 minutos para toda la familia (con ~25%–35% de ahorro HSA/FSA presentando carta LMN)."],
+          paragraphs: [`Una tabla plegable original Evminov cuesta ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} una sola vez con 1 año de garantía y 60 días de prueba — menos que 4 visitas clínicas — y permite sesiones nocturnas de 10 minutos para toda la familia (con ~25%–35% de ahorro ${IS_CANADA ? "Extended Health" : "HSA/FSA"} presentando carta LMN).`],
         },
       ],
       faqs: [
@@ -3251,7 +3252,7 @@ const GUIDE_TRANSLATIONS: Record<
       category: "Guide d'Achat",
       readTime: "8 min de lecture",
       author: { name: "Analyse Économique Evminov Amérique du Nord", role: "Comparatif Coûts USA & Canada", credentials: "Evminov North America" },
-      excerpt: "En clinique, un forfait DRX9000 coûte souvent 2 400 $ à 5 000 $+ pour 20–30 séances. Comparez avec l'achat unique d'une planche Evminov chez soi (475 $–520 $ USD / 435 $–500 $ CAD).",
+      excerpt: `En clinique, un forfait DRX9000 coûte souvent 2 400 $ à 5 000 $+ pour 20–30 séances. Comparez avec l'achat unique d'une planche Evminov chez soi (${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"}).`,
       sections: [
         {
           id: "clinic-cost-reality",
@@ -3261,7 +3262,7 @@ const GUIDE_TRANSLATIONS: Record<
         {
           id: "home-ownership-math",
           heading: "2. Un Achat Unique à la Maison Avant le Coucher",
-          paragraphs: ["Posséder sa planche Evminov pliable revient à 475 $–520 $ USD (435 $–500 $ CAD) avec garantie 1 an et essai 60 jours — moins de 4 séances en clinique — pour toute la famille, utilisable chaque soir avant de dormir."],
+          paragraphs: [`Posséder sa planche Evminov pliable revient à ${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"} avec garantie 1 an et essai 60 jours — moins de 4 séances en clinique — pour toute la famille, utilisable chaque soir avant de dormir.`],
         },
       ],
       faqs: [
@@ -3273,7 +3274,7 @@ const GUIDE_TRANSLATIONS: Record<
       category: "Гід Покупця",
       readTime: "8 хв читання",
       author: { name: "Аналітика Evminov Північна Америка", role: "Порівняння вартості у США та Канаді", credentials: "Evminov North America" },
-      excerpt: "Курс клінічного витягування на апаратах DRX9000 у США та Канаді коштує $2,400–$5,000+ за 20–30 візитів. Чесне порівняння з купівлею власного Профілактора Євмінова за $475–$520 USD ($435–$500 CAD).",
+      excerpt: `Курс клінічного витягування на апаратах DRX9000 у США та Канаді коштує $2,400–$5,000+ за 20–30 візитів. Чесне порівняння з купівлею власного Профілактора Євмінова за ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}.`,
       sections: [
         {
           id: "clinic-cost-reality",
@@ -3283,7 +3284,7 @@ const GUIDE_TRANSLATIONS: Record<
         {
           id: "home-ownership-math",
           heading: "2. Разова інвестиція в Профілактор Євмінова + щоденна практика перед сном",
-          paragraphs: ["Власний розбірний Профілактор Євмінова коштує $475–$520 USD ($435–$500 CAD) один раз — дешевше за 4 візити в клініку. Ви отримуєте гарантію 1 рік, 60 днів домашнього тесту, можливість займатися всією родиною щовечора перед сном та економію ~25–35% через HSA/FSA (з листом LMN)."],
+          paragraphs: [`Власний розбірний Профілактор Євмінова коштує ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} один раз — дешевше за 4 візити в клініку. Ви отримуєте гарантію 1 рік, 60 днів домашнього тесту, можливість займатися всією родиною щовечора перед сном та економію ~25–35% через ${IS_CANADA ? "Extended Health / CRA" : "HSA/FSA"} (з листом LMN).`],
         },
       ],
       faqs: [
@@ -3295,7 +3296,7 @@ const GUIDE_TRANSLATIONS: Record<
       category: "Гид Покупателя",
       readTime: "8 мин чтения",
       author: { name: "Аналитика Evminov Северная Америка", role: "Сравнение стоимости в США и Канаде", credentials: "Evminov North America" },
-      excerpt: "Курс вытяжения в клинике на аппаратах DRX9000 стоит $2,400–$5,000+ за 20–30 визитов. Честное сравнение с покупкой оригинальной Доски Евминова за $475–$520 USD ($435–$500 CAD).",
+      excerpt: `Курс вытяжения в клинике на аппаратах DRX9000 стоит $2,400–$5,000+ за 20–30 визитов. Честное сравнение с покупкой оригинальной Доски Евминова за ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}.`,
       sections: [
         {
           id: "clinic-cost-reality",
@@ -3305,7 +3306,7 @@ const GUIDE_TRANSLATIONS: Record<
         {
           id: "home-ownership-math",
           heading: "2. Разовая покупка для всей семьи + занятия вечером перед сном",
-          paragraphs: ["Собственная складная Доска Евминова стоит $475–$520 USD ($435–$500 CAD) с гарантией 1 год и тестом 60 дней — дешевле 4 визитов в клинику — и позволяет заниматься всей семье прямо перед сном, а в США ещё и сэкономить ~25–35% через HSA/FSA по письму LMN."],
+          paragraphs: [`Собственная складная Доска Евминова стоит ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} с гарантией 1 год и тестом 60 дней — дешевле 4 визитов в клинику — и позволяет заниматься всей семье прямо перед сном, а с письмом LMN даёт экономию ~25–35% по ${IS_CANADA ? "Extended Health" : "HSA/FSA"}.`],
         },
       ],
       faqs: [
@@ -3317,7 +3318,7 @@ const GUIDE_TRANSLATIONS: Record<
       category: "Kaufberatung",
       readTime: "8 Min. Lesezeit",
       author: { name: "Evminov Wirtschaftlichkeits-Team", role: "Kostenvergleich Nordamerika", credentials: "Evminov North America" },
-      excerpt: "Klinische DRX9000-Pakete kosten oft $2,400–$5,000+ für 20–30 Termine ohne Fahrtkosten. Vergleichen Sie das mit dem einmaligen Kauf eines Evminov Boards ($475–$520 USD / $435–$500 CAD).",
+      excerpt: `Klinische DRX9000-Pakete kosten oft $2,400–$5,000+ für 20–30 Termine ohne Fahrtkosten. Vergleichen Sie das mit dem einmaligen Kauf eines Evminov Boards (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
       sections: [
         {
           id: "clinic-cost-reality",
@@ -3327,7 +3328,7 @@ const GUIDE_TRANSLATIONS: Record<
         {
           id: "home-ownership-math",
           heading: "2. Einmaliger Kauf für die gesamte Familie & Abends vor dem Schlafen",
-          paragraphs: ["Ein klappbares Evminov Board kostet einmalig $475–$520 USD ($435–$500 CAD) inklusive 1 Jahr Garantie & 60 Tagen Heimtest — weniger als 4 Kliniktermine — und ermöglicht sanfte 10-Minuten-Routinen für den ganzen Haushalt."],
+          paragraphs: [`Ein klappbares Evminov Board kostet einmalig ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} inklusive 1 Jahr Garantie & 60 Tagen Heimtest — weniger als 4 Kliniktermine — und ermöglicht sanfte 10-Minuten-Routinen für den ganzen Haushalt.`],
         },
       ],
       faqs: [

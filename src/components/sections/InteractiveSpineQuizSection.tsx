@@ -12,7 +12,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { getProductPrice, PRODUCTS } from "@/data/products";
+import { getProductPrice, PRODUCTS, STAND_PRICE } from "@/data/products";
+import { IS_CANADA } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -80,7 +81,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "16\" Wall Stud / Solid Wall Mount",
-      stand: "Apartment Renter (No-Drill Ladder Stand +$275)",
+      stand: IS_CANADA
+        ? "Apartment Renter (No-Drill Ladder Stand +$395 CAD)"
+        : "Apartment Renter (No-Drill Ladder Stand +$275)",
     },
     resultBadge: "Your Personalized Evminov Match",
     angleLabel: "Starting Angle",
@@ -127,7 +130,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Montaje en Viga 16\" o Pared Sólida",
-      stand: "Apartamento sin Perforar (Soporte-Escalera +$275)",
+      stand: IS_CANADA
+        ? "Apartamento sin Perforar (Soporte-Escalera +$395 CAD)"
+        : "Apartamento sin Perforar (Soporte-Escalera +$275)",
     },
     resultBadge: "Tu Configuración Personalizada Evminov",
     angleLabel: "Ángulo Inicial",
@@ -174,7 +179,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Fixation Murale Montant 16\" ou Mur Plein",
-      stand: "Locataire Sans Perçage (Support-Échelle +275 $)",
+      stand: IS_CANADA
+        ? "Locataire Sans Perçage (Support-Échelle +395 $ CAD)"
+        : "Locataire Sans Perçage (Support-Échelle +275 $)",
     },
     resultBadge: "Votre Recommandation Evminov",
     angleLabel: "Angle de Départ",
@@ -221,7 +228,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "16\"-Wandständer oder Massivwand-Halterung",
-      stand: "Mietwohnung ohne Bohren (Leiterständer +$275)",
+      stand: IS_CANADA
+        ? "Mietwohnung ohne Bohren (Leiterständer +$395 CAD)"
+        : "Mietwohnung ohne Bohren (Leiterständer +$275)",
     },
     resultBadge: "Ihre persönliche Evminov-Empfehlung",
     angleLabel: "Startwinkel",
@@ -268,7 +277,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Кріплення на стіну (включено безкоштовно)",
-      stand: "Для орендованого житла без свердління (стійка-драбинка +$275)",
+      stand: IS_CANADA
+        ? "Для орендованого житла без свердління (стійка-драбинка +$395 CAD)"
+        : "Для орендованого житла без свердління (стійка-драбинка +$275)",
     },
     resultBadge: "Ваш персональний розрахунок Evminov",
     angleLabel: "Стартовий кут",
@@ -315,7 +326,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Крепление на стену (в комплекте бесплатно)",
-      stand: "Аренда без сверления (стойка-лесенка +$275)",
+      stand: IS_CANADA
+        ? "Аренда без сверления (стойка-лесенка +$395 CAD)"
+        : "Аренда без сверления (стойка-лесенка +$275)",
     },
     resultBadge: "Ваш персональный расчёт Evminov",
     angleLabel: "Стартовый угол",
@@ -360,7 +373,7 @@ export function InteractiveSpineQuizSection({
         : "3-piece-travel-board";
     const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
     const directPrice = getProductPrice(product, body, "direct");
-    const addStandCost = space === "stand" ? 275 : 0;
+    const addStandCost = space === "stand" ? STAND_PRICE : 0;
     const totalDirect = directPrice + addStandCost;
     const hsaNet = calculateHsaPrice(totalDirect);
 

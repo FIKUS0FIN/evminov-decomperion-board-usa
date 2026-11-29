@@ -1,5 +1,6 @@
 import { ComparisonPageData } from "@/data/comparisons";
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 import { TRENDS_2026_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/trends-2026-comparisons-i18n";
 
 export type ComparisonItem = ComparisonPageData;
@@ -410,7 +411,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       summary:
         "Teeter es la marca de mesas de inversión más conocida en EE. UU., pero muchos compradores la devuelven por molestias en los tobillos, mareos y su enorme estructura de acero. Mira cómo se compara la tabla Evminov en cada aspecto práctico.",
       keyTakeaways: [
-        "Precio único comparable ($475–$660) sin almohadillas de tobillo de repuesto que se desgasten.",
+        `Precio único comparable (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) sin almohadillas de tobillo de repuesto que se desgasten.`,
         "Cero mareos ni presión facial: cómoda tanto al despertar como antes de dormir.",
         "Incluye el lazo cervical de Glisson para el confort del cuello y la tensión frente a pantallas.",
         "Estética artesanal de madera natural que armoniza con dormitorios y gimnasios modernos en casa.",
@@ -418,7 +419,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       rows: [
         {
           metric: "Precio Inicial",
-          evminov: "$475 directo / $615 Express CA",
+          evminov: IS_CANADA ? "$620 directo / $770 Express CAD" : "$455 directo / $565 Express",
           alternative: "$379 – $699 según la serie de Teeter",
         },
         {
@@ -468,7 +469,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       summary:
         "Teeter est la marque de tables d'inversion la plus connue en Amérique du Nord, mais de nombreux acheteurs la retournent à cause des douleurs aux chevilles, des étourdissements et de son encombrant châssis en acier. Découvrez le comparatif point par point avec la planche Evminov.",
       keyTakeaways: [
-        "Tarif unique comparable (475 $–635 $) sans mousses de chevilles à remplacer.",
+        `Tarif unique comparable (${IS_CANADA ? "620 $–835 $ CAD" : "455 $–630 $"}) sans mousses de chevilles à remplacer.`,
         "Zéro vertige ni pression faciale : agréable le matin comme juste avant le coucher.",
         "Inclut la boucle cervicale de Glisson pour soulager la nuque et la posture sur écran.",
         "Esthétique artisanale en bois naturel qui s'intègre élégamment dans une chambre ou un bureau.",
@@ -476,7 +477,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       rows: [
         {
           metric: "Prix de Départ",
-          evminov: "475 $ direct / 615 $ Express CA",
+          evminov: IS_CANADA ? "620 $ direct / 770 $ Express CAD" : "455 $ direct / 565 $ Express",
           alternative: "379 $ – 699 $ selon la gamme Teeter",
         },
         {
@@ -526,7 +527,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       summary:
         "Teeter — найвідоміший бренд інверсійних столів у США, проте багато покупців повертають його через біль у щиколотках, запаморочення та масивну сталеву конструкцію. Подивіться, як Профілактор Євмінова перевершує його за всіма практичними параметрами.",
       keyTakeaways: [
-        "Порівнянна разова ціна ($475–$660) без витрат на заміну поролонових валиків для ніг.",
+        `Порівнянна разова ціна (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) без витрат на заміну поролонових валиків для ніг.`,
         "Жодного запаморочення чи тиску в очах — комфортно вранці та перед сном.",
         "Петля Гліссона для м'якої шийної тракції та зняття напруги від екранів вже у комплекті.",
         "Натуральна ручна обробка деревини гармонійно доповнює сучасну спальню або домашній зал.",
@@ -534,7 +535,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       rows: [
         {
           metric: "Стартова Ціна",
-          evminov: "$475 напряму / $615 Експрес CA",
+          evminov: IS_CANADA ? "$620 напряму / $770 Експрес CAD" : "$455 напряму / $565 Експрес",
           alternative: "$379 – $699 залежно від серії Teeter",
         },
         {
@@ -584,7 +585,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       summary:
         "Teeter — самый известный бренд инверсионных столов в США, но многие покупатели возвращают его из-за боли в лодыжках, головокружения и громоздкой стальной рамы. Сравните Доску Евминова по каждому практическому параметру.",
       keyTakeaways: [
-        "Сопоставимая разовая цена ($475–$660) без износа и замены мягких валиков для лодыжек.",
+        `Сопоставимая разовая цена (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) без износа и замены мягких валиков для лодыжек.`,
         "Никакого головокружения и давления в глазах — комфортно утром и перед сном.",
         "Петля Глиссона для мягкой шейной тракции и снятия напряжения от экранов уже в комплекте.",
         "Эстетика натурального дерева органично вписывается в современную спальню или домашний кабинет.",
@@ -592,7 +593,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       rows: [
         {
           metric: "Стартовая Цена",
-          evminov: "$475 напрямую / $615 Экспресс CA",
+          evminov: IS_CANADA ? "$620 напрямую / $770 Экспресс CAD" : "$455 напрямую / $565 Экспресс",
           alternative: "$379 – $699 в зависимости от серии Teeter",
         },
         {
@@ -642,7 +643,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       summary:
         "Teeter ist die bekannteste Inversionsbank-Marke in den USA, doch viele Käufer geben sie wegen Knöchelschmerzen, Schwindel und des sperrigen Stahlrahmens zurück. Sehen Sie, wie das Evminov Board in jedem praktischen Punkt abschneidet.",
       keyTakeaways: [
-        "Vergleichbarer Einmalpreis ($475–$660) ohne verschleißende Knöchelpolster zum Nachkaufen.",
+        `Vergleichbarer Einmalpreis (${IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) ohne verschleißende Knöchelpolster zum Nachkaufen.`,
         "Kein Schwindel und kein Gesichtsdruck — angenehm direkt morgens sowie vor dem Schlafengehen.",
         "Inklusive kostenloser Glisson-Nackenschlinge für Halswirbel-Komfort und Bildschirmentlastung.",
         "Handgefertigte Naturholz-Optik, die sich harmonisch in Schlafzimmer und moderne Home-Gyms einfügt.",
@@ -650,7 +651,7 @@ const COMPARISONS_TRANSLATIONS: Record<
       rows: [
         {
           metric: "Einstiegspreis",
-          evminov: "$475 Direkt / $615 CA Express",
+          evminov: IS_CANADA ? "$620 Direkt / $770 Express CAD" : "$455 Direkt / $565 Express",
           alternative: "$379 – $699 je nach Teeter-Serie",
         },
         {
@@ -963,20 +964,20 @@ const COMPARISONS_TRANSLATIONS: Record<
       metaTitle:
         "Tabla de Descompresión en Casa vs. Costo y Resultados de Clínicas",
       metaDescription:
-        "Compara una inversión única de $475 en la tabla Evminov frente a $3,000–$6,000/año en copagos clínicos y traslados. Constancia diaria de 10 minutos en casa.",
+        `Compara una inversión única desde ${IS_CANADA ? "$620 CAD" : "$455"} en la tabla Evminov frente a $3,000–$6,000/año en copagos clínicos y traslados. Constancia diaria de 10 minutos en casa.`,
       competitorName: "Sesiones de Tracción en Clínica",
       eyebrow: "Economía y Constancia • Estación Espinal en Casa",
       summary:
         "La tracción motorizada en clínica cuesta $80–$150 por sesión y exige conducir por la ciudad — volviendo a comprimir tu columna en el tráfico justo después del tratamiento. Las sesiones diarias de 10 minutos en casa te permiten descomprimir cada mañana y cada noche.",
       keyTakeaways: [
-        "Una inversión única de $475–$660 se amortiza en 3–5 semanas frente a los copagos clínicos.",
+        `Una inversión única de ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} se amortiza en 3–5 semanas frente a los copagos clínicos.`,
         "Cero viajes en coche tras la sesión: acuéstate directamente antes de dormir para conservar el alivio espinal.",
         "Una sola tabla se ajusta en 5 segundos para cada miembro de la familia, de los 6 a los 85+ años.",
       ],
       rows: [
         {
           metric: "Costo Anual",
-          evminov: "$475–$660 una sola vez (décadas de uso)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} una sola vez (décadas de uso)`,
           alternative: "$3,000–$6,000+ al año en copagos",
         },
         {
@@ -1016,20 +1017,20 @@ const COMPARISONS_TRANSLATIONS: Record<
       metaTitle:
         "Planche de Décompression à Domicile vs. Coût et Résultats en Clinique",
       metaDescription:
-        "Comparez un achat unique de 475 $ pour la planche Evminov face à 3 000 $–6 000 $/an de frais cliniques et de trajets. L'avantage d'une routine quotidienne de 10 minutes à la maison.",
+        `Comparez un achat unique dès ${IS_CANADA ? "620 $ CAD" : "455 $"} pour la planche Evminov face à 3 000 $–6 000 $/an de frais cliniques et de trajets. L'avantage d'une routine quotidienne de 10 minutes à la maison.`,
       competitorName: "Séances de Traction en Clinique",
       eyebrow: "Économie et Régularité • Station Vertébrale à Domicile",
       summary:
         "La traction motorisée en clinique coûte 80 $ à 150 $ par séance et impose de reprendre le volant — recomprimant souvent votre colonne dans les embouteillages juste après la séance. Dix minutes quotidiennes à la maison permettent de décompresser matin et soir.",
       keyTakeaways: [
-        "Un investissement unique de 475 $–665 $ est rentabilisé en 3 à 5 semaines par rapport aux frais cliniques.",
+        `Un investissement unique de ${IS_CANADA ? "620 $–835 $ CAD" : "455 $–630 $"} est rentabilisé en 3 à 5 semaines par rapport aux frais cliniques.`,
         "Zéro trajet en voiture après la séance : allongez-vous directement avant le coucher pour prolonger le relâchement.",
         "Une seule planche se règle en 5 secondes pour toute la famille, de 6 à 85+ ans.",
       ],
       rows: [
         {
           metric: "Coût Annuel",
-          evminov: "475 $–665 $ une seule fois (des décennies d'usage)",
+          evminov: `${IS_CANADA ? "620 $–835 $ CAD" : "455 $–630 $"} une seule fois (des décennies d'usage)`,
           alternative: "3 000 $–6 000 $+ par an en frais de clinique",
         },
         {
@@ -1069,20 +1070,20 @@ const COMPARISONS_TRANSLATIONS: Record<
       metaTitle:
         "Домашня Дошка Декомпресії проти Вартості та Результату Клінічної Тракції",
       metaDescription:
-        "Порівняйте разову покупку Профілактора Євмінова за $475 із витратами $3,000–$6,000/рік на візити в клініки та дорогу. Щоденні 10-хвилинні заняття вдома.",
+        `Порівняйте разову покупку Профілактора Євмінова від ${IS_CANADA ? "$620 CAD" : "$455"} із витратами $3,000–$6,000/рік на візити в клініки та дорогу. Щоденні 10-хвилинні заняття вдома.`,
       competitorName: "Сеанси Тракції в Клініці",
       eyebrow: "Економіка та Регулярність • Домашня Станція для Спини",
       summary:
         "Апаратна тракція в клініці коштує $80–$150 за сеанс і вимагає поїздок містом — дорога в авто часто знову стискає хребет одразу після процедури. Щоденні 10-хвилинні заняття вдома дозволяють розвантажувати спину щоранку та щовечора.",
       keyTakeaways: [
-        "Разова інвестиція $475–$660 окупається за 3–5 тижнів порівняно з доплатами в клініках.",
+        `Разова інвестиція ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} окупається за 3–5 тижнів порівняно з доплатами в клініках.`,
         "Жодних поїздок у заторах після заняття — лягайте одразу перед сном, щоб закріпити полегшення.",
         "Один тренажер за 5 секунд налаштовується під кожного члена родини від 6 до 85+ років.",
       ],
       rows: [
         {
           metric: "Річні Витрати",
-          evminov: "$475–$660 один раз (десятиліття служби)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} один раз (десятиліття служби)`,
           alternative: "$3,000–$6,000+ щороку на візити",
         },
         {
@@ -1122,20 +1123,20 @@ const COMPARISONS_TRANSLATIONS: Record<
       metaTitle:
         "Домашняя Доска Декомпрессии против Цены и Результатов Клинической Тракции",
       metaDescription:
-        "Сравните разовую покупку Доски Евминова за $475 с расходами $3,000–$6,000/год на клиники и дорогу. Преимущество ежедневных 10-минутных занятий дома.",
+        `Сравните разовую покупку Доски Евминова от ${IS_CANADA ? "$620 CAD" : "$455"} с расходами $3,000–$6,000/год на клиники и дорогу. Преимущество ежедневных 10-минутных занятий дома.`,
       competitorName: "Сеансы Тракции в Клинике",
       eyebrow: "Экономика и Регулярность • Домашняя Станция для Спины",
       summary:
         "Аппаратная тракция в клинике стоит $80–$150 за сеанс и требует поездок по городу — дорога за рулём нередко снова сжимает позвоночник сразу после процедуры. Ежедневные 10-минутные сеансы дома позволяют разгружать спину каждое утро и вечер.",
       keyTakeaways: [
-        "Разовая инвестиция $475–$660 окупается за 3–5 недель по сравнению с визитами в клиники.",
+        `Разовая инвестиция ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} окупается за 3–5 недель по сравнению с визитами в клиники.`,
         "Никаких поездок в пробках после сеанса — отдыхайте прямо перед сном, закрепляя разгрузку.",
         "Одна доска за 5 секунд регулируется под каждого члена семьи от 6 до 85+ лет.",
       ],
       rows: [
         {
           metric: "Годовые Расходы",
-          evminov: "$475–$660 один раз (десятилетия службы)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} один раз (десятилетия службы)`,
           alternative: "$3,000–$6,000+ в год на приёмы",
         },
         {
@@ -1175,20 +1176,20 @@ const COMPARISONS_TRANSLATIONS: Record<
       metaTitle:
         "Heim-Dekompressionsboard vs. Klinik-Traktion: Kosten & Ergebnisse",
       metaDescription:
-        "Vergleichen Sie eine einmalige Investition von $475 für das Evminov Board mit $3,000–$6,000/Jahr an Klinik-Zuzahlungen und Anfahrten. Der Vorteil täglicher 10-Minuten-Konstanz zu Hause.",
+        `Vergleichen Sie eine einmalige Investition ab ${IS_CANADA ? "$620 CAD" : "$455"} für das Evminov Board mit $3,000–$6,000/Jahr an Klinik-Zuzahlungen und Anfahrten. Der Vorteil täglicher 10-Minuten-Konstanz zu Hause.`,
       competitorName: "Klinik-Traktionssitzungen",
       eyebrow: "Wirtschaftlichkeit & Konstanz • Heim-Rückenstation",
       summary:
         "Motorisierte Klinik-Traktion kostet $80–$150 pro Termin und erfordert Autofahrten quer durch die Stadt — wodurch der Rücken im Verkehr direkt nach der Behandlung oft wieder gestaucht wird. Tägliche 10-Minuten-Einheiten zu Hause entlasten jeden Morgen und Abend.",
       keyTakeaways: [
-        "Eine einmalige Investition von $475–$660 amortisiert sich im Vergleich zu Klinik-Zuzahlungen in 3–5 Wochen.",
+        `Eine einmalige Investition von ${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} amortisiert sich im Vergleich zu Klinik-Zuzahlungen in 3–5 Wochen.`,
         "Keine Rückfahrt im Auto nach der Einheit: Entlasten Sie direkt vor dem Schlafengehen für nachhaltigen Komfort.",
         "Ein einziges Board lässt sich in 5 Sekunden für jedes Familienmitglied von 6 bis 85+ Jahren einstellen.",
       ],
       rows: [
         {
           metric: "Jährliche Kosten",
-          evminov: "$475–$660 einmalig (jahrzehntelange Nutzung)",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} einmalig (jahrzehntelange Nutzung)`,
           alternative: "$3,000–$6,000+ pro Jahr an Zuzahlungen",
         },
         {
@@ -1248,7 +1249,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
         {
           metric: "Costo Típico (EE. UU.)",
-          evminov: "$475–$660 pago único",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} pago único`,
           alternative: "$45,000–$120,000+ facturación hospitalaria",
         },
         {
@@ -1296,7 +1297,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
         {
           metric: "Coût Habituel (États-Unis)",
-          evminov: "475 $–665 $ en une fois",
+          evminov: `${IS_CANADA ? "620 $–835 $ CAD" : "455 $–630 $"} en une fois`,
           alternative: "45 000 $–120 000 $+ facturation hospitalière",
         },
         {
@@ -1344,7 +1345,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
         {
           metric: "Типова Вартість (США)",
-          evminov: "$475–$660 одноразово",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} одноразово`,
           alternative: "$45,000–$120,000+ рахунок клініки",
         },
         {
@@ -1392,7 +1393,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
         {
           metric: "Типичная Стоимость (США)",
-          evminov: "$475–$660 однократно",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} однократно`,
           alternative: "$45,000–$120,000+ больничный счёт",
         },
         {
@@ -1440,7 +1441,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         },
         {
           metric: "Typische Kosten (USA)",
-          evminov: "$475–$660 einmalig",
+          evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630"} einmalig`,
           alternative: "$45,000–$120,000+ Krankenhausrechnung",
         },
         {
@@ -1487,7 +1488,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Cobertura", evminov: "Lumbar, torácica y cervical (Glisson gratis)", alternative: "Suele requerir equipos separados" },
         { metric: "Electrónica", evminov: "Sin motores ni bolsas de aire", alternative: "Motores, enchufes o cámaras neumáticas" },
         { metric: "Sin Inversión", evminov: "Cabeza siempre por encima del corazón", alternative: "Posición plana (sin inversión)" },
-        { metric: "Inversión", evminov: "$475–$495 USD directo (HSA/FSA con LMN)", alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/zona" },
+        { metric: "Inversión", evminov: `${IS_CANADA ? "$620–$735 CAD directo (Extended Health con LMN)" : "$455–$510 USD directo (HSA/FSA con LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/zona" },
       ],
       deepDiveSections: [
         {
@@ -1524,7 +1525,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Zones Couvertes", evminov: "Lombaires, dos et nuque (Glisson offerte)", alternative: "Appareils séparés pour cou et lombaires" },
         { metric: "Fiabilité", evminov: "Zéro moteur ni chambre à air", alternative: "Moteurs ou coussins gonflables" },
         { metric: "Sécurité Tête Haute", evminov: "Tête toujours au-dessus du cœur", alternative: "Position allongée sans inversion" },
-        { metric: "Budget", evminov: "Dès 475 $ USD / 665 $ CAD", alternative: "Chirp ~500–600 $ USD | Posture Pump ~150–250 $" },
+        { metric: "Budget", evminov: `${IS_CANADA ? "Dès 620 $ CAD (Assurances / LMN)" : "Dès 455 $ USD (HSA/FSA avec LMN)"}`, alternative: "Chirp ~500–600 $ USD | Posture Pump ~150–250 $" },
       ],
       deepDiveSections: [
         {
@@ -1561,7 +1562,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Охоплення Хребта", evminov: "Поперек + грудний + шия (Петля Гліссона у комплекті)", alternative: "Зазвичай окремі прилади на шию й поперек" },
         { metric: "Надійність", evminov: "Нуль електроніки, моторів і надувних камер", alternative: "Залежить від моторів, кабелів або повітряних балонів" },
         { metric: "Безпека (Без Інверсії)", evminov: "Голова завжди вище серця", alternative: "Лежачи на підлозі (також без інверсії)" },
-        { metric: "Вартість", evminov: "Від $475 USD / $665 CAD (HSA/FSA з LMN)", alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/зона" },
+        { metric: "Вартість", evminov: `${IS_CANADA ? "Від $620 CAD (Extended Health з LMN)" : "Від $455 USD (HSA/FSA з LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/зона" },
       ],
       deepDiveSections: [
         {
@@ -1598,7 +1599,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Охват Позвоночника", evminov: "Поясница + грудной + шея (Петля Глиссона бесплатно)", alternative: "Обычно отдельные устройства для шеи и спины" },
         { metric: "Надёжность", evminov: "Ноль электроники, моторов и надувных камер", alternative: "Моторы, провода или пневмокамеры" },
         { metric: "Без Инверсии", evminov: "Голова всегда выше сердца", alternative: "Лёжа на полу (тоже без инверсии)" },
-        { metric: "Стоимость", evminov: "От $475 USD / $665 CAD (HSA/FSA с LMN)", alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/зона" },
+        { metric: "Стоимость", evminov: `${IS_CANADA ? "От $620 CAD (Extended Health с LMN)" : "От $455 USD (HSA/FSA с LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/зона" },
       ],
       deepDiveSections: [
         {
@@ -1635,7 +1636,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Abdeckung", evminov: "LWS, BWS & HWS (Glisson-Schlaufe gratis)", alternative: "Meist getrennte Geräte für Nacken & Rücken" },
         { metric: "Wartung", evminov: "Keine Motoren, Elektronik oder Luftkammern", alternative: "Motoren, Netzteile oder Luftblasen" },
         { metric: "Kopf-oben Sicherheit", evminov: "Kopf bleibt ruhig über dem Herzen", alternative: "Flache Liegeposition (ohne Inversion)" },
-        { metric: "Investition", evminov: "Ab $475 USD (HSA/FSA mit LMN)", alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/Zone" },
+        { metric: "Investition", evminov: `${IS_CANADA ? "Ab $620 CAD (Extended Health mit LMN)" : "Ab $455 USD (HSA/FSA mit LMN)"}`, alternative: "Chirp ~$500–$600 | Posture Pump ~$150–$250/Zone" },
       ],
       deepDiveSections: [
         {
@@ -2056,7 +2057,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Комфорт щелепи та судин", evminov: "Делікатна сила тяги (~2–3,5 кг), м’яка бавовняна петля", alternative: "Жорсткі ремені під підборіддя / тиск на передню частину шиї" },
         { metric: "Користь для попереку", evminov: "Повна декомпресія L4–S1 та зміцнення кору в комплекті", alternative: "Тільки шия — нуль впливу на поясницю" },
         { metric: "Вигляд та монтаж", evminov: "Кріпиться за 5 секунд; натуральне дерево", alternative: "Водяний мішок на дверях спальні або пластиковий комірець" },
-        { metric: "Цінність", evminov: "Петля Гліссона БЕЗКОШТОВНО до кожної дошки ($475+ / гарантія 1 рік)", alternative: "$25–$120 за гаджет, що швидко припадає пилом" },
+        { metric: "Цінність", evminov: `Петля Гліссона БЕЗКОШТОВНО до кожної дошки (${IS_CANADA ? "$620+ CAD" : "$455+"} / гарантія 1 рік)`, alternative: "$25–$120 за гаджет, що швидко припадає пилом" },
       ],
       deepDiveSections: [
         { heading: "Чому шийне витяжіння працює найкраще разом із розкриттям грудного відділу", body: "Біль і напруга в шиї рідко існують окремо від сутулості за ноутбуком. Лежачи на дошці Євмінова під кутом 8°–12°, лопатки рівно лежать на дереві, а Петля Гліссона знімає затиск потилиці без ривків. При грижах C5–C6 чи онімінні рук обов’язково погодьте вправи з лікарем." },
@@ -2084,7 +2085,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Комфорт челюсти", evminov: "Деликатная тяга (~2–3,5 кг), мягкая хлопковая петля", alternative: "Жёсткие ремни под подбородок или давление на шею" },
         { metric: "Польза для поясницы", evminov: "Полная декомпрессия L4–S1 и укрепление кора в комплекте", alternative: "Только шея — ноль пользы для поясницы" },
         { metric: "Эстетика и удобство", evminov: "Крепится за 5 секунд; натуральное дерево", alternative: "Водяной мешок на двери или пластиковая гармошка" },
-        { metric: "Выгода", evminov: "Петля Глиссона БЕСПЛАТНО к каждой доске ($475+ / гарантия 1 год)", alternative: "$25–$120 за одноцелевой гаджет" },
+        { metric: "Выгода", evminov: `Петля Глиссона БЕСПЛАТНО к каждой доске (${IS_CANADA ? "$620+ CAD" : "$455+"} / гарантия 1 год)`, alternative: "$25–$120 за одноцелевой гаджет" },
       ],
       deepDiveSections: [
         { heading: "Почему шею нужно разгружать вместе с грудным отделом", body: "Когда вы лежите на Доске Евминова под углом 8°–12°, плечи и лопатки свободно раскрываются на дереве, а Петля Глиссона мягко снимает напряжение без рывков. При онемении рук обязательна консультация врача." },
@@ -2112,7 +2113,7 @@ const COMPARISONS_TRANSLATIONS: Record<
         { metric: "Kieferkomfort", evminov: "Sanfter Zug (ca. 2–3,5 kg) ohne TMJ-Quetschung", alternative: "Harte Kinngurte oder enge Luftpolster" },
         { metric: "LWS-Nutzen inklusive", evminov: "Komplette L4–S1-Entlastung & Tiefentraining inklusive", alternative: "Nur Nacken — null Hilfe für den unteren Rücken" },
         { metric: "Aufbau & Optik", evminov: "In 5 Sekunden eingehängt; edles Naturholz", alternative: "Wassersack über Türblatt oder Kunststoff-Ziehharmonika" },
-        { metric: "Preis-Leistung", evminov: "Glisson-Schlaufe GRATIS enthalten ($475+ / 1 J. Garantie)", alternative: "$25–$120 Einzelgadget, das oft ungenutzt bleibt" },
+        { metric: "Preis-Leistung", evminov: `Glisson-Schlaufe GRATIS enthalten (${IS_CANADA ? "$620+ CAD" : "$455+"} / 1 J. Garantie)`, alternative: "$25–$120 Einzelgadget, das oft ungenutzt bleibt" },
       ],
       deepDiveSections: [
         { heading: "Warum Nackenentlastung die Brustwirbelsäule einbeziehen muss", body: "Bei 8°–12° auf dem Evminov Holzboard ruhen die Schulterblätter flach und entspannt, während die Glisson-Schlaufe kontrolliert Zug gibt. Bei Taubheitsgefühlen im Arm bitte stets ärztlich abklären." },

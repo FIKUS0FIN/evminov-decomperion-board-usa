@@ -1,4 +1,5 @@
 import { ConditionGoal } from "@/lib/physics";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface ConditionPageData {
   slug: string;
@@ -428,7 +429,7 @@ export const CONDITIONS: ConditionPageData[] = [
       {
         title: "Zero-Drill Renter Ladder Stand Option",
         detail:
-          "Pairs seamlessly with the freestanding 4-Piece Demountable Ladder Stand (+275) for high-rise condos and leased home offices.",
+          `Pairs seamlessly with the freestanding 4-Piece Demountable Ladder Stand (+${IS_CANADA ? "$395 CAD" : "$275"}) for high-rise condos and leased home offices.`,
       },
     ],
     routineSteps: [

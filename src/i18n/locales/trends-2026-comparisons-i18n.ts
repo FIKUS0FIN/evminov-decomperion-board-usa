@@ -1,5 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { ComparisonPageData } from "@/data/comparisons";
+import { IS_CANADA } from "@/lib/region-config";
 
 type NonEnLocale = Exclude<Locale, "en">;
 
@@ -38,7 +39,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         "Descarga cuello (Lazo de Glisson), zona dorsal y lumbar L4–S1 — el Reverse Hyper solo balancea cadera y espalda baja.",
         "Ángulos supinos suaves de 8°–16° ideales cuando la espalda está tensa y no tolera balanceos pendulares pesados.",
         "Se pliega a solo 6 cm en la pared en lugar de ocupar 1,5 m² con acero y discos olímpicos.",
-        "Ahorra $200–$1,000+ desde el inicio ($475–$520 USD / $435–$500 CAD) con 1 año de garantía y 60 días de prueba.",
+        `Ahorra $200–$1,000+ desde el inicio (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) con 1 año de garantía y 60 días de prueba.`,
       ],
       rows: [
         {
@@ -63,7 +64,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Costo y Uso Familiar",
-          evminov: "$475–$520 USD ($435–$500 CAD) Directo • De 6 a 85+ años en 5 segundos",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Directo • De 6 a 85+ años en 5 segundos`,
           alternative: "$600–$1,500+ más discos • Orientado casi solo a atletas de fuerza",
         },
       ],
@@ -106,7 +107,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         "Décharge nuque (Boucle de Glisson), dos thoracique et L4–S1 — le Reverse Hyper ne cible que le bas du dos par balancement.",
         "Angles dorsaux doux de 8°–16° adaptés même aux dos sensibles incapables de supporter un balancement lesté.",
         "Ne mesure que 6 cm d'épaisseur au mur au lieu d'occuper 1,5 m² d'acier et de poids.",
-        "Économise 200 $–1 000 $+ à l'achat (475 $–520 $ USD / 435 $–500 $ CAD) avec garantie 1 an et essai 60 jours.",
+        `Économise 200 $–1 000 $+ à l'achat (${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"}) avec garantie 1 an et essai 60 jours.`,
       ],
       rows: [
         {
@@ -131,7 +132,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Coût & Usage Familial",
-          evminov: "475 $–520 $ USD (435 $–500 $ CAD) Direct • De 6 à 85+ ans",
+          evminov: `${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"} Direct • De 6 à 85+ ans`,
           alternative: "600 $–1 500 $+ hors disques • Réservé surtout aux athlètes de force",
         },
       ],
@@ -174,7 +175,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         "Entlastet HWS (Glisson-Schlaufe), Brust- und Lendenwirbel L4–S1 — ein Reverse Hyper pendelt nur Hüfte & LWS.",
         "Sanfte Rückenlage ab 8°–16° funktioniert auch dann, wenn akute Verspannungen schwere Pendelschwünge verbieten.",
         "Klappt auf 6 cm Wandtiefe zusammen statt 1,5 m² Stahlrahmen und Eisenplatten zu beanspruchen.",
-        "Spart 200–1.000 $+ ($475–$520 USD / $435–$500 CAD Direktpreis) inklusive 1 Jahr Garantie & 60 Tagen Heimtest.",
+        `Spart 200–1.000 $+ (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direktpreis) inklusive 1 Jahr Garantie & 60 Tagen Heimtest.`,
       ],
       rows: [
         {
@@ -199,7 +200,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Preis & Familientauglichkeit",
-          evminov: "$475–$520 USD ($435–$500 CAD) • Für Kinder bis Senioren in 5 Sek. verstellbar",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} • Für Kinder bis Senioren in 5 Sek. verstellbar`,
           alternative: "600–1.500 $+ zzgl. Scheiben • Fast nur für Kraftsportler nutzbar",
         },
       ],
@@ -242,7 +243,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         "Розвантажує шию (Петля Гліссона), грудний відділ та L4–S1 — Reverse Hyper працює лише з маятником таза.",
         "Делікатні кути на спині 8°–16° підходять навіть при чутливому попереку, коли не можна робити махи ногами.",
         "Складається до 6 см біля стіни замість громіздкої сталевої рами на 1,5 м² і 100+ кг металу.",
-        "Дешевше на $200–$1,000+ ($475–$520 USD / $435–$500 CAD) з гарантією 1 рік та 60 днями тесту.",
+        `Дешевше на $200–$1,000+ (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) з гарантією 1 рік та 60 днями тесту.`,
       ],
       rows: [
         {
@@ -267,7 +268,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Ціна й користь для всієї родини",
-          evminov: "$475–$520 USD ($435–$500 CAD) • Налаштовується за 5 сек для дітей і дорослих",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} • Налаштовується за 5 сек для дітей і дорослих`,
           alternative: "$600–$1,500+ без дисків • Переважно для досвідчених атлетів",
         },
       ],
@@ -310,7 +311,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         "Разгружает шею (Петля Глиссона), грудной отдел и L4–S1 — Reverse Hyper работает только с маятником таза.",
         "Деликатные углы на спине 8°–16° подходят даже при чувствительной пояснице, когда махи с весом нежелательны.",
         "Складывается до 6 см у стены вместо громоздкой стальной рамы на 1,5 м² и 100+ кг железа.",
-        "Дешевле на $200–$1,000+ ($475–$520 USD / $435–$500 CAD) с гарантией 1 год и 60 днями теста.",
+        `Дешевле на $200–$1,000+ (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) с гарантией 1 год и 60 днями теста.`,
       ],
       rows: [
         {
@@ -335,7 +336,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Цена и польза для семьи",
-          evminov: "$475–$520 USD ($435–$500 CAD) • Настраивается за 5 сек для всей семьи",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} • Настраивается за 5 сек для всей семьи`,
           alternative: "$600–$1,500+ без блинов • В основном для опытных лифтёров",
         },
       ],
@@ -721,7 +722,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
       keyTakeaways: [
         "Aporta verdadera elongación axial asistida por gravedad (8°–35°) en lugar de solo resistencia en el suelo.",
         "Abre hombros y zona lumbar sin clavar plástico duro sobre las vértebras sensibles.",
-        "Cuesta una fracción de un Reformer ($475–$520 USD / $435–$500 CAD Directo vs. $2,500+) y se pliega a 6 cm.",
+        `Cuesta una fracción de un Reformer (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Directo vs. $2,500+) y se pliega a 6 cm.`,
         "Estudios de Pilates y movilidad instalan paredes multiestación mediante nuestro programa B2B /clinics/.",
       ],
       rows: [
@@ -742,7 +743,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Costo y Espacio en el Hogar",
-          evminov: "$435–$520 pago único • Perfil de 6 cm en pared o plegable en 2 piezas",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510"} pago único • Perfil de 6 cm en pared o plegable en 2 piezas`,
           alternative: "Reformer: $2,500+ (2,4 m largo) o $40/clase; Wall Pilates: solo colchoneta",
         },
         {
@@ -789,7 +790,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
       keyTakeaways: [
         "Apporte une vraie élongation axiale par gravité douce (8°–35°) au lieu d'un simple travail au sol.",
         "Détend omoplates et lombaires sans écraser de plastique dur sur les apophyses vertébrales.",
-        "Coûte une fraction d'un Reformer (475 $–520 $ USD / 435 $–500 $ CAD Direct) et se range en 6 cm contre le mur.",
+        `Coûte une fraction d'un Reformer (${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"} Direct) et se range en 6 cm contre le mur.`,
         "Les studios Pilates installent des stations murales Evminov via notre programme B2B /clinics/.",
       ],
       rows: [
@@ -810,7 +811,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Budget & Encombrement",
-          evminov: "435 $–520 $ achat unique • 6 cm au mur ou pliage compact en 2 pièces",
+          evminov: `${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $"} achat unique • 6 cm au mur ou pliage compact en 2 pièces`,
           alternative: "Reformer : 2 500 $+ (2,4 m) ou 40 $/séance ; Wall Pilates : tapis au sol",
         },
         {
@@ -857,7 +858,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
       keyTakeaways: [
         "Ermöglicht echte schwerkraftgeführte axiale Streckung (8°–35°) statt reiner Bodenmatte.",
         "Öffnet Schulterblätter und Lendenwirbel ohne harten Kunststoffdruck auf empfindliche Dornfortsätze.",
-        "Kostet nur einen Bruchteil eines Reformers ($475–$520 USD / $435–$500 CAD) und klappt 6 cm flach an die Wand.",
+        `Kostet nur einen Bruchteil eines Reformers (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) und klappt 6 cm flach an die Wand.`,
         "Pilates-Studios statten ganze Übungswände über unser B2B-Programm /clinics/ aus.",
       ],
       rows: [
@@ -878,7 +879,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Kosten & Platz im Wohnzimmer",
-          evminov: "$435–$520 einmalig • 6 cm Wandprofil oder kompaktes 2-teiliges Klappboard",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510"} einmalig • 6 cm Wandprofil oder kompaktes 2-teiliges Klappboard`,
           alternative: "Reformer: 2.500 $+ (2,4 m lang) oder 40 $/Kurs; Wall Pilates: Matte",
         },
         {
@@ -925,7 +926,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
       keyTakeaways: [
         "Забезпечує справжнє осьове подовження силою тяжіння (8°–35°), а не лише вправи на підлозі.",
         "Розкриває лопатки та поперек без болючого тиску твердого пластику на остисті відростки хребців.",
-        "Коштує в рази менше реформера ($475–$520 USD / $435–$500 CAD) і ховається до 6 см біля стіни.",
+        `Коштує в рази менше реформера (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) і ховається до 6 см біля стіни.`,
         "Студії пілатесу облаштовують цілі стіни декомпресії за нашою B2B-програмою /clinics/.",
       ],
       rows: [
@@ -946,7 +947,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Бюджет і простір удома",
-          evminov: "$435–$520 одноразово • 6 см біля стіни або 2-секційна в шафу",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510"} одноразово • 6 см біля стіни або 2-секційна в шафу`,
           alternative: "Reformer: $2,500+ (2,4 м довжини) або $40/заняття; Wall Pilates: килимок",
         },
         {
@@ -993,7 +994,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
       keyTakeaways: [
         "Даёт настоящее осевое удлинение силой гравитации (8°–35°) вместо одних упражнений на полу.",
         "Раскрывает лопатки и поясницу без жёсткого давления пластика на позвонки.",
-        "Стоит в разы дешевле реформера ($475–$520 USD / $435–$500 CAD) и складывается до 6 см у стены.",
+        `Стоит в разы дешевле реформера (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) и складывается до 6 см у стены.`,
         "Студии пилатеса устанавливают мульти-станции по нашей B2B-программе /clinics/.",
       ],
       rows: [
@@ -1014,7 +1015,7 @@ export const TRENDS_2026_COMPARISONS_TRANSLATIONS: ComparisonTranslationTable = 
         },
         {
           metric: "Бюджет и место дома",
-          evminov: "$435–$520 разово • 6 см у стены или 2-секционная в шкаф",
+          evminov: `${IS_CANADA ? "$620–$735 CAD" : "$455–$510"} разово • 6 см у стены или 2-секционная в шкаф`,
           alternative: "Reformer: $2,500+ (2,4 м длины) или $40/класс; Wall Pilates: коврик",
         },
         {

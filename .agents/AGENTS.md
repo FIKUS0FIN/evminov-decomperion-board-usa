@@ -10,14 +10,16 @@
   - Phone: `+1 (747) 306-0140` (`tel:+17473060140`) — NEVER write fake `555` phone numbers.
   - Email: `support@evminovusa.com` / `orders@evminovusa.com` — NEVER write `@gmail.com`.
   - US Hub Address: `4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA`.
-- **Single Source of Truth Pricing (USD):**
-  - Standard Solid Pine: `$450` Direct / `$595` CA Express (up to `210 lbs`, `6'4"`).
-  - 2-Piece Folding: `$475` Direct / `$615` CA Express (up to `220 lbs`, `6'4"`).
-  - 3-Piece Travel: `$495` Direct / `$635` CA Express (up to `220 lbs`, `6'4"`).
-  - Wide Heavy-Duty: `$500` Direct / `$635` CA Express (up to `330 lbs`, `6'9"`).
-  - Select Alder Wood: `$525` Direct / `$665` CA Express (up to `220 lbs`, `6'4"`).
-  - Free-Standing Stand: `$275` Direct / `$345` CA Express (up to `350 lbs`).
-  - NEVER show European `180€` prices or stale `$349` prices on US pages.
+- **Single Source of Truth Pricing (USD / CAD):**
+  - **USA (`evminovusa.com`, USD):**
+    - 3-Piece Folding (230–245 cm, ONLY 3-piece panels, Light/Dark): Standard 26 cm `$480` Direct from Ukraine / `$595` Express • Reinforced Wide 30 cm (>100 kg / 330 lbs) `$510` Direct / `$630` Express.
+    - 2-Piece Folding ("Spine Toothbrush", ONLY 2-piece panels, Light/Dark): Standard 26 cm `$455` Direct / `$565` Express • Reinforced Wide 30 cm `$495` Direct / `$595` Express.
+    - Official Accessories (USD): 4-Piece Ladder Stand `$275` • Mounting Hooks `$35` • 2-Bag Case Set (3-Piece) `$105` • Single Case Bag (2-Piece) `$105` • 2-Piece Wall Protection Panel `$155` (26 cm) / `$175` (30 cm).
+  - **Canada (`evminovcanada.com`, CAD):**
+    - 3-Piece Folding (230–245 cm, ONLY 3-piece panels, Light/Dark): Standard 26 cm `$635` Direct / `$777` Express CAD • Reinforced Wide 30 cm `$735` Direct / `$835` Express CAD.
+    - 2-Piece Folding ("Spine Toothbrush", ONLY 2-piece panels, Light/Dark): Standard 26 cm `$620` Direct / `$770` Express CAD • Reinforced Wide 30 cm `$705` Direct / `$830` Express CAD.
+    - Official Accessories (CAD): 4-Piece Ladder Stand `$395` • Mounting Hooks `$50` • 2-Bag Case Set (3-Piece) `$150` • Single Case Bag (2-Piece) `$150` • 2-Piece Wall Protection Panel `$220` (26 cm) / `$250` (30 cm).
+  - NEVER show European `180€` prices or stale `$349` / `$435` / `$445` / `$475` / `$520` / `$615` / `$640` / `$660` prices.
 - **No Placeholder Media or Fake Checkout:**
   - NEVER use Rickroll (`dQw4w9WgXcQ`) or broken video IDs. Only use verified `@evminoviusa` IDs (`GDLVNWynWF0`, `fP-biAHusGs`) via `LiteYouTube`.
   - NEVER collect raw card numbers in DOM inputs or expose `Test: 4242` mock forms in production.

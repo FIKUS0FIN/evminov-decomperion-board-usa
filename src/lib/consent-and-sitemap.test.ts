@@ -51,10 +51,10 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
   it("computes accurate Standard 26 cm and Reinforced Wide 30 cm pricing", () => {
     const threePiece = PRODUCTS.find((p) => p.slug === "3-piece-travel-board")!;
     const twoPiece = PRODUCTS.find((p) => p.slug === "2-piece-folding-board")!;
-    expect(getProductPrice(threePiece, "standard", "direct")).toBe(495);
-    expect(getProductPrice(threePiece, "wide", "direct")).toBe(520);
-    expect(getProductPrice(twoPiece, "standard", "direct")).toBe(475);
-    expect(getProductPrice(twoPiece, "wide", "direct")).toBe(500);
+    expect(getProductPrice(threePiece, "standard", "direct")).toBe(480);
+    expect(getProductPrice(threePiece, "wide", "direct")).toBe(510);
+    expect(getProductPrice(twoPiece, "standard", "direct")).toBe(455);
+    expect(getProductPrice(twoPiece, "wide", "direct")).toBe(495);
     expect(OFFICIAL_ACCESSORIES).toHaveLength(6);
   });
 

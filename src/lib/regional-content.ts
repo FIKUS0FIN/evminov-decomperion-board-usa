@@ -39,8 +39,12 @@ export function regionalizeBodyText(text: string, lang: Locale): string {
   return text
     .replace(/support@evminovusa\.com/gi, "support@evminovcanada.com")
     .replace(/orders@evminovusa\.com/gi, "orders@evminovcanada.com")
-    .replace(/\$475–\$520\s*USD\s*\(\$435–\$500\s*CAD\)/gi, "$435–$500 CAD")
-    .replace(/\$475–\$520\s*USD/gi, "$435–$500 CAD")
+    .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "$620–$735 CAD")
+    .replace(/\$455–\$510\s*USD/gi, "$620–$735 CAD")
+    .replace(/\$455–\$630/gi, "$620–$835 CAD")
+    .replace(/\+\$275\b/g, "+$395 CAD")
+    .replace(/\(\$275(?:\s*USD)?\)/gi, "($395 CAD)")
+    .replace(/\(275\s*\$\)/g, "(395 $ CAD)")
     .replace(/\bHSA\s*\/\s*FSA\b/gi, BENEFITS_TOKEN[lang]);
 }
 
@@ -111,10 +115,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Canada Buyer, Extended Health & CRA Line 33099 Brief",
         heading: "Canadian Ownership, CAD Pricing & Benefits Guide",
         intro:
-          "Ordered on evminovcanada.com in Canadian dollars ($435 CAD 2-Piece / $445 CAD 3-Piece Standard; $495–$500 CAD Reinforced Wide), every board ships in compact <=120 cm demountable panels across all 10 provinces and 3 territories (~2 weeks tracked courier) under General Wellness tariff HS 9506.91.",
+          "Ordered on evminovcanada.com in Canadian dollars ($620 CAD 2-Piece / $635 CAD 3-Piece Standard; $705–$735 CAD Reinforced Wide), every board ships in compact <=120 cm demountable panels across all 10 provinces and 3 territories (~2 weeks tracked courier) under General Wellness tariff HS 9506.91.",
         bullets: [
           "Canadian Benefits & CRA Tax Credit: Includes an itemized wellness receipt + printable note template for Sun Life, Manulife, Canada Life, Desjardins, Blue Cross, or CRA Line 33099 Medical Expense Tax Credit claims (requires a practitioner's written prescription/order; only unreimbursed portions qualify on Line 33099).",
-          "Canadian Condo & Clinic Math: Ideal for concrete or steel-stud Toronto, Montréal, and Vancouver condos when paired with the no-drill 4-Piece Ladder Stand ($275 CAD), while beating $110–$165 CAD per-visit neurovertebral clinic fees not covered by OHIP, RAMQ, MSP, or AHCIP.",
+          "Canadian Condo & Clinic Math: Ideal for concrete or steel-stud Toronto, Montréal, and Vancouver condos when paired with the no-drill 4-Piece Ladder Stand ($395 CAD), while beating $110–$165 CAD per-visit neurovertebral clinic fees not covered by OHIP, RAMQ, MSP, or AHCIP.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Open Canada Benefits & LMN Builder",
@@ -134,10 +138,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Guía para Canadá: Precios CAD, Seguros y CRA Línea 33099",
         heading: "Compra en Canadá, Seguro Extendido y Crédito Fiscal CRA",
         intro:
-          "En evminovcanada.com pagas en dólares canadienses ($435 CAD 2 Piezas / $445 CAD 3 Piezas Estándar; $495–$500 CAD Ancha) con envío rastreado (~2 semanas) a las 10 provincias y 3 territorios bajo código HS 9506.91.",
+          "En evminovcanada.com pagas en dólares canadienses ($620 CAD 2 Piezas / $635 CAD 3 Piezas Estándar; $705–$735 CAD Ancha) con envío rastreado (~2 semanas) a las 10 provincias y 3 territorios bajo código HS 9506.91.",
         bullets: [
           "Beneficios y CRA Línea 33099: Recibes factura detallada + plantilla médica para Sun Life, Manulife, Canada Life, Desjardins, Blue Cross o el crédito CRA Line 33099 (requiere orden médica escrita; solo aplica la parte no reembolsada).",
-          "Apartamentos en Canadá y Ahorro: El Soporte-Escalera de 4 Piezas sin taladro ($275 CAD) funciona en condominios de concreto en Toronto, Montreal o Vancouver y evita sesiones clínicas de $110–$165 CAD no cubiertas por OHIP/RAMQ.",
+          "Apartamentos en Canadá y Ahorro: El Soporte-Escalera de 4 Piezas sin taladro ($395 CAD) funciona en condominios de concreto en Toronto, Montreal o Vancouver y evita sesiones clínicas de $110–$165 CAD no cubiertas por OHIP/RAMQ.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Abrir Generador de Recibo Canadá",
@@ -157,10 +161,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Guide Canada & Québec : Prix CAD, Assurances & Crédit ARC (Ligne 33099)",
         heading: "Achat au Canada, Assurances Collectives & Décompression au Québec",
         intro:
-          "Commandée sur evminovcanada.com en dollars canadiens (435 $ CAD 2 Pièces / 445 $ CAD 3 Pièces Standard ; 495–500 $ CAD Large), chaque planche arrive en sections compactes (≤120 cm) dans les 10 provinces et 3 territoires en ~2 semaines (tarif bien-être SH 9506.91).",
+          "Commandée sur evminovcanada.com en dollars canadiens (620 $ CAD 2 Pièces / 635 $ CAD 3 Pièces Standard ; 705–735 $ CAD Large), chaque planche arrive en sections compactes (≤120 cm) dans les 10 provinces et 3 territoires en ~2 semaines (tarif bien-être SH 9506.91).",
         bullets: [
           "Assurances Collectives & Crédits d'Impôt (ARC Ligne 33099 / Revenu Québec) : Facture détaillée et modèle d'ordonnance inclus pour Sun Life, Manuvie, Desjardins, Canada-Vie ou Croix Bleue (sujet aux clauses du contrat et à une prescription écrite ; seule la part non remboursée s'applique aux crédits fiscaux).",
-          "Alternative Économique aux Cliniques du Québec : Évitez des forfaits SpineMED à 110–165 $ CAD/séance (non couverts par la RAMQ ou l'OHIP). Pour les condos en béton à Montréal ou Toronto, ajoutez le Support-Échelle 4 Pièces sans perçage (275 $ CAD).",
+          "Alternative Économique aux Cliniques du Québec : Évitez des forfaits SpineMED à 110–165 $ CAD/séance (non couverts par la RAMQ ou l'OHIP). Pour les condos en béton à Montréal ou Toronto, ajoutez le Support-Échelle 4 Pièces sans perçage (395 $ CAD).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Générer Mon Modèle d'Attestation Canada",
@@ -180,10 +184,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Kanada-Info: CAD-Preise, Zusatzversicherung & CRA Line 33099",
         heading: "Bestellung in Kanada, Extended Health & Lieferzeiten",
         intro:
-          "Auf evminovcanada.com bestellen Sie direkt in CAD ($435 CAD 2-teilig / $445 CAD 3-teilig Standard; $495–$500 CAD Wide) mit kompaktem Versand (≤120 cm) in alle 10 kanadischen Provinzen und 3 Territorien in ca. 2 Wochen (HS 9506.91).",
+          "Auf evminovcanada.com bestellen Sie direkt in CAD ($620 CAD 2-teilig / $635 CAD 3-teilig Standard; $705–$735 CAD Wide) mit kompaktem Versand (≤120 cm) in alle 10 kanadischen Provinzen und 3 Territorien in ca. 2 Wochen (HS 9506.91).",
         bullets: [
           "Kanadische Leistungen & CRA Line 33099: Aufgeschlüsselte Quittung & Arztvorlage für Sun Life, Manulife, Canada Life, Desjardins, Blue Cross oder den CRA Medical Expense Tax Credit (schriftliches Rezept erforderlich; nur nicht erstattete Eigenanteile).",
-          "Kanadische Eigentumswohnungen & Klinikkosten: Ideal mit bohrungsfreiem 4-teiligem Leiterständer ($275 CAD) für Betonwände in Toronto/Montréal/Vancouver — spart $110–$165 CAD pro Kliniktermin außerhalb von OHIP/RAMQ.",
+          "Kanadische Eigentumswohnungen & Klinikkosten: Ideal mit bohrungsfreiem 4-teiligem Leiterständer ($395 CAD) für Betonwände in Toronto/Montréal/Vancouver — spart $110–$165 CAD pro Kliniktermin außerhalb von OHIP/RAMQ.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Kanada-Nachweis & Formular öffnen",
@@ -203,10 +207,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Для Покупців у Канаді: Ціни в CAD, Extended Health і CRA Line 33099",
         heading: "Доставка по Канаді, Страхування та Податковий Кредит CRA",
         intro:
-          "На evminovcanada.com ціни вказано в канадських доларах ($435 CAD 2-секційна / $445 CAD 3-секційна Стандарт; $495–$500 CAD Широка 30 см). Компактна доставка (≤120 см) у всі 10 провінцій і 3 території займає ~2 тижні за кодом HS 9506.91.",
+          "На evminovcanada.com ціни вказано в канадських доларах ($620 CAD 2-секційна / $635 CAD 3-секційна Стандарт; $705–$735 CAD Широка 30 см). Компактна доставка (≤120 см) у всі 10 провінцій і 3 території займає ~2 тижні за кодом HS 9506.91.",
         bullets: [
           "Extended Health та CRA Line 33099: Надаємо деталізований чек і шаблон направлення для Sun Life, Manulife, Canada Life, Desjardins, Blue Cross чи податкового кредиту CRA Line 33099 (потрібне письмове призначення лікаря; для CRA — лише некомпенсована частина витрат).",
-          "Для Кондо й Економії на Клініках Канади: У бетонних кондо Торонто, Монреаля, Ванкувера й Калгарі дошку легко ставити на підлогову стійку без свердління ($275 CAD), заощаджуючи на сеансах у клініках ($110–$165 CAD/візит, не покритих OHIP/RAMQ).",
+          "Для Кондо й Економії на Клініках Канади: У бетонних кондо Торонто, Монреаля, Ванкувера й Калгарі дошку легко ставити на підлогову стійку без свердління ($395 CAD), заощаджуючи на сеансах у клініках ($110–$165 CAD/візит, не покритих OHIP/RAMQ).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Створити Шаблон для Страховки Канади",
@@ -226,10 +230,10 @@ export function getRegionalMarketBrief(opts: {
         badge: "🇨🇦 Для Покупателей в Канаде: Цены в CAD, Extended Health и CRA Line 33099",
         heading: "Доставка по Канаде, Страховка и Налоговый Вычет CRA",
         intro:
-          "На evminovcanada.com все цены указаны в канадских долларах ($435 CAD 2-секционная / $445 CAD 3-секционная Стандарт; $495–$500 CAD Широкая 30 см). Компактная доставка (≤120 см) во все 10 провинций и 3 территории занимает ~2 недели по коду HS 9506.91.",
+          "На evminovcanada.com все цены указаны в канадских долларах ($620 CAD 2-секционная / $635 CAD 3-секционная Стандарт; $705–$735 CAD Широкая 30 см). Компактная доставка (≤120 см) во все 10 провинций и 3 территории занимает ~2 недели по коду HS 9506.91.",
         bullets: [
           "Extended Health и CRA Line 33099: Вы получаете детальный инвойс и шаблон направления для Sun Life, Manulife, Canada Life, Desjardins, Blue Cross или вычета CRA Line 33099 (нужно письменное назначение врача; для CRA учитывается только невозмещённый остаток).",
-          "Для Кондо и Экономии на Клиниках Канады: В бетонных кондо Торонто, Монреаля, Ванкувера и Калгари доску легко ставить на напольную стойку без сверления ($275 CAD), экономя на сеансах ($110–$165 CAD/визит, не покрываемых OHIP/RAMQ).",
+          "Для Кондо и Экономии на Клиниках Канады: В бетонных кондо Торонто, Монреаля, Ванкувера и Калгари доску легко ставить на напольную стойку без сверления ($395 CAD), экономя на сеансах ($110–$165 CAD/визит, не покрываемых OHIP/RAMQ).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Создать Шаблон для Страховки Канады",
@@ -261,7 +265,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 USA Buyer, HSA/FSA Tax Savings & Glendale Hub Brief",
       heading: "US Ownership, Pre-Tax HSA/FSA (~25%–35%) & 50-State Delivery",
       intro:
-        "Ordered on evminovusa.com in USD ($475 2-Piece / $495 3-Piece Standard; $500–$520 Reinforced Wide), every board ships across all 50 US states in compact <=120 cm courier packages (~2 weeks) as General Wellness Equipment (HTS 9506.91.0030) supported by our Glendale, CA hub.",
+        "Ordered on evminovusa.com in USD ($455 2-Piece / $480 3-Piece Standard; $495–$510 Reinforced Wide), every board ships across all 50 US states in compact <=120 cm courier packages (~2 weeks) as General Wellness Equipment (HTS 9506.91.0030) supported by our Glendale, CA hub.",
       bullets: [
         "IRS Pub 502 HSA/FSA Eligibility & Dec 31 FSA Deadline: Save an estimated ~25%–35% pre-tax when backed by a Letter of Medical Necessity (LMN) from your US physician, chiropractor, or PT (subject to plan administrator approval).",
         "US Wall Mounting & Clinic ROI: Installs in ~15 minutes onto a single standard 16\" US drywall wood stud—or pairs with our drill-free 4-Piece Ladder Stand ($275)—and pays for itself vs. 3–5 US clinic traction sessions ($100–$225/visit).",
@@ -284,7 +288,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Guía para EE. UU.: Precios USD, Ahorro HSA/FSA y Envío 50 Estados",
       heading: "Compra en Estados Unidos, Reembolso HSA/FSA (~25%–35%) y Montaje 16\"",
       intro:
-        "En evminovusa.com ordenas en dólares estadounidenses ($475 2 Piezas / $495 3 Piezas Estándar; $500–$520 Ancha) con envío rastreado (~2 semanas) a los 50 estados bajo clasificación HTS 9506.91.0030 y soporte desde Glendale, CA.",
+        "En evminovusa.com ordenas en dólares estadounidenses ($455 2 Piezas / $480 3 Piezas Estándar; $495–$510 Ancha) con envío rastreado (~2 semanas) a los 50 estados bajo clasificación HTS 9506.91.0030 y soporte desde Glendale, CA.",
       bullets: [
         "Ahorro Fiscal HSA/FSA y Cierre del 31 de Diciembre: Muchos clientes en EE. UU. ahorran ~25%–35% antes de impuestos presentando la Carta de Necesidad Médica (LMN) de su médico y nuestra factura detallada (sujeto a aprobación del plan).",
         "Paredes de EE. UU. y Clínicas: Incluye herraje para vigas de madera de 16\" tras tablaroca—o añade el Soporte Sin Taladro ($275 USD)—y se amortiza frente a 3–5 citas clínicas en EE. UU. ($100–$225 USD/sesión).",
@@ -307,7 +311,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Guide USA : Prix USD, Économie HSA/FSA (~30%) & Livraison 50 États",
       heading: "Commande aux États-Unis, Reçu HSA/FSA & Fixation Montants 16\"",
       intro:
-        "Sur evminovusa.com, commandez en USD (475 $ 2 Pièces / 495 $ 3 Pièces Standard ; 500–520 $ Large) avec livraison suivie (~2 semaines) dans les 50 États américains (tarif HTS 9506.91.0030) et support basé à Glendale, Californie.",
+        "Sur evminovusa.com, commandez en USD (455 $ 2 Pièces / 480 $ 3 Pièces Standard ; 495–510 $ Large) avec livraison suivie (~2 semaines) dans les 50 États américains (tarif HTS 9506.91.0030) et support basé à Glendale, Californie.",
       bullets: [
         "HSA / FSA avant impôts (Échéance 31 déc.) : Économisez ~25 %–35 % avec une Lettre de Nécessité Médicale (LMN) de votre professionnel de santé américain et notre facture détaillée.",
         "Cloisons US & Coût Clinique : Kit inclus pour montants bois US 16\" (ou Support-Échelle sans perçage à 275 $ USD) ; amorti face à 3–5 séances en clinique US (100–225 $/visite).",
@@ -330,7 +334,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 USA-Info: USD-Preise, HSA/FSA-Steuerersparnis & 50 US-Staaten",
       heading: "Bestellung in den USA, HSA/FSA (~25%–35%) & 16\"-Montage",
       intro:
-        "Auf evminovusa.com bestellen Sie in USD ($475 2-teilig / $495 3-teilig Standard; $500–$520 Wide) mit Versand in alle 50 US-Bundesstaaten in ca. 2 Wochen unter HTS 9506.91.0030 sowie US-Support aus Glendale, CA.",
+        "Auf evminovusa.com bestellen Sie in USD ($455 2-teilig / $480 3-teilig Standard; $495–$510 Wide) mit Versand in alle 50 US-Bundesstaaten in ca. 2 Wochen unter HTS 9506.91.0030 sowie US-Support aus Glendale, CA.",
       bullets: [
         "IRS Pub 502 HSA/FSA & 31.-Dez.-Frist: Sparen Sie ca. 25 %–35 % vor Steuern mit ärztlichem Letter of Medical Necessity (LMN) und unserer Einzelrechnung (vorbehaltlich Plan-Genehmigung).",
         "US-Wandbau & Klinik-ROI: Montageset für 16\"-US-Holzständer enthalten (alternativ bohrungsfreier Leiterständer $275 USD) — günstiger als 3–5 US-Kliniktermine ($100–$225/Besuch).",
@@ -353,7 +357,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Для Покупців у США: Ціни в USD, Економія HSA/FSA та Хаб у Каліфорнії",
       heading: "Доставка по 50 Штатах США, Повернення HSA/FSA та Монтаж 16\"",
       intro:
-        "На evminovusa.com замовлення оформлюються у доларах США ($475 2-секційна / $495 3-секційна Стандарт; $500–$520 Широка 30 см) із відстежуваною доставкою (~2 тижні) в усі 50 штатів США за кодом HTS 9506.91.0030 і підтримкою хабу в Глендейлі, CA.",
+        "На evminovusa.com замовлення оформлюються у доларах США ($455 2-секційна / $480 3-секційна Стандарт; $495–$510 Широка 30 см) із відстежуваною доставкою (~2 тижні) в усі 50 штатів США за кодом HTS 9506.91.0030 і підтримкою хабу в Глендейлі, CA.",
       bullets: [
         "HSA/FSA у США (~25%–35% економії до 31 грудня): З листом медичної необхідності (LMN) від американського лікаря, хіропрактика чи фізіотерапевта та нашим деталізованим інвойсом витрати часто компенсуються з рахунків HSA/FSA (за ухваленням вашого плану).",
         "Американські Стіни 16\" та Окупність: У комплекті сталеве кріплення під стандартну балку США 16\" (або розбірна підлогова стійка без свердління $275 USD). Ціна нижча за 3–5 сеансів у клініках США ($100–$225/візит).",
@@ -376,7 +380,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Для Покупателей в США: Цены в USD, Экономия HSA/FSA и Хаб в Калифорнии",
       heading: "Доставка в 50 Штатов США, Возврат HSA/FSA и Монтаж на Стойки 16\"",
       intro:
-        "На evminovusa.com заказы оформляются в долларах США ($475 2-секционная / $495 3-секционная Стандарт; $500–$520 Широкая 30 см) с отслеживаемой доставкой (~2 недели) во все 50 штатов США по коду HTS 9506.91.0030 и поддержкой хаба в Глендейле, CA.",
+        "На evminovusa.com заказы оформляются в долларах США ($455 2-секционная / $480 3-секционная Стандарт; $495–$510 Широкая 30 см) с отслеживаемой доставкой (~2 недели) во все 50 штатов США по коду HTS 9506.91.0030 и поддержкой хаба в Глендейле, CA.",
       bullets: [
         "HSA/FSA в США (~25%–35% экономии до 31 декабря): При наличии письма LMN от американского врача, хиропрактика или физиотерапевта и нашего детализированного счёта расходы часто компенсируются через HSA/FSA (при одобрении плана).",
         "Американские Стены 16\" и Выгода: В комплекте крепёж на стандартную деревянную стойку 16\" (либо напольная стойка без сверления $275 USD). Цена ниже 3–5 визитов в клинику США ($100–$225/сеанс).",

@@ -1,3 +1,5 @@
+import { IS_CANADA } from "@/lib/region-config";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -7,7 +9,7 @@ export const GLOBAL_FAQS: FaqItem[] = [
   {
     question: "How is the Evminov board mounted to standard US walls (drywall & 16\" wood studs)?",
     answer:
-      "Standard US walls have wooden studs spaced 16 inches apart behind drywall. Every Evminov board includes a heavy-duty steel mounting bracket rated for 400+ lbs and lag screws. Locate one solid stud with a stud finder, secure the single upper bracket in ~15 minutes, and fold the board flat against the wall (just 2.4 inches deep) when not in use. Renters can add the Demountable Free-Standing Ladder Stand ($275) for zero wall drilling.",
+      `Standard US & North American walls have wooden studs spaced 16 inches apart behind drywall. Every Evminov board includes a heavy-duty steel mounting bracket rated for 400+ lbs and lag screws. Locate one solid stud with a stud finder, secure the single upper bracket in ~15 minutes, and fold the board flat against the wall (just 2.4 inches deep) when not in use. Renters can add the Demountable Free-Standing Ladder Stand (${IS_CANADA ? "$395 CAD" : "$275"}) for zero wall drilling.`,
   },
   {
     question: "Can I use HSA or FSA pre-tax funds in the United States?",
@@ -22,7 +24,7 @@ export const GLOBAL_FAQS: FaqItem[] = [
   {
     question: "How much time and money does home spinal decompression save compared to recurring clinic visits?",
     answer:
-      "Attending 2 massage, chiropractic, or physical therapy sessions per week at $80–$120 per visit can total $3,500–$6,000+ annually plus 200+ hours of commuting and waiting rooms. A one-time $475–$520 Evminov board backed by a 1-year structural frame warranty pays for itself in roughly 4 to 6 typical sessions and gives the whole household unlimited 10-minute home sessions.",
+      `Attending 2 massage, chiropractic, or physical therapy sessions per week at $80–$120 per visit can total $3,500–$6,000+ annually plus 200+ hours of commuting and waiting rooms. A one-time ${IS_CANADA ? "$620–$735 CAD" : "$455–$510"} Direct Evminov board backed by a 1-year structural frame warranty pays for itself in roughly 4 to 6 typical sessions and gives the whole household unlimited 10-minute home sessions.`,
   },
   {
     question: "How does the Evminov board help desk and remote workers who sit 8+ hours a day?",
@@ -42,7 +44,7 @@ export const GLOBAL_FAQS: FaqItem[] = [
   {
     question: "Why is daily Evminov care called the 'Spine Toothbrush' method?",
     answer:
-      "People brush 32 teeth for two minutes every day to prevent future problems, yet rarely give their 32–34 vertebrae 5–10 minutes of daily unloaded care. Spread across a family of three over 20 years, a $475 Evminov board costs roughly $7.90 per person per year (under 3 cents a day) and adjusts in 5 seconds for ages 4 to 85+.",
+      `People brush 32 teeth for two minutes every day to prevent future problems, yet rarely give their 32–34 vertebrae 5–10 minutes of daily unloaded care. Spread across a family of three over 20 years, a ${IS_CANADA ? "$620 CAD" : "$455"} Evminov board costs roughly ${IS_CANADA ? "$10.30 CAD" : "$7.60"} per person per year (about 2–3 cents a day) and adjusts in 5 seconds for ages 4 to 85+.`,
   },
   {
     question: "What is your 60-Day Home Trial and 1-Year Warranty?",
@@ -57,12 +59,12 @@ export const GLOBAL_FAQS: FaqItem[] = [
   {
     question: "Which Evminov model should I pick if I am taller than 6'4\" or weigh over 210 lbs?",
     answer:
-      "Choose the Wide Panel Heavy-Duty Board ($500 direct / $635 CA Express). It features a 30% wider multi-layer Carpathian pine deck and reinforced dual-pin alloy carriage rated up to 330 lbs and 6'9\" — ideal for strength athletes, lifters, and broad shoulders.",
+      `Choose the Reinforced Wide 30 cm Heavy-Duty Board (${IS_CANADA ? "$705–$735 CAD direct / $830–$835 CAD Express" : "$495–$510 direct / $595–$630 Express"}). It features a wider 30 cm multi-layer Carpathian timber deck and reinforced dual-pin alloy carriage rated for users over 100 kg (up to 330 lbs) and up to 6'9" — ideal for strength athletes, lifters, and broad shoulders.`,
   },
   {
     question: "What is the difference between Carpathian Pine and Select Ukrainian Alder Wood?",
     answer:
-      "Carpathian Pine is dense, firm, and ideal for everyday users and heavy athletic traction (23–25 lbs). Select Ukrainian Alder ($525 direct / $665 CA Express) is roughly 15% lighter (19–21 lbs) with a silky warm-amber grain and slightly softer flex — popular with users under 220 lbs, seniors, and sensitive cervical routines.",
+      `Every folding board is offered in Light (Warm Amber finish) or Dark (Dark Walnut finish) at the same price per size and width (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Both finishes use multi-layer laminated resonant timber engineered for smooth micro-amortization and identical structural rating.`,
   },
   {
     question: "Is the patented Glisson Loop for neck traction included?",

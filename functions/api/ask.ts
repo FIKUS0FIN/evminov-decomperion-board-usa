@@ -91,15 +91,15 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
   const c = cfg.currency;
   const o = cfg.origin;
 
-  const p3Direct = cfg.isCanada ? 445 : 495;
-  const p3Express = cfg.isCanada ? 545 : 635;
-  const p3WideDirect = cfg.isCanada ? 500 : 520;
-  const p3WideExpress = cfg.isCanada ? 585 : 660;
+  const p3Direct = cfg.isCanada ? 635 : 480;
+  const p3Express = cfg.isCanada ? 777 : 595;
+  const p3WideDirect = cfg.isCanada ? 735 : 510;
+  const p3WideExpress = cfg.isCanada ? 835 : 630;
 
-  const p2Direct = cfg.isCanada ? 435 : 475;
-  const p2Express = cfg.isCanada ? 540 : 615;
-  const p2WideDirect = cfg.isCanada ? 495 : 500;
-  const p2WideExpress = cfg.isCanada ? 580 : 640;
+  const p2Direct = cfg.isCanada ? 620 : 455;
+  const p2Express = cfg.isCanada ? 770 : 565;
+  const p2WideDirect = cfg.isCanada ? 705 : 495;
+  const p2WideExpress = cfg.isCanada ? 830 : 595;
 
   return [
     {
@@ -155,7 +155,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "ladder-stand-4pc",
       sku: "EV-STAND-4PC-123",
       name: "4-Piece Demountable Ladder Stand (Max 123 cm • No Drilling)",
-      price: 275,
+      price: cfg.isCanada ? 395 : 275,
       currency: c,
       compatibleWith: "all",
       summary:
@@ -165,7 +165,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "mounting-hooks",
       sku: "EV-HOOKS-LADDER",
       name: "Evminov Board Mounting Hooks",
-      price: 35,
+      price: cfg.isCanada ? 50 : 35,
       currency: c,
       compatibleWith: "all",
       summary: "Heavy-duty steel hooks for securing the Evminov Board to the Ladder Stand or Swedish Wall.",
@@ -174,7 +174,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "carry-case-2bag-3pc",
       sku: "EV-CASE-2BAG-3PC",
       name: "2-Bag Protective Carry Case Set (3-Piece Board)",
-      price: 105,
+      price: cfg.isCanada ? 150 : 105,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Dual fitted heavy-duty storage & transport bags for the 3-Piece (230–245 cm) board & carriage.",
@@ -183,7 +183,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "carry-case-1bag-2pc",
       sku: "EV-CASE-1BAG-2PC",
       name: "Single Protective Carry Case Bag (2-Piece Board)",
-      price: 105,
+      price: cfg.isCanada ? 150 : 105,
       currency: c,
       compatibleWith: "2-piece-folding-board",
       summary: "Tailored single carry bag with reinforced handles for the 2-Piece \"Spine Toothbrush\" board.",
@@ -192,7 +192,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "wall-panel-standard-2pc",
       sku: "EV-WALL-PANEL-26",
       name: "2-Piece Wall Protection Panel (Standard 26 cm Board)",
-      price: 155,
+      price: cfg.isCanada ? 220 : 155,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Two-part wooden protective wall shield behind Standard 26 cm boards to protect paint & drywall.",
@@ -201,7 +201,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "wall-panel-wide-2pc",
       sku: "EV-WALL-PANEL-30",
       name: "2-Piece Wall Protection Panel (Reinforced Wide 30 cm Board)",
-      price: 175,
+      price: cfg.isCanada ? 250 : 175,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Extra-wide two-part wooden protective wall shield tailored for Reinforced Wide 30 cm boards.",

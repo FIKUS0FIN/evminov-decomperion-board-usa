@@ -18,7 +18,12 @@ import {
 import { Locale } from "@/i18n/types";
 import { CLINICS_B2B_COPY } from "@/i18n/locales/clinics";
 import { BREADCRUMB_COPY } from "@/i18n/locales/chrome";
-import { PRODUCTS } from "@/data/products";
+import {
+  HOOKS_PRICE,
+  PRODUCTS,
+  STAND_PRICE,
+  WALL_PANEL_WIDE_PRICE,
+} from "@/data/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
@@ -29,8 +34,7 @@ import {
   FaqJsonLd,
 } from "@/components/seo/JsonLd";
 
-const WALL_PANEL_WIDE_PRICE = 175;
-const STAND_PLUS_HOOKS_PRICE = 310; // 4-Piece Ladder Stand ($275) + Mounting Hooks ($35)
+const STAND_PLUS_HOOKS_PRICE = STAND_PRICE + HOOKS_PRICE; // 4-Piece Ladder Stand + Mounting Hooks
 
 function getDiscountRate(stations: number): number {
   if (stations >= 7) return 0.15;
@@ -44,7 +48,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const bc = BREADCRUMB_COPY[lang];
   const calc = copy.calculator;
 
-  // Live regional base price for 3-Piece Reinforced Wide 30 cm Direct ($520 USD / $500 CAD)
+  // Live regional base price for 3-Piece Reinforced Wide 30 cm Direct ($510 USD / $735 CAD)
   const flagshipBoard = PRODUCTS[0];
   const wideUnitPrice = flagshipBoard.wideDirectPriceUsd;
   const currency = SITE_CONFIG.currency;

@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface ClinicsVerticalCard {
   badge: string;
@@ -247,7 +248,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         feature: "Home Continuum Referral Fit",
-        evminov: "Clients continue the same protocol at home ($475–$520 USD / $435–$500 CAD; US HSA/FSA w/ LMN)",
+        evminov: IS_CANADA
+          ? "Clients continue the same protocol at home ($620–$735 CAD)"
+          : "Clients continue the same protocol at home ($455–$510 USD; US HSA/FSA w/ LMN)",
         motorized: "Not feasible for home ownership",
         basicTraction: "Clinically bulky; rarely adopted at home",
       },
@@ -302,9 +305,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Light — Natural Warm Amber Alder",
       finishDark: "Dark — Dark Walnut Pine",
       addonsLabel: "Optional Commercial Studio Add-Ons (Per Station)",
-      addonWallPanelLabel: "2-Piece Wide 30 cm Wall Protection Panel (+$175 / station)",
+      addonWallPanelLabel: `2-Piece Wide 30 cm Wall Protection Panel (+${IS_CANADA ? "$250 CAD" : "$175"} / station)`,
       addonWallPanelSub: "Shields drywall paint and baseboards in high-turnover treatment rooms.",
-      addonStandLabel: "4-Piece Freestanding Ladder Stand + Hooks (+$310 / station)",
+      addonStandLabel: `4-Piece Freestanding Ladder Stand + Hooks (+${IS_CANADA ? "$445 CAD" : "$310"} / station)`,
       addonStandSub: "Zero wall drilling — ideal for glass partitions, metal-stud gyms, or leased spaces.",
       paybackHeading: "Illustrative Guided Wellness Session Payback",
       weeklySessionsLabel: "Guided 20-min Studio Sessions / Week",
@@ -354,7 +357,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Can we install stations on commercial metal-stud walls or leased glass-front studios without drilling?",
-        a: "Yes. Standard mounting kits anchor directly into 16-inch wood studs or solid concrete/brick (with masonry anchors). If your leased suite uses light-gauge metal studs, glass walls, or prohibits drilling, add our 4-Piece Freestanding Ladder Stand ($275) + Mounting Hooks ($35) per station.",
+        a: `Yes. Standard mounting kits anchor directly into 16-inch wood studs or solid concrete/brick (with masonry anchors). If your leased suite uses light-gauge metal studs, glass walls, or prohibits drilling, add our 4-Piece Freestanding Ladder Stand (${IS_CANADA ? "$395 CAD" : "$275"}) + Mounting Hooks (${IS_CANADA ? "$50 CAD" : "$35"}) per station.`,
       },
       {
         q: "How do clinics sanitize boards and Glisson loops between clients?",
@@ -493,7 +496,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         feature: "Continuidad en Casa para Pacientes",
-        evminov: "El paciente puede adquirir tabla para casa ($475–$520 USD; apto HSA/FSA con LMN)",
+        evminov: IS_CANADA
+          ? "El paciente puede adquirir tabla para casa ($620–$735 CAD)"
+          : "El paciente puede adquirir tabla para casa ($455–$510 USD; apto HSA/FSA con LMN)",
         motorized: "Imposible para uso doméstico",
         basicTraction: "Voluminoso y poco práctico en el hogar",
       },
@@ -547,9 +552,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Claro — Aliso Ámbar Natural",
       finishDark: "Oscuro — Pino Nogal Oscuro",
       addonsLabel: "Accesorios Comerciales Opcionales (Por Estación)",
-      addonWallPanelLabel: "Panel Protector de Pared 30 cm en 2 Piezas (+$175 / estación)",
+      addonWallPanelLabel: `Panel Protector de Pared 30 cm en 2 Piezas (+${IS_CANADA ? "$250 CAD" : "$175"} / estación)`,
       addonWallPanelSub: "Protege la pintura y drywall ante uso diario intensivo.",
-      addonStandLabel: "Soporte-Escalera Independiente 4 Piezas + Ganchos (+$310 / estación)",
+      addonStandLabel: `Soporte-Escalera Independiente 4 Piezas + Ganchos (+${IS_CANADA ? "$445 CAD" : "$310"} / estación)`,
       addonStandSub: "Sin perforar paredes: ideal para locales alquilados o mamparas de vidrio.",
       paybackHeading: "Estimador Ilustrativo de Sesiones Guiadas",
       weeklySessionsLabel: "Sesiones Guiadas de 20 min / Semana",
@@ -599,7 +604,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "¿Podemos instalarlas en paredes comerciales de tablaroca con montantes metálicos o locales alquilados?",
-        a: "Sí. El kit estándar se fija a vigas de madera de 16 pulgadas o concreto/ladrillo. Si tu local prohíbe perforar o tiene muros metálicos ligeros/vidrio, añade el Soporte-Escalera de 4 Piezas ($275) y Ganchos ($35) por estación.",
+        a: `Sí. El kit estándar se fija a vigas de madera de 16 pulgadas o concreto/ladrillo. Si tu local prohíbe perforar o tiene muros metálicos ligeros/vidrio, añade el Soporte-Escalera de 4 Piezas (${IS_CANADA ? "$395 CAD" : "$275"}) y Ganchos (${IS_CANADA ? "$50 CAD" : "$35"}) por estación.`,
       },
       {
         q: "¿Cómo se desinfectan las tablas y los lazos cervicales entre clientes?",
@@ -738,7 +743,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         feature: "Relais au Domicile",
-        evminov: "Le client peut poursuivre chez lui (435–520 $) avec reçu détaillé",
+        evminov: IS_CANADA
+          ? "Le client peut poursuivre chez lui (620–735 $ CAD) avec reçu détaillé"
+          : "Le client peut poursuivre chez lui (455–510 $ USD) avec reçu détaillé",
         motorized: "Impossible à domicile",
         basicTraction: "Encombrant pour un appartement",
       },
@@ -792,9 +799,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Clair — Aulne Ambré Naturel",
       finishDark: "Foncé — Pin Noyer Foncé",
       addonsLabel: "Options Professionnelles (Par Station)",
-      addonWallPanelLabel: "Panneau Mural Protecteur 30 cm 2 Pièces (+175 $ / station)",
+      addonWallPanelLabel: `Panneau Mural Protecteur 30 cm 2 Pièces (+${IS_CANADA ? "250 $ CAD" : "175 $"} / station)`,
       addonWallPanelSub: "Protège peinture et cloisons en usage clinique intensif.",
-      addonStandLabel: "Support-Échelle Autoportant 4 Pièces + Crochets (+310 $ / station)",
+      addonStandLabel: `Support-Échelle Autoportant 4 Pièces + Crochets (+${IS_CANADA ? "445 $ CAD" : "310 $"} / station)`,
       addonStandSub: "Zéro perçage — idéal pour vitrines, murs métalliques ou baux commerciaux.",
       paybackHeading: "Simulation Illustrative de Séances Encadrées",
       weeklySessionsLabel: "Séances Encadrées de 20 min / Semaine",
@@ -844,7 +851,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Comment fixer les planches dans un local loué ou sur cloison métallique ?",
-        a: "Le kit inclus se fixe sur montants bois 16 pouces ou béton/brique. Pour vitrines, cloisons métalliques légères ou baux sans perçage, ajoutez le Support-Échelle 4 Pièces (275 $) et les Crochets (35 $) par station.",
+        a: `Le kit inclus se fixe sur montants bois 16 pouces ou béton/brique. Pour vitrines, cloisons métalliques légères ou baux sans perçage, ajoutez le Support-Échelle 4 Pièces (${IS_CANADA ? "395 $ CAD" : "275 $"}) et les Crochets (${IS_CANADA ? "50 $ CAD" : "35 $"}) par station.`,
       },
       {
         q: "Comment nettoyer les planches et boucles cervicales entre deux clients ?",
@@ -983,7 +990,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         feature: "Anschlussnutzung zu Hause",
-        evminov: "Klienten trainieren zu Hause exakt weiter ($435–$520; US-HSA/FSA mit LMN)",
+        evminov: IS_CANADA
+          ? "Klienten trainieren zu Hause exakt weiter ($620–$735 CAD)"
+          : "Klienten trainieren zu Hause exakt weiter ($455–$510; US-HSA/FSA mit LMN)",
         motorized: "Für Privathaushalte unrealistisch",
         basicTraction: "Zu sperrig für Wohnungen",
       },
@@ -1037,9 +1046,9 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Hell — Natürliche Erle",
       finishDark: "Dunkel — Dunkle Nussbaum-Kiefer",
       addonsLabel: "Optionale Studio-Erweiterungen (Pro Station)",
-      addonWallPanelLabel: "2-teilige Wandschutzplatte 30 cm (+$175 / Station)",
+      addonWallPanelLabel: `2-teilige Wandschutzplatte 30 cm (+${IS_CANADA ? "$250 CAD" : "$175"} / Station)`,
       addonWallPanelSub: "Schützt Wandfarbe & Trockenbau bei hoher Tagesfrequenz.",
-      addonStandLabel: "4-teiliger Freistehender Leiterständer + Haken (+$310 / Station)",
+      addonStandLabel: `4-teiliger Freistehender Leiterständer + Haken (+${IS_CANADA ? "$445 CAD" : "$310"} / Station)`,
       addonStandSub: "Kein Bohren — ideal für Glaswände, Metallständer & Mietflächen.",
       paybackHeading: "Illustrative Einheiten-Amortisation",
       weeklySessionsLabel: "Geführte 20-Min.-Einheiten / Woche",
@@ -1089,7 +1098,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Was tun bei Mieträumen mit Metallständern oder Glasfronten?",
-        a: "Nutzen Sie entweder 16-Zoll-Holzständer/Betonanker oder unser freistehendes 4-teiliges Leiterständer-Set ($275) + Einhängehaken ($35) ganz ohne Wandbohrungen.",
+        a: `Nutzen Sie entweder 16-Zoll-Holzständer/Betonanker oder unser freistehendes 4-teiliges Leiterständer-Set (${IS_CANADA ? "$395 CAD" : "$275"}) + Einhängehaken (${IS_CANADA ? "$50 CAD" : "$35"}) ganz ohne Wandbohrungen.`,
       },
       {
         q: "Wie werden Board und Glisson-Schlaufe zwischen Klienten gereinigt?",
@@ -1282,9 +1291,13 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Світла — Тепла Бурштинова Вільха",
       finishDark: "Темна — Сосна Темний Горіх",
       addonsLabel: "Комерційні Аксесуари (на Кожну Станцію)",
-      addonWallPanelLabel: "Захисна Панель на Стіну 30 см з 2 Частин (+175 / станція)",
+      addonWallPanelLabel: IS_CANADA
+        ? "Захисна Панель на Стіну 30 см з 2 Частин (+250 CAD / станція)"
+        : "Захисна Панель на Стіну 30 см з 2 Частин (+175 / станція)",
       addonWallPanelSub: "Береже фарбу та стіни кабінету при інтенсивному щоденному потоці клієнтів.",
-      addonStandLabel: "Розбірна Підлогова Стійка з 4 Частин + Гачки (+310 / станція)",
+      addonStandLabel: IS_CANADA
+        ? "Розбірна Підлогова Стійка з 4 Частин + Гачки (+445 CAD / станція)"
+        : "Розбірна Підлогова Стійка з 4 Частин + Гачки (+310 / станція)",
       addonStandSub: "Монтаж без свердління стін — для орендованих приміщень, скла чи гіпсокартону на металопрофілі.",
       paybackHeading: "Ілюстративний Розрахунок Окупності Студійних Занять",
       weeklySessionsLabel: "Занять по 20 Хвилин на Тиждень",
@@ -1334,7 +1347,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Як встановити станції в орендованій студії, де заборонено свердлити стіни?",
-        a: "Базовий комплект кріпиться у дерев'яні стійки або бетон/цеглу. Для орендованих залів, скляних перегородок або гіпсокартону на металевому профілі додайте розбірну підлогову стійку з 4 частин (275 доларів) і сталеві гачки (35 доларів).",
+        a: `Базовий комплект кріпиться у дерев'яні стійки або бетон/цеглу. Для орендованих залів, скляних перегородок або гіпсокартону на металевому профілі додайте розбірну підлогову стійку з 4 частин (${IS_CANADA ? "395 CAD" : "275 доларів"}) і сталеві гачки (${IS_CANADA ? "50 CAD" : "35 доларів"}).`,
       },
       {
         q: "Як дезінфікувати поверхню та Петлю Гліссона між клієнтами?",
@@ -1527,9 +1540,13 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       finishLight: "Светлая — Тёплая Янтарная Ольха",
       finishDark: "Тёмная — Сосна Тёмный Орех",
       addonsLabel: "Дополнительные Опции (На Каждую Станцию)",
-      addonWallPanelLabel: "Защитная Панель на Стену 30 см из 2 Частей (+175 / станция)",
+      addonWallPanelLabel: IS_CANADA
+        ? "Защитная Панель на Стену 30 см из 2 Частей (+250 CAD / станция)"
+        : "Защитная Панель на Стену 30 см из 2 Частей (+175 / станция)",
       addonWallPanelSub: "Защищает краску и стены кабинета при ежедневной поточной работе.",
-      addonStandLabel: "Разборная Напольная Стойка из 4 Частей + Крючки (+310 / станция)",
+      addonStandLabel: IS_CANADA
+        ? "Разборная Напольная Стойка из 4 Частей + Крючки (+445 CAD / станция)"
+        : "Разборная Напольная Стойка из 4 Частей + Крючки (+310 / станция)",
       addonStandSub: "Установка без сверления стен — для арендованных студий, стекла и металлопрофиля.",
       paybackHeading: "Иллюстративный Расчёт Окупаемости Студийных Занятий",
       weeklySessionsLabel: "Занятий по 20 Минут в Неделю",
@@ -1579,7 +1596,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Как установить доски в арендованном зале без сверления стен?",
-        a: "Стандартный крепёж монтируется на деревянные стойки или бетон/кирпич. Если стены арендованного зала нельзя сверлить, добавьте разборную напольную стойку из 4 частей (275 долларов) и стальные крючки (35 долларов).",
+        a: `Стандартный крепёж монтируется на деревянные стойки или бетон/кирпич. Если стены арендованного зала нельзя сверлить, добавьте разборную напольную стойку из 4 частей (${IS_CANADA ? "395 CAD" : "275 долларов"}) и стальные крючки (${IS_CANADA ? "50 CAD" : "35 долларов"}).`,
       },
       {
         q: "Как обрабатывать доску и Петлю Глиссона между клиентами?",

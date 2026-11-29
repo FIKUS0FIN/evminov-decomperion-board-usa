@@ -1,5 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { ConditionPageData } from "@/data/conditions";
+import { IS_CANADA } from "@/lib/region-config";
 
 type ConditionPatch = Pick<
   ConditionPageData,
@@ -296,7 +297,7 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         {
           title: "Opción Sin Perforar Paredes para Pisos Alquilados",
           detail:
-            "Compatible con el Soporte-Escalera desmontable de 4 piezas (+275) con huella mínima en estudio u oficina.",
+            `Compatible con el Soporte-Escalera desmontable de 4 piezas (+${IS_CANADA ? "$395 CAD" : "$275"}) con huella mínima en estudio u oficina.`,
         },
       ],
       routineSteps: [
@@ -347,7 +348,7 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         {
           title: "Installation Sans Perçage pour Locataires",
           detail:
-            "Fonctionne avec le support-échelle démontable en 4 pièces (+275) idéal en condo ou studio urbain.",
+            `Fonctionne avec le support-échelle démontable en 4 pièces (+${IS_CANADA ? "395 $ CAD" : "275 $"}) idéal en condo ou studio urbain.`,
         },
       ],
       routineSteps: [
@@ -398,7 +399,7 @@ export const OCCUPATION_CONDITION_TRANSLATIONS: Record<
         {
           title: "Bohrungsfreie Option für Mieter",
           detail:
-            "Mit dem 4-teiligen Leiterständer (+275) überall im Apartment aufstellbar.",
+            `Mit dem 4-teiligen Leiterständer (+${IS_CANADA ? "$395 CAD" : "$275"}) überall im Apartment aufstellbar.`,
         },
       ],
       routineSteps: [

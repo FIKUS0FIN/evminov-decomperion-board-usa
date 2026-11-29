@@ -8,7 +8,11 @@ import {
   resolveRedirectHost,
   shouldNoindexHost,
 } from "../../functions/_middleware";
-import { queryEvminovKnowledge } from "../../functions/api/ask";
+import {
+  getRegionalEdgeAccessories,
+  getRegionalEdgeProducts,
+  queryEvminovKnowledge,
+} from "../../functions/api/ask";
 import { escapeHtml } from "../../functions/api/submit-order";
 
 describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
@@ -89,7 +93,30 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(lifter.recommendedSlug).toBe("3-piece-travel-board");
     expect(lifter.recommendedWidth).toBe("wide");
     expect(lifter.currency).toBe("USD");
-    expect(lifter.directPrice).toBe(520);
+    expect(lifter.directPrice).toBe(510);
+
+    const usProducts = getRegionalEdgeProducts("https://evminovusa.com");
+    expect(usProducts[0].directPrice).toBe(480);
+    expect(usProducts[0].expressPrice).toBe(595);
+    expect(usProducts[0].wideDirectPrice).toBe(510);
+    expect(usProducts[0].wideExpressPrice).toBe(630);
+    expect(usProducts[1].directPrice).toBe(455);
+    expect(usProducts[1].expressPrice).toBe(565);
+    expect(usProducts[1].wideDirectPrice).toBe(495);
+    expect(usProducts[1].wideExpressPrice).toBe(595);
+
+    const caProducts = getRegionalEdgeProducts("https://evminovcanada.com");
+    expect(caProducts[0].directPrice).toBe(635);
+    expect(caProducts[0].expressPrice).toBe(777);
+    expect(caProducts[0].wideDirectPrice).toBe(735);
+    expect(caProducts[0].wideExpressPrice).toBe(835);
+    expect(caProducts[1].directPrice).toBe(620);
+    expect(caProducts[1].expressPrice).toBe(770);
+    expect(caProducts[1].wideDirectPrice).toBe(705);
+    expect(caProducts[1].wideExpressPrice).toBe(830);
+
+    const caAccessories = getRegionalEdgeAccessories("https://evminovcanada.com");
+    expect(caAccessories.map((a) => a.price)).toEqual([395, 50, 150, 150, 220, 250]);
 
     const renter = queryEvminovKnowledge("small apartment renter no drill stand", "es");
     expect(renter.recommendedSlug).toBe("2-piece-folding-board");

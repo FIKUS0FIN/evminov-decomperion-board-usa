@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface HeroSlideText {
   badge: string;
@@ -397,7 +398,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Switch to Calm, Head-Up Decompression",
     ctaTitle: "Experience 15 minutes a day without hanging upside down",
     ctaSubtitle: "Choose our 3-Piece Evminov Board (230–245 cm) or compact 2-Piece Board in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
-    ctaTrustPills: ["From $475 USD", "60-Day Home Trial", "HSA/FSA Eligible (with LMN)", "1-Yr Warranty"],
+    ctaTrustPills: [IS_CANADA ? "From $620 CAD" : "From $455 USD", "60-Day Home Trial", IS_CANADA ? "Extended Health / CRA" : "HSA/FSA Eligible (with LMN)", "1-Yr Warranty"],
     ctaPrimary: "Configure Your Evminov Board",
     ctaSecondary: "Calculate Your Safe Angle",
     ctaCompareLink: "Read full clinical comparison",
@@ -444,7 +445,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Pasa a una Descompresión Calma con Cabeza Arriba",
     ctaTitle: "Disfruta 15 minutos al día sin colgarte boca abajo",
     ctaSubtitle: "Elige la Tabla Evminov de 3 Piezas (230–245 cm) o la compacta de 2 Piezas en 26 cm Estándar o 30 cm Reforzada, tono Claro u Oscuro.",
-    ctaTrustPills: ["Desde $475 USD", "Prueba de 60 Días", "Elegible HSA/FSA (con LMN)", "Garantía 1 Año"],
+    ctaTrustPills: [IS_CANADA ? "Desde $620 CAD" : "Desde $455 USD", "Prueba de 60 Días", IS_CANADA ? "Seguro / CRA" : "Elegible HSA/FSA (con LMN)", "Garantía 1 Año"],
     ctaPrimary: "Configurar Tu Tabla Evminov",
     ctaSecondary: "Calcular Tu Ángulo Seguro",
     ctaCompareLink: "Ver comparativa clínica completa",
@@ -491,7 +492,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Passez à une Décompression Calme Tête Haute",
     ctaTitle: "15 minutes par jour sans vous suspendre tête en bas",
     ctaSubtitle: "Choisissez la Planche 3 Pièces (230–245 cm) ou 2 Pièces en largeur Standard 26 cm ou Renforcée 30 cm, finition Claire ou Foncée.",
-    ctaTrustPills: ["Dès 475 $ USD", "Essai 60 Jours", "Éligible HSA/FSA (LMN)", "Garantie 1 An"],
+    ctaTrustPills: [IS_CANADA ? "Dès 620 $ CAD" : "Dès 455 $ USD", "Essai 60 Jours", IS_CANADA ? "Assurances / ARC" : "Éligible HSA/FSA (LMN)", "Garantie 1 An"],
     ctaPrimary: "Configurer Votre Planche",
     ctaSecondary: "Calculer Mon Angle Sûr",
     ctaCompareLink: "Lire la comparaison complète",
@@ -538,7 +539,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Переходьте на Спокійну Декомпресію Головою Вгору",
     ctaTitle: "15 хвилин на день для здорової спини без вису догори ногами",
     ctaSubtitle: "Обирайте Профілактор із 3-х частин (230–245 см) або 2-секційну «Зубну щітку» у ширині 26 см чи посиленій 30 см, світлу або темну.",
-    ctaTrustPills: ["Від $475 USD", "Тест-драйв 60 Днів", "HSA/FSA (з LMN)", "Гарантія 1 Рік"],
+    ctaTrustPills: [IS_CANADA ? "Від $620 CAD" : "Від $455 USD", "Тест-драйв 60 Днів", IS_CANADA ? "Extended Health / CRA" : "HSA/FSA (з LMN)", "Гарантія 1 Рік"],
     ctaPrimary: "Налаштувати Свою Дошку",
     ctaSecondary: "Розрахувати Безпечний Кут",
     ctaCompareLink: "Читати повне клінічне порівняння",
@@ -585,7 +586,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Переходите на Спокойную Декомпрессию Головой Вверх",
     ctaTitle: "15 минут в день для здоровой спины без виса вверх ногами",
     ctaSubtitle: "Выбирайте Профилактор из 3-х частей (230–245 см) или 2-секционную «Зубную щётку» в ширине 26 см или усиленной 30 см, светлую или тёмную.",
-    ctaTrustPills: ["От $475 USD", "Тест-драйв 60 Дней", "HSA/FSA (с LMN)", "Гарантия 1 Год"],
+    ctaTrustPills: [IS_CANADA ? "От $620 CAD" : "От $455 USD", "Тест-драйв 60 Дней", IS_CANADA ? "Extended Health / CRA" : "HSA/FSA (с LMN)", "Гарантия 1 Год"],
     ctaPrimary: "Настроить Свою Доску",
     ctaSecondary: "Рассчитать Безопасный Угол",
     ctaCompareLink: "Читать полное клиническое сравнение",
@@ -632,7 +633,7 @@ export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
     ctaEyebrow: "Wechseln Sie zu ruhiger Kopf-oben-Dekompression",
     ctaTitle: "15 Minuten täglich ohne Kopfüber-Hängen",
     ctaSubtitle: "Wählen Sie das 3-teilige Evminov Board (230–245 cm) oder das kompakte 2-teilige Board in 26 cm Standard oder 30 cm Verstärkt, Hell oder Dunkel.",
-    ctaTrustPills: ["Ab $475 USD", "60-Tage-Testphase", "HSA/FSA (mit LMN)", "1 Jahr Garantie"],
+    ctaTrustPills: [IS_CANADA ? "Ab $620 CAD" : "Ab $455 USD", "60-Tage-Testphase", IS_CANADA ? "Extended Health / CRA" : "HSA/FSA (mit LMN)", "1 Jahr Garantie"],
     ctaPrimary: "Ihr Evminov Board Konfigurieren",
     ctaSecondary: "Sicheren Winkel Berechnen",
     ctaCompareLink: "Vollständigen klinischen Vergleich lesen",

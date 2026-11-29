@@ -308,7 +308,9 @@ const en: SiteDictionary = {
     shippingDirectDesc: "Best value — shipped direct from our master woodworking workshop.",
     shippingExpress: "Glendale, CA US Warehouse Express (1–4 business days)",
     shippingExpressDesc: "Fast insured UPS/FedEx dispatch from California to all 50 US states.",
-    addFreeStand: "Add Demountable Free-Standing Ladder Stand (+$275)",
+    addFreeStand: IS_CANADA
+      ? "Add Demountable Free-Standing Ladder Stand (+$395 CAD)"
+      : "Add Demountable Free-Standing Ladder Stand (+$275)",
     addFreeStandDesc: "Zero wall drilling required — ideal for apartments and rentals.",
     hsaCheckbox: "Include itemized wellness equipment invoice & LMN guide for HSA/FSA claim",
     nameLabel: "Full Name",
@@ -518,7 +520,9 @@ const es: SiteDictionary = {
     shippingDirectDesc: "Mejor precio — enviado directamente desde nuestro taller artesanal.",
     shippingExpress: "Almacén California Express",
     shippingExpressDesc: "Despacho asegurado por UPS / FedEx en Norteamérica.",
-    addFreeStand: "Añadir soporte-escalera desmontable (+$275)",
+    addFreeStand: IS_CANADA
+      ? "Añadir soporte-escalera desmontable (+$395 CAD)"
+      : "Añadir soporte-escalera desmontable (+$275)",
     addFreeStandDesc: "Sin perforar paredes — ideal para apartamentos y alquileres.",
     hsaCheckbox: "Incluir factura detallada de equipo de bienestar y guía LMN para HSA/FSA",
     nameLabel: "Nombre completo",
@@ -727,7 +731,9 @@ const fr: SiteDictionary = {
     shippingDirectDesc: "Meilleur tarif — expédié en colis compacts démontables <=120 cm.",
     shippingExpress: "Expédition express nord-américaine",
     shippingExpressDesc: "Envoi assuré par transporteur suivi aux États-Unis et au Canada.",
-    addFreeStand: "Ajouter le support-échelle autoportant 4 pièces (+275 $)",
+    addFreeStand: IS_CANADA
+      ? "Ajouter le support-échelle autoportant 4 pièces (+395 $ CAD)"
+      : "Ajouter le support-échelle autoportant 4 pièces (+275 $)",
     addFreeStandDesc: "Zéro perçage au mur — idéal pour appartements et locataires.",
     hsaCheckbox: "Inclure une facture détaillée d'équipement de bien-être et le guide LMN / assurance",
     nameLabel: "Nom complet",
@@ -939,7 +945,9 @@ const uk: SiteDictionary = {
     shippingDirectDesc: "Найвигідніша ціна напряму з майстерні.",
     shippingExpress: "Експрес зі складу в Glendale, CA (1–4 робочі дні)",
     shippingExpressDesc: "Швидка застрахована доставка UPS/FedEx по всіх 50 штатах США.",
-    addFreeStand: "Додати розбірну підлогову стійку (+$275)",
+    addFreeStand: IS_CANADA
+      ? "Додати розбірну підлогову стійку (+$395 CAD)"
+      : "Додати розбірну підлогову стійку (+$275)",
     addFreeStandDesc: "Без жодного отвору у стіні — ідеально для орендованого житла.",
     hsaCheckbox: "Додати деталізований інвойс та шаблон LMN для HSA/FSA у США",
     nameLabel: "Ім'я та Прізвище",
@@ -1151,7 +1159,9 @@ const ru: SiteDictionary = {
     shippingDirectDesc: "Лучшая цена напрямую от производителя.",
     shippingExpress: "Экспресс со склада в Glendale, CA (1–4 рабочих дня)",
     shippingExpressDesc: "Быстрая застрахованная доставка UPS/FedEx по всем 50 штатам США.",
-    addFreeStand: "Добавить разборную напольную стойку (+$275)",
+    addFreeStand: IS_CANADA
+      ? "Добавить разборную напольную стойку (+$395 CAD)"
+      : "Добавить разборную напольную стойку (+$275)",
     addFreeStandDesc: "Без сверления стен — идеально для съёмных квартир.",
     hsaCheckbox: "Включить детализированный инвойс и шаблон LMN для HSA/FSA в США",
     nameLabel: "Имя и Фамилия",
@@ -1357,7 +1367,9 @@ const de: SiteDictionary = {
     shippingDirectDesc: "Bestes Preis-Leistungs-Verhältnis — direkt aus unserer Meisterwerkstatt.",
     shippingExpress: "Glendale, CA US-Lager Express (1–4 Werktage)",
     shippingExpressDesc: "Schneller versicherter UPS/FedEx-Versand aus Kalifornien in alle 50 US-Bundesstaaten.",
-    addFreeStand: "Zerlegbaren freistehenden Leiterständer hinzufügen (+$275)",
+    addFreeStand: IS_CANADA
+      ? "Zerlegbaren freistehenden Leiterständer hinzufügen (+$395 CAD)"
+      : "Zerlegbaren freistehenden Leiterständer hinzufügen (+$275)",
     addFreeStandDesc: "Kein Bohren in Wände erforderlich — ideal für Mietwohnungen.",
     hsaCheckbox: "Aufgeschlüsselte Wellness-Geräte-Rechnung & LMN-Leitfaden für HSA/FSA beilegen",
     nameLabel: "Vollständiger Name",

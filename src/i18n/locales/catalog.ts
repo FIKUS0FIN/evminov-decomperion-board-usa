@@ -1,6 +1,7 @@
 import { Locale } from "@/i18n/types";
 import { ProductGalleryImage, ProductItem } from "@/data/products";
 import { ConditionGoal, lbsToKg } from "@/lib/physics";
+import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
@@ -323,7 +324,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° a 90°",
       foldedDepth: "2 secciones desmontables compactas (compatible con funda individual)",
       includes: [
-        "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$25, >100 kg)",
+        IS_CANADA
+          ? "Ancho a elegir: Estándar 26 cm ($620 Directo / $770 Express CAD) o Reforzado 30 cm (+$85 CAD, >100 kg)"
+          : "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$40, >100 kg)",
         "Acabado a elegir: Claro (Aliso Ámbar) u Oscuro (Pino Nogal)",
         "Lazo de Glisson gratis, herrajes de pared, manual ilustrado y pasaporte oficial",
         "Compatible con Funda Individual (1 bolsa), Soporte-Escalera 4 piezas (máx. 123 cm) y Ganchos",
@@ -358,7 +361,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° à 90°",
       foldedDepth: "2 moitiés compactes (compatible avec la housse individuelle 1 sac)",
       includes: [
-        "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+35 $ CAD, >100 kg)",
+        IS_CANADA
+          ? "Largeur au choix : Standard 26 cm (620 $ / 770 $ CAD) ou Renforcée 30 cm (+85 $ CAD, >100 kg)"
+          : "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+40 $, >100 kg)",
         "Finition au choix : Claire (Aulne Ambre) ou Foncée (Pin Noyer)",
         "Boucle de Glisson offerte, kit mural, manuel illustré et passeport officiel",
         "Compatible Housse 1 sac, Support-Échelle 4 pièces (max 123 cm) et Crochets",
@@ -393,7 +398,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "Від 8° до 90°",
       foldedDepth: "2 компактні секції (є фірмовий чохол — одна сумка)",
       includes: [
-        "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилена 30 см (+$25, понад 100 кг)",
+        IS_CANADA
+          ? "Ширина на вибір: Стандарт 26 см ($620 / $770 CAD) або Посилена 30 см (+$85 CAD, понад 100 кг)"
+          : "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилена 30 см (+$40, понад 100 кг)",
         "Колір на вибір: Світла (Бурштинова Вільха) або Темна (Темний Горіх)",
         "Петля Гліссона у комплекті, кріплення у стіну, методичка та паспорт виробу",
         "Опціонально: чохол (1 сумка), стійка-драбинка з 4 частин (макс. 123 см), гачки",
@@ -428,7 +435,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "От 8° до 90°",
       foldedDepth: "2 компактные секции (есть фирменный чехол — одна сумка)",
       includes: [
-        "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленная 30 см (+$25, более 100 кг)",
+        IS_CANADA
+          ? "Ширина на выбор: Стандарт 26 см ($620 / $770 CAD) или Усиленная 30 см (+$85 CAD, более 100 кг)"
+          : "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленная 30 см (+$40, более 100 кг)",
         "Цвет на выбор: Светлая (Янтарная Ольха) или Тёмная (Тёмный Орех)",
         "Петля Глиссона в комплекте, крепление в стену, методичка и паспорт изделия",
         "Дополнительно: чехол (1 сумка), стойка-лесенка из 4 частей (макс. 123 см), крючки",
@@ -463,7 +472,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° bis 90°",
       foldedDepth: "2 kompakte Hälften (passend für Einzel-Tragetasche)",
       includes: [
-        "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$25, >100 kg)",
+        IS_CANADA
+          ? "Breite nach Wahl: Standard 26 cm ($620 / $770 CAD) oder Verstärkt 30 cm (+$85 CAD, >100 kg)"
+          : "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$40, >100 kg)",
         "Ausführung nach Wahl: Hell (Bernstein-Erle) oder Dunkel (Walnuss-Kiefer)",
         "Glisson-Schlaufe gratis, Wandhalterung, Handbuch & offizieller Produktpass",
         "Kompatibel mit Einzel-Tragetasche, 4-teiligem Leiterständer (max. 123 cm) & Haken",
@@ -500,7 +511,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° a 90°",
       foldedDepth: "3 secciones desmontables (<120 cm para envío internacional)",
       includes: [
-        "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$25, >100 kg)",
+        IS_CANADA
+          ? "Ancho a elegir: Estándar 26 cm ($635 Directo / $777 Express CAD) o Reforzado 30 cm (+$100 CAD, >100 kg)"
+          : "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$30, >100 kg)",
         "Acabado a elegir: Claro (Aliso Ámbar) u Oscuro (Pino Nogal)",
         "Lazo de Glisson gratis, herrajes de pared, manual ilustrado y pasaporte oficial",
         "Compatible con Soporte-Escalera 4 piezas (máx. 123 cm), Ganchos y Set de 2 Fundas",
@@ -535,7 +548,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° à 90°",
       foldedDepth: "3 sections démontables (<120 cm pour le fret international)",
       includes: [
-        "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+35 $ CAD, >100 kg)",
+        IS_CANADA
+          ? "Largeur au choix : Standard 26 cm (635 $ / 777 $ CAD) ou Renforcée 30 cm (+100 $ CAD, >100 kg)"
+          : "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+30 $, >100 kg)",
         "Finition au choix : Claire (Aulne Ambre) ou Foncée (Pin Noyer)",
         "Boucle de Glisson offerte, kit mural, manuel illustré et passeport officiel",
         "Compatible Support-Échelle 4 pièces (max 123 cm), Crochets et Lot 2 Housses",
@@ -570,7 +585,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "Від 8° до 90°",
       foldedDepth: "3 розбірні секції (до 120 см для міжнародної доставки)",
       includes: [
-        "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилений 30 см (+$25, для ваги >100 кг)",
+        IS_CANADA
+          ? "Ширина на вибір: Стандарт 26 см ($635 / $777 CAD) або Посилений 30 см (+$100 CAD, для ваги >100 кг)"
+          : "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилений 30 см (+$30, для ваги >100 кг)",
         "Колір на вибір: Світлий (Бурштинова Вільха) або Темний (Темний Горіх)",
         "Петля Гліссона у комплекті, кріплення у стіну, методичка та паспорт виробу",
         "Опціонально: стійка-драбинка з 4 частин (макс. 123 см), гачки, комплект чохлів (2 сумки)",
@@ -605,7 +622,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "От 8° до 90°",
       foldedDepth: "3 разборные секции (до 120 см для международной пересылки)",
       includes: [
-        "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленный 30 см (+$25, для веса >100 кг)",
+        IS_CANADA
+          ? "Ширина на выбор: Стандарт 26 см ($635 / $777 CAD) или Усиленный 30 см (+$100 CAD, для веса >100 кг)"
+          : "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленный 30 см (+$30, для веса >100 кг)",
         "Цвет на выбор: Светлый (Янтарная Ольха) или Тёмный (Тёмный Орех)",
         "Петля Глиссона в комплекте, крепление в стену, методичка и паспорт изделия",
         "Дополнительно: стойка-лесенка из 4 частей (макс. 123 см), крючки, комплект чехлов (2 сумки)",
@@ -640,7 +659,9 @@ const PRODUCT_PATCHES: Record<
       inclineRange: "8° bis 90°",
       foldedDepth: "3 zerlegbare Segmente (<120 cm Paketlänge für internationalen Versand)",
       includes: [
-        "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$25, >100 kg)",
+        IS_CANADA
+          ? "Breite nach Wahl: Standard 26 cm ($635 / $777 CAD) oder Verstärkt 30 cm (+$100 CAD, >100 kg)"
+          : "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$30, >100 kg)",
         "Ausführung nach Wahl: Hell (Bernstein-Erle) oder Dunkel (Walnuss-Kiefer)",
         "Glisson-Schlaufe gratis, Wandhalterung, Handbuch & offizieller Produktpass",
         "Kompatibel mit 4-teiligem Leiterständer (max. 123 cm), Haken & 2-Taschen-Set",

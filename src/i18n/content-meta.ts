@@ -1,4 +1,5 @@
 import { Locale } from "@/i18n/types";
+import { IS_CANADA } from "@/lib/region-config";
 
 export interface LocalizedMeta {
   title: string;
@@ -106,32 +107,32 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
     en: {
       title: "Home Decompression Board vs. Clinic Traction Cost & ROI",
       description:
-        "Compare $3,500+/year in recurring clinic decompression visits against a one-time $475 Evminov board with 1-year frame warranty and 10-minute home sessions.",
+        `Compare $3,500+/year in recurring clinic decompression visits against a one-time ${IS_CANADA ? "$620+ CAD" : "$455+"} Evminov board with 1-year frame warranty and 10-minute home sessions.`,
     },
     es: {
       title: "Tabla Evminov en Casa vs. Costo de Clínicas de Tracción",
       description:
-        "Compara $3,500+ al año en citas clínicas de descompresión frente a una inversión única de $475 en la tabla Evminov con garantía estructural de 1 año.",
+        `Compara $3,500+ al año en citas clínicas de descompresión frente a una inversión única desde ${IS_CANADA ? "$620 CAD" : "$455"} en la tabla Evminov con garantía estructural de 1 año.`,
     },
     fr: {
       title: "Planche Evminov à Domicile vs. Coût des Cliniques",
       description:
-        "Comparez 3 500 $/an de séances en clinique à un investissement unique de 475 $ pour la planche Evminov garantie 1 an pour toute la famille.",
+        `Comparez 3 500 $/an de séances en clinique à un investissement unique dès ${IS_CANADA ? "620 $ CAD" : "455 $"} pour la planche Evminov garantie 1 an pour toute la famille.`,
     },
     uk: {
       title: "Дошка Євмінова Вдома проти Ціни Клінічних Сеансів",
       description:
-        "Порівняйте $3,500+/рік витрат на клінічну тракцію з разовою інвестицією $475 у Профілактор Євмінова з 1-річною гарантією для всієї родини.",
+        `Порівняйте $3,500+/рік витрат на клінічну тракцію з разовою інвестицією від ${IS_CANADA ? "$620 CAD" : "$455"} у Профілактор Євмінова з 1-річною гарантією для всієї родини.`,
     },
     ru: {
       title: "Доска Евминова Дома против Цены Клинической Тракции",
       description:
-        "Сравните $3,500+ в год на визиты в клиники с разовой покупкой доски Евминова за $475, 1-летней гарантией и 10 минутами занятий дома.",
+        `Сравните $3,500+ в год на визиты в клиники с разовой покупкой доски Евминова от ${IS_CANADA ? "$620 CAD" : "$455"}, 1-летней гарантией и 10 минутами занятий дома.`,
     },
     de: {
       title: "Heim-Dekompressionsboard vs. Klinik-Traktion: Kosten & Nutzen",
       description:
-        "Vergleichen Sie $3,500+/Jahr für Klinik-Traktionssitzungen mit einer einmaligen Investition von $475 in das Evminov Board samt 1-Jahres-Garantie und 10-Minuten-Heimroutine.",
+        `Vergleichen Sie $3,500+/Jahr für Klinik-Traktionssitzungen mit einer einmaligen Investition ab ${IS_CANADA ? "$620 CAD" : "$455"} in das Evminov Board samt 1-Jahres-Garantie und 10-Minuten-Heimroutine.`,
     },
   },
   "evminov-vs-back-surgery": {
@@ -1392,32 +1393,32 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
     en: {
       title: "Spinal Decompression Cost (DRX9000 vs. Home Evminov Board) 2026",
       description:
-        "Compare $2,400–$5,000+ clinic DRX9000 packages across the USA & Canada against owning a patented Evminov Board ($475–$520 USD / $435–$500 CAD) with HSA/FSA.",
+        `Compare $2,400–$5,000+ clinic DRX9000 packages across North America against owning a patented Evminov Board (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) with ${IS_CANADA ? "Extended Health / LMN" : "HSA/FSA"}.`,
     },
     es: {
       title: "Costo Descompresión Espinal: Clínica DRX9000 vs. Casa (2026)",
       description:
-        "Compara $2,400–$5,000+ en clínicas DRX9000 frente a la tabla Evminov propia ($475–$520 USD / $435–$500 CAD) para toda la familia y uso con HSA/FSA.",
+        `Compara $2,400–$5,000+ en clínicas DRX9000 frente a la tabla Evminov propia (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) para toda la familia y uso con ${IS_CANADA ? "Seguro Extendido" : "HSA/FSA"}.`,
     },
     fr: {
       title: "Prix Décompression Neurovertébrale Québec (SpineMED/DRX9000 vs. Maison)",
       description:
-        "Comparez 2 400 $–5 000 $+ (100 $–160 $/séance SpineMED/DRX9000 au Québec) à l'achat unique d'une planche Evminov pliable (435 $–500 $ CAD).",
+        `Comparez 2 400 $–5 000 $+ (100 $–160 $/séance SpineMED/DRX9000) à l'achat unique d'une planche Evminov pliable (${IS_CANADA ? "620 $–735 $ CAD" : "455 $–510 $ USD"}).`,
     },
     uk: {
       title: "Ціна декомпресії спини: клініки DRX9000 проти Дошки Євмінова (2026)",
       description:
-        "Порівняйте $2,400–$5,000+ за курс клінічної терапії DRX9000 у США й Канаді з разовою купівлею Профілактора Євмінова ($475–$520 USD / $435–$500 CAD).",
+        `Порівняйте $2,400–$5,000+ за курс клінічної терапії DRX9000 у США й Канаді з разовою купівлею Профілактора Євмінова (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
     },
     ru: {
       title: "Цена декомпрессии спины: клиники DRX9000 vs. Доска Евминова (2026)",
       description:
-        "Сравните $2,400–$5,000+ за курс в клиниках США и Канады с разовой покупкой оригинальной Доски Евминова ($475–$520 USD / $435–$500 CAD).",
+        `Сравните $2,400–$5,000+ за курс в клиниках США и Канады с разовой покупкой оригинальной Доски Евминова (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
     },
     de: {
       title: "Kosten Wirbelsäulendekompression: DRX9000 vs. Heim-Board (2026)",
       description:
-        "Vergleichen Sie $2,400–$5,000+ für DRX9000-Klinikpakete mit dem einmaligen Kauf eines Evminov Boards ($475–$520 USD / $435–$500 CAD).",
+        `Vergleichen Sie $2,400–$5,000+ für DRX9000-Klinikpakete mit dem einmaligen Kauf eines Evminov Boards (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}).`,
     },
   },
   "si-joint-pain-vs-sciatica-self-check-and-unloading": {
