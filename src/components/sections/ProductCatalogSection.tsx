@@ -437,6 +437,7 @@ export function ProductCatalogSection({
             return (
               <article
                 key={item.id}
+                id={item.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-teal-500/60 hover:shadow-md"
               >
                 <div className="relative aspect-[4/3] w-full bg-[#F4F7F9]">

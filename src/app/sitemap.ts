@@ -3,7 +3,7 @@ import { LOCALES } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
-import { PRODUCTS } from "@/data/products";
+import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { COMPARISONS } from "@/data/comparisons";
 import { CONDITIONS } from "@/data/conditions";
 import { GUIDES } from "@/data/guides";
@@ -47,6 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PATENTS.map((d) => d.image),
   ].map((p) => `${origin}${p}`);
 
+  const productCatalogImages = Array.from(
+    new Set([
+      ...PRODUCTS.flatMap((p) => [p.image, ...p.galleryImages.map((g) => g.url)]),
+      ...OFFICIAL_ACCESSORIES.map((acc) => acc.image),
+    ])
+  ).map((p) => `${origin}${p}`);
+
   const multilingualRoutes: RouteSpec[] = [
     {
       path: "/",
@@ -54,7 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       images: homeImages,
     },
-    { path: "/products/", priority: 0.95, changeFrequency: "weekly" },
+    {
+      path: "/products/",
+      priority: 0.95,
+      changeFrequency: "weekly",
+      images: productCatalogImages,
+    },
     { path: "/calculator/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/compare/", priority: 0.9, changeFrequency: "monthly" },
     { path: "/conditions/", priority: 0.9, changeFrequency: "monthly" },

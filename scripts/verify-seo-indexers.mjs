@@ -140,6 +140,25 @@ function auditJsonLdTree(node, relContext) {
     }
   }
 
+  if (hasSchemaType(node, "Offer") && Number(node.price) > 0) {
+    if (!node.hasMerchantReturnPolicy) {
+      recordError(relContext, 'Paid Offer schema is missing "hasMerchantReturnPolicy"');
+    }
+    if (!node.shippingDetails) {
+      recordError(relContext, 'Paid Offer schema is missing "shippingDetails"');
+    }
+    if (
+      node.priceValidUntil !== undefined &&
+      (typeof node.validFrom !== "string" ||
+        !ISO_8601_DATE_OR_DATETIME_RE.test(node.validFrom))
+    ) {
+      recordError(
+        relContext,
+        'Paid Offer with "priceValidUntil" is missing valid ISO 8601 "validFrom"'
+      );
+    }
+  }
+
   if (hasSchemaType(node, "Product")) {
     const offersList = Array.isArray(node.offers)
       ? node.offers
@@ -148,6 +167,12 @@ function auditJsonLdTree(node, relContext) {
         : [];
     if (offersList.length === 0) {
       recordError(relContext, 'Product schema is missing non-empty "offers"');
+    }
+    if (!node.brand || typeof node.brand !== "object" || !node.brand.name) {
+      recordError(relContext, 'Product schema is missing "brand"');
+    }
+    if (!node.mpn || !node.sku) {
+      recordError(relContext, 'Product schema is missing "mpn" or "sku"');
     }
     const agg = node.aggregateRating;
     if (

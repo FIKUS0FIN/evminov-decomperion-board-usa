@@ -226,9 +226,12 @@ const en: SiteDictionary = {
     calculatorTitle: "Interactive Biomechanical Angle & Board Sizing Calculator",
     calculatorSubtitle:
       "Enter your weight, height, and goal to calculate exact traction force (F = W × sin θ − friction), safe starting incline, and ideal Evminov board size.",
-    catalogTitle: "Official Evminov Spine Decompression Lineup",
-    catalogSubtitle:
-      "Every board is handcrafted from kiln-dried Carpathian pine or Ukrainian alder and includes the Glisson neck loop, 16\" US wood-stud wall mounting kit, and digital onboarding guide.",
+    catalogTitle: IS_CANADA
+      ? "Evminov Folding Spine Boards & Accessories — Canada (CAD)"
+      : "Evminov Folding Spine Boards & Official Accessories (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Compare demountable 3-piece (230–245 cm) and 2-piece (\"Spine Toothbrush\") Evminov boards in 26 cm Standard or 30 cm Wide, plus 6 factory accessories with Canadian Extended Health / HSA receipts."
+      : "Compare demountable 3-piece (230–245 cm) and 2-piece (\"Spine Toothbrush\") Evminov boards in 26 cm Standard or 30 cm Wide, plus 6 factory accessories with free Glisson loop, 16\" stud kit & HSA/FSA documentation.",
     compareTitle: "Evminov Board vs. Inversion Tables, Back Stretchers & Clinics",
     compareSubtitle:
       "See why spine specialists and strength athletes choose supported low-angle traction (8°–35°) over hanging upside down at 90°.",
@@ -647,9 +650,12 @@ const fr: SiteDictionary = {
     calculatorTitle: "Calculateur Biomécanique d'Angle et de Taille",
     calculatorSubtitle:
       "Saisissez votre poids, taille et objectif pour obtenir la force de traction exacte, l'angle de départ et le modèle Evminov adapté.",
-    catalogTitle: "Gamme Officielle des Planches Evminov",
-    catalogSubtitle:
-      "Chaque planche est fabriquée en pin des Carpates ou aulne sélectionné avec boucle Glisson, kit de fixation murale 16\" et guide vidéo.",
+    catalogTitle: IS_CANADA
+      ? "Planches Evminov Pliantes & Accessoires Officiels — Canada (CAD)"
+      : "Planches Evminov Pliantes & Accessoires Officiels (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 6 accessoires d'origine avec boucle Glisson et reçu d'assurance santé au Canada."
+      : "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 6 accessoires officiels avec boucle Glisson, kit mural 16\" et reçu HSA/FSA.",
     compareTitle: "Planche Evminov vs. Tables d'Inversion, Étireurs et Cliniques",
     compareSubtitle:
       "Pourquoi les spécialistes et athlètes choisissent la traction inclinée soutenue (8°–35°) plutôt que l'inversion à 90°.",
@@ -1285,9 +1291,12 @@ const de: SiteDictionary = {
     calculatorTitle: "Interaktiver biomechanischer Winkel- & Board-Größenrechner",
     calculatorSubtitle:
       "Geben Sie Gewicht, Körpergröße und Ziel ein, um die exakte Zugkraft (F = W × sin θ − Reibung), den sicheren Startwinkel und die ideale Evminov-Board-Größe zu berechnen.",
-    catalogTitle: "Offizielle Evminov Wirbelsäulen-Dekompressionsboards",
-    catalogSubtitle:
-      "Jedes Board wird aus kammergetrockneter Karpaten-Kiefer oder ukrainischer Erle handgefertigt und enthält die Glisson-Halsschlaufe, das 16\"-US-Holzständer-Montageset sowie den digitalen Startleitfaden.",
+    catalogTitle: IS_CANADA
+      ? "Zerlegbare Evminov Boards & Offizielles Zubehör — Kanada (CAD)"
+      : "Zerlegbare Evminov Boards & Offizielles Zubehör (USD)",
+    catalogSubtitle: IS_CANADA
+      ? "Vergleichen Sie die zerlegbaren 3-teiligen (230–245 cm) und 2-teiligen Evminov Boards in 26 cm Standard oder 30 cm Breite plus 6 Original-Zubehörteile inklusive Glisson-Schlaufe."
+      : "Vergleichen Sie die zerlegbaren 3-teiligen (230–245 cm) und 2-teiligen Evminov Boards in 26 cm Standard oder 30 cm Breite plus 6 Original-Zubehörteile mit Glisson-Schlaufe, 16\"-Wandkit & HSA/FSA-Beleg.",
     compareTitle: "Evminov Board vs. Inversionsbänke, Rückendehner & Kliniken",
     compareSubtitle:
       "Warum Rückenspezialisten und Kraftsportler unterstützte Niedrigwinkel-Traktion (8°–35°) dem Kopfüberhängen bei 90° vorziehen.",

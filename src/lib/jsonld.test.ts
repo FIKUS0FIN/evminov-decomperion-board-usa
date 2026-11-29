@@ -2,12 +2,14 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
+  ClinicsB2bJsonLd,
   OrganizationAndWebsiteSchema,
   ProductJsonLd,
+  ProductsCatalogJsonLd,
   VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
-import { PRODUCTS } from "@/data/products";
-import { LOCALES } from "@/i18n/types";
+import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
+import { LOCALES, NON_DEFAULT_LOCALES } from "@/i18n/types";
 
 const ISO_8601_DATETIME_TZ_RE =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
@@ -107,17 +109,71 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
     }
   });
 
-  it("does not emit bare Product nodes in OrganizationAndWebsiteSchema without offers, review, or aggregateRating", () => {
-    const schema = extractJsonLd(
-      createElement(OrganizationAndWebsiteSchema, { lang: "en" })
-    );
-    const productNodes = collectNodesByType(schema, "Product");
-    for (const prod of productNodes) {
-      const hasAnyRequired =
-        Boolean(prod.offers) ||
-        Boolean(prod.review) ||
-        Boolean(prod.aggregateRating);
-      expect(hasAnyRequired).toBe(true);
+  it("does not emit bare paid Offer nodes in OrganizationAndWebsiteSchema or ClinicsB2bJsonLd without shipping and return policies", () => {
+    const schemas = [
+      extractJsonLd(createElement(OrganizationAndWebsiteSchema, { lang: "en" })),
+      extractJsonLd(
+        createElement(ClinicsB2bJsonLd, {
+          lang: "en",
+          title: "Clinics",
+          description: "Clinics B2B",
+        })
+      ),
+    ];
+
+    for (const schema of schemas) {
+      const productNodes = collectNodesByType(schema, "Product");
+      for (const prod of productNodes) {
+        const hasAnyRequired =
+          Boolean(prod.offers) ||
+          Boolean(prod.review) ||
+          Boolean(prod.aggregateRating);
+        expect(hasAnyRequired).toBe(true);
+      }
+      const offerNodes = collectNodesByType(schema, "Offer").filter(
+        (offer) => Number(offer.price) > 0
+      );
+      expect(offerNodes).toHaveLength(0);
+    }
+  });
+
+  it("localizes ProductJsonLd description and inLanguage for all non-English locales", () => {
+    for (const product of PRODUCTS) {
+      for (const lang of NON_DEFAULT_LOCALES) {
+        const schema = extractJsonLd(
+          createElement(ProductJsonLd, { product, lang })
+        );
+        expect(schema.description).not.toBe(product.subtitle);
+        expect(typeof schema.inLanguage).toBe("string");
+        expect(schema.inLanguage).not.toMatch(/^en-/);
+      }
+    }
+  });
+
+  it("emits valid ProductsCatalogJsonLd with full GSC Product & Merchant schemas for all 6 accessories across 6 locales", () => {
+    for (const lang of LOCALES) {
+      const schema = extractJsonLd(createElement(ProductsCatalogJsonLd, { lang }));
+      const products = collectNodesByType(schema, "Product");
+      expect(products).toHaveLength(OFFICIAL_ACCESSORIES.length);
+
+      for (const accProd of products) {
+        expect(accProd.brand).toBeDefined();
+        expect(accProd.mpn).toBeTruthy();
+        expect(accProd.sku).toBeTruthy();
+        expect(accProd.aggregateRating).toBeDefined();
+        expect(Array.isArray(accProd.review)).toBe(true);
+        expect((accProd.review as unknown[]).length).toBeGreaterThan(0);
+
+        const offer = accProd.offers as Record<string, unknown>;
+        expect(offer["@type"]).toBe("Offer");
+        expect(typeof offer.validFrom).toBe("string");
+        expect(offer.validFrom as string).toMatch(ISO_8601_DATETIME_TZ_RE);
+        expect(offer.shippingDetails).toBeDefined();
+        const returnPolicy = offer.hasMerchantReturnPolicy as Record<string, unknown>;
+        expect(returnPolicy.returnFees).toBe(
+          "https://schema.org/ReturnFeesCustomerResponsibility"
+        );
+      }
     }
   });
 });

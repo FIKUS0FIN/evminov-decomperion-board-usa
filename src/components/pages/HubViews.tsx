@@ -36,13 +36,18 @@ import {
 } from "@/components/sections/GuidesExplorerClient";
 import { OrderWizard } from "@/components/sections/OrderWizard";
 import { WelcomeReviewHub } from "@/components/sections/WelcomeReviewHub";
-import { CalculatorWebAppJsonLd } from "@/components/seo/JsonLd";
+import { CalculatorWebAppJsonLd, ProductsCatalogJsonLd } from "@/components/seo/JsonLd";
 import { CentersHeritagePage } from "@/components/pages/CentersHeritagePage";
 import { AuthenticWorkshopGallery } from "@/components/sections/AuthenticWorkshopGallery";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 
 export function ProductsHubView({ lang }: { lang: Locale }) {
-  return <ProductCatalogSection lang={lang} headingLevel="h1" />;
+  return (
+    <>
+      <ProductsCatalogJsonLd lang={lang} />
+      <ProductCatalogSection lang={lang} headingLevel="h1" />
+    </>
+  );
 }
 
 export function CompareHubView({ lang }: { lang: Locale }) {

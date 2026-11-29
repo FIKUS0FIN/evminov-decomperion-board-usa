@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
 import { getAllProductSlugs, getProductBySlug } from "@/data/products";
+import { getLocalizedProduct } from "@/i18n/locales/catalog";
+import { IS_CANADA } from "@/lib/region-config";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { ProductDetailView } from "@/components/pages/ProductDetailView";
 
@@ -21,11 +23,12 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return {};
+  const lp = getLocalizedProduct(product, lang);
   return buildPageMetadata({
     path: `/products/${product.slug}/`,
     lang,
-    title: `${product.localizedNames[lang] || product.name} — $${product.directPriceUsd}`,
-    description: product.subtitle,
+    title: `${lp.name} — $${product.directPriceUsd}${IS_CANADA ? " CAD" : ""}`,
+    description: lp.subtitle,
     image: product.image,
     productPriceUsd: product.directPriceUsd,
   });

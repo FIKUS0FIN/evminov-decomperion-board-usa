@@ -7,11 +7,18 @@ import {
   PRODUCTS,
 } from "@/data/products";
 import { GuideItem, getGuideWordCount } from "@/data/guides";
-import { PRODUCT_RATING_SUMMARY, getReviewsForProduct } from "@/data/reviews";
+import {
+  GLOBAL_BRAND_RATING,
+  PRODUCT_RATING_SUMMARY,
+  VERIFIED_REVIEWS,
+  getReviewsForProduct,
+} from "@/data/reviews";
 import { CENTERS } from "@/data/heritage";
 import { ComparisonPageData } from "@/data/comparisons";
 import { ConditionPageData } from "@/data/conditions";
 import { Locale, LOCALE_META } from "@/i18n/types";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import {
   getLocalizedComparisonMeta,
   getLocalizedConditionMeta,
@@ -123,28 +130,6 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
               "16-Inch US Wood Stud Wall Mounting",
               "HSA and FSA Pre-Tax Wellness Receipts",
             ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Evminov Spine Decompression Boards & Accessories",
-          itemListElement: [
-            ...PRODUCTS.map((p) => ({
-              "@type": "Offer",
-              name: p.localizedNames[lang] || p.name,
-              url: getCanonicalUrl(`/products/${p.slug}/`, lang),
-              price: String(p.directPriceUsd),
-              priceCurrency: SITE_CONFIG.currency,
-              availability: "https://schema.org/InStock",
-            })),
-            ...OFFICIAL_ACCESSORIES.map((acc) => ({
-              "@type": "Offer",
-              name: acc.name[lang] || acc.name.en,
-              url: getCanonicalUrl("/products/", lang),
-              price: String(acc.priceUsd),
-              priceCurrency: SITE_CONFIG.currency,
-              availability: "https://schema.org/InStock",
-            })),
-          ],
-        },
         potentialAction: [
           {
             "@type": "OrderAction",
@@ -230,17 +215,8 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
   return <JsonLdScript data={graph} />;
 }
 
-export function ProductJsonLd({
-  product,
-  lang,
-}: {
-  product: ProductItem;
-  lang: Locale;
-}) {
-  const origin = SITE_CONFIG.canonicalOrigin;
-  const canonical = getCanonicalUrl(`/products/${product.slug}/`, lang);
-
-  const returnPolicy = {
+function buildMerchantReturnPolicy() {
+  return {
     "@type": "MerchantReturnPolicy",
     applicableCountry: IS_CANADA ? "CA" : "US",
     returnPolicyCategory:
@@ -250,67 +226,59 @@ export function ProductJsonLd({
     returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
     refundType: "https://schema.org/FullRefund",
   };
+}
+
+function buildOfferShippingDetails(mode: "direct" | "express") {
+  const isExpress = mode === "express";
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0",
+      currency: SITE_CONFIG.currency,
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: IS_CANADA ? "CA" : "US",
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: isExpress ? 2 : 3,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: isExpress ? 2 : 10,
+        maxValue: isExpress ? 5 : 16,
+        unitCode: "DAY",
+      },
+    },
+  };
+}
+
+export function ProductJsonLd({
+  product,
+  lang,
+}: {
+  product: ProductItem;
+  lang: Locale;
+}) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const canonical = getCanonicalUrl(`/products/${product.slug}/`, lang);
+  const lp = getLocalizedProduct(product, lang);
+
+  const returnPolicy = buildMerchantReturnPolicy();
 
   const stdDirect = getProductPrice(product, "standard", "direct");
   const stdExpress = getProductPrice(product, "standard", "express");
   const wideDirect = getProductPrice(product, "wide", "direct");
   const wideExpress = getProductPrice(product, "wide", "express");
 
-  const directShipping = {
-    "@type": "OfferShippingDetails",
-    shippingRate: {
-      "@type": "MonetaryAmount",
-      value: "0",
-      currency: SITE_CONFIG.currency,
-    },
-    shippingDestination: {
-      "@type": "DefinedRegion",
-      addressCountry: IS_CANADA ? "CA" : "US",
-    },
-    deliveryTime: {
-      "@type": "ShippingDeliveryTime",
-      handlingTime: {
-        "@type": "QuantitativeValue",
-        minValue: 1,
-        maxValue: 3,
-        unitCode: "DAY",
-      },
-      transitTime: {
-        "@type": "QuantitativeValue",
-        minValue: 10,
-        maxValue: 16,
-        unitCode: "DAY",
-      },
-    },
-  };
-
-  const expressShipping = {
-    "@type": "OfferShippingDetails",
-    shippingRate: {
-      "@type": "MonetaryAmount",
-      value: "0",
-      currency: SITE_CONFIG.currency,
-    },
-    shippingDestination: {
-      "@type": "DefinedRegion",
-      addressCountry: IS_CANADA ? "CA" : "US",
-    },
-    deliveryTime: {
-      "@type": "ShippingDeliveryTime",
-      handlingTime: {
-        "@type": "QuantitativeValue",
-        minValue: 1,
-        maxValue: 2,
-        unitCode: "DAY",
-      },
-      transitTime: {
-        "@type": "QuantitativeValue",
-        minValue: 2,
-        maxValue: 5,
-        unitCode: "DAY",
-      },
-    },
-  };
+  const directShipping = buildOfferShippingDetails("direct");
+  const expressShipping = buildOfferShippingDetails("express");
 
   const ratingStats =
     product.slug in PRODUCT_RATING_SUMMARY
@@ -349,8 +317,9 @@ export function ProductJsonLd({
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${canonical}#product`,
-    name: product.localizedNames[lang] || product.name,
-    description: product.subtitle,
+    name: lp.name,
+    description: lp.subtitle,
+    inLanguage: getRegionalHreflang(lang),
     sku: product.sku,
     mpn: product.sku,
     category: "Sporting Goods > Exercise & Fitness > Spine Conditioning",
@@ -358,9 +327,10 @@ export function ProductJsonLd({
       "@type": "Brand",
       name: SITE_CONFIG.brandName,
     },
+    manufacturer: { "@id": `${origin}/#organization` },
     image: product.galleryImages.map((img) => `${origin}${img.url}`),
     url: canonical,
-    material: product.material,
+    material: lp.material,
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: ratingStats.ratingValue,
@@ -770,13 +740,6 @@ export function ClinicsB2bJsonLd({
   const clinicsUrl = getCanonicalUrl("/clinics/", lang);
   const flagshipWide = PRODUCTS[0].wideDirectPriceUsd;
 
-  const tiers = [
-    { name: "1 Station — Pilot Evaluation (Reinforced Wide 30 cm)", discount: 1 },
-    { name: "2–3 Stations — Studio Partner Tier (-5% Volume Discount)", discount: 0.95 },
-    { name: "4–6 Stations — Multi-Bay Clinic Tier (-10% Volume Discount)", discount: 0.9 },
-    { name: "7+ Stations — Regional Center Tier (-15% Volume Discount)", discount: 0.85 },
-  ];
-
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -798,24 +761,133 @@ export function ClinicsB2bJsonLd({
         "@type": "Service",
         "@id": `${clinicsUrl}#b2b-service`,
         name: "Evminov Multi-Station Clinic, Chiropractic & Pilates Studio Equipment Program",
+        description: `B2B volume fulfillment for Reinforced Wide 30 cm Evminov Spine Decompression Boards starting at ${SITE_CONFIG.currency === "CAD" ? `$${flagshipWide} CAD` : `$${flagshipWide} USD`} per unit across 4 station volume tiers (1, 2–3, 4–6, and 7+ stations).`,
+        serviceType: "Commercial Clinic & Pilates Studio Equipment Supply",
         provider: { "@id": `${origin}/#organization` },
         areaServed: [
           { "@type": "Country", name: "United States" },
           { "@type": "Country", name: "Canada" },
         ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Reinforced Wide 30 cm B2B Volume Partner Tiers",
-          itemListElement: tiers.map((tier) => ({
-            "@type": "Offer",
-            name: tier.name,
-            price: String(Math.round(flagshipWide * tier.discount)),
-            priceCurrency: SITE_CONFIG.currency,
-            availability: "https://schema.org/InStock",
-            url: clinicsUrl,
-            seller: { "@id": `${origin}/#organization` },
-          })),
-        },
+      },
+    ],
+  };
+
+  return <JsonLdScript data={schema} />;
+}
+
+export function ProductsCatalogJsonLd({ lang }: { lang: Locale }) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const canonical = getCanonicalUrl("/products/", lang);
+  const s = getDictionary(lang).sections;
+  const returnPolicy = buildMerchantReturnPolicy();
+  const directShipping = buildOfferShippingDetails("direct");
+
+  const sharedReviews = VERIFIED_REVIEWS.slice(0, 4).map((rev) => {
+    const c = rev.copy[lang];
+    return {
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: c.authorName,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Google Maps",
+      },
+      url: rev.sourceUrl,
+      datePublished: rev.datePublished,
+      name: c.headline,
+      reviewBody: c.body,
+      inLanguage: getRegionalHreflang(lang),
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(rev.rating),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    };
+  });
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${canonical}#collection`,
+        url: canonical,
+        name: s.catalogTitle,
+        description: s.catalogSubtitle,
+        inLanguage: getRegionalHreflang(lang),
+        isPartOf: { "@id": `${origin}/#website` },
+        about: { "@id": `${origin}/#organization` },
+        mainEntity: { "@id": `${canonical}#catalog-items` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${canonical}#catalog-items`,
+        name: s.catalogTitle,
+        numberOfItems: PRODUCTS.length + OFFICIAL_ACCESSORIES.length,
+        itemListElement: [
+          ...PRODUCTS.map((p, idx) => {
+            const lp = getLocalizedProduct(p, lang);
+            return {
+              "@type": "ListItem",
+              position: idx + 1,
+              name: lp.name,
+              url: getCanonicalUrl(`/products/${p.slug}/`, lang),
+              image: `${origin}${p.image}`,
+            };
+          }),
+          ...OFFICIAL_ACCESSORIES.map((acc, idx) => {
+            const itemUrl = `${canonical}#${acc.id}`;
+            const accName = acc.name[lang] || acc.name.en;
+            const accDesc = acc.desc[lang] || acc.desc.en;
+            const accSpec = acc.spec[lang] || acc.spec.en;
+            return {
+              "@type": "ListItem",
+              position: PRODUCTS.length + idx + 1,
+              item: {
+                "@type": "Product",
+                "@id": `${canonical}#product-${acc.id}`,
+                name: `Evminov ${accName}`,
+                description: `${accDesc} (${accSpec})`,
+                inLanguage: getRegionalHreflang(lang),
+                sku: acc.sku,
+                mpn: acc.sku,
+                category: "Sporting Goods > Exercise & Fitness > Exercise Bench Accessories",
+                brand: {
+                  "@type": "Brand",
+                  name: SITE_CONFIG.brandName,
+                },
+                manufacturer: { "@id": `${origin}/#organization` },
+                image: [`${origin}${acc.image}`],
+                url: itemUrl,
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: GLOBAL_BRAND_RATING.ratingValue,
+                  reviewCount: String(GLOBAL_BRAND_RATING.reviewCount),
+                  bestRating: "5",
+                  worstRating: "1",
+                },
+                review: sharedReviews,
+                offers: {
+                  "@type": "Offer",
+                  name: accName,
+                  price: String(acc.priceUsd),
+                  priceCurrency: SITE_CONFIG.currency,
+                  availability: "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  validFrom: "2026-01-01T00:00:00Z",
+                  priceValidUntil: "2027-12-31",
+                  url: itemUrl,
+                  seller: { "@id": `${origin}/#organization` },
+                  hasMerchantReturnPolicy: returnPolicy,
+                  shippingDetails: directShipping,
+                },
+              },
+            };
+          }),
+        ],
       },
     ],
   };
