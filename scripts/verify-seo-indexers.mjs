@@ -216,6 +216,24 @@ function auditJsonLdTree(node, relContext) {
     }
   }
 
+  if (hasSchemaType(node, "ProductGroup")) {
+    const pgAgg = node.aggregateRating;
+    if (
+      !pgAgg ||
+      typeof pgAgg !== "object" ||
+      !pgAgg.ratingValue ||
+      (!pgAgg.reviewCount && !pgAgg.ratingCount)
+    ) {
+      recordError(relContext, 'ProductGroup schema is missing valid "aggregateRating"');
+    }
+    if (!Array.isArray(node.review) || node.review.length === 0) {
+      recordError(relContext, 'ProductGroup schema is missing non-empty "review" array');
+    }
+    if (!Array.isArray(node.hasVariant) || node.hasVariant.length === 0) {
+      recordError(relContext, 'ProductGroup schema is missing non-empty "hasVariant" array');
+    }
+  }
+
   if (hasSchemaType(node, "Product")) {
     const offersList = Array.isArray(node.offers)
       ? node.offers
@@ -786,6 +804,21 @@ async function runLiveAudit(baseUrl) {
   });
   if (acpRes.status !== 201) {
     recordError("LiveACP", `POST /api/acp/checkout_sessions returned ${acpRes.status}`);
+  }
+
+  // Test single-hop 301 redirects for retired English & localized product URLs
+  for (const [legacyPath, expectedTarget] of [
+    ["/products/wide-heavy-duty-board/", `${baseUrl}/products/2-piece-folding-board/`],
+    ["/fr/products/wide-heavy-duty-board/", `${baseUrl}/fr/products/2-piece-folding-board/`],
+  ]) {
+    const redirRes = await fetch(`${baseUrl}${legacyPath}`, { redirect: "manual" });
+    const loc = redirRes.headers.get("location");
+    if (redirRes.status !== 301 || loc !== expectedTarget) {
+      recordError(
+        `LiveRedirect:${legacyPath}`,
+        `Expected HTTP 301 -> ${expectedTarget}, got ${redirRes.status} -> ${loc}`
+      );
+    }
   }
 }
 

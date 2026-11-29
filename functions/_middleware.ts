@@ -109,6 +109,13 @@ const EXACT_REDIRECTS: Record<string, string> = {
     "/guides/remote-worker-spine-hygiene-posture-reset/",
 };
 
+function applyLocalePrefix(localePrefix: string, target: string): string {
+  if (!localePrefix) return target;
+  if (target === "/") return `${localePrefix}/`;
+  if (target.startsWith("/#")) return `${localePrefix}/${target.slice(1)}`;
+  return `${localePrefix}${target}`;
+}
+
 export function canonicalizePathname(rawPathname: string): string {
   let path = rawPathname;
 
@@ -147,30 +154,44 @@ export function canonicalizePathname(rawPathname: string): string {
     path = path.slice(3);
   }
 
-  const withoutSlash =
-    path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  let localePrefix = "";
+  let restPath = path;
+  const localeMatch = path.match(/^\/(es|fr|de|uk|ru)(?:(\/.*))?$/);
+  if (localeMatch) {
+    localePrefix = `/${localeMatch[1]}`;
+    restPath = localeMatch[2] || "/";
+  }
 
-  if (EXACT_REDIRECTS[withoutSlash]) {
-    return EXACT_REDIRECTS[withoutSlash];
+  const restWithoutSlash =
+    restPath.length > 1 && restPath.endsWith("/")
+      ? restPath.slice(0, -1)
+      : restPath;
+
+  if (EXACT_REDIRECTS[restWithoutSlash]) {
+    return applyLocalePrefix(localePrefix, EXACT_REDIRECTS[restWithoutSlash]);
   }
 
   // Legacy /blog/* -> /guides/* and Tilda /tproduct/* or /catalog/* -> /products/ (single hop)
-  if (withoutSlash.startsWith("/blog/")) {
-    const slug = withoutSlash.slice("/blog/".length);
+  if (restWithoutSlash.startsWith("/blog/")) {
+    const slug = restWithoutSlash.slice("/blog/".length);
     const mapped =
       slug === "remote-worker-spine-hygiene-posture-stick"
         ? "remote-worker-spine-hygiene-posture-reset"
         : slug;
-    return `/guides/${mapped}/`;
+    return `${localePrefix}/guides/${mapped}/`;
   }
-  if (withoutSlash.startsWith("/tproduct/") || withoutSlash.startsWith("/catalog/")) {
-    return "/products/";
+  if (
+    restWithoutSlash.startsWith("/tproduct/") ||
+    restWithoutSlash.startsWith("/catalog/")
+  ) {
+    return `${localePrefix}/products/`;
   }
 
-  if (!path.endsWith("/")) {
-    path = `${path}/`;
+  if (restPath === "/") {
+    return localePrefix ? `${localePrefix}/` : "/";
   }
-  return path;
+  const normalizedRest = restPath.endsWith("/") ? restPath : `${restPath}/`;
+  return `${localePrefix}${normalizedRest}`;
 }
 
 export function prefersMarkdown(acceptHeader: string): boolean {

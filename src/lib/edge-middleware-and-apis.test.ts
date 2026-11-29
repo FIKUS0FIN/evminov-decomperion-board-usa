@@ -17,11 +17,59 @@ import {
 import { escapeHtml } from "../../functions/api/submit-order";
 
 describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
-  it("canonicalizes legacy /en/, /blog/, /backbrush and missing slashes in 1 hop", () => {
+  it("canonicalizes legacy /en/, localized retired slugs, /blog/, /backbrush and missing slashes in 1 hop", () => {
     expect(canonicalizePathname("/en/")).toBe("/");
     expect(canonicalizePathname("/en/products/standard-pine-board")).toBe(
       "/products/2-piece-folding-board/"
     );
+    expect(canonicalizePathname("/en/fr/products/wide-heavy-duty-board/")).toBe(
+      "/fr/products/2-piece-folding-board/"
+    );
+
+    const retiredSlugs = [
+      "standard-pine-board",
+      "wide-heavy-duty-board",
+      "select-alder-board",
+      "free-standing-stand",
+    ];
+    for (const slug of retiredSlugs) {
+      expect(canonicalizePathname(`/products/${slug}`)).toBe(
+        "/products/2-piece-folding-board/"
+      );
+      expect(canonicalizePathname(`/products/${slug}/`)).toBe(
+        "/products/2-piece-folding-board/"
+      );
+      for (const locale of ["es", "fr", "de", "uk", "ru"]) {
+        expect(canonicalizePathname(`/${locale}/products/${slug}`)).toBe(
+          `/${locale}/products/2-piece-folding-board/`
+        );
+        expect(canonicalizePathname(`/${locale}/products/${slug}/`)).toBe(
+          `/${locale}/products/2-piece-folding-board/`
+        );
+      }
+    }
+
+    // Active localized routes must canonicalize cleanly with no redirect loop
+    expect(canonicalizePathname("/fr")).toBe("/fr/");
+    expect(canonicalizePathname("/fr/")).toBe("/fr/");
+    expect(canonicalizePathname("/fr/products/2-piece-folding-board/")).toBe(
+      "/fr/products/2-piece-folding-board/"
+    );
+    expect(canonicalizePathname("/de/products/3-piece-travel-board/")).toBe(
+      "/de/products/3-piece-travel-board/"
+    );
+
+    // Localized legacy aliases preserve locale prefix in 1 hop
+    expect(canonicalizePathname("/fr/backbrush/")).toBe(
+      "/fr/products/2-piece-folding-board/"
+    );
+    expect(canonicalizePathname("/es/shop")).toBe("/es/products/");
+    expect(canonicalizePathname("/de/wholesale/")).toBe("/de/clinics/");
+    expect(
+      canonicalizePathname("/uk/blog/inversion-table-dangers-and-safe-alternatives")
+    ).toBe("/uk/guides/inversion-table-dangers-and-safe-alternatives/");
+    expect(canonicalizePathname("/ru/faq/")).toBe("/ru/#faq");
+
     expect(canonicalizePathname("/blog/inversion-table-dangers-and-safe-alternatives")).toBe(
       "/guides/inversion-table-dangers-and-safe-alternatives/"
     );
