@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, X, ZoomIn } from "lucide-react";
 import { Locale } from "@/i18n/types";
@@ -27,6 +28,15 @@ export function PatentsLightboxSection({
   };
 
   const localizedActive = activeDoc ? localizeDoc(activeDoc) : null;
+
+  useEffect(() => {
+    if (!activeDoc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveDoc(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeDoc]);
 
   return (
     <section id="patents" className="mx-auto max-w-7xl px-4 py-16">
@@ -135,73 +145,76 @@ export function PatentsLightboxSection({
         })}
       </div>
 
-      {/* Lightbox Modal */}
-      {localizedActive && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${localizedActive.title} ${localizedActive.docNumber}`}
-          onClick={() => setActiveDoc(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
-        >
+      {/* Lightbox Modal (portaled to document.body to clear sticky header/dock) */}
+      {localizedActive &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${localizedActive.title} ${localizedActive.docNumber}`}
+            onClick={() => setActiveDoc(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
-              <div>
-                <span className="text-xs font-extrabold uppercase text-teal-700">
-                  {localizedActive.badge} • {localizedActive.office}
-                </span>
-                <h3 className="mt-0.5 font-display text-xl font-black text-slate-950">
-                  {localizedActive.docNumber} — {localizedActive.title}
-                </h3>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                  <span className="text-xs font-extrabold uppercase text-teal-700">
+                    {localizedActive.badge} • {localizedActive.office}
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xl font-black text-slate-950">
+                    {localizedActive.docNumber} — {localizedActive.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(null)}
+                  aria-label={c.closeAria}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveDoc(null)}
-                aria-label={c.closeAria}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-              <OptimizedImage
-                src={localizedActive.image}
-                alt={`${localizedActive.title} ${localizedActive.docNumber}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 720px"
-                className="object-contain p-2"
-              />
-            </div>
+              <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                <OptimizedImage
+                  src={localizedActive.image}
+                  alt={`${localizedActive.title} ${localizedActive.docNumber}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  className="object-contain p-2"
+                />
+              </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-700">
-              {localizedActive.caption}
-            </p>
+              <p className="mt-4 text-sm leading-relaxed text-slate-700">
+                {localizedActive.caption}
+              </p>
 
-            <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-              <a
-                href={localizedActive.registryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800"
-              >
-                <span>{c.openPublicRegistry}</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => setActiveDoc(null)}
-                className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
-              >
-                {c.closeBtn}
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+                <a
+                  href={localizedActive.registryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-800"
+                >
+                  <span>{c.openPublicRegistry}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(null)}
+                  className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                >
+                  {c.closeBtn}
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

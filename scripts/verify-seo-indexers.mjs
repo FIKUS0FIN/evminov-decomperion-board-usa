@@ -638,6 +638,26 @@ async function runStaticAudit() {
     }
   }
 
+  // Ensure zero broken -opt-10.WEBP blur placeholders and zero SSR client bailouts in all exported HTML files
+  const walkHtmlFiles = (dir, acc = []) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkHtmlFiles(fullPath, acc);
+      else if (entry.name.endsWith(".html")) acc.push(fullPath);
+    }
+    return acc;
+  };
+  for (const htmlFile of walkHtmlFiles(OUT_DIR)) {
+    const rawHtml = fs.readFileSync(htmlFile, "utf8");
+    const relHtml = path.relative(OUT_DIR, htmlFile);
+    if (rawHtml.includes("-opt-10.WEBP")) {
+      recordError(relHtml, "Found broken -opt-10.WEBP blur placeholder reference in exported HTML");
+    }
+    if (rawHtml.includes("BAILOUT_TO_CLIENT_SIDE_RENDERING")) {
+      recordError(relHtml, "Found BAILOUT_TO_CLIENT_SIDE_RENDERING blocking SSR visibility");
+    }
+  }
+
   // Validate AI Agent Readiness Level 5 & Commerce Discovery files
   const authMdPath = path.join(OUT_DIR, "auth.md");
   if (!fs.existsSync(authMdPath)) {

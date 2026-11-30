@@ -35,50 +35,42 @@ export interface BoardSizeRecommendation {
 
 const COMMA_DECIMAL_LOCALES = new Set<Locale>(["es", "de", "pl", "nl", "uk", "ru"]);
 
+function formatThousands(intVal: number, separator: string): string {
+  const sign = intVal < 0 ? "-" : "";
+  const digits = String(Math.abs(Math.trunc(intVal))).replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    separator
+  );
+  return `${sign}${digits}`;
+}
+
 export function formatUSD(amount: number, lang: Locale = "en"): string {
   const rounded = Math.round(amount);
-  const digits = new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(rounded);
 
   if (lang === "fr") {
-    const frDigits = new Intl.NumberFormat("fr-CA", {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    })
-      .format(rounded)
-      .replace(/\u00a0/g, " ");
+    const frDigits = formatThousands(rounded, " ");
     return IS_CANADA ? `${frDigits} $ CAD` : `${frDigits} $ US`;
   }
 
+  const digits = formatThousands(rounded, ",");
   const base = `$${digits}`;
   return IS_CANADA ? `${base} CAD` : base;
 }
 
 export function formatKlarnaBiWeekly(amount: number, lang: Locale = "en"): string {
   const installment = amount / 4;
+  const fixed = installment.toFixed(2);
+  const [wholeStr, frac] = fixed.split(".");
+  const wholeNum = Number(wholeStr);
 
   if (lang === "fr") {
-    const frAmount = new Intl.NumberFormat("fr-CA", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })
-      .format(installment)
-      .replace(/\u00a0/g, " ");
-    return IS_CANADA ? `${frAmount} $ CAD` : `${frAmount} $ US`;
+    const frWhole = formatThousands(wholeNum, " ");
+    return IS_CANADA ? `${frWhole},${frac} $ CAD` : `${frWhole},${frac} $ US`;
   }
 
-  const enFormatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(installment);
-
-  const formatted = COMMA_DECIMAL_LOCALES.has(lang)
-    ? enFormatted.replace(".", ",")
-    : enFormatted;
+  const enWhole = formatThousands(wholeNum, ",");
+  const decSep = COMMA_DECIMAL_LOCALES.has(lang) ? "," : ".";
+  const formatted = `$${enWhole}${decSep}${frac}`;
 
   return IS_CANADA ? `${formatted} CAD` : formatted;
 }

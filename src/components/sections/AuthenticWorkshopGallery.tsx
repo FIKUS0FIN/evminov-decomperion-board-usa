@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Camera, ExternalLink, Maximize2, X } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
@@ -369,61 +370,64 @@ export function AuthenticWorkshopGallery({
         ))}
       </div>
 
-      {selected && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title[lang]}
-          onClick={() => setSelected(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
-        >
+      {selected &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title[lang]}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-                  {selected.tag[lang]}
-                </p>
-                <p className="font-display text-base font-black text-slate-950">
-                  {selected.title[lang]}
-                </p>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-4xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
+                <div>
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                    {selected.tag[lang]}
+                  </p>
+                  <p className="font-display text-base font-black text-slate-950">
+                    {selected.title[lang]}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label={ui.closeBtn}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                >
+                  <X className="h-4 w-4" />
+                  <span>{ui.closeBtn}</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label={ui.closeBtn}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
-              >
-                <X className="h-4 w-4" />
-                <span>{ui.closeBtn}</span>
-              </button>
+              <div className="relative aspect-[4/3] max-h-[65vh] w-full bg-slate-100">
+                <OptimizedImage
+                  src={selected.src}
+                  alt={selected.title[lang]}
+                  fill
+                  sizes="90vw"
+                  className="object-contain p-2"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-700">
+                <p className="max-w-2xl">{selected.caption[lang]}</p>
+                <a
+                  href={selected.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-extrabold text-teal-800 hover:underline"
+                >
+                  <span>RAW Image</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
-            <div className="relative aspect-[4/3] max-h-[65vh] w-full bg-slate-100">
-              <OptimizedImage
-                src={selected.src}
-                alt={selected.title[lang]}
-                fill
-                sizes="90vw"
-                className="object-contain p-2"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-700">
-              <p className="max-w-2xl">{selected.caption[lang]}</p>
-              <a
-                href={selected.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-extrabold text-teal-800 hover:underline"
-              >
-                <span>RAW Image</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

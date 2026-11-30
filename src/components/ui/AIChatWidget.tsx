@@ -243,6 +243,15 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
   }, []);
 
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
     if (open) {
       endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     }
@@ -342,7 +351,7 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
         <div
           role="dialog"
           aria-label={t.title}
-          className="fixed inset-x-3 bottom-[104px] z-50 flex h-[min(540px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[400px]"
+          className="fixed inset-x-3 bottom-[104px] z-[70] flex h-[min(540px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[400px]"
         >
           <div className="flex items-center justify-between gap-2 bg-slate-950 px-4 py-3 text-white">
             <div className="min-w-0">

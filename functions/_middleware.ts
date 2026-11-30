@@ -684,7 +684,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set(
     "Permissions-Policy",
-    "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
+    'camera=(self), microphone=(self), geolocation=(), payment=(self "https://js.stripe.com" "https://checkout.stripe.com"), usb=()'
   );
   if (
     url.pathname.startsWith("/_next/static/") ||

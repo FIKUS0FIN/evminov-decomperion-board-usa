@@ -54,7 +54,7 @@ export function ConsentBanner({ lang }: { lang: Locale }) {
     <div
       role="dialog"
       aria-label={t.title}
-      className="fixed bottom-[104px] left-3 right-3 z-50 max-h-[72dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white/98 p-4 shadow-2xl backdrop-blur sm:p-5 md:bottom-5 md:left-6 md:right-auto md:max-w-md"
+      className="fixed bottom-[104px] left-3 right-3 z-[45] max-h-[72dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white/98 p-4 shadow-2xl backdrop-blur sm:p-5 md:bottom-5 md:left-6 md:right-auto md:max-w-md"
     >
       <p className="text-sm font-bold text-slate-900">{t.title}</p>
       <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{t.body}</p>

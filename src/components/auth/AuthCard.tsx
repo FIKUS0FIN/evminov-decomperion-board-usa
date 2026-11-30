@@ -45,6 +45,7 @@ export function AuthCard({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     setError("");
     setSubmitting(true);
     try {

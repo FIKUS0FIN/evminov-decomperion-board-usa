@@ -319,7 +319,7 @@ gtag('set', 'url_passthrough', true);
             <Header lang={lang} />
             <main
               id="main-content"
-              className="relative z-0 flex-grow"
+              className="relative flex-grow"
             >
               <Breadcrumbs lang={lang} />
               {children}

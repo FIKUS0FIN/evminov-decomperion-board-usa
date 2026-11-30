@@ -421,7 +421,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Jak działa bezcłowa wysyłka do Polski / UE i jak rozliczyć fakturę?",
-          a: "Zamówienia do Polski i UE jadą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
+          a: "Zamówienia do Polski i UE jalk.dą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
         },
         {
           q: "Na jakich ścianach można zamontować deskę Jewminowa?",

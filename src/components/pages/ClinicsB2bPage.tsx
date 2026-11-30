@@ -28,6 +28,15 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
+function formatAsciiInt(value: number): string {
+  const sign = value < 0 ? "-" : "";
+  const digits = String(Math.abs(Math.round(value))).replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ","
+  );
+  return `${sign}${digits}`;
+}
 import {
   BreadcrumbJsonLd,
   ClinicsB2bJsonLd,
@@ -677,7 +686,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                   <div className="flex justify-between gap-2 text-slate-300">
                     <dt>{calc.baseEquipmentLabel}</dt>
                     <dd className="font-bold text-white">
-                      ${boardsSubtotal.toLocaleString()} {currency}
+                      ${formatAsciiInt(boardsSubtotal)} {currency}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-emerald-300">
@@ -685,13 +694,13 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       {calc.volumeDiscountLabel} (-{discountPercent}%)
                     </dt>
                     <dd className="font-extrabold">
-                      -${discountAmount.toLocaleString()} {currency}
+                      -${formatAsciiInt(discountAmount)} {currency}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-slate-300">
                     <dt>{calc.addonsTotalLabel}</dt>
                     <dd className="font-bold text-white">
-                      +${addonsTotal.toLocaleString()} {currency}
+                      +${formatAsciiInt(addonsTotal)} {currency}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-t border-white/15 pt-3">
@@ -699,19 +708,19 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       {calc.netBundleLabel}
                     </dt>
                     <dd className="font-display text-2xl font-black text-emerald-400">
-                      ${netBundleTotal.toLocaleString()} {currency}
+                      ${formatAsciiInt(netBundleTotal)} {currency}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-xs text-slate-300">
                     <dt>{calc.perStationLabel}</dt>
                     <dd className="font-bold text-white">
-                      ~${perStationNet.toLocaleString()} {currency}
+                      ~${formatAsciiInt(perStationNet)} {currency}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 border-t border-white/10 pt-2.5 text-xs text-sky-300">
                     <dt>{calc.estWeeklyRevenueLabel}</dt>
                     <dd className="font-bold">
-                      ${weeklyGross.toLocaleString()} {currency}
+                      ${formatAsciiInt(weeklyGross)} {currency}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-xs text-amber-300">

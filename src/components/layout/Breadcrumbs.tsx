@@ -9,7 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { BREADCRUMB_COPY } from "@/i18n/locales/chrome";
 
 const SEGMENT_LABELS: Record<string, Record<Locale, string>> = {
-  products: { en: "Boards", es: "Tablas", fr: "Planches", de: "Boards", pl: "Ławki", nl: "Boards", uk: "Дошки", ru: "Доски" },
+  products: { en: "Boards", es: "Tablas", fr: "Planches", de: "Boards", pl: "Deski", nl: "Boards", uk: "Дошки", ru: "Доски" },
   compare: { en: "Compare", es: "Comparar", fr: "Comparer", de: "Vergleich", pl: "Porównanie", nl: "Vergelijken", uk: "Порівняння", ru: "Сравнение" },
   conditions: { en: "Spine Goals", es: "Objetivos", fr: "Objectifs", de: "Rückenziele", pl: "Programy", nl: "Rugdoelen", uk: "Програми", ru: "Программы" },
   guides: { en: "Guides", es: "Guías", fr: "Guides", de: "Ratgeber", pl: "Poradniki", nl: "Gidsen", uk: "Гайди", ru: "Статьи" },
@@ -28,7 +28,7 @@ const SEGMENT_LABELS: Record<string, Record<Locale, string>> = {
     es: "Tabla Plegable 3 Piezas",
     fr: "Planche Pliable 3 Pièces",
     de: "3-teiliges Klapp-Board",
-    pl: "Składana Ławka 3-Częściowa",
+    pl: "Składana deska 3-częściowa",
     nl: "3-Delig Opvouwbaar Board",
     uk: "Розбірна дошка з 3 частин",
     ru: "Разборная доска из 3 частей",
@@ -38,10 +38,10 @@ const SEGMENT_LABELS: Record<string, Record<Locale, string>> = {
     es: "Tabla Compacta 2 Piezas",
     fr: "Planche Compacte 2 Pièces",
     de: "2-teiliges Kompakt-Board",
-    pl: "Kompaktowa Ławka 2-Częściowa",
+    pl: "Kompaktowa deska 2-częściowa",
     nl: "2-Delig Compact Board",
     uk: "Компактна дошка з 2 частин",
-    ru: "Компактная дошка из 2 частей",
+    ru: "Компактная доска из 2 частей",
   },
 };
 

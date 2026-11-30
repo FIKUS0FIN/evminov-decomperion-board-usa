@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, LogOut, MessageCircle, Mic, MicOff, ShieldCheck, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -309,60 +308,22 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const cfg = CONFIG_COPY[lang];
   const authCopy = AUTH_UI_COPY[lang];
   const intl = INTL_SHIPPING_COPY[lang];
-  const searchParams = useSearchParams();
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
 
-  const initialDestination =
-    searchParams.get("state") || getDefaultDestinationForLocale(lang, IS_CANADA);
+  const defaultDestination = getDefaultDestinationForLocale(lang, IS_CANADA);
+  const defaultProduct =
+    PRODUCTS.find((item) => item.slug === "3-piece-travel-board") || PRODUCTS[0];
 
-  const initialSlug = (() => {
-    const p = searchParams.get("product");
-    return p && PRODUCTS.some((item) => item.slug === p)
-      ? p
-      : "3-piece-travel-board";
-  })();
-  const initialProduct =
-    PRODUCTS.find((item) => item.slug === initialSlug) || PRODUCTS[0];
-
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(() => {
-    const qsStep = Number(searchParams.get("step"));
-    return qsStep === 2 || qsStep === 3 || qsStep === 4 ? qsStep : 1;
-  });
-  const [productSlug, setProductSlug] = useState(initialSlug);
-  const [boardWidth, setBoardWidth] = useState<"standard" | "wide">(() =>
-    searchParams.get("width") === "wide" ||
-    searchParams.get("product") === "wide-heavy-duty-board"
-      ? "wide"
-      : "standard"
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [productSlug, setProductSlug] = useState(defaultProduct.slug);
+  const [boardWidth, setBoardWidth] = useState<"standard" | "wide">("standard");
+  const [finish, setFinish] = useState(defaultProduct.finishes[0]);
+  const [shipping, setShipping] = useState<"express" | "direct">(() =>
+    classifyDestinationZone(defaultDestination) !== "north_america"
+      ? "direct"
+      : "express"
   );
-  const [finish, setFinish] = useState(
-    () =>
-      (searchParams.get("finish") &&
-        initialProduct.finishes.includes(searchParams.get("finish")!))
-        ? searchParams.get("finish")!
-        : initialProduct.finishes[0]
-  );
-  const [shipping, setShipping] = useState<"express" | "direct">(() => {
-    if (classifyDestinationZone(initialDestination) !== "north_america") {
-      return "direct";
-    }
-    return searchParams.get("shipping") === "direct" ? "direct" : "express";
-  });
-  const [selectedAddons, setSelectedAddons] = useState<OfficialAccessoryId[]>(() => {
-    const initial: OfficialAccessoryId[] = [];
-    if (searchParams.get("stand") === "1") {
-      initial.push("ladder-stand-4pc");
-    }
-    const qsAddon = searchParams.get("addon") as OfficialAccessoryId | null;
-    if (
-      qsAddon &&
-      OFFICIAL_ACCESSORIES.some((a) => a.id === qsAddon) &&
-      !initial.includes(qsAddon)
-    ) {
-      initial.push(qsAddon);
-    }
-    return initial;
-  });
+  const [selectedAddons, setSelectedAddons] = useState<OfficialAccessoryId[]>([]);
   const includeStand = selectedAddons.includes("ladder-stand-4pc");
   const toggleAddon = (id: OfficialAccessoryId) => {
     setSelectedAddons((prev) =>
@@ -374,9 +335,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [stateOrCountry, setStateOrCountry] = useState(
-    () => initialDestination
-  );
+  const [stateOrCountry, setStateOrCountry] = useState(defaultDestination);
   const handleDestinationChange = (nextDest: string) => {
     setStateOrCountry(nextDest);
     if (classifyDestinationZone(nextDest) !== "north_america") {
@@ -384,14 +343,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     }
   };
   const [address, setAddress] = useState("");
-  const [notes, setNotes] = useState(() => {
-    const angle = searchParams.get("angle");
-    const goal = searchParams.get("goal");
-    if (!angle && !goal) return "";
-    return `${ow.calcPrefillPrefix}: ${goal ? `${ow.calcGoalWord}=${goal}` : ""}${
-      angle ? ` ${ow.calcAngleWord}=${angle}°` : ""
-    }`.trim();
-  });
+  const [notes, setNotes] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -399,8 +351,78 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [recording, setRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
 
-  // Restore saved delivery details after OAuth redirect (e.g., returning to Step 4)
+  // Hydrate deep-link query params (?product=...&step=...) + saved sessionStorage draft on client mount
   useEffect(() => {
+    const qs = new URLSearchParams(window.location.search);
+    const qsProduct = qs.get("product");
+    const matchedProduct =
+      qsProduct && PRODUCTS.some((item) => item.slug === qsProduct)
+        ? PRODUCTS.find((item) => item.slug === qsProduct)!
+        : null;
+
+    if (matchedProduct) {
+      setProductSlug(matchedProduct.slug);
+      setFinish(matchedProduct.finishes[0]);
+    }
+
+    const qsWidth = qs.get("width");
+    if (qsWidth === "wide" || qsProduct === "wide-heavy-duty-board") {
+      setBoardWidth("wide");
+    } else if (qsWidth === "standard") {
+      setBoardWidth("standard");
+    }
+
+    const qsFinish = qs.get("finish");
+    const activeProd = matchedProduct || defaultProduct;
+    if (qsFinish && activeProd.finishes.includes(qsFinish)) {
+      setFinish(qsFinish);
+    }
+
+    const qsState = qs.get("state");
+    const qsShipping = qs.get("shipping");
+    if (qsState) {
+      handleDestinationChange(qsState);
+      if (classifyDestinationZone(qsState) === "north_america" && qsShipping === "direct") {
+        setShipping("direct");
+      }
+    } else if (
+      qsShipping === "direct" ||
+      (qsShipping === "express" && classifyDestinationZone(defaultDestination) === "north_america")
+    ) {
+      setShipping(qsShipping);
+    }
+
+    const qsAddons: OfficialAccessoryId[] = [];
+    if (qs.get("stand") === "1") {
+      qsAddons.push("ladder-stand-4pc");
+    }
+    const qsAddon = qs.get("addon") as OfficialAccessoryId | null;
+    if (
+      qsAddon &&
+      OFFICIAL_ACCESSORIES.some((a) => a.id === qsAddon) &&
+      !qsAddons.includes(qsAddon)
+    ) {
+      qsAddons.push(qsAddon);
+    }
+    if (qsAddons.length > 0) {
+      setSelectedAddons(qsAddons);
+    }
+
+    const angle = qs.get("angle");
+    const goal = qs.get("goal");
+    if (angle || goal) {
+      setNotes(
+        `${ow.calcPrefillPrefix}: ${goal ? `${ow.calcGoalWord}=${goal}` : ""}${
+          angle ? ` ${ow.calcAngleWord}=${angle}°` : ""
+        }`.trim()
+      );
+    }
+
+    const qsStep = Number(qs.get("step"));
+    if (qsStep === 2 || qsStep === 3 || qsStep === 4) {
+      setStep(qsStep);
+    }
+
     try {
       const raw = window.sessionStorage.getItem(ORDER_DRAFT_STORAGE_KEY);
       if (!raw) return;
@@ -418,21 +440,26 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       if (draft.name) setName((prev) => prev || draft.name!);
       if (draft.email) setEmail((prev) => prev || draft.email!);
       if (draft.phone) setPhone((prev) => prev || draft.phone!);
-      if (draft.stateOrCountry) {
+      if (!qsState && draft.stateOrCountry) {
         handleDestinationChange(draft.stateOrCountry);
       }
       if (draft.address) setAddress((prev) => prev || draft.address!);
-      if (draft.notes) setNotes((prev) => prev || draft.notes!);
-      if (draft.boardWidth === "wide" || draft.boardWidth === "standard") {
+      if (!angle && !goal && draft.notes) {
+        setNotes((prev) => prev || draft.notes!);
+      }
+      if (!qsWidth && (draft.boardWidth === "wide" || draft.boardWidth === "standard")) {
         setBoardWidth(draft.boardWidth);
       }
-      if (draft.finish) setFinish(draft.finish);
-      if (Array.isArray(draft.selectedAddons) && draft.selectedAddons.length > 0) {
-        setSelectedAddons((prev) => (prev.length > 0 ? prev : draft.selectedAddons!));
+      if (!qsFinish && draft.finish) {
+        setFinish(draft.finish);
+      }
+      if (qsAddons.length === 0 && Array.isArray(draft.selectedAddons) && draft.selectedAddons.length > 0) {
+        setSelectedAddons(draft.selectedAddons);
       }
     } catch {
       // ignore storage errors
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const saveDraftAndGoToSummary = () => {
@@ -865,7 +892,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           })}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-6">
           {step === 1 && (
             <div className="space-y-5">
               <div>
@@ -1346,7 +1373,11 @@ export function OrderWizard({ lang }: { lang: Locale }) {
               )}
 
               {!authLoading && user && (
-                <div className="space-y-4">
+                <form
+                  id="evminov-order-submit-form"
+                  onSubmit={handleSubmit}
+                  className="space-y-4"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-950">
                     <div>
                       <span className="font-semibold text-emerald-800">
@@ -1396,11 +1427,11 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                       {submitting ? t.submitting : t.submitReservation}
                     </button>
                   </div>
-                </div>
+                </form>
               )}
             </div>
           )}
-        </form>
+        </div>
       </div>
 
       {/* Live Summary Sidebar */}
@@ -1485,7 +1516,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
               } else if (step === 3) {
                 saveDraftAndGoToSummary();
               } else if (step === 4 && user && !submitting) {
-                const formEl = document.querySelector<HTMLFormElement>("#order-form form");
+                const formEl = document.getElementById(
+                  "evminov-order-submit-form"
+                ) as HTMLFormElement | null;
                 formEl?.requestSubmit();
                 return;
               }

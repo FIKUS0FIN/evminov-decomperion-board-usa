@@ -56,8 +56,12 @@ describe("Biomechanical Traction Physics & Pricing Utilities", () => {
   it("formats prices and calculator share text with locale conventions and metric units", () => {
     expect(formatUSD(480, "en")).toMatch(/^\$480(\s+CAD)?$/);
     expect(formatUSD(480, "fr")).toMatch(/^480\s+\$\s+(US|CAD)$/);
+    expect(formatUSD(9120, "fr")).toMatch(/^9 120 \$ (US|CAD)$/);
+    expect(formatUSD(9120, "fr")).not.toMatch(/[\u00a0\u202f]/);
     expect(formatKlarnaBiWeekly(480, "en")).toMatch(/^\$120\.00(\s+CAD)?$/);
     expect(formatKlarnaBiWeekly(480, "fr")).toMatch(/^120,00\s+\$\s+(US|CAD)$/);
+    expect(formatKlarnaBiWeekly(9120, "fr")).toMatch(/^2 280,00 \$ (US|CAD)$/);
+    expect(formatKlarnaBiWeekly(9120, "fr")).not.toMatch(/[\u00a0\u202f]/);
     expect(formatKlarnaBiWeekly(480, "pl")).toMatch(/^\$120,00(\s+CAD)?$/);
 
     expect(buildCalculatorShareText("en", 18, 42, 40, "3-Piece")).toContain("42 lb");

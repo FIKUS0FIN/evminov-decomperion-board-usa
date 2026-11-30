@@ -276,6 +276,19 @@ export function Header({ lang }: { lang: Locale }) {
     },
   ];
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   // Update chevron visibility for horizontal scrollable nav
   const syncScrollChevrons = () => {
     const el = navRef.current;

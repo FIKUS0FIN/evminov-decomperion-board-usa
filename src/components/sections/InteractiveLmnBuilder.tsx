@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, FileText, Printer, ShieldCheck } from "lucide-react";
 import { Locale } from "@/i18n/types";
@@ -702,7 +702,24 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
   const estimatedNet = calculateHsaPrice(totalQuote);
   const estimatedSavings = totalQuote - estimatedNet;
 
-  const todayFormatted = useMemo(() => {
+  const [todayFormatted, setTodayFormatted] = useState("—");
+
+  useEffect(() => {
+    try {
+      setTodayFormatted(
+        new Intl.DateTimeFormat(lang, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }).format(new Date())
+      );
+    } catch {
+      setTodayFormatted(new Date().toISOString().slice(0, 10));
+    }
+  }, [lang]);
+
+  const resolveDateForExport = () => {
+    if (todayFormatted !== "—") return todayFormatted;
     try {
       return new Intl.DateTimeFormat(lang, {
         year: "numeric",
@@ -710,9 +727,9 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
         day: "numeric",
       }).format(new Date());
     } catch {
-      return "2026-11-28";
+      return new Date().toISOString().slice(0, 10);
     }
-  }, [lang]);
+  };
 
   const widthText = width === "wide" ? c.wideWidth : c.stdWidth;
   const boardSummary = `${selectedProduct.localizedNames[lang] || selectedProduct.name} • ${widthText}${includeStand ? ` + ${c.standToggle.replace(/\s*\(\+[^)]+\)/, "")}` : ""}`;
@@ -767,7 +784,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
 </head>
 <body>
   <h1>${escapeHtmlSafe(c.letterHeading)}</h1>
-  <div class="row"><span class="label">${escapeHtmlSafe(c.letterDateLabel)}:</span> ${escapeHtmlSafe(todayFormatted)}</div>
+  <div class="row"><span class="label">${escapeHtmlSafe(c.letterDateLabel)}:</span> ${escapeHtmlSafe(resolveDateForExport())}</div>
   <div class="row"><span class="label">${escapeHtmlSafe(c.letterPatientLabel)}:</span> ${escapeHtmlSafe(patientName.trim() || c.letterPatientBlank)}</div>
   <div class="row"><span class="label">${escapeHtmlSafe(c.letterProviderLabel)}:</span> ${escapeHtmlSafe(providerName.trim() || c.letterProviderBlank)}</div>
   <div class="box">

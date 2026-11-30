@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Locale } from "@/i18n/types";
@@ -629,9 +628,7 @@ export function OrderPageView({ lang }: { lang: Locale }) {
       </h1>
       <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:mt-3 sm:text-base">{ow.pageSubtitle}</p>
       <div className="mt-5 sm:mt-8">
-        <Suspense fallback={<div className="h-96 rounded-3xl bg-slate-100" />}>
-          <OrderWizard lang={lang} />
-        </Suspense>
+        <OrderWizard lang={lang} />
       </div>
     </div>
   );

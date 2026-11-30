@@ -1601,7 +1601,7 @@ export function AdminDashboard() {
                         </span>
                       </h3>
                       <span className="text-[10px] font-semibold text-slate-500">
-                        {editCustomerMessage.length.toLocaleString()} / 20 000
+                        {editCustomerMessage.length.toLocaleString("en-US")} / 20 000
                       </span>
                     </div>
 
