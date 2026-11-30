@@ -207,8 +207,8 @@ const VIDEO_SPOTLIGHT_COPY: Record<Locale, VideoSpotlightCopy> = {
   },
   pl: {
     eyebrow: "Oficjalne Prezentacje Wideo • @evminoviusa",
-    heading: "Zobacz Ławkę Jewminowa w Akcji",
-    headingHighlight: "w 4 Minuty",
+    heading: "Zobacz Deskę Jewminowa w akcji",
+    headingHighlight: "w 4 minuty",
     subtitle:
       "Obejrzyj prawdziwe odciążenie kręgosłupa głową w górę, ćwiczenia o mikro-amplitudzie oraz montaż ścienny lub na stojaku prosto z naszego oficjalnego kanału YouTube.",
     channelCta: "YouTube @evminoviusa",
@@ -375,6 +375,17 @@ const VIDEO_SPOTLIGHT_COPY: Record<Locale, VideoSpotlightCopy> = {
   },
 };
 
+const PLAY_VIDEO_PREFIX: Record<Locale, string> = {
+  en: "Play video",
+  es: "Reproducir video",
+  fr: "Lire la vidéo",
+  de: "Video abspielen",
+  pl: "Odtwórz wideo",
+  nl: "Video afspelen",
+  uk: "Відтворити відео",
+  ru: "Воспроизвести видео",
+};
+
 export function VideoSpotlightSection({ lang }: { lang: Locale }) {
   const c = VIDEO_SPOTLIGHT_COPY[lang];
 
@@ -438,6 +449,7 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
                 badge={c.video1Badge}
                 durationLabel="4:15"
+                playAriaPrefix={PLAY_VIDEO_PREFIX[lang]}
               />
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
@@ -475,6 +487,7 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
                 badge={c.video2Badge}
                 durationLabel="3:40"
+                playAriaPrefix={PLAY_VIDEO_PREFIX[lang]}
               />
 
               <div className="flex flex-1 flex-col justify-between rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-slate-900/70 to-slate-950/90 p-5 backdrop-blur-sm">

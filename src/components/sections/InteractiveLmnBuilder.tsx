@@ -175,9 +175,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
           "Tracción inclinada suave (10°–20°) con movilidad pélvica de baja carga para aliviar tensión en glúteo y pierna.",
       },
       cervical: {
-        label: "Cuello y Postura C7 (Lazo de Glisson)",
+        label: "Cuello y postura C7 (Fronda de Glisson)",
         rationale:
-          "Estiramiento cervical controlado con Lazo de Glisson a 8°–15° para compensar horas frente a pantallas.",
+          "Estiramiento cervical controlado con Fronda de Glisson a 8°–15° para compensar horas frente a pantallas.",
       },
       scoliosis: {
         label: "Simetría Postural y Escoliosis",
@@ -202,7 +202,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     letterRationaleLabel: "Objetivo de Acondicionamiento",
     letterProtocolLabel: "Rutina Sugerida en Casa",
     letterProtocolValue:
-      "10–15 min diarios en ángulo suave de 8°–25° con Lazo de Glisson y soporte de pared o escalera de 4 piezas.",
+      "10–15 min diarios en ángulo suave de 8°–25° con Fronda de Glisson y soporte de pared o escalera de 4 piezas.",
     letterQuoteLabel: "Cotización Detallada Estimada",
     letterBody:
       "Al Administrador del Plan HSA / FSA: Recomiendo el equipo de acondicionamiento espinal inclinado descrito arriba para el programa de cuidado postural y descarga lumbar en casa del paciente.",
@@ -248,9 +248,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
           "Traction douce inclinée (10°–20°) pour relâcher la tension lombaire et fessière.",
       },
       cervical: {
-        label: "Nuque & Posture C7 (Boucle de Glisson)",
+        label: "Nuque & Posture C7 (Sangle de Glisson)",
         rationale:
-          "Décompression cervicale douce à 8°–15° avec la Boucle de Glisson incluse.",
+          "Décompression cervicale douce à 8°–15° avec la sangle cervicale de Glisson incluse.",
       },
       scoliosis: {
         label: "Équilibre Postural & Scoliose",
@@ -275,40 +275,40 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     letterRationaleLabel: "Objectif de Conditionnement",
     letterProtocolLabel: "Programme Suggéré",
     letterProtocolValue:
-      "10–15 min/jour à 8°–25° tête en haut avec Boucle de Glisson et fixation murale ou support 4 pièces.",
+      "10–15 min/jour à 8°–25° tête en haut avec sangle de Glisson et fixation murale ou support 4 pièces.",
     letterQuoteLabel: "Montant Estimé du Devis",
     letterBody:
-      "À l'attention de l'assureur santé : Je recommande cet équipement d'inclinaison vertébrale pour le maintien postural et la décompression lombaire à domicile du patient.",
+      "À l'attention de l'assureur santé / mutuelle : Je recommande cet équipement d'inclinaison vertébrale pour le maintien postural et la décompression lombaire à domicile du patient.",
     letterSignatureLine:
       "Signature : _______________________   Permis / NPI : _______________   Date : ___________",
   },
   de: {
-    badge: "Kostenloser LMN- & Erstattungsvorlagen-Generator",
-    heading: "Ärztliche Bedarfsbescheinigung (LMN) Erstellen & Drucken",
+    badge: "Kostenloser Erstattungs- & LMN-Vorlagen-Generator (EU Privatkasse / US-HSA)",
+    heading: "Ärztliche Bescheinigung / Erstattungsvorlage erstellen & drucken",
     subheading:
-      "Erstellen Sie in Sekunden eine saubere 1-Seiten-Vorlage für Ihren Arzt, Orthopäden oder Physiotherapeuten.",
+      "Erstellen Sie in Sekunden eine saubere 1-Seiten-Vorlage für Privatkasse, betriebliches Gesundheitsbudget oder US-HSA/FSA.",
     goalLabel: "1. Hauptziel für die Wirbelsäule",
     boardLabel: "2. Faltbares Evminov Modell",
-    widthLabel: "3. Breite & Optionaler Ständer",
+    widthLabel: "3. Breite & optionaler Ständer",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Verstärkt 30 cm (>100 kg)",
     standToggle: IS_CANADA
       ? "Mit 4-teiligem Leiterständer (+$395 CAD)"
       : "Mit 4-teiligem Leiterständer (+$275)",
-    patientLabel: "Patientenname (Optional — nur lokal)",
+    patientLabel: "Patientenname (optional — nur lokal)",
     patientPlaceholder: "z. B. Lukas Weber",
-    providerLabel: "Arzt / Praxis (Optional)",
+    providerLabel: "Arzt / Praxis (optional)",
     providerPlaceholder: "z. B. Dr. Anna Becker",
     directPriceLabel: "Direktpreis (Netto-Basis)",
     savingsLabel: "Gesch. Steuerersparnis (~30%)",
     netCostLabel: "Geschätzter Eigenanteil",
     previewTitle: "Druckfertige 1-Seiten-Vorschau",
     printBtn: "Drucken / PDF",
-    copyBtn: "Text Kopieren",
+    copyBtn: "Text kopieren",
     copiedBtn: "Kopiert!",
-    orderBtn: "Modell Konfigurieren & Rechnung Anfordern →",
+    orderBtn: "Modell konfigurieren & Rechnung anfordern →",
     disclaimer:
-      "Allgemeines Wellness- & Wirbelsäulentrainingssystem (HTS 9506.91.0030). Eine HSA/FSA-Erstattung erfordert eine unterzeichnete ärztliche Bescheinigung (LMN) und Zustimmung Ihres Tarifs.",
+      "Allgemeines Wellness- & Wirbelsäulentrainingssystem (HTS 9506.91.0030). Eine Erstattung (Privatkasse, Gesundheitsbudget oder US-HSA/FSA) erfordert eine ärztliche Empfehlung (LMN) und Zustimmung Ihres Tarifs.",
     goals: {
       lumbar: {
         label: "Lendenwirbelsäule L4–L5 / L5–S1",
@@ -321,9 +321,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
           "Kontrollierte Neigungstraktion (10°–20°) zur Entlastung der Gesäß- und Beinregion.",
       },
       cervical: {
-        label: "Nacken & Haltung C7 (Glisson-Schlaufe)",
+        label: "Nacken & Haltung C7 (Glisson-Schlinge)",
         rationale:
-          "Geführte Halswirbel-Entlastung bei 8°–15° mit integrierter Glisson-Schlaufe.",
+          "Geführte Halswirbel-Entlastung bei 8°–15° mit integrierter Glisson-Schlinge.",
       },
       scoliosis: {
         label: "Haltungssymmetrie & Skoliose",
@@ -336,7 +336,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
           "Axiale Entlastung (15°–30°) nach Kniebeugen oder Kreuzheben ohne Fußgelenkszug.",
       },
     },
-    letterHeading: "ÄRZTLICHE BEDARFSBESCHEINIGUNG (LMN) — VORLAGE",
+    letterHeading: "ÄRZTLICHE EMPFEHLUNG / ERSTATTUNGS-CHECKLISTE — VORLAGE",
     letterDateLabel: "Datum",
     letterPatientLabel: "Patient / Mitglied",
     letterProviderLabel: "Behandelnder Arzt / Therapeut",
@@ -348,7 +348,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     letterRationaleLabel: "Trainingsziel",
     letterProtocolLabel: "Empfohlene Routine",
     letterProtocolValue:
-      "10–15 Min. täglich bei 8°–25° Neigung inkl. Glisson-Schlaufe und Wandhalterung bzw. 4-teiligem Ständer.",
+      "10–15 Min. täglich bei 8°–25° Neigung inkl. Glisson-Schlinge und Wandhalterung bzw. 4-teiligem Ständer.",
     letterQuoteLabel: "Geschätzter Gerätepreis",
     letterBody:
       "An den Kostenträger / HSA-FSA-Verwalter: Ich empfehle das oben genannte geneigte Wirbelsäulen-Trainingsgerät zur Unterstützung der häuslichen Haltungs- und Rückenpflege.",
@@ -357,163 +357,163 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
   },
   pl: {
     badge: IS_CANADA
-      ? "Generator Szablonu dla Ubezpieczyciela Kanada / CRA"
-      : "Bezpłatny Generator LMN dla HSA / FSA (~25–35% Oszczędności)",
+      ? "Generator szablonu dla ubezpieczyciela Kanada / CRA"
+      : "Bezpłatny generator zaświadczenia (faktura imienna UE / HSA-FSA USA)",
     heading: IS_CANADA
-      ? "Utwórz i Wydrukuj Zaświadczenie / Listę Kontrolną dla Lekarza (CAD)"
-      : "Utwórz i Wydrukuj Szablon Zaświadczenia Medycznego (LMN) dla Lekarza",
+      ? "Utwórz i wydrukuj zaświadczenie dla lekarza w Kanadzie (CAD)"
+      : "Utwórz i wydrukuj zaświadczenie dla lekarza / rozliczenie rachunku",
     subheading:
-      "Przygotuj przejrzyste 1-stronicowe podsumowanie sprzętu w kilka sekund, aby przedstawić je lekarzowi, ortopedzie lub fizjoterapeucie.",
-    goalLabel: "1. Wybierz Główny Cel Profilaktyki Kręgosłupa",
-    boardLabel: "2. Wybierz Składaną Ławkę Jewminowa",
-    widthLabel: "3. Szerokość Panelu i Opcjonalny Stojak",
+      "Przygotuj w kilka sekund przejrzyste 1-stronicowe zestawienie sprzętu dla lekarza, fizjoterapeuty, prywatnej polisy lub rozliczenia HSA/FSA.",
+    goalLabel: "1. Wybierz główny cel profilaktyki kręgosłupa",
+    boardLabel: "2. Wybierz składaną Deskę Jewminowa",
+    widthLabel: "3. Szerokość panelu i opcjonalny stojak",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Wzmocniona 30 cm (>100 kg)",
     standToggle: IS_CANADA
-      ? "Dodaj 4-Częściowy Stojak Drabinkowy (+$395 CAD)"
-      : "Dodaj 4-Częściowy Stojak Drabinkowy (+$275)",
-    patientLabel: "Imię i Nazwisko Pacjenta (Opcjonalnie — tylko lokalnie)",
+      ? "Dodaj 4-częściowy stojak drabinkowy (+$395 CAD)"
+      : "Dodaj 4-częściowy stojak drabinkowy (+$275)",
+    patientLabel: "Imię i nazwisko pacjenta (opcjonalnie — tylko lokalnie)",
     patientPlaceholder: "np. Jan Kowalski",
-    providerLabel: "Lekarz / Klinika (Opcjonalnie)",
+    providerLabel: "Lekarz / Klinika (opcjonalnie)",
     providerPlaceholder: "np. dr Anna Nowak",
-    directPriceLabel: "Wycena Bezpośrednia",
-    savingsLabel: "Szac. Ulga Podatkowa (~30%)",
-    netCostLabel: "Szac. Koszt Netto",
-    previewTitle: "Podgląd do Wydruku (1 Strona)",
+    directPriceLabel: "Wycena bezpośrednia",
+    savingsLabel: "Szac. ulga podatkowa (~30%)",
+    netCostLabel: "Szac. koszt netto",
+    previewTitle: "Podgląd do wydruku (1 strona)",
     printBtn: "Drukuj / Zapisz PDF",
-    copyBtn: "Kopiuj Treść",
+    copyBtn: "Kopiuj treść",
     copiedBtn: "Skopiowano!",
-    orderBtn: "Skonfiguruj Tę Ławkę i Zamów Fakturę →",
+    orderBtn: "Skonfiguruj tę Deskę i zamów fakturę →",
     disclaimer:
-      "Sprzęt do ogólnego wellness i kondycjonowania kręgosłupa (kod HS 9506.91.0030). Refundacja HSA/FSA (~25%–35%) wymaga podpisanego zaświadczenia LMN od uprawnionego specjalisty oraz akceptacji planu. Dane nie opuszczają przeglądarki.",
+      "Sprzęt do ogólnego wellness i kondycjonowania kręgosłupa (kod HS 9506.91.0030). Refundacja prywatna w UE lub HSA/FSA (~25%–35% w USA) zależy od regulaminu polisy/planu i wymaga zalecenia specjalisty. Dane nie opuszczają przeglądarki.",
     goals: {
       lumbar: {
-        label: "Odcinek Lędźwiowy L4–L5 / L5–S1",
+        label: "Odcinek lędźwiowy L4–L5 / L5–S1",
         rationale:
           "Stopniowana osiowa dekompresja na małym kącie (8°–20°) głową w górę bez ryzyka pełnej inwersji.",
       },
       sciatica: {
-        label: "Rwa Kulszowa i Napięcie Mięśnia Gruszkowatego",
+        label: "Rwa kulszowa i napięcie mięśnia gruszkowatego",
         rationale:
           "Łagodna trakcja pod kątem (10°–20°) z mobilizacją miednicy zmniejszająca napięcie pośladka i kończyny.",
       },
       cervical: {
-        label: "Szyja i Postawa C7 (Pętla Glissona)",
+        label: "Szyja i postawa C7 (Pętla Glissona)",
         rationale:
-          "Kontrolowane odciążenie szyjne przy użyciu Pętli Glissona pod kątem 8°–15° przy pracy biurowej.",
+          "Kontrolowane odciążenie szyjne przy użyciu pętli Glissona pod kątem 8°–15° przy pracy biurowej.",
       },
       scoliosis: {
-        label: "Asymetria Postawy i Skolioza",
+        label: "Asymetria postawy i skolioza",
         rationale:
-          "Symetryczne wydłużanie i wzmacnianie mięśni przykręgosłupowych na skośnej ławce (8°–16°).",
+          "Symetryczne wydłużanie i wzmacnianie mięśni przykręgosłupowych na skośnej desce (8°–16°).",
       },
       athletic: {
-        label: "Regeneracja Sportowa i Siłownia",
+        label: "Regeneracja sportowa i siłownia",
         rationale:
           "Wieczorne odciążenie osiowe (15°–30°) po przysiadach, martwym ciągu i bieganiu bez ucisku kostek.",
       },
     },
     letterHeading: IS_CANADA
       ? "ZAŚWIADCZENIE / SPECYFIKACJA SPRZĘTU WELLNESS DO REFUNDACJI"
-      : "LIST KONIECZNOŚCI MEDYCZNEJ (LMN) — SZABLON HSA / FSA",
+      : "LIST KONIECZNOŚCI MEDYCZNEJ (LMN) / SPECYFIKACJA DO FAKTURY",
     letterDateLabel: "Data",
-    letterPatientLabel: "Pacjent / Członek Planu",
-    letterProviderLabel: "Specjalista Oceniający",
-    letterPatientBlank: "[Imię i Nazwisko Pacjenta]",
-    letterProviderBlank: "[Imię, Nazwisko i Numer Prawa Wykonywania Zawodu]",
-    letterEquipLabel: "Zalecany Sprzęt",
+    letterPatientLabel: "Pacjent / Członek planu",
+    letterProviderLabel: "Specjalista oceniający",
+    letterPatientBlank: "[Imię i nazwisko pacjenta]",
+    letterProviderBlank: "[Imię, nazwisko i numer prawa wykonywania zawodu]",
+    letterEquipLabel: "Zalecany sprzęt",
     letterClassValue:
-      "Ławka Dekompresyjna Jewminowa — Sprzęt do Ogólnego Wellness i Kondycjonowania Kręgosłupa (HS 9506.91.0030)",
-    letterRationaleLabel: "Cel Kondycjonowania",
-    letterProtocolLabel: "Sugerowana Rutyna Domowa",
+      "Deska Dekompresyjna Jewminowa — sprzęt do ogólnego wellness i kondycjonowania kręgosłupa (HS 9506.91.0030)",
+    letterRationaleLabel: "Cel kondycjonowania",
+    letterProtocolLabel: "Sugerowana rutyna domowa",
     letterProtocolValue:
-      "10–15 minut dziennie pod łagodnym kątem 8°–25° głową w górę z Pętlą Glissona i uchwytem ściennym lub stojakiem.",
-    letterQuoteLabel: "Szacowana Wartość Specyfikacji",
+      "10–15 minut dziennie pod łagodnym kątem 8°–25° głową w górę z pętlą Glissona i uchwytem ściennym lub stojakiem.",
+    letterQuoteLabel: "Szacowana wartość specyfikacji",
     letterBody: IS_CANADA
       ? "Do Administratora Planu / CRA: Zalecam powyższy sprzęt skośny do kondycjonowania kręgosłupa w ramach domowej opieki nad postawą pacjenta."
-      : "Do Administratora Planu HSA / FSA: Zalecam powyższy sprzęt skośny do wspierania domowego odciążenia kręgosłupa i higieny postawy pacjenta.",
+      : "Do Administratora Planu / Ubezpieczyciela: Zalecam powyższy sprzęt skośny do wspierania domowego odciążenia kręgosłupa i higieny postawy pacjenta.",
     letterSignatureLine:
-      "Podpis Specjalisty: _______________________   Nr Licencji / NPI: _______________   Data: ___________",
+      "Podpis specjalisty: _______________________   Nr licencji / PWZ: _______________   Data: ___________",
   },
   nl: {
     badge: IS_CANADA
-      ? "Canada Extended Health / HSA / CRA Sjabloonbouwer"
-      : "Gratis Interactieve HSA / FSA LMN-Bouwer (~25%–35% Besparing)",
+      ? "Canada Extended Health / HSA / CRA sjabloonbouwer"
+      : "Gratis sjabloonbouwer (vitaliteitsbudget / aanvullende polis / VS-HSA)",
     heading: IS_CANADA
-      ? "Maak & Print Uw Artsenverklaring / Voorschrift-Checklist (CAD)"
-      : "Maak & Print Uw HSA/FSA Medische Noodzakelijkheidsverklaring (LMN)",
+      ? "Maak & print uw artsenverklaring / voorschrift-checklist (CAD)"
+      : "Maak & print uw artsenverklaring / gespecificeerde offerte (LMN)",
     subheading:
-      "Stel binnen enkele seconden een helder overzicht van 1 pagina op voor uw arts, chiropractor of fysiotherapeut.",
-    goalLabel: "1. Selecteer Primair Wervelkolom-Doel",
-    boardLabel: "2. Kies Opvouwbaar Evminov Model",
-    widthLabel: "3. Paneelbreedte & Optionele Standaard",
+      "Stel binnen enkele seconden een helder overzicht van 1 pagina op voor uw arts, fysiotherapeut, vitaliteitsbudget of zorgverzekeraar.",
+    goalLabel: "1. Selecteer primair wervelkolomdoel",
+    boardLabel: "2. Kies opvouwbaar Evminov-model",
+    widthLabel: "3. Paneelbreedte & optionele standaard",
     stdWidth: "Standaard 26 cm (≤100 kg)",
     wideWidth: "Versterkt Breed 30 cm (>100 kg)",
     standToggle: IS_CANADA
-      ? "Inclusief 4-Delige Demontabele Ladderstandaard (+$395 CAD)"
-      : "Inclusief 4-Delige Demontabele Ladderstandaard (+$275)",
-    patientLabel: "Naam Patiënt (Optioneel — blijft alleen lokaal)",
+      ? "Inclusief 4-delige demontabele ladderstandaard (+$395 CAD)"
+      : "Inclusief 4-delige demontabele ladderstandaard (+$275)",
+    patientLabel: "Naam patiënt (optioneel — blijft alleen lokaal)",
     patientPlaceholder: "bijv. Sanne de Vries",
-    providerLabel: "Zorgverlener / Kliniek (Optioneel)",
+    providerLabel: "Zorgverlener / kliniek (optioneel)",
     providerPlaceholder: "bijv. Dr. Mark Bakker",
-    directPriceLabel: "Directe Gespecificeerde Offerte",
-    savingsLabel: "Gesch. Belastingvoordeel (~30%)",
-    netCostLabel: "Gesch. Nettokosten",
-    previewTitle: "Afdrukvoorbeeld (1 Pagina)",
-    printBtn: "Afdrukken / PDF Opslaan",
-    copyBtn: "Tekst Kopiëren",
+    directPriceLabel: "Directe gespecificeerde offerte",
+    savingsLabel: "Gesch. belastingvoordeel (~30%)",
+    netCostLabel: "Gesch. nettokosten",
+    previewTitle: "Afdrukvoorbeeld (1 pagina)",
+    printBtn: "Afdrukken / PDF opslaan",
+    copyBtn: "Tekst kopiëren",
     copiedBtn: "Gekopieerd!",
-    orderBtn: "Dit Board Samenstellen & Factuur Aanvragen →",
+    orderBtn: "Dit bord samenstellen & factuur aanvragen →",
     disclaimer:
-      "Algemene Wellness- & Wervelkolom-Trainingsapparatuur (HS 9506.91.0030). Voor HSA/FSA-vergoeding is een ondertekende verklaring (LMN) van uw zorgverlener en goedkeuring van uw verzekeraar vereist. Invoer verlaat uw browser niet.",
+      "Algemene wellness- & wervelkolom-trainingsapparatuur (HS 9506.91.0030). Vergoeding via werkgever, aanvullende verzekering of VS HSA/FSA hangt af van uw polisvoorwaarden en een schriftelijke verklaring van uw zorgverlener. Invoer verlaat uw browser niet.",
     goals: {
       lumbar: {
-        label: "Lumbaal L4–L5 / L5–S1 Onderhoud",
+        label: "Lumbaal L4–L5 / L5–S1 onderhoud",
         rationale:
           "Geleidelijke axiale decompressie onder lage hoek (8°–20°) met het hoofd omhoog zonder inversierisico's.",
       },
       sciatica: {
-        label: "Ischias & Piriformis Spanningsverlichting",
+        label: "Ischias & piriformis spanningsverlichting",
         rationale:
           "Zachte hellende tractie (10°–20°) gecombineerd met lichte bekkenmobiliteit voor het ontlasten van bil- en beenspanning.",
       },
       cervical: {
-        label: "Nek & C7-Houdingsondersteuning (Glisson-Lus)",
+        label: "Nek & C7-houdingsondersteuning (Glisson-lus)",
         rationale:
           "Gecontroleerde cervicale ontlasting met de meegeleverde Glisson-neklus op 8°–15° bij beeldschermwerk.",
       },
       scoliosis: {
-        label: "Houdingssymmetrie & Scoliose Spierbalans",
+        label: "Houdingssymmetrie & scoliose spierbalans",
         rationale:
           "Symmetrische paraspinale verlenging op een hellende Karpatische grenen rail (8°–16°).",
       },
       athletic: {
-        label: "Krachtsport & Herstel na Training",
+        label: "Krachtsport & herstel na training",
         rationale:
           "Axiaal herstel (15°–30°) na squats, deadlifts en hardlopen zonder enkelklembelasting.",
       },
     },
     letterHeading: IS_CANADA
       ? "MEDISCHE VERKLARING / VOORSCHRIFT WELLNESS-APPARATUUR"
-      : "VERKLARING VAN MEDISCHE NOODZAAK (LMN) — HSA / FSA SJABLOON",
+      : "VERKLARING / SPECIFICATIE WELLNESS-APPARATUUR (LMN / WERKGEVER)",
     letterDateLabel: "Datum",
-    letterPatientLabel: "Patiënt / Verzekerde",
-    letterProviderLabel: "Beoordelend Zorgverlener",
-    letterPatientBlank: "[Volledige Naam Patiënt]",
-    letterProviderBlank: "[Naam & Licentienummer Arts / Fysiotherapeut]",
-    letterEquipLabel: "Aanbevolen Apparatuur",
+    letterPatientLabel: "Patiënt / verzekerde",
+    letterProviderLabel: "Beoordelend zorgverlener",
+    letterPatientBlank: "[Volledige naam patiënt]",
+    letterProviderBlank: "[Naam & licentienummer arts / fysiotherapeut]",
+    letterEquipLabel: "Aanbevolen apparatuur",
     letterClassValue:
-      "Evminov Spine Decompression Board — Algemeen Wellness- & Rugtrainingsapparaat (HS 9506.91.0030)",
+      "Evminov Spine Decompression Board — algemeen wellness- & rugtrainingsapparaat (HS 9506.91.0030)",
     letterRationaleLabel: "Trainingsdoel",
-    letterProtocolLabel: "Voorgesteld Thuisprotocol",
+    letterProtocolLabel: "Voorgesteld thuisprotocol",
     letterProtocolValue:
       "10–15 min per dag op een zachte helling van 8°–25° met het hoofd omhoog, Glisson-lus en wandbeugel of optionele 4-delige standaard.",
-    letterQuoteLabel: "Gespecificeerde Offerte",
+    letterQuoteLabel: "Gespecificeerde offerte",
     letterBody: IS_CANADA
-      ? "Aan de Verzekeraar / CRA: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur als onderdeel van het thuisprogramma voor houdingsonderhoud van deze patiënt."
-      : "Aan de HSA / FSA Planbeheerder: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur ter ondersteuning van het gestructureerde thuisprogramma voor rugontlasting.",
+      ? "Aan de verzekeraar / CRA: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur als onderdeel van het thuisprogramma voor houdingsonderhoud van deze patiënt."
+      : "Aan de werkgever / zorgverzekeraar / HSA-beheerder: Ik adviseer bovengenoemde hellende rugtrainingsapparatuur ter ondersteuning van het gestructureerde thuisprogramma voor rugontlasting.",
     letterSignatureLine:
-      "Handtekening Zorgverlener: _______________________   Licentie / BIG / NPI: _______________   Datum: ___________",
+      "Handtekening zorgverlener: _______________________   BIG / NPI: _______________   Datum: ___________",
   },
   uk: {
     badge: IS_CANADA
@@ -729,13 +729,13 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
         `${c.letterEquipLabel}: ${c.letterClassValue} (${boardSummary})`,
         `${c.letterRationaleLabel}: ${c.goals[goalId].rationale}`,
         `${c.letterProtocolLabel}: ${c.letterProtocolValue}`,
-        `${c.letterQuoteLabel}: ${formatUSD(totalQuote)}`,
+        `${c.letterQuoteLabel}: ${formatUSD(totalQuote, lang)}`,
         "",
         c.letterBody,
         "",
         c.letterSignatureLine,
       ].join("\n"),
-    [c, todayFormatted, patientName, providerName, boardSummary, goalId, totalQuote]
+    [c, todayFormatted, patientName, providerName, boardSummary, goalId, totalQuote, lang]
   );
 
   const handlePrint = () => {
@@ -774,7 +774,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
     <div class="row"><span class="label">${escapeHtmlSafe(c.letterEquipLabel)}:</span> ${escapeHtmlSafe(c.letterClassValue)} (${escapeHtmlSafe(boardSummary)})</div>
     <div class="row"><span class="label">${escapeHtmlSafe(c.letterRationaleLabel)}:</span> ${escapeHtmlSafe(c.goals[goalId].rationale)}</div>
     <div class="row"><span class="label">${escapeHtmlSafe(c.letterProtocolLabel)}:</span> ${escapeHtmlSafe(c.letterProtocolValue)}</div>
-    <div class="row"><span class="label">${escapeHtmlSafe(c.letterQuoteLabel)}:</span> ${escapeHtmlSafe(formatUSD(totalQuote))}</div>
+    <div class="row"><span class="label">${escapeHtmlSafe(c.letterQuoteLabel)}:</span> ${escapeHtmlSafe(formatUSD(totalQuote, lang))}</div>
   </div>
   <p>${escapeHtmlSafe(c.letterBody)}</p>
   <p class="sig">${escapeHtmlSafe(c.letterSignatureLine)}</p>
@@ -936,14 +936,14 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
               <p className="text-[10px] font-bold uppercase text-slate-400">
                 {c.directPriceLabel}
               </p>
-              <p className="mt-0.5 text-lg font-black">{formatUSD(totalQuote)}</p>
+              <p className="mt-0.5 text-lg font-black">{formatUSD(totalQuote, lang)}</p>
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase text-emerald-300">
                 {c.savingsLabel}
               </p>
               <p className="mt-0.5 text-lg font-black text-emerald-400">
-                −{formatUSD(estimatedSavings)}
+                −{formatUSD(estimatedSavings, lang)}
               </p>
             </div>
             <div>
@@ -951,7 +951,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
                 {c.netCostLabel}
               </p>
               <p className="mt-0.5 text-lg font-black text-sky-300">
-                ~{formatUSD(estimatedNet)}
+                ~{formatUSD(estimatedNet, lang)}
               </p>
             </div>
           </div>
@@ -979,7 +979,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
                 {c.goals[goalId].rationale}
               </p>
               <p>
-                <strong>{c.letterQuoteLabel}:</strong> {formatUSD(totalQuote)}
+                <strong>{c.letterQuoteLabel}:</strong> {formatUSD(totalQuote, lang)}
               </p>
               <p className="text-slate-600">{c.letterBody}</p>
             </div>

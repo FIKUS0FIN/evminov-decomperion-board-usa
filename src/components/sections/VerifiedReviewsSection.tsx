@@ -6,6 +6,7 @@ import { ArrowRight, Award, ExternalLink, MapPin, Star } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import {
   CenterBranchId,
+  formatLocalizedPublishedRelative,
   GLOBAL_BRAND_RATING,
   PRODUCT_RATING_SUMMARY,
   ReviewSegment,
@@ -26,6 +27,7 @@ const REVIEWS_UI: Record<
     provenBanner: string;
     star5Label: string;
     star4Label: string;
+    starsAriaOutOf5: string;
     verifyOnMaps: string;
     originalLabel: string;
     translatedLabel: string;
@@ -44,6 +46,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Source: Official Stores & Google Maps Profiles • 4 Odesa Branches",
     star5Label: "5 Stars",
     star4Label: "4 Stars",
+    starsAriaOutOf5: "out of 5 stars",
     verifyOnMaps: "Verify on Google Maps",
     originalLabel: "Original review on Google Maps",
     translatedLabel: "Translated from Google Maps review",
@@ -70,6 +73,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Fuente: Tiendas Oficiales y Perfiles Google Maps (4 sedes)",
     star5Label: "5 Estrellas",
     star4Label: "4 Estrellas",
+    starsAriaOutOf5: "de 5 estrellas",
     verifyOnMaps: "Verificar en Google Maps",
     originalLabel: "Reseña original en Google Maps",
     translatedLabel: "Traducido de reseña de Google Maps",
@@ -96,6 +100,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Source : Boutiques Officielles & Fiches Google Maps (4 centres)",
     star5Label: "5 Étoiles",
     star4Label: "4 Étoiles",
+    starsAriaOutOf5: "sur 5 étoiles",
     verifyOnMaps: "Vérifier sur Google Maps",
     originalLabel: "Avis d'origine sur Google Maps",
     translatedLabel: "Traduit depuis l'avis Google Maps",
@@ -122,6 +127,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Quelle: Offizielle Shops & Google-Maps-Profile (4 Standorte)",
     star5Label: "5 Sterne",
     star4Label: "4 Sterne",
+    starsAriaOutOf5: "von 5 Sternen",
     verifyOnMaps: "Auf Google Maps prüfen",
     originalLabel: "Originalbewertung auf Google Maps",
     translatedLabel: "Übersetzt aus Google-Maps-Rezension",
@@ -148,11 +154,12 @@ const REVIEWS_UI: Record<
     provenBanner: "Źródło: Oficjalne Sklepy i Profile Google Maps • 4 Oddziały",
     star5Label: "5 Gwiazdek",
     star4Label: "4 Gwiazdki",
+    starsAriaOutOf5: "na 5 gwiazdek",
     verifyOnMaps: "Sprawdź w Google Maps",
     originalLabel: "Oryginalna opinia w Google Maps",
     translatedLabel: "Przetłumaczono z opinii Google Maps",
     sourceAttribution: "Każdy cytat pochodzi z publicznej recenzji 5★ na oficjalnych profilach Centrum Jewminowa w Google Maps.",
-    shareCta: "Masz już Ławkę Jewminowa? Otwórz Portal Właściciela →",
+    shareCta: "Masz już Deskę Jewminowa? Otwórz Portal Właściciela →",
     filters: {
       all: "Wszystkie 16 Opinii",
       "back-comfort": "Plecy i Lędźwia",
@@ -174,6 +181,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Bron: Officiële Winkels & Google Maps-profielen • 4 Vestigingen",
     star5Label: "5 Sterren",
     star4Label: "4 Sterren",
+    starsAriaOutOf5: "van de 5 sterren",
     verifyOnMaps: "Bekijk op Google Maps",
     originalLabel: "Originele review op Google Maps",
     translatedLabel: "Vertaald uit Google Maps-review",
@@ -200,6 +208,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Джерело: офіційні представництва та профілі Google Maps • 4 філії в Одесі",
     star5Label: "5 зірок",
     star4Label: "4 зірки",
+    starsAriaOutOf5: "з 5 зірок",
     verifyOnMaps: "Перевірити в Google Maps",
     originalLabel: "Оригінальний відгук з Google Maps",
     translatedLabel: "Перекладено з відгуку Google Maps",
@@ -226,6 +235,7 @@ const REVIEWS_UI: Record<
     provenBanner: "Источник: официальные магазины и профили Google Maps • 4 филиала в Одессе",
     star5Label: "5 звёзд",
     star4Label: "4 звезды",
+    starsAriaOutOf5: "из 5 звёзд",
     verifyOnMaps: "Проверить на Google Maps",
     originalLabel: "Оригинальный отзыв на Google Maps",
     translatedLabel: "Переведено из отзыва на Google Maps",
@@ -312,7 +322,7 @@ export function VerifiedReviewsSection({
                 </div>
                 <div
                   className="mt-1 flex items-center gap-1 text-amber-400"
-                  aria-label={`${stats.ratingValue} out of 5 stars`}
+                  aria-label={`${stats.ratingValue} ${ui.starsAriaOutOf5}`}
                 >
                   {[0, 1, 2, 3, 4].map((idx) => (
                     <Star key={idx} className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -433,7 +443,7 @@ export function VerifiedReviewsSection({
                       {item.authorName}
                     </a>{" "}
                     <span className="font-medium text-slate-500">
-                      • {review.publishedRelative}
+                      • {formatLocalizedPublishedRelative(review.publishedRelative, lang)}
                     </span>
                   </p>
                   <p className="mt-0.5 font-semibold text-teal-800">{item.branchLabel}</p>

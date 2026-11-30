@@ -1564,6 +1564,78 @@ export const VERIFIED_REVIEWS: VerifiedReviewItem[] = [
   },
 ];
 
+const RELATIVE_TIME_LABELS: Record<string, Record<Locale, string>> = {
+  "2 роки тому": {
+    en: "2 years ago",
+    es: "hace 2 años",
+    fr: "il y a 2 ans",
+    de: "vor 2 Jahren",
+    pl: "2 lata temu",
+    nl: "2 jaar geleden",
+    uk: "2 роки тому",
+    ru: "2 года назад",
+  },
+  "10 місяців тому": {
+    en: "10 months ago",
+    es: "hace 10 meses",
+    fr: "il y a 10 mois",
+    de: "vor 10 Monaten",
+    pl: "10 miesięcy temu",
+    nl: "10 maanden geleden",
+    uk: "10 місяців тому",
+    ru: "10 месяцев назад",
+  },
+  "9 місяців тому": {
+    en: "9 months ago",
+    es: "hace 9 meses",
+    fr: "il y a 9 mois",
+    de: "vor 9 Monaten",
+    pl: "9 miesięcy temu",
+    nl: "9 maanden geleden",
+    uk: "9 місяців тому",
+    ru: "9 месяцев назад",
+  },
+  "8 місяців тому": {
+    en: "8 months ago",
+    es: "hace 8 meses",
+    fr: "il y a 8 mois",
+    de: "vor 8 Monaten",
+    pl: "8 miesięcy temu",
+    nl: "8 maanden geleden",
+    uk: "8 місяців тому",
+    ru: "8 месяцев назад",
+  },
+  "4 місяці тому": {
+    en: "4 months ago",
+    es: "hace 4 meses",
+    fr: "il y a 4 mois",
+    de: "vor 4 Monaten",
+    pl: "4 miesiące temu",
+    nl: "4 maanden geleden",
+    uk: "4 місяці тому",
+    ru: "4 месяца назад",
+  },
+  "3 місяці тому": {
+    en: "3 months ago",
+    es: "hace 3 meses",
+    fr: "il y a 3 mois",
+    de: "vor 3 Monaten",
+    pl: "3 miesiące temu",
+    nl: "3 maanden geleden",
+    uk: "3 місяці тому",
+    ru: "3 месяца назад",
+  },
+};
+
+export function formatLocalizedPublishedRelative(
+  publishedRelative: string,
+  lang: Locale
+): string {
+  const entry = RELATIVE_TIME_LABELS[publishedRelative.trim()];
+  if (entry) return entry[lang];
+  return publishedRelative;
+}
+
 export function getReviewsForProduct(
   slug: "3-piece-travel-board" | "2-piece-folding-board" | string
 ): VerifiedReviewItem[] {

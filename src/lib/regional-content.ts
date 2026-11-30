@@ -308,8 +308,7 @@ export function getRegionalMarketBrief(opts: {
     const localized = copy[lang];
     return {
       ...localized,
-      provenanceLine:
-        "Evminov Methodology (Since 1996 • 30 Years) • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • General Wellness Equipment (HS 9506.91) • 1-Year Warranty & 60-Day Home Trial",
+      provenanceLine: CA_PROVENANCE_LINE[lang],
     };
   }
 
@@ -339,163 +338,163 @@ export function getRegionalMarketBrief(opts: {
       ],
     },
     es: {
-      badge: "🇺🇸 Guía para EE. UU.: Precios USD, Ahorro HSA/FSA y Envío 50 Estados",
-      heading: "Compra en Estados Unidos, Reembolso HSA/FSA (~25%–35%) y Montaje 16\"",
+      badge: "🇺🇸 Guía EE. UU. y global: precios USD, ahorro HSA/FSA y envíos",
+      heading: "Compra en Estados Unidos, reembolso HSA/FSA (~25 %–35 %) y montaje versátil",
       intro:
-        "En evminovusa.com ordenas en dólares estadounidenses ($455 2 Piezas / $480 3 Piezas Estándar; $495–$510 Ancha) con envío rastreado (~2 semanas) a los 50 estados bajo clasificación HTS 9506.91.0030 y soporte desde Glendale, CA.",
+        "En evminovusa.com pides en USD ($455 2 piezas / $480 3 piezas Estándar; $495–$510 Reforzada 30 cm) bajo código HTS 9506.91.0030, con envío en ~2 semanas a los 50 estados de EE. UU., envío directo UE (5–12 días hábiles, $0 extra) y mensajería aérea mundial (+$65 USD).",
       bullets: [
-        "Ahorro Fiscal HSA/FSA y Cierre del 31 de Diciembre: Muchos clientes en EE. UU. ahorran ~25%–35% antes de impuestos presentando la Carta de Necesidad Médica (LMN) de su médico y nuestra factura detallada (sujeto a aprobación del plan).",
-        "Paredes de EE. UU. y Clínicas: Incluye herraje para vigas de madera de 16\" tras tablaroca—o añade el Soporte Sin Taladro ($275 USD)—y se amortiza frente a 3–5 citas clínicas en EE. UU. ($100–$225 USD/sesión).",
+        "Ahorro fiscal HSA/FSA y factura detallada: En EE. UU. puedes ahorrar ~25 %–35 % antes de impuestos con una Carta de Necesidad Médica (LMN) y nuestra factura detallada; en Europa y otros países sirve para seguros privados o reembolso laboral.",
+        "Montaje en pared o sin taladrar: Incluye anclajes para ladrillo, hormigón o vigas de madera de 16\" (EE. UU.), o añade el soporte-escalera independiente de 4 piezas ($275 USD) — más económico que 3–5 citas clínicas.",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Crear Plantilla LMN HSA/FSA Gratis",
-      shippingCtaLabel: "Ver Envío en Los 50 Estados",
+      benefitsCtaLabel: "Crear plantilla LMN e informe gratis",
+      shippingCtaLabel: "Ver envío en EE. UU., UE y mundo",
       regionalFaqs: [
         {
           q: "¿Cómo usar fondos HSA o FSA antes de fin de año en EE. UU.?",
           a: "Solicita a tu médico o fisioterapeuta una Carta de Necesidad Médica (LMN) para equipo de descarga espinal en casa (HTS 9506.91.0030) y presenta nuestra factura detallada de evminovusa.com ante tu administrador.",
         },
         {
-          q: "¿Se monta con seguridad en paredes estándar de EE. UU. (drywall con vigas a 16\")?",
-          a: "Sí: incluye soporte de acero para más de 400 lbs o puedes elegir nuestro Soporte-Escalera independiente de 4 piezas ($275 USD) sin perforar paredes.",
+          q: "¿Se monta con seguridad en paredes de ladrillo, hormigón o drywall de 16\"?",
+          a: "Sí: incluye soporte de acero (>400 lbs / 180 kg) con tacos para ladrillo/hormigón y tornillería para vigas 16\", o puedes elegir nuestro soporte-escalera de 4 piezas ($275 USD) sin perforar paredes.",
         },
       ],
     },
     fr: {
-      badge: "🇺🇸 Guide USA : Prix USD, Économie HSA/FSA (~30%) & Livraison 50 États",
-      heading: "Commande aux États-Unis, Reçu HSA/FSA & Fixation Montants 16\"",
+      badge: "🇺🇸 Guide USA & Europe : prix USD, HSA/FSA ou mutuelle & livraison",
+      heading: "Commande USD, justificatif santé (HSA/FSA / mutuelle) et fixation polyvalente",
       intro:
-        "Sur evminovusa.com, commandez en USD (455 $ 2 Pièces / 480 $ 3 Pièces Standard ; 495–510 $ Large) avec livraison suivie (~2 semaines) dans les 50 États américains (tarif HTS 9506.91.0030) et support basé à Glendale, Californie.",
+        "Sur evminovusa.com, commandez en USD (455 $ US 2 sections / 480 $ US 3 sections Standard ; 495–510 $ US Large) avec livraison suivie dans les 50 États US (~2 sem.), envoi direct UE sans droits de douane (5–12 jours ouvrés, 0 $ extra, SH 9506.91) et courrier aérien mondial.",
       bullets: [
-        "HSA / FSA avant impôts (Échéance 31 déc.) : Économisez ~25 %–35 % avec une Lettre de Nécessité Médicale (LMN) de votre professionnel de santé américain et notre facture détaillée.",
-        "Cloisons US & Coût Clinique : Kit inclus pour montants bois US 16\" (ou Support-Échelle sans perçage à 275 $ USD) ; amorti face à 3–5 séances en clinique US (100–225 $/visite).",
+        "Facture détaillée santé & HSA/FSA : Aux États-Unis, économisez ~25 %–35 % avant impôts avec une LMN ; en Europe, notre facture nominative s'utilise pour votre mutuelle ou forfait bien-être employeur.",
+        "Murs béton, brique ou montants 16\" : Kit acier inclus pour maçonnerie européenne ou cloisons US 16\", ou ajoutez le support-échelle 4 pièces sans perçage (275 $ US).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Créer Mon Modèle LMN HSA/FSA",
-      shippingCtaLabel: "Vérifier le Délai par État US",
+      benefitsCtaLabel: "Créer mon modèle d'attestation",
+      shippingCtaLabel: "Vérifier les délais USA, UE & monde",
       regionalFaqs: [
         {
-          q: "Comment fonctionne le remboursement HSA/FSA aux États-Unis ?",
-          a: "Avec une Lettre de Nécessité Médicale (LMN) de votre médecin et la facture détaillée d'evminovusa.com (HTS 9506.91.0030), votre gestionnaire HSA/FSA examine le remboursement avant impôts.",
+          q: "Comment fonctionne la facture santé (HSA/FSA aux USA ou mutuelle en Europe) ?",
+          a: "Avec la recommandation écrite de votre médecin et notre facture détaillée evminovusa.com (HTS 9506.91.0030), soumettez la demande à votre gestionnaire HSA/FSA (USA) ou votre mutuelle/prévoyance.",
         },
         {
-          q: "La fixation convient-elle aux murs américains en placo sur montants 16\" ?",
-          a: "Oui, la ferrure acier (>400 lbs) se fixe sur un seul montant bois, ou optez pour le support autoportant sans perçage à 275 $ USD.",
+          q: "La fixation convient-elle aux murs en béton/brique comme aux cloisons US 16\" ?",
+          a: "Oui, la ferrure acier (>180 kg) inclut chevilles pour béton/brique et vis pour montants bois, ou optez pour le support autoportant sans perçage à 275 $ US.",
         },
       ],
     },
     de: {
-      badge: "🇺🇸 USA-Info: USD-Preise, HSA/FSA-Steuerersparnis & 50 US-Staaten",
-      heading: "Bestellung in den USA, HSA/FSA (~25%–35%) & 16\"-Montage",
+      badge: "🇺🇸 EU-Direkt & USA-Info: USD-Preise, Privatkasse / HSA & Versand",
+      heading: "Bestellung in USD, Erstattungsbeleg & flexible Wandmontage",
       intro:
-        "Auf evminovusa.com bestellen Sie in USD ($455 2-teilig / $480 3-teilig Standard; $495–$510 Wide) mit Versand in alle 50 US-Bundesstaaten in ca. 2 Wochen unter HTS 9506.91.0030 sowie US-Support aus Glendale, CA.",
+        "Auf evminovusa.com bestellen Sie in USD ($455 2-teilig / $480 3-teilig Standard; $495–$510 Wide) als allgemeines Wellnessgerät (HTS 9506.91.0030) — mit EU-Direktversand (5–12 Werktage, $0 Aufpreis, zollfrei dank EU–Ukraine-Ursprung HS 9506.91), US-Versand in alle 50 Staaten und weltweitem Luftkurier (+$65 USD).",
       bullets: [
-        "IRS Pub 502 HSA/FSA & 31.-Dez.-Frist: Sparen Sie ca. 25 %–35 % vor Steuern mit ärztlichem Letter of Medical Necessity (LMN) und unserer Einzelrechnung (vorbehaltlich Plan-Genehmigung).",
-        "US-Wandbau & Klinik-ROI: Montageset für 16\"-US-Holzständer enthalten (alternativ bohrungsfreier Leiterständer $275 USD) — günstiger als 3–5 US-Kliniktermine ($100–$225/Besuch).",
+        "Aufgeschlüsselte Rechnung für Gesundheitsbudget & HSA/FSA: In Europa nutzbar für private Zusatzversicherung oder betriebliches Gesundheitsbudget; in den USA für HSA/FSA (~25 %–35 % vor Steuern mit ärztlichem LMN).",
+        "Beton, Ziegel oder US-Holzständer (16\"): Stahlhalterung für Massivwände & Trockenbau enthalten — alternativ bohrungsfreier 4-teiliger Leiterständer ($275 USD).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "US HSA/FSA LMN-Vorlage erstellen",
-      shippingCtaLabel: "US-Bundesstaaten-Laufzeiten prüfen",
+      benefitsCtaLabel: "Erstattungsvorlage & LMN öffnen",
+      shippingCtaLabel: "Lieferzeiten EU, USA & weltweit prüfen",
       regionalFaqs: [
         {
-          q: "Wie spart man in den USA ~25–35 % über HSA oder FSA?",
-          a: "Mit einem ärztlichen Letter of Medical Necessity (LMN) für Heim-Wirbelsäulen-Equipment (HTS 9506.91.0030) und unserer aufgeschlüsselten Rechnung (nach Genehmigung durch Ihren Plan).",
+          q: "Wie lassen sich Erstattungen (Privatkasse, Gesundheitsbudget oder US-HSA/FSA) beantragen?",
+          a: "Unsere aufgeschlüsselte Wellness-Rechnung (HS 9506.91.0030) kombiniert mit einer ärztlichen Empfehlung (bzw. LMN in den USA) unterstützt die Einreichung bei Zusatzkassen, Gesundheitsbudgets oder HSA/FSA-Konten.",
         },
         {
-          q: "Passt die Halterung an US-Trockenbauwände mit 16-Zoll-Holzständern?",
-          a: "Ja — inklusive Stahlhalterung über 400 lbs für einen 2×4-Ständer, oder wählen Sie den freistehenden 4-teiligen Leiterständer ($275 USD) ohne Bohren.",
+          q: "Funktioniert die Wandmontage an Beton-/Ziegelwänden und US-Holzständern?",
+          a: "Ja — die massive Stahlhalterung (>180 kg Traglast) passt für Mauerwerk/Beton ebenso wie für 16\"-Holzständer, oder Sie nutzen den freistehenden 4-teiligen Leiterständer ($275 USD) ohne Bohren.",
         },
       ],
     },
     pl: {
-      badge: "🇺🇸 Informacje dla USA & UE: Ceny USD, Oszczędność HSA/FSA i Wysyłka",
-      heading: "Zakup w USA (HSA/FSA ~25%–35%), Wysyłka Bezpośrednia UE i Montaż 16\"",
+      badge: "🇵🇱🇺🇸 Informacje dla UE i USA: ceny USD, faktura imienna / HSA i wysyłka",
+      heading: "Wysyłka EU Direct (5–12 dni, bez cła), rynek USA i montaż ścienny",
       intro:
-        "Na evminovusa.com zamawiasz w USD ($455 2-częściowa / $480 3-częściowa Standard; $495–$510 Szeroka 30 cm) jako sprzęt ogólnego wellness (HTS 9506.91.0030) z dostawą we wszystkich 50 stanach USA (~2 tyg. lub Ekspres CA), bezpośrednią wysyłką UE (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91) oraz kurierem lotniczym na cały świat (+$65 USD / +$90 CAD).",
+        "Na evminovusa.com zamawiasz w USD ($455 2-częściowa / $480 3-częściowa Standard; $495–$510 Szeroka 30 cm) jako sprzęt ogólnego wellness (HTS 9506.91.0030) z bezpośrednią wysyłką do Polski i UE (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), dostawą do wszystkich 50 stanów USA oraz kurierem lotniczym na cały świat (+$65 USD).",
       bullets: [
-        "Ulga HSA/FSA w USA (IRS Pub 502): Zaoszczędź ok. 25%–35% przed opodatkowaniem dzięki zaświadczeniu LMN od amerykańskiego lekarza, chiropraktyka lub fizjoterapeuty oraz naszej szczegółowej fakturze (zależnie od akceptacji planu).",
-        "Ściany w USA (16\") i Zwrot Kosztów: Zestaw do standardowych belek 16\" w cenie (lub wolnostojący stojak bez wiercenia za $275 USD) — tańszy niż 3–5 wizyt w klinice ($100–$225/sesja).",
+        "Faktura imienna (UE) oraz ulga HSA/FSA (USA): W Polsce i UE wystawiamy szczegółowy rachunek do rozliczeń prywatnego ubezpieczenia lub świadczeń firmowych; w USA umożliwia odpis HSA/FSA (~25%–35% z LMN).",
+        "Montaż w betonie, cegle lub konstrukcjach 16\": W zestawie stalowy uchwyt ścienny pod mur (beton/cegła) i belki drewniane (w USA 16\"), a dla mieszkań wynajmowanych — wolnostojący stojak bez wiercenia ($275 USD).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Utwórz Darmowy Wzór LMN (HSA/FSA)",
-      shippingCtaLabel: "Sprawdź Czasy Dostawy USA i UE",
+      benefitsCtaLabel: "Utwórz bezpłatny wzór zaświadczenia",
+      shippingCtaLabel: "Sprawdź czasy dostawy UE i USA",
       regionalFaqs: [
         {
-          q: "Jak zaoszczędzić ~25%–35% dzięki HSA lub FSA w USA?",
-          a: "Poproś lekarza, fizjoterapeutę lub chiropraktyka o Letter of Medical Necessity (LMN) na domowy sprzęt do odciążenia kręgosłupa (HTS 9506.91.0030) i przedłóż naszą szczegółową fakturę z evminovusa.com swojemu administratorowi planu.",
+          q: "Jak działa bezcłowa wysyłka do Polski / UE i jak rozliczyć fakturę?",
+          a: "Zamówienia do Polski i UE jadą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
         },
         {
-          q: "Jak wygląda wysyłka do Polski / UE oraz montaż na ścianach w USA?",
-          a: "Do Polski i UE wysyłamy bezpośrednio z bezcłowym pochodzeniem UE–Ukraina (HS 9506.91, 5–12 dni roboczych, $0 dopłaty). W USA uchwyt pasuje na standardowy słupek 16\", a wynajmujący mogą dodać stojak wolnostojący ($275 USD) bez wiercenia.",
+          q: "Na jakich ścianach można zamontować deskę Jewminowa?",
+          a: "Dołączony uchwyt stalowy (>180 kg) mocuje się kołkami do betonu, cegły lub pełnego drewna (w USA belki 16\"). Bez wiercenia świetnie sprawdza się też 4-częściowy stojak wolnostojący ($275 USD).",
         },
       ],
     },
     nl: {
-      badge: "🇺🇸 VS & EU Info: USD-Prijzen, HSA/FSA-Voordeel & Snelle Verzending",
-      heading: "Bestellen in de VS (HSA/FSA ~25%–35%), EU Direct & 16\" Montage",
+      badge: "🇳🇱🇺🇸 Info voor EU & VS: USD-prijzen, vitaliteitsbudget / HSA & verzending",
+      heading: "EU Direct (5–12 werkdagen, invoerrechtvrij), VS-levering & wandmontage",
       intro:
-        "Op evminovusa.com bestelt u in USD ($455 2-delig / $480 3-delig Standaard; $495–$510 Versterkt Breed) als General Wellness-uitrusting (HTS 9506.91.0030) met verzending naar alle 50 Amerikaanse staten, directe EU-verzending (5–12 werkdagen, $0 toeslag, invoerrechtvrije EU-Oekraïne-oorsprong HS 9506.91) en wereldwijde luchtkoerier (+$65 USD / +$90 CAD).",
+        "Op evminovusa.com bestelt u in USD ($455 2-delig / $480 3-delig Standaard; $495–$510 Versterkt Breed) als algemeen wellnessapparaat (HTS 9506.91.0030) met directe levering naar Nederland, België en de rest van de EU (5–12 werkdagen, $0 toeslag, invoerrechtvrij onder EU–Oekraïne HS 9506.91), alle 50 Amerikaanse staten en wereldwijde luchtkoerier (+$65 USD).",
       bullets: [
-        "HSA/FSA-belastingvoordeel in de VS (IRS Pub 502): Bespaar circa 25%–35% vóór belasting met een Letter of Medical Necessity (LMN) van uw zorgverlener en onze gespecificeerde factuur (onder voorbehoud van goedkeuring).",
-        "Amerikaanse Wandmontage & Kliniekkosten: Inclusief beslag voor 16\" houten stijlen (of kies de boorvrije 4-delige standaard à $275 USD) — goedkoper dan 3–5 klinieksessies ($100–$225 per bezoek).",
+        "Factuur op naam (EU) & HSA/FSA (VS): Voor Nederland en België leveren wij een gespecificeerde factuur op naam (geschikt voor vitaliteits-/Arbo-budget of aanvullende polis); voor de VS ondersteunt dit HSA/FSA (~25%–35% belastingvoordeel met LMN).",
+        "Steen, beton of houten spanten (16\"): Inclusief stalen muurbeugel voor baksteen/beton en houten balken (VS 16\"), of kies de boorvrije 4-delige standaard ($275 USD).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Maak Gratis VS HSA/FSA LMN-Sjabloon",
-      shippingCtaLabel: "Bekijk Levertijden VS & EU",
+      benefitsCtaLabel: "Maak gratis specificatie & LMN-sjabloon",
+      shippingCtaLabel: "Bekijk levertijden EU & VS",
       regionalFaqs: [
         {
-          q: "Hoe besparen Amerikaanse kopers ~25%–35% via HSA of FSA?",
-          a: "Vraag uw arts, fysiotherapeut of chiropractor om een Letter of Medical Necessity (LMN) voor thuisapparatuur voor rugontlasting (HTS 9506.91.0030) en dien uw gespecificeerde factuur van evminovusa.com in bij uw HSA/FSA-beheerder.",
+          q: "Hoe werkt EU Direct naar Nederland en België, en ontvang ik een factuur op naam?",
+          a: "EU Direct verzendt in 5–12 werkdagen zonder toeslag ($0 extra) onder de invoerrechtvrije EU–Oekraïne-regeling (HS 9506.91). U ontvangt altijd een gespecificeerde factuur op naam (ook bruikbaar voor Amerikaanse HSA/FSA met LMN).",
         },
         {
-          q: "Hoe werkt EU-verzending naar Nederland/België en wandmontage?",
-          a: "EU Direct verzendt in 5–12 werkdagen zonder extra kosten ($0 toeslag) onder de invoerrechtvrije EU-Oekraïne-oorsprongsregeling (HS 9506.91). Voor Amerikaanse gipswanden is 16\" bevestiging inbegrepen; huurders kunnen de boorvrije standaard ($275 USD) toevoegen.",
+          q: "Kan het Evminov-bord op baksteen, beton of houten stijlen worden gemonteerd?",
+          a: "Ja — de meegeleverde stalen beugel (>180 kg) is geschikt voor steen, beton en houten balken (VS 16\"). Huurders kiezen vaak voor de boorvrije 4-delige standaard ($275 USD).",
         },
       ],
     },
     uk: {
-      badge: "🇺🇸 Для Покупців у США: Ціни в USD, Економія HSA/FSA та Хаб у Каліфорнії",
-      heading: "Доставка по 50 Штатах США, Повернення HSA/FSA та Монтаж 16\"",
+      badge: "🇺🇸🇪🇺 Для покупців у США та ЄС: ціни в USD, HSA/FSA та доставка",
+      heading: "Доставка по 50 штатах США, EU Direct (5–12 днів) та кріплення",
       intro:
-        "На evminovusa.com замовлення оформлюються у доларах США ($455 2-секційна / $480 3-секційна Стандарт; $495–$510 Широка 30 см) із відстежуваною доставкою (~2 тижні) в усі 50 штатів США за кодом HTS 9506.91.0030 і підтримкою хабу в Глендейлі, CA.",
+        "На evminovusa.com замовлення оформлюються в доларах США ($455 2-секційна / $480 3-секційна Стандарт; $495–$510 Широка 30 см) за кодом HTS 9506.91.0030 — з відстежуваною доставкою по США, безкоштовною прямою доставкою в ЄС (5–12 робочих днів, без мита HS 9506.91) та авіакур’єром по світу (+$65 USD).",
       bullets: [
-        "HSA/FSA у США (~25%–35% економії до 31 грудня): З листом медичної необхідності (LMN) від американського лікаря, хіропрактика чи фізіотерапевта та нашим деталізованим інвойсом витрати часто компенсуються з рахунків HSA/FSA (за ухваленням вашого плану).",
-        "Американські Стіни 16\" та Окупність: У комплекті сталеве кріплення під стандартну балку США 16\" (або розбірна підлогова стійка без свердління $275 USD). Ціна нижча за 3–5 сеансів у клініках США ($100–$225/візит).",
+        "HSA/FSA у США та офіційний інвойс для ЄС: З листом LMN від лікаря в США компенсація через HSA/FSA становить ~25%–35%, а для покупців у ЄС ми формуємо деталізований іменний інвойс.",
+        "Цегла, бетон або дерев’яний брус США 16\": У комплекті сталевий кронштейн (>180 кг) під цеглу/бетон або брус 16\", а для орендованих квартир доступна підлогова стійка без свердління ($275 USD).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Створити Безкоштовний Шаблон LMN (США)",
-      shippingCtaLabel: "Перевірити Доставку по 50 Штатах",
+      benefitsCtaLabel: "Створити шаблон LMN і кошторис",
+      shippingCtaLabel: "Перевірити доставку в США, ЄС і світі",
       regionalFaqs: [
         {
-          q: "Як покупцям у США заощадити ~25%–35% через HSA або FSA?",
-          a: "Отримайте лист LMN від лікаря або фізіотерапевта у США на домашній тренажер декомпресії хребта (HTS 9506.91.0030) і подайте наш деталізований інвойс з evminovusa.com у ваш фонд.",
+          q: "Як покупцям у США заощадити ~25%–35% через HSA або FSA, а в ЄС отримати безмитну доставку?",
+          a: "У США подайте деталізований інвойс з evminovusa.com разом із листом LMN у ваш фонд HSA/FSA. До країн ЄС дошка їде напряму з України за 5–12 робочих днів ($0 доплати) без мита за преференцією ЄС–Україна (HS 9506.91).",
         },
         {
-          q: "Чи надійно дошка кріпиться на американські гіпсокартонні стіни зі стійками 16 дюймів?",
-          a: "Так — у наборі посилений кронштейн (понад 400 lbs) під один дерев'яний брус, або ж для орендованих квартир є підлогова стійка-драбинка ($275 USD) без жодного свердління.",
+          q: "На які стіни кріпиться Профілактор Євмінова?",
+          a: "Сталевий кронштейн підходить як під європейські бетонні й цегляні стіни, так і під американські стійки 16 дюймів; без свердління підійде розбірна стійка-драбинка ($275 USD).",
         },
       ],
     },
     ru: {
-      badge: "🇺🇸 Для Покупателей в США: Цены в USD, Экономия HSA/FSA и Хаб в Калифорнии",
-      heading: "Доставка в 50 Штатов США, Возврат HSA/FSA и Монтаж на Стойки 16\"",
+      badge: "🇺🇸🇪🇺 Для покупателей в США и ЕС: цены в USD, HSA/FSA и доставка",
+      heading: "Доставка по 50 штатам США, EU Direct (5–12 дней) и крепление",
       intro:
-        "На evminovusa.com заказы оформляются в долларах США ($455 2-секционная / $480 3-секционная Стандарт; $495–$510 Широкая 30 см) с отслеживаемой доставкой (~2 недели) во все 50 штатов США по коду HTS 9506.91.0030 и поддержкой хаба в Глендейле, CA.",
+        "На evminovusa.com заказы оформляются в долларах США ($455 2-секционная / $480 3-секционная Стандарт; $495–$510 Широкая 30 см) по коду HTS 9506.91.0030 — с отслеживаемой доставкой по США, прямой доставкой в ЕС (5–12 рабочих дней, $0 доплаты, беспошлинно по HS 9506.91) и авиакурьером по миру (+$65 USD).",
       bullets: [
-        "HSA/FSA в США (~25%–35% экономии до 31 декабря): При наличии письма LMN от американского врача, хиропрактика или физиотерапевта и нашего детализированного счёта расходы часто компенсируются через HSA/FSA (при одобрении плана).",
-        "Американские Стены 16\" и Выгода: В комплекте крепёж на стандартную деревянную стойку 16\" (либо напольная стойка без сверления $275 USD). Цена ниже 3–5 визитов в клинику США ($100–$225/сеанс).",
+        "HSA/FSA в США и именной инвойс для ЕС: В США с письмом LMN расходы компенсируются через HSA/FSA (~25%–35%), а покупатели в Европе получают детализированный именной счёт.",
+        "Бетон, кирпич или стойки 16\" в США: В комплекте стальной кронштейн (>180 кг) под бетон/кирпич и деревянные стойки 16\", а без сверления доступна разборная стойка-лесенка ($275 USD).",
         zoneFocus,
       ],
-      benefitsCtaLabel: "Создать Бесплатный Шаблон LMN (США)",
-      shippingCtaLabel: "Проверить Доставку по 50 Штатам",
+      benefitsCtaLabel: "Создать шаблон LMN и расчёт",
+      shippingCtaLabel: "Проверить доставку в США, ЕС и мире",
       regionalFaqs: [
         {
-          q: "Как покупателям в США сэкономить ~25%–35% через счета HSA или FSA?",
-          a: "Получите письмо LMN у американского врача или физиотерапевта на тренажёр для разгрузки позвоночника (HTS 9506.91.0030) и подайте детализированный инвойс evminovusa.com администратору плана.",
+          q: "Как сэкономить ~25%–35% через HSA/FSA в США и получить беспошлинную доставку в ЕС?",
+          a: "В США подайте детализированный инвойс evminovusa.com с письмом LMN в ваш фонд HSA/FSA. В страны ЕС доска доставляется напрямую за 5–12 рабочих дней ($0 доплаты) без пошлин по режиму ЕС–Украина (HS 9506.91).",
         },
         {
-          q: "Подходит ли крепление к американским стенам из гипсокартона (стойки 16 дюймов)?",
-          a: "Да — стальной кронштейн рассчитан более чем на 400 lbs и крепится в один брус, а для арендаторов есть напольная стойка ($275 USD) без сверления.",
+          q: "На какие стены устанавливается Доска Евминова?",
+          a: "Стальной кронштейн подходит как для кирпичных и бетонных стен, так и для американского гипсокартона со стойками 16 дюймов; без сверления можно добавить напольную стойку ($275 USD).",
         },
       ],
     },
@@ -504,11 +503,31 @@ export function getRegionalMarketBrief(opts: {
   const localized = usCopy[lang];
   return {
     ...localized,
-    provenanceLine:
-      "Evminov Methodology (Since 1996 • 30 Years) • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • General Wellness Equipment (HTS 9506.91.0030) • Glendale, CA Support Hub",
+    provenanceLine: US_PROVENANCE_LINE[lang],
   };
 }
 
+const CA_PROVENANCE_LINE: Record<Locale, string> = {
+  en: "Evminov Methodology (Since 1996 • 30 Years) • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • General Wellness Equipment (HS 9506.91.0030) • 1-Year Warranty & 60-Day Home Trial",
+  es: "Metodología Evminov (Desde 1996 • 30 años) • Patente US 6,869,387 B2 • Patente UE EP 1 038 512 B1 • Equipo de bienestar general (HS 9506.91.0030) • 1 año de garantía y 60 días de prueba",
+  fr: "Méthode Evminov (Depuis 1996 • 30 ans) • Brevet US 6,869,387 B2 • Brevet UE EP 1 038 512 B1 • Équipement de bien-être général (SH 9506.91.0030) • Garantie 1 an & essai 60 jours",
+  de: "Evminov-Methodik (Seit 1996 • 30 Jahre) • US-Patent 6,869,387 B2 • EU-Patent EP 1 038 512 B1 • Allgemeines Wellnessgerät (HS 9506.91.0030) • 1 Jahr Garantie & 60 Tage Heimtest",
+  pl: "Metoda Jewminowa (Od 1996 r. • 30 lat) • Patent USA 6,869,387 B2 • Patent UE EP 1 038 512 B1 • Sprzęt ogólnego wellness (HS 9506.91.0030) • 1 rok gwarancji i 60 dni testu",
+  nl: "Evminov-methode (Sinds 1996 • 30 jaar) • VS-patent 6,869,387 B2 • EU-patent EP 1 038 512 B1 • Algemeen wellnessapparaat (HS 9506.91.0030) • 1 jaar garantie & 60 dagen thuisproef",
+  uk: "Методика Євмінова (З 1996 року • 30 років) • Патент США 6,869,387 B2 • Патент ЄС EP 1 038 512 B1 • Оздоровче обладнання (HS 9506.91.0030) • 1 рік гарантії та 60 днів тесту",
+  ru: "Методика Евминова (С 1996 года • 30 лет) • Патент США 6,869,387 B2 • Патент ЕС EP 1 038 512 B1 • Оздоровительное оборудование (HS 9506.91.0030) • 1 год гарантии и 60 дней теста",
+};
+
+const US_PROVENANCE_LINE: Record<Locale, string> = {
+  en: "Evminov Methodology (Since 1996 • 30 Years) • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • General Wellness Equipment (HTS 9506.91.0030) • Glendale, CA Support Hub",
+  es: "Metodología Evminov (Desde 1996 • 30 años) • Patente US 6,869,387 B2 • Patente UE EP 1 038 512 B1 • Equipo de bienestar general (HTS 9506.91.0030) • Centro Glendale, CA",
+  fr: "Méthode Evminov (Depuis 1996 • 30 ans) • Brevet US 6,869,387 B2 • Brevet UE EP 1 038 512 B1 • Équipement de bien-être général (HTS 9506.91.0030) • Hub logistique Glendale, CA",
+  de: "Evminov-Methodik (Seit 1996 • 30 Jahre) • US-Patent 6,869,387 B2 • EU-Patent EP 1 038 512 B1 • Allgemeines Wellnessgerät (HTS 9506.91.0030) • Support-Hub Glendale, CA & EU Direkt",
+  pl: "Metoda Jewminowa (Od 1996 r. • 30 lat) • Patent USA 6,869,387 B2 • Patent UE EP 1 038 512 B1 • Sprzęt ogólnego wellness (HTS 9506.91.0030) • EU Direct & Hub Glendale, CA",
+  nl: "Evminov-methode (Sinds 1996 • 30 jaar) • VS-patent 6,869,387 B2 • EU-patent EP 1 038 512 B1 • Algemeen wellnessapparaat (HTS 9506.91.0030) • EU Direct & Hub Glendale, CA",
+  uk: "Методика Євмінова (З 1996 року • 30 років) • Патент США 6,869,387 B2 • Патент ЄС EP 1 038 512 B1 • Оздоровче обладнання (HTS 9506.91.0030) • Хаб у Glendale, CA та EU Direct",
+  ru: "Методика Евминова (С 1996 года • 30 лет) • Патент США 6,869,387 B2 • Патент ЕС EP 1 038 512 B1 • Оздоровительное оборудование (HTS 9506.91.0030) • Хаб в Glendale, CA и EU Direct",
+};
 const TOPIC_CLUSTERS = [
   ["neck", "glisson", "cervical", "loupe", "dentist", "hump", "thoracic", "y-strap", "ring-dinger", "over-the-door"],
   ["sciatica", "piriformis", "si-joint", "sacroiliac", "flossing", "sleeping"],

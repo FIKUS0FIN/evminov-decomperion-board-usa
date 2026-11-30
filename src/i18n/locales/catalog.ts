@@ -431,8 +431,8 @@ const PRODUCT_PATCHES: Record<
         "Acabados Claro y Oscuro",
         "Acabado Pino Nogal Oscuro",
         "Empuñaduras Acolchadas Multipunto",
-        "Ganchos Opcionales para Soporte / Espaldera",
-        "Lazo Cervical Glisson Gratis",
+        "Ganchos opcionales para soporte / espaldera",
+        "Fronda cervical de Glisson gratis",
       ],
       faqs: [
         {
@@ -695,9 +695,9 @@ const PRODUCT_PATCHES: Record<
         "Tabla Evminov de 3 Piezas (230–245 cm)",
         "Acabados Claro y Oscuro",
         "Set Opcional de 2 Bolsas de Transporte",
-        "Ganchos Opcionales para Soporte / Espaldera",
-        "Pasadores de Acople de Precisión",
-        "Lazo Cervical Glisson Gratis",
+        "Ganchos opcionales para soporte / espaldera",
+        "Pasadores de acople de precisión",
+        "Fronda cervical de Glisson gratis",
       ],
       faqs: [
         {
@@ -1826,13 +1826,13 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     },
     boxTitle: "Contenido Completo de la Caja y Herrajes",
     boxSubtitle:
-      "Cada tabla Evminov llega lista para instalar con el lazo cervical Glisson, carro de aleación y herrajes para vigas de 16\" de EE. UU.",
+      "Cada tabla Evminov llega lista para instalar con la fronda cervical de Glisson, carro de aleación y herrajes para pared de mampostería o vigas de 16\".",
     boxItems: [
       {
         src: BOX_ITEM_SRCS[0],
-        alt: "Arnés cervical acolchado Lazo de Glisson incluido gratis con la tabla Evminov",
-        tag: "Incluido Gratis",
-        title: "Lazo Cervical Glisson",
+        alt: "Arnés cervical acolchado Fronda de Glisson incluido gratis con la tabla Evminov",
+        tag: "Incluido gratis",
+        title: "Fronda cervical de Glisson",
         desc: "Arnés acolchado para descarga cervical suave a 8°–12° y alivio de la tensión por pantallas.",
       },
       {
@@ -2289,6 +2289,18 @@ export interface CalculatorLocalizedCopy {
   cmUnit: string;
   minUnit: string;
   pullUnit: string;
+  headUpRangeLabel: string;
+  threePiecePill: string;
+  twoPiecePill: string;
+  discLoadShort: string;
+  trialShort: string;
+  wideSuffix: string;
+  weightMinTick: string;
+  weightMidTick: string;
+  weightMaxTick: string;
+  heightMinTick: string;
+  heightMidTick: string;
+  heightMaxTick: string;
   svgTitle: string;
   svgHeadUpright: string;
   svgSmoothPull: string;
@@ -2319,6 +2331,18 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     cmUnit: "cm",
     minUnit: "min",
     pullUnit: "lb",
+    headUpRangeLabel: "8°–35° Head-Up Range",
+    threePiecePill: "3-Piece",
+    twoPiecePill: "2-Piece",
+    discLoadShort: "Disc Load",
+    trialShort: "60-Day Trial",
+    wideSuffix: " — Wide Heavy-Duty (330 lbs)",
+    weightMinTick: "65 lbs",
+    weightMidTick: "220 lbs (Std)",
+    weightMaxTick: "330 lbs (Wide)",
+    heightMinTick: "4'0\"",
+    heightMidTick: "6'4\" (Std)",
+    heightMaxTick: "6'9\" (Wide)",
     svgTitle: "Live Incline Geometry",
     svgHeadUpright: "Head Upright (Zero Blood Rush)",
     svgSmoothPull: "Smooth Pull",
@@ -2364,169 +2388,205 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
   },
   es: {
     goals: {
-      hernia: "Confort Discal L4–S1",
-      sciatica: "Alivio de Ciática y Pierna",
-      posture: "Oficina y Cuello de Pantalla",
-      athlete: "Recuperación de Atletas",
-      pediatric: "Postura Juvenil y Familiar",
+      hernia: "Confort discal L4–S1",
+      sciatica: "Alivio de ciática y pierna",
+      posture: "Oficina y cuello de pantalla",
+      athlete: "Recuperación deportiva",
+      pediatric: "Postura juvenil y familiar",
     },
-    safeWindowLabel: "Rango Seguro",
+    safeWindowLabel: "Rango seguro",
     lbsUnit: "lbs",
     kgUnit: "kg",
     cmUnit: "cm",
     minUnit: "min",
-    pullUnit: "lb",
-    svgTitle: "Geometría de Inclinación en Vivo",
-    svgHeadUpright: "Cabeza Arriba (Sin Presión Craneal)",
-    svgSmoothPull: "Tracción Suave",
+    pullUnit: "kg",
+    headUpRangeLabel: "Rango 8°–35° cabeza arriba",
+    threePiecePill: "3 piezas",
+    twoPiecePill: "2 piezas",
+    discLoadShort: "carga discal",
+    trialShort: "Prueba 60 días",
+    wideSuffix: " — Reforzada 30 cm (≤150 kg)",
+    weightMinTick: "30 kg",
+    weightMidTick: "100 kg (26 cm)",
+    weightMaxTick: "150 kg (30 cm)",
+    heightMinTick: "122 cm",
+    heightMidTick: "193 cm (26 cm)",
+    heightMaxTick: "206 cm (30 cm)",
+    svgTitle: "Geometría de inclinación en vivo",
+    svgHeadUpright: "Cabeza arriba (sin presión craneal)",
+    svgSmoothPull: "Tracción suave",
     emailPlaceholder: "tu@ejemplo.com",
-    shareBtn: "Compartir / Copiar Mi Plan de Ángulos",
-    shareCopiedBtn: "¡Enlace Copiado — Compártelo con Tu Fisioterapeuta o Familia!",
-    shareTitle: "Mi Plan de Ángulo y Tabla Evminov",
+    shareBtn: "Compartir / copiar mi plan de ángulo",
+    shareCopiedBtn: "¡Enlace copiado — compártelo con tu fisioterapeuta!",
+    shareTitle: "Mi plan de ángulo y tabla Evminov",
     inclineRecs: {
       hernia: {
-        label: "Confort Discal Lumbar y Descarga L4–S1",
+        label: "Confort discal lumbar y descarga L4–S1",
         description:
           "Tracción suave a ángulo bajo para reducir la presión axial sin provocar espasmos musculares defensivos.",
       },
       sciatica: {
-        label: "Movilidad Lumbar y Alivio Ciático",
+        label: "Movilidad lumbar y alivio ciático",
         description:
           "Elongación lumbar progresiva combinada con respiración lenta y ejercicios suaves de movilidad pélvica.",
       },
       athlete: {
-        label: "Recuperación Espinal Deportiva Post-Entreno",
+        label: "Recuperación espinal deportiva post-entreno",
         description:
           "Descarga la fatiga axial de la columna tras peso muerto, sentadillas, carrera o deportes de contacto.",
       },
       pediatric: {
-        label: "Postura Juvenil y Alineación Simétrica (6+ Años)",
+        label: "Postura juvenil y alineación simétrica (6+ años)",
         description:
           "Rutinas simétricas ultrasuaves bajo supervisión adulta para contrarrestar mochilas pesadas y pantallas.",
       },
       posture: {
-        label: "Postura de Oficina y Alivio Cervical",
+        label: "Postura de oficina y alivio cervical",
         description:
-          "Revierte horas de compresión sentado, abre los hombros y facilita la tracción cervical con el Lazo de Glisson.",
+          "Revierte horas de compresión sentado, abre los hombros y facilita la tracción cervical con la fronda de Glisson.",
       },
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Ancho reforzado de 30 cm para peso >100 kg (hasta 150 kg / 330 lbs), acabado Claro u Oscuro — envío ~2 semanas y garantía de 1 año.",
+        "Ancho reforzado de 30 cm para peso >100 kg (hasta 150 kg), acabado claro u oscuro — envío ~2 semanas (UE 5–12 días) y garantía de 1 año.",
       "3-piece-travel-board":
-        "Tabla completa 230–245 cm en 3 piezas desmontables (26 cm estándar o 30 cm reforzada, Clara u Oscura) — envío internacional ~2 semanas.",
+        "Tabla completa 230–245 cm en 3 piezas desmontables (26 cm estándar o 30 cm reforzada, clara u oscura) — envío internacional ~2 semanas.",
       "standard-pine-board":
-        "Tabla compacta de 2 piezas (26 cm estándar o 30 cm reforzada, Clara u Oscura) con Lazo de Glisson gratis — garantía de 1 año.",
+        "Tabla compacta de 2 piezas (26 cm estándar o 30 cm reforzada, clara u oscura) con fronda cervical Glisson gratis — garantía de 1 año.",
     },
   },
   fr: {
     goals: {
-      hernia: "Confort Discal L4–S1",
-      sciatica: "Soulagement Sciatique",
-      posture: "Bureau & Nuque d'Écran",
-      athlete: "Récupération Sportive",
-      pediatric: "Posture Jeunes & Famille",
+      hernia: "Confort discal L4–S1",
+      sciatica: "Soulagement sciatique",
+      posture: "Bureau & nuque d'écran",
+      athlete: "Récupération sportive",
+      pediatric: "Posture jeunes & famille",
     },
-    safeWindowLabel: "Plage Sûre",
+    safeWindowLabel: "Plage sûre",
     lbsUnit: "lb",
     kgUnit: "kg",
     cmUnit: "cm",
     minUnit: "min",
-    pullUnit: "lb",
-    svgTitle: "Géométrie d'Inclinaison en Direct",
-    svgHeadUpright: "Tête Haute (Zéro Afflux Sanguin)",
-    svgSmoothPull: "Traction Douce",
+    pullUnit: "kg",
+    headUpRangeLabel: "Plage 8°–35° tête haute",
+    threePiecePill: "3 pièces",
+    twoPiecePill: "2 pièces",
+    discLoadShort: "charge discale",
+    trialShort: "Essai 60 jours",
+    wideSuffix: " — Large renforcée 30 cm (150 kg)",
+    weightMinTick: "30 kg",
+    weightMidTick: "100 kg (26 cm)",
+    weightMaxTick: "150 kg (30 cm)",
+    heightMinTick: "122 cm",
+    heightMidTick: "193 cm (26 cm)",
+    heightMaxTick: "206 cm (30 cm)",
+    svgTitle: "Géométrie d'inclinaison en direct",
+    svgHeadUpright: "Tête haute (zéro afflux sanguin)",
+    svgSmoothPull: "Traction douce",
     emailPlaceholder: "vous@exemple.com",
-    shareBtn: "Partager / Copier Mon Plan d'Angle",
-    shareCopiedBtn: "Lien Copié — Partagez-le avec Votre Kiné ou Famille !",
-    shareTitle: "Mon Plan d'Angle et de Planche Evminov",
+    shareBtn: "Partager / copier mon plan d'angle",
+    shareCopiedBtn: "Lien copié — partagez-le avec votre kiné ou famille !",
+    shareTitle: "Mon plan d'angle et de planche Evminov",
     inclineRecs: {
       hernia: {
-        label: "Confort Discal Lombaire & Décharge L4–S1",
+        label: "Confort discal lombaire & décharge L4–S1",
         description:
           "Traction douce à faible angle pour alléger la pression axiale en souplesse sans déclencher de contraction défensive.",
       },
       sciatica: {
-        label: "Mobilité Lombaire & Confort Sciatique",
+        label: "Mobilité lombaire & confort sciatique",
         description:
           "Élongation lombaire progressive associée à une respiration lente et de légers mouvements pelviens.",
       },
       athlete: {
-        label: "Récupération Vertébrale Post-Entraînement",
+        label: "Récupération vertébrale post-entraînement",
         description:
           "Décompresse la fatigue axiale après le soulevé de terre, les squats, la course ou les sports de combat.",
       },
       pediatric: {
-        label: "Posture Jeunes & Alignement Symétrique (6+ Ans)",
+        label: "Posture jeunes & alignement symétrique (6+ ans)",
         description:
           "Routines symétriques ultra-douces sous surveillance adulte pour compenser cartables lourds et écrans.",
       },
       posture: {
-        label: "Posture Télétravail & Soulagement Cervical",
+        label: "Posture télétravail & soulagement cervical",
         description:
-          "Compense des heures en position assise, ouvre les épaules et permet une traction cervicale douce avec la Boucle Glisson.",
+          "Compense des heures en position assise, ouvre les épaules et permet une traction cervicale douce avec la sangle de Glisson.",
       },
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Largeur renforcée 30 cm pour plus de 100 kg (jusqu'à 150 kg / 330 lb), finition Claire ou Foncée — livraison ~2 semaines & garantie 1 an.",
+        "Largeur renforcée 30 cm pour plus de 100 kg (jusqu'à 150 kg), finition claire ou foncée — livraison UE 5–12 j / Amérique ~2 sem. & garantie 1 an.",
       "3-piece-travel-board":
         "Planche pleine longueur 230–245 cm en 3 sections démontables (26 cm standard ou 30 cm renforcée) — livraison internationale ~2 semaines.",
       "standard-pine-board":
-        "Planche compacte 2 pièces (26 cm standard ou 30 cm renforcée, Claire ou Foncée) avec Boucle Glisson offerte — garantie 1 an.",
+        "Planche compacte 2 pièces (26 cm standard ou 30 cm renforcée, claire ou foncée) avec sangle Glisson offerte — garantie 1 an.",
     },
   },
   uk: {
     goals: {
-      hernia: "Комфорт Дисків L4–S1",
-      sciatica: "Полегшення при Ішіасі",
-      posture: "Офіс і Шия (Tech-Neck)",
-      athlete: "Відновлення Атлетів",
-      pediatric: "Дитяча й Сімейна Постава",
+      hernia: "Комфорт дисків L4–S1",
+      sciatica: "Полегшення при ішіасі",
+      posture: "Офіс і шия (гаджети)",
+      athlete: "Відновлення атлетів",
+      pediatric: "Дитяча й сімейна постава",
     },
-    safeWindowLabel: "Безпечне Вікно",
+    safeWindowLabel: "Безпечне вікно",
     lbsUnit: "lbs",
     kgUnit: "кг",
     cmUnit: "см",
     minUnit: "хв",
-    pullUnit: "lb",
-    svgTitle: "Геометрія Нахилу Наживо",
-    svgHeadUpright: "Голова Вгорі (Без Припливу Крові)",
-    svgSmoothPull: "М'яка Тяга",
+    pullUnit: "кг",
+    headUpRangeLabel: "Діапазон 8°–35° головою вгору",
+    threePiecePill: "3 секції",
+    twoPiecePill: "2 секції",
+    discLoadShort: "тиск на диски",
+    trialShort: "Тест 60 днів",
+    wideSuffix: " — Посилена 30 см (до 150 кг)",
+    weightMinTick: "30 кг",
+    weightMidTick: "100 кг (26 см)",
+    weightMaxTick: "150 кг (30 см)",
+    heightMinTick: "122 см",
+    heightMidTick: "193 см (26 см)",
+    heightMaxTick: "206 см (30 см)",
+    svgTitle: "Геометрія нахилу наживо",
+    svgHeadUpright: "Голова вгорі (без припливу крові)",
+    svgSmoothPull: "М'яка тяга",
     emailPlaceholder: "vash@email.com",
-    shareBtn: "Поділитися / Скопіювати Мій План Кутів",
-    shareCopiedBtn: "Посилання Скопійовано — Надішліть Фізіотерапевту чи Рідним!",
-    shareTitle: "Мій План Кута та Дошки Євмінова",
+    shareBtn: "Поділитися / скопіювати мій план кутів",
+    shareCopiedBtn: "Посилання скопійовано — надішліть фахівцю чи рідним!",
+    shareTitle: "Мій план кута та Профілактора Євмінова",
     inclineRecs: {
       hernia: {
-        label: "Комфорт Поперекових Дисків і Розвантаження L4–S1",
+        label: "Комфорт поперекових дисків і розвантаження L4–S1",
         description:
           "М'яке витяжіння під малим кутом плавно знижує осьовий тиск на диски без захисного м'язового спазму.",
       },
       sciatica: {
-        label: "Сідничний Нерв і Мобільність Попереку",
+        label: "Сідничний нерв і мобільність попереку",
         description:
           "Поступове подовження попереку в поєднанні зі спокійним диханням та легкими тазовими ковзаннями.",
       },
       athlete: {
-        label: "Спортивне Відновлення Хребта після Тренувань",
+        label: "Спортивне відновлення хребта після тренувань",
         description:
           "Знімає осьову втому хребта після важкої станової тяги, присідань, бігу або єдиноборств.",
       },
       pediatric: {
-        label: "Дитяча Постава та Симетричне Вирівнювання (6+ Років)",
+        label: "Дитяча постава та симетричне вирівнювання (6+ років)",
         description:
           "Надм'які симетричні вправи під наглядом дорослих проти сутулості від рюкзаків та гаджетів.",
       },
       posture: {
-        label: "Офісна Постава та Зняття Напруги в Шиї",
+        label: "Офісна постава та зняття напруги в шиї",
         description:
           "Компенсує години сидячої компресії, розкриває плечі й підтримує шийне витяжіння з петлею Гліссона.",
       },
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Посилена ширина 30 см для ваги понад 100 кг (до 150 кг / 330 lbs), світла або темна — доставка ~2 тижні та гарантія 1 рік.",
+        "Посилена ширина 30 см для ваги понад 100 кг (до 150 кг), світла або темна — доставка 5–12 днів по ЄС / ~2 тижні в США та гарантія 1 рік.",
       "3-piece-travel-board":
         "Повнорозмірний Профілактор 230–245 см із 3-х частин (стандарт 26 см або посилений 30 см, світлий/темний) — доставка ~2 тижні.",
       "standard-pine-board":
@@ -2535,55 +2595,67 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
   },
   ru: {
     goals: {
-      hernia: "Комфорт Дисков L4–S1",
-      sciatica: "Облегчение при Ишиасе",
-      posture: "Офис и Шея (Tech-Neck)",
-      athlete: "Восстановление Атлетов",
-      pediatric: "Детская и Семейная Осанка",
+      hernia: "Комфорт дисков L4–S1",
+      sciatica: "Облегчение при ишиасе",
+      posture: "Офис и шея (гаджеты)",
+      athlete: "Восстановление атлетов",
+      pediatric: "Детская и семейная осанка",
     },
-    safeWindowLabel: "Безопасное Окно",
+    safeWindowLabel: "Безопасное окно",
     lbsUnit: "lbs",
     kgUnit: "кг",
     cmUnit: "см",
     minUnit: "мин",
-    pullUnit: "lb",
-    svgTitle: "Геометрия Наклона Онлайн",
-    svgHeadUpright: "Голова Вверху (Без Прилива Крови)",
-    svgSmoothPull: "Мягкая Тяга",
+    pullUnit: "кг",
+    headUpRangeLabel: "Диапазон 8°–35° головой вверх",
+    threePiecePill: "3 секции",
+    twoPiecePill: "2 секции",
+    discLoadShort: "нагрузка на диски",
+    trialShort: "Тест 60 дней",
+    wideSuffix: " — Усиленная 30 см (до 150 кг)",
+    weightMinTick: "30 кг",
+    weightMidTick: "100 кг (26 см)",
+    weightMaxTick: "150 кг (30 см)",
+    heightMinTick: "122 см",
+    heightMidTick: "193 см (26 см)",
+    heightMaxTick: "206 см (30 см)",
+    svgTitle: "Геометрия наклона онлайн",
+    svgHeadUpright: "Голова вверху (без прилива крови)",
+    svgSmoothPull: "Мягкая тяга",
     emailPlaceholder: "vash@email.com",
-    shareBtn: "Поделиться / Скопировать Мой План Углов",
-    shareCopiedBtn: "Ссылка Скопирована — Отправьте Врачу или Семье!",
-    shareTitle: "Мой План Угла и Доски Евминова",
+    shareBtn: "Поделиться / скопировать мой план углов",
+    shareCopiedBtn: "Ссылка скопирована — отправьте специалисту или семье!",
+    shareTitle: "Мой план угла и Профилактора Евминова",
     inclineRecs: {
       hernia: {
-        label: "Комфорт Поясничных Дисков и Разгрузка L4–S1",
+        label: "Комфорт поясничных дисков и разгрузка L4–S1",
         description:
           "Мягкое вытяжение под малым углом плавно снижает осевое давление на диски без защитного мышечного спазма.",
       },
       sciatica: {
-        label: "Седалищный Нерв и Подвижность Поясницы",
+        label: "Седалищный нерв и подвижность поясницы",
         description:
           "Постепенное удлинение поясничного отдела в сочетании со спокойным дыханием и лёгкой мобилизацией таза.",
       },
       athlete: {
-        label: "Спортивное Восстановление Спины после Тренировок",
+        label: "Спортивное восстановление спины после тренировок",
         description:
           "Снимает осевую усталость позвоночника после тяжёлой становой тяги, приседаний, бега или единоборств.",
       },
       pediatric: {
-        label: "Детская Осанка и Симметричное Выравнивание (6+ Лет)",
+        label: "Детская осанка и симметричное выравнивание (6+ лет)",
         description:
           "Сверхмягкие симметричные упражнения под присмотром взрослых против сутулости от рюкзаков и экранов.",
       },
       posture: {
-        label: "Офисная Осанка и Разгрузка Шеи",
+        label: "Офисная осанка и разгрузка шеи",
         description:
           "Компенсирует часы сидячей компрессии, раскрывает плечи и поддерживает шейную тракцию с петлёй Глиссона.",
       },
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Усиленная ширина 30 см для веса более 100 кг (до 150 кг / 330 lbs), светлая или тёмная — доставка ~2 недели и гарантия 1 год.",
+        "Усиленная ширина 30 см для веса более 100 кг (до 150 кг), светлая или тёмная — доставка 5–12 дней по ЕС / ~2 недели в США и гарантия 1 год.",
       "3-piece-travel-board":
         "Полноразмерный Профилактор 230–245 см из 3-х частей (стандарт 26 см или усиленный 30 см, светлый/тёмный) — доставка ~2 недели.",
       "standard-pine-board":
@@ -2603,7 +2675,19 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     kgUnit: "kg",
     cmUnit: "cm",
     minUnit: "Min.",
-    pullUnit: "lb",
+    pullUnit: "kg",
+    headUpRangeLabel: "8°–35° Kopf-oben-Bereich",
+    threePiecePill: "3-teilig",
+    twoPiecePill: "2-teilig",
+    discLoadShort: "Bandscheibenlast",
+    trialShort: "60 Tage Heimtest",
+    wideSuffix: " — Verstärkt Breit 30 cm (150 kg)",
+    weightMinTick: "30 kg",
+    weightMidTick: "100 kg (26 cm)",
+    weightMaxTick: "150 kg (30 cm)",
+    heightMinTick: "122 cm",
+    heightMidTick: "193 cm (26 cm)",
+    heightMaxTick: "206 cm (30 cm)",
     svgTitle: "Live-Neigungsgeometrie",
     svgHeadUpright: "Kopf oben (Kein Blutandrang)",
     svgSmoothPull: "Sanfter Zug",
@@ -2635,16 +2719,16 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
       posture: {
         label: "Bürohaltung & Nackenentlastung",
         description:
-          "Gleicht stundenlanges Sitzen aus, öffnet gerundete Schultern und unterstützt sanfte Nackentraktion mit der Glisson-Schlaufe.",
+          "Gleicht stundenlanges Sitzen aus, öffnet gerundete Schultern und unterstützt sanfte Nackentraktion mit der Glisson-Schlinge.",
       },
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Verstärkte 30-cm-Breite für über 100 kg (bis 150 kg / 330 lbs), Hell oder Dunkel — ~2 Wochen Kurierversand & 1 Jahr Garantie.",
+        "Verstärkte 30-cm-Breite für über 100 kg (bis 150 kg), Hell oder Dunkel — EU-Direkt 5–12 Werktage ($0 Aufpreis) / USA ~2 Wo. & 1 Jahr Garantie.",
       "3-piece-travel-board":
         "Vollständiges 230–245 cm Evminov Board in 3 zerlegbaren Teilen (26 cm Standard oder 30 cm Verstärkt) — ~2 Wochen Lieferung.",
       "standard-pine-board":
-        "Kompaktes 2-teiliges Evminov Board (26 cm Standard oder 30 cm Verstärkt, Hell/Dunkel) inkl. Glisson-Schlaufe — 1 Jahr Garantie.",
+        "Kompaktes 2-teiliges Evminov Board (26 cm Standard oder 30 cm Verstärkt, Hell/Dunkel) inkl. Glisson-Schlinge — 1 Jahr Garantie.",
     },
   },
   pl: {
@@ -2660,14 +2744,26 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     kgUnit: "kg",
     cmUnit: "cm",
     minUnit: "min",
-    pullUnit: "lb",
+    pullUnit: "kg",
+    headUpRangeLabel: "Zakres 8°–35° głową w górze",
+    threePiecePill: "3 części",
+    twoPiecePill: "2 części",
+    discLoadShort: "ucisk dysków",
+    trialShort: "60 dni testu",
+    wideSuffix: " — Wzmocniona 30 cm (do 150 kg)",
+    weightMinTick: "30 kg",
+    weightMidTick: "100 kg (26 cm)",
+    weightMaxTick: "150 kg (30 cm)",
+    heightMinTick: "122 cm",
+    heightMidTick: "193 cm (26 cm)",
+    heightMaxTick: "206 cm (30 cm)",
     svgTitle: "Geometria nachylenia na żywo",
     svgHeadUpright: "Głowa w górze (zero napływu krwi)",
     svgSmoothPull: "Łagodny ciąg",
     emailPlaceholder: "twoj@email.pl",
     shareBtn: "Udostępnij / skopiuj mój plan kąta",
     shareCopiedBtn: "Link skopiowany — wyślij fizjoterapeucie lub rodzinie!",
-    shareTitle: "Mój plan kąta i deski Evminova",
+    shareTitle: "Mój plan kąta i deski Jewminowa",
     inclineRecs: {
       hernia: {
         label: "Komfort krążków lędźwiowych i odciążenie L4–S1",
@@ -2697,11 +2793,11 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Wzmocniona szerokość 30 cm dla wagi >100 kg (do 150 kg / 330 lbs), Jasna Olcha lub Ciemny Orzech — wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
+        "Wzmocniona szerokość 30 cm dla wagi >100 kg (do 150 kg), Jasna lub Ciemna — wysyłka z Ukrainy: 5–12 dni roboczych w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
       "3-piece-travel-board":
-        "Pełnowymiarowa deska 230–245 cm w 3 częściach (26 cm Standard lub 30 cm Wzmocniona, Jasna Olcha / Ciemny Orzech) — 5–12 dni roboczych w Europie ($0), ~2 tyg. USA/Kanada, 10–18 dni świat.",
+        "Pełnowymiarowa deska 230–245 cm w 3 częściach (26 cm Standard lub 30 cm Wzmocniona, Jasna / Ciemna) — 5–12 dni roboczych w Europie ($0), ~2 tyg. USA/Kanada, 10–18 dni świat.",
       "standard-pine-board":
-        "Kompaktowa 2-częściowa deska Evminova (26 cm Standard lub 30 cm Wzmocniona, Jasna Olcha / Ciemny Orzech) z pętlą Glissona — 5–12 dni rob. w Europie ($0), ~2 tyg. USA/Kanada, 1 rok gwarancji.",
+        "Kompaktowa 2-częściowa deska Jewminowa (26 cm Standard lub 30 cm Wzmocniona, Jasna / Ciemna) z pętlą Glissona — 5–12 dni rob. w Europie ($0), ~2 tyg. USA/Kanada, 1 rok gwarancji.",
     },
   },
   nl: {
@@ -2717,7 +2813,19 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     kgUnit: "kg",
     cmUnit: "cm",
     minUnit: "min",
-    pullUnit: "lb",
+    pullUnit: "kg",
+    headUpRangeLabel: "Bereik 8°–35° hoofd omhoog",
+    threePiecePill: "3-delig",
+    twoPiecePill: "2-delig",
+    discLoadShort: "schijfbelasting",
+    trialShort: "60 dagen proef",
+    wideSuffix: " — Versterkt Breed 30 cm (150 kg)",
+    weightMinTick: "30 kg",
+    weightMidTick: "100 kg (26 cm)",
+    weightMaxTick: "150 kg (30 cm)",
+    heightMinTick: "122 cm",
+    heightMidTick: "193 cm (26 cm)",
+    heightMaxTick: "206 cm (30 cm)",
     svgTitle: "Live hellingsgeometrie",
     svgHeadUpright: "Hoofd omhoog (geen druk naar het hoofd)",
     svgSmoothPull: "Zachte trekkracht",
@@ -2754,11 +2862,11 @@ export const CALCULATOR_COPY: Record<Locale, CalculatorLocalizedCopy> = {
     },
     boardReasons: {
       "wide-heavy-duty-board":
-        "Versterkt Breed 30 cm deck voor >100 kg (tot 150 kg / 330 lbs), Licht Elzenhout of Donker Walnootgrenen — directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
+        "Versterkt Breed 30 cm deck voor >100 kg (tot 150 kg), Licht of Donker — directe verzending uit Oekraïne: 5–12 werkdagen in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
       "3-piece-travel-board":
-        "Volledig 230–245 cm Evminov Board in 3 demontabele delen (26 cm Standaard of 30 cm Versterkt, Licht Elzenhout / Donker Walnoot) — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 10–18 dagen wereldwijd.",
+        "Volledig 230–245 cm Evminov-bord in 3 demontabele delen (26 cm Standaard of 30 cm Versterkt, Licht / Donker) — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 10–18 dagen wereldwijd.",
       "standard-pine-board":
-        "Compact 2-delig Evminov Board (26 cm Standaard of 30 cm Versterkt, Licht Elzenhout / Donker Walnoot) incl. Glisson-lus — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 1 jaar garantie.",
+        "Compact 2-delig Evminov-bord (26 cm Standaard of 30 cm Versterkt, Licht / Donker) incl. Glisson-lus — 5–12 werkdagen in Europa ($0), ~2 wkn VS/Canada, 1 jaar garantie.",
     },
   },
 };
@@ -2773,19 +2881,19 @@ export function buildCalculatorShareText(
   const pullKg = lbsToKg(pullLbs);
   switch (lang) {
     case "es":
-      return `Mi plan de ángulo Evminov: inclinación ${angle}° (${pullLbs} lb / ${pullKg} kg de tracción axial suave, ~${unloadingPct}% de descarga) — tabla recomendada: ${boardName}.`;
+      return `Mi plan de ángulo Evminov: inclinación ${angle}° (${pullKg} kg de tracción axial suave, ~${unloadingPct}% de descarga) — tabla recomendada: ${boardName}.`;
     case "fr":
-      return `Mon plan d'angle Evminov : inclinaison ${angle}° (${pullKg} kg / ${pullLbs} lb de traction douce, ~${unloadingPct} % de décharge) — planche recommandée : ${boardName}.`;
+      return `Mon plan d'angle Evminov : inclinaison ${angle}° (${pullKg} kg de traction douce, ~${unloadingPct} % de décharge) — planche recommandée : ${boardName}.`;
     case "uk":
-      return `Мій план нахилу Evminov: кут ${angle}° (м'яка тяга ${pullKg} кг / ${pullLbs} lb, ~${unloadingPct}% розвантаження) — рекомендована дошка: ${boardName}.`;
+      return `Мій план нахилу Evminov: кут ${angle}° (м'яка тяга ${pullKg} кг, ~${unloadingPct}% розвантаження) — рекомендована дошка: ${boardName}.`;
     case "ru":
-      return `Мой план наклона Evminov: угол ${angle}° (мягкая тяга ${pullKg} кг / ${pullLbs} lb, ~${unloadingPct}% разгрузки) — рекомендуемая доска: ${boardName}.`;
+      return `Мой план наклона Evminov: угол ${angle}° (мягкая тяга ${pullKg} кг, ~${unloadingPct}% разгрузки) — рекомендуемая доска: ${boardName}.`;
     case "de":
-      return `Mein Evminov Winkelplan: ${angle}° Neigung (${pullKg} kg / ${pullLbs} lb sanfter axialer Zug, ~${unloadingPct} % Entlastung) – empfohlenes Board: ${boardName}.`;
+      return `Mein Evminov Winkelplan: ${angle}° Neigung (${pullKg} kg sanfter axialer Zug, ~${unloadingPct} % Entlastung) – empfohlenes Board: ${boardName}.`;
     case "pl":
-      return `Mój plan kąta Evminova: nachylenie ${angle}° (${pullKg} kg / ${pullLbs} lb łagodnego ciągu osiowego, ~${unloadingPct}% odciążenia) — rekomendowana deska: ${boardName}.`;
+      return `Mój plan kąta Jewminowa: nachylenie ${angle}° (${pullKg} kg łagodnego ciągu osiowego, ~${unloadingPct}% odciążenia) — rekomendowana deska: ${boardName}.`;
     case "nl":
-      return `Mijn Evminov-hoekplan: ${angle}° helling (${pullKg} kg / ${pullLbs} lb soepele axiale trekkracht, ~${unloadingPct}% ontlasting) — aanbevolen board: ${boardName}.`;
+      return `Mijn Evminov-hoekplan: ${angle}° helling (${pullKg} kg soepele axiale trekkracht, ~${unloadingPct}% ontlasting) — aanbevolen bord: ${boardName}.`;
     case "en":
     default:
       return `My Evminov spine angle plan: ${angle}° incline (${pullLbs} lb smooth axial pull, ~${unloadingPct}% unloading) — recommended board: ${boardName}.`;

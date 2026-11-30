@@ -96,7 +96,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
   const faqs = getLocalizedFaqs(lang);
   const minDirectPrice = Math.min(...PRODUCTS.map((p) => p.directPriceUsd));
   const minHsaNet = calculateHsaPrice(minDirectPrice);
-  const minInstallment = formatKlarnaBiWeekly(minDirectPrice);
+  const minInstallment = formatKlarnaBiWeekly(minDirectPrice, lang);
 
   return (
     <>
@@ -179,7 +179,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
               <span>
                 {h.startingFrom}{" "}
                 <strong className="text-sm text-white">
-                  {formatUSD(minDirectPrice)}
+                  {formatUSD(minDirectPrice, lang)}
                 </strong>
               </span>
               <Link
@@ -191,7 +191,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
               >
                 {h.hsaSavedNote}:{" "}
                 <strong className="text-emerald-300">
-                  ~{formatUSD(minHsaNet)}
+                  ~{formatUSD(minHsaNet, lang)}
                 </strong>
               </Link>
               <span>

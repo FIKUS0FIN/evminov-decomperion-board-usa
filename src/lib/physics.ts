@@ -1,3 +1,4 @@
+import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { IS_CANADA } from "@/lib/region-config";
 
@@ -32,24 +33,53 @@ export interface BoardSizeRecommendation {
   reason: string;
 }
 
-export function formatUSD(amount: number): string {
-  const formatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
+const COMMA_DECIMAL_LOCALES = new Set<Locale>(["es", "de", "pl", "nl", "uk", "ru"]);
+
+export function formatUSD(amount: number, lang: Locale = "en"): string {
+  const rounded = Math.round(amount);
+  const digits = new Intl.NumberFormat("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(Math.round(amount));
-  return IS_CANADA ? `${formatted} CAD` : formatted;
+  }).format(rounded);
+
+  if (lang === "fr") {
+    const frDigits = new Intl.NumberFormat("fr-CA", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    })
+      .format(rounded)
+      .replace(/\u00a0/g, " ");
+    return IS_CANADA ? `${frDigits} $ CAD` : `${frDigits} $ US`;
+  }
+
+  const base = `$${digits}`;
+  return IS_CANADA ? `${base} CAD` : base;
 }
 
-export function formatKlarnaBiWeekly(amount: number): string {
+export function formatKlarnaBiWeekly(amount: number, lang: Locale = "en"): string {
   const installment = amount / 4;
-  const formatted = new Intl.NumberFormat("en-US", {
+
+  if (lang === "fr") {
+    const frAmount = new Intl.NumberFormat("fr-CA", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })
+      .format(installment)
+      .replace(/\u00a0/g, " ");
+    return IS_CANADA ? `${frAmount} $ CAD` : `${frAmount} $ US`;
+  }
+
+  const enFormatted = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(installment);
+
+  const formatted = COMMA_DECIMAL_LOCALES.has(lang)
+    ? enFormatted.replace(".", ",")
+    : enFormatted;
+
   return IS_CANADA ? `${formatted} CAD` : formatted;
 }
 

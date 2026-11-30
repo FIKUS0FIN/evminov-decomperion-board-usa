@@ -185,7 +185,7 @@ export function ComparisonDetailView({
                 {recLocalized.name}
               </h2>
               <p className="mt-1 text-sm text-slate-300">
-                {ui.common.startingFrom} {formatUSD(recProduct.directPriceUsd)} •{" "}
+                {ui.common.startingFrom} {formatUSD(recProduct.directPriceUsd, lang)} •{" "}
                 {ui.common.homeTrialBadge} • {ui.common.glissonIncludedBadge}
               </p>
             </div>

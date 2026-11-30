@@ -896,8 +896,8 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                           {formatWeightLimit(p.weightLimitLbs, lang)}
                         </p>
                         <p className="mt-2 text-sm font-extrabold text-teal-800">
-                          {formatUSD(p.directPriceUsd)} {ow.directShort} •{" "}
-                          {formatUSD(p.expressPriceUsd)} {ow.caExpressShort}
+                          {formatUSD(p.directPriceUsd, lang)} {ow.directShort} •{" "}
+                          {formatUSD(p.expressPriceUsd, lang)} {ow.caExpressShort}
                         </p>
                       </button>
                     );
@@ -935,7 +935,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                     }`}
                   >
                     <p className="text-xs font-extrabold text-slate-950">
-                      {cfg.wideWidth} (+{formatUSD(activeWideDelta)})
+                      {cfg.wideWidth} (+{formatUSD(activeWideDelta, lang)})
                     </p>
                     <p className="mt-0.5 text-[11px] text-slate-600">
                       {cfg.wideWidthSub}
@@ -976,7 +976,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                               {accItem.name[lang]}
                             </span>
                             <span className="shrink-0 text-xs font-black text-teal-800">
-                              +{formatUSD(accItem.priceUsd)}
+                              +{formatUSD(accItem.priceUsd, lang)}
                             </span>
                           </div>
                           <p className="mt-0.5 text-[11px] text-slate-600">
@@ -1063,7 +1063,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                       </div>
                     </div>
                     <span className="shrink-0 font-extrabold text-slate-950">
-                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "express"))}
+                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "express"), lang)}
                     </span>
                   </label>
 
@@ -1092,7 +1092,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                       </div>
                     </div>
                     <span className="shrink-0 font-extrabold text-slate-950">
-                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "direct"))}
+                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "direct"), lang)}
                     </span>
                   </label>
                 </div>
@@ -1300,14 +1300,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 {longHaulSurcharge > 0 && (
                   <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-amber-900">
                     <span className="font-semibold">{intl.surchargeLine}</span>
-                    <span className="font-extrabold">+{formatUSD(longHaulSurcharge)}</span>
+                    <span className="font-extrabold">+{formatUSD(longHaulSurcharge, lang)}</span>
                   </div>
                 )}
 
                 <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-sm">
                   <span className="font-bold text-slate-700">{t.totalLabel}</span>
                   <span className="text-xl font-black text-teal-800">
-                    {formatUSD(totalUsd)}
+                    {formatUSD(totalUsd, lang)}
                   </span>
                 </div>
               </div>
@@ -1409,7 +1409,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         <div className="mt-4 space-y-3 border-b border-white/10 pb-4 text-sm">
           <div className="flex justify-between gap-2">
             <span className="text-slate-300">{localizedSelected.name}</span>
-            <span className="font-bold">{formatUSD(boardPrice)}</span>
+            <span className="font-bold">{formatUSD(boardPrice, lang)}</span>
           </div>
           <p className="text-xs text-slate-400">
             {boardWidth === "wide" ? cfg.wideWidth : cfg.standardWidth} •{" "}
@@ -1419,7 +1419,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             <div key={accItem.id} className="flex justify-between gap-2 text-xs">
               <span className="text-slate-300">{accItem.name[lang]}</span>
               <span className="shrink-0 font-bold">
-                +{formatUSD(accItem.priceUsd)}
+                +{formatUSD(accItem.priceUsd, lang)}
               </span>
             </div>
           ))}
@@ -1427,7 +1427,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             <div className="flex justify-between gap-2 text-xs text-amber-300">
               <span>{intl.surchargeLine}</span>
               <span className="shrink-0 font-bold">
-                +{formatUSD(longHaulSurcharge)}
+                +{formatUSD(longHaulSurcharge, lang)}
               </span>
             </div>
           )}
@@ -1437,15 +1437,15 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           <div className="flex items-baseline justify-between">
             <span className="text-sm text-slate-300">{t.totalLabel}</span>
             <span className="text-2xl font-black text-white">
-              {formatUSD(totalUsd)}
+              {formatUSD(totalUsd, lang)}
             </span>
           </div>
           <div className="flex items-baseline justify-between text-xs text-emerald-400">
             <span>{ow.estimatedHsaLabel}</span>
-            <span className="font-bold">~{formatUSD(estimatedHsaNet)}</span>
+            <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
           </div>
           <p className="text-[11px] text-slate-400">
-            {ow.klarnaInstallments.replace(/:+$/, "")}: {formatKlarnaBiWeekly(totalUsd)}
+            {ow.klarnaInstallments.replace(/:+$/, "")}: {formatKlarnaBiWeekly(totalUsd, lang)}
           </p>
         </div>
 

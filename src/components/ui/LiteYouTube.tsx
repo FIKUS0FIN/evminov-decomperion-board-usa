@@ -13,6 +13,7 @@ interface LiteYouTubeProps {
   durationLabel?: string;
   subtitle?: string;
   featured?: boolean;
+  playAriaPrefix?: string;
 }
 
 export function LiteYouTube({
@@ -23,6 +24,7 @@ export function LiteYouTube({
   durationLabel,
   subtitle,
   featured = false,
+  playAriaPrefix = "Play video",
 }: LiteYouTubeProps) {
   const [activated, setActivated] = useState(false);
 
@@ -52,7 +54,7 @@ export function LiteYouTube({
         <button
           type="button"
           onClick={handleActivate}
-          aria-label={`Play video: ${title}`}
+          aria-label={`${playAriaPrefix}: ${title}`}
           className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400"
         >
           <OptimizedImage

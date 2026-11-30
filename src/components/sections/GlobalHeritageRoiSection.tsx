@@ -126,7 +126,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
             <p className="font-display text-3xl font-black text-amber-600 sm:text-4xl">
-              {formatUSD(annualClinicCost)}+
+              {formatUSD(annualClinicCost, lang)}+
             </p>
             <p className="mt-1 text-sm font-extrabold text-slate-950">{c.kpi4Title}</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -169,7 +169,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
               <div>
                 <div className="flex justify-between text-xs font-bold">
                   <label htmlFor="roi-copay">{c.copayLabel}</label>
-                  <span className="text-amber-300">{formatUSD(costPerVisit)}</span>
+                  <span className="text-amber-300">{formatUSD(costPerVisit, lang)}</span>
                 </div>
                 <input
                   id="roi-copay"
@@ -189,7 +189,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
               <div>
                 <div className="flex justify-between font-bold">
                   <span className="text-slate-300">{c.clinicBarLabel}</span>
-                  <span className="text-rose-300">{formatUSD(threeYearClinicCost)}</span>
+                  <span className="text-rose-300">{formatUSD(threeYearClinicCost, lang)}</span>
                 </div>
                 <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-white/10">
                   <div className="h-full w-full rounded-full bg-rose-400/80" />
@@ -198,7 +198,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
               <div>
                 <div className="flex justify-between gap-2 font-bold">
                   <span className="text-emerald-300">{c.boardBarLabel}</span>
-                  <span className="shrink-0 text-emerald-400">{formatUSD(boardOneTimeCost)}</span>
+                  <span className="shrink-0 text-emerald-400">{formatUSD(boardOneTimeCost, lang)}</span>
                 </div>
                 <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-white/10">
                   <div
@@ -217,7 +217,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
                 <div>
                   <p className="text-[11px] uppercase text-slate-400">{c.savingsLabel}</p>
                   <p className="font-display text-2xl font-black text-emerald-400">
-                    {formatUSD(threeYearSavings)}
+                    {formatUSD(threeYearSavings, lang)}
                   </p>
                 </div>
               </div>

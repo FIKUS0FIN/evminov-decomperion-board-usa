@@ -232,7 +232,7 @@ export function ConditionDetailView({
                 {recLocalized.name}
               </h2>
               <p className="mt-1 text-sm text-slate-300">
-                {ui.common.fromLabel} {formatUSD(recProduct.directPriceUsd)} •{" "}
+                {ui.common.fromLabel} {formatUSD(recProduct.directPriceUsd, lang)} •{" "}
                 {ui.common.hsaFsaReceiptBadge} • {ui.common.homeTrialBadge}
               </p>
             </div>

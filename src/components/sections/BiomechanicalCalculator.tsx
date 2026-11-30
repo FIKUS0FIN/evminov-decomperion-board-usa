@@ -93,6 +93,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const inclineRec = recommendIncline(goal);
   const localizedInclineRec = cx.inclineRecs[goal];
   const physics = calculateTractionPhysics(weightLbs, angle);
+  const metricPrimary = lang !== "en";
+  const displayPull = metricPrimary
+    ? lbsToKg(physics.netTractionLbs)
+    : physics.netTractionLbs;
   const boardRec = recommendBoardModel(weightLbs, heightIn, portable);
   const matchedProduct =
     PRODUCTS.find((p) => p.slug === boardRec.slug) || PRODUCTS[0];
@@ -269,7 +273,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
               <div className="flex items-center justify-between text-xs font-bold text-slate-700 sm:text-sm">
                 <label htmlFor="calc-weight">{c.weightLabel}</label>
                 <span className="rounded-lg bg-white px-2 py-0.5 font-mono text-xs font-extrabold text-teal-800 shadow-2xs">
-                  {weightLbs} {cx.lbsUnit} ({lbsToKg(weightLbs)} {cx.kgUnit})
+                  {metricPrimary
+                    ? `${lbsToKg(weightLbs)} ${cx.kgUnit} (${weightLbs} ${cx.lbsUnit})`
+                    : `${weightLbs} ${cx.lbsUnit} (${lbsToKg(weightLbs)} ${cx.kgUnit})`}
                 </span>
               </div>
               <input
@@ -283,9 +289,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 className="mt-3 h-2 w-full cursor-pointer accent-teal-700"
               />
               <div className="mt-1 flex justify-between text-[10px] font-semibold text-slate-400">
-                <span>65 lbs</span>
-                <span>220 lbs (Std)</span>
-                <span>330 lbs (Wide)</span>
+                <span>{cx.weightMinTick}</span>
+                <span>{cx.weightMidTick}</span>
+                <span>{cx.weightMaxTick}</span>
               </div>
             </div>
 
@@ -293,7 +299,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
               <div className="flex items-center justify-between text-xs font-bold text-slate-700 sm:text-sm">
                 <label htmlFor="calc-height">{c.heightLabel}</label>
                 <span className="rounded-lg bg-white px-2 py-0.5 font-mono text-xs font-extrabold text-teal-800 shadow-2xs">
-                  {inchesToFeet(heightIn)} ({inchesToCm(heightIn)} {cx.cmUnit})
+                  {metricPrimary
+                    ? `${inchesToCm(heightIn)} ${cx.cmUnit} (${inchesToFeet(heightIn)})`
+                    : `${inchesToFeet(heightIn)} (${inchesToCm(heightIn)} ${cx.cmUnit})`}
                 </span>
               </div>
               <input
@@ -307,9 +315,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 className="mt-3 h-2 w-full cursor-pointer accent-teal-700"
               />
               <div className="mt-1 flex justify-between text-[10px] font-semibold text-slate-400">
-                <span>4&apos;0&quot;</span>
-                <span>6&apos;4&quot; (Std)</span>
-                <span>6&apos;9&quot; (Wide)</span>
+                <span>{cx.heightMinTick}</span>
+                <span>{cx.heightMidTick}</span>
+                <span>{cx.heightMaxTick}</span>
               </div>
             </div>
           </div>
@@ -357,7 +365,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 ))}
               </div>
               <span className="text-[11px] font-semibold text-slate-500">
-                8°–35° Head-Up Range
+                {cx.headUpRangeLabel}
               </span>
             </div>
           </div>
@@ -374,7 +382,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
               <span className="font-semibold">{c.portableLabel}</span>
             </span>
             <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-slate-500">
-              {portable ? "3-Piece" : "2-Piece"}
+              {portable ? cx.threePiecePill : cx.twoPiecePill}
             </span>
           </label>
 
@@ -582,11 +590,11 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                   <span>
                     {cx.svgSmoothPull}:{" "}
                     <strong className="text-emerald-300">
-                      {physics.netTractionLbs} {cx.pullUnit}
+                      {displayPull} {cx.pullUnit}
                     </strong>
                   </span>
                   <span className="text-sky-300">
-                    -{physics.estimatedDiscUnloadingPct}% Disc Load
+                    -{physics.estimatedDiscUnloadingPct}% {cx.discLoadShort}
                   </span>
                 </div>
               </div>
@@ -596,7 +604,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
             <div className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center sm:p-3">
                 <p className="whitespace-nowrap text-base font-black text-emerald-400 sm:text-xl">
-                  {physics.netTractionLbs} {cx.pullUnit}
+                  {displayPull} {cx.pullUnit}
                 </p>
                 <p className="mt-0.5 text-[10px] font-semibold leading-tight text-slate-300">
                   {c.netTraction}
@@ -628,12 +636,12 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 </p>
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-300">
                   <ShieldCheck className="h-3 w-3 text-emerald-400" />
-                  60-Day Trial
+                  {cx.trialShort}
                 </span>
               </div>
               <p className="mt-1 text-base font-black text-white">
                 {localizedProduct.name}
-                {boardRec.width === "wide" ? " — Wide Heavy-Duty (330 lbs)" : ""}
+                {boardRec.width === "wide" ? cx.wideSuffix : ""}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-slate-300">
                 {boardRec.width === "wide"
@@ -648,7 +656,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                   </strong>
                 </span>
                 <span className="text-xl font-black text-emerald-400">
-                  {formatUSD(shownDirect)}
+                  {formatUSD(shownDirect, lang)}
                 </span>
               </div>
             </div>

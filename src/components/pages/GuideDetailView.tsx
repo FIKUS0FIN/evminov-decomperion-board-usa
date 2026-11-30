@@ -563,9 +563,9 @@ export function GuideDetailView({
                   {recLocalized.keyFeature}
                 </p>
                 <p className="mt-4 text-2xl font-black text-emerald-400">
-                  {formatUSD(recProduct.directPriceUsd)}{" "}
+                  {formatUSD(recProduct.directPriceUsd, lang)}{" "}
                   <span className="text-xs font-normal text-slate-400">
-                    {ui.common.directLabel} / {formatUSD(recProduct.expressPriceUsd)}{" "}
+                    {ui.common.directLabel} / {formatUSD(recProduct.expressPriceUsd, lang)}{" "}
                     {ui.common.caExpressLabel}
                   </span>
                 </p>

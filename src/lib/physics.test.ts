@@ -7,6 +7,8 @@ import {
   recommendBoardModel,
   recommendIncline,
 } from "@/lib/physics";
+import { buildCalculatorShareText } from "@/i18n/locales/catalog";
+import { LOCALES } from "@/i18n/types";
 
 describe("Biomechanical Traction Physics & Pricing Utilities", () => {
   it("calculates positive net axial traction for standard adult at 18 deg", () => {
@@ -49,5 +51,20 @@ describe("Biomechanical Traction Physics & Pricing Utilities", () => {
     expect(calculateHsaPrice(450)).toBe(315);
     expect(formatUSD(450)).toBe("$450");
     expect(formatKlarnaBiWeekly(450)).toBe("$112.50");
+  });
+
+  it("formats prices and calculator share text with locale conventions and metric units", () => {
+    expect(formatUSD(480, "en")).toMatch(/^\$480(\s+CAD)?$/);
+    expect(formatUSD(480, "fr")).toMatch(/^480\s+\$\s+(US|CAD)$/);
+    expect(formatKlarnaBiWeekly(480, "en")).toMatch(/^\$120\.00(\s+CAD)?$/);
+    expect(formatKlarnaBiWeekly(480, "fr")).toMatch(/^120,00\s+\$\s+(US|CAD)$/);
+    expect(formatKlarnaBiWeekly(480, "pl")).toMatch(/^\$120,00(\s+CAD)?$/);
+
+    expect(buildCalculatorShareText("en", 18, 42, 40, "3-Piece")).toContain("42 lb");
+    for (const loc of LOCALES.filter((l) => l !== "en")) {
+      const text = buildCalculatorShareText(loc, 18, 42, 40, "Board");
+      expect(text).not.toMatch(/\blb\b/i);
+      expect(text).toMatch(/\d+\s?(kg|кг)/);
+    }
   });
 });

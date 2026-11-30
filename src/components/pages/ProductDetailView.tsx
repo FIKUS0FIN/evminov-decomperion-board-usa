@@ -49,6 +49,12 @@ const PDP_CRO_EXTRA: Record<
     videoSub: string;
     demoTitle: string;
     mountTitle: string;
+    playVideoPrefix: string;
+    verifiedEvaluationsSuffix: string;
+    stdWidthTitle: string;
+    stdWidthSub: string;
+    wideWidthTitle: string;
+    wideWidthSub: string;
     compareHeading: string;
     colFeature: string;
     colThreePiece: string;
@@ -65,6 +71,12 @@ const PDP_CRO_EXTRA: Record<
     videoSub: "Verified demonstrations from the official @evminoviusa channel.",
     demoTitle: "Evminov Method Carriage & Glisson Cervical Decompression Demo",
     mountTitle: "16-Inch North American Wood Stud Wall Mounting Guide",
+    playVideoPrefix: "Play video",
+    verifiedEvaluationsSuffix: "verified evaluations & official stores",
+    stdWidthTitle: "26 cm Standard",
+    stdWidthSub: "≤ 100 kg (220 lbs)",
+    wideWidthTitle: "30 cm Wide",
+    wideWidthSub: "> 100 kg (up to 330 lbs)",
     compareHeading: "3-Piece Full-Length vs 2-Piece Compact — Quick Choice Guide",
     colFeature: "Specification",
     colThreePiece: "3-Piece Folding (230–245 cm)",
@@ -96,19 +108,25 @@ const PDP_CRO_EXTRA: Record<
   es: {
     lmnHelperLink: IS_CANADA
       ? "¿Usas seguro de salud en Canadá? Prepara gratis tu plantilla médica →"
-      : "¿Usas HSA/FSA antes del 31 dic.? Crea e imprime tu plantilla LMN gratis →",
-    videoHeading: "Videos Oficiales de Uso e Instalación en Pared",
+      : "¿Usas HSA/FSA o factura detallada? Crea tu plantilla LMN gratis →",
+    videoHeading: "Videos oficiales de uso e instalación en pared",
     videoSub: "Demostraciones verificadas del canal oficial @evminoviusa.",
-    demoTitle: "Técnica Oficial de Descompresión Evminov y Lazo de Glisson",
-    mountTitle: "Guía de Instalación en Montantes de Madera de 16 Pulgadas",
-    compareHeading: "Modelo 3 Piezas vs 2 Piezas Compacta — Comparativa Rápida",
+    demoTitle: "Técnica oficial Evminov y fronda cervical de Glisson",
+    mountTitle: "Guía de instalación en pared de ladrillo, hormigón o viga 16\"",
+    playVideoPrefix: "Reproducir video",
+    verifiedEvaluationsSuffix: "evaluaciones verificadas y tiendas oficiales",
+    stdWidthTitle: "26 cm Estándar",
+    stdWidthSub: "Hasta 100 kg (220 lbs)",
+    wideWidthTitle: "30 cm Reforzada",
+    wideWidthSub: "> 100 kg (hasta 150 kg)",
+    compareHeading: "Modelo 3 piezas vs 2 piezas compacta — comparativa rápida",
     colFeature: "Característica",
-    colThreePiece: "Plegable 3 Piezas (230–245 cm)",
-    colTwoPiece: "Compacta 2 Piezas",
+    colThreePiece: "Plegable 3 piezas (230–245 cm)",
+    colTwoPiece: "Compacta 2 piezas",
     activeBadge: "Viendo",
     rows: [
       {
-        label: "Longitud y Secciones",
+        label: "Longitud y secciones",
         three: "3 secciones • longitud clínica completa 230–245 cm",
         two: "2 secciones • higiene postural diaria compacta",
       },
@@ -118,12 +136,12 @@ const PDP_CRO_EXTRA: Record<
         two: "Cabe rápido en clóset (opción 1 funda)",
       },
       {
-        label: "Anchos Disponibles",
-        three: "26 cm Estándar (≤100 kg) o 30 cm Reforzada (≤150 kg)",
-        two: "26 cm Estándar (≤100 kg) o 30 cm Reforzada (≤150 kg)",
+        label: "Anchos disponibles",
+        three: "26 cm estándar (≤100 kg) o 30 cm reforzada (≤150 kg)",
+        two: "26 cm estándar (≤100 kg) o 30 cm reforzada (≤150 kg)",
       },
       {
-        label: "Recomendada Para",
+        label: "Recomendada para",
         three: "Deportistas altos y recorrido completo de carro",
         two: "Departamentos, oficinas y guardado en segundos",
       },
@@ -131,19 +149,25 @@ const PDP_CRO_EXTRA: Record<
   },
   fr: {
     lmnHelperLink:
-      "Assurance santé / HSA ? Créez et imprimez gratuitement votre attestation →",
-    videoHeading: "Démonstrations Officielles & Installation Murale",
+      "Assurance santé / mutuelle / HSA ? Créez gratuitement votre attestation →",
+    videoHeading: "Démonstrations officielles & installation murale",
     videoSub: "Vidéos vérifiées de la chaîne officielle @evminoviusa.",
-    demoTitle: "Démonstration Technique Evminov et Boucle de Glisson",
-    mountTitle: "Guide de Fixation sur Montant Bois 16 Pouces",
-    compareHeading: "Planche 3 Pièces vs 2 Pièces Compacte — Comparatif Rapide",
+    demoTitle: "Démonstration technique Evminov et sangle cervicale de Glisson",
+    mountTitle: "Guide de fixation murale (béton, brique ou montants bois 16\")",
+    playVideoPrefix: "Lire la vidéo",
+    verifiedEvaluationsSuffix: "évaluations vérifiées & boutiques officielles",
+    stdWidthTitle: "26 cm Standard",
+    stdWidthSub: "Jusqu'à 100 kg",
+    wideWidthTitle: "30 cm Large renforcée",
+    wideWidthSub: "> 100 kg (jusqu'à 150 kg)",
+    compareHeading: "Planche 3 pièces vs 2 pièces compacte — comparatif rapide",
     colFeature: "Critère",
-    colThreePiece: "Pliable 3 Pièces (230–245 cm)",
-    colTwoPiece: "Compacte 2 Pièces",
+    colThreePiece: "Pliable 3 pièces (230–245 cm)",
+    colTwoPiece: "Compacte 2 pièces",
     activeBadge: "Consultée",
     rows: [
       {
-        label: "Longueur & Sections",
+        label: "Longueur & sections",
         three: "3 sections • pleine longueur clinique 230–245 cm",
         two: "2 sections • format compact quotidien",
       },
@@ -154,11 +178,11 @@ const PDP_CRO_EXTRA: Record<
       },
       {
         label: "Largeurs",
-        three: "26 cm Standard (≤100 kg) ou 30 cm Large (≤150 kg)",
-        two: "26 cm Standard (≤100 kg) ou 30 cm Large (≤150 kg)",
+        three: "26 cm standard (≤100 kg) ou 30 cm large (≤150 kg)",
+        two: "26 cm standard (≤100 kg) ou 30 cm large (≤150 kg)",
       },
       {
-        label: "Idéale Pour",
+        label: "Idéale pour",
         three: "Grands gabarits, sportifs et amplitude maximale",
         two: "Appartements, condos et routine express",
       },
@@ -166,15 +190,21 @@ const PDP_CRO_EXTRA: Record<
   },
   de: {
     lmnHelperLink:
-      "HSA/FSA nutzen? Kostenlose ärztliche LMN-Vorlage erstellen & drucken →",
-    videoHeading: "Offizielle Anwendungs- & Montagevideos",
+      "Privatkasse / Gesundheitsbudget / HSA nutzen? Kostenlose Vorlage erstellen →",
+    videoHeading: "Offizielle Anwendungs- & Wandmontage-Videos",
     videoSub: "Verifizierte Anleitungen vom offiziellen Kanal @evminoviusa.",
-    demoTitle: "Offizielle Evminov Technik & Glisson-Schlaufe Demonstration",
-    mountTitle: "Wandmontage-Anleitung für 16-Zoll-Holzständerbauweise",
+    demoTitle: "Offizielle Evminov-Technik & Glisson-Schlinge Demonstration",
+    mountTitle: "Wandmontage-Anleitung (Beton, Mauerwerk & 16\"-Holzständer)",
+    playVideoPrefix: "Video abspielen",
+    verifiedEvaluationsSuffix: "verifizierte Bewertungen & offizielle Shops",
+    stdWidthTitle: "26 cm Standard",
+    stdWidthSub: "Bis 100 kg",
+    wideWidthTitle: "30 cm Verstärkt Breit",
+    wideWidthSub: "> 100 kg (bis 150 kg)",
     compareHeading: "3-teilig Vollformat vs. 2-teilig Kompakt — Schnellvergleich",
     colFeature: "Merkmal",
-    colThreePiece: "3-teilig Faltbar (230–245 cm)",
-    colTwoPiece: "2-teilig Kompakt",
+    colThreePiece: "3-teilig faltbar (230–245 cm)",
+    colTwoPiece: "2-teilig kompakt",
     activeBadge: "Aktiv",
     rows: [
       {
@@ -193,7 +223,7 @@ const PDP_CRO_EXTRA: Record<
         two: "26 cm Standard (≤100 kg) oder 30 cm Breit (≤150 kg)",
       },
       {
-        label: "Optimal Für",
+        label: "Optimal für",
         three: "Sportler, große Personen & voller Schlittenweg",
         two: "Wohnungen, Homeoffice & tägliche Kurz-Routine",
       },
@@ -201,20 +231,26 @@ const PDP_CRO_EXTRA: Record<
   },
   pl: {
     lmnHelperLink: IS_CANADA
-      ? "Korzystasz z Extended Health w Kanadzie? Utwórz i wydrukuj szablon zaświadczenia →"
-      : "Korzystasz z HSA/FSA lub rozliczasz fakturę? Wygeneruj bezpłatny szablon LMN →",
-    videoHeading: "Oficjalne Filmy z Techniką Ćwiczeń i Montażem",
+      ? "Korzystasz z Extended Health w Kanadzie? Utwórz szablon zaświadczenia →"
+      : "Potrzebujesz faktury imiennej (UE) lub szablonu LMN (HSA/FSA)? Utwórz wzór →",
+    videoHeading: "Oficjalne filmy z techniką ćwiczeń i montażem",
     videoSub: "Zweryfikowane instrukcje z oficjalnego kanału @evminoviusa.",
-    demoTitle: "Oficjalna Demonstracja Metody Jewminowa i Pętli Glissona",
-    mountTitle: "Instrukcja Montażu Ściennego (Belki 16 Cali / Ściana Murowana)",
-    compareHeading: "Składana 3-Częściowa vs 2-Częściowa Kompaktowa — Szybkie Porównanie",
+    demoTitle: "Oficjalna demonstracja metody Jewminowa i pętli Glissona",
+    mountTitle: "Instrukcja montażu ściennego (beton, cegła, drewno) i na stojaku",
+    playVideoPrefix: "Odtwórz wideo",
+    verifiedEvaluationsSuffix: "zweryfikowanych ocen i oficjalnych sklepów",
+    stdWidthTitle: "26 cm Standard",
+    stdWidthSub: "Do 100 kg",
+    wideWidthTitle: "30 cm Wzmocniona",
+    wideWidthSub: "> 100 kg (do 150 kg)",
+    compareHeading: "Składana 3-częściowa vs 2-częściowa kompaktowa — szybkie porównanie",
     colFeature: "Parametr",
-    colThreePiece: "Składana 3-Częściowa (230–245 cm)",
-    colTwoPiece: "Kompaktowa 2-Częściowa",
+    colThreePiece: "Składana 3-częściowa (230–245 cm)",
+    colTwoPiece: "Kompaktowa 2-częściowa",
     activeBadge: "Oglądasz",
     rows: [
       {
-        label: "Długość i Segmenty",
+        label: "Długość i segmenty",
         three: "3 segmenty • pełna długość kliniczna 230–245 cm",
         two: "2 segmenty • kompaktowa codzienna higiena kręgosłupa",
       },
@@ -224,12 +260,12 @@ const PDP_CRO_EXTRA: Record<
         two: "Szybkie chowanie w szafie (opcja 1 pokrowiec)",
       },
       {
-        label: "Szerokości Panelu",
+        label: "Szerokości panelu",
         three: "26 cm Standard (≤100 kg) lub 30 cm Wzmocniona (≤150 kg)",
         two: "26 cm Standard (≤100 kg) lub 30 cm Wzmocniona (≤150 kg)",
       },
       {
-        label: "Najlepsza Dla",
+        label: "Najlepsza dla",
         three: "Osób wysokich, sportowców i pełnego zakresu ślizgu",
         two: "Mieszkań, biur i szybkiej codziennej rutyny 10 min",
       },
@@ -238,19 +274,25 @@ const PDP_CRO_EXTRA: Record<
   nl: {
     lmnHelperLink: IS_CANADA
       ? "Via Extended Health / HSA declareren? Maak gratis een artsenbrief-sjabloon →"
-      : "HSA/FSA gebruiken? Maak & print gratis een LMN-sjabloon voor uw arts →",
-    videoHeading: "Officiële Techniek- & Wandmontagevideo's",
+      : "Factuur op naam voor vitaliteitsbudget of HSA/FSA? Maak gratis uw sjabloon →",
+    videoHeading: "Officiële techniek- & wandmontagevideo's",
     videoSub: "Geverifieerde demonstraties van het officiële @evminoviusa-kanaal.",
-    demoTitle: "Officiële Evminov Methode & Glisson-Lus Demonstratie",
-    mountTitle: "Montagegids voor Wandankers (16-Inch Hout / Steen) & Standaard",
-    compareHeading: "3-Delig Volledige Lengte vs. 2-Delig Compact — Snelle Keuzegids",
+    demoTitle: "Officiële Evminov-methode & Glisson-lus demonstratie",
+    mountTitle: "Montagegids voor wandankers (steen, beton, hout) & standaard",
+    playVideoPrefix: "Video afspelen",
+    verifiedEvaluationsSuffix: "geverifieerde beoordelingen & officiële winkels",
+    stdWidthTitle: "26 cm Standaard",
+    stdWidthSub: "Tot 100 kg",
+    wideWidthTitle: "30 cm Versterkt Breed",
+    wideWidthSub: "> 100 kg (tot 150 kg)",
+    compareHeading: "3-delig volledige lengte vs. 2-delig compact — snelle keuzegids",
     colFeature: "Specificatie",
-    colThreePiece: "3-Delig Opvouwbaar (230–245 cm)",
-    colTwoPiece: "2-Delig Compact",
+    colThreePiece: "3-delig opvouwbaar (230–245 cm)",
+    colTwoPiece: "2-delig compact",
     activeBadge: "Bekeken",
     rows: [
       {
-        label: "Lengte & Delen",
+        label: "Lengte & delen",
         three: "3 segmenten • volledige klinische lengte 230–245 cm",
         two: "2 segmenten • compact dagelijks houdingsboard",
       },
@@ -265,7 +307,7 @@ const PDP_CRO_EXTRA: Record<
         two: "26 cm Standaard (≤100 kg) of 30 cm Breed (≤150 kg)",
       },
       {
-        label: "Ideaal Voor",
+        label: "Ideaal voor",
         three: "Sporters, lange personen & volledige schuifslag",
         two: "Appartementen, thuiswerkplek & snelle dagelijkse sessie",
       },
@@ -274,11 +316,17 @@ const PDP_CRO_EXTRA: Record<
   uk: {
     lmnHelperLink: IS_CANADA
       ? "Подаєте на канадську страховку? Сформуйте та роздрукуйте шаблон довідки →"
-      : "Повертаєте ~30% через HSA/FSA? Створіть шаблон довідки LMN для лікаря →",
+      : "Потрібен іменний інвойс або шаблон LMN для HSA/FSA? Створіть довідку →",
     videoHeading: "Офіційні відео техніки занять і монтажу на стіну",
     videoSub: "Перевірені інструкції з офіційного каналу @evminoviusa.",
     demoTitle: "Демонстрація занять на Профілакторі Євмінова та з петлею Гліссона",
-    mountTitle: "Монтаж кріплення на американський/канадський дерев’яний брус 16 дюймів",
+    mountTitle: "Монтаж кріплення на цеглу, бетон або дерев’яний брус 16\"",
+    playVideoPrefix: "Відтворити відео",
+    verifiedEvaluationsSuffix: "перевірених оцінок та офіційних магазинів",
+    stdWidthTitle: "26 см Стандарт",
+    stdWidthSub: "До 100 кг",
+    wideWidthTitle: "30 см Посилена широка",
+    wideWidthSub: "> 100 кг (до 150 кг)",
     compareHeading: "Профілактор з 3-х частин чи компактний з 2-х частин — що обрати",
     colFeature: "Параметр",
     colThreePiece: "З 3-х частин (повні 230–245 см)",
@@ -310,11 +358,17 @@ const PDP_CRO_EXTRA: Record<
   ru: {
     lmnHelperLink: IS_CANADA
       ? "Подаёте на канадскую страховку? Подготовьте шаблон справки для врача →"
-      : "Возвращаете ~30% через HSA/FSA? Создайте шаблон справки LMN для врача →",
+      : "Нужен именной инвойс или шаблон LMN для HSA/FSA? Создайте справку →",
     videoHeading: "Официальные видео техники занятий и монтажа на стену",
     videoSub: "Проверенные инструкции с официального канала @evminoviusa.",
     demoTitle: "Демонстрация занятий на Профилакторе Евминова и с петлёй Глиссона",
-    mountTitle: "Монтаж крепления в деревянную стойку стены 16 дюймов",
+    mountTitle: "Монтаж крепления в бетон, кирпич или деревянную стойку 16\"",
+    playVideoPrefix: "Воспроизвести видео",
+    verifiedEvaluationsSuffix: "проверенных оценок и официальных магазинов",
+    stdWidthTitle: "26 см Стандарт",
+    stdWidthSub: "До 100 кг",
+    wideWidthTitle: "30 см Усиленная широкая",
+    wideWidthSub: "> 100 кг (до 150 кг)",
     compareHeading: "Модель из 3-х частей или компактная из 2-х частей — что выбрать",
     colFeature: "Параметр",
     colThreePiece: "Из 3-х частей (полные 230–245 см)",
@@ -453,7 +507,7 @@ export function ProductDetailView({
                   ))}
                 </span>
                 <span>
-                  {ratingStats.ratingValue} ★ ({ratingStats.reviewCount}+ verified evaluations & official stores)
+                  {ratingStats.ratingValue} ★ ({ratingStats.reviewCount}+ {cro.verifiedEvaluationsSuffix})
                 </span>
               </a>
             </div>
@@ -469,15 +523,15 @@ export function ProductDetailView({
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
                   <p className="text-3xl font-black text-slate-950">
-                    {formatUSD(shownPrice)}
+                    {formatUSD(shownPrice, lang)}
                     {applyHsaSavings && (
                       <span className="ml-2 text-base font-normal text-slate-400 line-through">
-                        {formatUSD(activePrice)}
+                        {formatUSD(activePrice, lang)}
                       </span>
                     )}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice)} {pd.klarnaAprSuffix}
+                    {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice, lang)} {pd.klarnaAprSuffix}
                   </p>
                 </div>
                 <button
@@ -505,7 +559,7 @@ export function ProductDetailView({
                 >
                   <span className="block">{ui.usExpressLabel}</span>
                   <span className="mt-0.5 block text-sm font-black text-teal-800">
-                    {formatUSD(getProductPrice(product, boardWidth, "express"))}
+                    {formatUSD(getProductPrice(product, boardWidth, "express"), lang)}
                   </span>
                 </button>
                 <button
@@ -519,7 +573,7 @@ export function ProductDetailView({
                 >
                   <span className="block">{ui.directPriceLabel}</span>
                   <span className="mt-0.5 block text-sm font-black text-slate-900">
-                    {formatUSD(getProductPrice(product, boardWidth, "direct"))}
+                    {formatUSD(getProductPrice(product, boardWidth, "direct"), lang)}
                   </span>
                 </button>
               </div>
@@ -548,9 +602,9 @@ export function ProductDetailView({
                       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   }`}
                 >
-                  <span className="block">26 cm Standard</span>
+                  <span className="block">{cro.stdWidthTitle}</span>
                   <span className="mt-0.5 block text-[11px] font-normal opacity-80">
-                    ≤ 100 kg (220 lbs)
+                    {cro.stdWidthSub}
                   </span>
                 </button>
                 <button
@@ -563,10 +617,10 @@ export function ProductDetailView({
                   }`}
                 >
                   <span className="block">
-                    30 cm Wide (+{formatUSD(wideDelta)})
+                    {cro.wideWidthTitle} (+{formatUSD(wideDelta, lang)})
                   </span>
                   <span className="mt-0.5 block text-[11px] font-normal opacity-80">
-                    &gt; 100 kg (up to 330 lbs)
+                    {cro.wideWidthSub}
                   </span>
                 </button>
               </div>
@@ -697,6 +751,7 @@ export function ProductDetailView({
                 videoId={SITE_CONFIG.videos.methodDemo.id}
                 title={cro.demoTitle}
                 thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
+                playAriaPrefix={cro.playVideoPrefix}
               />
               <p className="mt-2 text-xs font-bold text-slate-800">{cro.demoTitle}</p>
             </div>
@@ -705,6 +760,7 @@ export function ProductDetailView({
                 videoId={SITE_CONFIG.videos.wallMounting.id}
                 title={cro.mountTitle}
                 thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
+                playAriaPrefix={cro.playVideoPrefix}
               />
               <p className="mt-2 text-xs font-bold text-slate-800">{cro.mountTitle}</p>
             </div>
@@ -793,7 +849,7 @@ export function ProductDetailView({
                 <p className="mt-1 text-xs text-slate-600">{acc.spec[lang]}</p>
                 <div className="mt-auto flex items-center justify-between pt-3">
                   <span className="text-base font-black text-slate-950">
-                    {formatUSD(acc.priceUsd)}
+                    {formatUSD(acc.priceUsd, lang)}
                   </span>
                   <Link
                     href={`${getLocalizedHref("/order/", lang)}?product=${product.slug}&width=${boardWidth}&addon=${acc.id}&step=1#order-form`}
@@ -858,7 +914,7 @@ export function ProductDetailView({
                   {rl.name}
                 </p>
                 <p className="mt-2 text-sm font-black text-slate-900">
-                  {pd.fromPrefix} {formatUSD(item.directPriceUsd)}
+                  {pd.fromPrefix} {formatUSD(item.directPriceUsd, lang)}
                 </p>
               </Link>
               );

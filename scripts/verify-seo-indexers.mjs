@@ -34,7 +34,7 @@ const warnings = [];
 const FORBIDDEN_PATTERNS = [
   { regex: /\bbackbrush\b/i, label: "Forbidden legacy name 'BackBrush'" },
   { regex: /dQw4w9WgXcQ/i, label: "Rickroll placeholder YouTube ID" },
-  { regex: /555-7746|555-SPINE|555-38-89/i, label: "Fake 555 phone number" },
+  { regex: /555-7746|555-SPINE|555-38-89|555-0199/i, label: "Fake 555 phone number" },
   { regex: /4242\s*4242\s*4242\s*4242/i, label: "Fake Stripe test card prompt" },
   { regex: /FDA\s+Listed\s*[—-]\s*Class\s+I/i, label: "Unverified FDA Class I Medical Device claim" },
   { regex: /HIPAA-Compliant/i, label: "Unverified HIPAA compliance claim" },

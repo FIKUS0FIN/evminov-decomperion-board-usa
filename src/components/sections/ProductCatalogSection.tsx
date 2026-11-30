@@ -74,6 +74,28 @@ const RATING_SUFFIX: Record<Locale, string> = {
   ru: "проверенные оценки и официальные магазины",
 };
 
+const WIDE_30_LABEL: Record<Locale, string> = {
+  en: "30 cm Wide (>100 kg):",
+  es: "30 cm Reforzada (>100 kg):",
+  fr: "30 cm Large (>100 kg) :",
+  de: "30 cm Breit (>100 kg):",
+  pl: "30 cm Wzmocniona (>100 kg):",
+  nl: "30 cm Breed (>100 kg):",
+  uk: "30 см Посилена (>100 кг):",
+  ru: "30 см Усиленная (>100 кг):",
+};
+
+const SCROLL_CONTROLS: Record<Locale, { left: string; right: string }> = {
+  en: { left: "Scroll left", right: "Scroll right" },
+  es: { left: "Desplazar a la izquierda", right: "Desplazar a la derecha" },
+  fr: { left: "Faire défiler à gauche", right: "Faire défiler à droite" },
+  de: { left: "Nach links scrollen", right: "Nach rechts scrollen" },
+  pl: { left: "Przewiń w lewo", right: "Przewiń w prawo" },
+  nl: { left: "Naar links scrollen", right: "Naar rechts scrollen" },
+  uk: { left: "Прокрутити ліворуч", right: "Прокрутити праворуч" },
+  ru: { left: "Прокрутить влево", right: "Прокрутить вправо" },
+};
+
 export function ProductCard({
   product,
   lang,
@@ -275,36 +297,38 @@ export function ProductCard({
                 {applyHsaSavings ? ui.hsaEstimatedLabel : ui.directPriceLabel}
               </span>
               <span className="text-2xl font-black text-slate-950">
-                {formatUSD(directShown)}
+                {formatUSD(directShown, lang)}
                 {applyHsaSavings && (
                   <span className="ml-1.5 text-xs font-normal text-slate-400 line-through">
-                    {formatUSD(product.directPriceUsd)}
+                    {formatUSD(product.directPriceUsd, lang)}
                   </span>
                 )}
               </span>
             </div>
             <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
               <span>{ui.usExpressLabel}</span>
-              <strong className="text-teal-800">{formatUSD(expressShown)}</strong>
+              <strong className="text-teal-800">{formatUSD(expressShown, lang)}</strong>
             </div>
             <div className="mt-1.5 flex items-center justify-between border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-600">
-              <span>30 cm Wide (&gt;100 kg):</span>
+              <span>{WIDE_30_LABEL[lang]}</span>
               <strong className="text-slate-900">
                 {formatUSD(
                   applyHsaSavings
                     ? calculateHsaPrice(product.wideDirectPriceUsd)
-                    : product.wideDirectPriceUsd
+                    : product.wideDirectPriceUsd,
+                  lang
                 )}{" "}
                 /{" "}
                 {formatUSD(
                   applyHsaSavings
                     ? calculateHsaPrice(product.wideExpressPriceUsd)
-                    : product.wideExpressPriceUsd
+                    : product.wideExpressPriceUsd,
+                  lang
                 )}
               </strong>
             </div>
             <p className="mt-1.5 text-[11px] text-slate-500">
-              {ui.klarnaLabel} {formatKlarnaBiWeekly(product.directPriceUsd)} {cc.klarnaAprSuffix}
+              {ui.klarnaLabel} {formatKlarnaBiWeekly(product.directPriceUsd, lang)} {cc.klarnaAprSuffix}
             </p>
           </div>
 
@@ -473,7 +497,8 @@ export function ProductCatalogSection({
                       {formatUSD(
                         applyHsaSavings
                           ? calculateHsaPrice(item.priceUsd)
-                          : item.priceUsd
+                          : item.priceUsd,
+                        lang
                       )}
                     </span>
                     <Link
@@ -572,7 +597,7 @@ export function ProductCatalogSection({
             <button
               type="button"
               onClick={() => scrollBox(-1)}
-              aria-label="Scroll left"
+              aria-label={SCROLL_CONTROLS[lang].left}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition hover:border-teal-600 hover:text-teal-700"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -580,7 +605,7 @@ export function ProductCatalogSection({
             <button
               type="button"
               onClick={() => scrollBox(1)}
-              aria-label="Scroll right"
+              aria-label={SCROLL_CONTROLS[lang].right}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition hover:border-teal-600 hover:text-teal-700"
             >
               <ChevronRight className="h-4 w-4" />

@@ -15,7 +15,8 @@ import { GUIDES } from "@/data/guides";
 import { GLOBAL_FAQS } from "@/data/faq";
 import { CENTERS } from "@/data/heritage";
 import { CONDITIONS } from "@/data/conditions";
-import { VERIFIED_REVIEWS, GLOBAL_BRAND_RATING } from "@/data/reviews";
+import { VERIFIED_REVIEWS, GLOBAL_BRAND_RATING, formatLocalizedPublishedRelative } from "@/data/reviews";
+import { CLINICS_B2B_COPY } from "@/i18n/locales/clinics";
 import { US_STATES } from "@/data/us-states";
 import {
   getLocalizedComparisonMeta,
@@ -166,11 +167,12 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
       CENTERS,
       CONDITIONS,
       VERIFIED_REVIEWS,
+      CLINICS_B2B_COPY,
     });
     expect(serialized).not.toMatch(/backbrush/i);
     expect(serialized).not.toMatch(/78 Kanatna/i);
     expect(serialized).not.toMatch(/dQw4w9WgXcQ/i);
-    expect(serialized).not.toMatch(/555-7746|555-SPINE|555-38-89/);
+    expect(serialized).not.toMatch(/555-7746|555-SPINE|555-38-89|555-0199/);
     expect(serialized).not.toMatch(/apex-root\.com/i);
     expect(serialized).not.toMatch(/FDA Listed/i);
     expect(serialized).not.toMatch(/HIPAA-Compliant/i);
@@ -185,6 +187,12 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     } = await import("@/lib/regional-content");
     const { IS_CANADA } = await import("@/lib/region-config");
 
+    const enBrief = getRegionalMarketBrief({
+      silo: "guide",
+      slug: "drx9000-spinal-decompression-therapy-cost-vs-home-board-guide",
+      lang: "en",
+    });
+
     for (const loc of LOCALES) {
       const brief = getRegionalMarketBrief({
         silo: "guide",
@@ -194,10 +202,18 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
       expect(brief.heading.length).toBeGreaterThan(8);
       expect(brief.bullets.length).toBeGreaterThanOrEqual(2);
       expect(brief.regionalFaqs.length).toBeGreaterThanOrEqual(1);
+      if (loc !== "en") {
+        expect(brief.provenanceLine).not.toBe(enBrief.provenanceLine);
+      }
+      if (loc !== "uk" && loc !== "ru") {
+        expect(formatLocalizedPublishedRelative("3 місяці тому", loc)).not.toBe("3 місяці тому");
+      } else {
+        expect(formatLocalizedPublishedRelative("3 місяці тому", loc).length).toBeGreaterThan(5);
+      }
       if (IS_CANADA) {
         expect(brief.heading + " " + brief.bullets.join(" ")).toMatch(/CAD|CRA|Sun Life|Manulife/i);
       } else {
-        expect(brief.heading + " " + brief.bullets.join(" ")).toMatch(/HSA|FSA|USD|502|US/i);
+        expect(brief.heading + " " + brief.bullets.join(" ")).toMatch(/HSA|FSA|USD|502|US|EU|HS 9506\.91/i);
       }
     }
 
