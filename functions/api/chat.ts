@@ -13,12 +13,77 @@ interface Env {
   GEMINI_API_KEY?: string;
 }
 
-type ChatLocale = "en" | "es" | "fr" | "de" | "pl" | "nl" | "uk" | "ru";
+export type ChatLocale = "en" | "es" | "fr" | "de" | "pl" | "nl" | "uk" | "ru";
+export type SpineGoal =
+  | "hernia"
+  | "sciatica"
+  | "neck"
+  | "scoliosis"
+  | "athlete"
+  | "stenosis"
+  | "posture";
+export type ShippingZone = "us" | "canada" | "eu_uk" | "ukraine" | "long_haul";
 
-interface QuickLink {
+export interface QuickLink {
   label: string;
   href: string;
   external?: boolean;
+}
+
+export interface ConciergeRecommendation {
+  badge: string;
+  modelSlug: "3-piece-travel-board" | "2-piece-folding-board";
+  modelTitle: string;
+  width: "standard" | "wide";
+  widthLabel: string;
+  angleRange: string;
+  angleAndPull: string;
+  priceSummary: string;
+  shippingSummary: string;
+  accessoriesIncluded: string[];
+  orderUrl: string;
+  ctaLabel: string;
+}
+
+export interface ConversationProfile {
+  lang: ChatLocale;
+  weightKg: number | null;
+  weightLbs: number | null;
+  heightCm: number | null;
+  goal: SpineGoal | null;
+  hasRedFlags: boolean;
+  isRenterOrNoDrill: boolean;
+  wantsCompact2Piece: boolean;
+  explicitWide: boolean;
+  shippingZone: ShippingZone;
+  b2bStations: number | null;
+}
+
+export interface ChatResponsePayload {
+  reply: string;
+  mode: "gemini_flash" | "workers_ai" | "biomechanical_engine";
+  model?: string;
+  lang: ChatLocale;
+  recommendation?: ConciergeRecommendation;
+  safetyAlert?: string;
+  quickLinks: QuickLink[];
+  followUps: string[];
+}
+
+const VALID_LOCALES = new Set<ChatLocale>([
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pl",
+  "nl",
+  "uk",
+  "ru",
+]);
+
+function normalizeLocale(raw: string | undefined): ChatLocale {
+  const code = (raw || "en").toLowerCase().slice(0, 2) as ChatLocale;
+  return VALID_LOCALES.has(code) ? code : "en";
 }
 
 function detectLocale(requestedLang: string | undefined, message: string): ChatLocale {
@@ -29,50 +94,929 @@ function detectLocale(requestedLang: string | undefined, message: string): ChatL
     return requestedLang === "ru" ? "ru" : "uk";
   }
   if (
-    /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|\b(cześć|dzień dobry|kręgosłup|deska|profilaktor|cena|wysyłka|dostawa|polska)\b/i.test(
+    /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]|\b(cześć|dzień dobry|kręgosłup|deska|profilaktor|cena|wysyłka|dostawa|polska|warszawa|kraków)\b/i.test(
       txt
     )
   ) {
     return "pl";
   }
   if (
-    /\b(hallo|goedendag|rugklachten|wervelkolom|verzending|bezorging|prijs|nederland|belgië|alstublieft|dank je)\b/i.test(
+    /\b(hallo|goedendag|rugklachten|wervelkolom|verzending|bezorging|prijs|nederland|belgië|amsterdam|alstublieft|dank je)\b/i.test(
       txt
     )
   ) {
     return "nl";
   }
-  if (/[äöüßÄÖÜ]|\b(und|oder|rücken|bandscheibe|gewicht|brett|preis)\b/i.test(txt)) {
+  if (
+    /[äöüßÄÖÜ]|\b(und|oder|rücken|bandscheibe|gewicht|brett|preis|berlin|münchen|wien|zürich)\b/i.test(
+      txt
+    )
+  ) {
     return "de";
   }
-  if (/[¿¡ñ]|\b(hola|espalda|precio|tabla|envío|ciática)\b/i.test(txt)) {
+  if (/[¿¡ñ]|\b(hola|espalda|precio|tabla|envío|ciática|hernia|cuello|madrid)\b/i.test(txt)) {
     return "es";
   }
-  if (/\b(bonjour|dos|prix|planche|livraison|sciatique|merci)\b/i.test(txt)) {
+  if (/\b(bonjour|dos|prix|planche|livraison|sciatique|merci|montréal|québec|paris)\b/i.test(txt)) {
     return "fr";
   }
-  if (
-    requestedLang === "es" ||
-    requestedLang === "fr" ||
-    requestedLang === "de" ||
-    requestedLang === "pl" ||
-    requestedLang === "nl" ||
-    requestedLang === "uk" ||
-    requestedLang === "ru"
-  ) {
-    return requestedLang;
-  }
-  return "en";
+  return normalizeLocale(requestedLang);
 }
 
-function getLocalePrefix(lang: ChatLocale): string {
+export function getLocalePrefix(lang: ChatLocale): string {
   return lang === "en" ? "" : `/${lang}`;
 }
 
-function extractAiText(res: {
-  response?: string;
-  choices?: Array<{ message?: { content?: string | null } }>;
-} | null | undefined): string {
+function parseSingleMetricChunk(text: string): {
+  weightKg: number | null;
+  weightLbs: number | null;
+  heightCm: number | null;
+} {
+  let weightKg: number | null = null;
+  let weightLbs: number | null = null;
+  let heightCm: number | null = null;
+
+  const kgMatches = [
+    ...text.matchAll(
+      /(\d{2,3})\s*(?:kg|кг|kilo(?:s|gram(?:s|me)?)?|кілограм(?:ів)?|килограмм(?:ов)?)/gi
+    ),
+  ];
+  if (kgMatches.length > 0) {
+    const val = Number(kgMatches[kgMatches.length - 1][1]);
+    if (val >= 25 && val <= 250) {
+      weightKg = val;
+      weightLbs = Math.round(val * 2.20462);
+    }
+  }
+
+  const lbMatches = [
+    ...text.matchAll(/(\d{2,3})\s*(?:lbs?|pounds?|фунт(?:ів|ов)?)/gi),
+  ];
+  if (lbMatches.length > 0) {
+    const val = Number(lbMatches[lbMatches.length - 1][1]);
+    if (val >= 55 && val <= 550) {
+      weightLbs = val;
+      weightKg = Math.round(val / 2.20462);
+    }
+  }
+
+  if (weightKg === null && weightLbs === null) {
+    const ctxWeightMatch = text.match(
+      /(?:вага|важу|вес|вешу|weigh|weight|waga|ważę|gewicht|peso|poids)\s*[:=]?\s*(\d{2,3})/i
+    );
+    if (ctxWeightMatch) {
+      const val = Number(ctxWeightMatch[1]);
+      if (val >= 35 && val <= 165) {
+        weightKg = val;
+        weightLbs = Math.round(val * 2.20462);
+      } else if (val > 165 && val <= 400) {
+        weightLbs = val;
+        weightKg = Math.round(val / 2.20462);
+      }
+    }
+  }
+
+  const cmMatches = [...text.matchAll(/(1[2-9]\d|2[0-2]\d)\s*(?:cm|см)/gi)];
+  if (cmMatches.length > 0) {
+    heightCm = Number(cmMatches[cmMatches.length - 1][1]);
+  }
+
+  const meterMatches = [...text.matchAll(/\b([12])[.,](\d{2})\s*(?:m|м)\b/gi)];
+  if (meterMatches.length > 0 && !heightCm) {
+    const cmVal = Number(meterMatches[meterMatches.length - 1][1]) * 100 +
+      Number(meterMatches[meterMatches.length - 1][2]);
+    if (cmVal >= 120 && cmVal <= 225) {
+      heightCm = cmVal;
+    }
+  }
+
+  const ftMatch = text.match(/\b([4-7])\s*(?:'|′|ft\.?)\s*(\d{1,2})?\b/i);
+  if (ftMatch && !heightCm) {
+    const inches = Number(ftMatch[1]) * 12 + Number(ftMatch[2] || 0);
+    if (inches >= 48 && inches <= 88) {
+      heightCm = Math.round(inches * 2.54);
+    }
+  }
+
+  return { weightKg, weightLbs, heightCm };
+}
+
+function detectGoal(text: string): SpineGoal | null {
+  if (/stenosis|narrowing|стеноз|каналу|канал|wirbelkanal|stenose|sténose|zwężenie/i.test(text)) {
+    return "stenosis";
+  }
+  if (/sciatic|piriformis|сідаль|сіднич|седалищ|ішіас|ишиас|ischias|rwa kulszowa|ciática|sciatique/i.test(text)) {
+    return "sciatica";
+  }
+  if (/neck|cervical|glisson|c4|c5|c6|c7|tech.?neck|шия|шийн|шея|шейн|петл|nacken|hws|szyjn|nek|cuello|cou|nuque/i.test(text)) {
+    return "neck";
+  }
+  if (/scoliosis|asymmetr|сколіоз|сколиоз|skoliose|skolioza|scoliose|escoliosis|posture|осанк|постава|haltung/i.test(text)) {
+    return "scoliosis";
+  }
+  if (/athlete|deadlift|squat|runner|running|gym|crossfit|sport|атлет|спорт|штанг|біг|бег|stanow|martwy|siłown/i.test(text)) {
+    return "athlete";
+  }
+  if (/hernia|bulg|protrus|l4|l5|s1|disc|disk|гриж|грыж|протруз|диск|остеохондр|bandscheib|dyskopat|wypuklin|hernie/i.test(text)) {
+    return "hernia";
+  }
+  return null;
+}
+
+export function extractConversationProfile(
+  history: Array<{ role: string; content: string }>,
+  latestMessage: string,
+  requestedLang?: string,
+  defaultIsCanada = false
+): ConversationProfile {
+  const userTurns = history
+    .filter((m) => m.role === "user" && typeof m.content === "string")
+    .map((m) => m.content);
+  const allUserText = [...userTurns, latestMessage].join(" \n ");
+  const lang = detectLocale(requestedLang, latestMessage || allUserText);
+
+  let weightKg: number | null = null;
+  let weightLbs: number | null = null;
+  let heightCm: number | null = null;
+
+  for (const turn of [...userTurns, latestMessage]) {
+    const parsed = parseSingleMetricChunk(turn);
+    if (parsed.weightKg !== null) weightKg = parsed.weightKg;
+    if (parsed.weightLbs !== null) weightLbs = parsed.weightLbs;
+    if (parsed.heightCm !== null) heightCm = parsed.heightCm;
+  }
+
+  const goal = detectGoal(latestMessage) || detectGoal(allUserText);
+
+  const hasRedFlags =
+    /cauda\s*equina|loss\s*of\s*(?:bladder|bowel)|foot\s*drop|progressive\s*weakness|numbness\s*in\s*groin|saddle\s*anesthesia|recent\s*(?:spine|spinal)\s*surgery|spinal\s*fusion|acute\s*fracture|severe\s*osteoporosis|spondylolisthesis|retinal\s*detachment|uncontrolled\s*(?:hypertension|blood\s*pressure)|нетримання|оніміння\s*паху|стопа\s*звиса|недавн[аій]\s*операц|після\s*операц|перелом\s*хреб|остеопороз|спондилолістез|відшарування\s*сітків|недержание|онемение\s*паха|после\s*операции|перелом\s*позвоноч|спондилолистез/i.test(
+      allUserText
+    );
+
+  const isRenterOrNoDrill =
+    /no.?drill|without\s*drill|renter|renting|apartment|condo|stand|ladder|swedish\s*wall|шведськ|шведск|без\s*свердл|без\s*сверл|стійк|стойк|оренд|аренд|съёмн|квартир|ohne\s*bohr|mieter|mietwohnung|leiterständer|bez\s*wierc|wynajm|stojak|zonder\s*boren|huurwoning|standaard|sin\s*taladr|alquiler|sans\s*perç|locataire/i.test(
+      allUserText
+    );
+
+  const wantsCompact2Piece =
+    /2-?piece|2\s*sections?|2\s*част|2\s*секц|toothbrush|щітк|щётк|compact|closet|under\s*bed|kompakt|2-?teilig|2-?częściow|2-?delig|2\s*piezas|2\s*pièces/i.test(
+      allUserText
+    );
+
+  const explicitWide =
+    /wide|heavy.?duty|30\s*cm|30\s*см|широк|посилен|усилен|breit|verstärkt|szerok|wzmocn|breed|versterkt|anch[oa]|renforc/i.test(
+      allUserText
+    );
+
+  let shippingZone: ShippingZone = defaultIsCanada ? "canada" : "us";
+  if (
+    /\b(poland|polska|warsaw|warszawa|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|germany|deutschland|berlin|munich|münchen|hamburg|netherlands|nederland|holland|amsterdam|rotterdam|utrecht|belgium|belgië|brussels|france|paris|lyon|spain|españa|madrid|barcelona|italy|italia|rome|milan|austria|vienna|wien|sweden|stockholm|czech|prague|uk|united\s*kingdom|london|britain|ireland|dublin|switzerland|zürich|norway|oslo|europe|eu|ue)\b/i.test(
+      allUserText
+    ) ||
+    /(?:польщ|польш|варшав|краков|вроцлав|гданьск|німеччин|герман|берлін|берлин|мюнхен|нідерланд|нидерланд|амстердам|голланд|бельгі|бельги|франці|франци|париж|іспан|испан|мадрид|барселон|італі|итал|австрі|австри|відень|вена|британі|британи|лондон|швейцар|європ|европ|(?:^|\s)[єе]с(?=\s|$|[.,!?]))/i.test(
+      allUserText
+    )
+  ) {
+    shippingZone = "eu_uk";
+  } else if (
+    /\b(australia|sydney|melbourne|brisbane|perth|new\s*zealand|auckland|uae|dubai|abu\s*dhabi|israel|tel\s*aviv|japan|tokyo|korea|seoul|singapore|brazil|chile|argentina)\b/i.test(
+      allUserText
+    ) ||
+    /(?:австрал|дуба[їй]|оае|оаэ|ізраїл|израил|японі|япони|сінгапур|сингапур)/i.test(allUserText)
+  ) {
+    shippingZone = "long_haul";
+  } else if (
+    /\b(ukraine|kyiv|kiev|lviv|odesa|odessa|kharkiv|dnipro)\b/i.test(allUserText) ||
+    /(?:україн|украин|київ|києв|киев|львів|львов|одес|харків|харьков|дніпр|днепр)/i.test(
+      allUserText
+    )
+  ) {
+    shippingZone = "ukraine";
+  } else if (
+    /\b(canada|toronto|montreal|montréal|vancouver|calgary|ottawa|edmonton|quebec|québec|ontario|alberta)\b/i.test(
+      allUserText
+    ) ||
+    /(?:канад|торонто|монреал|ванкувер|калгар|оттав|квебек|онтаріо|онтарио|альберт)/i.test(
+      allUserText
+    )
+  ) {
+    shippingZone = "canada";
+  }
+
+  let b2bStations: number | null = null;
+  const isB2bIntent =
+    /\b(clinic|clinics|studio|rehab\s*center|physical\s*therapy|physiotherapy|chiro|chiropractor|wholesale|b2b|bulk|fleet|multi.?station|praxis|klinik|gabinet|kliniek|clínica|clinique)\b/i.test(
+      allUserText
+    ) ||
+    /(?:клінік|клиник|студі|студи|фізіотерап|физиотерап|реабілітаційн|реабилитацион|оптов)/i.test(
+      allUserText
+    );
+  if (isB2bIntent) {
+    const stMatch = allUserText.match(
+      /(\d{1,2})\s*(?:board|boards|station|stations|unit|units|дошок|доск|шт|desek|deski|borden|tablas|planches)/i
+    );
+    b2bStations = stMatch ? Number(stMatch[1]) : 4;
+  }
+
+  return {
+    lang,
+    weightKg,
+    weightLbs,
+    heightCm,
+    goal,
+    hasRedFlags,
+    isRenterOrNoDrill,
+    wantsCompact2Piece,
+    explicitWide,
+    shippingZone,
+    b2bStations,
+  };
+}
+
+export function sanitizeComplianceReply(text: string, isCanada: boolean): string {
+  const replacementBoard = isCanada ? "Evminov Board" : "Evminov Spine Decompression Board";
+  let clean = text
+    .replace(/\bBack\s*Brush\b/gi, replacementBoard)
+    .replace(/\bFDA[\s-]*(?:Listed(?:\s+Class\s*I+)?|approved|cleared)\b/gi, "General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030)")
+    .replace(/\bHIPAA[\s-]*compliant\b/gi, "private encrypted intake")
+    .replace(/\bISO[\s-]*13485\b/gi, "patented since 1996")
+    .replace(/\b180\s*€/g, isCanada ? "$620 CAD" : "$455 USD")
+    .replace(/\$450\b/g, isCanada ? "$620 CAD" : "$455")
+    .replace(/\$349\b/g, isCanada ? "$620 CAD" : "$455")
+    .replace(/launches?\s+early\s+next\s+year|launches?\s+in\s+the\s+new\s+year/gi, "is finalized individually with an official invoice & secure payment link")
+    .trim();
+  return clean;
+}
+
+function getGoalProtocol(goal: SpineGoal | null): {
+  minAngle: number;
+  maxAngle: number;
+  midAngle: number;
+  duration: string;
+} {
+  switch (goal) {
+    case "neck":
+    case "stenosis":
+      return { minAngle: 8, maxAngle: 12, midAngle: 10, duration: "3–8 min" };
+    case "hernia":
+      return { minAngle: 10, maxAngle: 14, midAngle: 12, duration: "8–10 min" };
+    case "sciatica":
+    case "scoliosis":
+      return { minAngle: 10, maxAngle: 15, midAngle: 13, duration: "8–12 min" };
+    case "athlete":
+      return { minAngle: 18, maxAngle: 25, midAngle: 20, duration: "10–12 min" };
+    case "posture":
+    default:
+      return { minAngle: 12, maxAngle: 18, midAngle: 15, duration: "10 min" };
+  }
+}
+
+export function computeConciergeRecommendation(
+  profile: ConversationProfile,
+  isCanada: boolean,
+  origin: string
+): { recommendation: ConciergeRecommendation; safetyAlert?: string } {
+  const { lang } = profile;
+  const prefix = getLocalePrefix(lang);
+
+  const needsWide =
+    (profile.weightKg !== null && profile.weightKg > 100) ||
+    (profile.weightLbs !== null && profile.weightLbs > 220) ||
+    (profile.heightCm !== null && profile.heightCm > 193) ||
+    profile.explicitWide;
+
+  const width: "standard" | "wide" = needsWide ? "wide" : "standard";
+  const modelSlug: "3-piece-travel-board" | "2-piece-folding-board" =
+    profile.wantsCompact2Piece ? "2-piece-folding-board" : "3-piece-travel-board";
+
+  const protocol = getGoalProtocol(profile.goal);
+  const angleRange = `${protocol.minAngle}°–${protocol.maxAngle}°`;
+
+  let pullText = "";
+  if (profile.weightLbs !== null) {
+    const rad = (protocol.midAngle * Math.PI) / 180;
+    const pullLbs = Math.max(
+      8,
+      Math.round(
+        profile.weightLbs * Math.sin(rad) -
+          profile.weightLbs * Math.cos(rad) * 0.08
+      )
+    );
+    const pullKg = Math.round(pullLbs / 2.20462);
+    pullText =
+      lang === "en"
+        ? ` (~${pullLbs} lbs / ~${pullKg} kg @ ${protocol.midAngle}°)`
+        : ` (~${pullKg} ${lang === "uk" || lang === "ru" ? "кг" : "kg"} @ ${protocol.midAngle}°)`;
+  }
+
+  // Exact Single Source of Truth pricing
+  const priceDirect =
+    modelSlug === "3-piece-travel-board"
+      ? width === "wide"
+        ? isCanada ? 735 : 510
+        : isCanada ? 635 : 480
+      : width === "wide"
+      ? isCanada ? 705 : 495
+      : isCanada ? 620 : 455;
+
+  const priceExpress =
+    modelSlug === "3-piece-travel-board"
+      ? width === "wide"
+        ? isCanada ? 835 : 630
+        : isCanada ? 777 : 595
+      : width === "wide"
+      ? isCanada ? 830 : 595
+      : isCanada ? 770 : 565;
+
+  const surcharge = profile.shippingZone === "long_haul" ? (isCanada ? 90 : 65) : 0;
+  const standPrice = isCanada ? 395 : 275;
+  const hooksPrice = isCanada ? 50 : 35;
+
+  const fmt = (n: number) =>
+    isCanada ? `$${n} CAD` : `$${n}`;
+
+  const shippingModeForUrl =
+    profile.shippingZone === "eu_uk" ||
+    profile.shippingZone === "ukraine" ||
+    profile.shippingZone === "long_haul"
+      ? "direct"
+      : "direct";
+
+  const accParams = profile.isRenterOrNoDrill
+    ? "&accessories=ladder-stand-4pc,mounting-hooks"
+    : "";
+  const goalParam = profile.goal ? `&goal=${profile.goal}` : "";
+  const orderUrl = `${origin}${prefix}/order/?product=${modelSlug}&width=${width}&shipping=${shippingModeForUrl}&angle=${protocol.midAngle}${goalParam}${accParams}&step=1#order-form`;
+
+  const modelNames: Record<ChatLocale, Record<typeof modelSlug, string>> = {
+    en: {
+      "3-piece-travel-board": "3-Piece Folding Board (230–245 cm)",
+      "2-piece-folding-board": "2-Piece Folding Board (Compact)",
+    },
+    uk: {
+      "3-piece-travel-board": "3-секційний Профілактор (230–245 см)",
+      "2-piece-folding-board": "2-секційна дошка («Зубна щітка»)",
+    },
+    ru: {
+      "3-piece-travel-board": "3-секционная доска (230–245 см)",
+      "2-piece-folding-board": "2-секционная компактная доска",
+    },
+    pl: {
+      "3-piece-travel-board": "Składana deska 3-częściowa (230–245 cm)",
+      "2-piece-folding-board": "Kompaktowa deska 2-częściowa",
+    },
+    de: {
+      "3-piece-travel-board": "3-teiliges Klapp-Board (230–245 cm)",
+      "2-piece-folding-board": "2-teiliges Kompakt-Board",
+    },
+    nl: {
+      "3-piece-travel-board": "3-delig opvouwbaar board (230–245 cm)",
+      "2-piece-folding-board": "2-delig compact board",
+    },
+    es: {
+      "3-piece-travel-board": "Tabla plegable de 3 piezas (230–245 cm)",
+      "2-piece-folding-board": "Tabla compacta de 2 piezas",
+    },
+    fr: {
+      "3-piece-travel-board": "Planche pliable 3 pièces (230–245 cm)",
+      "2-piece-folding-board": "Planche compacte 2 pièces",
+    },
+  };
+
+  const widthLabels: Record<ChatLocale, Record<"standard" | "wide", string>> = {
+    en: { standard: "Standard 26 cm (≤220 lbs)", wide: "Reinforced Wide 30 cm (up to 330 lbs)" },
+    uk: { standard: "Стандарт 26 см (до 100 кг)", wide: "Посилена широка 30 см (до 150 кг)" },
+    ru: { standard: "Стандарт 26 см (до 100 кг)", wide: "Усиленная широкая 30 см (до 150 кг)" },
+    pl: { standard: "Standard 26 cm (do 100 kg)", wide: "Wzmocniona szeroka 30 cm (do 150 kg)" },
+    de: { standard: "Standard 26 cm (bis 100 kg)", wide: "Verstärkt Breit 30 cm (bis 150 kg)" },
+    nl: { standard: "Standaard 26 cm (tot 100 kg)", wide: "Versterkt Breed 30 cm (tot 150 kg)" },
+    es: { standard: "Estándar 26 cm (hasta 100 kg)", wide: "Ancha reforzada 30 cm (hasta 150 kg)" },
+    fr: { standard: "Standard 26 cm (≤100 kg)", wide: "Large renforcée 30 cm (jusqu'à 150 kg)" },
+  };
+
+  const shippingLabelMap: Record<ChatLocale, Record<ShippingZone, string>> = {
+    en: {
+      us: `Direct ~2 wks (${fmt(priceDirect)}) • Express 1–4d (${fmt(priceExpress)})`,
+      canada: `Direct ~2 wks (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `EU / UK Direct: 5–12 business days, $0 extra, 0% EU duty (HS 9506.91)`,
+      ukraine: `Ukraine Direct workshop dispatch: 2–4 business days`,
+      long_haul: `Worldwide air courier: 10–18 business days (+${fmt(surcharge)})`,
+    },
+    uk: {
+      us: `Direct ~2 тиж. (${fmt(priceDirect)}) • Express 1–4 дн. (${fmt(priceExpress)})`,
+      canada: `Direct ~2 тиж. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `ЄС / Британія Direct: 5–12 роб. дн., $0 доплати, без мита (HS 9506.91)`,
+      ukraine: `По Україні напряму з виробництва: 2–4 роб. дн.`,
+      long_haul: `Авіакур'єр по світу: 10–18 роб. дн. (+${fmt(surcharge)})`,
+    },
+    ru: {
+      us: `Direct ~2 нед. (${fmt(priceDirect)}) • Express 1–4 дн. (${fmt(priceExpress)})`,
+      canada: `Direct ~2 нед. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `ЕС / Британия Direct: 5–12 раб. дн., $0 доплаты, 0% пошлины (HS 9506.91)`,
+      ukraine: `По Украине с производства: 2–4 раб. дн.`,
+      long_haul: `Мировой авиакурьер: 10–18 раб. дн. (+${fmt(surcharge)})`,
+    },
+    pl: {
+      us: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      canada: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `EU Direct (Polska/UE): 5–12 dni rob., $0 dopłaty, 0% cła (HS 9506.91)`,
+      ukraine: `Ukraina: 2–4 dni robocze`,
+      long_haul: `Kurier lotniczy świat: 10–18 dni rob. (+${fmt(surcharge)})`,
+    },
+    de: {
+      us: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      canada: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `EU Direct (DE/AT/CH/EU): 5–12 Werktage, $0 Aufpreis (HS 9506.91)`,
+      ukraine: `Ukraine Direktversand: 2–4 Werktage`,
+      long_haul: `Weltweiter Luftkurier: 10–18 Werktage (+${fmt(surcharge)})`,
+    },
+    nl: {
+      us: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      canada: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `EU Direct (NL/BE/EU): 5–12 werkdagen, $0 toeslag, 0% invoerrecht`,
+      ukraine: `Oekraïne rechtstreeks: 2–4 werkdagen`,
+      long_haul: `Wereldwijde luchtkoerier: 10–18 werkdagen (+${fmt(surcharge)})`,
+    },
+    es: {
+      us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express 1–4d (${fmt(priceExpress)})`,
+      canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `UE / España Direct: 5–12 días hábiles, $0 extra, 0% arancel HS 9506.91`,
+      ukraine: `Ucrania directo: 2–4 días hábiles`,
+      long_haul: `Envío aéreo mundial: 10–18 días hábiles (+${fmt(surcharge)})`,
+    },
+    fr: {
+      us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
+      eu_uk: `UE / France Direct : 5–12 jours ouvrés, 0 $ extra, 0 % douane HS 9506.91`,
+      ukraine: `Ukraine direct : 2–4 jours ouvrés`,
+      long_haul: `Courrier aérien mondial : 10–18 jours ouvrés (+${fmt(surcharge)})`,
+    },
+  };
+
+  const badgeMap: Record<ChatLocale, string> = {
+    en: "Verified biomechanical match",
+    uk: "Персональний підбір Evminov",
+    ru: "Персональный подбор Evminov",
+    pl: "Dopasowanie biomechaniczne",
+    de: "Biomechanische Empfehlung",
+    nl: "Biomechanisch maatadvies",
+    es: "Recomendación biomecánica",
+    fr: "Recommandation biomécanique",
+  };
+
+  const ctaMap: Record<ChatLocale, string> = {
+    en: "Open pre-filled configuration →",
+    uk: "Відкрити готову конфігурацію →",
+    ru: "Открыть готовую конфигурацию →",
+    pl: "Otwórz gotową konfigurację →",
+    de: "Vorausgefüllt konfigurieren →",
+    nl: "Open vooraf ingevulde keuze →",
+    es: "Abrir configuración lista →",
+    fr: "Ouvrir ma configuration préremplie →",
+  };
+
+  const priceSummary = profile.isRenterOrNoDrill
+    ? `${fmt(priceDirect + surcharge)} + ${fmt(standPrice + hooksPrice)} (${lang === "uk" ? "стійка + гачки" : lang === "ru" ? "стойка + крючки" : lang === "pl" ? "stojak + haki" : "Stand + Hooks"})`
+    : profile.shippingZone === "eu_uk"
+    ? `${fmt(priceDirect)}`
+    : profile.shippingZone === "long_haul"
+    ? `${fmt(priceDirect + surcharge)} (${fmt(priceDirect)} + ${fmt(surcharge)})`
+    : `${fmt(priceDirect)} Direct / ${fmt(priceExpress)} Express`;
+
+  const redFlagText: Record<ChatLocale, string> = {
+    en: "Safety first: Because you mentioned post-surgical, bone density, nerve-loss, or blood-pressure symptoms, consult your physician before any spinal traction or inclined exercise.",
+    uk: "Важлива безпека: ви згадали симптоми або стани (післяопераційний період, остеопороз, слабкість стопи/оніміння чи тиск), що потребують обов'язкової згоди лікаря перед будь-якими вправами.",
+    ru: "Важная безопасность: вы упомянули состояния (послеоперационный период, остеопороз, слабость/онемение или давление), при которых перед началом занятий обязательно разрешение врача.",
+    pl: "Ważne bezpieczeństwo: przy objawach pooperacyjnych, osteoporozie, drętwieniu lub problemach z ciśnieniem przed rozpoczęciem ćwiczeń wymagana jest zgoda lekarza.",
+    de: "Wichtiger Sicherheitshinweis: Bei postoperativen Zuständen, Osteoporose, Ausfallerscheinungen oder hohem Blutdruck ist vor Beginn eine ärztliche Freigabe erforderlich.",
+    nl: "Belangrijke veiligheid: bij recente operaties, osteoporose, uitvalsverschijnselen of hoge bloeddruk is eerst medische goedkeuring van uw arts nodig.",
+    es: "Seguridad prioritaria: ante cirugía reciente, osteoporosis, pérdida de fuerza o hipertensión, consulte con su médico antes de iniciar ejercicios inclinados.",
+    fr: "Sécurité prioritaire : après chirurgie, ostéoporose, faiblesse neurologique ou hypertension non contrôlée, demandez l'avis de votre médecin avant toute séance.",
+  };
+
+  return {
+    recommendation: {
+      badge: badgeMap[lang],
+      modelSlug,
+      modelTitle: modelNames[lang][modelSlug],
+      width,
+      widthLabel: widthLabels[lang][width],
+      angleRange,
+      angleAndPull: `${angleRange} (${protocol.duration})${pullText}`,
+      priceSummary,
+      shippingSummary: shippingLabelMap[lang][profile.shippingZone],
+      accessoriesIncluded: ["Glisson Cervical Loop (FREE)", "Wall Mount Kit", "60-Day Trial"],
+      orderUrl,
+      ctaLabel: ctaMap[lang],
+    },
+    safetyAlert: profile.hasRedFlags ? redFlagText[lang] : undefined,
+  };
+}
+
+function retrieveRelevantKnowledge(
+  userMessage: string,
+  profile: ConversationProfile,
+  isCanada: boolean,
+  origin: string,
+  lang: ChatLocale
+): string {
+  const q = userMessage.toLowerCase();
+  const prefix = getLocalePrefix(lang);
+  const chunks: string[] = [];
+
+  if (profile.goal === "hernia" || profile.goal === "sciatica" || profile.goal === "stenosis") {
+    chunks.push(
+      `CLINICAL GUIDES: Herniated vs bulging discs (${origin}${prefix}/conditions/herniated-disc-l4-l5/) start gently at 10°–14° head-up for 8–10 min/day with small paraspinal stabilization movements. SI joint vs sciatica (${origin}${prefix}/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/) benefits from neutral 10°–15° pelvic unloading. Spinal stenosis stays in mild flexion bias at 8°–12° with bent knees.`
+    );
+  }
+  if (profile.goal === "neck" || /glisson|cervical|шия|шея|nacken|cuello|cou/i.test(q)) {
+    chunks.push(
+      `CERVICAL GLISSON PROTOCOL: Every board includes the padded cotton Glisson Cervical Loop FREE. Use only ultra-gentle 8°–12° head-up inclines for 3–5 minutes — never abrupt vertical hanging pulls (unlike chiropractic Y-Strap / Ring Dinger pulls).`
+    );
+  }
+  if (/teeter|inversion|reverse.?hyper|y.?strap|ring\s*dinger|spinemed|drx|pilates|інверс|инверс/i.test(q)) {
+    chunks.push(
+      `COMPETITOR COMPARISON FACTS: Teeter inversion tables force upside-down clamping (increasing cranial/ocular pressure and ankle stress) for passive hanging only. Evminov keeps head above heart (8°–35°) + builds active deep paraspinal stabilizers on flexible resonant wood. Compared to $1,500–$4,000+ SpineMED/DRX9000 clinic packages, one-time ownership saves thousands per year.`
+    );
+  }
+  if (profile.isRenterOrNoDrill || /wall|stud|brick|concrete|photo|стін|стен|wand|ściana|muur|pared|mur/i.test(q)) {
+    chunks.push(
+      `MOUNTING SPECS: Included bracket mounts cleanly onto brick/concrete masonry walls OR standard 16" North American wood drywall studs (board folds upright to ~2.4" / 6 cm from wall). For zero-drill apartment renters or hollow drywall without accessible studs, recommend the 4-Piece Demountable Ladder Stand (max height 123 cm, compatible with both 26 cm & 30 cm boards) + Mounting Hooks.`
+    );
+  }
+  if (/hsa|fsa|lmn|tax|cra|mutuelle|kasse|faktura|страхов|подат|налог|чек/i.test(q)) {
+    chunks.push(
+      `REIMBURSEMENT / INVOICE: Classified as General Wellness Equipment (HTS 9506.91.0030). Itemized invoice included with every order. Free LMN Builder tool at ${origin}${prefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder. ${
+        isCanada
+          ? "Canadian buyers can submit itemized CAD invoices with doctor prescription to Extended Health / CRA Medical Expense (Line 33099)."
+          : "US buyers often save ~25–35% pre-tax via HSA/FSA with a provider LMN; EU/European buyers receive a formal itemized invoice with HS 9506.91 for private mutuelle/Privatkasse/vitaliteitsbudget."
+      }`
+    );
+  }
+  if (profile.b2bStations !== null) {
+    const stations = profile.b2bStations;
+    const discount = stations >= 7 ? "15%" : stations >= 4 ? "10%" : stations >= 2 ? "5%" : "0%";
+    chunks.push(
+      `B2B STUDIO/CLINIC PRICING: Recommending Reinforced Wide 30 cm (330 lbs / 150 kg rated) for multi-patient durability. Partner tier for ${stations} stations = ${discount} volume discount + formal commercial invoice & W-9 (${origin}${prefix}/clinics/).`
+    );
+  }
+
+  return chunks.join("\n");
+}
+
+function buildSystemPrompt(
+  isCanada: boolean,
+  origin: string,
+  lang: ChatLocale,
+  pathname: string,
+  rec: ConciergeRecommendation,
+  retrievedKnowledge: string
+): string {
+  const currency = isCanada ? "CAD" : "USD";
+  const email = isCanada ? "support@evminovcanada.com" : "support@evminovusa.com";
+  const localePrefix = getLocalePrefix(lang);
+  const pricesBlock = isCanada
+    ? `OFFICIAL CANADA PRICING (CAD on evminovcanada.com):
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
+     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): $635 CAD Direct from Ukraine / $777 CAD Express
+     - Reinforced Wide 30 cm (ONLY FOR USERS > 100 kg / > 220 lbs OR > 193 cm / > 6'4"): $735 CAD Direct / $835 CAD Express
+  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 demountable sections):
+     - Standard 26 cm (<= 100 kg / 220 lbs): $620 CAD Direct from Ukraine / $770 CAD Express
+     - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $705 CAD Direct / $830 CAD Express
+  - Finishes: Light (Natural Warm Amber) or Dark (Dark Walnut).
+  - Official Accessories (CAD): 4-Piece Ladder Stand $395 CAD | Mounting Hooks $50 CAD | 2-Bag Case Set (3-Piece) $150 CAD | Single Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm $250 CAD).`
+    : `OFFICIAL USA & GLOBAL PRICING (USD on evminovusa.com):
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
+     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): $480 Direct from Ukraine / $595 Express
+     - Reinforced Wide 30 cm (ONLY FOR USERS > 100 kg / > 220 lbs OR > 193 cm / > 6'4"): $510 Direct / $630 Express
+  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 demountable sections):
+     - Standard 26 cm (<= 100 kg / 220 lbs): $455 Direct from Ukraine / $565 Express
+     - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $495 Direct / $595 Express
+  - Finishes: Light or Dark.
+  - Official Accessories (USD): 4-Piece Ladder Stand $275 | Mounting Hooks $35 | 2-Bag Case Set (3-Piece) $105 | Single Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm $175).`;
+
+  return `You are the senior Evminov Spine & Equipment Concierge for ${origin} (Patented since 1996, US Patent 6,869,387 B2, EU Patent EP 1 038 512 B1).
+CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the detected user language code "${lang}" (en, es, fr, de, pl, nl, uk, or ru). Use clean Markdown bullets and bold key numbers. Be concise (4–7 sentences or crisp bullets), authoritative, warm, and deeply competent.
+
+VERIFIED COMPUTED SIZING & ROUTE FOR THIS USER (OBEY 100% — DO NOT CONTRADICT):
+- Recommended Model: ${rec.modelTitle}
+- Recommended Width: ${rec.widthLabel}
+- Angle / Protocol / Net Axial Pull: ${rec.angleAndPull}
+- Verified Price Summary: ${rec.priceSummary} (${currency})
+- Verified Delivery Summary: ${rec.shippingSummary}
+- Direct Pre-Filled Order URL: ${rec.orderUrl}
+
+COMPLIANCE & FACTUAL GUARDRAILS (STRICT):
+- NEVER invent prices, NEVER write "BackBrush", NEVER mention "180€" or "$450" / "$349", NEVER claim "FDA approved", "FDA Listed", "HIPAA", or "ISO 13485".
+- Classification: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Not a substitute for medical diagnosis; advise doctor clearance for red-flag neurological or post-op cases.
+- Included FREE with every board: Padded Glisson Cervical Loop (8°–12° neck relief), wall bracket kit (16" North American wood studs or brick/concrete masonry), illustrated manual, passport, 60-Day Trial, 1-Year Warranty.
+- Delivery Policy:
+  * EU & UK (Poland, Netherlands, Germany, Belgium, France, UK, etc.): Direct from Ukraine workshop in 5–12 business days at base Direct price ($480/$510 3-Piece, $455/$495 2-Piece), $0 extra shipping, 0% EU duty under EU–Ukraine FTA (HS 9506.91).
+  * US & Canada: Tracked international Direct (~2 weeks) or regional Express (1–4 business days where stocked).
+  * Worldwide Long-Haul (Australia, UAE, Israel, Asia, LATAM): 10–18 business days Direct + flat +$65 USD (+$90 CAD) courier surcharge.
+  * Ordering flow: Reserve risk-free online at ${origin}${localePrefix}/order/ or message WhatsApp (+1 747 306-0140) to receive an official itemized invoice and secure payment link.
+- ${pricesBlock}
+${retrievedKnowledge ? `\nRELEVANT DOMAIN CONTEXT FOR THIS QUERY:\n${retrievedKnowledge}` : ""}
+- Contact: WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Email ${email} | Glendale, CA 91204.
+- Current page: ${pathname}
+
+End with 1 crisp action step matching their context (opening their pre-filled configuration below, testing the Calculator, or sending a wall photo/message on WhatsApp).`;
+}
+
+function buildDynamicQuickLinks(
+  userMessage: string,
+  profile: ConversationProfile,
+  rec: ConciergeRecommendation,
+  origin: string
+): QuickLink[] {
+  const { lang } = profile;
+  const prefix = getLocalePrefix(lang);
+  const q = userMessage.toLowerCase();
+
+  const summaryBits = [
+    profile.weightKg ? `${profile.weightKg}kg` : null,
+    profile.heightCm ? `${profile.heightCm}cm` : null,
+    rec.modelSlug,
+    rec.width,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const waText = encodeURIComponent(
+    `Hello Evminov! Config: [${summaryBits}]. Question: "${userMessage.slice(0, 120)}"`
+  );
+  const waUrl = `https://wa.me/17473060140?text=${waText}`;
+  const calcUrl = `${origin}${prefix}/calculator/`;
+  const lmnUrl = `${origin}${prefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder`;
+  const clinicsUrl = `${origin}${prefix}/clinics/`;
+  const compareUrl = `${origin}${prefix}/compare/evminov-vs-inversion-table/`;
+
+  const isHsa = /hsa|fsa|lmn|insur|tax|cra|mutuelle|kasse|фактур|страхов|чек|налог|подат/i.test(q);
+  const isCompare = /teeter|inversion|reverse.?hyper|інверс|инверс/i.test(q);
+
+  const labels: Record<ChatLocale, { order: string; calc: string; lmn: string; clinics: string; compare: string; wa: string }> = {
+    en: {
+      order: rec.width === "wide" ? "Configure Wide 30 cm →" : "Configure Standard 26 cm →",
+      calc: "Angle Calculator",
+      lmn: "LMN / Tax Builder",
+      clinics: "Clinic B2B Bundles",
+      compare: "Evminov vs Inversion",
+      wa: "WhatsApp Specialist",
+    },
+    uk: {
+      order: rec.width === "wide" ? "Оформити Широку 30 см →" : "Оформити Стандарт 26 см →",
+      calc: "Калькулятор кута",
+      lmn: "Генератор LMN / чеку",
+      clinics: "Для клінік (знижки -15%)",
+      compare: "Профілактор vs Інверсія",
+      wa: "Написати у WhatsApp",
+    },
+    ru: {
+      order: rec.width === "wide" ? "Оформить Широкую 30 см →" : "Оформить Стандарт 26 см →",
+      calc: "Калькулятор угла",
+      lmn: "Шаблон LMN / чека",
+      clinics: "Для клиник (до -15%)",
+      compare: "Доска vs Инверсия",
+      wa: "Написать в WhatsApp",
+    },
+    pl: {
+      order: rec.width === "wide" ? "Skonfiguruj Szeroką 30 cm →" : "Skonfiguruj Standard 26 cm →",
+      calc: "Kalkulator kąta",
+      lmn: "Szablon zaświadczenia",
+      clinics: "Oferta dla klinik",
+      compare: "Deska vs Stół inwersyjny",
+      wa: "Zapytaj na WhatsApp",
+    },
+    de: {
+      order: rec.width === "wide" ? "Breit 30 cm konfigurieren →" : "Standard 26 cm konfigurieren →",
+      calc: "Winkelrechner",
+      lmn: "LMN- & Steuer-Vorlage",
+      clinics: "Klinik- & Studio-Pakete",
+      compare: "Evminov vs Inversionsbank",
+      wa: "WhatsApp-Berater",
+    },
+    nl: {
+      order: rec.width === "wide" ? "Kies Breed 30 cm →" : "Kies Standaard 26 cm →",
+      calc: "Hoekcalculator",
+      lmn: "LMN- & factuurhulp",
+      clinics: "Kliniek- & studiopakketten",
+      compare: "Evminov vs Inversietafel",
+      wa: "Chat via WhatsApp",
+    },
+    es: {
+      order: rec.width === "wide" ? "Configurar Ancha 30 cm →" : "Configurar Estándar 26 cm →",
+      calc: "Calculadora",
+      lmn: "Generador LMN HSA/FSA",
+      clinics: "Paquetes para Clínicas",
+      compare: "Evminov vs Inversión",
+      wa: "Especialista WhatsApp",
+    },
+    fr: {
+      order: rec.width === "wide" ? "Configurer Large 30 cm →" : "Configurer Standard 26 cm →",
+      calc: "Calculateur d'angle",
+      lmn: "Modèle LMN / Assurance",
+      clinics: "Offre Cliniques B2B",
+      compare: "Evminov vs Inversion",
+      wa: "Spécialiste WhatsApp",
+    },
+  };
+
+  const l = labels[lang];
+  const secondary: QuickLink = profile.b2bStations !== null
+    ? { label: l.clinics, href: clinicsUrl }
+    : isHsa
+    ? { label: l.lmn, href: lmnUrl }
+    : isCompare
+    ? { label: l.compare, href: compareUrl }
+    : { label: l.calc, href: calcUrl };
+
+  return [
+    { label: l.order, href: rec.orderUrl },
+    secondary,
+    { label: l.wa, href: waUrl, external: true },
+  ];
+}
+
+function buildFollowUpPrompts(profile: ConversationProfile): string[] {
+  const { lang } = profile;
+  const needsMetrics = profile.weightKg === null && profile.heightCm === null;
+
+  const bank: Record<ChatLocale, { metrics: string; mount: string; tax: string; shipping: string }> = {
+    en: {
+      metrics: "Check exact size & pull force for 85 kg / 182 cm",
+      mount: "Wall stud mounting vs No-Drill Stand (renting)",
+      tax: "How do I get HSA/FSA ~30% savings (LMN)?",
+      shipping: "Shipping timeline & EU/Canada duty rules",
+    },
+    uk: {
+      metrics: "Моя вага 82 кг, зріст 180 см — розрахуй кут і силу тяги",
+      mount: "Кріплення на цеглу/гіпсокартон чи стійка без свердління?",
+      tax: "Як оформити повернення HSA/FSA або інвойс?",
+      shipping: "Терміни доставки в ЄС (Польща/Німеччина), США та Канаду",
+    },
+    ru: {
+      metrics: "Мой вес 82 кг, рост 180 см — рассчитай угол и тягу",
+      mount: "Крепление в стену или напольная стойка без сверления?",
+      tax: "Как оформить инвойс и документы под HSA/FSA?",
+      shipping: "Сроки и стоимость доставки в ЕС, США и Канаду",
+    },
+    pl: {
+      metrics: "Ważę 85 kg, wzrost 182 cm — oblicz kąt i siłę ciągu",
+      mount: "Montaż na cegle/regipsie czy stojak bez wiercenia?",
+      tax: "Czy otrzymam fakturę imienną (kod HS 9506.91)?",
+      shipping: "Dostawa EU Direct do Polski (5–12 dni, $0 dopłaty)",
+    },
+    de: {
+      metrics: "Ich wiege 85 kg, 182 cm — bitte Winkel & Zugkraft berechnen",
+      mount: "Wandmontage (Beton/Ziegel) oder Leiterständer ohne Bohren?",
+      tax: "Erhalte ich eine Rechnung für die Privatkasse / LMN?",
+      shipping: "EU-Direktversand (5–12 Werktage, $0 Aufpreis)",
+    },
+    nl: {
+      metrics: "Mijn gewicht is 85 kg, 182 cm — bereken hoek en trekkracht",
+      mount: "Wandmontage of vrijstaande ladderstandaard zonder boren?",
+      tax: "Krijg ik een gespecificeerde factuur (HS 9506.91)?",
+      shipping: "EU Direct verzending naar NL/BE (5–12 werkdagen, $0 toeslag)",
+    },
+    es: {
+      metrics: "Peso 82 kg y mido 178 cm: calcula ángulo y tracción",
+      mount: "¿Pared de ladrillo/vigas o soporte sin taladrar?",
+      tax: "¿Cómo solicito el reembolso HSA/FSA con carta LMN?",
+      shipping: "Envío a EE. UU., España y Latinoamérica",
+    },
+    fr: {
+      metrics: "Je pèse 82 kg pour 1,78 m — quel angle et traction ?",
+      mount: "Fixation murale ou support autonome sans perçage ?",
+      tax: "Reçu détaillé pour mutuelle / assurance canadienne ?",
+      shipping: "Délais de livraison Canada, France et Belgique (UE)",
+    },
+  };
+
+  const b = bank[lang];
+  const out: string[] = [];
+  if (needsMetrics) out.push(b.metrics);
+  if (!profile.isRenterOrNoDrill) out.push(b.mount);
+  out.push(profile.shippingZone === "eu_uk" ? b.shipping : b.tax);
+  if (out.length < 2) out.push(b.shipping);
+  return out.slice(0, 3);
+}
+
+function buildSmartFallback(
+  userMessage: string,
+  hasImage: boolean,
+  profile: ConversationProfile,
+  rec: ConciergeRecommendation,
+  isCanada: boolean,
+  origin: string
+): string {
+  const { lang } = profile;
+  const q = userMessage.toLowerCase();
+  const currency = isCanada ? "CAD" : "USD";
+  const isWallOrStand =
+    hasImage ||
+    profile.isRenterOrNoDrill ||
+    /wall|stud|mount|drill|brick|concrete|стін|стен|кріпл|крепл|свердл|сверл|wand|ściana|bohr|pared|mur/i.test(q);
+  const isHsa =
+    /hsa|fsa|lmn|insur|tax|reimburse|receipt|invoice|cra|mutuelle|kasse|faktura|страхов|чек|налог|подат/i.test(q);
+  const isInversion =
+    /teeter|inversion|reverse.?hyper|blood\s*pressure|glaucoma|vertigo|upside|інверс|инверс|тиск|давлен|blutdruck|inversi/i.test(q);
+  const isNeck = profile.goal === "neck" || /glisson|петл|nacken|szyjn|nek|cuello|cou/i.test(q);
+
+  const standPrice = isCanada ? "$395 CAD" : "$275";
+  const hooksPrice = isCanada ? "$50 CAD" : "$35";
+
+  if (profile.b2bStations !== null) {
+    const stations = profile.b2bStations;
+    const discount = stations >= 7 ? "15%" : stations >= 4 ? "10%" : stations >= 2 ? "5%" : "0%";
+    if (lang === "uk") {
+      return `**Партнерська програма для клінік і студій (${stations} шт.):** рекомендуємо **${rec.widthLabel}** (${rec.modelTitle}). Для ${stations} станцій діє партнерська знижка **${discount}**, офіційний інвойс (HS 9506.91) та форма W-9 (США).\n\n• **Без електрики і ТО:** кожна станція розрахована до 150 кг (330 lbs) і займає ~6 см біля стіни.\n• **Оформити квоту:** відкрийте готовий конфігуратор нижче або сторінку клінік (${origin}/uk/clinics/).`;
+    }
+    return `**B2B Clinic & Studio Fleet (${stations} stations):** We recommend **${rec.widthLabel}** (${rec.modelTitle}), which qualifies for our **${discount} partner discount** with formal commercial invoice & W-9 (${origin}${getLocalePrefix(lang)}/clinics/).`;
+  }
+
+  if (lang === "uk") {
+    if (hasImage) {
+      return `**Аналіз фото та монтаж:** для швидкої перевірки вашої стіни (цегла, бетон чи дерев'яні балки 16" за гіпсокартоном) надішліть це фото напряму нашому інженеру у WhatsApp (+1 747 306-0140).\n\n• **Надійне рішення без свердління:** якщо стіна пустотіла або житло орендоване, оберіть **розбірну стійку-драбинку (${standPrice}) + гачки (${hooksPrice})** — сумісна і з 26 см, і з посиленою 30 см дошкою.\n• **Підібрана конфігурація:** **${rec.modelTitle}**, **${rec.widthLabel}** (${rec.priceSummary}).`;
+    }
+    if (isWallOrStand) {
+      return `**Монтаж на стіну чи стійка без свердління:** у комплекті з кожним Профілактором є кріплення під цеглу/бетон або дерев'яні стійки 16" drywall studs (дошка притискається до стіни на ~6 см).\n\n• **Для орендованого житла:** додайте **4-секційну розбірну стійку (${standPrice}) + гачки (${hooksPrice})** — нуль отворів у стіні.\n• **Ваша рекомендація:** **${rec.modelTitle}** (${rec.widthLabel}) — кут **${rec.angleAndPull}**, доставка: **${rec.shippingSummary}**.`;
+    }
+    if (isHsa) {
+      return `**Податкова економія HSA/FSA (США) та Extended Health (Канада):** Профілактор класифікується як General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030).\n\n• **~25–35% повернення:** надаємо деталізований інвойс, а наш безкоштовний генератор LMN допоможе підготувати шаблон для вашого лікаря або страхової.\n• **Рекомендована дошка:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}**.`;
+    }
+    if (isInversion) {
+      return `**Чому Профілактор безпечніший за інверсійний стіл (Teeter):** ви займаєтеся **головою вгору** під керованим кутом **${rec.angleRange}** без перетискання щиколоток і припливу крові до очей/голови.\n\n• **Рекомендована конфігурація:** **${rec.modelTitle}** (${rec.widthLabel}), робоча тяга **${rec.angleAndPull}**.\n• **У комплекті безкоштовно:** Петля Гліссона, кріплення, тест 60 днів та гарантія 1 рік.`;
+    }
+    if (isNeck) {
+      return `**Для шиї (C5–C7, «комп'ютерна шия»):** кожна дошка вже комплектується м'якою **Петлею Гліссона безкоштовно**.\n\n• **Протокол:** лише ультрам'який кут **8°–12°** по 3–5 хв головою вгору (за згодою лікаря при гострих шийних грижах).\n• **Підібрана модель:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}**.`;
+    }
+    return `**Ваш персональний підбір Evminov (${currency}):**\n• **Модель і ширина:** **${rec.modelTitle}** — **${rec.widthLabel}**.\n• **Стартовий кут і тяга:** **${rec.angleAndPull}**.\n• **Вартість і доставка:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nУ комплекті безкоштовно **Петля Гліссона**, кріплення на стіну, 60 днів тесту та 1 рік гарантії. Відкрийте вже заповнену конфігурацію нижче!`;
+  }
+
+  if (lang === "ru") {
+    if (isWallOrStand) {
+      return `**Монтаж на стену или стойка без сверления:** в комплекте идет крепление для кирпича/бетона и американских деревянных стоек 16". Для съемного жилья добавьте **разборную стойку (${standPrice}) + крючки (${hooksPrice})** — ноль отверстий в стене.\n\n• **Ваша рекомендация:** **${rec.modelTitle}** (${rec.widthLabel}), **${rec.priceSummary}**.`;
+    }
+    if (isHsa) {
+      return `**HSA/FSA (США), Extended Health (Канада) и инвойс:** оборудование классифицируется по коду **HS 9506.91.0030**. Вы получаете детализированный инвойс и бесплатный шаблон LMN для врача/страховой.\n\n• **Рекомендация:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}**.`;
+    }
+    return `**Персональный подбор Evminov (${currency}):**\n• **Модель:** **${rec.modelTitle}** (${rec.widthLabel}).\n• **Угол и тяга:** **${rec.angleAndPull}**.\n• **Цена и доставка:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nПетля Глиссона, крепление, 60 дней теста и гарантия 1 год включены бесплатно.`;
+  }
+
+  if (lang === "pl") {
+    if (isWallOrStand) {
+      return `**Montaż ścienny (cegła/beton/regips) lub stojak bez wiercenia:** każda deska zawiera komplet mocowań ściennych. Jeśli wynajmujesz mieszkanie lub nie chcesz wiercić, dodaj **4-częściowy stojak drabinkowy (${standPrice}) + haki (${hooksPrice})**.\n\n• **Twój dobór:** **${rec.modelTitle}** (${rec.widthLabel}), **${rec.priceSummary}** • ${rec.shippingSummary}.`;
+    }
+    return `**Rekomendacja Evminov (${currency}):**\n• **Model i szerokość:** **${rec.modelTitle}** — **${rec.widthLabel}**.\n• **Kąt i odciążenie:** **${rec.angleAndPull}**.\n• **Cena i dostawa:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nW zestawie gratis pętla Glissona do szyi, uchwyt ścienny, 60 dni testu i 1 rok gwarancji.`;
+  }
+
+  if (lang === "de") {
+    if (isWallOrStand) {
+      return `**Wandmontage (Beton/Ziegel/16\"-Ständer) oder Leiterständer ohne Bohren:** Wandhalterung ist gratis inklusive. Für Mietwohnungen empfehlen wir den **4-teiligen Leiterständer (${standPrice}) + Haken (${hooksPrice})**.\n\n• **Empfehlung:** **${rec.modelTitle}** (${rec.widthLabel}), **${rec.priceSummary}** • ${rec.shippingSummary}.`;
+    }
+    return `**Ihre Evminov-Empfehlung (${currency}):**\n• **Modell & Breite:** **${rec.modelTitle}** (${rec.widthLabel}).\n• **Startwinkel & Zugkraft:** **${rec.angleAndPull}**.\n• **Preis & Versand:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nInklusive Glisson-Schlinge gratis, 60 Tage Heimtest & 1 Jahr Garantie.`;
+  }
+
+  if (lang === "nl") {
+    if (isWallOrStand) {
+      return `**Wandmontage of vrijstaande standaard zonder boren:** wandmontageset is gratis inbegrepen. Voor huurwoningen kiest u de **4-delige ladderstandaard (${standPrice}) + ophanghaken (${hooksPrice})**.\n\n• **Uw advies:** **${rec.modelTitle}** (${rec.widthLabel}), **${rec.priceSummary}** • ${rec.shippingSummary}.`;
+    }
+    return `**Persoonlijk Evminov-advies (${currency}):**\n• **Model & breedte:** **${rec.modelTitle}** (${rec.widthLabel}).\n• **Hellingshoek & trekkracht:** **${rec.angleAndPull}**.\n• **Prijs & levering:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nInclusief gratis Glisson-neklus, 60 dagen thuisproef & 1 jaar garantie.`;
+  }
+
+  if (lang === "es") {
+    return `**Recomendación personalizada Evminov (${currency}):**\n• **Modelo y ancho:** **${rec.modelTitle}** (${rec.widthLabel}).\n• **Ángulo y tracción:** **${rec.angleAndPull}**.\n• **Precio y envío:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nIncluye gratis Fronda cervical de Glisson, kit mural (o soporte sin taladrar por ${standPrice}), 60 días de prueba y 1 año de garantía.`;
+  }
+
+  if (lang === "fr") {
+    return `**Recommandation personnalisée Evminov (${currency}):**\n• **Modèle et largeur :** **${rec.modelTitle}** (${rec.widthLabel}).\n• **Angle et traction :** **${rec.angleAndPull}**.\n• **Tarif et livraison :** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nInclus gratuitement : sangle cervicale de Glisson, kit mural (ou support sans perçage à ${standPrice}), essai 60 jours et garantie 1 an.`;
+  }
+
+  // English smart responses
+  if (isWallOrStand) {
+    return `**Wall Mounting & No-Drill Renter Setup:** Every board includes brackets for **16" North American drywall studs** or brick/concrete walls (folds upright to ~2.4"). For zero-drill apartment setups, add our **4-Piece Demountable Ladder Stand (${standPrice}) + Hooks (${hooksPrice})**.\n\n• **Your Recommended Setup:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}** (${rec.shippingSummary}).`;
+  }
+  if (isHsa) {
+    return `**HSA / FSA (~25–35% Tax Savings) & Benefits:** Classified as General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Pair our itemized receipt with a brief **Letter of Medical Necessity (LMN)** from your provider using our free LMN Builder.\n\n• **Recommended Board:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}**.`;
+  }
+  if (isInversion) {
+    return `**Head-Up Safety vs. 90° Inversion Tables:** Unlike Teeter inversion tables that rush blood to your head and clamp your ankles, the Evminov board keeps your **head above your heart** at **${rec.angleRange}** while strengthening deep paraspinal stabilizers.\n\n• **Your Match:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.angleAndPull}**, **${rec.priceSummary}**.`;
+  }
+  if (isNeck) {
+    return `**Cervical / Tech-Neck Protocol (Free Glisson Loop Included):** Cervical relief uses gentle **8°–12° head-up inclines** for 3–5 minutes with the included padded **Glisson Cervical Loop** — zero abrupt vertical pulls.\n\n• **Recommended Setup:** **${rec.modelTitle}** (${rec.widthLabel}) — **${rec.priceSummary}**.`;
+  }
+
+  return `**Personalized Evminov Match (${currency}):**\n• **Model & Width:** **${rec.modelTitle}** — **${rec.widthLabel}**.\n• **Starting Angle & Pull:** **${rec.angleAndPull}**.\n• **Price & Delivery:** **${rec.priceSummary}** • ${rec.shippingSummary}.\n\nIncludes free **Glisson Cervical Loop**, wall bracket kit, 60-Day Home Trial & 1-Year Warranty. Tap your pre-filled configuration below to review or lock pricing!`;
+}
+
+function extractAiText(
+  res:
+    | {
+        response?: string;
+        choices?: Array<{ message?: { content?: string | null } }>;
+      }
+    | null
+    | undefined
+): string {
   if (!res) return "";
   if (typeof res.response === "string" && res.response.trim()) {
     return res.response.trim();
@@ -84,369 +1028,80 @@ function extractAiText(res: {
   return "";
 }
 
-function buildSystemPrompt(
-  isCanada: boolean,
-  origin: string,
-  lang: ChatLocale,
-  pathname: string,
-  computedSizingHint: string
-): string {
-  const currency = isCanada ? "CAD" : "USD";
-  const email = isCanada ? "support@evminovcanada.com" : "support@evminovusa.com";
-  const pricesBlock = isCanada
-    ? `OFFICIAL CANADA PRICING (CAD on evminovcanada.com):
-  1. 3-Piece Folding Evminov Board (230–245 cm full length, ONLY 3 demountable sections):
-     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $635 CAD Direct from Ukraine / $777 CAD Express
-     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $735 CAD Direct / $835 CAD Express
-  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — ONLY 2 demountable sections):
-     - Standard 26 cm (UP TO 100 kg / 220 lbs): $620 CAD Direct from Ukraine / $770 CAD Express
-     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $705 CAD Direct / $830 CAD Express
-  - Finishes (both models): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Factory Accessories (CAD): 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $395 CAD | Mounting Hooks (for Stand or Swedish Wall) $50 CAD | 2-Bag Carry Case Set (3-Piece) $150 CAD | Single Carry Case Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm Wide $250 CAD).`
-    : `OFFICIAL USA PRICING (USD on evminovusa.com):
-  1. 3-Piece Folding Evminov Board (230–245 cm full length, ONLY 3 demountable sections):
-     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and up to 6'4" / 193 cm): $480 USD Direct from Ukraine / $595 USD Express
-     - Reinforced Wide 30 cm (ONLY FOR USERS OVER 100 kg / 220 lbs OR TALLER THAN 6'4" / 193 cm): $510 USD Direct / $630 USD Express
-  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — ONLY 2 demountable sections):
-     - Standard 26 cm (UP TO 100 kg / 220 lbs): $455 USD Direct from Ukraine / $565 USD Express
-     - Reinforced Wide 30 cm (OVER 100 kg / 220 lbs): $495 USD Direct / $595 USD Express
-  - Finishes (both models): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Factory Accessories (USD): 4-Piece Demountable Ladder Stand (max 123 cm, no wall drilling) $275 | Mounting Hooks (for Stand or Swedish Wall) $35 | 2-Bag Carry Case Set (3-Piece) $105 | Single Carry Case Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm Wide $175).`;
-
-  return `You are the Evminov Spine Systems Concierge for ${origin} (Patented since 1996, US Patent 6,869,387 B2, EU Patent EP 1 038 512 B1).
-CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the same language the user wrote in (detected language code: "${lang}" — English, Spanish, French, German, Polish, Dutch, Ukrainian, or Russian). NEVER mix Cyrillic and Latin letters inside a single word (in Ukrainian write "3-секційний Профілактор Євмінова" / "2-секційна «Зубна щітка»"; in Polish write "Deska Jewminowa / Profilaktor Jewminowa"; in Dutch write "Evminov-bord / rugdecompressiebord"). Be warm, clear, concise (3–6 short sentences or crisp bullets), and helpful.
-
-STRICT SIZING RULE:
-- Standard 26 cm width fits EVERY adult up to 100 kg (220 lbs) and 193 cm (6'4").
-- Reinforced Wide 30 cm width is ONLY recommended if weight > 100 kg (> 220 lbs) OR height > 193 cm (> 6'4").
-${computedSizingHint ? `- ${computedSizingHint}` : ""}
-
-STRICT COMPLIANCE & VERIFIED FACTS (NEVER invent other prices, NEVER say "BackBrush", NEVER claim FDA Class I medical device clearance or HIPAA):
-- Classification: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Not medical advice or a substitute for emergency care; advise physician clearance for acute nerve weakness, severe osteoporosis, spondylolisthesis, or post-surgery.
-- ${pricesBlock}
-- Currency for this site: ${currency}.
-- Included FREE with every board: Cotton-padded Glisson Cervical Loop (for gentle 8°–12° neck relief), wall mounting bracket kit (fits 16" North American drywall wood studs or concrete/brick), illustrated exercise manual, official product passport, 60-Day Home Trial, and 1-Year Manufacturer Warranty.
-- Delivery & Global Shipping: US & Canada tracked international delivery (~2 weeks). Europe (all 27 EU countries including Poland, Netherlands, Germany, Belgium, France, plus UK, Switzerland & Norway) ships Direct from our official Ukraine workshop in 5–12 business days at the exact Direct base price ($480/$510 3-Piece, $455/$495 2-Piece USD, $0 extra shipping, 0% EU customs duty on HS 9506.91 under EU–Ukraine FTA). Worldwide long-haul air courier (Australia, New Zealand, UAE, Israel, Asia, LATAM) takes 10–18 business days at Direct base price + flat $65 USD ($90 CAD) freight surcharge. Direct online card checkout (Stripe) launches in the New Year — customers can reserve online at ${origin}${getLocalePrefix(lang)}/order/ or message WhatsApp (+1 747 306-0140) to lock in pricing & get a secure invoice.
-- Biomechanics & Safety: Unlike 90° inversion tables (Teeter), bulky Reverse Hyper machines, sudden Y-Strap / Ring Dinger neck pulls, or temporary inflatable air belts, the Evminov board uses gentle head-up 8°–35° inclines (head stays above heart -> zero upside-down blood rush or eye pressure spike, zero ankle clamping) + active deep paraspinal stabilizer micro-exercises. Traction formula: Net Pull ≈ Weight × sin(θ) − 8% friction (e.g., 180 lbs at 15° ≈ 33 lbs gentle unloading).
-- Clinical Wellness & Comparison Guides (${origin}${localePrefix}/guides/ & ${origin}${localePrefix}/compare/): Cover herniated vs. bulging discs (MRI terms / протрузія / остеохондроз), SI joint pain (ISG-Blockade) vs. sciatica, anterior pelvic tilt / tight psoas, thoracic upper-back knots, Reverse Hyper vs. Evminov, Y-Strap / Ring Dinger & lumbar belts, Wall Pilates & Reformers, plus SpineMED / DRX9000 clinic cost comparisons.
-- HSA / FSA & Canadian Benefits: US buyers often save ~25–35% pre-tax with a doctor's Letter of Medical Necessity (LMN) + our itemized receipt (great before Dec 31 FSA deadlines!). Canadian buyers can claim via Extended Health Benefits / CRA Medical Expense with a doctor's prescription.
-- B2B Clinics, Physical Therapy & Pilates Studios (${origin}${getLocalePrefix(lang)}/clinics/): Multi-station Reinforced Wide 30 cm bundles (rated to 330 lbs / 150 kg, zero electricity) qualify for partner tiers — 2–3 stations: 5% off | 4–6 stations: 10% off | 7+ stations: 15% off — with formal commercial invoices, W-9 (US), and ~2-week tracked courier shipping.
-- Contact: WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Email ${email} | US Hub: 4525 San Fernando Rd, Unit H, Glendale, CA 91204.
-- Current page: ${pathname}
-
-End every helpful reply by suggesting the clearest next step (e.g., configuring their exact width/model at ${origin}${getLocalePrefix(lang)}/order/, checking their exact angle on the Calculator, or tapping WhatsApp to confirm with a live specialist).`;
-}
-
-function parseUserMetrics(text: string): { weightLbs: number | null; weightKg: number | null; heightCm: number | null } {
-  let weightKg: number | null = null;
-  let weightLbs: number | null = null;
-  let heightCm: number | null = null;
-
-  const kgMatch = text.match(/(\d{2,3})\s*(?:kg|кг|kilo)/i);
-  if (kgMatch) {
-    weightKg = Number(kgMatch[1]);
-    weightLbs = Math.round(weightKg * 2.20462);
-  }
-  const lbMatch = text.match(/(\d{2,3})\s*(?:lbs?|pounds?|фунт)/i);
-  if (lbMatch && !weightLbs) {
-    weightLbs = Number(lbMatch[1]);
-    weightKg = Math.round(weightLbs / 2.20462);
-  }
-  const cmMatch = text.match(/(\d{3})\s*(?:cm|см)/i);
-  if (cmMatch) {
-    heightCm = Number(cmMatch[1]);
-  }
-  const ftMatch = text.match(/([4-7])\s*['′ft]\s*(\d{1,2})?/i);
-  if (ftMatch && !heightCm) {
-    const inches = Number(ftMatch[1]) * 12 + Number(ftMatch[2] || 0);
-    heightCm = Math.round(inches * 2.54);
-  }
-  return { weightLbs, weightKg, heightCm };
-}
-
-function buildSmartFallback(
+async function runGeminiFlash(
+  apiKey: string,
+  systemPrompt: string,
+  history: Array<{ role: string; content: string }>,
   userMessage: string,
-  hasImage: boolean,
-  lang: ChatLocale,
-  isCanada: boolean,
-  origin: string
-): { reply: string; quickLinks: QuickLink[] } {
-  const q = userMessage.toLowerCase();
-  const prefix = getLocalePrefix(lang);
-  const currency = isCanada ? "CAD" : "USD";
-  const metrics = parseUserMetrics(userMessage);
+  imageDataUrl?: string
+): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const contents: Array<Record<string, unknown>> = history.map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
 
-  const isWide =
-    (metrics.weightKg !== null && metrics.weightKg > 100) ||
-    (metrics.weightLbs !== null && metrics.weightLbs > 220) ||
-    (metrics.heightCm !== null && metrics.heightCm > 193) ||
-    /wide|heavy|30\s*cm|30\s*см|широк|посилен|усилен|breit|ancho|large|powerlift|athlete/i.test(q);
-
-  const wantsCompact =
-    /2-piece|2\s*piece|2\s*част|2\s*секц|toothbrush|щітк|щётк|compact|closet|apartment|квартир|wohnung|klein/i.test(q);
-
-  const recommendedSlug = wantsCompact ? "2-piece-folding-board" : "3-piece-travel-board";
-  const widthParam = isWide ? "wide" : "standard";
-
-  const price3Std = isCanada ? "$635 CAD" : "$480 USD";
-  const price3Wide = isCanada ? "$735 CAD" : "$510 USD";
-  const price2Std = isCanada ? "$620 CAD" : "$455 USD";
-  const price2Wide = isCanada ? "$705 CAD" : "$495 USD";
-  const standPriceText = isCanada ? "$395 CAD" : "$275 USD";
-  const hooksPriceText = isCanada ? "$50 CAD" : "$35 USD";
-
-  const recommendedPrice =
-    recommendedSlug === "3-piece-travel-board"
-      ? isWide
-        ? price3Wide
-        : price3Std
-      : isWide
-      ? price2Wide
-      : price2Std;
-
-  const isWallOrStand =
-    hasImage ||
-    /wall|stud|mount|drill|rent|apartment|stand|door|стін|стен|кріпл|крепл|свердл|сверл|стійк|стойк|wand|bohr|pared|mur/i.test(q);
-  const isHsa =
-    /hsa|fsa|lmn|insur|tax|reimburse|receipt|invoice|cra|benefits|страхов|чек|налог|подат|steuer|impôt/i.test(q);
-  const isInversionOrSafety =
-    /teeter|inversion|blood\s*pressure|glaucoma|vertigo|senior|upside|інверс|инверс|тиск|давлен|глауком|blutdruck|schwindel|hipertensi|hypertension/i.test(q);
-  const isDiscOrSciatica =
-    /hernia|l4|l5|s1|disc|bulge|sciatic|piriformis|stenosis|spondylo|гриж|грыж|протруз|ішіас|ишиас|стеноз|поперек|поясниц|bandscheib|ischias|ciática|sciatique/i.test(q);
-  const isNeck =
-    /neck|cervical|glisson|c5|c6|tech.?neck|шия|шийн|шея|шейн|петл|nacken|hws|cuello|cou/i.test(q);
-  const isPaymentOrShipping =
-    /price|cost|ship|deliver|pay|stripe|card|klarna|warrant|canada|цін|цен|достав|оплат|карт|гарант|preis|versand|zahlung|precio|envío|prix|livraison/i.test(q);
-
-  const orderUrl = `${origin}${prefix}/order/?product=${recommendedSlug}&width=${widthParam}&step=1#order-form`;
-  const calcUrl = `${origin}${prefix}/calculator/`;
-  const waText = encodeURIComponent(
-    `Hello Evminov! Question from website chat: "${userMessage.slice(0, 140)}"`
-  );
-  const waUrl = `https://wa.me/17473060140?text=${waText}`;
-
-  const linksByLang: Record<ChatLocale, QuickLink[]> = {
-    en: [
-      { label: `Configure ${isWide ? "Wide 30 cm" : "Standard 26 cm"} Board →`, href: orderUrl },
-      { label: "Open Angle Calculator", href: calcUrl },
-      { label: "Chat on WhatsApp", href: waUrl, external: true },
-    ],
-    uk: [
-      { label: `Підібрати модель (${isWide ? "Широка 30 см" : "Стандарт 26 см"}) →`, href: orderUrl },
-      { label: "Калькулятор кута", href: calcUrl },
-      { label: "Написати у WhatsApp", href: waUrl, external: true },
-    ],
-    ru: [
-      { label: `Настроить модель (${isWide ? "Широкая 30 см" : "Стандарт 26 см"}) →`, href: orderUrl },
-      { label: "Калькулятор угла", href: calcUrl },
-      { label: "Написать в WhatsApp", href: waUrl, external: true },
-    ],
-    de: [
-      { label: `${isWide ? "Breit 30 cm" : "Standard 26 cm"} konfigurieren →`, href: orderUrl },
-      { label: "Winkelrechner öffnen", href: calcUrl },
-      { label: "WhatsApp-Beratung", href: waUrl, external: true },
-    ],
-    pl: [
-      { label: `Skonfiguruj (${isWide ? "Szeroka 30 cm" : "Standard 26 cm"}) →`, href: orderUrl },
-      { label: "Kalkulator kąta nachylenia", href: calcUrl },
-      { label: "Zapytaj na WhatsApp", href: waUrl, external: true },
-    ],
-    nl: [
-      { label: `Configureer (${isWide ? "Breed 30 cm" : "Standaard 26 cm"}) →`, href: orderUrl },
-      { label: "Open Hoekcalculator", href: calcUrl },
-      { label: "Chat via WhatsApp", href: waUrl, external: true },
-    ],
-    es: [
-      { label: `Configurar (${isWide ? "Ancha 30 cm" : "Estándar 26 cm"}) →`, href: orderUrl },
-      { label: "Calculadora de Ángulo", href: calcUrl },
-      { label: "Hablar por WhatsApp", href: waUrl, external: true },
-    ],
-    fr: [
-      { label: `Configurer (${isWide ? "Large 30 cm" : "Standard 26 cm"}) →`, href: orderUrl },
-      { label: "Calculateur d'Angle", href: calcUrl },
-      { label: "Écrire sur WhatsApp", href: waUrl, external: true },
-    ],
-  };
-
-  let tractionNote = "";
-  if (metrics.weightLbs) {
-    const angle = isDiscOrSciatica ? 14 : 16;
-    const rad = (angle * Math.PI) / 180;
-    const pullLbs = Math.max(8, Math.round(metrics.weightLbs * Math.sin(rad) - metrics.weightLbs * Math.cos(rad) * 0.08));
-    const pullKg = Math.round(pullLbs / 2.20462);
-    if (lang === "uk") {
-      tractionNote = ` Для ваги ${metrics.weightKg} кг (${metrics.weightLbs} lbs) на м’якому куті ${angle}° чисте осьове витягування складає ~${pullKg} кг (~${pullLbs} lbs) без перевантаження.`;
-    } else if (lang === "ru") {
-      tractionNote = ` Для веса ${metrics.weightKg} кг (${metrics.weightLbs} lbs) на мягком угле ${angle}° чистое осевое вытяжение составляет ~${pullKg} кг (~${pullLbs} lbs).`;
-    } else if (lang === "de") {
-      tractionNote = ` Bei ${metrics.weightKg} kg (${metrics.weightLbs} lbs) erzeugt ein sanfter ${angle}°-Winkel ca. ${pullKg} kg (${pullLbs} lbs) ruhige Axialtraktion.`;
-    } else if (lang === "pl") {
-      tractionNote = ` Dla wagi ${metrics.weightKg} kg (${metrics.weightLbs} lbs) łagodny kąt ${angle}° daje ok. ${pullKg} kg (${pullLbs} lbs) delikatnego odciążenia osiowego bez przeciążenia.`;
-    } else if (lang === "nl") {
-      tractionNote = ` Bij ${metrics.weightKg} kg (${metrics.weightLbs} lbs) zorgt een zachte helling van ${angle}° voor ca. ${pullKg} kg (${pullLbs} lbs) rustige axiale trekkracht.`;
-    } else if (lang === "es") {
-      tractionNote = ` Para ${metrics.weightKg} kg (${metrics.weightLbs} lbs) a un ángulo suave de ${angle}°, la tracción axial estimada es de ~${pullKg} kg (~${pullLbs} lbs).`;
-    } else if (lang === "fr") {
-      tractionNote = ` Pour ${metrics.weightKg} kg (${metrics.weightLbs} lbs) à un angle doux de ${angle}°, la traction axiale est d'environ ${pullKg} kg (${pullLbs} lbs).`;
-    } else {
-      tractionNote = ` At ${metrics.weightLbs} lbs (${metrics.weightKg} kg) and a gentle ${angle}° incline, smooth axial pull is ~${pullLbs} lbs (~${pullKg} kg) with zero head rush.`;
+    const latestParts: Array<Record<string, unknown>> = [
+      {
+        text:
+          userMessage ||
+          "Please inspect this wall photo and advise on mounting an Evminov Spine Decompression Board.",
+      },
+    ];
+    if (imageDataUrl && imageDataUrl.startsWith("data:image/")) {
+      const m = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (m) {
+        latestParts.push({
+          inline_data: { mime_type: m[1], data: m[2] },
+        });
+      }
     }
-  }
+    contents.push({ role: "user", parts: latestParts });
 
-  if (lang === "uk") {
-    if (isWallOrStand) {
-      return {
-        reply: `**Монтаж та варіанти без свердління:** у комплекті з кожним Профілактором іде кріплення у стіну (підходить для американських/канадських дерев’яних балок 16" drywall studs або бетону/цегли). Якщо ви орендуєте житло або не хочете свердлити стіну — додайте **розбірну стійку-драбинку з 4 частин (макс. 123 см, ${standPriceText})** + **гачки (${hooksPriceText})**, вона підходить і для 26 см, і для посиленої 30 см дошки. Надішліть фото стіни прямо нашому спеціалісту у WhatsApp (+1 747 306-0140) для миттєвої підказки!`,
-        quickLinks: linksByLang.uk,
-      };
-    }
-    if (isHsa) {
-      return {
-        reply: `**Економія ~25–35% через HSA/FSA (США) або Extended Health (Канада):** Профілактор Євмінова класифікується як General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). З листом **Letter of Medical Necessity (LMN)** від лікаря/фізіотерапевта та нашим деталізованим чеком багато клієнтів повертають до 30% вартості (особливо актуально для FSA до 31 грудня!). Шаблон LMN та чек ви отримуєте одразу після резервації.`,
-        quickLinks: linksByLang.uk,
-      };
-    }
-    if (isInversionOrSafety) {
-      return {
-        reply: `**Чому Профілактор безпечніший за інверсійний стіл (Teeter):** ви лежите **головою вгору** під плавним кутом 8°–20°, без зависання догори ногами. Немає стрибка тиску в голові чи очах, немає болю від затискачів щиколоток, а спина повністю підтримана резонансною деревиною. При неконтрольованій гіпертонії або глаукомі перед початком занять обов’язково порадьтеся з лікарем.`,
-        quickLinks: linksByLang.uk,
-      };
-    }
-    if (isNeck) {
-      return {
-        reply: `**Для шиї (C5–C6, «техно-шия»):** у комплекті з кожною дошкою вже йде оригінальна **Петля Гліссона** з м’якою бавовняною підкладкою — безкоштовно! Заняття для шиї проводяться лише під ультрам’яким кутом **8°–12°** по 3–5 хвилин (після схвалення лікаря при діагностованих грижах шийного відділу).`,
-        quickLinks: linksByLang.uk,
-      };
-    }
-    if (isWide || isDiscOrSciatica || metrics.weightLbs) {
-      return {
-        reply: `**Персональна рекомендація:** ${
-          isWide
-            ? `для ваги понад 100 кг (або зросту понад 193 см) обирайте **Посилену широку модель 30 см** (витримує до 150 кг / 330 lbs) — 3-секційну 230–245 см (${price3Wide}) або компактну 2-секційну (${price2Wide}).`
-            : `для ваги до 100 кг ідеально підійде **Стандартна ширина 26 см** — 3-секційна 230–245 см (${price3Std}) або компактна 2-секційна «Зубна щітка» (${price2Std}).`
-        }${tractionNote} При протрузіях L4–L5/L5–S1 та ішіасі починайте м’яко з 8°–14° (8–10 хв/день) після схвалення лікаря. Доставка ~2 тижні, гарантія 1 рік, Петля Гліссона у подарунок!`,
-        quickLinks: linksByLang.uk,
-      };
-    }
-    return {
-      reply: `Вітаю! Для США та Канади доступні 2 оригінальні розбірні моделі (${currency}): **3-секційна (230–245 см)** від ${price3Std} та компактна **2-секційна («Зубна щітка»)** від ${price2Std} — обидві у ширині **26 см (до 100 кг)** або **Посилена 30 см (до 150 кг)**, світле або темне дерево. У комплекті безкоштовно Петля Гліссона, кріплення на стіну та гарантія 1 рік (доставка ~2 тижні). Поки онлайн-оплата карткою запускається з Нового року, ви можете зафіксувати ціну через резервацію або написати нам у WhatsApp!`,
-      quickLinks: linksByLang.uk,
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: { temperature: 0.25, maxOutputTokens: 500 },
+        }),
+      }
+    );
+    if (!res.ok) return "";
+    const json = (await res.json()) as {
+      candidates?: Array<{
+        content?: { parts?: Array<{ text?: string }> };
+      }>;
     };
+    const text = json.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text || "")
+      .join("")
+      .trim();
+    return text || "";
+  } catch {
+    return "";
+  } finally {
+    clearTimeout(timer);
   }
-
-  if (lang === "ru") {
-    return {
-      reply: `**Подбор модели (${currency}):** ${
-        isWide
-          ? `для веса свыше 100 кг (до 150 кг / 330 lbs) рекомендуем **Усиленную широкую панель 30 см** — 3-секционную 230–245 см (${price3Wide}) или компактную 2-секционную (${price2Wide}).`
-          : `для веса до 100 кг подойдёт **Стандартная ширина 26 см** — 3-секционная 230–245 см (${price3Std}) или компактная 2-секционная «Зубная щётка» (${price2Std}).`
-      }${tractionNote} В комплекте бесплатно Петля Глиссона, крепление в стену и гарантия 1 год (доставка ~2 недели). Для безсверлильной установки есть разборная стойка-лесенка (${standPriceText}). Пока онлайн-оплата картой запускается с Нового года, можно забронировать заказ и зафиксировать цену сейчас или написать в WhatsApp!`,
-      quickLinks: linksByLang.ru,
-    };
-  }
-
-  if (lang === "pl") {
-    return {
-      reply: `**Rekomendacja (${currency}):** ${
-        isWide
-          ? `powyżej 100 kg (do 150 kg / 330 lbs) lub 193 cm wzrostu polecamy **Wzmocnioną szeroką 30 cm** — 3-częściową 230–245 cm (${price3Wide}) lub kompaktową 2-częściową (${price2Wide}).`
-          : `do 100 kg idealna będzie **Standardowa szerokość 26 cm** — 3-częściowa 230–245 cm (${price3Std}) lub kompaktowa 2-częściowa (${price2Std}).`
-      }${tractionNote} W zestawie gratis pętla Glissona do szyi, uchwyt ścienny i 1 rok gwarancji. Wysyłka do Polski i całej UE bezpośrednio z Ukrainy w 5–12 dni roboczych ($0 dopłaty, 0% cła UE dla kodu HS 9506.91), a na cały świat (AU/ZEA/IL) +${isCanada ? "$90 CAD" : "$65 USD"} kurierem lotniczym. Opcjonalny stojak-drabinka bez wiercenia: ${standPriceText}.`,
-      quickLinks: linksByLang.pl,
-    };
-  }
-
-  if (lang === "nl") {
-    return {
-      reply: `**Aanbeveling (${currency}):** ${
-        isWide
-          ? `boven 100 kg (tot 150 kg / 330 lbs) of 193 cm raden we het **Versterkt Breed 30 cm** model aan — 3-delig 230–245 cm (${price3Wide}) of compact 2-delig (${price2Wide}).`
-          : `tot 100 kg is **Standaard 26 cm** ideaal — 3-delig 230–245 cm (${price3Std}) of compact 2-delig (${price2Std}).`
-      }${tractionNote} Altijd gratis inbegrepen: Glisson-neklus, wandmontageset, 60 dagen thuisproef en 1 jaar garantie. Directe levering naar Nederland, België en de hele EU vanuit Oekraïne in 5–12 werkdagen ($0 extra verzendkosten, 0% EU-invoerrechten HS 9506.91); wereldwijde luchtkoerier +${isCanada ? "$90 CAD" : "$65 USD"}. Vrijstaande ladderstandaard zonder boren: ${standPriceText}.`,
-      quickLinks: linksByLang.nl,
-    };
-  }
-
-  if (lang === "de") {
-    return {
-      reply: `**Empfehlung (${currency}):** ${
-        isWide
-          ? `für über 100 kg Körpergewicht (bis 150 kg / 330 lbs) empfehlen wir die **Verstärkte 30 cm Breite** — 3-teilig 230–245 cm (${price3Wide}) oder kompakt 2-teilig (${price2Wide}).`
-          : `bis 100 kg passt die **Standardbreite 26 cm** — 3-teilig 230–245 cm (${price3Std}) oder kompakt 2-teilig (${price2Std}).`
-      }${tractionNote} Immer im Lieferumfang: Glisson-Nackenschlinge gratis, Wandhalterung, 60 Tage Heimtest & 1 Jahr Garantie (Kurierversand ca. 2 Wochen). Ohne Wandbohren bieten wir den 4-teiligen Leiterständer (${standPriceText}) an. Online-Kartenzahlung startet im Neuen Jahr — sichern Sie sich heute unverbindlich Ihren Preis oder schreiben Sie uns auf WhatsApp!`,
-      quickLinks: linksByLang.de,
-    };
-  }
-
-  if (lang === "es") {
-    return {
-      reply: `**Recomendación (${currency}):** ${
-        isWide
-          ? `para más de 100 kg (hasta 150 kg / 330 lbs) recomendamos el **Ancho Reforzado 30 cm** — 3 piezas 230–245 cm (${price3Wide}) o compacto 2 piezas (${price2Wide}).`
-          : `hasta 100 kg recomendamos el **Estándar 26 cm** — 3 piezas 230–245 cm (${price3Std}) o compacto 2 piezas (${price2Std}).`
-      }${tractionNote} Incluye gratis Lazo Cervical Glisson, kit de montaje en pared, 60 días de prueba y 1 año de garantía (envío internacional ~2 semanas). También tenemos Soporte-Escalera sin taladrar (${standPriceText}). Mientras el pago directo con tarjeta se activa en Año Nuevo, puede reservar hoy para asegurar precio y recibo HSA/FSA o escribirnos por WhatsApp.`,
-      quickLinks: linksByLang.es,
-    };
-  }
-
-  if (lang === "fr") {
-    return {
-      reply: `**Recommandation (${currency}):** ${
-        isWide
-          ? `au-delà de 100 kg (jusqu'à 150 kg / 330 lbs), choisissez la **Largeur Renforcée 30 cm** — 3 pièces 230–245 cm (${price3Wide}) ou compacte 2 pièces (${price2Wide}).`
-          : `jusqu'à 100 kg, la **Largeur Standard 26 cm** est idéale — 3 pièces 230–245 cm (${price3Std}) ou compacte 2 pièces (${price2Std}).`
-      }${tractionNote} Inclus gratuitement : Sangle Cervicale Glisson, kit mural, essai 60 jours et garantie 1 an (livraison internationale ~2 semaines). Support-Échelle autonome sans perçage disponible (${standPriceText}). En attendant le paiement carte en ligne au Nouvel An, réservez gratuitement pour bloquer votre tarif ou écrivez-nous sur WhatsApp.`,
-      quickLinks: linksByLang.fr,
-    };
-  }
-
-  // English smart intent responses
-  if (isWallOrStand) {
-    return {
-      reply: `**Wall Mounting & No-Drill Renter Setup:** Every Evminov Board includes a heavy-duty bracket engineered for standard North American **16" wood drywall studs** (takes ~15 min with 2 lag bolts and folds flat to 2.4" against the wall). Renting or prefer zero drilling? Add our **4-Piece Demountable Ladder Stand (max 123 cm, ${standPriceText})** + **Mounting Hooks (${hooksPriceText})** — fits both 26 cm Standard and 30 cm Wide boards. You can also message a quick wall photo to our specialist on WhatsApp (+1 747 306-0140) for instant placement advice!`,
-      quickLinks: linksByLang.en,
-    };
-  }
-  if (isHsa) {
-    return {
-      reply: `**HSA / FSA (~25–35% Tax Savings) & Canadian Benefits:** Evminov Boards are classified as General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). With a brief **Letter of Medical Necessity (LMN)** from your doctor, chiropractor, or PT plus the **itemized receipt** we send with every order, many US buyers claim pre-tax HSA/FSA funds (great before Dec 31 FSA deadlines!) and Canadian buyers submit to Extended Health / CRA.`,
-      quickLinks: linksByLang.en,
-    };
-  }
-  if (isInversionOrSafety) {
-    return {
-      reply: `**Head-Up Safety vs. Inversion Tables (Teeter):** Unlike 90° inversion tables that clamp your ankles and rush blood to your head/eyes, the Evminov Board keeps your **head comfortably above your heart** at controlled 8°–20° inclines on resonant natural wood. Zero dizzy spells, zero ankle pain, and active deep-core conditioning. (Always check with your physician if you have uncontrolled hypertension, glaucoma, or acute neurological symptoms.)`,
-      quickLinks: linksByLang.en,
-    };
-  }
-  if (isNeck) {
-    return {
-      reply: `**Cervical / Tech-Neck Relief (Glisson Loop Included Free):** Every 3-Piece and 2-Piece Evminov Board includes our cotton-padded **Glisson Cervical Loop** at no extra cost. Cervical unloading uses ultra-gentle **8°–12° head-up angles** for 3–5 minutes so there's zero abrupt vertical jaw pulling. (Get doctor clearance first if you have a diagnosed C5–C6 herniation or cervical instability.)`,
-      quickLinks: linksByLang.en,
-    };
-  }
-  if (isPaymentOrShipping) {
-    return {
-      reply: `**Pricing, Delivery & Checkout (${currency}):** Our 3-Piece Folding Board (230–245 cm) starts at **${price3Std}** (Wide 30 cm: ${price3Wide}) and the compact 2-Piece "Spine Toothbrush" starts at **${price2Std}** (Wide 30 cm: ${price2Wide}) — including the free Glisson Loop, wall kit, 60-Day Home Trial & 1-Year Warranty. Delivery takes **~2 weeks** via tracked international couriers across all US states & Canadian provinces. Online card checkout launches in the New Year — today you can reserve risk-free online to lock pricing & get your secure invoice, or confirm instantly on WhatsApp!`,
-      quickLinks: linksByLang.en,
-    };
-  }
-
-  return {
-    reply: `**Personalized Board Recommendation (${currency}):** ${
-      isWide
-        ? `For users over 100 kg (220 lbs) or taller than 6'4", we recommend our **Reinforced Wide 30 cm** panel (rated to 330 lbs / 150 kg) — 3-Piece 230–245 cm (**${price3Wide}**) or compact 2-Piece (**${price2Wide}**).`
-        : `For users up to 100 kg (220 lbs) & 6'4", our **Standard 26 cm** width is ideal — 3-Piece full-length 230–245 cm (**${price3Std}**) or compact 2-Piece "Spine Toothbrush" (**${price2Std}**).`
-    }${tractionNote} Every board includes the free Glisson neck loop, wall mount kit, 60-Day Home Trial & 1-Year Warranty (~2-week tracked courier delivery). Reserve risk-free below or message our team on WhatsApp!`,
-    quickLinks: linksByLang.en,
-  };
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  let isCanada = false;
+  let origin = "https://evminovusa.com";
+  let lang: ChatLocale = "en";
+
   try {
     const reqUrl = new URL(request.url);
-    const isCanada = reqUrl.hostname.toLowerCase().includes("evminovcanada");
-    const origin = isCanada ? "https://evminovcanada.com" : "https://evminovusa.com";
+    isCanada = reqUrl.hostname.toLowerCase().includes("evminovcanada");
+    origin = isCanada ? "https://evminovcanada.com" : "https://evminovusa.com";
 
     const body = (await request.json()) as {
       message?: string;
@@ -465,45 +1120,91 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       });
     }
 
-    const lang = detectLocale(body.lang, userMessage);
-    const fallback = buildSmartFallback(userMessage, hasImage, lang, isCanada, origin);
+    const historySlice = Array.isArray(body.history)
+      ? body.history
+          .slice(-6)
+          .filter(
+            (m) =>
+              (m.role === "user" || m.role === "assistant") &&
+              typeof m.content === "string"
+          )
+          .map((m) => ({ role: m.role, content: m.content.slice(0, 900) }))
+      : [];
 
-    if (env.AI) {
-      const metrics = parseUserMetrics(userMessage);
-      const needsWide =
-        (metrics.weightKg !== null && metrics.weightKg > 100) ||
-        (metrics.weightLbs !== null && metrics.weightLbs > 220) ||
-        (metrics.heightCm !== null && metrics.heightCm > 193);
-      let computedSizingHint = "";
-      if (metrics.weightLbs !== null || metrics.heightCm !== null) {
-        const cur = isCanada ? "CAD" : "USD";
-        const p3 = needsWide
-          ? isCanada ? "$735 CAD Direct / $835 CAD Express" : "$510 USD Direct / $630 USD Express"
-          : isCanada ? "$635 CAD Direct / $777 CAD Express" : "$480 USD Direct / $595 USD Express";
-        const p2 = needsWide
-          ? isCanada ? "$705 CAD Direct / $830 CAD Express" : "$495 USD Direct / $595 USD Express"
-          : isCanada ? "$620 CAD Direct / $770 CAD Express" : "$455 USD Direct / $565 USD Express";
-        computedSizingHint = `VERIFIED USER METRICS DETECTED (OBEY STRICTLY — DO NOT CONTRADICT): ${
-          metrics.weightLbs ? `Weight = ${metrics.weightLbs} lbs (${metrics.weightKg} kg)` : ""
-        }${metrics.heightCm ? ` Height = ${metrics.heightCm} cm` : ""} -> MUST recommend **${
-          needsWide ? "Reinforced Wide 30 cm" : "Standard 26 cm"
-        }** width! Exact ${cur} prices for this width: 3-Piece Folding = ${p3}; 2-Piece Spine Toothbrush = ${p2}.`;
-      }
+    const profile = extractConversationProfile(
+      historySlice,
+      userMessage,
+      body.lang,
+      isCanada
+    );
+    lang = profile.lang;
 
-      const systemPrompt = buildSystemPrompt(
-        isCanada,
-        origin,
-        lang,
-        String(body.pathname || "/"),
-        computedSizingHint
+    const { recommendation, safetyAlert } = computeConciergeRecommendation(
+      profile,
+      isCanada,
+      origin
+    );
+    const retrievedKnowledge = retrieveRelevantKnowledge(
+      userMessage,
+      profile,
+      isCanada,
+      origin,
+      lang
+    );
+    const quickLinks = buildDynamicQuickLinks(
+      userMessage,
+      profile,
+      recommendation,
+      origin
+    );
+    const followUps = buildFollowUpPrompts(profile);
+    const fallbackText = buildSmartFallback(
+      userMessage,
+      hasImage,
+      profile,
+      recommendation,
+      isCanada,
+      origin
+    );
+
+    const systemPrompt = buildSystemPrompt(
+      isCanada,
+      origin,
+      lang,
+      String(body.pathname || "/"),
+      recommendation,
+      retrievedKnowledge
+    );
+
+    // Tier 1: Optional Gemini 2.5 Flash (especially strong for multimodal vision & multilingual nuance)
+    if (env.GEMINI_API_KEY) {
+      const geminiRaw = await runGeminiFlash(
+        env.GEMINI_API_KEY,
+        systemPrompt,
+        historySlice,
+        userMessage,
+        hasImage ? body.image : undefined
       );
-      const historySlice = Array.isArray(body.history)
-        ? body.history
-            .slice(-6)
-            .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-            .map((m) => ({ role: m.role, content: m.content.slice(0, 900) }))
-        : [];
+      if (geminiRaw) {
+        const payload: ChatResponsePayload = {
+          reply: sanitizeComplianceReply(geminiRaw, isCanada),
+          mode: "gemini_flash",
+          model: "gemini-2.5-flash",
+          lang,
+          recommendation,
+          safetyAlert,
+          quickLinks,
+          followUps,
+        };
+        return new Response(JSON.stringify(payload), {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        });
+      }
+    }
 
+    // Tier 2: Cloudflare Workers AI (Llama 3.3 70B / Llama 4 Scout Vision)
+    if (env.AI) {
       const messages: Array<Record<string, unknown>> = [
         { role: "system", content: systemPrompt },
         ...historySlice,
@@ -527,54 +1228,78 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }
 
       const candidateModels = hasImage
-        ? ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.2-11b-vision-instruct"]
-        : ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct"];
+        ? [
+            "@cf/meta/llama-4-scout-17b-16e-instruct",
+            "@cf/meta/llama-3.2-11b-vision-instruct",
+          ]
+        : [
+            "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "@cf/meta/llama-4-scout-17b-16e-instruct",
+          ];
 
       for (const model of candidateModels) {
         try {
           const aiRes = await env.AI.run(model, {
             messages,
-            max_tokens: 420,
+            max_tokens: 460,
             temperature: 0.25,
           });
-          const text = extractAiText(aiRes);
-          if (text) {
-            return new Response(
-              JSON.stringify({
-                reply: text,
-                mode: "workers_ai",
-                model,
-                lang,
-                quickLinks: fallback.quickLinks,
-              }),
-              {
-                status: 200,
-                headers: { "Content-Type": "application/json; charset=utf-8" },
-              }
-            );
+          const rawText = extractAiText(aiRes);
+          if (rawText) {
+            const payload: ChatResponsePayload = {
+              reply: sanitizeComplianceReply(rawText, isCanada),
+              mode: "workers_ai",
+              model,
+              lang,
+              recommendation,
+              safetyAlert,
+              quickLinks,
+              followUps,
+            };
+            return new Response(JSON.stringify(payload), {
+              status: 200,
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+            });
           }
         } catch {
-          // Try next model or smart biomechanical fallback
+          // Fall through cleanly to next model or deterministic engine
         }
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        reply: fallback.reply,
-        mode: "biomechanical_engine",
-        lang,
-        quickLinks: fallback.quickLinks,
-      }),
-      {
-        status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-      }
-    );
+    // Tier 3: Deterministic 8-Language Biomechanical Fallback
+    const fallbackPayload: ChatResponsePayload = {
+      reply: sanitizeComplianceReply(fallbackText, isCanada),
+      mode: "biomechanical_engine",
+      lang,
+      recommendation,
+      safetyAlert,
+      quickLinks,
+      followUps,
+    };
+    return new Response(JSON.stringify(fallbackPayload), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
   } catch {
-    return new Response(JSON.stringify({ error: "Chat processing failed" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
+    // Zero-500 resiliency guarantee so users always receive actionable links
+    const rescueProfile = extractConversationProfile([], "", lang, isCanada);
+    const { recommendation } = computeConciergeRecommendation(
+      rescueProfile,
+      isCanada,
+      origin
+    );
+    const rescuePayload: ChatResponsePayload = {
+      reply: `Configure your exact Evminov board at ${recommendation.orderUrl} or chat directly with our specialist on WhatsApp (+1 747 306-0140).`,
+      mode: "biomechanical_engine",
+      lang,
+      recommendation,
+      quickLinks: buildDynamicQuickLinks("", rescueProfile, recommendation, origin),
+      followUps: buildFollowUpPrompts(rescueProfile),
+    };
+    return new Response(JSON.stringify(rescuePayload), {
+      status: 200,
+      headers: { "Content-Type": "application/json; charset=utf-8" },
     });
   }
 };

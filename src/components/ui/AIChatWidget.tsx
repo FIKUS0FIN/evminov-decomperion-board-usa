@@ -3,11 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
+  AlertTriangle,
   ArrowRight,
   Camera,
+  CheckCircle2,
   Loader2,
+  Maximize2,
   MessageCircle,
   MessageSquare,
+  Mic,
+  MicOff,
+  Minimize2,
+  RotateCcw,
   Send,
   Sparkles,
   X,
@@ -23,11 +30,29 @@ interface QuickLink {
   external?: boolean;
 }
 
+interface ConciergeRecommendation {
+  badge: string;
+  modelSlug: "3-piece-travel-board" | "2-piece-folding-board";
+  modelTitle: string;
+  width: "standard" | "wide";
+  widthLabel: string;
+  angleRange: string;
+  angleAndPull: string;
+  priceSummary: string;
+  shippingSummary: string;
+  accessoriesIncluded: string[];
+  orderUrl: string;
+  ctaLabel: string;
+}
+
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   imagePreview?: string;
+  recommendation?: ConciergeRecommendation;
+  safetyAlert?: string;
   quickLinks?: QuickLink[];
+  followUps?: string[];
 }
 
 interface ChatExtras {
@@ -38,7 +63,14 @@ interface ChatExtras {
   photoPromptFallback: string;
   whatsappHandoff: string;
   closeAria: string;
+  resetAria: string;
+  expandAria: string;
+  collapseAria: string;
+  micStartAria: string;
+  micStopAria: string;
+  micListening: string;
   liveBadge: string;
+  offlineReply: string;
 }
 
 const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
@@ -49,13 +81,20 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Wall mounting (16\" studs) vs No-Drill Stand",
       "HSA/FSA ~30% savings & shipping timeline",
     ],
-    thinking: "Analyzing your setup…",
+    thinking: "Analyzing sizing, angle & delivery…",
     photoReady: "Wall photo attached",
     removePhoto: "Remove",
     photoPromptFallback: "Can you advise on wall mounting from this photo?",
     whatsappHandoff: "Continue with Live Specialist on WhatsApp",
     closeAria: "Close AI chat",
+    resetAria: "Reset chat",
+    expandAria: "Expand chat panel",
+    collapseAria: "Collapse chat panel",
+    micStartAria: "Dictate question by voice",
+    micStopAria: "Stop voice recording",
+    micListening: "Listening… tap mic to stop",
     liveBadge: "AI Concierge",
+    offlineReply: `Our live specialist is ready on WhatsApp at https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) or ${SITE_CONFIG.supportEmail}.`,
   },
   es: {
     starters: [
@@ -64,13 +103,20 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Montaje en pared vs Soporte sin taladrar",
       "Ahorro HSA/FSA (~30%) y envío",
     ],
-    thinking: "Analizando tu consulta…",
+    thinking: "Calculando talla, ángulo y envío…",
     photoReady: "Foto de pared lista",
     removePhoto: "Quitar",
     photoPromptFallback: "¿Puedes aconsejar sobre montaje con esta foto?",
     whatsappHandoff: "Hablar con especialista en WhatsApp",
     closeAria: "Cerrar chat IA",
+    resetAria: "Reiniciar chat",
+    expandAria: "Ampliar chat",
+    collapseAria: "Reducir chat",
+    micStartAria: "Dictar por voz",
+    micStopAria: "Detener grabación",
+    micListening: "Escuchando… pulsa para detener",
     liveBadge: "Asistente IA",
+    offlineReply: `Nuestro especialista atiende en WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) o ${SITE_CONFIG.supportEmail}.`,
   },
   fr: {
     starters: [
@@ -79,13 +125,20 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Fixation murale vs Support sans perçage",
       "Remboursement HSA/FSA et livraison",
     ],
-    thinking: "Analyse en cours…",
+    thinking: "Calcul de taille, angle et livraison…",
     photoReady: "Photo murale prête",
     removePhoto: "Retirer",
     photoPromptFallback: "Pouvez-vous conseiller le montage sur ce mur ?",
     whatsappHandoff: "Continuer avec un spécialiste sur WhatsApp",
     closeAria: "Fermer le chat IA",
+    resetAria: "Réinitialiser le chat",
+    expandAria: "Agrandir le chat",
+    collapseAria: "Réduire le chat",
+    micStartAria: "Dicter par la voix",
+    micStopAria: "Arrêter la dictée",
+    micListening: "Écoute… cliquez pour arrêter",
     liveBadge: "Concierge IA",
+    offlineReply: `Notre spécialiste est disponible sur WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) ou ${SITE_CONFIG.supportEmail}.`,
   },
   de: {
     starters: [
@@ -94,13 +147,20 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Wandmontage vs Leiterständer ohne Bohren",
       "Preise, 1 Jahr Garantie & Versanddauer",
     ],
-    thinking: "Analysiere Anfrage…",
+    thinking: "Berechne Größe, Winkel & Versand…",
     photoReady: "Wandfoto angehängt",
     removePhoto: "Entfernen",
     photoPromptFallback: "Können Sie eine Wandmontage anhand dieses Fotos empfehlen?",
     whatsappHandoff: "Direkt mit Berater auf WhatsApp chatten",
     closeAria: "KI-Chat schließen",
+    resetAria: "Chat zurücksetzen",
+    expandAria: "Chat vergrößern",
+    collapseAria: "Chat verkleinern",
+    micStartAria: "Frage per Sprache diktieren",
+    micStopAria: "Aufnahme beenden",
+    micListening: "Aufnahme läuft… tippen zum Stoppen",
     liveBadge: "KI-Berater",
+    offlineReply: `Unser Berater hilft Ihnen direkt per WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) oder ${SITE_CONFIG.supportEmail}.`,
   },
   pl: {
     starters: [
@@ -109,13 +169,20 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Montaż ścienny vs Stojak bez wiercenia",
       "Ceny i dostawa do Polski / UE (5–12 dni)",
     ],
-    thinking: "Analizuję Twoje pytanie…",
+    thinking: "Dobieram szerokość, kąt i wysyłkę…",
     photoReady: "Zdjęcie ściany dodane",
     removePhoto: "Usuń",
     photoPromptFallback: "Czy możesz doradzić montaż na tej ścianie na podstawie zdjęcia?",
     whatsappHandoff: "Porozmawiaj ze specjalistą na WhatsApp",
     closeAria: "Zamknij czat AI",
+    resetAria: "Wyczyść rozmowę",
+    expandAria: "Powiększ okno czatu",
+    collapseAria: "Zmniejsz okno czatu",
+    micStartAria: "Podyktuj pytanie głosowo",
+    micStopAria: "Zatrzymaj nagrywanie",
+    micListening: "Nagrywam… kliknij, aby zakończyć",
     liveBadge: "Asystent AI",
+    offlineReply: `Nasz specjalista odpowiada bezpośrednio na WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) lub ${SITE_CONFIG.supportEmail}.`,
   },
   nl: {
     starters: [
@@ -124,48 +191,118 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
       "Wandmontage vs Standaard zonder boren",
       "Prijzen & levering naar Nederland / België (5–12d)",
     ],
-    thinking: "Uw opstelling wordt geanalyseerd…",
+    thinking: "Breedte, hoek & verzending berekenen…",
     photoReady: "Muurfoto bijgevoegd",
     removePhoto: "Verwijderen",
     photoPromptFallback: "Kunt u adviseren over wandmontage op basis van deze foto?",
     whatsappHandoff: "Verder met live specialist op WhatsApp",
     closeAria: "AI-chat sluiten",
+    resetAria: "Gesprek wissen",
+    expandAria: "Chat vergroten",
+    collapseAria: "Chat verkleinen",
+    micStartAria: "Spreek uw vraag in",
+    micStopAria: "Opname stoppen",
+    micListening: "Luisteren… tik om te stoppen",
     liveBadge: "AI-Conciërge",
+    offlineReply: `Onze specialist is bereikbaar via WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) of ${SITE_CONFIG.supportEmail}.`,
   },
   uk: {
     starters: [
       "Яку модель і ширину (26 чи 30 см) обрати?",
       "Чи безпечно при грижі L4–L5 або тиску?",
       "Кріплення у стіну чи стійка без свердління?",
-      "Ціни, доставка ~2 тижні та HSA/FSA",
+      "Ціни, доставка в ЄС/США/Канаду та HSA/FSA",
     ],
-    thinking: "Підбираю рекомендацію…",
+    thinking: "Розраховую ширину, кут, тягу і доставку…",
     photoReady: "Фото стіни прикріплено",
     removePhoto: "Прибрати",
     photoPromptFallback: "Підкажіть, як краще закріпити дошку на цій стіні?",
     whatsappHandoff: "Продовжити зі спеціалістом у WhatsApp",
     closeAria: "Закрити AI-чат",
+    resetAria: "Очистити чат",
+    expandAria: "Розгорнути вікно чату",
+    collapseAria: "Згорнути вікно чату",
+    micStartAria: "Надиктувати запитання голосом",
+    micStopAria: "Зупинити запис голосу",
+    micListening: "Запис голосу… натисніть для зупинки",
     liveBadge: "AI-Консьєрж",
+    offlineReply: `Наш спеціаліст на зв'язку у WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) або ${SITE_CONFIG.supportEmail}.`,
   },
   ru: {
     starters: [
       "Какую модель и ширину (26 или 30 см) выбрать?",
       "Безопасно ли при грыже L4–L5 или давлении?",
       "Крепление в стену или стойка без сверления?",
-      "Цены, доставка ~2 недели и HSA/FSA",
+      "Цены, доставка в ЕС/США/Канаду и HSA/FSA",
     ],
-    thinking: "Подбираю рекомендацию…",
+    thinking: "Рассчитываю ширину, угол, тягу и доставку…",
     photoReady: "Фото стены прикреплено",
     removePhoto: "Убрать",
     photoPromptFallback: "Подскажите, как лучше закрепить доску на этой стене?",
     whatsappHandoff: "Продолжить со специалистом в WhatsApp",
     closeAria: "Закрыть AI-чат",
+    resetAria: "Очистить чат",
+    expandAria: "Расширить окно чата",
+    collapseAria: "Сузить окно чата",
+    micStartAria: "Надиктовать вопрос голосом",
+    micStopAria: "Остановить запись",
+    micListening: "Идет запись… нажмите для остановки",
     liveBadge: "AI-Консьерж",
+    offlineReply: `Наш специалист на связи в WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) или ${SITE_CONFIG.supportEmail}.`,
   },
 };
 
-function renderRichText(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g);
+function getPageAwareStarters(
+  lang: Locale,
+  pathname: string,
+  defaults: [string, string, string, string]
+): [string, string, string, string] {
+  const clean = pathname.toLowerCase();
+  if (clean.includes("/clinics")) {
+    const clinicStarters: Partial<Record<Locale, [string, string, string, string]>> = {
+      en: [
+        "Quote 5 Reinforced 30 cm boards with partner discount",
+        "Does each unit include W-9 & commercial invoice?",
+        "Space & wall stud clearance per clinic station",
+        "Safety vs SpineMED / Reverse Hyper in rehab clinics",
+      ],
+      uk: [
+        "Розрахуй квоту на 5 широких дошок 30 см для клініки",
+        "Які знижки для партнерів та комерційний інвойс?",
+        "Яка площа й кріплення потрібні для 4 станцій?",
+        "Профілактор vs SpineMED / Reverse Hyper для реабілітації",
+      ],
+      pl: [
+        "Wyceń 5 wzmocnionych desek 30 cm do gabinetu (rabat B2B)",
+        "Czy wystawiacie fakturę z kodem HS 9506.91?",
+        "Ile miejsca przy ścianie potrzebuje jedno stanowisko?",
+        "Deska Jewminowa vs stół trakcyjny w fizjoterapii",
+      ],
+    };
+    return clinicStarters[lang] || defaults;
+  }
+  if (clean.includes("/calculator") || clean.includes("/products")) {
+    const sizingStarters: Partial<Record<Locale, [string, string, string, string]>> = {
+      en: [
+        "My weight is 95 kg / 210 lbs, 6'1\" — 26 or 30 cm?",
+        "3-Piece full length vs 2-Piece compact apartment board",
+        "Check wall mounting vs 4-Piece No-Drill Stand",
+        "What angle is safest to start for L4–L5 disc bulge?",
+      ],
+      uk: [
+        "Моя вага 95 кг, зріст 185 см — 26 см чи 30 см?",
+        "Різниця між 3-секційною 245 см та 2-секційною дошкою",
+        "Кріплення у цеглу/гіпсокартон чи стійка без свердління?",
+        "З якого кута починати при протрузії L4–L5?",
+      ],
+    };
+    return sizingStarters[lang] || defaults;
+  }
+  return defaults;
+}
+
+function renderInlineMarkdown(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
@@ -198,6 +335,29 @@ function renderRichText(text: string) {
   });
 }
 
+function renderRichText(text: string) {
+  const lines = text.split("\n");
+  return (
+    <div className="space-y-1.5 break-words text-[13px] leading-relaxed">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} className="h-0.5" />;
+        if (/^[•*-]\s+/.test(line)) {
+          return (
+            <div key={idx} className="flex items-start gap-1.5 pl-0.5">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+              <span className="min-w-0 flex-1">
+                {renderInlineMarkdown(line.replace(/^[•*-]\s+/, ""))}
+              </span>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineMarkdown(line)}</p>;
+      })}
+    </div>
+  );
+}
+
 async function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -226,15 +386,56 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
   const t = getDictionary(lang).chatUi;
   const ex = CHAT_EXTRAS[lang];
   const pathname = usePathname() || "/";
+  const storageKey = `evminov_ai_chat_v2_${lang}`;
+
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [input, setInput] = useState("");
   const [attachedImage, setAttachedImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [recording, setRecording] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: "assistant", content: t.welcome },
   ]);
+
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+
+  // Restore saved conversation from sessionStorage
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(storageKey);
+      if (!raw) {
+        setMessages([{ role: "assistant", content: t.welcome }]);
+        return;
+      }
+      const parsed = JSON.parse(raw) as ChatMessage[];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        setMessages(parsed.slice(-12));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [storageKey, t.welcome]);
+
+  // Persist text messages & recommendation state across page navigation
+  useEffect(() => {
+    if (messages.length <= 1) return;
+    try {
+      const serializable = messages.slice(-12).map((m) => ({
+        role: m.role,
+        content: m.content,
+        recommendation: m.recommendation,
+        safetyAlert: m.safetyAlert,
+        quickLinks: m.quickLinks,
+        followUps: m.followUps,
+      }));
+      window.sessionStorage.setItem(storageKey, JSON.stringify(serializable));
+    } catch {
+      // ignore quota errors
+    }
+  }, [messages, storageKey]);
 
   useEffect(() => {
     const onToggle = () => setOpen((v) => !v);
@@ -257,6 +458,17 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
     }
   }, [messages, loading, open]);
 
+  const handleReset = () => {
+    setMessages([{ role: "assistant", content: t.welcome }]);
+    setInput("");
+    setAttachedImage(null);
+    try {
+      window.sessionStorage.removeItem(storageKey);
+    } catch {
+      // ignore
+    }
+  };
+
   const handlePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -265,6 +477,47 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
       setAttachedImage(dataUrl);
     } catch {
       // ignore
+    }
+  };
+
+  const toggleVoiceInput = async () => {
+    if (recording && mediaRecorderRef.current) {
+      mediaRecorderRef.current.stop();
+      setRecording(false);
+      return;
+    }
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks: BlobPart[] = [];
+      const recorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = recorder;
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunks.push(ev.data);
+      };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const blob = new Blob(chunks, { type: "audio/webm" });
+        const form = new FormData();
+        form.append("audio", blob, "voice.webm");
+        form.append("lang", lang);
+        try {
+          const res = await fetch("/api/transcribe", { method: "POST", body: form });
+          const data = (await res.json()) as { text?: string };
+          if (data.text) {
+            setInput((prev) => (prev ? `${prev} ${data.text}` : data.text!));
+            sendGTMEvent("ai_chat_voice_input", { locale: lang });
+          }
+        } catch {
+          // ignore offline fallback
+        }
+      };
+      recorder.start();
+      setRecording(true);
+    } catch {
+      setRecording(false);
     }
   };
 
@@ -300,16 +553,20 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
       });
       const data = (await res.json()) as {
         reply?: string;
+        recommendation?: ConciergeRecommendation;
+        safetyAlert?: string;
         quickLinks?: QuickLink[];
+        followUps?: string[];
       };
       setMessages([
         ...nextHistory,
         {
           role: "assistant",
-          content:
-            data.reply ||
-            `Message our Evminov specialist directly on WhatsApp at ${SITE_CONFIG.phoneDisplay} (https://wa.me/17473060140) or email ${SITE_CONFIG.supportEmail} for personalized sizing.`,
+          content: data.reply || ex.offlineReply,
+          recommendation: data.recommendation,
+          safetyAlert: data.safetyAlert,
           quickLinks: Array.isArray(data.quickLinks) ? data.quickLinks : undefined,
+          followUps: Array.isArray(data.followUps) ? data.followUps : undefined,
         },
       ]);
     } catch {
@@ -317,7 +574,7 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
         ...nextHistory,
         {
           role: "assistant",
-          content: `Our live specialist is ready on WhatsApp at https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) or ${SITE_CONFIG.supportEmail}.`,
+          content: ex.offlineReply,
         },
       ]);
     } finally {
@@ -329,6 +586,9 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
     e.preventDefault();
     await submitPrompt(input, attachedImage);
   };
+
+  const pageStarters = getPageAwareStarters(lang, pathname, ex.starters);
+  const lastIdx = messages.length - 1;
 
   return (
     <>
@@ -351,8 +611,11 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
         <div
           role="dialog"
           aria-label={t.title}
-          className="fixed inset-x-3 bottom-[104px] z-[70] flex h-[min(540px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[400px]"
+          className={`fixed inset-x-3 bottom-[104px] z-[70] flex h-[min(580px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-[width,height] md:inset-x-auto md:bottom-6 md:right-6 ${
+            expanded ? "md:h-[min(680px,calc(100dvh-4rem))] md:w-[500px]" : "md:h-[580px] md:w-[410px]"
+          }`}
         >
+          {/* Header */}
           <div className="flex items-center justify-between gap-2 bg-slate-950 px-4 py-3 text-white">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
@@ -365,26 +628,47 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
               </div>
               <p className="truncate text-[11px] text-slate-300">{t.subtitle}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={ex.closeAria}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {messages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  aria-label={ex.resetAria}
+                  title={ex.resetAria}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-label={expanded ? ex.collapseAria : ex.expandAria}
+                title={expanded ? ex.collapseAria : ex.expandAria}
+                className="hidden h-9 w-9 items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white md:inline-flex"
+              >
+                {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={ex.closeAria}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-300 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
+          {/* Messages Stream */}
           <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 text-sm">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col ${
-                  m.role === "user" ? "items-end" : "items-start"
-                }`}
+                className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+                  className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                     m.role === "user"
                       ? "bg-teal-700 text-white"
                       : "bg-slate-100 text-slate-900"
@@ -398,13 +682,52 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                       className="mb-2 max-h-32 rounded-lg object-cover"
                     />
                   )}
-                  <p className="whitespace-pre-line break-words text-[13px] leading-relaxed">
-                    {renderRichText(m.content)}
-                  </p>
+                  {renderRichText(m.content)}
                 </div>
 
+                {/* Red-Flag Safety Alert Banner */}
+                {m.role === "assistant" && m.safetyAlert && (
+                  <div className="mt-2 flex max-w-[94%] items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11.5px] leading-snug text-amber-950">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <span>{m.safetyAlert}</span>
+                  </div>
+                )}
+
+                {/* Verified Recommendation Spec Card */}
+                {m.role === "assistant" && m.recommendation && (
+                  <div className="mt-2 w-full max-w-[94%] rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-sky-50/50 p-3 text-xs shadow-2xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 font-extrabold text-teal-800">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>{m.recommendation.badge}</span>
+                      </span>
+                      <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">
+                        {m.recommendation.width === "wide" ? "30 cm" : "26 cm"}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-display text-[13px] font-black text-slate-950">
+                      {m.recommendation.modelTitle}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-semibold text-slate-700">
+                      {m.recommendation.widthLabel} • {m.recommendation.angleAndPull}
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-600">
+                      <strong className="text-slate-900">{m.recommendation.priceSummary}</strong>{" "}
+                      — {m.recommendation.shippingSummary}
+                    </p>
+                    <a
+                      href={m.recommendation.orderUrl}
+                      className="mt-2.5 inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-teal-800"
+                    >
+                      <span>{m.recommendation.ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </div>
+                )}
+
+                {/* Actionable Quick Links */}
                 {m.role === "assistant" && m.quickLinks && m.quickLinks.length > 0 && (
-                  <div className="mt-2 flex max-w-[92%] flex-wrap gap-1.5">
+                  <div className="mt-2 flex max-w-[94%] flex-wrap gap-1.5">
                     {m.quickLinks.map((ql) => (
                       <a
                         key={ql.label}
@@ -428,13 +751,33 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                     ))}
                   </div>
                 )}
+
+                {/* Proactive Follow-Up Chips (only on latest assistant message) */}
+                {m.role === "assistant" &&
+                  idx === lastIdx &&
+                  !loading &&
+                  m.followUps &&
+                  m.followUps.length > 0 && (
+                    <div className="mt-2 flex max-w-[94%] flex-wrap gap-1.5">
+                      {m.followUps.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => void submitPrompt(prompt)}
+                          className="cursor-pointer rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-left text-[11px] font-semibold text-slate-700 transition hover:border-teal-500 hover:bg-teal-50/60 hover:text-teal-950"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
               </div>
             ))}
 
-            {/* 4 Quick-Ask Starter Chips on initial welcome */}
+            {/* Initial Page-Aware Quick-Ask Starter Chips */}
             {messages.length === 1 && !loading && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {ex.starters.map((prompt) => (
+                {pageStarters.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
@@ -456,6 +799,7 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
             <div ref={endRef} />
           </div>
 
+          {/* Composer */}
           <form onSubmit={handleSend} className="border-t border-slate-200 bg-slate-50/60 p-3">
             {attachedImage && (
               <div className="mb-2 flex items-center justify-between rounded-lg bg-emerald-50 px-2.5 py-1 text-xs text-emerald-800">
@@ -469,7 +813,13 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                 </button>
               </div>
             )}
-            <div className="flex items-center gap-2">
+            {recording && (
+              <div className="mb-2 flex items-center gap-2 rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-rose-600" />
+                <span>{ex.micListening}</span>
+              </div>
+            )}
+            <div className="flex items-center gap-1.5">
               <input
                 ref={fileRef}
                 type="file"
@@ -482,9 +832,22 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                 onClick={() => fileRef.current?.click()}
                 aria-label={t.photoHint}
                 title={t.photoHint}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
               >
                 <Camera className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => void toggleVoiceInput()}
+                aria-label={recording ? ex.micStopAria : ex.micStartAria}
+                title={recording ? ex.micStopAria : ex.micStartAria}
+                className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
+                  recording
+                    ? "border-rose-300 bg-rose-600 text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                {recording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
               </button>
               <input
                 type="text"

@@ -15,6 +15,13 @@ import {
   queryEvminovKnowledge,
 } from "../../functions/api/ask";
 import { escapeHtml } from "../../functions/api/submit-order";
+import {
+  computeConciergeRecommendation,
+  extractConversationProfile,
+  onRequestPost as chatPost,
+  sanitizeComplianceReply,
+  type ChatResponsePayload,
+} from "../../functions/api/chat";
 
 describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
   it("canonicalizes legacy /en/, localized retired slugs, /blog/, /backbrush and missing slashes in 1 hop", () => {
@@ -568,5 +575,83 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(caPayload.currency).toBe("CAD");
     expect(caPayload.totalAmount).toBe(770 + 150);
     expect(caPayload.checkoutUrl).toContain("https://evminovcanada.com/fr/order/");
+  });
+
+  it("upgrades AI Spine Concierge with multi-turn metric memory, EU/CA pricing, red-flag safety, and compliance sanitization", async () => {
+    // 1. Multi-turn memory (weight 108 kg in prior turn + Warsaw EU delivery question)
+    const usRes = await chatPost({
+      request: new Request("https://evminovusa.com/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Яка ціна з доставкою у Варшаву?",
+          history: [{ role: "user", content: "Привіт! Моя вага 108 кг, зріст 188 см, протрузія L4-L5" }],
+          lang: "uk",
+          pathname: "/uk/",
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof chatPost>[0]);
+    expect(usRes.status).toBe(200);
+    const usData = (await usRes.json()) as ChatResponsePayload;
+    expect(usData.lang).toBe("uk");
+    expect(usData.recommendation?.width).toBe("wide");
+    expect(usData.recommendation?.priceSummary).toContain("$510");
+    expect(usData.recommendation?.shippingSummary).toMatch(/5–12.*HS 9506\.91/);
+    expect(usData.recommendation?.orderUrl).toContain("width=wide");
+    expect(usData.recommendation?.orderUrl).toContain("shipping=direct");
+    expect(usData.followUps.length).toBeGreaterThanOrEqual(2);
+
+    // 2. Canada renter (235 lbs in Toronto apartment)
+    const caRes = await chatPost({
+      request: new Request("https://evminovcanada.com/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Hi! I weigh 235 lbs and rent an apartment in Toronto. What do I need?",
+          lang: "en",
+          pathname: "/",
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof chatPost>[0]);
+    expect(caRes.status).toBe(200);
+    const caData = (await caRes.json()) as ChatResponsePayload;
+    expect(caData.recommendation?.width).toBe("wide");
+    expect(caData.recommendation?.priceSummary).toContain("$735 CAD");
+    expect(caData.recommendation?.orderUrl).toContain("accessories=ladder-stand-4pc,mounting-hooks");
+
+    // 3. Red-flag clinical caution triage
+    const rfProfile = extractConversationProfile(
+      [],
+      "I have numbness in groin and foot drop after surgery",
+      "en"
+    );
+    const rfRec = computeConciergeRecommendation(rfProfile, false, "https://evminovusa.com");
+    expect(rfProfile.hasRedFlags).toBe(true);
+    expect(rfRec.safetyAlert).toBeTruthy();
+
+    // 4. Compliance sanitizer scrubbing mocked Workers AI violations
+    const aiMockRes = await chatPost({
+      request: new Request("https://evminovusa.com/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "What price?", lang: "en", pathname: "/" }),
+      }),
+      env: {
+        AI: {
+          run: async () => ({
+            response: "Try the BackBrush FDA approved board for $450 (HIPAA compliant).",
+          }),
+        },
+      },
+    } as unknown as Parameters<typeof chatPost>[0]);
+    expect(aiMockRes.status).toBe(200);
+    const aiMockData = (await aiMockRes.json()) as ChatResponsePayload;
+    expect(aiMockData.mode).toBe("workers_ai");
+    expect(aiMockData.reply).not.toMatch(/BackBrush|FDA approved|HIPAA|\$450/i);
+    expect(sanitizeComplianceReply("BackBrush ISO 13485 180€", true)).not.toMatch(
+      /BackBrush|ISO 13485|180€/i
+    );
   });
 });

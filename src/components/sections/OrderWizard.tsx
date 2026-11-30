@@ -396,13 +396,26 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     if (qs.get("stand") === "1") {
       qsAddons.push("ladder-stand-4pc");
     }
-    const qsAddon = qs.get("addon") as OfficialAccessoryId | null;
-    if (
-      qsAddon &&
-      OFFICIAL_ACCESSORIES.some((a) => a.id === qsAddon) &&
-      !qsAddons.includes(qsAddon)
-    ) {
-      qsAddons.push(qsAddon);
+    const rawAccessoryParams: string[] = [];
+    const singleAddon = qs.get("addon");
+    if (singleAddon) rawAccessoryParams.push(singleAddon);
+    const listAddons = qs.get("accessories");
+    if (listAddons) {
+      rawAccessoryParams.push(
+        ...listAddons
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean)
+      );
+    }
+    for (const candidateId of rawAccessoryParams) {
+      const typedId = candidateId as OfficialAccessoryId;
+      if (
+        OFFICIAL_ACCESSORIES.some((a) => a.id === typedId) &&
+        !qsAddons.includes(typedId)
+      ) {
+        qsAddons.push(typedId);
+      }
     }
     if (qsAddons.length > 0) {
       setSelectedAddons(qsAddons);
