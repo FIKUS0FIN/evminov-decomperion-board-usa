@@ -445,16 +445,18 @@ export function Header({ lang }: { lang: Locale }) {
 
           {/* Center Horizontal Scrollable Navigation with Circular Chevron Arrows ("Птички") */}
           <div className="relative hidden min-w-0 flex-1 items-center lg:flex">
-            {canScrollLeft && (
-              <button
-                type="button"
-                onClick={() => scrollNavBy(-200)}
-                aria-label={hx.scrollLeftAria}
-                className="z-10 mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-950"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => scrollNavBy(-200)}
+              aria-label={hx.scrollLeftAria}
+              aria-hidden={!canScrollLeft}
+              tabIndex={canScrollLeft ? 0 : -1}
+              className={`absolute left-0 z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-600 shadow-sm transition-opacity hover:border-slate-300 hover:text-slate-950 ${
+                canScrollLeft ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
 
             <nav
               ref={navRef}
@@ -483,16 +485,18 @@ export function Header({ lang }: { lang: Locale }) {
               })}
             </nav>
 
-            {canScrollRight && (
-              <button
-                type="button"
-                onClick={() => scrollNavBy(200)}
-                aria-label={hx.scrollRightAria}
-                className="z-10 ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-950"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => scrollNavBy(200)}
+              aria-label={hx.scrollRightAria}
+              aria-hidden={!canScrollRight}
+              tabIndex={canScrollRight ? 0 : -1}
+              className={`absolute right-0 z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-600 shadow-sm transition-opacity hover:border-slate-300 hover:text-slate-950 ${
+                canScrollRight ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
 
           {/* Right Action Pills: WhatsApp + Patient Portal + Find My Angle + Cart/Order */}
@@ -659,7 +663,7 @@ export function Header({ lang }: { lang: Locale }) {
         role="status"
         className="border-b border-amber-200/80 bg-gradient-to-r from-amber-50 via-emerald-50/60 to-amber-50 text-slate-900"
       >
-        <div className="mx-auto flex max-w-[1400px] items-start justify-center gap-2 px-3 py-1.5 text-left text-[11px] font-semibold leading-snug sm:items-center sm:px-4 sm:py-2 sm:text-center sm:text-xs">
+        <div className="mx-auto flex min-h-[38px] max-w-[1400px] items-start justify-center gap-2 px-3 py-1.5 text-left text-[11px] font-semibold leading-snug sm:min-h-[36px] sm:items-center sm:px-4 sm:py-2 sm:text-center sm:text-xs">
           <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700 sm:mt-0" aria-hidden="true" />
           <span>{hl.shippingNoticeBanner}</span>
         </div>

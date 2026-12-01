@@ -1,0 +1,6 @@
+Issue,Validation,Items
+"Missing field ""hasMerchantReturnPolicy"" (in ""offers"")",Started,5
+"Missing field ""shippingDetails"" (in ""offers"")",Started,5
+"No global identifier provided (e.g., gtin, brand)",Started,5
+"Missing field ""returnShippingFeesAmount"" (in ""offers.hasMerchantReturnPolicy"")",Looking good,2
+"Missing field ""validFrom"" (in ""offers"")",Looking good,2

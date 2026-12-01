@@ -1,0 +1,57 @@
+# ----------------------------------------
+# Landing page: Landing page
+# Account: Apex Root LLC
+# Property: evminovusa.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261104
+# End date: 20261201
+Landing page,Sessions,Active users,New users,Average engagement time per session,Key events,Total revenue,Session key event rate
+/,135,111,111,33.77037037037037,0,0,0
+/products,7,5,4,26.571428571428573,0,0,0
+/de,4,4,4,42.25,0,0,0
+(not set),3,1,0,3,0,0,0
+/products/2-piece-folding-board,3,2,1,14,0,0,0
+(not set),2,1,0,0,0,0,0
+/centers,2,2,2,0.5,0,0,0
+/guides/inversion-table-dangers-and-safe-alternatives,2,2,2,0,0,0,0
+/portal,2,2,1,166.5,0,0,0
+/ru/guides/si-joint-pain-vs-sciatica-self-check-and-unloading,2,2,2,127,0,0,0
+/calculator,1,1,1,2,0,0,0
+/clinics,1,1,1,0,0,0,0
+/conditions,1,1,1,0,0,0,0
+/de/conditions/cervical-neck-traction,1,1,1,0,0,0,0
+/de/terms,1,1,1,0,0,0,0
+/es,1,1,1,2,0,0,0
+/es/calculator,1,1,0,394,0,0,0
+/fr,1,1,1,1,0,0,0
+/fr/compare/evminov-vs-back-stretcher,1,1,1,0,0,0,0
+/fr/conditions/cervical-neck-traction,1,1,1,0,0,0,0
+/fr/conditions/software-engineers-it-neck-back-protocol,1,1,1,0,0,0,0
+/fr/guides/buy-evminov-board-usa-canada-shipping-guide,1,1,1,0,0,0,0
+/fr/guides/how-to-decompress-herniated-disc-l4-l5-at-home,1,1,1,13,0,0,0
+/guides,1,1,1,1,0,0,0
+/guides/inversion-table-alternative-high-blood-pressure-seniors,1,1,1,0,0,0,0
+/guides/the-lifters-guide-to-spinal-decompression,1,1,1,0,0,0,0
+/nl,1,1,1,2,0,0,0
+/nl/guides/hsa-fsa-spinal-decompression-lmn-guide,1,1,1,0,0,0,0
+/order,1,1,1,1,0,0,0
+/pl,1,1,1,1,0,0,0
+/pl/compare/evminov-vs-nubax-saunders-traction,1,1,1,0,0,0,0
+/pl/products,1,1,0,44,0,0,0
+/pl/products/3-piece-travel-board,1,1,1,0,0,0,0
+/privacy,1,1,1,1,0,0,0
+/ru,1,1,1,1,0,0,0
+/ru/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide,1,1,1,34,0,0,0
+/ru/terms,1,1,0,494,0,0,0
+/shipping,1,1,1,0,0,0,0
+/shipping/california,1,1,0,1,0,0,0
+/shipping/florida,1,1,1,40,0,0,0
+/shipping/minnesota,1,1,1,0,0,0,0
+/terms,1,1,1,1,0,0,0
+/uk,1,1,1,53,0,0,0
+/uk/conditions,1,1,0,6,0,0,0
+/uk/guides/spinal-stenosis-and-l5-s1-morning-decompression-guide,1,1,1,126,0,0,0
+/uk/privacy,1,1,1,0,0,0,0
+/welcome,1,1,1,1,0,0,0

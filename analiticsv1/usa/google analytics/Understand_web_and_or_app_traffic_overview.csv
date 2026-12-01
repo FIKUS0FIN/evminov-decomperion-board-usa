@@ -1,0 +1,359 @@
+# ----------------------------------------
+# Understand web and/or app traffic overview
+# Account: Apex Root LLC
+# Property: evminovusa.com
+# ----------------------------------------
+#  
+# Start date: 20261104
+# End date: 20261201
+Country ID,Active users
+US,94
+SG,17
+DE,11
+TH,7
+BR,5
+MY,5
+CA,4
+CZ,2
+NG,2
+AT,1
+BS,1
+CN,1
+FR,1
+HK,1
+ID,1
+IE,1
+IT,1
+JP,1
+KZ,1
+PT,1
+RS,1
+SE,1
+SK,1
+TR,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+City,Active users
+Council Bluffs,46
+Singapore,17
+Johor Bahru,5
+San Jose,4
+Springfield,4
+Boardman,3
+North Charleston,3
+Santa Clara,3
+Bangkok,2
+Frankfurt am Main,2
+Glenview,2
+Mississauga,2
+Orem,2
+Seattle,2
+Abuja,1
+Anderson,1
+Ashburn,1
+Atlanta,1
+Belgrade,1
+Bologna,1
+Bratislava,1
+Campo Grande,1
+Chicago,1
+Columbus,1
+Dallas,1
+Denpasar,1
+Dublin,1
+Duisburg,1
+Falkenstein,1
+Fort Worth,1
+Guangzhou,1
+Hamburg,1
+Hong Kong,1
+Istanbul,1
+Kladno,1
+Ko Pha-ngan,1
+Koblenz,1
+Lagos,1
+Las Vegas,1
+Leesburg,1
+Lisbon,1
+Lulea,1
+Lustenau,1
+Moncks Corner,1
+Montreal,1
+Nassau,1
+New York,1
+Newark,1
+Newman,1
+Novi Sad,1
+Orlando,1
+Pegnitz,1
+Petropolis,1
+Prineville,1
+Ratsada,1
+Rio Claro,1
+Saint-Etienne,1
+Sao Paulo,1
+Sao Roque,1
+Shinjuku City,1
+Stuttgart,1
+Tacoma,1
+Tualatin,1
+Wells,1
+Wenatchee,1
+Wiesloch,1
+Zdar nad Sazavou,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day,Average engagement time per active user
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,88.2
+0024,183.11764705882354
+0025,3.5057471264367814
+0026,55.34615384615385
+0027,25.73913043478261
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Engaged sessions per active user
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,1
+0024,1
+0025,0.09195402298850575
+0026,0.4230769230769231
+0027,0.6086956521739131
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Average engagement time per session
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,49
+0024,107.34482758620689
+0025,3.4269662921348316
+0026,49.62068965517241
+0027,21.925925925925927
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Event name,Event count
+page_view,419
+session_start,197
+first_visit,159
+user_engagement,130
+scroll,65
+click,13
+form_start,9
+form_submit,2
+generate_lead,1
+order_reservation_submit,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Page title and screen class,Views
+Evminov Spine Systems USA | Inclined Spine Decompression Board,200
+"Patient & Owner Portal — 30-Day Routine, Timer & HSA/FSA Kit | Evminov Spine Systems",21
+"Evminov Spine Systems | Оригінальний Профілактор Євмінова у США, Канаді та ЄС",13
+Evminov Folding Spine Boards & Official Accessories (USD) | Evminov USA,12
+Configure & Reserve Your Evminov Spine Board | Evminov USA,9
+Configure & Reserve Your Evminov Spine Board | Evminov Spine Systems,8
+Evminov Spine Systems EE. UU. | Tabla de Descompresión Espinal,8
+Evminov Spine Systems | Geneigtes Wirbelsäulen-Dekompressionsboard,8
+Biomechanical Spine Angle & Board Sizing Calculator | Evminov USA,5
+"Patient & Owner Portal — 30-Day Routine, Timer & HSA/FSA Kit | Evminov",5
+Оформлення та Бронювання Профілактора Євмінова | Evminov USA,5
+3-Piece Folding Evminov Board (230–245 cm • US & Canada Flagship) — $495 | Evminov USA,4
+"2-Piece Folding Evminov Board (""Spine Toothbrush"") — $455 | Evminov USA",3
+Admin Operations | Evminov Spine Systems USA,3
+Configure & Reserve Your Evminov Spine Board | Evminov,3
+"Customer & Patient Portal — Orders, Timer, HSA/FSA & Warranty | Evminov USA",3
+"Evminov Board vs. Inversion Tables, Teeter & Clinics | Evminov USA",3
+Evminov Spine Systems | Planche de Décompression Vertébrale Inclinée,3
+"For Clinics, PT & Pilates Studios — B2B Spine Decompression | Evminov USA",3
+Офіційна лінійка розбірних Профілакторів Євмінова | Evminov USA,3
+Профілактор «Зубна щітка для хребта» (з 2-х частин) — $475 | Evminov USA,3
+"2-Piece Folding Evminov Board (""Spine Toothbrush"" • 2 Sections Only) — $475 | Evminov USA",2
+3-częściowa składana deska Evminova (230–245 cm) — $480 | Evminov USA,2
+"Evminov Heritage Since 1996, Patents & Global Centers | Evminov USA",2
+Evminov Spine Decompression Boards & Accessories | Evminov Spine Systems,2
+Evminov Spine Decompression Boards & Accessories | Evminov USA,2
+Evminov Spine Systems | Hellend Evminov Rugdecompressiebord,2
+Evminov Spine Systems | Оригинальная Доска (Профилактор) Евминова в США и мире,2
+"Evminov Spine Systems | Оригинальная доска (профилактор) Евминова в США, ЕС и мире",2
+"For Clinics, PT & Pilates Studios — B2B Spine Decompression | Evminov",2
+Inversion Table Risks & Safer Low-Angle Alternatives | Evminov USA,2
+"Owner Setup Guide, Mounting Video & Review Hub | Evminov USA",2
+Spine Decompression & Biomechanics Guides | Evminov USA,2
+Standard Solid Evminov Board (1-Piece) — $450 | Evminov Spine Systems,2
+Targeted Spine Wellness Programs by Goal | Evminov USA,2
+Terms of Service & 1-Year Frame Warranty | Evminov USA,2
+US 50-State & Global Shipping Directory | Evminov Spine Systems,2
+US 50-State & Global Shipping Directory | Evminov USA,2
+Боль в Крестцово-Подвздошном Суставе (КПС) или Ишиас: Тест и Помощь | Evminov USA,2
+"Для Клінік, Реабілітологів та Студій — Оптова Програма Євмінова | Evminov USA",2
+Оздоровчі програми за вашими задачами | Evminov USA,2
+Условия Использования | Evminov USA,2
+2-Piece Folding Evminov Board (Home Storage) — $475 | Evminov Spine Systems,1
+3-Piece Folding Evminov Board (Travel & Trunk) — $495 | Evminov Spine Systems,1
+30 років досвіду та міжнародні патенти (з 1996 року) | Evminov USA,1
+Acheter une Planche Evminov Originale aux USA & Canada (3 et 2 Pièces) | Evminov USA,1
+Calculadora Biomecánica de Ángulo y Tamaño de Tabla | Evminov,1
+Calculadora Biomecánica de Ángulo y Tamaño de Tabla | Evminov Spine Systems,1
+Comment Décompresser une Hernie Discale L4–L5 & L5–S1 Chez Soi | Evminov USA,1
+Configura y Reserva Tu Tabla Evminov | Evminov Spine Systems,1
+Evminov Board vs. Plastic Back Stretchers & Foam Rollers | Evminov USA,1
+"Evminov Heritage Since 1996, Patents & Global Centers | Evminov Spine Systems",1
+Evminov Spine Board Delivery in California (1–2 business days) | Evminov Spine Systems,1
+Evminov Spine Board Delivery in Florida (3–4 business days) | Evminov USA,1
+Evminov Spine Board Delivery in Massachusetts (3–4 business days) | Evminov,1
+Evminov Spine Board Delivery in Minnesota (2–3 business days) | Evminov USA,1
+Evminov Spine Board Delivery in Ohio (2–3 business days) | Evminov Spine Systems,1
+Evminov Spine Systems | Deska Jewminowa do Odciążenia Kręgosłupa,1
+"Evminov vs. Nubax Trio, Saunders i ComforTrac (Porównanie 2026) | Evminov USA",1
+"Evminov vs. Wall Pilates, Reformers & Back Wheels (2026) | Evminov USA",1
+"HSA, FSA & Canadese Zorgvergoeding Gids voor Evminov Board (LMN) | Evminov USA",1
+"HWS-Syndrom, Nackentraktion & Handynacken (Glisson-Schlinge) | Evminov USA",1
+Interaktiver biomechanischer Winkel- & Board-Größenrechner | Evminov Spine Systems,1
+Inversion Table Alternative for High Blood Pressure & Seniors | Evminov USA,1
+Inversion Table Alternative: Evminov Board vs. Hanging | Evminov Spine Systems,1
+Inversion Table Alternative: Evminov Board vs. Hanging | Evminov USA,1
+"Patient & Owner Portal — 30-Day Routine, Timer & HSA/FSA Kit | Evminov USA",1
+Planche Evminov vs. Arches Lombaires & Rouleaux Mousse | Evminov USA,1
+Portail Patient & Propriétaire — Routine 30 Jours & Kit HSA/FSA | Evminov Spine Systems,1
+Portal de Pacientes y Propietarios — Rutina 30 Días y Kit HSA/FSA | Evminov Spine Systems,1
+Posture Développeur IT & Nuque : Protocole 8 Minutes | Evminov USA,1
+Privacy Policy (CCPA & GDPR) | Evminov USA,1
+Składane Deski Jewminowa i oficjalne akcesoria (USD) | Evminov USA,1
+Targeted Spine Wellness Programs by Goal | Evminov Spine Systems,1
+Teeter Inversion Table Alternative: Evminov Board Review | Evminov USA,1
+Terms of Service & 10-Year Frame Warranty | Evminov Spine Systems,1
+The Lifter's Guide to Post-Deadlift Spine Decompression | Evminov USA,1
+Traction Cervicale & Nuque avec Boucle de Glisson Gratuite | Evminov USA,1
+"Veterans, Firefighters & Tactical Spine Recovery (330 lbs) | Evminov USA",1
+Гиперлордоз (Наклон Таза Вперёд) и Спазм Псоаса: Сброс за 10 Мин | Evminov USA,1
+Грижа L4–L5 проти L5–S1: карта симптомів у нозі та м’яка розгрузка | Evminov USA,1
+Експертні статті та гайди про здоров’я спини | Evminov USA,1
+"Кабинет Пациента и Владельца — План 30 Дней, Таймер и HSA/FSA | Evminov Spine Systems",1
+"Кабінет Клієнта і Пацієнта — Замовлення, Таймер і HSA/FSA | Evminov USA",1
+"Кабінет Пацієнта та Власника — План 30 Днів, Таймер і HSA/FSA | Evminov Spine Systems",1
+Купити Профілактор Євмінова в США — Оригінальні Складні Моделі (USD) | Evminov USA,1
+Оформлення та Бронювання Профілактора Євмінова | Evminov Spine Systems,1
+Політика Конфіденційності | Evminov USA,1
+Програми Занять Під Конкретні Цілі та Симптоми | Evminov,1
+"Стеноз Хребта та L5–S1: Сон, Ранок і Безпечна Розгрузка | Evminov USA",1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day,DAU / MAU,DAU / WAU,WAU / MAU
+0000,0,0,0
+0001,0,0,0
+0002,0,0,0
+0003,0,0,0
+0004,0,0,0
+0005,0,0,0
+0006,0,0,0
+0007,0,0,0
+0008,0,0,0
+0009,0,0,0
+0010,0,0,0
+0011,0,0,0
+0012,0,0,0
+0013,0,0,0
+0014,0,0,0
+0015,0,0,0
+0016,0,0,0
+0017,0,0,0
+0018,0,0,0
+0019,0,0,0
+0020,0,0,0
+0021,0,0,0
+0022,0,0,0
+0023,1,1,1
+0024,0.6071428571428571,0.6071428571428571,1
+0025,0.7631578947368421,0.7631578947368421,1
+0026,0.18705035971223022,0.18705035971223022,1
+0027,0.14375,0.14375,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Language,Active users
+English,136
+Russian,10
+Ukrainian,6
+Czech,2
+Chinese,1
+French,1
+German,1
+Kazakh,1
+Turkish,1

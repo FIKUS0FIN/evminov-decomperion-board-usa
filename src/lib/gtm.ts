@@ -11,7 +11,38 @@ type WindowWithAnalytics = Window & {
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zk40l7z943";
-export const CF_ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN || "";
+export const CF_ANALYTICS_TOKEN_US = "98efbc9e09aa4777b3b2406b1bf00c77";
+export const CF_ANALYTICS_TOKEN_CA = "6159e1358fd9402e8d5bc996210b22e3";
+export const CF_ANALYTICS_TOKEN =
+  process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ||
+  (REGION_CONFIG.region === "CA" ? CF_ANALYTICS_TOKEN_CA : CF_ANALYTICS_TOKEN_US);
+
+export function resolveCloudflareAnalyticsToken(hostname?: string): string {
+  const rawHost =
+    hostname ?? (typeof window !== "undefined" ? window.location.hostname : "");
+  const lower = rawHost.trim().toLowerCase();
+  if (!lower) return "";
+
+  if (
+    lower === "evminovcanada.com" ||
+    lower === "www.evminovcanada.com" ||
+    lower === "evminov-decompression-board-ca.pages.dev" ||
+    lower.endsWith(".evminov-decompression-board-ca.pages.dev")
+  ) {
+    return process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_CA || CF_ANALYTICS_TOKEN_CA;
+  }
+
+  if (
+    lower === "evminovusa.com" ||
+    lower === "www.evminovusa.com" ||
+    lower === "evminov-decompression-board-usa.pages.dev" ||
+    lower.endsWith(".evminov-decompression-board-usa.pages.dev")
+  ) {
+    return process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN || CF_ANALYTICS_TOKEN_US;
+  }
+
+  return "";
+}
 
 const ATTRIBUTION_KEY = "evminov_attribution_v1";
 const FIRST_TOUCH_KEY = "evminov_attribution_first_v1";

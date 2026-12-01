@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
 import {
   captureAttributionFromUrl,
-  CF_ANALYTICS_TOKEN,
   CLARITY_ID,
   getAttributionPayload,
   getTotalForegroundTime,
   GTM_ID,
+  resolveCloudflareAnalyticsToken,
   sendGTMEvent,
   setClarityTag,
   trackLeadEvent,
@@ -133,7 +133,8 @@ export function GoogleTagManager() {
   // Interaction-First + 5.5s Fallback Deferred Script Injection (Zero LCP/INP Penalty)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!GTM_ID && !CLARITY_ID && !CF_ANALYTICS_TOKEN) return;
+    const cfToken = resolveCloudflareAnalyticsToken(window.location.hostname);
+    if (!GTM_ID && !CLARITY_ID && !cfToken) return;
 
     const ua = navigator.userAgent || "";
     const isAutomatedAudit =
@@ -162,14 +163,14 @@ export function GoogleTagManager() {
         document.head.appendChild(c);
       }
 
-      if (CF_ANALYTICS_TOKEN && !document.getElementById("evminov-cf-analytics")) {
+      if (cfToken && !document.getElementById("evminov-cf-analytics")) {
         const cf = document.createElement("script");
         cf.id = "evminov-cf-analytics";
         cf.defer = true;
         cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
         cf.setAttribute(
           "data-cf-beacon",
-          JSON.stringify({ token: CF_ANALYTICS_TOKEN })
+          JSON.stringify({ token: cfToken })
         );
         document.head.appendChild(cf);
       }

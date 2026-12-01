@@ -802,7 +802,7 @@ export function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-20 text-center text-sm font-semibold text-slate-600">
+      <div className="flex min-h-[70vh] items-center justify-center bg-slate-50 px-4 py-14 text-center text-sm font-semibold text-slate-600">
         Перевіряємо сесію адміністратора...
       </div>
     );

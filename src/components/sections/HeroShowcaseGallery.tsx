@@ -33,18 +33,25 @@ export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {
     <div className="space-y-3">
       {/* Main Interactive Frame */}
       <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-slate-900 via-[#0E1E36] to-slate-950 shadow-2xl">
-        <OptimizedImage
-          src={current.src}
-          alt={current.alt}
-          fill
-          priority={activeIndex === 0}
-          sizes="(max-width: 1024px) 100vw, 44vw"
-          className="object-contain p-2 transition-transform duration-500"
-        />
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label={copy.nextAria}
+          className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        >
+          <OptimizedImage
+            src={current.src}
+            alt={current.alt}
+            fill
+            priority={activeIndex === 0}
+            sizes="(max-width: 1024px) 100vw, 44vw"
+            className="object-contain p-2 transition-transform duration-500"
+          />
+        </button>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent" />
 
         {/* Top Badges */}
-        <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
+        <div className="pointer-events-none absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-slate-950/80 px-3 py-1 text-[11px] font-extrabold text-emerald-300 backdrop-blur-md">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             <span>{current.badge}</span>
@@ -59,7 +66,7 @@ export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {
           type="button"
           onClick={prevSlide}
           aria-label={copy.prevAria}
-          className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-white backdrop-blur transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-white backdrop-blur transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -67,13 +74,13 @@ export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {
           type="button"
           onClick={nextSlide}
           aria-label={copy.nextAria}
-          className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-white backdrop-blur transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-white backdrop-blur transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
         {/* Bottom Caption */}
-        <div className="absolute bottom-3.5 left-4 right-4">
+        <div className="pointer-events-none absolute bottom-3.5 left-4 right-4">
           <p className="text-xs font-semibold text-white drop-shadow sm:text-sm">
             {current.caption}
           </p>

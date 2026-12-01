@@ -390,6 +390,33 @@ function getRobotsTag(lowerPath: string, rawPath: string): string | null {
   return null;
 }
 
+export function isRetiredBlurPlaceholderPath(pathname: string): boolean {
+  return /\/nextImageExportOptimizer\/[^/]+-opt-10\.webp$/i.test(pathname);
+}
+
+export function isStaticMediaPath(pathname: string): boolean {
+  return (
+    pathname.startsWith("/images/") ||
+    pathname.startsWith("/nextImageExportOptimizer/") ||
+    pathname.startsWith("/fonts/") ||
+    pathname.startsWith("/videos/")
+  );
+}
+
+export function isNextRscPayloadPath(pathname: string): boolean {
+  return /\/__next\.[^/]+\.txt$/i.test(pathname);
+}
+
+export function getHtmlCacheControl(pathname: string, status: number): string {
+  if (
+    status !== 200 ||
+    /^\/(?:[a-z]{2}\/)?(?:admin|portal|order)(?:\/|$)/i.test(pathname)
+  ) {
+    return "public, max-age=0, must-revalidate";
+  }
+  return "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate";
+}
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, next } = context;
   const url = new URL(request.url);
@@ -447,6 +474,18 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       status: apiRes.status,
       statusText: apiRes.statusText,
       headers: apiHeaders,
+    });
+  }
+
+  // Retired -opt-10.WEBP blur placeholders: return lightweight 410 Gone instead of streaming 78 KB 404 HTML
+  if (isRetiredBlurPlaceholderPath(url.pathname)) {
+    return new Response(null, {
+      status: 410,
+      headers: {
+        "Cache-Control": "public, max-age=86400, s-maxage=604800",
+        "X-Robots-Tag": "noindex, noimageindex",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   }
 
@@ -647,6 +686,22 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const response = await next();
   const contentType = response.headers.get("content-type") || "";
 
+  // Missing static media assets: return empty 404 instead of 78 KB fallback HTML
+  if (
+    response.status === 404 &&
+    isStaticMediaPath(url.pathname) &&
+    contentType.toLowerCase().includes("text/html")
+  ) {
+    return new Response(null, {
+      status: 404,
+      headers: {
+        "Cache-Control": "public, max-age=300, s-maxage=3600",
+        "X-Robots-Tag": "noindex, noimageindex",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
   // Markdown-for-Agents negotiation
   if (
     (method === "GET" || method === "HEAD") &&
@@ -678,7 +733,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   newHeaders.set("Link", LINK_HEADERS);
   if (contentType.toLowerCase().includes("text/html")) {
     newHeaders.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
-    newHeaders.set("Cache-Control", "public, max-age=0, must-revalidate");
+    newHeaders.set("Cache-Control", getHtmlCacheControl(url.pathname, response.status));
+  } else if (isNextRscPayloadPath(url.pathname) && response.ok) {
+    newHeaders.set(
+      "Cache-Control",
+      "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+    );
   }
   newHeaders.set("X-Content-Type-Options", "nosniff");
   newHeaders.set("X-Frame-Options", "SAMEORIGIN");

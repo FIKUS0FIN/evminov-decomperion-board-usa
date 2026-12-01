@@ -313,7 +313,8 @@ describe("Simplified calculator & 2-step guest checkout", () => {
       path.resolve(process.cwd(), "functions/_middleware.ts"),
       "utf-8"
     );
-    expect(mwSrc).toContain('newHeaders.set("Cache-Control", "public, max-age=0, must-revalidate")');
+    expect(mwSrc).toContain('newHeaders.set("Cache-Control", getHtmlCacheControl(url.pathname, response.status))');
+    expect(mwSrc).toContain('"public, max-age=0, must-revalidate"');
     expect(mwSrc).toContain("if (response.ok)");
     expect(mwSrc).toContain('newHeaders.set("Cache-Control", "no-store")');
 

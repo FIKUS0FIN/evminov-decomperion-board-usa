@@ -1,0 +1,3 @@
+Issue,Validation,Items
+"Datetime property ""uploadDate"" is missing a timezone",Passed,0
+"Invalid datetime value for ""uploadDate""",Passed,0

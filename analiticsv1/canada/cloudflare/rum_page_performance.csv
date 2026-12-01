@@ -1,0 +1,16 @@
+granularity,siteTag,requestHost,deviceType,requestPath,samples,dns_p50_ms,dns_p75_ms,tls_p50_ms,tls_p75_ms,conn_p50_ms,conn_p75_ms,req_p50_ms,req_p75_ms,resp_p50_ms,resp_p75_ms,fp_p50_ms,fp_p75_ms,fcp_p50_ms,fcp_p75_ms,render_p50_ms,render_p75_ms,load_p50_ms,load_p75_ms
+by_device,aa809b46d8a34bae979bda612e547299,evminovcanada.com,desktop,,50,0.0,0.0,0.0,74.0,0.0,79.0,106.0,197.0,30.0,45.0,472.0,476.0,472.0,476.0,577.0,578.0,705.0,1091.0
+by_device,dfc3980d0c2e4ec990e6d254cee60cff,evminovcanada.com,desktop,,30,0.0,0.0,82.0,187.0,82.0,187.0,104.0,402.0,23.0,148.0,300.0,752.0,300.0,752.0,423.0,2412.0,645.0,3202.0
+by_device,aa809b46d8a34bae979bda612e547299,evminovcanada.com,mobile,,20,0.0,0.0,0.0,0.0,0.0,0.0,242.0,289.0,0.0,38.0,0.0,1764.0,0.0,1764.0,100.0,1766.0,427.0,4507.0
+by_device,dfc3980d0c2e4ec990e6d254cee60cff,evminovcanada.com,mobile,,20,0.0,0.0,0.0,0.0,0.0,0.0,123.0,164.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,100.0,253.0,299.0
+by_device,262ed68a71da47ffaef9a28055e46f71,www.evminovcanada.com,mobile,,10,0.0,0.0,-0.0,-0.0,0.0,0.0,95.0,95.0,64.0,64.0,592.0,592.0,592.0,592.0,976.0,976.0,1586.0,1586.0
+by_device,262ed68a71da47ffaef9a28055e46f71,evminovcanada.com,desktop,,10,0.0,0.0,0.0,0.0,0.0,0.0,76.0,76.0,13.0,13.0,288.0,288.0,288.0,288.0,366.0,366.0,589.0,589.0
+by_page,dfc3980d0c2e4ec990e6d254cee60cff,evminovcanada.com,,/,40,0.0,0.0,0.0,0.0,0.0,0.0,123.0,164.0,0.0,3.0,0.0,300.0,0.0,300.0,100.0,297.0,299.0,436.0
+by_page,aa809b46d8a34bae979bda612e547299,evminovcanada.com,,/,30,0.0,0.0,0.0,74.0,0.0,79.0,242.0,289.0,38.0,4368.0,1764.0,4300.0,1764.0,4300.0,1766.0,2706.0,4507.0,20795.0
+by_page,aa809b46d8a34bae979bda612e547299,evminovcanada.com,,/products/,10,0.0,0.0,0.0,0.0,0.0,0.0,263.0,263.0,30.0,30.0,476.0,476.0,476.0,476.0,577.0,577.0,1091.0,1091.0
+by_page,aa809b46d8a34bae979bda612e547299,evminovcanada.com,,/shipping/,10,29.0,29.0,79.0,79.0,79.0,79.0,197.0,197.0,17.0,17.0,472.0,472.0,472.0,472.0,192.0,192.0,586.0,586.0
+by_page,aa809b46d8a34bae979bda612e547299,evminovcanada.com,,/guides/inversion-table-dangers-and-safe-alternatives/,10,0.0,0.0,0.0,0.0,0.0,0.0,23.0,23.0,0.0,0.0,328.0,328.0,328.0,328.0,578.0,578.0,705.0,705.0
+by_page,262ed68a71da47ffaef9a28055e46f71,evminovcanada.com,,/uk/compare/evminov-vs-inversion-table/,10,0.0,0.0,0.0,0.0,0.0,0.0,76.0,76.0,13.0,13.0,288.0,288.0,288.0,288.0,366.0,366.0,589.0,589.0
+by_page,aa809b46d8a34bae979bda612e547299,evminovcanada.com,,/ru/,10,0.0,0.0,0.0,0.0,0.0,0.0,106.0,106.0,45.0,45.0,364.0,364.0,364.0,364.0,250.0,250.0,455.0,455.0
+by_page,262ed68a71da47ffaef9a28055e46f71,www.evminovcanada.com,,/,10,0.0,0.0,-0.0,-0.0,0.0,0.0,95.0,95.0,64.0,64.0,592.0,592.0,592.0,592.0,976.0,976.0,1586.0,1586.0
+by_page,dfc3980d0c2e4ec990e6d254cee60cff,evminovcanada.com,,/compare/evminov-vs-inversion-table/,10,0.0,0.0,82.0,82.0,82.0,82.0,95.0,95.0,23.0,23.0,292.0,292.0,292.0,292.0,423.0,423.0,645.0,645.0

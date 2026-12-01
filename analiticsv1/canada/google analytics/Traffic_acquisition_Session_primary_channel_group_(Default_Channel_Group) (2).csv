@@ -1,0 +1,14 @@
+# ----------------------------------------
+# Traffic acquisition: Session primary channel group (Default Channel Group)
+# Account: Apex Root LLC
+# Property: evminovcanada.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261104
+# End date: 20261201
+Session primary channel group (Default Channel Group),Sessions,Engaged sessions,Engagement rate,Average engagement time per session,Events per session,Event count,Key events,Session key event rate,Total revenue
+Direct,37,6,0.16216216216216217,45.486486486486484,4.27027027027027,158,0,0,0
+Organic Search,8,0,0,0,3,24,0,0,0
+Referral,8,8,1,82,13,104,0,0,0
+Organic Social,6,0,0,0,3,18,0,0,0

@@ -1,0 +1,301 @@
+clientRequestPath,edgeResponseStatus,verifiedBotCategory,requests,visits,bytes
+/,200,Human_or_Unverified,1246,970,505539283
+/order/,200,Human_or_Unverified,652,156,58061383
+/,301,Human_or_Unverified,341,0,324499
+/.well-known/acme-challenge/pl-OxudPX4uFQG27qD3EA-cy49OihOX8F1RR-uKOoq7BDPP3FUY9w_ps44BdHQXX,301,Security,281,0,234954
+/.well-known/acme-challenge/pl-OxudPX4uFQG27qD3EA-cy49OihOX8F1RR-uKOoq7BDPP3FUY9w_ps44BdHQXX,404,Security,268,0,15188261
+/calculator/,200,Human_or_Unverified,221,26,9975120
+/products/,200,Human_or_Unverified,214,46,22424990
+/portal/,200,Human_or_Unverified,189,22,9756917
+/fr/,200,Human_or_Unverified,186,34,37356363
+/n871/a,200,Human_or_Unverified,185,93,96062
+/uk/,200,Human_or_Unverified,184,43,40014661
+/ru/,200,Human_or_Unverified,184,37,39953070
+/es/,200,Human_or_Unverified,176,46,36239743
+/centers/,200,Human_or_Unverified,169,31,22838278
+/compare/evminov-vs-inversion-table/,200,Human_or_Unverified,164,27,12635221
+/de/,200,Human_or_Unverified,164,32,33899360
+/order/,200,AI Crawler,137,39,5852476
+/conditions/,200,Human_or_Unverified,133,25,8960310
+/images/authentic/nextImageExportOptimizer/hero-full-device-traction-opt-10.WEBP,404,Human_or_Unverified,126,0,5040914
+/images/authentic/nextImageExportOptimizer/hero-carriage-traction-detail-opt-10.WEBP,404,Human_or_Unverified,125,0,4967786
+/images/gallery/nextImageExportOptimizer/incline-rotation-mobility-opt-10.WEBP,404,Human_or_Unverified,124,0,4939641
+/images/patents/nextImageExportOptimizer/china-patent-sipo-opt-10.WEBP,404,Human_or_Unverified,122,0,4840688
+/order/,200,Search Engine Crawler,122,75,4061016
+/images/gallery/nextImageExportOptimizer/incline-glute-bridge-opt-10.WEBP,404,Human_or_Unverified,121,0,4812792
+/guides/hsa-fsa-spinal-decompression-lmn-guide/,200,Human_or_Unverified,118,25,13042023
+/images/patents/nextImageExportOptimizer/european-patent-epo-opt-10.WEBP,404,Human_or_Unverified,114,0,4543985
+/images/authentic/nextImageExportOptimizer/exercise-prone-extension-opt-10.WEBP,404,Human_or_Unverified,113,0,4504195
+/images/authentic/nextImageExportOptimizer/evminov-steel-carriage-pin-opt-10.WEBP,404,Human_or_Unverified,110,0,4428117
+/images/products/nextImageExportOptimizer/glisson-loop-studio-opt-10.WEBP,404,Human_or_Unverified,106,0,4224261
+/images/gallery/nextImageExportOptimizer/alternating-leg-traction-opt-10.WEBP,404,Human_or_Unverified,105,0,4210176
+/images/gallery/nextImageExportOptimizer/family-ball-decompression-opt-10.WEBP,404,Human_or_Unverified,105,0,4213551
+/images/authentic/nextImageExportOptimizer/hero-evminov-decompression-opt-10.WEBP,404,Human_or_Unverified,105,0,4210948
+/images/patents/nextImageExportOptimizer/moh-medical-license-opt-10.WEBP,404,Human_or_Unverified,104,0,4130968
+/images/gallery/nextImageExportOptimizer/lumbar-single-leg-lift-opt-10.WEBP,404,Human_or_Unverified,104,0,4173321
+/images/gallery/nextImageExportOptimizer/family-home-lifestyle-opt-10.WEBP,404,Human_or_Unverified,104,0,4185793
+/images/products/nextImageExportOptimizer/board-studio-incline-opt-10.WEBP,404,Human_or_Unverified,103,0,4108096
+/images/gallery/nextImageExportOptimizer/thoracic-opening-stretch-opt-10.WEBP,404,Human_or_Unverified,103,0,4127049
+/guides/,200,Human_or_Unverified,102,27,8199504
+/images/authentic/nextImageExportOptimizer/evminov-disc-injury-mri-opt-10.WEBP,404,Human_or_Unverified,102,0,4103663
+/images/authentic/nextImageExportOptimizer/exercise-reverse-traction-opt-10.WEBP,404,Human_or_Unverified,102,0,4128606
+/images/patents/nextImageExportOptimizer/ukraine-patent-original-opt-10.WEBP,404,Human_or_Unverified,101,0,4035670
+/images/authentic/nextImageExportOptimizer/evminov-board-profile-opt-10.WEBP,404,Human_or_Unverified,101,0,4027118
+/images/patents/nextImageExportOptimizer/european-patent-claim-opt-10.WEBP,404,Human_or_Unverified,100,0,4014629
+/images/gallery/nextImageExportOptimizer/glisson-carriage-suspension-opt-10.WEBP,404,Human_or_Unverified,99,0,3989676
+/images/authentic/nextImageExportOptimizer/vyacheslav-evminov-founder-opt-10.WEBP,404,Human_or_Unverified,99,0,3983003
+/images/gallery/nextImageExportOptimizer/glisson-cervical-neutral-opt-10.WEBP,404,Human_or_Unverified,99,0,3975530
+/images/gallery/nextImageExportOptimizer/cervical-traction-incline-opt-10.WEBP,404,Human_or_Unverified,99,0,3975849
+/images/gallery/nextImageExportOptimizer/lumbar-axial-extension-opt-10.WEBP,404,Human_or_Unverified,99,0,3960874
+/images/patents/nextImageExportOptimizer/us-patent-official-opt-10.WEBP,404,Human_or_Unverified,98,0,3923095
+/images/products/nextImageExportOptimizer/board-natural-pine-finish-opt-10.WEBP,404,Human_or_Unverified,98,0,3929401
+/images/authentic/nextImageExportOptimizer/exercise-passive-traction-opt-10.WEBP,404,Human_or_Unverified,98,0,4003349
+/shipping/,200,Human_or_Unverified,97,30,7991611
+/images/gallery/nextImageExportOptimizer/abdominal-decompression-crunch-opt-10.WEBP,404,Human_or_Unverified,96,0,3889317
+/images/gallery/nextImageExportOptimizer/supine-spinal-elongation-opt-10.WEBP,404,Human_or_Unverified,96,0,3859629
+/images/authentic/nextImageExportOptimizer/exercise-lateral-flexion-opt-10.WEBP,404,Human_or_Unverified,95,0,3852260
+/images/authentic/nextImageExportOptimizer/exercise-prone-leg-lift-opt-10.WEBP,404,Human_or_Unverified,95,0,3829030
+/images/authentic/nextImageExportOptimizer/exercise-seated-decompression-opt-10.WEBP,404,Human_or_Unverified,94,0,3805074
+/images/gallery/nextImageExportOptimizer/incline-reverse-crunch-opt-10.WEBP,404,Human_or_Unverified,94,0,3780107
+/images/gallery/nextImageExportOptimizer/hamstring-pelvic-stretch-opt-10.WEBP,404,Human_or_Unverified,93,0,3771929
+/images/gallery/nextImageExportOptimizer/spinal-alignment-supine-opt-10.WEBP,404,Human_or_Unverified,93,0,3753402
+/images/gallery/nextImageExportOptimizer/lumbar-lordosis-roll-opt-10.WEBP,404,Human_or_Unverified,93,0,3765164
+/images/gallery/nextImageExportOptimizer/youth-paired-traction-opt-10.WEBP,404,Human_or_Unverified,93,0,3786732
+/images/gallery/nextImageExportOptimizer/lordosis-passive-traction-opt-10.WEBP,404,Human_or_Unverified,92,0,3704882
+/images/accessories/nextImageExportOptimizer/glisson-neck-loop-detailed-opt-10.WEBP,404,Human_or_Unverified,91,0,3697032
+/images/authentic/nextImageExportOptimizer/exercise-quadriceps-stretch-opt-10.WEBP,404,Human_or_Unverified,91,0,3646983
+/conditions/herniated-disc-l4-l5/,200,Human_or_Unverified,90,26,7224623
+/images/authentic/nextImageExportOptimizer/exercise-incline-stretch-opt-10.WEBP,404,Human_or_Unverified,89,0,3626507
+/images/gallery/nextImageExportOptimizer/latissimus-girdle-traction-opt-10.WEBP,404,Human_or_Unverified,89,0,3593662
+/images/authentic/nextImageExportOptimizer/exercise-lumbar-rotation-opt-10.WEBP,404,Human_or_Unverified,88,0,3541168
+/images/authentic/nextImageExportOptimizer/exercise-bridge-pelvic-opt-10.WEBP,404,Human_or_Unverified,88,0,3549400
+/clinics/,200,Human_or_Unverified,86,26,12425003
+/uk/order/,200,Human_or_Unverified,85,4,3958996
+/images/authentic/nextImageExportOptimizer/hero-reverse-decompression-opt-10.WEBP,404,Human_or_Unverified,85,0,3371329
+/images/products/nextImageExportOptimizer/board-studio-carriage-opt-10.WEBP,404,Human_or_Unverified,82,0,3318765
+/images/authentic/nextImageExportOptimizer/clinic-rehab-center-1-opt-10.WEBP,404,Human_or_Unverified,82,0,3326465
+/images/gallery/nextImageExportOptimizer/family-prone-extension-opt-10.WEBP,404,Human_or_Unverified,81,0,3279083
+/images/products/nextImageExportOptimizer/board-perspective-view-opt-10.WEBP,404,Human_or_Unverified,75,0,3058757
+/products/2-piece-folding-board/,200,Human_or_Unverified,75,21,9094277
+/es/order/,200,AI Crawler,74,20,2538338
+/products/3-piece-travel-board/,200,Human_or_Unverified,74,26,10709001
+/conditions/sciatica-relief/,200,Human_or_Unverified,73,22,6129934
+/nl/,200,Human_or_Unverified,72,18,27098179
+/fr/order/,200,AI Crawler,70,24,2707772
+/conditions/cervical-neck-traction/,200,Human_or_Unverified,70,21,6640571
+/nl/order/,200,AI Crawler,68,23,3036713
+/pl/order/,200,AI Crawler,67,16,2725883
+/pl/,200,Human_or_Unverified,67,14,22736593
+/de/order/,200,Search Engine Crawler,67,31,1694478
+/de/order/,200,AI Crawler,66,16,2328540
+/nl/order/,200,Search Engine Crawler,65,17,1005770
+/ru/order/,200,AI Crawler,64,20,2512239
+/images/products/nextImageExportOptimizer/board-mounting-bracket-opt-10.WEBP,404,Human_or_Unverified,64,0,2457279
+/uk/order/,200,Search Engine Crawler,64,15,931393
+/order/,200,Page Preview,63,63,4467039
+/es/order/,200,Search Engine Crawler,62,24,1349506
+/conditions/athlete-spine-recovery/,200,Human_or_Unverified,61,22,6228157
+/conditions/desk-worker-posture/,200,Human_or_Unverified,60,18,5190944
+/images/products/nextImageExportOptimizer/board-studio-woodgrain-opt-10.WEBP,404,Human_or_Unverified,58,0,2390229
+/,200,Search Engine Crawler,58,13,3758305
+/uk/order/,200,AI Crawler,58,12,2180693
+/terms/,200,Human_or_Unverified,57,25,5386991
+/fr/order/,200,Search Engine Crawler,55,28,1541551
+/welcome/,200,Human_or_Unverified,54,17,4526367
+/fr/order/,200,Human_or_Unverified,54,32,13918586
+/conditions/scoliosis-posture/,200,Human_or_Unverified,54,23,6932211
+/compare/evminov-vs-teeter/,200,Human_or_Unverified,53,18,4975277
+/shipping-returns/,200,Human_or_Unverified,51,18,4087109
+/nl/order/,200,Human_or_Unverified,51,23,8346761
+/.env,404,Human_or_Unverified,47,0,6310628
+/wellness-disclaimer/,200,Human_or_Unverified,46,17,3929518
+/pl/order/,200,Search Engine Crawler,45,7,481667
+/compare/evminov-vs-decompression-clinic/,200,Human_or_Unverified,45,23,6967862
+/shipping/quebec/,200,Human_or_Unverified,44,21,2942085
+/privacy/,200,Human_or_Unverified,43,26,5754477
+/shipping/new-brunswick/,200,Human_or_Unverified,42,13,2553008
+/compare/evminov-vs-back-surgery/,200,Human_or_Unverified,42,17,4385637
+/ru/order/,200,Search Engine Crawler,42,21,1161568
+/conditions/lower-back-pain/,200,Human_or_Unverified,42,20,5546148
+/shipping/british-columbia/,200,Human_or_Unverified,42,18,5456501
+/conditions/degenerative-disc-disease/,200,Human_or_Unverified,42,23,7384398
+/ru/order/,200,Human_or_Unverified,41,16,5893777
+/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/,200,Human_or_Unverified,40,25,8606197
+/shipping/alberta/,200,Human_or_Unverified,40,15,4325679
+/clinics/,200,Search Engine Crawler,40,12,815050
+/uk/shipping/,200,Human_or_Unverified,39,14,3498846
+/shipping/saskatchewan/,200,Human_or_Unverified,39,16,4622086
+/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,200,Human_or_Unverified,39,15,5183702
+/ru/order/,200,Page Preview,38,38,2765371
+/uk/compare/evminov-vs-inversion-table/,200,Human_or_Unverified,38,10,2738993
+/shipping/ontario/,200,Human_or_Unverified,38,16,5109034
+/es/order/,200,Page Preview,38,38,2705248
+/images/products/nextImageExportOptimizer/board-wall-mount-hardware-opt-10.WEBP,404,Human_or_Unverified,38,0,1657470
+/fr/order/,200,Page Preview,38,38,2710576
+/conditions/software-engineers-it-neck-back-protocol/,200,Human_or_Unverified,37,22,6272156
+/images/accessories/nextImageExportOptimizer/folding-board-3-sections-opt-10.WEBP,404,Human_or_Unverified,37,0,1391144
+/de/order/,200,Page Preview,37,37,2643711
+/shipping/manitoba/,200,Human_or_Unverified,37,13,3436947
+/es/centers/,200,Search Engine Crawler,36,5,573525
+/pl/order/,200,Page Preview,36,36,2592212
+/centers/,200,Search Engine Crawler,36,5,588122
+/uk/order/,200,Page Preview,36,36,2623726
+/nl/order/,200,Page Preview,36,36,2573193
+/uk/calculator/,200,Human_or_Unverified,36,20,4463205
+/uk/calculator/,200,Search Engine Crawler,36,9,606249
+/shipping/nova-scotia/,200,Human_or_Unverified,36,16,3863745
+/images/products/nextImageExportOptimizer/board-door-mount-setup-opt-10.WEBP,404,Human_or_Unverified,36,0,1585792
+/guides/,200,Search Engine Crawler,36,5,434887
+/uk/shipping/,200,Search Engine Crawler,35,10,642792
+/,200,Monitoring & Analytics,35,32,7709625
+/compare/evminov-vs-nubax-saunders-traction/,200,Human_or_Unverified,34,17,6003375
+/guides/bulging-disc-vs-herniated-disc-mri-guide/,200,Human_or_Unverified,34,21,6340746
+/portal/,200,Search Engine Crawler,34,4,277415
+/de/order/,200,Human_or_Unverified,34,21,8146365
+/uk/products/,200,Human_or_Unverified,33,16,4709745
+/ru/compare/evminov-vs-inversion-table/,200,Human_or_Unverified,33,10,2209259
+/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,200,Human_or_Unverified,33,19,6186589
+/uk/,200,Search Engine Crawler,33,5,954805
+/conditions/cdl-truck-drivers-spine-decompression/,200,Human_or_Unverified,33,23,6952605
+/guides/inversion-table-dangers-and-safe-alternatives/,200,Human_or_Unverified,33,17,4616822
+/compare/evminov-vs-back-stretcher/,200,Human_or_Unverified,33,18,4191761
+/uk/portal/,200,Search Engine Crawler,33,7,419098
+/.well-known/acme-challenge/pl-OxudPX4uFQG27qD3EA-cy49OihOX8F1RR-uKOoq7BDPP3FUY9w_ps44BdHQXX,404,Human_or_Unverified,32,0,1695580
+/uk/centers/,200,Human_or_Unverified,32,12,5787172
+/nl/clinics/,200,Search Engine Crawler,32,8,535515
+/calculator/,200,Search Engine Crawler,32,5,355870
+/.git/config/,404,Human_or_Unverified,32,0,6573432
+/de/,200,Search Engine Crawler,31,5,794740
+/es/,200,Search Engine Crawler,31,5,782663
+/conditions/,200,Search Engine Crawler,31,8,478219
+/de/portal/,200,Search Engine Crawler,31,4,267414
+/.git/config,301,Human_or_Unverified,31,0,29104
+/uk/conditions/,200,Human_or_Unverified,30,14,3724364
+/compare/evminov-vs-chirp-contour-posture-pump/,200,Human_or_Unverified,30,15,4692272
+/conditions/athlete-spine-recovery/,200,Search Engine Crawler,30,8,507630
+/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/,200,Human_or_Unverified,30,22,5432919
+/es/order/,200,Human_or_Unverified,30,19,7390427
+/nl/,200,Search Engine Crawler,30,3,550579
+/uk/clinics/,200,Search Engine Crawler,30,5,390130
+/es/clinics/,200,Search Engine Crawler,30,11,694905
+/,403,Human_or_Unverified,30,0,123351
+/conditions/dentists-surgeons-loupe-neck-posture/,200,Human_or_Unverified,30,18,5976726
+/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/,200,Human_or_Unverified,29,19,6133379
+/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/,200,Human_or_Unverified,29,18,6191074
+/es/conditions/,200,Human_or_Unverified,29,21,6252624
+/shipping-returns/,200,Search Engine Crawler,29,3,219804
+/compare/evminov-vs-reverse-hyper-machine/,200,Human_or_Unverified,29,19,6076495
+/pl/portal/,200,Search Engine Crawler,29,3,226011
+/pl/,200,Search Engine Crawler,28,3,562372
+/guides/inversion-table-alternative-high-blood-pressure-seniors/,200,Human_or_Unverified,28,9,2158632
+/uk/terms/,200,Human_or_Unverified,28,19,4181704
+/guides/buy-evminov-board-usa-canada-shipping-guide/,200,Human_or_Unverified,28,13,3926162
+/es/calculator/,200,Search Engine Crawler,28,6,397222
+/.env,301,Human_or_Unverified,28,0,26428
+/es/portal/,200,Search Engine Crawler,28,4,262806
+/conditions/veterans-first-responders-tactical-spine/,200,Human_or_Unverified,28,20,6403894
+/uk/centers/,200,Search Engine Crawler,28,5,577281
+/de/calculator/,200,Search Engine Crawler,28,5,359397
+/es/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,200,Search Engine Crawler,28,7,477714
+/ru/terms/,200,Human_or_Unverified,28,16,2676526
+/es/products/,200,Human_or_Unverified,28,18,7218491
+/fr/portal/,200,Human_or_Unverified,27,9,2552393
+/uk/clinics/,200,Human_or_Unverified,27,13,3011133
+/ru/calculator/,200,Human_or_Unverified,27,14,3260545
+/uk/portal/,200,Human_or_Unverified,27,6,1980479
+/uk/conditions/scoliosis-posture/,200,Human_or_Unverified,27,15,4724677
+/de/clinics/,200,Search Engine Crawler,27,7,509900
+/robots.txt,301,Human_or_Unverified,27,0,29683
+/compare/evminov-vs-inversion-table/,200,Search Engine Crawler,27,4,301179
+/fr/shipping/,200,Human_or_Unverified,27,16,3644127
+/nl/portal/,200,Search Engine Crawler,27,2,169839
+/nl/calculator/,200,Search Engine Crawler,27,3,234955
+/uk/shipping-returns/,200,Human_or_Unverified,26,13,2986420
+/uk/conditions/,200,Search Engine Crawler,26,6,430559
+/uk/guides/,200,Human_or_Unverified,26,11,3310983
+/fr/conditions/,200,Human_or_Unverified,26,16,4318693
+/uk/wellness-disclaimer/,200,Human_or_Unverified,26,12,2990531
+/uk/conditions/desk-worker-posture/,200,Human_or_Unverified,26,20,6443316
+/de/shipping-returns/,200,Search Engine Crawler,26,3,213691
+/uk/guides/,200,Search Engine Crawler,26,4,322229
+/nl/conditions/,200,Search Engine Crawler,26,3,224794
+/shipping/,200,Search Engine Crawler,26,9,513367
+/de/centers/,200,Search Engine Crawler,26,5,577532
+/ru/shipping/,200,Human_or_Unverified,25,12,2699348
+/products/2-piece-folding-board/,200,Search Engine Crawler,25,11,869152
+/fr/guides/,200,Search Engine Crawler,25,9,681129
+/ru/guides/,200,Human_or_Unverified,25,12,3786725
+/de/compare/evminov-vs-teeter/,200,Search Engine Crawler,25,3,237968
+/pl/calculator/,200,Search Engine Crawler,25,4,285561
+/fr/products/,200,Human_or_Unverified,25,17,6216710
+/nl/centers/,200,Search Engine Crawler,25,3,395106
+/compare/evminov-vs-over-the-door-neck-traction-and-inflatable-collars/,200,Human_or_Unverified,25,17,4683848
+/pl/clinics/,200,Search Engine Crawler,25,3,241376
+/nl/wellness-disclaimer/,200,Search Engine Crawler,25,3,216177
+/fr/centers/,200,Human_or_Unverified,25,11,4886535
+/fr/compare/evminov-vs-inversion-table/,200,Human_or_Unverified,24,8,1770803
+/uk/conditions/scoliosis-posture/,200,Search Engine Crawler,24,7,585801
+/es/shipping/,200,Human_or_Unverified,24,10,2365961
+/.well-known/acme-challenge/pl-OxudPX4uFQG27qD3EA-cy49OihOX8F1RR-uKOoq7BDPP3FUY9w_ps44BdHQXX,301,Human_or_Unverified,24,0,19081
+/pl/compare/evminov-vs-inversion-table/,200,Search Engine Crawler,24,3,238933
+/uk/products/,200,Search Engine Crawler,24,4,341167
+/uk/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,200,Human_or_Unverified,24,14,4022676
+/es/shipping-returns/,200,Search Engine Crawler,24,3,207438
+/es/conditions/athlete-spine-recovery/,200,Search Engine Crawler,24,10,618249
+/pl/centers/,200,Search Engine Crawler,24,3,397588
+/guides/best-home-spinal-decompression-devices-2026-guide/,200,Human_or_Unverified,24,15,3160491
+/nl/products/3-piece-travel-board/,200,Search Engine Crawler,24,9,798237
+/uk/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/,200,Human_or_Unverified,24,18,2803058
+/nl/products/,200,Search Engine Crawler,24,2,210500
+/nl/compare/evminov-vs-inversion-table/,200,Search Engine Crawler,24,3,237419
+/guides/thoracic-spine-stiffness-upper-back-knots-mobility-guide/,200,Human_or_Unverified,24,19,5191093
+/images/products/nextImageExportOptimizer/board-carriage-locking-pin-opt-10.WEBP,404,Human_or_Unverified,24,0,902225
+/.git/head/,404,Human_or_Unverified,23,0,4127249
+/ru/centers/,200,Human_or_Unverified,23,11,6029787
+/uk/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,200,Human_or_Unverified,23,11,3045693
+/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,200,Human_or_Unverified,23,12,3661116
+/de/compare/evminov-vs-inversion-table/,200,Human_or_Unverified,23,10,2259572
+/products/3-piece-travel-board/,200,Search Engine Crawler,23,8,645575
+/pl/terms/,200,Search Engine Crawler,23,1,115881
+/products/,200,Search Engine Crawler,23,9,659388
+/nl/guides/,200,Search Engine Crawler,23,3,270852
+/terms/,200,Search Engine Crawler,23,3,224251
+/uk/terms/,200,Search Engine Crawler,23,5,345363
+/compare/evminov-vs-pull-up-bar-dead-hang-and-mckenzie/,200,Human_or_Unverified,23,15,4183060
+/de/calculator/,200,Human_or_Unverified,23,19,3692139
+/ru/,200,Search Engine Crawler,23,9,1510741
+/guides/spinal-stenosis-and-l5-s1-morning-decompression-guide/,200,Human_or_Unverified,23,12,2890655
+/ru/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,200,Human_or_Unverified,23,12,2998407
+/guides/glisson-loop-cervical-traction-neck-relief-guide/,200,Human_or_Unverified,23,12,3450446
+/pl/guides/,200,Search Engine Crawler,23,2,205902
+/nl/shipping-returns/,200,Search Engine Crawler,23,2,161382
+/uk/conditions/athlete-spine-recovery/,200,Search Engine Crawler,23,5,373561
+/de/compare/evminov-vs-inversion-table/,200,Search Engine Crawler,23,4,313079
+/fr/centers/,200,Search Engine Crawler,23,5,554415
+/fr/calculator/,200,Human_or_Unverified,23,12,2396653
+/es/products/,200,Search Engine Crawler,23,8,627247
+/uk/conditions/sciatica-relief/,200,Human_or_Unverified,23,11,3097591
+/de/products/,200,Human_or_Unverified,23,10,2791751
+/fr/,200,Search Engine Crawler,23,13,2020876
+/acesso.php,404,Human_or_Unverified,22,0,1215906
+/uk/compare/evminov-vs-inversion-table/,200,Search Engine Crawler,22,3,234205
+/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,200,Search Engine Crawler,22,4,286878
+/fr/clinics/,200,Human_or_Unverified,22,12,3305434
+/watch/wall-mounting-setup-guide/,200,Human_or_Unverified,22,20,7419287
+/pl/shipping-returns/,200,Search Engine Crawler,22,1,110162
+/de/guides/,200,Search Engine Crawler,22,4,290101
+/uk/privacy/,200,Human_or_Unverified,22,15,2735194
+/de/wellness-disclaimer/,200,Search Engine Crawler,22,4,267244
+/.env.old,404,Human_or_Unverified,22,0,3063252
+/fr/clinics/,200,Search Engine Crawler,22,5,362258
+/es/calculator/,200,Human_or_Unverified,22,15,3541274
+/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,200,Human_or_Unverified,22,13,3421029
+/de/conditions/athlete-spine-recovery/,200,Search Engine Crawler,21,7,427049
+/fr/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/,200,Human_or_Unverified,21,13,3936313
+/.env.bak,404,Human_or_Unverified,21,0,2698201
+/ru/clinics/,200,Human_or_Unverified,21,10,2083441
+/de/terms/,200,Search Engine Crawler,21,4,263498
+/pl/conditions/,200,Search Engine Crawler,21,2,163018
+/.env.local,404,Human_or_Unverified,21,0,2873529
+/fr/welcome/,200,Search Engine Crawler,21,12,617436
+/images/products/nextImageExportOptimizer/carriage-foot-sleeves-studio-opt-10.WEBP,404,Human_or_Unverified,21,0,789148

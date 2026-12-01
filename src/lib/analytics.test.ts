@@ -2,9 +2,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   captureAttributionFromUrl,
+  CF_ANALYTICS_TOKEN_CA,
+  CF_ANALYTICS_TOKEN_US,
   classifyTrafficChannel,
   getAttributionPayload,
   resetAnalyticsStateForTests,
+  resolveCloudflareAnalyticsToken,
   sendEcommerceEvent,
   sendGTMEvent,
   trackLeadEvent,
@@ -251,5 +254,14 @@ describe("Lead-Generation & Funnel Analytics Engine", () => {
     // generate_lead (100 -> converted)
     sendGTMEvent("generate_lead", { lead_channel: "calc_protocol", value: 455 });
     expect(clarityCalls).toContainEqual(["set", "lead_intent_tier", "converted"]);
+  });
+
+  it("resolves region-strict Cloudflare Web Analytics tokens per hostname", () => {
+    expect(resolveCloudflareAnalyticsToken("evminovusa.com")).toBe(CF_ANALYTICS_TOKEN_US);
+    expect(resolveCloudflareAnalyticsToken("www.evminovusa.com")).toBe(CF_ANALYTICS_TOKEN_US);
+    expect(resolveCloudflareAnalyticsToken("evminovcanada.com")).toBe(CF_ANALYTICS_TOKEN_CA);
+    expect(resolveCloudflareAnalyticsToken("www.evminovcanada.com")).toBe(CF_ANALYTICS_TOKEN_CA);
+    expect(resolveCloudflareAnalyticsToken("localhost")).toBe("");
+    expect(resolveCloudflareAnalyticsToken("127.0.0.1")).toBe("");
   });
 });

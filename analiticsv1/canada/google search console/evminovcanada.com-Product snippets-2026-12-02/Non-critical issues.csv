@@ -1,0 +1,3 @@
+Issue,Validation,Items
+"Missing field ""aggregateRating""",Passed,0
+"Missing field ""review""",Passed,0

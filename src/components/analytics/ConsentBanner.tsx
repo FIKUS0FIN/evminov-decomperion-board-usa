@@ -100,7 +100,7 @@ export function ConsentBanner({ lang }: { lang: Locale }) {
     <div
       role="dialog"
       aria-label={t.title}
-      className="fixed bottom-[94px] left-2.5 right-2.5 z-[45] max-h-[68dvh] overflow-y-auto rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-xl backdrop-blur-md sm:rounded-2xl sm:p-4 md:bottom-5 md:left-6 md:right-auto md:max-w-md"
+      className="fixed bottom-[94px] left-2.5 right-2.5 z-[45] max-h-[68dvh] overflow-y-auto rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2.5 shadow-xl backdrop-blur-md [contain:layout_style] sm:rounded-2xl sm:p-4 md:bottom-5 md:left-6 md:right-auto md:max-w-md"
     >
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-bold leading-snug text-slate-900 sm:text-sm">

@@ -593,7 +593,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
               </div>
               <div className="lg:col-span-5">
                 {authLoading ? (
-                  <div className="rounded-3xl border border-white/15 bg-white/10 p-10 text-center text-sm font-semibold text-slate-200 backdrop-blur-md">
+                  <div className="flex min-h-[420px] items-center justify-center rounded-3xl border border-white/15 bg-white/10 p-10 text-center text-sm font-semibold text-slate-200 backdrop-blur-md">
                     {authCopy.loadingSession}
                   </div>
                 ) : (

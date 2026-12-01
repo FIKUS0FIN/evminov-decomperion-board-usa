@@ -1,0 +1,301 @@
+verifiedBotCategory,clientRequestPath,edgeResponseStatus,requests
+Search Engine Crawler,/ctin/ga/g/c,204,1046
+AI Crawler,/ctin/ga/g/c,204,836
+AI Crawler,/order/,200,636
+Search Engine Crawler,/robots.txt,200,395
+AI Crawler,/order/__next._tree.txt,200,300
+Search Engine Crawler,/.webmcp/bridge.js,200,250
+Search Engine Crawler,/order/,200,204
+AI Crawler,/__next._tree.txt,200,175
+Search Engine Crawler,/,200,169
+AI Crawler,/portal/__next._tree.txt,200,168
+AI Crawler,/calculator/__next._tree.txt,200,146
+Search Engine Crawler,/order/__next._tree.txt,200,124
+AI Crawler,/products/__next._tree.txt,200,123
+AI Crawler,/conditions/__next._tree.txt,200,120
+AI Crawler,/uk/order/__next._tree.txt,200,118
+AI Crawler,/compare/evminov-vs-inversion-table/__next._tree.txt,200,115
+AI Crawler,/guides/__next._tree.txt,200,115
+AI Crawler,/shipping/__next._tree.txt,200,115
+AI Crawler,/centers/__next._tree.txt,200,106
+AI Crawler,/order/__next.!KGRlZmF1bHQp.order.txt,200,104
+AI Crawler,/calculator/__next._head.txt,200,103
+AI Crawler,/order/__next._head.txt,200,103
+AI Crawler,/uk/order/,200,102
+AI Crawler,/shipping-returns/__next._tree.txt,200,100
+Search Engine Crawler,/products/,200,97
+AI Crawler,/fr/order/,200,96
+AI Crawler,/clinics/__next._tree.txt,200,96
+AI Crawler,/calculator/__next.!KGRlZmF1bHQp.calculator.__PAGE__.txt,200,96
+AI Crawler,/order/__next.!KGRlZmF1bHQp.order.__PAGE__.txt,200,94
+AI Crawler,/conditions/athlete-spine-recovery/__next._tree.txt,200,93
+Search Engine Crawler,/__next._tree.txt,200,92
+AI Crawler,/es/order/,200,90
+AI Crawler,/calculator/__next.!KGRlZmF1bHQp.calculator.txt,200,89
+AI Crawler,/products/__next._head.txt,200,89
+AI Crawler,/products/__next.!KGRlZmF1bHQp.products.__PAGE__.txt,200,87
+AI Crawler,/__next._head.txt,200,86
+AI Crawler,/__next.!KGRlZmF1bHQp.__PAGE__.txt,200,85
+Search Engine Crawler,/portal/,200,84
+AI Crawler,/compare/evminov-vs-inversion-table/__next._head.txt,200,83
+AI Crawler,/portal/__next.!KGRlZmF1bHQp.portal.txt,200,83
+AI Crawler,/compare/evminov-vs-teeter/__next._tree.txt,200,83
+AI Crawler,/products/2-piece-folding-board/__next._tree.txt,200,83
+AI Crawler,/portal/__next._head.txt,200,82
+AI Crawler,/compare/evminov-vs-inversion-table/__next.!KGRlZmF1bHQp.compare.$d$slug.txt,200,81
+AI Crawler,/conditions/__next._head.txt,200,81
+AI Crawler,/welcome/__next._tree.txt,200,81
+AI Crawler,/portal/__next.!KGRlZmF1bHQp.portal.__PAGE__.txt,200,81
+AI Crawler,/guides/__next._head.txt,200,81
+AI Crawler,/centers/__next._head.txt,200,80
+Search Engine Crawler,/calculator/__next._tree.txt,200,80
+Search Engine Crawler,/centers/,200,80
+AI Crawler,/ru/order/,200,80
+AI Crawler,/centers/__next.!KGRlZmF1bHQp.centers.txt,200,80
+AI Crawler,/guides/__next.!KGRlZmF1bHQp.guides.__PAGE__.txt,200,80
+AI Crawler,/compare/evminov-vs-inversion-table/__next.!KGRlZmF1bHQp.compare.$d$slug.__PAGE__.txt,200,80
+Search Engine Crawler,/calculator/,200,80
+AI Crawler,/centers/__next.!KGRlZmF1bHQp.centers.__PAGE__.txt,200,79
+AI Crawler,/products/3-piece-travel-board/__next._tree.txt,200,78
+Search Engine Crawler,/robots.txt,301,78
+AI Crawler,/conditions/__next.!KGRlZmF1bHQp.conditions.__PAGE__.txt,200,77
+AI Crawler,/conditions/scoliosis-posture/__next._tree.txt,200,77
+Search Engine Crawler,/uk/,200,77
+Search Engine Crawler,/es/order/,200,75
+Search Engine Crawler,/portal/__next._tree.txt,200,75
+AI Crawler,/clinics/__next.!KGRlZmF1bHQp.clinics.__PAGE__.txt,200,75
+AI Crawler,/clinics/__next.!KGRlZmF1bHQp.clinics.txt,200,75
+AI Crawler,/guides/__next.!KGRlZmF1bHQp.guides.txt,200,74
+AI Crawler,/pl/order/,200,74
+AI Crawler,/clinics/__next._head.txt,200,73
+AI Crawler,/nl/order/,200,70
+AI Crawler,/wellness-disclaimer/__next._tree.txt,200,68
+Search Engine Crawler,/centers/__next._tree.txt,200,68
+Search Engine Crawler,/clinics/,200,67
+Search Engine Crawler,/uk/order/,200,67
+Search Engine Crawler,/compare/evminov-vs-inversion-table/,200,67
+AI Crawler,/terms/__next._tree.txt,200,65
+Search Engine Crawler,/uk/shipping/,200,65
+AI Crawler,/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/__next._tree.txt,200,64
+Search Engine Crawler,/products/__next._tree.txt,200,62
+Search Engine Crawler,/fr/order/,200,62
+Search Engine Crawler,/uk/shipping/__next._tree.txt,200,61
+Search Engine Crawler,/shipping/,200,61
+Search Engine Crawler,/de/shipping/,200,60
+Search Engine Crawler,/compare/evminov-vs-inversion-table/__next._tree.txt,200,60
+Search Engine Crawler,/clinics/__next._tree.txt,200,60
+Search Engine Crawler,/shipping/__next._tree.txt,200,60
+AI Crawler,/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/__next._tree.txt,200,59
+AI Crawler,/de/order/,200,59
+AI Crawler,/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/__next._tree.txt,200,59
+AI Crawler,/guides/bulging-disc-vs-herniated-disc-mri-guide/__next._tree.txt,200,59
+Search Engine Crawler,/conditions/,200,59
+AI Crawler,/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/__next._tree.txt,200,59
+Search Engine Crawler,/pl/order/,200,58
+AI Crawler,/products/__next.!KGRlZmF1bHQp.products.txt,200,57
+AI Crawler,/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/__next._tree.txt,200,57
+Search Engine Crawler,/guides/,200,57
+AI Crawler,/fr/order/__next._tree.txt,200,55
+AI Crawler,/uk/portal/__next._tree.txt,200,55
+AI Crawler,/shipping/__next._head.txt,200,55
+AI Crawler,/shipping/__next.!KGRlZmF1bHQp.shipping.txt,200,53
+Search Engine Crawler,/ru/shipping/,200,53
+AI Crawler,/es/order/__next._tree.txt,200,53
+Search Engine Crawler,/conditions/__next._tree.txt,200,53
+Search Engine Crawler,/fr/shipping/,200,52
+AI Crawler,/ru/order/__next._tree.txt,200,52
+Search Engine Crawler,/guides/bulging-disc-vs-herniated-disc-mri-guide/,200,51
+Search Engine Crawler,/order/__next._head.txt,200,51
+AI Crawler,/shipping/__next.!KGRlZmF1bHQp.shipping.__PAGE__.txt,200,50
+Search Engine Crawler,/guides/__next._tree.txt,200,50
+AI Crawler,/conditions/__next.!KGRlZmF1bHQp.conditions.txt,200,50
+Search Engine Crawler,/portal/__next.!KGRlZmF1bHQp.portal.__PAGE__.txt,200,49
+Search Engine Crawler,/nl/order/,200,49
+Search Engine Crawler,/__next._head.txt,200,49
+Search Engine Crawler,/nl/shipping/,200,49
+Search Engine Crawler,/shipping-returns/,200,48
+Search Engine Crawler,/es/shipping/,200,48
+Search Engine Crawler,/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/,200,48
+AI Crawler,/ru/shipping/__next._tree.txt,200,48
+AI Crawler,/uk/calculator/__next._tree.txt,200,48
+Search Engine Crawler,/fr/shipping/__next._tree.txt,200,47
+Search Engine Crawler,/__next.!KGRlZmF1bHQp.__PAGE__.txt,200,47
+Search Engine Crawler,/de/shipping/__next._tree.txt,200,47
+Search Engine Crawler,/conditions/athlete-spine-recovery/,200,47
+Search Engine Crawler,/ru/shipping/__next._tree.txt,200,47
+Search Engine Crawler,/terms/,200,47
+AI Crawler,/nl/__next._tree.txt,200,47
+Search Engine Crawler,/ru/order/,200,46
+Search Engine Crawler,/order/__next.!KGRlZmF1bHQp.order.txt,200,46
+AI Crawler,/uk/shipping/__next._tree.txt,200,46
+Search Engine Crawler,/wellness-disclaimer/,200,46
+Search Engine Crawler,/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/,200,46
+Search Engine Crawler,/fr/,200,45
+AI Crawler,/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/__next._tree.txt,200,45
+AI Crawler,/uk/__next._tree.txt,200,45
+AI Crawler,/shipping-returns/__next.!KGRlZmF1bHQp.shipping-returns.__PAGE__.txt,200,45
+Search Engine Crawler,/es/order/__next._tree.txt,200,45
+Search Engine Crawler,/pl/shipping/,200,45
+AI Crawler,/nl/order/__next._tree.txt,200,45
+AI Crawler,/compare/evminov-vs-inversion-table/__next.!KGRlZmF1bHQp.compare.txt,200,44
+Search Engine Crawler,/order/__next.!KGRlZmF1bHQp.order.__PAGE__.txt,200,44
+Search Engine Crawler,/de/order/,200,44
+Search Engine Crawler,/products/2-piece-folding-board/,200,43
+AI Crawler,/de/order/__next._tree.txt,200,42
+Search Engine Crawler,/uk/__next._tree.txt,200,42
+AI Crawler,/fr/shipping/__next._tree.txt,200,42
+AI Crawler,/es/shipping/__next._tree.txt,200,42
+Search Engine Crawler,/portal/__next._head.txt,200,42
+AI Crawler,/favicon.svg,200,41
+Search Engine Crawler,/es/,200,41
+Search Engine Crawler,/pl/shipping/__next._tree.txt,200,41
+Search Engine Crawler,/calculator/__next.!KGRlZmF1bHQp.calculator.txt,200,41
+Search Engine Crawler,/es/shipping/__next._tree.txt,200,41
+Search Engine Crawler,/nl/shipping/__next._tree.txt,200,41
+AI Crawler,/compare/evminov-vs-reverse-hyper-machine/__next._tree.txt,200,41
+AI Crawler,/fr/portal/__next._tree.txt,200,41
+Search Engine Crawler,/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,200,40
+AI Crawler,/fr/__next._tree.txt,200,40
+Search Engine Crawler,/conditions/scoliosis-posture/,200,40
+Search Engine Crawler,/calculator/__next.!KGRlZmF1bHQp.calculator.__PAGE__.txt,200,40
+Search Engine Crawler,/guides/bulging-disc-vs-herniated-disc-mri-guide/__next._tree.txt,200,40
+Search Engine Crawler,/shipping-returns/__next._tree.txt,200,39
+Search Engine Crawler,/calculator/__next._head.txt,200,39
+Search Engine Crawler,/fr/__next._tree.txt,200,39
+AI Crawler,/ru/__next._tree.txt,200,39
+Search Engine Crawler,/portal/__next.!KGRlZmF1bHQp.portal.txt,200,39
+Search Engine Crawler,/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,200,38
+Search Engine Crawler,/conditions/athlete-spine-recovery/__next._tree.txt,200,38
+AI Crawler,/favicon.ico,200,38
+Search Engine Crawler,/wellness-disclaimer/__next._tree.txt,200,38
+Search Engine Crawler,/welcome/,200,38
+Search Engine Crawler,/uk/order/__next._tree.txt,200,37
+AI Crawler,/nl/calculator/__next._tree.txt,200,37
+Search Engine Crawler,/pl/,200,37
+AI Crawler,/pl/order/__next._tree.txt,200,37
+AI Crawler,/shipping-returns/__next._head.txt,200,36
+Search Engine Crawler,/ru/,200,36
+AI Crawler,/de/portal/__next._tree.txt,200,36
+AI Crawler,/shipping-returns/__next.!KGRlZmF1bHQp.shipping-returns.txt,200,36
+Search Engine Crawler,/fr/order/__next._tree.txt,200,36
+AI Crawler,/conditions/athlete-spine-recovery/__next.!KGRlZmF1bHQp.conditions.$d$slug.__PAGE__.txt,200,36
+AI Crawler,/ru/calculator/__next._tree.txt,200,36
+Search Engine Crawler,/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/,200,35
+Search Engine Crawler,/de/,200,35
+AI Crawler,/conditions/athlete-spine-recovery/__next._head.txt,200,35
+Search Engine Crawler,/nl/,200,35
+Search Engine Crawler,/compare/evminov-vs-teeter/,200,35
+Search Engine Crawler,/es/__next._tree.txt,200,35
+AI Crawler,/welcome/__next._head.txt,200,35
+AI Crawler,/conditions/athlete-spine-recovery/__next.!KGRlZmF1bHQp.conditions.$d$slug.txt,200,34
+AI Crawler,/sitemap.xml,200,34
+Search Engine Crawler,/fr/calculator/,200,34
+Search Engine Crawler,/centers/__next._head.txt,200,34
+AI Crawler,/products/2-piece-folding-board/__next.!KGRlZmF1bHQp.products.$d$slug.txt,200,34
+AI Crawler,/welcome/__next.!KGRlZmF1bHQp.welcome.txt,200,34
+Search Engine Crawler,/guides/anterior-pelvic-tilt-tight-hip-flexors-psoas-reset-guide/__next._tree.txt,200,34
+AI Crawler,/nl/portal/__next._tree.txt,200,34
+AI Crawler,/products/3-piece-travel-board/__next.!KGRlZmF1bHQp.products.$d$slug.__PAGE__.txt,200,34
+Search Engine Crawler,/uk/clinics/,200,34
+Search Engine Crawler,/products/3-piece-travel-board/,200,34
+Search Engine Crawler,/terms/__next._tree.txt,200,34
+Search Engine Crawler,/centers/__next.!KGRlZmF1bHQp.centers.__PAGE__.txt,200,34
+AI Crawler,/ru/portal/__next._tree.txt,200,34
+AI Crawler,/es/__next._tree.txt,200,34
+AI Crawler,/es/portal/__next._tree.txt,200,34
+AI Crawler,/products/3-piece-travel-board/__next._head.txt,200,34
+AI Crawler,/pl/__next._tree.txt,200,34
+Search Engine Crawler,/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/,200,33
+Search Engine Crawler,/clinics/__next._head.txt,200,33
+AI Crawler,/conditions/scoliosis-posture/__next.!KGRlZmF1bHQp.conditions.$d$slug.__PAGE__.txt,200,33
+Search Engine Crawler,/centers/__next.!KGRlZmF1bHQp.centers.txt,200,33
+Search Engine Crawler,/clinics/__next.!KGRlZmF1bHQp.clinics.txt,200,33
+Search Engine Crawler,/uk/centers/,200,33
+AI Crawler,/conditions/scoliosis-posture/__next.!KGRlZmF1bHQp.conditions.$d$slug.txt,200,33
+AI Crawler,/fr/products/__next._tree.txt,200,33
+AI Crawler,/products/2-piece-folding-board/__next._head.txt,200,33
+AI Crawler,/de/__next._tree.txt,200,33
+Search Engine Crawler,/conditions/scoliosis-posture/__next._tree.txt,200,33
+AI Crawler,/products/3-piece-travel-board/__next.!KGRlZmF1bHQp.products.$d$slug.txt,200,33
+AI Crawler,/products/2-piece-folding-board/__next.!KGRlZmF1bHQp.products.$d$slug.__PAGE__.txt,200,32
+AI Crawler,/welcome/__next.!KGRlZmF1bHQp.welcome.__PAGE__.txt,200,32
+Search Engine Crawler,/pl/__next._tree.txt,200,32
+AI Crawler,/conditions/software-engineers-it-neck-back-protocol/__next._tree.txt,200,32
+Search Engine Crawler,/fr/guides/,200,32
+AI Crawler,/compare/evminov-vs-teeter/__next._head.txt,200,32
+Search Engine Crawler,/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/__next._tree.txt,200,32
+Search Engine Crawler,/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/__next._tree.txt,200,32
+Search Engine Crawler,/guides/__next.!KGRlZmF1bHQp.guides.__PAGE__.txt,200,32
+AI Crawler,/conditions/scoliosis-posture/__next._head.txt,200,32
+AI Crawler,/compare/evminov-vs-teeter/__next.!KGRlZmF1bHQp.compare.$d$slug.__PAGE__.txt,200,32
+Search Engine Crawler,/fr/clinics/,200,32
+Search Engine Crawler,/compare/evminov-vs-reverse-hyper-machine/,200,31
+Search Engine Crawler,/uk/terms/,200,31
+AI Crawler,/compare/evminov-vs-teeter/__next.!KGRlZmF1bHQp.compare.$d$slug.txt,200,31
+Search Engine Crawler,/clinics/__next.!KGRlZmF1bHQp.clinics.__PAGE__.txt,200,31
+AI Crawler,/wellness-disclaimer/__next.!KGRlZmF1bHQp.wellness-disclaimer.__PAGE__.txt,200,31
+AI Crawler,/wellness-disclaimer/__next._head.txt,200,31
+Search Engine Crawler,/uk/products/,200,31
+AI Crawler,/pl/portal/__next._tree.txt,200,31
+Search Engine Crawler,/es/centers/,200,31
+AI Crawler,/fr/calculator/__next._tree.txt,200,31
+Search Engine Crawler,/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/__next._tree.txt,200,31
+Search Engine Crawler,/uk/shipping/__next._head.txt,200,31
+Search Engine Crawler,/guides/__next._head.txt,200,31
+Search Engine Crawler,/uk/guides/,200,30
+AI Crawler,/ru/shipping/__next._head.txt,200,30
+Search Engine Crawler,/es/clinics/,200,30
+Search Engine Crawler,/conditions/__next.!KGRlZmF1bHQp.conditions.__PAGE__.txt,200,30
+Search Engine Crawler,/compare/evminov-vs-inversion-table/__next._head.txt,200,30
+Search Engine Crawler,/compare/evminov-vs-inversion-table/__next.!KGRlZmF1bHQp.compare.$d$slug.txt,200,30
+Search Engine Crawler,/compare/evminov-vs-inversion-table/__next.!KGRlZmF1bHQp.compare.$d$slug.__PAGE__.txt,200,30
+Search Engine Crawler,/uk/shipping-returns/,200,30
+Search Engine Crawler,/products/2-piece-folding-board/__next._tree.txt,200,30
+AI Crawler,/.webmcp/bridge.js,200,30
+Search Engine Crawler,/shipping/__next._head.txt,200,30
+Search Engine Crawler,/products/__next.!KGRlZmF1bHQp.products.__PAGE__.txt,200,30
+Search Engine Crawler,/nl/__next._tree.txt,200,30
+AI Crawler,/conditions/athlete-spine-recovery/__next.!KGRlZmF1bHQp.conditions.txt,200,30
+Search Engine Crawler,/uk/shipping/__next.$d$lang.shipping.__PAGE__.txt,200,30
+Search Engine Crawler,/conditions/__next._head.txt,200,30
+Search Engine Crawler,/uk/clinics/__next._tree.txt,200,30
+AI Crawler,/compare/evminov-vs-teeter/__next.!KGRlZmF1bHQp.compare.txt,200,30
+Search Engine Crawler,/sitemap.xml,200,30
+Search Engine Crawler,/uk/shipping/__next.$d$lang.shipping.txt,200,30
+Search Engine Crawler,/compare/evminov-vs-wall-pilates-reformer-and-back-wheels/__next._tree.txt,200,30
+AI Crawler,/es/calculator/__next._tree.txt,200,30
+Search Engine Crawler,/products/__next._head.txt,200,30
+Search Engine Crawler,/fr/conditions/,200,29
+AI Crawler,/wellness-disclaimer/__next.!KGRlZmF1bHQp.wellness-disclaimer.txt,200,29
+AI Crawler,/uk/shipping/__next.$d$lang.shipping.txt,200,29
+Search Engine Crawler,/es/portal/,200,29
+AI Crawler,/shipping-returns/__next._index.txt,200,29
+AI Crawler,/guides/hsa-fsa-spinal-decompression-lmn-guide/__next._tree.txt,200,29
+Search Engine Crawler,/welcome/__next._tree.txt,200,29
+AI Crawler,/uk/shipping/__next._head.txt,200,29
+Search Engine Crawler,/fr/centers/,200,29
+Search Engine Crawler,/compare/evminov-vs-teeter/__next._tree.txt,200,29
+Search Engine Crawler,/de/__next._tree.txt,200,29
+AI Crawler,/products/2-piece-folding-board/__next.!KGRlZmF1bHQp.products.txt,200,29
+Search Engine Crawler,/compare/evminov-vs-y-strap-ring-dinger-and-lumbar-belts/__next._tree.txt,200,29
+Search Engine Crawler,/uk/calculator/,200,29
+AI Crawler,/uk/guides/__next._tree.txt,200,28
+Search Engine Crawler,/es/calculator/,200,28
+Search Engine Crawler,/products/3-piece-travel-board/__next._tree.txt,200,28
+Search Engine Crawler,/uk/centers/__next._tree.txt,200,28
+Search Engine Crawler,/de/order/__next._tree.txt,200,28
+Search Engine Crawler,/ru/__next._tree.txt,200,28
+Search Engine Crawler,/uk/wellness-disclaimer/,200,28
+AI Crawler,/order/__next.!KGRlZmF1bHQp.txt,200,28
+AI Crawler,/shipping-returns/__next.!KGRlZmF1bHQp.txt,200,28
+Search Engine Crawler,/es/conditions/,200,28
+Search Engine Crawler,/nl/clinics/,200,28
+Search Engine Crawler,/uk/portal/,200,27
+Search Engine Crawler,/conditions/__next.!KGRlZmF1bHQp.conditions.txt,200,27
+Search Engine Crawler,/pl/shipping-returns/,200,27
+Search Engine Crawler,/es/shipping-returns/,200,27
+AI Crawler,/uk/shipping/__next.$d$lang.shipping.__PAGE__.txt,200,27
+Search Engine Crawler,/compare/evminov-vs-reverse-hyper-machine/__next._tree.txt,200,27
+Search Engine Crawler,/products/__next.!KGRlZmF1bHQp.products.txt,200,27
+Search Engine Crawler,/pl/order/__next._tree.txt,200,27
+AI Crawler,/fr/shipping/__next.$d$lang.txt,200,27

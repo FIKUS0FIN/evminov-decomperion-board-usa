@@ -1,0 +1,260 @@
+# ----------------------------------------
+# Generate leads overview
+# Account: Apex Root LLC
+# Property: evminovcanada.com
+# ----------------------------------------
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day,New users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,17
+0025,15
+0026,16
+0027,1
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Returning users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,1
+0025,2
+0026,1
+0027,0
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Qualified leads
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Converted leads
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Platform,Key events
+
+
+#  
+# Start date: 20261104
+# End date: 20261201
+First user primary channel group (Default Channel Group),New users
+Direct,34
+Organic Search,8
+Organic Social,6
+Referral,1
+
+# How well do you retain your users?
+# Start date: 20261018
+# End date: 20261128
+Date,Week 0,Week 1,Week 2,Week 3,Week 4,Week 5
+Oct 18 - Oct 24,0,0,0,0,0,0
+Oct 25 - Oct 31,0,0,0,0,0,-1
+Nov 1 - Nov 7,0,0,0,0,-1,-1
+Nov 8 - Nov 14,0,0,0,-1,-1,-1
+Nov 15 - Nov 21,0,0,-1,-1,-1,-1
+Nov 22 - Nov 28,17,-1,-1,-1,-1,-1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Audience name,Active users
+All Users,49
+
+#  
+# Start date: 20261104
+# End date: 20261201
+City,Active users
+Council Bluffs,12
+Moncks Corner,9
+Ashburn,5
+Dublin,3
+Boardman,2
+Springfield,2
+Anyang-si,1
+Ban Tai,1
+Fort Worth,1
+Glenview,1
+Groningen,1
+Johannesburg,1
+La Paz,1
+Los Angeles,1
+Merced,1
+Mississauga,1
+North Charleston,1
+Odenton,1
+Stockholm,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Landing page + query string,Organic Google Search impressions
+/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,14
+/,8
+/ru/,5
+/centers/,4
+/guides/inversion-table-dangers-and-safe-alternatives/,4
+/products/,3
+/conditions/cervical-neck-traction/,2
+/conditions/herniated-disc-l4-l5/,2
+/es/guides/inversion-table-dangers-and-safe-alternatives/,2
+/gallery,2
+/portal/,2
+/ru/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,2
+/uk/,2
+/compare/evminov-vs-chirp-contour-posture-pump/,1
+/compare/evminov-vs-nubax-saunders-traction/,1
+/conditions/,1
+/conditions/degenerative-disc-disease/,1
+/de/guides/bulging-disc-vs-herniated-disc-mri-guide/,1
+/de/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,1
+/de/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,1
+/es/calculator/,1
+/es/conditions/herniated-disc-l4-l5/,1
+/es/guides/glisson-loop-cervical-traction-neck-relief-guide/,1
+/fr/conditions/herniated-disc-l4-l5/,1
+/fr/conditions/lower-back-pain/,1
+/fr/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,1
+/fr/guides/spinal-stenosis-and-l5-s1-morning-decompression-guide/,1
+/fr/order/?product=2-piece-folding-board&step=2,1
+/guides/best-home-spinal-decompression-devices-2026-guide/,1
+/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/,1
+/guides/glisson-loop-cervical-traction-neck-relief-guide/,1
+/guides/hsa-fsa-spinal-decompression-lmn-guide/,1
+/learning,1
+/llms.txt,1
+/partnership,1
+/products/2-piece-folding-board/,1
+/products/3-piece-travel-board/,1
+/ru/calculator/,1
+/ru/compare/evminov-vs-teeter/,1
+/ru/conditions/,1
+/uk/gallery,1
+/uk/guides/sciatic-nerve-flossing-and-sleeping-positions-guide/,1
+/uk/guides/the-lifters-guide-to-spinal-decompression/,1
+/uk/learning,1
+/uk/partnership,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Organic Google Search query,Organic Google Search clicks
+
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Session manual source,Sessions
+google,8
+evminovusa.com,6
+m.facebook.com,4
+accounts.google.com,2
+facebook.com,2
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day

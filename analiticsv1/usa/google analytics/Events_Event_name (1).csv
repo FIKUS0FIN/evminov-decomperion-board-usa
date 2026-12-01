@@ -1,0 +1,20 @@
+# ----------------------------------------
+# Events: Event name
+# Account: Apex Root LLC
+# Property: evminovusa.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261104
+# End date: 20261201
+Event name,Event count,Total users,Event count per active user,Total revenue
+page_view,419,159,2.6352201257861636,0
+session_start,197,159,1.2389937106918238,0
+first_visit,159,159,1,0
+user_engagement,130,42,3.0952380952380953,0
+scroll,65,27,2.4074074074074074,0
+click,13,4,3.25,0
+form_start,9,3,3,0
+form_submit,2,2,1,0
+generate_lead,1,1,1,0
+order_reservation_submit,1,1,1,0

@@ -1,0 +1,421 @@
+# ----------------------------------------
+# Generate leads overview
+# Account: Apex Root LLC
+# Property: evminovusa.com
+# ----------------------------------------
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day,New users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,15
+0024,13
+0025,86
+0026,25
+0027,20
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Returning users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,3
+0024,4
+0025,2
+0026,2
+0027,4
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Qualified leads
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,Converted leads
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Platform,Key events
+
+
+#  
+# Start date: 20261104
+# End date: 20261201
+First user primary channel group (Default Channel Group),New users
+Direct,118
+Organic Search,29
+Organic Social,7
+AI Assistant,5
+
+# How well do you retain your users?
+# Start date: 20261018
+# End date: 20261128
+Date,Week 0,Week 1,Week 2,Week 3,Week 4,Week 5
+Oct 18 - Oct 24,0,0,0,0,0,0
+Oct 25 - Oct 31,0,0,0,0,0,-1
+Nov 1 - Nov 7,0,0,0,0,-1,-1
+Nov 8 - Nov 14,0,0,0,-1,-1,-1
+Nov 15 - Nov 21,0,0,-1,-1,-1,-1
+Nov 22 - Nov 28,28,-1,-1,-1,-1,-1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Audience name,Active users
+All Users,160
+
+#  
+# Start date: 20261104
+# End date: 20261201
+City,Active users
+Council Bluffs,46
+Singapore,17
+Johor Bahru,5
+San Jose,4
+Springfield,4
+Boardman,3
+North Charleston,3
+Santa Clara,3
+Bangkok,2
+Frankfurt am Main,2
+Glenview,2
+Mississauga,2
+Orem,2
+Seattle,2
+Abuja,1
+Anderson,1
+Ashburn,1
+Atlanta,1
+Belgrade,1
+Bologna,1
+Bratislava,1
+Campo Grande,1
+Chicago,1
+Columbus,1
+Dallas,1
+Denpasar,1
+Dublin,1
+Duisburg,1
+Falkenstein,1
+Fort Worth,1
+Guangzhou,1
+Hamburg,1
+Hong Kong,1
+Istanbul,1
+Kladno,1
+Ko Pha-ngan,1
+Koblenz,1
+Lagos,1
+Las Vegas,1
+Leesburg,1
+Lisbon,1
+Lulea,1
+Lustenau,1
+Moncks Corner,1
+Montreal,1
+Nassau,1
+New York,1
+Newark,1
+Newman,1
+Novi Sad,1
+Orlando,1
+Pegnitz,1
+Petropolis,1
+Prineville,1
+Ratsada,1
+Rio Claro,1
+Saint-Etienne,1
+Sao Paulo,1
+Sao Roque,1
+Shinjuku City,1
+Stuttgart,1
+Tacoma,1
+Tualatin,1
+Wells,1
+Wenatchee,1
+Wiesloch,1
+Zdar nad Sazavou,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Landing page + query string,Organic Google Search impressions
+/,56
+/ru/,49
+/partnership,12
+/guides/the-lifters-guide-to-spinal-decompression/,9
+/tproduct/972834509252-evminovs-board-wide-three-section-design,8
+/ru/products/,7
+/gallery,6
+/tproduct/574294549412-evminovs-board-basic-three-section-desig,6
+/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,5
+/uk/,5
+/es/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,4
+/learning,4
+/order/,4
+/ru/compare/evminov-vs-inversion-table/,4
+/centers/,3
+/de/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,3
+/es/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/,3
+/es/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,3
+/fr/guides/the-lifters-guide-to-spinal-decompression/,3
+/guides/inversion-table-alternative-high-blood-pressure-seniors/,3
+/uk/guides/sciatica-relief-exercises-home-equipment/,3
+/conditions/herniated-disc-l4-l5/,2
+/de/,2
+/de/conditions/cervical-neck-traction/,2
+/de/guides/inversion-table-dangers-and-safe-alternatives/,2
+/es/centers/,2
+/fr/calculator/,2
+/fr/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,2
+/fr/guides/l4-l5-vs-l5-s1-herniated-disc-symptoms-and-decompression-guide/,2
+/fr/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/,2
+/guides/buy-evminov-board-usa-canada-shipping-guide/,2
+/guides/glisson-loop-cervical-traction-neck-relief-guide/,2
+/guides/sciatic-nerve-flossing-and-sleeping-positions-guide/,2
+/guides/sciatica-relief-exercises-home-equipment/,2
+/pl/,2
+/products/,2
+/products/standard-pine-board/,2
+/ru/compare/evminov-vs-back-stretcher/,2
+/ru/conditions/cervical-neck-traction/,2
+/ru/guides/sciatic-nerve-flossing-and-sleeping-positions-guide/,2
+/ru/guides/the-lifters-guide-to-spinal-decompression/,2
+/ru/terms/,2
+/shipping/wyoming/,2
+/terms/,2
+/tproduct/509235077482-evminovs-board-model-backbrush-two-secti,2
+/uk/conditions/degenerative-disc-disease/,2
+/calculator/,1
+/clinics/,1
+/compare/,1
+/compare/evminov-vs-back-stretcher/,1
+/compare/evminov-vs-decompression-clinic/,1
+/compare/evminov-vs-inversion-table/,1
+/conditions/,1
+/conditions/athlete-spine-recovery/,1
+/conditions/cervical-neck-traction/,1
+/conditions/degenerative-disc-disease/,1
+/conditions/desk-worker-posture/,1
+/conditions/scoliosis-posture/,1
+/de/conditions/athlete-spine-recovery/,1
+/de/guides/glisson-loop-cervical-traction-neck-relief-guide/,1
+/de/guides/neck-hump-dowagers-hump-and-forward-head-posture-guide/,1
+/de/guides/sciatica-relief-exercises-home-equipment/,1
+/de/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,1
+/de/guides/the-lifters-guide-to-spinal-decompression/,1
+/de/products/2-piece-folding-board/,1
+/es/,1
+/es/compare/evminov-vs-decompression-clinic/,1
+/es/compare/evminov-vs-inversion-table/,1
+/es/compare/evminov-vs-over-the-door-neck-traction-and-inflatable-collars/,1
+/es/conditions/,1
+/es/conditions/cervical-neck-traction/,1
+/es/conditions/sciatica-relief/,1
+/es/guides/remote-worker-spine-hygiene-posture-reset/,1
+/es/guides/sciatica-relief-exercises-home-equipment/,1
+/es/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/,1
+/es/guides/the-lifters-guide-to-spinal-decompression/,1
+/es/order/?product=standard-pine-board&angle=15&goal=hernia&step=2,1
+/es/privacy/,1
+/es/products/free-standing-stand/,1
+/es/terms/,1
+/fr/,1
+/fr/compare/evminov-vs-inversion-table/,1
+/fr/compare/evminov-vs-teeter/,1
+/fr/conditions/athlete-spine-recovery/,1
+/fr/guides/,1
+/fr/guides/inversion-table-dangers-and-safe-alternatives/,1
+/fr/guides/sciatica-relief-exercises-home-equipment/,1
+/fr/guides/spine-decompression-at-home-complete-clinical-guide/,1
+/fr/order/,1
+/fr/portal/,1
+/fr/privacy/,1
+/fr/products/,1
+/guides/,1
+/guides/best-home-spinal-decompression-devices-2026-guide/,1
+/guides/toothbrush-for-the-spine-daily-disc-hygiene/,1
+/order/?product={product_slug}&shipping={shipping_mode}&step=2,1
+/portal/,1
+/products/2-piece-folding-board/,1
+/products/3-piece-travel-board/,1
+/products/free-standing-stand/,1
+/products/wide-heavy-duty-board/,1
+/ru/compare/evminov-vs-teeter/,1
+/ru/conditions/athlete-spine-recovery/,1
+/ru/conditions/degenerative-disc-disease/,1
+/ru/conditions/herniated-disc-l4-l5/,1
+/ru/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,1
+/ru/guides/remote-worker-spine-hygiene-posture-reset/,1
+/ru/guides/sciatica-relief-exercises-home-equipment/,1
+/ru/order/?product=2-piece-folding-board&finish=Light+Natural+Pine&shipping=express&stand=1&step=2,1
+/ru/products/2-piece-folding-board/,1
+/ru/products/3-piece-travel-board/,1
+/ru/products/standard-pine-board/,1
+/ru/shipping/,1
+/ru/wellness-disclaimer/,1
+/shipping-returns/,1
+/shipping/,1
+/shipping/alabama/,1
+/shipping/alaska/,1
+/shipping/arkansas/,1
+/shipping/california/,1
+/shipping/connecticut/,1
+/shipping/florida/,1
+/shipping/georgia/,1
+/shipping/hawaii/,1
+/shipping/idaho/,1
+/shipping/indiana/,1
+/shipping/iowa/,1
+/shipping/maryland/,1
+/shipping/massachusetts/,1
+/shipping/minnesota/,1
+/shipping/missouri/,1
+/shipping/montana/,1
+/shipping/nebraska/,1
+/shipping/new-hampshire/,1
+/shipping/new-jersey/,1
+/shipping/new-york/,1
+/shipping/north-carolina/,1
+/shipping/oklahoma/,1
+/shipping/pennsylvania/,1
+/shipping/utah/,1
+/shipping/vermont/,1
+/shipping/virginia/,1
+/shipping/washington/,1
+/tproduct/218148152782-hacks-for-wall-bars-or-racks-35usd,1
+/tproduct/456103093402-carrying-case-for-the-foldable-evminovs,1
+/tproduct/989009599022-demountable-ladder-style-stand-275usd,1
+/uk/compare/evminov-vs-back-stretcher/,1
+/uk/conditions/,1
+/uk/conditions/herniated-disc-l4-l5/,1
+/uk/gallery,1
+/uk/guides/how-to-decompress-herniated-disc-l4-l5-at-home/,1
+/uk/guides/remote-worker-spine-hygiene-posture-reset/,1
+/uk/guides/the-lifters-guide-to-spinal-decompression/,1
+/uk/learning,1
+/uk/order/?product=wide-heavy-duty-board&goal=athlete&step=2,1
+/uk/wellness-disclaimer/,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Organic Google Search query,Organic Google Search clicks
+доска евминова купить в сша,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Session manual source,Sessions
+google,45
+accounts.google.com,11
+m.facebook.com,7
+chatgpt.com,5
+evminovcanada.com,3
+search.google.com,3
+tagassistant.google.com,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day

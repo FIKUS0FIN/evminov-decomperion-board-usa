@@ -1,0 +1,6 @@
+Reason,Source,Validation,Pages
+Alternate page with proper canonical tag,Website,Started,20
+Page with redirect,Website,Started,12
+Not found (404),Website,Started,9
+Crawled - currently not indexed,Google systems,Started,115
+"Duplicate, Google chose different canonical than user",Google systems,Started,2

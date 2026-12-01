@@ -2,7 +2,11 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   canonicalizePathname,
   convertHtmlToMarkdown,
+  getHtmlCacheControl,
+  isNextRscPayloadPath,
   isPreviewHost,
+  isRetiredBlurPlaceholderPath,
+  isStaticMediaPath,
   localizeDiscoveryText,
   prefersMarkdown,
   renderAgentSearchMarkdown,
@@ -954,5 +958,38 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       deletedIds: ["ord-1", "ord-2"],
     });
     expect(bulkSql.some((s) => s.includes("DELETE FROM orders WHERE id IN"))).toBe(true);
+  });
+
+  it("identifies retired -opt-10.WEBP blur placeholders, static media paths, RSC payloads, and HTML cache policies", () => {
+    expect(
+      isRetiredBlurPlaceholderPath("/images/authentic/nextImageExportOptimizer/hero-full-device-traction-opt-10.WEBP")
+    ).toBe(true);
+    expect(
+      isRetiredBlurPlaceholderPath("/nextImageExportOptimizer/board-opt-10.webp")
+    ).toBe(true);
+    expect(
+      isRetiredBlurPlaceholderPath("/images/authentic/nextImageExportOptimizer/hero-full-device-traction-opt-1080.WEBP")
+    ).toBe(false);
+
+    expect(isStaticMediaPath("/images/authentic/foo.jpg")).toBe(true);
+    expect(isStaticMediaPath("/nextImageExportOptimizer/foo.WEBP")).toBe(true);
+    expect(isStaticMediaPath("/fonts/inter.woff2")).toBe(true);
+    expect(isStaticMediaPath("/videos/demo.mp4")).toBe(true);
+    expect(isStaticMediaPath("/products/")).toBe(false);
+
+    expect(isNextRscPayloadPath("/order/__next._tree.txt")).toBe(true);
+    expect(isNextRscPayloadPath("/__next.!KGRlZmF1bHQp.__PAGE__.txt")).toBe(true);
+    expect(isNextRscPayloadPath("/robots.txt")).toBe(false);
+
+    expect(getHtmlCacheControl("/", 200)).toBe(
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate"
+    );
+    expect(getHtmlCacheControl("/uk/products/", 200)).toBe(
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate"
+    );
+    expect(getHtmlCacheControl("/order/", 200)).toBe("public, max-age=0, must-revalidate");
+    expect(getHtmlCacheControl("/uk/portal/", 200)).toBe("public, max-age=0, must-revalidate");
+    expect(getHtmlCacheControl("/admin/", 200)).toBe("public, max-age=0, must-revalidate");
+    expect(getHtmlCacheControl("/missing/", 404)).toBe("public, max-age=0, must-revalidate");
   });
 });

@@ -1,0 +1,3 @@
+Issue,Validation,Items
+"Missing field ""returnShippingFeesAmount"" (in ""offers.hasMerchantReturnPolicy"")",Passed,0
+"Missing field ""validFrom"" (in ""offers"")",Passed,0

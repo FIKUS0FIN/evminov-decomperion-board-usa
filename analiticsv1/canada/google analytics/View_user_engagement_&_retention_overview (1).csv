@@ -1,0 +1,255 @@
+# ----------------------------------------
+# View user engagement & retention overview
+# Account: Apex Root LLC
+# Property: evminovcanada.com
+# ----------------------------------------
+#  
+# Start date: 20261104
+# End date: 20261201
+Nth day,Active users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,17
+0025,17
+0026,17
+0027,1
+
+# Start date: 20261104
+# End date: 20261201
+Nth day,New users
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,17
+0025,15
+0026,16
+0027,1
+
+# Where do your new users come from?
+# Start date: 20261104
+# End date: 20261201
+First user primary channel group (Default Channel Group),New users
+Direct,34
+Organic Search,8
+Organic Social,6
+Referral,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Page title and screen class,Views
+Evminov Spine Systems Canada | Inclined Spine Decompression Board (CAD),40
+Evminov Spine Systems USA | Inclined Spine Decompression Board,18
+Evminov Spine Systems Канада | Оригінальний Профілактор Євмінова (CAD),4
+US 50-State & Global Shipping Directory | Evminov Canada,4
+Купить Доску (Профилактор) Евминова в Канаде — Модели и Цены (CAD) | Evminov Canada,4
+"Customer & Patient Portal — Orders, Timer, CRA/Extended Health & Warranty | Evminov Canada",3
+Evminov Folding Spine Boards & Accessories — Canada (CAD) | Evminov Canada,3
+"Evminov Spine Systems | Оригінальний Профілактор Євмінова у США, Канаді та ЄС",3
+Evminov Spine Systems Канада | Оригинальная Доска Евминова (CAD),3
+"For Clinics, PT & Pilates Studios — B2B Spine Decompression | Evminov Canada",3
+Inversion Table Alternative: Evminov Board vs. Hanging | Evminov Canada,3
+Spine Decompression & Biomechanics Guides | Evminov Canada,3
+Targeted Spine Wellness Programs by Goal | Evminov Canada,3
+"Кабінет Клієнта і Пацієнта Канада — Замовлення, Таймер і CRA | Evminov Canada",3
+Купити Профілактор Євмінова в Канаді — Оригінальні Складні Моделі (CAD) | Evminov Canada,3
+Best Home Spinal Decompression Devices (2026 Guide) | Evminov Canada,2
+Configure & Reserve Your Evminov Spine Board | Evminov Canada,2
+"Evminov Heritage Since 1996, Patents & Global Centers | Evminov Canada",2
+Evminov Spine Systems Canada | Hellingboard voor Wervelkolomdecompressie (CAD),2
+Livraison Express et Directe dans les 13 Provinces du Canada | Evminov Canada,2
+US 50-State & Global Shipping Directory | Evminov,2
+Доставка и Возврат (60 Дней) | Evminov Canada,2
+Оздоровительные программы под ваши задачи | Evminov Canada,2
+Admin Operations | Evminov Spine Systems USA,1
+"Alternative à l'Inversion : Hypertension, Glaucome & Seniors 55+ | Evminov Canada",1
+Biomechanical Spine Angle & Board Sizing Calculator | Evminov Canada,1
+Complete Guide to Safe At-Home Spine Decompression | Evminov Canada,1
+Comprar Tabla de Descompresión Espinal Evminov en Canadá (CAD) | Evminov Canada,1
+Evminov Board vs. Reverse Hyperextension Machine (2026) | Evminov Canada,1
+"Evminov Spine Board Delivery in Newfoundland and Labrador, Canada (CAD) | Evminov Canada",1
+Evminov Spine Decompression Boards & Accessories | Evminov Canada,1
+Evminov Spine Systems Canada | Planche de Décompression Neurovertébrale (CAD),1
+Gamme Officielle des Planches Evminov | Evminov Canada,1
+Inversion Table Risks & Safer Low-Angle Alternatives | Evminov Canada,1
+L4–L5 vs. L5–S1 Disc Symptoms & Safe Home Relief | Evminov,1
+L4–L5 vs. L5–S1 Disc Symptoms & Safe Home Relief | Evminov Canada,1
+Offizielle Evminov Wirbelsäulen-Dekompressionsboards | Evminov Canada,1
+"Patient & Owner Portal — 30-Day Routine, Timer & HSA/FSA Kit | Evminov",1
+Shipping Policy & 60-Day Risk-Free Home Trial | Evminov Canada,1
+Spinal Decompression Cost (DRX9000 vs. Home Evminov Board) 2026 | Evminov Canada,1
+"Spinalkanalstenose & L5–S1: Schlaf, Morgenregel & Entlastung | Evminov Canada",1
+Spine Decompression & Biomechanics Guides | Evminov,1
+Wellness- & Veiligheidsverklaring | Evminov Canada,1
+Інтерактивний Біомеханічний Калькулятор Кута та Розміру | Evminov,1
+"Декомпресія Хребта при Гіпертонії, Глаукомі та 55+ Без Інверсії | Evminov Canada",1
+"Для Клиник, Реабилитологов и Студий — Оптовая Программа Евминова | Evminov Canada",1
+Доставка та Повернення (60 Днів) | Evminov Canada,1
+Експертні Статті та Гайди про Хребет | Evminov,1
+Консервативний Догляд за Спиною проти Операції на Хребті | Evminov,1
+Офіційна лінійка розбірних Профілакторів Євмінова | Evminov Canada,1
+Профілактор Євмінова чи Інверсійний Стіл: Порівняння | Evminov Canada,1
+Ризики Інверсійних Столів і Безпечна Альтернатива | Evminov,1
+Условия Использования | Evminov Canada,1
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Platform,Active users
+"[""Web""]",49
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Cohort,Day 1,Day 7
+0,0,0
+1,0,0
+2,0,0
+3,0,0
+4,0,0
+5,0,0
+6,0,0
+7,0,0
+8,0,0
+9,0,0
+10,0,0
+11,0,0
+12,0,0
+13,0,0
+14,0,0
+15,0,0
+16,0,0
+17,0,0
+18,0,0
+19,0,0
+20,0,0
+21,0,0
+22,0,0
+23,0,0
+24,0.11764705882352941,0
+25,0,0
+26,0,0
+27,0,0
+
+#  
+# Start date: 20261104
+# End date: 20261201
+Cohort,Day 1,Day 7
+0,0,0
+1,0,0
+2,0,0
+3,0,0
+4,0,0
+5,0,0
+6,0,0
+7,0,0
+8,0,0
+9,0,0
+10,0,0
+11,0,0
+12,0,0
+13,0,0
+14,0,0
+15,0,0
+16,0,0
+17,0,0
+18,0,0
+19,0,0
+20,0,0
+21,0,0
+22,0,0
+23,0,0
+24,194.5,0
+25,0,0
+26,0,0
+27,0,0
+
+#  
+# Start date: 20261021
+# End date: 20261201
+Cohort,Average engagement time per active user
+0000,2.606617647058824
+0001,4.630952380952381
+0002,2.268292682926829
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+0028,0
+0029,0
+0030,0
+0031,0
+0032,0
+0033,0
+0034,0
+0035,0
+0036,0
+0037,0
+0038,0
+0039,0
+0040,0
+0041,0

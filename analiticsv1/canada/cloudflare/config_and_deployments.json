@@ -1,0 +1,1050 @@
+{
+  "domain": "evminovcanada.com",
+  "zone_id": "81fc1164665a3caaaa2abd8f92ccd146",
+  "rum_sites": [
+    {
+      "id_please_delete": 0,
+      "site_tag": "dfc3980d0c2e4ec990e6d254cee60cff",
+      "site_token": "08cc945652bb4f528d1c24ccd16d9943",
+      "created": "2026-11-28T07:57:18.228564Z",
+      "snippet": "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"08cc945652bb4f528d1c24ccd16d9943\"}'></script><!-- End Cloudflare Web Analytics -->",
+      "auto_install": true,
+      "ruleset": {
+        "zone_tag": "81fc1164665a3caaaa2abd8f92ccd146",
+        "zone_name": "evminovcanada.com",
+        "enabled": true,
+        "id": "22bde165-8279-494f-b701-a2bd1b7e74bb",
+        "lite": false
+      }
+    },
+    {
+      "id_please_delete": 0,
+      "site_tag": "aa809b46d8a34bae979bda612e547299",
+      "site_token": "6159e1358fd9402e8d5bc996210b22e3",
+      "host": "(evminov-decompression-board-ca.pages.dev|evminovcanada.com|www.evminovcanada.com)$",
+      "created": "2026-11-28T14:28:27.137561Z",
+      "snippet": "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"6159e1358fd9402e8d5bc996210b22e3\"}'></script><!-- End Cloudflare Web Analytics -->",
+      "is_host_regex": true,
+      "auto_install": false
+    }
+  ],
+  "settings": [
+    {
+      "id": "0rtt",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "advanced_ddos",
+      "value": "on",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "always_online",
+      "value": "on",
+      "modified_on": "2026-11-28T07:57:09.474803Z",
+      "editable": true
+    },
+    {
+      "id": "always_use_https",
+      "value": "on",
+      "modified_on": "2026-11-28T07:57:09.064865Z",
+      "editable": true
+    },
+    {
+      "id": "automatic_https_rewrites",
+      "value": "on",
+      "modified_on": "2026-11-28T07:57:09.124617Z",
+      "editable": true
+    },
+    {
+      "id": "brotli",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "browser_cache_ttl",
+      "value": 0,
+      "modified_on": "2026-11-28T07:57:09.412886Z",
+      "editable": true
+    },
+    {
+      "id": "browser_check",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "cache_level",
+      "value": "aggressive",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "challenge_ttl",
+      "value": 1800,
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "ciphers",
+      "value": [],
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "cname_flattening",
+      "value": "flatten_at_root",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "development_mode",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "early_hints",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "ech",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "edge_cache_ttl",
+      "value": 7200,
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "email_obfuscation",
+      "value": "off",
+      "modified_on": "2026-11-28T07:57:09.534658Z",
+      "editable": true
+    },
+    {
+      "id": "filter_logs_to_cloudflare",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "hotlink_protection",
+      "modified_on": "2026-11-28T07:57:09.580048Z",
+      "value": "on",
+      "editable": true
+    },
+    {
+      "id": "http2",
+      "value": "on",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "http3",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "ip_geolocation",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "ipv6",
+      "value": "on",
+      "modified_on": "2026-11-28T07:40:29.240741Z",
+      "editable": true
+    },
+    {
+      "id": "log_to_cloudflare",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "long_lived_grpc",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "max_upload",
+      "value": 100,
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "min_tls_version",
+      "value": "1.0",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "minify",
+      "value": {
+        "css": "off",
+        "html": "off",
+        "js": "off"
+      },
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "mirage",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "mobile_redirect",
+      "value": {
+        "status": "off",
+        "mobile_subdomain": null,
+        "strip_uri": false
+      },
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "opportunistic_encryption",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "opportunistic_onion",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "orange_to_orange",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "origin_error_page_pass_thru",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "polish",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "pq_keyex",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "prefetch_preload",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "privacy_pass",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "proxy_read_timeout",
+      "value": "125",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "pseudo_ipv4",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "replace_insecure_js",
+      "value": "on",
+      "modified_on": "2026-11-28T07:40:35.577987Z",
+      "editable": true
+    },
+    {
+      "id": "response_buffering",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "rocket_loader",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "security_header",
+      "modified_on": "2026-11-28T07:57:09.594569Z",
+      "value": {
+        "strict_transport_security": {
+          "enabled": true,
+          "max_age": 31536000,
+          "include_subdomains": true,
+          "preload": true,
+          "nosniff": true
+        }
+      },
+      "editable": true
+    },
+    {
+      "id": "security_level",
+      "value": "medium",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "server_side_exclude",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "sort_query_string_for_cache",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "ssl",
+      "value": "strict",
+      "modified_on": "2026-11-28T07:57:09.000516Z",
+      "certificate_status": "active",
+      "validation_errors": [],
+      "editable": true
+    },
+    {
+      "id": "tls_1_2_only",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "tls_1_3",
+      "value": "zrt",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "tls_client_auth",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "true_client_ip_header",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "visitor_ip",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "waf",
+      "value": "off",
+      "modified_on": null,
+      "editable": true
+    },
+    {
+      "id": "webp",
+      "value": "off",
+      "modified_on": null,
+      "editable": false
+    },
+    {
+      "id": "websockets",
+      "value": "on",
+      "modified_on": null,
+      "editable": true
+    }
+  ],
+  "dns_records": [
+    {
+      "id": "3da16e608f77a8a5e92c9390810eaac8",
+      "name": "evminovcanada.com",
+      "type": "CNAME",
+      "content": "evminov-decompression-board-ca.pages.dev",
+      "proxiable": true,
+      "proxied": true,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:37:33.495647Z",
+      "modified_on": "2026-11-28T08:39:50.59855Z"
+    },
+    {
+      "id": "b45ee415812adb3062eb51c961e42845",
+      "name": "rsend.evminovcanada.com",
+      "type": "CNAME",
+      "content": "rsend.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:33:17.558675Z",
+      "modified_on": "2026-11-28T08:33:17.558675Z"
+    },
+    {
+      "id": "13be866f4c68ad2edd8aa70dfdea756c",
+      "name": "send.evminovcanada.com",
+      "type": "CNAME",
+      "content": "send.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:33:17.617612Z",
+      "modified_on": "2026-11-28T08:33:17.617612Z"
+    },
+    {
+      "id": "da72590650b3c7ba379ddd05b8a6c97b",
+      "name": "www.evminovcanada.com",
+      "type": "CNAME",
+      "content": "evminov-decompression-board-ca.pages.dev",
+      "proxiable": true,
+      "proxied": true,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:37:45.665662Z",
+      "modified_on": "2026-11-28T08:39:51.253948Z"
+    },
+    {
+      "id": "02e36b80396efb4eb1623db607caf36a",
+      "name": "_a2a._agents.evminovcanada.com",
+      "type": "HTTPS",
+      "content": "1 evminovcanada.com. alpn=\"a2a\" port=\"443\" mandatory=\"alpn,port\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "data": {
+        "priority": 1,
+        "target": "evminovcanada.com.",
+        "value": "alpn=\"a2a\" port=\"443\" mandatory=\"alpn,port\""
+      },
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:58:05.778567Z",
+      "modified_on": "2026-11-28T07:58:05.778567Z"
+    },
+    {
+      "id": "5834afef39a739250496e7fc986a00f8",
+      "name": "_api._agents.evminovcanada.com",
+      "type": "HTTPS",
+      "content": "1 evminovcanada.com. alpn=\"api\" port=\"443\" mandatory=\"alpn,port\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "data": {
+        "priority": 1,
+        "target": "evminovcanada.com.",
+        "value": "alpn=\"api\" port=\"443\" mandatory=\"alpn,port\""
+      },
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:58:06.45477Z",
+      "modified_on": "2026-11-28T07:58:06.45477Z"
+    },
+    {
+      "id": "68aec1dddbfda7f85bef85c2f3d99cf7",
+      "name": "_index._agents.evminovcanada.com",
+      "type": "HTTPS",
+      "content": "1 evminovcanada.com. alpn=\"a2a\" port=\"443\" mandatory=\"alpn,port\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "data": {
+        "priority": 1,
+        "target": "evminovcanada.com.",
+        "value": "alpn=\"a2a\" port=\"443\" mandatory=\"alpn,port\""
+      },
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:58:07.108184Z",
+      "modified_on": "2026-11-28T07:58:07.108184Z"
+    },
+    {
+      "id": "da33d73026bade558c60d15303c1a73f",
+      "name": "_mcp._agents.evminovcanada.com",
+      "type": "HTTPS",
+      "content": "1 evminovcanada.com. alpn=\"mcp\" port=\"443\" mandatory=\"alpn,port\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "data": {
+        "priority": 1,
+        "target": "evminovcanada.com.",
+        "value": "alpn=\"mcp\" port=\"443\" mandatory=\"alpn,port\""
+      },
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:58:07.809723Z",
+      "modified_on": "2026-11-28T07:58:07.809723Z"
+    },
+    {
+      "id": "937673d0806a83309589d074a8b85650",
+      "name": "evminovcanada.com",
+      "type": "MX",
+      "content": "smtp.google.com",
+      "priority": 1,
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:57:20.39187Z",
+      "modified_on": "2026-11-28T07:57:20.39187Z"
+    },
+    {
+      "id": "7e27b5c7abae8c21d78cf7d4be5a2491",
+      "name": "_catalog._agents.evminovcanada.com",
+      "type": "TXT",
+      "content": "\"url=https://evminovcanada.com/.well-known/ai-catalog.json\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": "ARD ai-catalog DNS discovery record",
+      "tags": [],
+      "created_on": "2026-11-29T09:04:32.863274Z",
+      "modified_on": "2026-11-29T09:04:32.863274Z",
+      "comment_modified_on": "2026-11-29T09:04:32.863274Z"
+    },
+    {
+      "id": "acf77fceca0af916aa918429ed635ecb",
+      "name": "_dmarc.evminovcanada.com",
+      "type": "TXT",
+      "content": "v=DMARC1; p=none; rua=mailto:support@evminovusa.com",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:57:21.675073Z",
+      "modified_on": "2026-11-28T07:57:21.675073Z"
+    },
+    {
+      "id": "a8d404f9af4938cb6b8b11ac4697359d",
+      "name": "evminovcanada.com",
+      "type": "TXT",
+      "content": "\"google-site-verification=tWCxoWmlmdE1OvqYINv4OAAD-0VF8DvicdYdMFSFZ34\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:08:24.333139Z",
+      "modified_on": "2026-11-28T08:08:24.333139Z"
+    },
+    {
+      "id": "5595502b2807890fafa848169d09effe",
+      "name": "evminovcanada.com",
+      "type": "TXT",
+      "content": "v=spf1 include:_spf.google.com ~all",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T07:57:21.041889Z",
+      "modified_on": "2026-11-28T07:57:21.041889Z"
+    },
+    {
+      "id": "98893d99aa8961fd7f6b526e1057dbe0",
+      "name": "google._domainkey.evminovcanada.com",
+      "type": "TXT",
+      "content": "\"v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlFaVT6Qr3tSXOjUFriOMMlIYnCWcfugUEYQ0oYY6A6x9VaajTQ7lwhb+83Tw7Kh+9JhqsnB3Wh4wHngY5+PcWK5rbQVNyb17R/NyOKUe8ZVT7wUwle298vLuku4R5/Kog/JzjfkErbSgAfSxxG12rkqnTavZHttiRYsIBZsgAm8sS0Abvc4NnEOaBwFCEBqBUEW\" \"V1+eZdPg11jeOSkQuifvyG4fnBPl2NQ7F0n5US6NcsjBFC/MMuKxfKaYjlyNUY6tGGchhboDUS1pM9cuECnxSoWWZHnEsNbRZJSH3ns1qw4WhMfPTqUDQIZqdCn3JWlkRoRFf2yK66eUkPfQypQIDAQAB\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:08:24.31572Z",
+      "modified_on": "2026-11-28T08:08:24.31572Z"
+    },
+    {
+      "id": "9844217d96f347e949e6f6ba8b2a90f4",
+      "name": "resend._domainkey.evminovcanada.com",
+      "type": "TXT",
+      "content": "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDlvUC97QYmg0ghVBSmNX5IMMwko77BWkNvVCjhggLZK+tZ8Bj94hYpDEyD5U+4MFyqy+OGFJ4sndSBP4KCGFXqXypsyjWTwhgjbm1UwAw3owGz0NPSGzKAqE8wKViHPxUAS8U5loKplKopEQrrDe8fGky9fx+eeC7yWgxFPOx97QIDAQAB\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-11-28T08:33:17.583929Z",
+      "modified_on": "2026-11-28T08:33:17.583929Z"
+    }
+  ],
+  "rulesets": [
+    {
+      "description": "Created by the Cloudflare security team, this ruleset provides normalization on the URL path",
+      "id": "70339d97bdb34195bbf054b1ebe81f76",
+      "kind": "managed",
+      "last_updated": "2024-08-01T17:37:11.538019Z",
+      "name": "Cloudflare Normalization Ruleset",
+      "phase": "http_request_sanitize",
+      "version": "6"
+    },
+    {
+      "description": "Created by the Cloudflare security team, this ruleset applies default mitigations during HTTP response processing to protect your applications from security threats. It is regularly updated to address new threats and reduce false positives.",
+      "id": "b42644f558d04e41ba6afa4c79b51009",
+      "kind": "managed",
+      "last_updated": "2026-10-21T07:52:48.743926Z",
+      "name": "Cloudflare Managed Response Firewall Default",
+      "phase": "http_response_firewall_custom",
+      "version": "2"
+    },
+    {
+      "description": "Created by the Cloudflare security team, this ruleset is designed to provide protection for free zones",
+      "id": "77454fe2d30c4220b5701f6fdfb893ba",
+      "kind": "managed",
+      "last_updated": "2026-11-24T17:23:17.943172Z",
+      "name": "Cloudflare Managed Free Ruleset",
+      "phase": "http_request_firewall_managed",
+      "source": "firewall_managed",
+      "version": "89"
+    },
+    {
+      "description": "Automatic mitigation of HTTP-based DDoS attacks. Cloudflare routinely adds signatures to address new attack vectors. Additional configuration allows you to customize the sensitivity of each rule and the performed mitigation action.",
+      "id": "4d21379b4f9f4bb088e0729962c8b3cf",
+      "kind": "managed",
+      "last_updated": "2026-12-01T16:54:35.88689Z",
+      "name": "DDoS L7 ruleset",
+      "phase": "ddos_l7",
+      "version": "3550"
+    },
+    {
+      "description": "",
+      "id": "5126813d2d994b85afc8479f68c38c2d",
+      "kind": "zone",
+      "last_updated": "2026-12-01T07:57:04.020487Z",
+      "name": "default",
+      "phase": "http_request_dynamic_redirect",
+      "version": "2"
+    }
+  ],
+  "pagerules": [],
+  "ai_robots": {
+    "userAgents": {
+      "*": {
+        "allow": [
+          "/",
+          "/api/mcp",
+          "/api/ask",
+          "/api/chat",
+          "/api/health",
+          "/api/acp/checkout_sessions",
+          "/.well-known/",
+          "/llms.txt",
+          "/llms-full.txt",
+          "/openapi.json",
+          "/auth.md",
+          "/rss.xml",
+          "/merchant-feed.xml",
+          "/datasets/"
+        ],
+        "disallow": [
+          "/admin/",
+          "/api/auth/",
+          "/nextImageExportOptimizer/",
+          "/images/*/nextImageExportOptimizer/",
+          "/next-image-export-optimizer-hashes.json"
+        ],
+        "contentSignals": {
+          "ai-train": "yes",
+          "search": "yes",
+          "ai-input": "yes"
+        }
+      }
+    },
+    "sitemaps": [
+      "https://evminovcanada.com/sitemap.xml"
+    ]
+  },
+  "deployments": [
+    {
+      "id": "2cc26297-64e3-46db-8959-e41bccf788d3",
+      "short_id": "2cc26297",
+      "environment": "production",
+      "url": "https://2cc26297.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T22:13:25.59311Z",
+      "modified_on": "2026-12-01T22:13:28.485331Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T22:13:28.485331Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "38fc178a3bd7e55a1b9a9137d720a1bf69e49b71",
+        "commit_message": "feat: integrate cloudflare turnstile bot protection and add bulk order deletion in admin panel",
+        "commit_dirty": true
+      },
+      "aliases": [
+        "https://evminovcanada.com",
+        "https://www.evminovcanada.com"
+      ]
+    },
+    {
+      "id": "96d37d94-ab52-4a54-8933-1f8fc12521d7",
+      "short_id": "96d37d94",
+      "environment": "production",
+      "url": "https://96d37d94.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T16:36:01.177359Z",
+      "modified_on": "2026-12-01T16:36:04.17362Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T16:36:04.17362Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "90d2386f8aaa7a2abaf9fa80f29d9793c9336654",
+        "commit_message": "feat: enhance biomechanical calculator and chunk error recovery handling",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "83387251-d7ba-43cf-a874-c72e6dacb03f",
+      "short_id": "83387251",
+      "environment": "production",
+      "url": "https://83387251.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T15:51:17.291324Z",
+      "modified_on": "2026-12-01T15:51:20.053425Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T15:51:20.053425Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "924d4015fab051db7be2f5c0b1a75831564a6a94",
+        "commit_message": "refactor: improve consent banner UX and sanitize pathnames for region links",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "f52fa075-7ec0-4111-8827-d711e9f9c9cf",
+      "short_id": "f52fa075",
+      "environment": "production",
+      "url": "https://f52fa075.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T15:12:56.579607Z",
+      "modified_on": "2026-12-01T15:12:58.880794Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T15:12:58.880794Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "e6569ce92b9f070835712ff1d7862955dcea0f0d",
+        "commit_message": "feat: add automated redirect with bot detection to 404 error page",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "fa4d2d1e-1d17-45d0-97b2-82597403b5d7",
+      "short_id": "fa4d2d1e",
+      "environment": "production",
+      "url": "https://fa4d2d1e.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T14:53:41.799895Z",
+      "modified_on": "2026-12-01T14:53:44.11565Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T14:53:44.11565Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "3e48ed275b1464f236bb57a87601530eeae880c1",
+        "commit_message": "refactor: improve error handling and recovery mechanisms with localized fallbacks",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "7b655183-4154-4467-ae71-ed2366b401c4",
+      "short_id": "7b655183",
+      "environment": "production",
+      "url": "https://7b655183.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-12-01T08:26:40.488817Z",
+      "modified_on": "2026-12-01T08:26:43.147846Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-12-01T08:26:43.147846Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "1a54e12a353d1aa08e3d81971a46a88c446aa603",
+        "commit_message": "feat: add server-side analytics tracking and GTM integration for lead-gen",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "01156813-d68c-4fa8-a0d7-30f47847a650",
+      "short_id": "01156813",
+      "environment": "production",
+      "url": "https://01156813.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T06:07:58.349054Z",
+      "modified_on": "2026-11-30T06:08:01.027787Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T06:08:01.027787Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "ab3c2470d9cbc55729edccc366bcd16e6bb58911",
+        "commit_message": "feat(ai-concierge): multi-turn biomechanical RAG, interactive spec cards, voice input, and edge typecheck gate",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "bef5073d-19dc-4f1d-b3bb-2afbcde4c8e3",
+      "short_id": "bef5073d",
+      "environment": "production",
+      "url": "https://bef5073d.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T06:00:32.949218Z",
+      "modified_on": "2026-11-30T06:00:36.675469Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T06:00:36.675469Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "14907433012930bc4b21f3488eec39cdb4e51299",
+        "commit_message": "fix(ux): resolve React #418 hydration mismatches, order SSR bailout, 404 blur placeholders, modal z-index traps, and CSP",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "deb98c8f-9dd2-45c3-a159-329d15939d3b",
+      "short_id": "deb98c8f",
+      "environment": "production",
+      "url": "https://deb98c8f.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T05:46:51.737592Z",
+      "modified_on": "2026-11-30T05:46:54.075251Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T05:46:54.075251Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "14907433012930bc4b21f3488eec39cdb4e51299",
+        "commit_message": "fix(ux): resolve React #418 hydration mismatches, order SSR bailout, 404 blur placeholders, modal z-index traps, and CSP",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "92a5c3a9-12cb-45ba-823e-c57b6813ba0d",
+      "short_id": "92a5c3a9",
+      "environment": "production",
+      "url": "https://92a5c3a9.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T05:40:09.031233Z",
+      "modified_on": "2026-11-30T05:40:11.63726Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T05:40:11.63726Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "7db6977d84b223ae46dd0bd122ddd5f7c268afd1",
+        "commit_message": "feat(i18n): native localization polish, metric calculator, locale formatting, and leak fixes across 8 languages",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "50dd08cc-d731-4afe-aab5-5bb6048f763b",
+      "short_id": "50dd08cc",
+      "environment": "production",
+      "url": "https://50dd08cc.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T05:18:09.113272Z",
+      "modified_on": "2026-11-30T05:18:11.460831Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T05:18:11.460831Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "7db6977d84b223ae46dd0bd122ddd5f7c268afd1",
+        "commit_message": "feat(i18n): native localization polish, metric calculator, locale formatting, and leak fixes across 8 languages",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "b1813033-710e-47ea-bf6b-503cb1d2bc45",
+      "short_id": "b1813033",
+      "environment": "production",
+      "url": "https://b1813033.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-30T05:10:43.493126Z",
+      "modified_on": "2026-11-30T05:10:45.820205Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-30T05:10:45.820205Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "c297a35e94aacfb6f0f160798f62ae7dc307fa4e",
+        "commit_message": "feat(i18n,shipping): add Polish (pl) & Dutch (nl) localizations (8 languages total) and EU/Worldwide shipping",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "c9cc32e2-bb39-47bb-95ca-e6507269500d",
+      "short_id": "c9cc32e2",
+      "environment": "production",
+      "url": "https://c9cc32e2.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-29T16:54:39.870689Z",
+      "modified_on": "2026-11-29T16:54:42.11463Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-29T16:54:42.11463Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "c297a35e94aacfb6f0f160798f62ae7dc307fa4e",
+        "commit_message": "feat(i18n,shipping): add Polish (pl) & Dutch (nl) localizations (8 languages total) and EU/Worldwide shipping",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "97e6487b-948e-4b61-b327-c62f9890335e",
+      "short_id": "97e6487b",
+      "environment": "production",
+      "url": "https://97e6487b.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-29T16:52:53.392378Z",
+      "modified_on": "2026-11-29T16:52:55.401889Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-29T16:52:55.401889Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "c297a35e94aacfb6f0f160798f62ae7dc307fa4e",
+        "commit_message": "feat(i18n,shipping): add Polish (pl) & Dutch (nl) localizations (8 languages total) and EU/Worldwide shipping",
+        "commit_dirty": true
+      },
+      "aliases": null
+    },
+    {
+      "id": "9c32ef9e-8cd3-4965-b7df-de6026466578",
+      "short_id": "9c32ef9e",
+      "environment": "production",
+      "url": "https://9c32ef9e.evminov-decompression-board-ca.pages.dev",
+      "created_on": "2026-11-29T13:03:05.789567Z",
+      "modified_on": "2026-11-29T13:03:07.984695Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-11-29T13:03:07.984695Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "branch": "main",
+        "commit_hash": "aad14e6929005d6fdc57c0cd9091f06ee12927b0",
+        "commit_message": "fix(seo): standardize VideoObject embedUrl/uploadDate timezone, add Video Sitemap & LiteYouTube noscript fallback",
+        "commit_dirty": true
+      },
+      "aliases": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# ----------------------------------------
+# Traffic acquisition: Session primary channel group (Default Channel Group)
+# Account: Apex Root LLC
+# Property: evminovusa.com
+# ----------------------------------------
+# 
+# All Users
+# Start date: 20261104
+# End date: 20261201
+Session primary channel group (Default Channel Group),Sessions,Engaged sessions,Engagement rate,Average engagement time per session,Events per session,Event count,Key events,Session key event rate,Total revenue
+Direct,122,24,0.19672131147540983,11.926229508196721,3.4836065573770494,425,0,0,0
+Organic Search,48,25,0.5208333333333334,63.083333333333336,7.479166666666667,359,0,0,0
+Referral,15,11,0.7333333333333333,129.53333333333333,10.733333333333333,161,0,0,0
+Organic Social,7,0,0,0,3.142857142857143,22,0,0,0
+AI Assistant,5,3,0.6,68.2,5.2,26,0,0,0
+Unassigned,2,0,0,2.5,1.5,3,0,0,0

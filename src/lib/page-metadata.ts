@@ -8,7 +8,13 @@ function regionalizeMetaText(raw: string): string {
   if (!IS_CANADA) return raw;
   return raw
     .replace(/\b50 US states\b/gi, "13 Canadian provinces")
+    .replace(/Glendale CA express or direct delivery/gi, "Canadian express or direct delivery")
+    .replace(/\bGlendale CA\b/gi, "Canada-wide")
+    .replace(/\bDirect US delivery\b/gi, "Direct Canadian delivery")
+    .replace(/\bUS delivery\b/gi, "Canadian delivery")
+    .replace(/\bLetter of Medical Necessity\s*\(LMN\)/gi, "Extended Health Benefits / CRA receipt")
     .replace(/\bHSA\/FSA\b/g, "Extended Health / HSA")
+    .replace(/\bLMN\b/g, "Extended Health / CRA")
     .replace(/\bEvminov USA\b/gi, "Evminov Canada");
 }
 

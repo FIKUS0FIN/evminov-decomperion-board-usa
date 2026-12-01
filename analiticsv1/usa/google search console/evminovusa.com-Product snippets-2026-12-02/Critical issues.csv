@@ -1,0 +1,4 @@
+Issue,Validation,Items
+"Either ""offers"", ""review"", or ""aggregateRating"" should be specified",Looking good,336
+"Either ""price"" or ""priceSpecification.price"" should be specified (in ""offers"")",Started,5
+"Missing field ""lowPrice"" (in ""offers"")",Started,3

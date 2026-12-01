@@ -1,0 +1,5 @@
+Issue,Validation,Items
+"Missing field ""aggregateRating""",Looking good,18
+"Missing field ""review""",Looking good,18
+"Missing field ""offerCount"" (in ""offers"")",Started,3
+"Missing field ""highPrice"" (in ""offers"")",Started,3
