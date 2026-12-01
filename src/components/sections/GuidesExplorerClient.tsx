@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getLocalizedHref } from "@/lib/url";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { sendGTMEvent } from "@/lib/gtm";
 
 export interface GuideCardViewModel {
   slug: string;
@@ -151,6 +152,7 @@ export function GuidesExplorerClient({
   const ui = EXPLORER_UI[lang];
   const [bucket, setBucket] = useState<"all" | GuideCardViewModel["topicBucket"]>("all");
   const [query, setQuery] = useState("");
+  const lastSearchRef = useRef("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -164,6 +166,20 @@ export function GuidesExplorerClient({
       );
     });
   }, [items, bucket, query]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 3 || trimmed === lastSearchRef.current) return;
+    const timer = window.setTimeout(() => {
+      lastSearchRef.current = trimmed;
+      sendGTMEvent("site_search", {
+        search_term: trimmed.slice(0, 80),
+        results_count: filtered.length,
+        locale: lang,
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [query, filtered.length, lang]);
 
   const filterKeys: Array<"all" | GuideCardViewModel["topicBucket"]> = [
     "all",
@@ -186,7 +202,13 @@ export function GuidesExplorerClient({
                 key={key}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setBucket(key)}
+                onClick={() => {
+                  setBucket(key);
+                  sendGTMEvent("guide_filter_select", {
+                    topic: key,
+                    locale: lang,
+                  });
+                }}
                 className={`min-h-[40px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
                   active
                     ? "bg-[#0B1F3A] text-white shadow-xs"

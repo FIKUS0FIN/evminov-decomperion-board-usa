@@ -40,7 +40,14 @@ import {
   formatUSD,
 } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
+import {
+  Ga4Item,
+  getAttributionSummary,
+  sendEcommerceEvent,
+  sendGTMEvent,
+  setClarityTag,
+  trackLeadEvent,
+} from "@/lib/gtm";
 
 const CONTINUE_ORDER_CTA: Record<Locale, string> = {
   en: "Continue Making Order →",
@@ -326,6 +333,36 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [selectedAddons, setSelectedAddons] = useState<OfficialAccessoryId[]>([]);
   const includeStand = selectedAddons.includes("ladder-stand-4pc");
   const toggleAddon = (id: OfficialAccessoryId) => {
+    const isRemoving = selectedAddons.includes(id);
+    const accItem = OFFICIAL_ACCESSORIES.find((a) => a.id === id);
+    if (isRemoving) {
+      sendGTMEvent("order_option_select", {
+        option_type: "addon_removed",
+        addon_id: id,
+        product_slug: productSlug,
+        locale: lang,
+      });
+    } else if (accItem) {
+      sendEcommerceEvent("add_to_cart", {
+        value: accItem.priceUsd,
+        items: [
+          {
+            item_id: accItem.sku,
+            item_name: accItem.name.en,
+            item_brand: "Evminov",
+            item_category: "Accessory",
+            price: accItem.priceUsd,
+            quantity: 1,
+          },
+        ],
+        extraParams: {
+          location: "order_wizard_addon",
+          addon_id: id,
+          product_slug: productSlug,
+          locale: lang,
+        },
+      });
+    }
     setSelectedAddons((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
@@ -336,10 +373,21 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [stateOrCountry, setStateOrCountry] = useState(defaultDestination);
-  const handleDestinationChange = (nextDest: string) => {
+  const handleDestinationChange = (nextDest: string, track = false) => {
     setStateOrCountry(nextDest);
-    if (classifyDestinationZone(nextDest) !== "north_america") {
+    const nextZone = classifyDestinationZone(nextDest);
+    if (nextZone !== "north_america") {
       setShipping("direct");
+    }
+    if (track) {
+      const hasSurcharge = getLongHaulSurcharge(nextDest) > 0;
+      sendGTMEvent("order_option_select", {
+        option_type: "destination",
+        destination_zone: nextZone,
+        has_surcharge: hasSurcharge,
+        product_slug: productSlug,
+        locale: lang,
+      });
     }
   };
   const [address, setAddress] = useState("");
@@ -350,6 +398,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [orderRef, setOrderRef] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const beginCheckoutTrackedRef = useRef(false);
+  const lastTrackedStepRef = useRef<number | null>(null);
+  const maxStepReachedRef = useRef<number>(1);
+  const submittedOrderRef = useRef(false);
 
   // Hydrate deep-link query params (?product=...&step=...) + saved sessionStorage draft on client mount
   useEffect(() => {
@@ -472,6 +524,54 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     } catch {
       // ignore storage errors
     }
+
+    if (!beginCheckoutTrackedRef.current) {
+      beginCheckoutTrackedRef.current = true;
+      const initProd = matchedProduct || defaultProduct;
+      const initWidth: "standard" | "wide" =
+        qsWidth === "wide" || qsProduct === "wide-heavy-duty-board"
+          ? "wide"
+          : "standard";
+      const initDest = qsState || defaultDestination;
+      const initZone = classifyDestinationZone(initDest);
+      const initShipping: "express" | "direct" =
+        initZone !== "north_america"
+          ? "direct"
+          : qsShipping === "direct"
+          ? "direct"
+          : "express";
+      const initPrice = getProductPrice(initProd, initWidth, initShipping);
+      const initFinish =
+        qsFinish && initProd.finishes.includes(qsFinish)
+          ? qsFinish
+          : initProd.finishes[0];
+      const prefilledFromQuery = Boolean(
+        qsProduct || qsWidth || qsFinish || qsState || qsShipping || qsAddons.length > 0 || qsStep
+      );
+
+      sendEcommerceEvent("begin_checkout", {
+        value: initPrice,
+        items: [
+          {
+            item_id: initProd.sku,
+            item_name: initProd.name,
+            item_brand: "Evminov",
+            item_category: "Spine Decompression Board",
+            item_variant: `${initWidth}_${initShipping}`,
+            price: initPrice,
+            quantity: 1,
+          },
+        ],
+        extraParams: {
+          product_slug: initProd.slug,
+          board_width: initWidth,
+          finish: initFinish,
+          shipping_mode: initShipping,
+          prefilled_from_query: prefilledFromQuery,
+          locale: lang,
+        },
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -479,6 +579,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     setErrorMsg("");
     if (!name.trim() || !email.trim()) {
       setErrorMsg(ow.validationNameEmail);
+      sendGTMEvent("order_validation_error", {
+        step: 3,
+        missing_name: !name.trim(),
+        missing_email: !email.trim(),
+        locale: lang,
+      });
       return;
     }
     try {
@@ -499,6 +605,40 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     } catch {
       // ignore storage errors
     }
+    const summaryItems: Ga4Item[] = [
+      {
+        item_id: selectedProduct.sku,
+        item_name: selectedProduct.name,
+        item_brand: "Evminov",
+        item_category: "Spine Decompression Board",
+        item_variant: `${boardWidth}_${effectiveShipping}`,
+        price: boardPrice,
+        quantity: 1,
+      },
+      ...selectedAccessoryItems.map((accItem) => ({
+        item_id: accItem.sku,
+        item_name: accItem.name.en,
+        item_brand: "Evminov",
+        item_category: "Accessory",
+        price: accItem.priceUsd,
+        quantity: 1,
+      })),
+    ];
+    sendEcommerceEvent("add_shipping_info", {
+      value: totalUsd,
+      shipping_tier: effectiveShipping,
+      items: summaryItems,
+      extraParams: {
+        product_slug: selectedProduct.slug,
+        board_width: boardWidth,
+        shipping_mode: effectiveShipping,
+        destination_zone: destZone,
+        has_phone: Boolean(phone.trim()),
+        has_address: Boolean(address.trim()),
+        include_hsa: includeHsaDoc,
+        locale: lang,
+      },
+    });
     setStep(4);
   };
 
@@ -617,6 +757,32 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const totalUsd = boardPrice + accessoriesTotal + longHaulSurcharge;
   const estimatedHsaNet = calculateHsaPrice(totalUsd);
 
+  // Track 4-step order funnel view progression & auth state
+  useEffect(() => {
+    setClarityTag("auth_state", user ? "authenticated" : "guest");
+  }, [user]);
+
+  useEffect(() => {
+    if (lastTrackedStepRef.current === step) return;
+    lastTrackedStepRef.current = step;
+    if (step > maxStepReachedRef.current) {
+      maxStepReachedRef.current = step;
+    }
+    if (!submittedOrderRef.current) {
+      setClarityTag("order_step_max", `step_${maxStepReachedRef.current}`);
+    }
+    sendGTMEvent("order_step_view", {
+      step,
+      product_slug: selectedProduct.slug,
+      board_width: boardWidth,
+      shipping_mode: effectiveShipping,
+      value: totalUsd,
+      auth_state: user ? "authenticated" : "guest",
+      locale: lang,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+
   const renderDestinationSelector = (id: string, labelText: string) => (
     <div>
       <label htmlFor={id} className="block text-xs font-bold text-slate-700">
@@ -625,7 +791,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       <select
         id={id}
         value={stateOrCountry}
-        onChange={(e) => handleDestinationChange(e.target.value)}
+        onChange={(e) => handleDestinationChange(e.target.value, true)}
         className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
       >
         {IS_CANADA && (
@@ -738,9 +904,46 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     setErrorMsg("");
     if (!name.trim() || !email.trim()) {
       setErrorMsg(ow.validationNameEmail);
+      sendGTMEvent("order_validation_error", {
+        step: 4,
+        missing_name: !name.trim(),
+        missing_email: !email.trim(),
+        locale: lang,
+      });
       return;
     }
     setSubmitting(true);
+    const submitItems: Ga4Item[] = [
+      {
+        item_id: selectedProduct.sku,
+        item_name: selectedProduct.name,
+        item_brand: "Evminov",
+        item_category: "Spine Decompression Board",
+        item_variant: `${boardWidth}_${effectiveShipping}`,
+        price: boardPrice,
+        quantity: 1,
+      },
+      ...selectedAccessoryItems.map((accItem) => ({
+        item_id: accItem.sku,
+        item_name: accItem.name.en,
+        item_brand: "Evminov",
+        item_category: "Accessory",
+        price: accItem.priceUsd,
+        quantity: 1,
+      })),
+    ];
+    sendEcommerceEvent("add_payment_info", {
+      value: totalUsd,
+      shipping_tier: effectiveShipping,
+      items: submitItems,
+      extraParams: {
+        product_slug: selectedProduct.slug,
+        board_width: boardWidth,
+        shipping_mode: effectiveShipping,
+        destination_zone: destZone,
+        locale: lang,
+      },
+    });
     const attr = getAttributionSummary();
     const addonsSummary =
       selectedAccessoryItems.length > 0
@@ -795,14 +998,45 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       if (!res.ok || !data.ok) {
         throw new Error(data.error || ow.submitErrorFallback);
       }
-      sendGTMEvent("order_reservation_submit", {
-        product_slug: selectedProduct.slug,
+      submittedOrderRef.current = true;
+      setClarityTag("order_step_max", "submitted");
+      trackLeadEvent({
+        specificEvent: "order_reservation_submit",
+        leadChannel: "order_wizard",
+        leadTier: "high",
         value: totalUsd,
-        shipping_mode: effectiveShipping,
+        productSlug: selectedProduct.slug,
         locale: lang,
+        meta: {
+          shipping_mode: effectiveShipping,
+          board_width: boardWidth,
+          addons_count: selectedAccessoryItems.length,
+          include_hsa: includeHsaDoc,
+          destination_zone: destZone,
+          has_stripe_redirect: Boolean(data.checkoutUrl),
+          order_ref: data.orderRef,
+        },
       });
       if (data.checkoutUrl) {
+        sendGTMEvent("stripe_checkout_redirect", {
+          order_ref: data.orderRef,
+          value: totalUsd,
+          currency: REGION_CONFIG.currency,
+          product_slug: selectedProduct.slug,
+          locale: lang,
+        });
         try {
+          window.sessionStorage.setItem(
+            "evminov_pending_order_v1",
+            JSON.stringify({
+              orderRef: data.orderRef,
+              value: totalUsd,
+              productSlug: selectedProduct.slug,
+              productName: selectedProduct.name,
+              boardWidth,
+              shipping: effectiveShipping,
+            })
+          );
           window.sessionStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
         } catch {
           // ignore
@@ -820,7 +1054,11 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       const msg =
         err instanceof Error ? err.message : ow.submitErrorCatch;
       setErrorMsg(msg);
-      sendGTMEvent("order_reservation_error", { error_message: msg });
+      sendGTMEvent("order_reservation_error", {
+        error_message: msg,
+        step: 4,
+        locale: lang,
+      });
     } finally {
       setSubmitting(false);
     }
@@ -846,6 +1084,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             href={SITE_CONFIG.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-location="order_success"
             className="font-bold text-emerald-700 underline"
           >
             WhatsApp {SITE_CONFIG.phoneDisplay}
@@ -921,6 +1160,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                         onClick={() => {
                           setProductSlug(p.slug);
                           setFinish(p.finishes[0]);
+                          setClarityTag("product_slug", p.slug);
+                          sendGTMEvent("order_option_select", {
+                            option_type: "model",
+                            product_slug: p.slug,
+                            locale: lang,
+                          });
                         }}
                         className={`rounded-2xl border p-4 text-left transition ${
                           active
@@ -951,7 +1196,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
                   <button
                     type="button"
-                    onClick={() => setBoardWidth("standard")}
+                    onClick={() => {
+                      setBoardWidth("standard");
+                      setClarityTag("board_width", "standard");
+                      sendGTMEvent("order_option_select", {
+                        option_type: "width",
+                        board_width: "standard",
+                        product_slug: selectedProduct.slug,
+                        locale: lang,
+                      });
+                    }}
                     className={`rounded-2xl border p-3.5 text-left transition ${
                       boardWidth === "standard"
                         ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
@@ -967,7 +1221,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setBoardWidth("wide")}
+                    onClick={() => {
+                      setBoardWidth("wide");
+                      setClarityTag("board_width", "wide");
+                      sendGTMEvent("order_option_select", {
+                        option_type: "width",
+                        board_width: "wide",
+                        product_slug: selectedProduct.slug,
+                        locale: lang,
+                      });
+                    }}
                     className={`rounded-2xl border p-3.5 text-left transition ${
                       boardWidth === "wide"
                         ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
@@ -1036,7 +1299,15 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                     <button
                       key={f}
                       type="button"
-                      onClick={() => setFinish(f)}
+                      onClick={() => {
+                        setFinish(f);
+                        sendGTMEvent("order_option_select", {
+                          option_type: "finish",
+                          finish: f,
+                          product_slug: selectedProduct.slug,
+                          locale: lang,
+                        });
+                      }}
                       className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-bold transition ${
                         finish === f
                           ? "bg-slate-950 text-white"
@@ -1090,7 +1361,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                         name="shipping"
                         disabled={destZone !== "north_america"}
                         checked={effectiveShipping === "express"}
-                        onChange={() => setShipping("express")}
+                        onChange={() => {
+                          setShipping("express");
+                          setClarityTag("shipping_mode", "express");
+                          sendGTMEvent("order_option_select", {
+                            option_type: "shipping",
+                            shipping_mode: "express",
+                            product_slug: selectedProduct.slug,
+                            locale: lang,
+                          });
+                        }}
                         className="mt-1 accent-teal-700"
                       />
                       <div>
@@ -1119,7 +1399,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                         type="radio"
                         name="shipping"
                         checked={effectiveShipping === "direct"}
-                        onChange={() => setShipping("direct")}
+                        onChange={() => {
+                          setShipping("direct");
+                          setClarityTag("shipping_mode", "direct");
+                          sendGTMEvent("order_option_select", {
+                            option_type: "shipping",
+                            shipping_mode: "direct",
+                            product_slug: selectedProduct.slug,
+                            locale: lang,
+                          });
+                        }}
                         className="mt-1 accent-teal-700"
                       />
                       <div>
@@ -1142,7 +1431,17 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <input
                   type="checkbox"
                   checked={includeHsaDoc}
-                  onChange={(e) => setIncludeHsaDoc(e.target.checked)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setIncludeHsaDoc(checked);
+                    setClarityTag("has_hsa_interest", checked);
+                    sendGTMEvent("order_option_select", {
+                      option_type: "hsa_receipt",
+                      enabled: checked,
+                      product_slug: selectedProduct.slug,
+                      locale: lang,
+                    });
+                  }}
                   className="mt-1 h-4 w-4 accent-emerald-700"
                 />
                 <span className="text-xs font-semibold text-emerald-950">
@@ -1513,7 +1812,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             href={SITE_CONFIG.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => sendGTMEvent("click_whatsapp", { location: "order_summary" })}
+            data-track-location="order_summary"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />

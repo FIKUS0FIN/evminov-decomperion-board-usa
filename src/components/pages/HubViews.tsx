@@ -697,6 +697,7 @@ export function LegalPageView({
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-bold">
               <Link
                 href={getLocalizedHref("/clinics/", lang)}
+                data-track-location="hub_image_license_clinics"
                 className="inline-flex items-center gap-1.5 text-teal-800 hover:text-teal-950"
               >
                 {imgLicense.ctaLabel}

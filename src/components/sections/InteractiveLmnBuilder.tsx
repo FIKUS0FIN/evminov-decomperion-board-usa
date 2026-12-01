@@ -8,7 +8,7 @@ import { getProductPrice, PRODUCTS, STAND_PRICE } from "@/data/products";
 import { IS_CANADA } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { buildPrefilledOrderUrl } from "@/lib/url";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
 
 type LmnGoalId = "lumbar" | "sciatica" | "cervical" | "scoliosis" | "athletic";
 
@@ -756,10 +756,18 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
   );
 
   const handlePrint = () => {
-    sendGTMEvent("generate_lead", {
-      lead_type: "lmn_template_print",
-      region: IS_CANADA ? "CA" : "US",
-      goal: goalId,
+    trackLeadEvent({
+      specificEvent: "lmn_template_print",
+      leadChannel: "lmn_builder",
+      leadTier: "high",
+      value: totalQuote,
+      productSlug: selectedProduct.slug,
+      locale: lang,
+      meta: {
+        goal: goalId,
+        board_width: width,
+        include_stand: includeStand,
+      },
     });
     const printWin = window.open("", "_blank", "width=820,height=920");
     if (!printWin) {
@@ -807,7 +815,18 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
     try {
       await navigator.clipboard.writeText(plainLetterText);
       setCopied(true);
-      sendGTMEvent("calculator_complete", { tool: "lmn_copy", goal: goalId });
+      trackLeadEvent({
+        specificEvent: "lmn_template_copy",
+        leadChannel: "lmn_builder",
+        leadTier: "medium",
+        value: totalQuote,
+        productSlug: selectedProduct.slug,
+        locale: lang,
+        meta: {
+          goal: goalId,
+          board_width: width,
+        },
+      });
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       // Fallback ignored on restricted origins
@@ -848,7 +867,13 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
                 <button
                   key={gid}
                   type="button"
-                  onClick={() => setGoalId(gid)}
+                  onClick={() => {
+                    setGoalId(gid);
+                    sendGTMEvent("lmn_goal_select", {
+                      goal: gid,
+                      locale: lang,
+                    });
+                  }}
                   className={`min-h-[44px] rounded-xl border px-3.5 py-2 text-left text-xs font-bold transition ${
                     goalId === gid
                       ? "border-teal-700 bg-teal-700 text-white shadow-xs"
@@ -1027,6 +1052,7 @@ export function InteractiveLmnBuilder({ lang }: { lang: Locale }) {
 
           <Link
             href={orderHref}
+            data-track-location="lmn_builder"
             className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-center text-xs font-black text-slate-950 transition hover:bg-emerald-400"
           >
             {c.orderBtn}

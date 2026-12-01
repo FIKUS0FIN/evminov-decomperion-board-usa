@@ -23,7 +23,7 @@ import {
 import { buildPrefilledOrderUrl, getLocalizedHref } from "@/lib/url";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendEcommerceEvent } from "@/lib/gtm";
 import {
   ACCESSORIES_SECTION_COPY,
   CATALOG_SECTION_COPY,
@@ -335,7 +335,26 @@ export function ProductCard({
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link
               href={getLocalizedHref(`/products/${product.slug}/`, lang)}
-              onClick={() => sendGTMEvent("view_item", { product_slug: product.slug })}
+              onClick={() =>
+                sendEcommerceEvent("view_item", {
+                  value: product.directPriceUsd,
+                  items: [
+                    {
+                      item_id: product.sku,
+                      item_name: product.name,
+                      item_brand: "Evminov",
+                      item_category: "Spine Decompression Board",
+                      price: product.directPriceUsd,
+                      quantity: 1,
+                    },
+                  ],
+                  extraParams: {
+                    location: "catalog_card",
+                    product_slug: product.slug,
+                    locale: lang,
+                  },
+                })
+              }
               className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-3 py-2.5 text-center text-xs font-bold text-slate-800 transition hover:bg-slate-50"
             >
               {ui.viewDetails}
@@ -346,8 +365,26 @@ export function ProductCard({
                 product: product.slug,
                 step: 2,
               })}
+              data-track-handled="true"
               onClick={() =>
-                sendGTMEvent("begin_checkout", { product_slug: product.slug })
+                sendEcommerceEvent("begin_checkout", {
+                  value: product.directPriceUsd,
+                  items: [
+                    {
+                      item_id: product.sku,
+                      item_name: product.name,
+                      item_brand: "Evminov",
+                      item_category: "Spine Decompression Board",
+                      price: product.directPriceUsd,
+                      quantity: 1,
+                    },
+                  ],
+                  extraParams: {
+                    location: "catalog_card",
+                    product_slug: product.slug,
+                    locale: lang,
+                  },
+                })
               }
               className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl bg-teal-700 px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-teal-800"
             >
@@ -503,6 +540,28 @@ export function ProductCatalogSection({
                     </span>
                     <Link
                       href={orderHref}
+                      data-track-handled="true"
+                      onClick={() =>
+                        sendEcommerceEvent("add_to_cart", {
+                          value: item.priceUsd,
+                          items: [
+                            {
+                              item_id: item.sku,
+                              item_name: item.name.en,
+                              item_brand: "Evminov",
+                              item_category: "Accessory",
+                              price: item.priceUsd,
+                              quantity: 1,
+                            },
+                          ],
+                          extraParams: {
+                            location: "catalog_accessory",
+                            addon_id: item.id,
+                            product_slug: targetProduct,
+                            locale: lang,
+                          },
+                        })
+                      }
                       className="inline-flex items-center gap-1 rounded-xl bg-slate-950 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-teal-700"
                     >
                       <span>{acc.addToOrder}</span>

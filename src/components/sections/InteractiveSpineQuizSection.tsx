@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,7 +17,12 @@ import { IS_CANADA } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
+import {
+  getAttributionSummary,
+  sendGTMEvent,
+  setClarityTag,
+  trackLeadEvent,
+} from "@/lib/gtm";
 
 type QuizGoal = "lumbar" | "sciatica" | "neck" | "athlete" | "family";
 type ComfortFlag = "sitting" | "extension" | "vascular" | "general";
@@ -463,6 +468,7 @@ export function InteractiveSpineQuizSection({
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const formStartedRef = useRef(false);
 
   const recommendation = useMemo(() => {
     const slug =
@@ -539,7 +545,7 @@ export function InteractiveSpineQuizSection({
     setBusy(true);
     const attr = getAttributionSummary();
     try {
-      await fetch("/api/submit-order", {
+      const res = await fetch("/api/submit-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -561,15 +567,34 @@ export function InteractiveSpineQuizSection({
           lang,
         }),
       });
+      if (!res.ok) {
+        sendGTMEvent("lead_form_error", {
+          form_name: "quiz_plan_lead",
+          status: res.status,
+          locale: lang,
+        });
+      } else {
+        trackLeadEvent({
+          specificEvent: "quiz_plan_lead_submit",
+          leadChannel: "quiz_plan",
+          leadTier: "high",
+          value: recommendation.totalDirect,
+          productSlug: recommendation.product.slug,
+          locale: lang,
+          meta: {
+            goal,
+            comfort,
+            board_width: body,
+            space,
+          },
+        });
+      }
       setSent(true);
-      sendGTMEvent("quiz_plan_lead_submit", {
-        goal,
-        comfort,
-        width: body,
-        space,
+    } catch {
+      sendGTMEvent("lead_form_error", {
+        form_name: "quiz_plan_lead",
         locale: lang,
       });
-    } catch {
       setSent(true);
     } finally {
       setBusy(false);
@@ -617,7 +642,13 @@ export function InteractiveSpineQuizSection({
                         aria-pressed={active}
                         onClick={() => {
                           setGoal(k);
-                          sendGTMEvent("quiz_step_select", { step: "goal", value: k });
+                          setClarityTag("quiz_goal", k);
+                          sendGTMEvent("quiz_step_select", {
+                            step: "goal",
+                            value: k,
+                            quiz_goal: k,
+                            locale: lang,
+                          });
                         }}
                         className={`flex min-h-[52px] flex-col items-start justify-center rounded-2xl border px-3.5 py-2.5 text-left transition ${
                           active
@@ -687,7 +718,16 @@ export function InteractiveSpineQuizSection({
                         key={b}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setBody(b)}
+                        onClick={() => {
+                          setBody(b);
+                          setClarityTag("board_width", b);
+                          sendGTMEvent("quiz_step_select", {
+                            step: "body",
+                            value: b,
+                            board_width: b,
+                            locale: lang,
+                          });
+                        }}
                         className={`min-h-[46px] rounded-2xl border px-3.5 py-2 text-left text-xs font-bold transition ${
                           active
                             ? "border-teal-700 bg-teal-700 text-white"
@@ -705,7 +745,14 @@ export function InteractiveSpineQuizSection({
                         key={s}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setSpace(s)}
+                        onClick={() => {
+                          setSpace(s);
+                          sendGTMEvent("quiz_step_select", {
+                            step: "space",
+                            value: s,
+                            locale: lang,
+                          });
+                        }}
                         className={`min-h-[46px] rounded-2xl border px-3.5 py-2 text-left text-xs font-bold transition ${
                           active
                             ? "border-teal-700 bg-teal-700 text-white"
@@ -775,6 +822,15 @@ export function InteractiveSpineQuizSection({
               <div className="mt-4 space-y-2.5">
                 <Link
                   href={recommendation.orderHref}
+                  data-track-location="quiz_result"
+                  onClick={() =>
+                    sendGTMEvent("quiz_cta_click", {
+                      cta_type: "order",
+                      product_slug: recommendation.product.slug,
+                      goal,
+                      locale: lang,
+                    })
+                  }
                   className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-xs font-black text-slate-950 transition hover:bg-emerald-300 sm:text-sm"
                 >
                   <span>{c.ctaOrder}</span>
@@ -784,6 +840,13 @@ export function InteractiveSpineQuizSection({
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Link
                     href={recommendation.guideHref}
+                    onClick={() =>
+                      sendGTMEvent("quiz_cta_click", {
+                        cta_type: "guide",
+                        goal,
+                        locale: lang,
+                      })
+                    }
                     className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-center text-xs font-bold text-white transition hover:bg-white/15"
                   >
                     {c.ctaGuide}
@@ -792,6 +855,7 @@ export function InteractiveSpineQuizSection({
                     href={recommendation.waHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track-location="quiz_result"
                     className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2 text-center text-xs font-extrabold text-white transition hover:bg-emerald-500"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
@@ -822,6 +886,15 @@ export function InteractiveSpineQuizSection({
                         type="email"
                         required
                         value={email}
+                        onFocus={() => {
+                          if (!formStartedRef.current) {
+                            formStartedRef.current = true;
+                            sendGTMEvent("lead_form_start", {
+                              form_name: "quiz_plan_lead",
+                              locale: lang,
+                            });
+                          }
+                        }}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={c.emailPlaceholder}
                         className="min-h-[44px] flex-1 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-base text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none sm:text-xs"

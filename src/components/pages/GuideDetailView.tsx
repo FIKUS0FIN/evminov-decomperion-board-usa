@@ -338,6 +338,7 @@ export function GuideDetailView({
               </span>
               <Link
                 href={getLocalizedHref("/calculator/", lang)}
+                data-track-location="guide_hero_calc"
                 className="ml-auto text-teal-800 hover:underline"
               >
                 {geo.calcCta}
@@ -584,6 +585,7 @@ export function GuideDetailView({
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-location="guide_sidebar_whatsapp"
                   className="mt-2.5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-500"
                 >
                   <MessageCircle className="h-4 w-4" />
@@ -591,6 +593,7 @@ export function GuideDetailView({
                 </a>
                 <Link
                   href={getLocalizedHref("/calculator/", lang)}
+                  data-track-location="guide_sidebar_calc"
                   className="mt-2.5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-white/20 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/10"
                 >
                   {ui.common.calculateSafeAngle}

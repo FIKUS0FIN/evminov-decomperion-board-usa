@@ -16,6 +16,12 @@ import {
 import { CENTERS } from "@/data/heritage";
 import { ComparisonPageData } from "@/data/comparisons";
 import { ConditionPageData } from "@/data/conditions";
+import {
+  OFFICIAL_VIDEOS,
+  getLocalizedVideo,
+  getVideoWatchUi,
+  type VideoSlug,
+} from "@/data/videos";
 import { Locale, LOCALE_META } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocalizedProduct } from "@/i18n/locales/catalog";
@@ -777,199 +783,107 @@ export function GuideArticleJsonLd({
   return <JsonLdScript data={schema} />;
 }
 
-export const VIDEO_LOCALIZED_CHAPTERS: Record<
-  Locale,
-  {
-    methodTitle: string;
-    methodDesc: string;
-    methodClips: [string, string, string];
-    mountTitle: string;
-    mountDesc: string;
-    mountClips: [string, string, string];
-  }
-> = {
-  en: {
-    methodTitle: SITE_CONFIG.videos.methodDemo.title,
-    methodDesc: `${SITE_CONFIG.videos.methodDemo.title} — Official head-up inclined unloading demonstration by Evminov Spine Systems.`,
-    methodClips: [
-      "Low-angle 8°–15° inclined decompression setup",
-      "Controlled paraspinal unloading & slow micro-movements",
-      "Glisson cervical traction loop & upright neck relaxation",
-    ],
-    mountTitle: SITE_CONFIG.videos.wallMounting.title,
-    mountDesc: `${SITE_CONFIG.videos.wallMounting.title} — Official 16-inch stud wall & drill-free mounting guide by Evminov Spine Systems.`,
-    mountClips: [
-      "Locating a 16-inch load-bearing wall stud",
-      "Anchoring the steel wall bracket & braided support cable",
-      "Locking carriage height & setting safe starting angle",
-    ],
-  },
-  es: {
-    methodTitle: "Demostración Oficial del Método Evminov de Descompresión",
-    methodDesc: "Demostración oficial de ejercicios cabeza arriba y descarga inclinada suave por Evminov Spine Systems.",
-    methodClips: [
-      "Configuración inclinada suave de 8°–15°",
-      "Descarga paravertebral y micromovimientos lentos",
-      "Lazo cervical Glisson para descarga de cuello",
-    ],
-    mountTitle: "Guía de Instalación en Pared (Montantes de 16 Pulgadas) y Soporte",
-    mountDesc: "Guía oficial de montaje seguro en pared y acoplamiento de secciones desmontables Evminov.",
-    mountClips: [
-      "Ubicación del montante estructural de 16 pulgadas",
-      "Fijación del soporte de acero y cable trenzado",
-      "Bloqueo de altura y ángulo inicial seguro",
-    ],
-  },
-  fr: {
-    methodTitle: "Démonstration Officielle de Décompression Inclinée Evminov",
-    methodDesc: "Démonstration officielle d'exercices tête en haut et de traction douce par Evminov Spine Systems.",
-    methodClips: [
-      "Réglage incliné doux de 8° à 15°",
-      "Décharge paraspinale et micro-mouvements contrôlés",
-      "Boucle cervicale de Glisson sans surcharge de la nuque",
-    ],
-    mountTitle: "Guide d'Installation Murale (Montants 16 Pouces) & Support Autonome",
-    mountDesc: "Guide officiel de fixation murale et d'assemblage des sections démontables Evminov.",
-    mountClips: [
-      "Repérage d'un montant mural porteur de 16 pouces",
-      "Ancrage du support acier et câble tressé",
-      "Verrouillage du chariot et angle de départ",
-    ],
-  },
-  de: {
-    methodTitle: "Offizielle Evminov Wirbelsäulen-Dekompressions-Demonstration",
-    methodDesc: "Offizielle Demonstration der schonenden Schräglagerung mit Kopf nach oben von Evminov Spine Systems.",
-    methodClips: [
-      "Sanfte Neigungseinstellung von 8°–15°",
-      "Paravertebrale Entlastung & Mikrobewegungen",
-      "Glisson-Schlinge für die Halswirbelsäule",
-    ],
-    mountTitle: "Wandmontage-Anleitung (16-Zoll-Balken) & Freistehender Aufbau",
-    mountDesc: "Offizielle Montageanleitung für sichere Wandhalterung und zerlegbare Evminov-Boards.",
-    mountClips: [
-      "Auffinden eines tragenden Wandbalkens",
-      "Befestigung der Stahlhalterung & des Halteseils",
-      "Höhenarretierung des Schlittens & Winkelcheck",
-    ],
-  },
-  pl: {
-    methodTitle: "Oficjalna Demonstracja Dekompresji Kręgosłupa Metodą Jewminowa",
-    methodDesc: "Oficjalna prezentacja ćwiczeń głową w górę i łagodnego odciążenia kręgosłupa Evminov Spine Systems.",
-    methodClips: [
-      "Ustawienie łagodnego kąta nachylenia 8°–15°",
-      "Odciążenie przykręgosłupowe i mikro-ruchy",
-      "Pętla szyjna Glissona dla rozluźnienia karku",
-    ],
-    mountTitle: "Instrukcja Montażu Ściennego i na Stojaku Drabinkowym",
-    mountDesc: "Oficjalny poradnik bezpiecznego montażu na ścianie i składania segmentów Ławki Jewminowa.",
-    mountClips: [
-      "Lokalizacja ściany nośnej lub złożenie stojaka",
-      "Mocowanie stalowego uchwytu ściennego i linki",
-      "Blokada wysokości wózka i bezpieczny kąt startowy",
-    ],
-  },
-  nl: {
-    methodTitle: "Officiële Evminov Wervelkolomdecompressie Demonstratie",
-    methodDesc: "Officiële demonstratie van oefeningen met hoofd omhoog en zachte hellende ontlasting door Evminov Spine Systems.",
-    methodClips: [
-      "Instellen van een zachte hellingshoek van 8°–15°",
-      "Paraspinale ontlasting en gecontroleerde microbewegingen",
-      "Glisson-neklus voor ontspanning van de nek",
-    ],
-    mountTitle: "Wandmontage- en Vrijstaande Standaard Gids",
-    mountDesc: "Officiële handleiding voor veilige wandmontage en het opbouwen van opvouwbare Evminov-boards.",
-    mountClips: [
-      "Zoeken van een draagbalk of opzetten van de standaard",
-      "Bevestigen van de stalen muurbeugel en kabel",
-      "Vergrendelen van sledehoogte en veilige starthoek",
-    ],
-  },
-  uk: {
-    methodTitle: "Офіційна демонстрація методики Євмінова для розвантаження хребта",
-    methodDesc: "Офіційне відео вправ головою вгору під м'яким нахилом 8°–35° від Evminov Spine Systems.",
-    methodClips: [
-      "Налаштування м'якого кута нахилу 8°–15°",
-      "Осьове розвантаження та глибокі паравертебральні вправи",
-      "Шийне розвантаження з петлею Гліссона",
-    ],
-    mountTitle: "Інструкція монтажу на стіну та встановлення на стійку-драбину",
-    mountDesc: "Офіційне керівництво зі встановлення розбірного Профілактора Євмінова вдома.",
-    mountClips: [
-      "Пошук несучої стійки або збірка стійки-драбини",
-      "Фіксація кронштейна та троса кріплення",
-      "Регулювання висоти каретки та безпечний старт",
-    ],
-  },
-  ru: {
-    methodTitle: "Официальная демонстрация методики Евминова для разгрузки позвоночника",
-    methodDesc: "Официальное видео упражнений головой вверх под мягким углом 8°–35° от Evminov Spine Systems.",
-    methodClips: [
-      "Настройка мягкого угла наклона 8°–15°",
-      "Осевая разгрузка и глубокие паравертебральные упражнения",
-      "Шейное вытяжение с петлёй Глиссона",
-    ],
-    mountTitle: "Инструкция по креплению к стене и установке на стойку-лесенку",
-    mountDesc: "Официальное руководство по безопасной установке разборного Профилактора Евминова дома.",
-    mountClips: [
-      "Поиск несущей стойки или сборка стойки-лесенки",
-      "Крепление стального кронштейна и троса",
-      "Фиксация каретки и выбор стартового угла",
-    ],
-  },
-};
-
 export function getLocalizedVideoEntries(lang: Locale = "en") {
-  const vc = VIDEO_LOCALIZED_CHAPTERS[lang];
-  return [
-    {
-      v: SITE_CONFIG.videos.methodDemo,
-      title: vc.methodTitle,
-      desc: vc.methodDesc,
-      clips: [
-        { name: vc.methodClips[0], startOffset: 0, endOffset: 60 },
-        { name: vc.methodClips[1], startOffset: 60, endOffset: 165 },
-        { name: vc.methodClips[2], startOffset: 165, endOffset: 255 },
-      ],
-    },
-    {
-      v: SITE_CONFIG.videos.wallMounting,
-      title: vc.mountTitle,
-      desc: vc.mountDesc,
-      clips: [
-        { name: vc.mountClips[0], startOffset: 0, endOffset: 55 },
-        { name: vc.mountClips[1], startOffset: 55, endOffset: 145 },
-        { name: vc.mountClips[2], startOffset: 145, endOffset: 220 },
-      ],
-    },
-  ];
+  return OFFICIAL_VIDEOS.map((item) => {
+    const localized = getLocalizedVideo(item.slug, lang);
+    return {
+      slug: item.slug,
+      v: {
+        id: item.id,
+        duration: item.duration,
+        durationSeconds: item.durationSeconds,
+        uploadDate: item.uploadDate,
+        thumbnail: item.thumbnail,
+      },
+      title: localized.title,
+      desc: localized.description,
+      clips: localized.chapters.map((ch) => ({
+        name: ch.name,
+        startOffset: ch.startOffset,
+        endOffset: ch.endOffset,
+      })),
+    };
+  });
 }
 
-export function VideoObjectJsonLd({ lang = "en" }: { lang?: Locale }) {
+export function VideoObjectJsonLd({
+  lang = "en",
+  videoSlug,
+}: {
+  lang?: Locale;
+  videoSlug: VideoSlug;
+}) {
   const origin = SITE_CONFIG.canonicalOrigin;
-  const videoConfigs = getLocalizedVideoEntries(lang);
+  const watchUrl = getCanonicalUrl(`/watch/${videoSlug}/`, lang);
+  const v = getLocalizedVideo(videoSlug, lang);
+
   const schema = {
     "@context": "https://schema.org",
-    "@graph": videoConfigs.map(({ v, title, desc, clips }) => ({
-      "@type": "VideoObject",
-      name: title,
-      description: desc,
-      inLanguage: getRegionalHreflang(lang),
-      thumbnailUrl: [
-        `${origin}${v.thumbnail}`,
-        `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-      ],
-      uploadDate: v.uploadDate,
-      duration: v.duration,
-      embedUrl: `https://www.youtube.com/embed/${v.id}`,
-      publisher: { "@id": `${origin}/#organization` },
-      hasPart: clips.map((clip) => ({
-        "@type": "Clip",
-        name: clip.name,
-        startOffset: clip.startOffset,
-        endOffset: clip.endOffset,
-        url: `https://www.youtube.com/watch?v=${v.id}&t=${clip.startOffset}`,
-      })),
-    })),
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${watchUrl}#webpage`,
+        url: watchUrl,
+        name: v.title,
+        inLanguage: getRegionalHreflang(lang),
+        isPartOf: { "@id": `${origin}/#website` },
+        mainEntity: { "@id": `${watchUrl}#video` },
+      },
+      {
+        "@type": "VideoObject",
+        "@id": `${watchUrl}#video`,
+        name: v.title,
+        description: v.description,
+        inLanguage: getRegionalHreflang(lang),
+        thumbnailUrl: [
+          `${origin}${v.thumbnail}`,
+          `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+        ],
+        uploadDate: v.uploadDate,
+        duration: v.duration,
+        embedUrl: `https://www.youtube.com/embed/${v.id}`,
+        publisher: { "@id": `${origin}/#organization` },
+        mainEntityOfPage: { "@id": `${watchUrl}#webpage` },
+        hasPart: v.chapters.map((clip) => ({
+          "@type": "Clip",
+          name: clip.name,
+          startOffset: clip.startOffset,
+          endOffset: clip.endOffset,
+          url: `${watchUrl}?t=${clip.startOffset}`,
+        })),
+      },
+    ],
+  };
+  return <JsonLdScript data={schema} />;
+}
+
+export function VideosHubJsonLd({ lang }: { lang: Locale }) {
+  const origin = SITE_CONFIG.canonicalOrigin;
+  const hubUrl = getCanonicalUrl("/watch/", lang);
+  const ui = getVideoWatchUi(lang);
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${hubUrl}#collection`,
+    url: hubUrl,
+    name: ui.hubTitle,
+    description: ui.hubSubtitle,
+    inLanguage: getRegionalHreflang(lang),
+    isPartOf: { "@id": `${origin}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: OFFICIAL_VIDEOS.length,
+      itemListElement: OFFICIAL_VIDEOS.map((item, idx) => {
+        const lv = getLocalizedVideo(item.slug, lang);
+        return {
+          "@type": "ListItem",
+          position: idx + 1,
+          name: lv.title,
+          url: getCanonicalUrl(`/watch/${item.slug}/`, lang),
+        };
+      }),
+    },
   };
   return <JsonLdScript data={schema} />;
 }

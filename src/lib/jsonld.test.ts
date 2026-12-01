@@ -14,6 +14,7 @@ import {
   VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
+import { getAllVideoSlugs, getVideoBySlug } from "@/data/videos";
 import { LOCALES, NON_DEFAULT_LOCALES } from "@/i18n/types";
 
 const ISO_8601_DATETIME_TZ_RE =
@@ -116,32 +117,43 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
     }
   });
 
-  it("emits VideoObjectJsonLd with ISO 8601 uploadDate and Clip Key Moments", () => {
-    for (const lang of LOCALES) {
-      const schema = extractJsonLd(createElement(VideoObjectJsonLd, { lang }));
-      const videos = collectNodesByType(schema, "VideoObject");
-      expect(videos).toHaveLength(2);
+  it("emits single-video VideoObjectJsonLd with WebPage.mainEntity, ISO 8601 uploadDate, and localized Clip Key Moments", () => {
+    for (const videoSlug of getAllVideoSlugs()) {
+      const videoMeta = getVideoBySlug(videoSlug)!;
+      for (const lang of LOCALES) {
+        const schema = extractJsonLd(
+          createElement(VideoObjectJsonLd, { lang, videoSlug })
+        );
+        const webPages = collectNodesByType(schema, "WebPage");
+        expect(webPages).toHaveLength(1);
+        const videos = collectNodesByType(schema, "VideoObject");
+        expect(videos).toHaveLength(1);
 
-      for (const video of videos) {
+        const video = videos[0];
+        const webPage = webPages[0];
+        const expectedPrefix = lang === "en" ? "" : `/${lang}`;
+        const expectedWatchUrl = `https://evminovusa.com${expectedPrefix}/watch/${videoSlug}/`;
+
+        expect(webPage.url).toBe(expectedWatchUrl);
+        expect(webPage.mainEntity).toEqual({ "@id": `${expectedWatchUrl}#video` });
+        expect(video["@id"]).toBe(`${expectedWatchUrl}#video`);
+        expect(video.mainEntityOfPage).toEqual({ "@id": `${expectedWatchUrl}#webpage` });
         expect(typeof video.uploadDate).toBe("string");
         expect(video.uploadDate as string).toMatch(ISO_8601_DATETIME_TZ_RE);
         const ts = Date.parse(video.uploadDate as string);
         expect(Number.isFinite(ts)).toBe(true);
         expect(ts).toBeLessThanOrEqual(Date.now());
-        expect(typeof video.embedUrl).toBe("string");
-        expect(video.embedUrl as string).toMatch(
-          /^https:\/\/www\.youtube\.com\/embed\//
-        );
+        expect(video.embedUrl).toBe(`https://www.youtube.com/embed/${videoMeta.id}`);
         expect(video.contentUrl).toBeUndefined();
         expect(Array.isArray(video.thumbnailUrl)).toBe(true);
         expect((video.thumbnailUrl as unknown[]).length).toBeGreaterThanOrEqual(2);
         const clips = video.hasPart as Array<Record<string, unknown>>;
         expect(Array.isArray(clips)).toBe(true);
-        expect(clips.length).toBeGreaterThanOrEqual(3);
+        expect(clips.length).toBe(3);
         for (const clip of clips) {
           expect(clip["@type"]).toBe("Clip");
           expect(typeof clip.startOffset).toBe("number");
-          expect(typeof clip.url).toBe("string");
+          expect(clip.url).toBe(`${expectedWatchUrl}?t=${clip.startOffset}`);
         }
       }
     }

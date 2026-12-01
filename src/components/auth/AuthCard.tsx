@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Lock, LogIn, ShieldCheck, UserPlus } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthUser } from "./useAuth";
+import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
 
 interface AuthCardProps {
   lang: Locale;
@@ -29,6 +30,13 @@ export function AuthCard({
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const viewTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (viewTrackedRef.current) return;
+    viewTrackedRef.current = true;
+    sendGTMEvent("auth_gate_view", { auth_context: context, locale: lang });
+  }, [context, lang]);
 
   const title =
     context === "order"
@@ -70,9 +78,31 @@ export function AuthCard({
       if (!res.ok || !data.ok || !data.user) {
         throw new Error(data.error || "Authentication failed.");
       }
+      setClarityTag("auth_state", "authenticated");
+      if (tab === "register") {
+        sendGTMEvent("sign_up", {
+          method: "email",
+          auth_context: context,
+          locale: lang,
+          has_phone: Boolean(phone.trim()),
+        });
+      } else {
+        sendGTMEvent("login", {
+          method: "email",
+          auth_context: context,
+          locale: lang,
+        });
+      }
       onAuthenticated(data.user);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Authentication failed.");
+      const msg = err instanceof Error ? err.message : "Authentication failed.";
+      setError(msg);
+      sendGTMEvent("auth_error", {
+        auth_context: context,
+        tab,
+        error_message: msg.slice(0, 120),
+        locale: lang,
+      });
     } finally {
       setSubmitting(false);
     }
@@ -94,6 +124,12 @@ export function AuthCard({
         <div className="mt-5">
           <a
             href={`/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`}
+            onClick={() =>
+              sendGTMEvent("auth_google_click", {
+                auth_context: context,
+                locale: lang,
+              })
+            }
             className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -135,6 +171,11 @@ export function AuthCard({
             onClick={() => {
               setTab("login");
               setError("");
+              sendGTMEvent("auth_tab_switch", {
+                auth_context: context,
+                tab: "login",
+                locale: lang,
+              });
             }}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 transition ${
               tab === "login"
@@ -150,6 +191,11 @@ export function AuthCard({
             onClick={() => {
               setTab("register");
               setError("");
+              sendGTMEvent("auth_tab_switch", {
+                auth_context: context,
+                tab: "register",
+                locale: lang,
+              });
             }}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 transition ${
               tab === "register"

@@ -7,12 +7,15 @@ import {
   captureAttributionFromUrl,
   CF_ANALYTICS_TOKEN,
   CLARITY_ID,
+  getAttributionPayload,
   getTotalForegroundTime,
   GTM_ID,
   sendGTMEvent,
   setClarityTag,
+  trackLeadEvent,
 } from "@/lib/gtm";
 import { forceClarityFullConsent, getStoredConsent } from "@/lib/consent";
+import { REGION_CONFIG } from "@/lib/region-config";
 
 function classifyPageContext(pathname: string): {
   locale: string;
@@ -40,10 +43,18 @@ function classifyPageContext(pathname: string): {
     const slug = clean.replace("/guides/", "").replace(/\//g, "");
     return { locale, pageType: slug ? "guide_article" : "guides_hub", slug: slug || undefined };
   }
+  if (clean.startsWith("/shipping-returns")) {
+    return { locale, pageType: "shipping_returns" };
+  }
   if (clean.startsWith("/shipping/")) {
     const slug = clean.replace("/shipping/", "").replace(/\//g, "");
     return { locale, pageType: slug ? "us_state_shipping" : "shipping_hub", slug: slug || undefined };
   }
+  if (clean.startsWith("/clinics")) return { locale, pageType: "clinics_b2b" };
+  if (clean.startsWith("/privacy")) return { locale, pageType: "legal_privacy" };
+  if (clean.startsWith("/terms")) return { locale, pageType: "legal_terms" };
+  if (clean.startsWith("/wellness-disclaimer")) return { locale, pageType: "legal_disclaimer" };
+  if (clean.startsWith("/admin")) return { locale, pageType: "admin" };
   if (clean.startsWith("/order")) return { locale, pageType: "order_checkout" };
   if (clean.startsWith("/calculator")) return { locale, pageType: "biomechanical_calculator" };
   if (clean.startsWith("/portal")) return { locale, pageType: "patient_portal" };
@@ -79,9 +90,15 @@ export function GoogleTagManager() {
     forceClarityFullConsent(storedChoice || "unanswered");
 
     const attr = captureAttributionFromUrl();
+    const attrPayload = getAttributionPayload();
+    setClarityTag("site_region", REGION_CONFIG.region);
+    if (attr?.traffic_channel) setClarityTag("traffic_channel", attr.traffic_channel);
     if (attr?.utm_source) setClarityTag("utm_source", attr.utm_source);
+    if (attr?.utm_medium) setClarityTag("utm_medium", attr.utm_medium);
     if (attr?.utm_campaign) setClarityTag("utm_campaign", attr.utm_campaign);
     if (attr?.referrer) setClarityTag("traffic_referrer", attr.referrer);
+    setClarityTag("paid_click_id", attrPayload.paid_click_id || "none");
+    setClarityTag("lead_status", "browsing");
   }, []);
 
   // Route-change page_view + page context tagging
@@ -103,6 +120,8 @@ export function GoogleTagManager() {
       page_title: document.title,
       page_locale: ctx.locale,
       page_type: ctx.pageType,
+      site_region: REGION_CONFIG.region,
+      ...getAttributionPayload(),
     });
   }, [pathname]);
 
@@ -200,6 +219,7 @@ export function GoogleTagManager() {
 
       window.setTimeout(() => {
         const currentPath = window.location.pathname;
+        const pageCtx = classifyPageContext(currentPath);
         const xPct =
           window.innerWidth > 0
             ? Number(((clientX / window.innerWidth) * 100).toFixed(1))
@@ -225,33 +245,134 @@ export function GoogleTagManager() {
           anchor.getAttribute("aria-label")?.trim() ||
           "";
 
+        const trackLocation =
+          anchor.dataset.trackLocation ||
+          anchor.closest<HTMLElement>("[data-track-location]")?.dataset
+            .trackLocation ||
+          currentPath;
+        const trackHandled = anchor.dataset.trackHandled === "true";
+        const trackProduct = anchor.dataset.trackProduct || undefined;
+
         if (href.startsWith("tel:")) {
-          sendGTMEvent("click_phone", {
-            phone_number: href.replace("tel:", "").trim(),
-            click_location: currentPath,
-            anchor_text: anchorText,
+          trackLeadEvent({
+            specificEvent: "click_phone",
+            leadChannel: "phone",
+            leadTier: "high",
+            locale: pageCtx.locale,
+            meta: {
+              phone_number: href.replace("tel:", "").trim(),
+              location: trackLocation,
+              click_location: currentPath,
+              anchor_text: anchorText,
+            },
           });
           return;
         }
         if (href.startsWith("mailto:")) {
-          sendGTMEvent("click_email", {
-            email_address: href.replace("mailto:", "").trim(),
-            click_location: currentPath,
-            anchor_text: anchorText,
+          trackLeadEvent({
+            specificEvent: "click_email",
+            leadChannel: "email",
+            leadTier: "medium",
+            locale: pageCtx.locale,
+            meta: {
+              email_address: href.replace("mailto:", "").trim(),
+              location: trackLocation,
+              click_location: currentPath,
+              anchor_text: anchorText,
+            },
           });
           return;
         }
         if (href.includes("wa.me") || href.includes("whatsapp.com")) {
-          sendGTMEvent("click_whatsapp", {
-            whatsapp_url: href,
-            click_location: currentPath,
-            anchor_text: anchorText,
+          trackLeadEvent({
+            specificEvent: "click_whatsapp",
+            leadChannel: "whatsapp",
+            leadTier: "high",
+            locale: pageCtx.locale,
+            meta: {
+              whatsapp_url: href,
+              location: trackLocation,
+              click_location: currentPath,
+              anchor_text: anchorText,
+            },
           });
           return;
         }
+
+        if (href.startsWith("http")) {
+          try {
+            const targetUrl = new URL(href);
+            const isEvminovSister =
+              targetUrl.hostname.includes("evminovusa.com") ||
+              targetUrl.hostname.includes("evminovcanada.com");
+            if (isEvminovSister && targetUrl.hostname !== window.location.hostname) {
+              sendGTMEvent("store_region_switch", {
+                target_store: targetUrl.hostname.includes("evminovcanada.com")
+                  ? "CA"
+                  : "US",
+                location: trackLocation,
+                click_location: currentPath,
+              });
+              return;
+            }
+          } catch {
+            // ignore invalid URL
+          }
+        }
+
+        if (anchor.dataset.trackEvent === "language_switch") {
+          sendGTMEvent("language_switch", {
+            target_locale: anchor.dataset.trackLocale || "",
+            from_locale: pageCtx.locale,
+            location: trackLocation,
+          });
+          return;
+        }
+
+        if (href.includes("/order") && !trackHandled) {
+          sendGTMEvent("click_order_cta", {
+            location: trackLocation,
+            click_location: currentPath,
+            target_url: href,
+            ...(trackProduct ? { product_slug: trackProduct } : {}),
+          });
+          return;
+        }
+
+        if (
+          href.includes("#lmn-builder") ||
+          href.includes("hsa-fsa-spinal-decompression-lmn-guide")
+        ) {
+          sendGTMEvent("click_hsa_lmn_cta", {
+            location: trackLocation,
+            click_location: currentPath,
+            target_url: href,
+          });
+          return;
+        }
+
+        if (href.includes("/clinics")) {
+          sendGTMEvent("click_b2b_cta", {
+            location: trackLocation,
+            click_location: currentPath,
+            target_url: href,
+          });
+          return;
+        }
+
+        if (href.includes("/calculator")) {
+          sendGTMEvent("click_calculator_cta", {
+            location: trackLocation,
+            click_location: currentPath,
+            target_url: href,
+          });
+          return;
+        }
+
         if (href.includes("/portal")) {
           sendGTMEvent("click_portal", {
             target_url: href,
+            location: trackLocation,
             click_location: currentPath,
           });
         } else if (href.includes("/shipping/")) {
@@ -259,6 +380,7 @@ export function GoogleTagManager() {
           if (slug) {
             sendGTMEvent("click_state_shipping", {
               state_slug: slug,
+              location: trackLocation,
               click_location: currentPath,
             });
           }
@@ -269,6 +391,7 @@ export function GoogleTagManager() {
         ) {
           sendGTMEvent("click_external", {
             external_url: href,
+            location: trackLocation,
             click_location: currentPath,
             anchor_text: anchorText,
           });
@@ -374,7 +497,7 @@ export function GoogleTagManager() {
     };
   }, [pathname]);
 
-  // Client-Side JS Runtime Error Telemetry
+  // Client-Side JS Runtime & Promise Rejection Error Telemetry
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reported = new Set<string>();
@@ -387,6 +510,7 @@ export function GoogleTagManager() {
       reported.add(key);
 
       sendGTMEvent("js_error", {
+        error_type: "error",
         error_message: msg.slice(0, 200),
         error_source: src.slice(0, 150),
         error_line: event.lineno || 0,
@@ -394,8 +518,31 @@ export function GoogleTagManager() {
       });
     };
 
+    const onUnhandledRejection = (event: PromiseRejectionEvent) => {
+      const reason = event.reason;
+      const msg =
+        reason instanceof Error
+          ? reason.message
+          : typeof reason === "string"
+          ? reason
+          : "Unhandled promise rejection";
+      const key = `rejection:${msg}`;
+      if (reported.has(key) || reported.size >= 5) return;
+      reported.add(key);
+
+      sendGTMEvent("js_error", {
+        error_type: "unhandledrejection",
+        error_message: msg.slice(0, 200),
+        page_path: window.location.pathname,
+      });
+    };
+
     window.addEventListener("error", onError);
-    return () => window.removeEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onUnhandledRejection);
+    return () => {
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onUnhandledRejection);
+    };
   }, []);
 
   if (!GTM_ID) return null;

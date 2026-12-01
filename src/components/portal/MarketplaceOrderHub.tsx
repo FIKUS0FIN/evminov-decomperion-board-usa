@@ -27,6 +27,7 @@ import { AuthUser, OrderEvent, OrderRecord } from "@/components/auth/useAuth";
 import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
+import { sendGTMEvent } from "@/lib/gtm";
 
 const TIMELINE_STEPS = [
   "new",
@@ -667,6 +668,7 @@ export function MarketplaceOrderHub({
       if (res.ok && data.ok && data.event) {
         onOrderEventAdded(orderId, data.event);
         setReplyText((prev) => ({ ...prev, [orderId]: "" }));
+        sendGTMEvent("portal_operator_message", { locale: lang });
       }
     } finally {
       setSendingOrderId(null);
@@ -700,6 +702,7 @@ export function MarketplaceOrderHub({
       setClaimRef("");
       setClaimVerify("");
       setClaimMsg({ ok: true, text: copy.linkSuccessMsg });
+      sendGTMEvent("portal_order_linked", { locale: lang });
     } catch (err) {
       setClaimMsg({
         ok: false,
@@ -740,6 +743,7 @@ export function MarketplaceOrderHub({
       setCurrentPassword("");
       setNewPassword("");
       setProfileMsg({ ok: true, text: copy.profileSaved });
+      sendGTMEvent("portal_profile_saved", { locale: lang });
     } catch (err) {
       setProfileMsg({
         ok: false,
@@ -780,6 +784,10 @@ export function MarketplaceOrderHub({
       <script>window.print();</script></body></html>
     `);
     w.document.close();
+    sendGTMEvent("portal_receipt_print", {
+      product_slug: ord.product_slug,
+      locale: lang,
+    });
   };
 
   return (

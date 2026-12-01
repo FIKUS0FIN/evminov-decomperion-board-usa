@@ -599,6 +599,7 @@ export function InversionVisualComparison({ lang = "en" }: { lang?: Locale }) {
           <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col lg:items-stretch">
             <Link
               href={getLocalizedHref("/order/", lang)}
+              data-track-location="inversion_compare_order"
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-black text-slate-950 shadow-[0_12px_30px_-8px_rgba(16,185,129,0.65)] transition hover:-translate-y-0.5 hover:bg-emerald-400"
             >
               <span>{c.ctaPrimary}</span>
@@ -606,6 +607,7 @@ export function InversionVisualComparison({ lang = "en" }: { lang?: Locale }) {
             </Link>
             <Link
               href={getLocalizedHref("/calculator/", lang)}
+              data-track-location="inversion_compare_calc"
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-3 text-xs font-bold text-white transition hover:border-emerald-400/60 hover:bg-white/10"
             >
               <Calculator className="h-3.5 w-3.5 text-emerald-300" />

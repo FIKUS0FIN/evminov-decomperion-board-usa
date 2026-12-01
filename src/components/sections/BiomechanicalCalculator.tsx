@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -33,7 +33,12 @@ import {
 import { buildPrefilledOrderUrl, getCanonicalUrl } from "@/lib/url";
 import { getProductPrice, PRODUCTS } from "@/data/products";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
-import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
+import {
+  getAttributionSummary,
+  sendEcommerceEvent,
+  sendGTMEvent,
+  trackLeadEvent,
+} from "@/lib/gtm";
 
 const GOAL_KEYS: ConditionGoal[] = [
   "hernia",
@@ -62,6 +67,18 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const [leadBusy, setLeadBusy] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const engagedRef = useRef(false);
+  const formStartedRef = useRef(false);
+
+  const trackEngage = (control: string) => {
+    if (engagedRef.current) return;
+    engagedRef.current = true;
+    sendGTMEvent("calculator_engage", {
+      control,
+      goal,
+      locale: lang,
+    });
+  };
 
   // Hydrate shared calculator deep links (?goal=sciatica&weight=210&angle=18)
   useEffect(() => {
@@ -164,6 +181,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
       goal: nextGoal,
       weight_lbs: weightLbs,
       recommended_model: boardRec.slug,
+      angle: rec.startAngle,
+      board_width: boardRec.width,
+      locale: lang,
     });
   };
 
@@ -173,7 +193,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
     setLeadBusy(true);
     const attr = getAttributionSummary();
     try {
-      await fetch("/api/submit-order", {
+      const res = await fetch("/api/submit-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -207,12 +227,33 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
           lang,
         }),
       });
+      if (!res.ok) {
+        sendGTMEvent("lead_form_error", {
+          form_name: "calculator_protocol_lead",
+          status: res.status,
+          locale: lang,
+        });
+      } else {
+        trackLeadEvent({
+          specificEvent: "email_protocol_lead",
+          leadChannel: "calc_protocol",
+          leadTier: "high",
+          value: baseDirect,
+          productSlug: matchedProduct.slug,
+          locale: lang,
+          meta: {
+            goal,
+            angle,
+            board_width: boardRec.width,
+          },
+        });
+      }
       setLeadSent(true);
-      sendGTMEvent("email_protocol_lead", {
-        goal,
-        product_slug: matchedProduct.slug,
-      });
     } catch {
+      sendGTMEvent("lead_form_error", {
+        form_name: "calculator_protocol_lead",
+        locale: lang,
+      });
       setLeadSent(true);
     } finally {
       setLeadBusy(false);
@@ -285,7 +326,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 max={330}
                 step={5}
                 value={weightLbs}
-                onChange={(e) => setWeightLbs(Number(e.target.value))}
+                onChange={(e) => {
+                  setWeightLbs(Number(e.target.value));
+                  trackEngage("weight");
+                }}
                 className="mt-3 h-2 w-full cursor-pointer accent-teal-700"
               />
               <div className="mt-1 flex justify-between text-[10px] font-semibold text-slate-400">
@@ -311,7 +355,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 max={81}
                 step={1}
                 value={heightIn}
-                onChange={(e) => setHeightIn(Number(e.target.value))}
+                onChange={(e) => {
+                  setHeightIn(Number(e.target.value));
+                  trackEngage("height");
+                }}
                 className="mt-3 h-2 w-full cursor-pointer accent-teal-700"
               />
               <div className="mt-1 flex justify-between text-[10px] font-semibold text-slate-400">
@@ -344,7 +391,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
               max={35}
               step={1}
               value={angle}
-              onChange={(e) => setAngle(Number(e.target.value))}
+              onChange={(e) => {
+                setAngle(Number(e.target.value));
+                trackEngage("angle");
+              }}
               className="mt-3 h-2 w-full cursor-pointer accent-amber-600"
             />
             <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -353,7 +403,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                   <button
                     key={preset}
                     type="button"
-                    onClick={() => setAngle(preset)}
+                    onClick={() => {
+                      setAngle(preset);
+                      trackEngage("angle_preset");
+                    }}
                     className={`min-h-[40px] min-w-[44px] cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       angle === preset
                         ? "bg-amber-600 text-white shadow-xs"
@@ -376,7 +429,10 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
               <input
                 type="checkbox"
                 checked={portable}
-                onChange={(e) => setPortable(e.target.checked)}
+                onChange={(e) => {
+                  setPortable(e.target.checked);
+                  trackEngage("portable");
+                }}
                 className="h-4 w-4 cursor-pointer accent-teal-700"
               />
               <span className="font-semibold">{c.portableLabel}</span>
@@ -406,6 +462,15 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                   type="email"
                   required
                   value={leadEmail}
+                  onFocus={() => {
+                    if (!formStartedRef.current) {
+                      formStartedRef.current = true;
+                      sendGTMEvent("lead_form_start", {
+                        form_name: "calculator_protocol_lead",
+                        locale: lang,
+                      });
+                    }
+                  }}
                   onChange={(e) => setLeadEmail(e.target.value)}
                   placeholder={cx.emailPlaceholder}
                   className="flex-1 rounded-xl border border-teal-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
@@ -666,6 +731,31 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
           <div className="relative z-10 mt-5 flex flex-col gap-2.5">
             <Link
               href={prefilledHref}
+              data-track-handled="true"
+              onClick={() =>
+                sendEcommerceEvent("begin_checkout", {
+                  value: baseDirect,
+                  items: [
+                    {
+                      item_id: matchedProduct.sku,
+                      item_name: matchedProduct.name,
+                      item_brand: "Evminov",
+                      item_category: "Spine Decompression Board",
+                      item_variant: `${boardRec.width}_direct`,
+                      price: baseDirect,
+                      quantity: 1,
+                    },
+                  ],
+                  extraParams: {
+                    location: "calculator_result",
+                    goal,
+                    angle,
+                    product_slug: matchedProduct.slug,
+                    board_width: boardRec.width,
+                    locale: lang,
+                  },
+                })
+              }
               className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3.5 text-sm font-black text-slate-950 shadow-[0_12px_30px_-8px_rgba(16,185,129,0.65)] transition hover:-translate-y-0.5 hover:bg-emerald-400"
             >
               <span>{c.ctaOrderPrefilled}</span>

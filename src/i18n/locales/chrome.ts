@@ -161,6 +161,7 @@ export interface FooterContent {
   clinicsLink: string;
   athleteLink: string;
   guidesLink: string;
+  videosLink: string;
   patientPortalLink: string;
   trial60Link: string;
   trustHeading: string;
@@ -198,6 +199,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "For Clinics, PT & Pilates Studios (B2B)",
     athleteLink: "Athletic Recovery (Deadlifts & Squats)",
     guidesLink: "Evidence-Informed Guides",
+    videosLink: "Official Video Demos & Setup",
     patientPortalLink: "Patient Portal",
     trial60Link: "60-Day Home Trial",
     trustHeading: "Patents, Craftsmanship & Buyer Protections",
@@ -259,6 +261,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Para Clínicas, Fisio y Estudios Pilates (B2B)",
     athleteLink: "Recuperación Atlética (Peso Muerto y Sentadillas)",
     guidesLink: "Guías Basadas en Evidencia",
+    videosLink: "Videos Oficiales e Instalación",
     patientPortalLink: "Portal del Paciente",
     trial60Link: "Prueba en Casa de 60 Días",
     trustHeading: "Patentes, Artesanía y Protecciones al Comprador",
@@ -320,6 +323,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Pour Cliniques, Kinés & Studios Pilates (B2B)",
     athleteLink: "Récupération Sportive (Soulevé de Terre & Squats)",
     guidesLink: "Guides Documentés",
+    videosLink: "Vidéos Officielles & Montage",
     patientPortalLink: "Portail Patient",
     trial60Link: "Essai à Domicile 60 Jours",
     trustHeading: "Brevets, Savoir-Faire et Protections Acheteur",
@@ -381,6 +385,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Для Клінік, Реабілітологів і Студій (B2B)",
     athleteLink: "Відновлення Спортсменів (Тяга та Присідання)",
     guidesLink: "Експертні Гайди",
+    videosLink: "Офіційні Відео та Монтаж",
     patientPortalLink: "Кабінет Пацієнта",
     trial60Link: "60 Днів Тест-Драйву Вдома",
     trustHeading: "Патенти, Майстерність та Гарантії Покупця",
@@ -442,6 +447,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Для Клиник, Реабилитологов и Студий (B2B)",
     athleteLink: "Восстановление Спортсменов (Тяга и Приседания)",
     guidesLink: "Экспертные Статьи",
+    videosLink: "Официальные Видео и Монтаж",
     patientPortalLink: "Кабинет Пациента",
     trial60Link: "60 Дней Домашнего Теста",
     trustHeading: "Патенты, Мастерство и Защита Покупателя",
@@ -503,6 +509,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Für Praxen, Physio & Pilates-Studios (B2B)",
     athleteLink: "Sportregeneration (Kreuzheben & Kniebeugen)",
     guidesLink: "Evidenzbasierte Ratgeber",
+    videosLink: "Offizielle Videos & Montage",
     patientPortalLink: "Patientenportal",
     trial60Link: "60 Tage Heimtest",
     trustHeading: "Patente, Handwerkskunst & Käuferschutz",
@@ -564,6 +571,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Dla Gabinetów, Fizjo i Studiów Pilates (B2B)",
     athleteLink: "Regeneracja Sportowa (Martwy Ciąg i Przysiady)",
     guidesLink: "Rzetelne Poradniki",
+    videosLink: "Oficjalne Wideo i Montaż",
     patientPortalLink: "Portal Pacjenta",
     trial60Link: "60 Dni Testu w Domu",
     trustHeading: "Patenty, Rzemiosło i Ochrona Kupującego",
@@ -625,6 +633,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     clinicsLink: "Voor Klinieken, Fysio & Pilatesstudio's (B2B)",
     athleteLink: "Sportherstel (Deadlifts & Squats)",
     guidesLink: "Onderbouwde Ruggidsen",
+    videosLink: "Officiële Video's & Montage",
     patientPortalLink: "Patiëntenportaal",
     trial60Link: "60 Dagen Thuis Proberen",
     trustHeading: "Patenten, Vakmanschap & Kopersbescherming",

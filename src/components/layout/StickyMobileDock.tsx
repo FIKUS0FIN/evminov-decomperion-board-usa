@@ -45,6 +45,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
 
         <Link
           href={getLocalizedHref("/calculator/", lang)}
+          data-track-location="mobile_dock"
           className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 active:scale-[0.98]"
         >
           <Calculator className="h-4 w-4 shrink-0 text-teal-700" />
@@ -53,7 +54,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
 
         <Link
           href={getLocalizedHref("/order/", lang)}
-          onClick={() => sendGTMEvent("click_order_cta", { location: "mobile_dock" })}
+          data-track-location="mobile_dock"
           className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-teal-700 px-1 py-1.5 text-[11px] font-bold text-white shadow transition active:scale-[0.98]"
         >
           <ShoppingBag className="h-4 w-4 shrink-0" />
@@ -64,7 +65,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
           href={SITE_CONFIG.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => sendGTMEvent("click_whatsapp", { location: "mobile_dock" })}
+          data-track-location="mobile_dock"
           className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-[#16A34A] px-1 py-1.5 text-[11px] font-bold text-white shadow transition active:scale-[0.98]"
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-white" />

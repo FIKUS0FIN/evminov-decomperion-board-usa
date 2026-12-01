@@ -239,6 +239,7 @@ export function ConditionDetailView({
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href={getLocalizedHref("/calculator/", lang)}
+                data-track-location="condition_calc"
                 className="rounded-xl border border-white/25 px-4 py-3 text-xs font-bold text-white hover:bg-white/10"
               >
                 {ui.common.calculateExactAngle}
@@ -250,6 +251,8 @@ export function ConditionDetailView({
                   goal: condition.goalKey,
                   step: 2,
                 })}
+                data-track-location="condition_order"
+                data-track-product={recProduct.slug}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-xs font-black text-slate-950 hover:bg-emerald-300"
               >
                 <span>{ui.common.orderBoard}</span>
@@ -258,6 +261,7 @@ export function ConditionDetailView({
               <a
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
+                data-track-location="condition_whatsapp"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-xs font-extrabold text-white hover:bg-emerald-500"
               >

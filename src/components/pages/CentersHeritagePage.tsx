@@ -27,6 +27,7 @@ import { LOCALIZED_CONTRAINDICATIONS } from "@/i18n/locales/portal";
 import { HOMEPAGE_EXTRA_COPY } from "@/i18n/locales/home-part2";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
+import { getVideoWatchUi } from "@/data/videos";
 import { CENTERS } from "@/data/heritage";
 import { GLOBAL_BRAND_RATING } from "@/data/reviews";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
@@ -38,7 +39,6 @@ import {
   CentersNetworkJsonLd,
   FounderProfileJsonLd,
   ImageLicenseJsonLd,
-  VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
 
 const HERO_COPY: Record<Locale, { badge: string; h1: string; subtitle: string }> = {
@@ -190,6 +190,7 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
   const contra = LOCALIZED_CONTRAINDICATIONS[lang];
   const vids = HOMEPAGE_EXTRA_COPY[lang];
   const mapsUi = MAPS_UI[lang];
+  const watchUi = getVideoWatchUi(lang);
 
   return (
     <div className="bg-white">
@@ -200,7 +201,6 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
         founderSubtitle={c.founderSubtitle}
         bioSummary={hero.subtitle}
       />
-      <VideoObjectJsonLd lang={lang} />
       <ImageLicenseJsonLd
         lang={lang}
         images={[
@@ -728,16 +728,36 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
           <p className="mt-2 text-sm text-slate-600">{c.videosSub}</p>
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <LiteYouTube
-            videoId={SITE_CONFIG.videos.methodDemo.id}
-            title={vids.methodDemoVideoTitle}
-            thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
-          />
-          <LiteYouTube
-            videoId={SITE_CONFIG.videos.wallMounting.id}
-            title={vids.wallMountingVideoTitle}
-            thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
-          />
+          <div>
+            <LiteYouTube
+              videoId={SITE_CONFIG.videos.methodDemo.id}
+              title={vids.methodDemoVideoTitle}
+              thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
+              watchHref={getLocalizedHref("/watch/evminov-method-demo/", lang)}
+            />
+            <Link
+              href={getLocalizedHref("/watch/evminov-method-demo/", lang)}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:underline"
+            >
+              <span>{watchUi.watchFullPageLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div>
+            <LiteYouTube
+              videoId={SITE_CONFIG.videos.wallMounting.id}
+              title={vids.wallMountingVideoTitle}
+              thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
+              watchHref={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
+            />
+            <Link
+              href={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:underline"
+            >
+              <span>{watchUi.watchFullPageLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -970,6 +990,7 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={getLocalizedHref("/order/", lang)}
+                data-track-location="centers_consult_order"
                 className="inline-flex items-center gap-2 rounded-2xl bg-teal-700 px-6 py-3.5 text-sm font-black text-white shadow transition hover:bg-teal-800"
               >
                 <span>{c.ctaOrder}</span>
@@ -977,18 +998,21 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
               </Link>
               <Link
                 href={getLocalizedHref("/calculator/", lang)}
+                data-track-location="centers_consult_calc"
                 className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
               >
                 <span>{c.ctaCalc}</span>
               </Link>
               <Link
                 href={getLocalizedHref("/portal/", lang)}
+                data-track-location="centers_consult_portal"
                 className="inline-flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-900 transition hover:bg-emerald-100"
               >
                 <span>{c.ctaPortal}</span>
               </Link>
               <Link
                 href={getLocalizedHref("/clinics/", lang)}
+                data-track-location="centers_consult_clinics"
                 className="inline-flex items-center gap-2 rounded-2xl border border-sky-300 bg-sky-50 px-5 py-3.5 text-sm font-extrabold text-[#0B1F3A] transition hover:bg-sky-100"
               >
                 <span>{B2B_BANNER_CTA[lang]}</span>

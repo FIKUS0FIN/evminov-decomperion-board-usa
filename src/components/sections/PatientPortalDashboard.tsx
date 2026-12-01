@@ -44,7 +44,7 @@ import { ConditionGoal, recommendIncline } from "@/lib/physics";
 import { PRODUCTS } from "@/data/products";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
 
 type PortalTab = "orders" | "routine" | "documents" | "warranty" | "profile";
 
@@ -526,7 +526,13 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
         throw new Error(json.error || ui.warrantyErrorFallback);
       }
       setWarrantyRefResult(json.orderRef || "EV-WARRANTY-OK");
-      sendGTMEvent("warranty_registered", { product_slug: selectedProduct.slug });
+      trackLeadEvent({
+        specificEvent: "warranty_registered",
+        leadChannel: "warranty",
+        leadTier: "medium",
+        productSlug: selectedProduct.slug,
+        locale: lang,
+      });
       void loadMyOrders();
     } catch (err) {
       setWarrantyError(err instanceof Error ? err.message : ui.warrantyNetError);
@@ -819,7 +825,17 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => setTimerRunning((prev) => !prev)}
+                    onClick={() => {
+                      const nextRunning = !timerRunning;
+                      setTimerRunning(nextRunning);
+                      if (nextRunning) {
+                        sendGTMEvent("portal_timer_start", {
+                          minutes: presetMinutes,
+                          angle,
+                          locale: lang,
+                        });
+                      }
+                    }}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"
                   >
                     {timerRunning ? (
@@ -1494,9 +1510,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                     href={SITE_CONFIG.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() =>
-                      sendGTMEvent("click_whatsapp", { location: "patient_portal" })
-                    }
+                    data-track-location="patient_portal"
                     className="flex items-center gap-3 rounded-2xl border border-emerald-400/40 bg-[#16A34A] px-4 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
                   >
                     <Phone className="h-4 w-4 text-white" />

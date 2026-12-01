@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
 
 interface HsaContextValue {
   applyHsaSavings: boolean;
@@ -20,6 +20,7 @@ export function HsaSavingsProvider({ children }: { children: React.ReactNode }) 
 
   const setApplyHsaSavings = (value: boolean) => {
     setApplyHsaSavingsState(value);
+    setClarityTag("has_hsa_interest", value);
     sendGTMEvent("hsa_savings_toggle", { enabled: value });
   };
 

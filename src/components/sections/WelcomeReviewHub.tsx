@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy, ExternalLink, Star } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendEcommerceEvent, sendGTMEvent } from "@/lib/gtm";
 import { Locale } from "@/i18n/types";
 import { WELCOME_HUB_COPY } from "@/i18n/locales/chrome";
 
@@ -14,6 +14,66 @@ export function WelcomeReviewHub({ lang = "en" }: { lang?: Locale }) {
   const SAMPLE_PROMPTS = w.samplePrompts;
   const [draft, setDraft] = useState(w.samplePrompts[0]);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const orderRef = qs.get("order")?.trim();
+      if (!orderRef || !/^EV-/i.test(orderRef)) return;
+      const trackedKey = `evminov_purchase_tracked_${orderRef}`;
+      if (window.sessionStorage.getItem(trackedKey)) return;
+
+      let pendingOrder: {
+        orderRef?: string;
+        value?: number;
+        productSlug?: string;
+        productName?: string;
+        boardWidth?: string;
+        shipping?: string;
+      } | null = null;
+      try {
+        const raw = window.sessionStorage.getItem("evminov_pending_order_v1");
+        if (raw) pendingOrder = JSON.parse(raw);
+      } catch {
+        // ignore storage errors
+      }
+
+      const value =
+        pendingOrder && typeof pendingOrder.value === "number"
+          ? pendingOrder.value
+          : 0;
+      const itemId = pendingOrder?.productSlug || "evminov-board";
+      const itemName = pendingOrder?.productName || "Evminov Spine Decompression Board";
+      const variant =
+        pendingOrder?.boardWidth && pendingOrder?.shipping
+          ? `${pendingOrder.boardWidth}_${pendingOrder.shipping}`
+          : undefined;
+
+      sendEcommerceEvent("purchase", {
+        transaction_id: orderRef,
+        value,
+        items: [
+          {
+            item_id: itemId,
+            item_name: itemName,
+            item_brand: "Evminov",
+            item_category: "Spine Decompression Board",
+            ...(variant ? { item_variant: variant } : {}),
+            price: value,
+            quantity: 1,
+          },
+        ],
+        extraParams: {
+          locale: lang,
+          product_slug: pendingOrder?.productSlug,
+          source: pendingOrder ? "stripe_return" : "welcome_order_link",
+        },
+      });
+      window.sessionStorage.setItem(trackedKey, "1");
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
 
   const handleCopy = async () => {
     try {

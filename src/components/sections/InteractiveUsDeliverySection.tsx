@@ -11,6 +11,7 @@ import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
 import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { sendGTMEvent } from "@/lib/gtm";
 
 const FEATURED_CODES = IS_CANADA
   ? ["ON", "QC", "BC", "AB", "MB", "SK", "NS", "NB"]
@@ -77,7 +78,16 @@ export function InteractiveUsDeliverySection({
               <select
                 id="us-state-selector"
                 value={selectedSlug}
-                onChange={(e) => setSelectedSlug(e.target.value)}
+                onChange={(e) => {
+                  const nextSlug = e.target.value;
+                  const nextObj = allLocations.find((st) => st.slug === nextSlug);
+                  setSelectedSlug(nextSlug);
+                  sendGTMEvent("shipping_estimator_select", {
+                    state_slug: nextSlug,
+                    state_code: nextObj?.code,
+                    locale: lang,
+                  });
+                }}
                 className="mt-1.5 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-950 focus:border-teal-600 focus:outline-none"
               >
                 {allLocations.map((st) => (

@@ -29,30 +29,63 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
       expect(entry.url).not.toMatch(/\/(order|portal|welcome)\/$/);
     }
 
-    const expectedVideoUrls = [
+    const nonWatchUrls = [
       "https://evminovusa.com/",
       "https://evminovusa.com/fr/",
       "https://evminovusa.com/pl/",
-      "https://evminovusa.com/nl/",
+      "https://evminovusa.com/ru/",
       "https://evminovusa.com/centers/",
+      "https://evminovusa.com/ru/centers/",
       "https://evminovusa.com/products/2-piece-folding-board/",
-      "https://evminovusa.com/de/products/3-piece-travel-board/",
       "https://evminovusa.com/pl/products/3-piece-travel-board/",
       "https://evminovusa.com/nl/products/2-piece-folding-board/",
+      "https://evminovusa.com/watch/",
+      "https://evminovusa.com/ru/watch/",
     ];
-    for (const targetUrl of expectedVideoUrls) {
+    for (const targetUrl of nonWatchUrls) {
       const entry = entries.find((e) => e.url === targetUrl);
       expect(entry).toBeDefined();
-      expect(entry?.videos).toHaveLength(2);
-      for (const v of entry!.videos!) {
-        expect(v.player_loc).toMatch(/^https:\/\/www\.youtube\.com\/embed\//);
-        expect(v.content_loc).toBeUndefined();
-        expect(String(v.publication_date)).toMatch(
-          /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/
-        );
-        expect(v.title).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
-        expect(v.description).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
-      }
+      expect(entry?.videos).toBeUndefined();
+    }
+
+    const expectedWatchPages: Array<{ url: string; videoId: string }> = [
+      {
+        url: "https://evminovusa.com/watch/evminov-method-demo/",
+        videoId: "GDLVNWynWF0",
+      },
+      {
+        url: "https://evminovusa.com/fr/watch/evminov-method-demo/",
+        videoId: "GDLVNWynWF0",
+      },
+      {
+        url: "https://evminovusa.com/ru/watch/evminov-method-demo/",
+        videoId: "GDLVNWynWF0",
+      },
+      {
+        url: "https://evminovusa.com/watch/wall-mounting-setup-guide/",
+        videoId: "fP-biAHusGs",
+      },
+      {
+        url: "https://evminovusa.com/pl/watch/wall-mounting-setup-guide/",
+        videoId: "fP-biAHusGs",
+      },
+      {
+        url: "https://evminovusa.com/uk/watch/wall-mounting-setup-guide/",
+        videoId: "fP-biAHusGs",
+      },
+    ];
+    for (const { url, videoId } of expectedWatchPages) {
+      const entry = entries.find((e) => e.url === url);
+      expect(entry).toBeDefined();
+      expect(entry?.videos).toHaveLength(1);
+      const v = entry!.videos![0];
+      expect(v.player_loc).toBe(`https://www.youtube.com/embed/${videoId}`);
+      expect(v.content_loc).toBeUndefined();
+      expect(String(v.publication_date)).toMatch(
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$/
+      );
+      expect(v.title).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+      expect(v.description).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
     }
   });
 

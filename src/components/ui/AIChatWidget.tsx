@@ -22,7 +22,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { sendGTMEvent } from "@/lib/gtm";
+import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
 
 interface QuickLink {
   label: string;
@@ -475,6 +475,10 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
     try {
       const dataUrl = await compressImageToDataUrl(file);
       setAttachedImage(dataUrl);
+      sendGTMEvent("ai_chat_photo_upload", {
+        locale: lang,
+        page_path: pathname,
+      });
     } catch {
       // ignore
     }
@@ -537,7 +541,13 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
     setInput("");
     setAttachedImage(null);
     setLoading(true);
-    sendGTMEvent("ai_chat_message", { lang, has_image: Boolean(imageData) });
+    setClarityTag("ai_chat_engaged", "true");
+    sendGTMEvent("ai_chat_message", {
+      locale: lang,
+      has_image: Boolean(imageData),
+      message_count: nextHistory.filter((m) => m.role === "user").length,
+      page_path: pathname,
+    });
 
     try {
       const res = await fetch("/api/chat", {
@@ -558,6 +568,13 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
         quickLinks?: QuickLink[];
         followUps?: string[];
       };
+      if (data.recommendation) {
+        sendGTMEvent("ai_chat_recommendation_shown", {
+          product_title: data.recommendation.modelTitle,
+          board_width: data.recommendation.width,
+          locale: lang,
+        });
+      }
       setMessages([
         ...nextHistory,
         {
@@ -611,9 +628,8 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
         <div
           role="dialog"
           aria-label={t.title}
-          className={`fixed inset-x-3 bottom-[104px] z-[70] flex h-[min(580px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-[width,height] md:inset-x-auto md:bottom-6 md:right-6 ${
-            expanded ? "md:h-[min(680px,calc(100dvh-4rem))] md:w-[500px]" : "md:h-[580px] md:w-[410px]"
-          }`}
+          className={`fixed inset-x-3 bottom-[104px] z-[70] flex h-[min(580px,calc(100dvh-8.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-[width,height] md:inset-x-auto md:bottom-6 md:right-6 ${expanded ? "md:h-[min(680px,calc(100dvh-4rem))] md:w-[500px]" : "md:h-[580px] md:w-[410px]"
+            }`}
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-2 bg-slate-950 px-4 py-3 text-white">
@@ -668,11 +684,10 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                 className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
               >
                 <div
-                  className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
-                    m.role === "user"
+                  className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${m.role === "user"
                       ? "bg-teal-700 text-white"
                       : "bg-slate-100 text-slate-900"
-                  }`}
+                    }`}
                 >
                   {m.imagePreview && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -717,6 +732,15 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                     </p>
                     <a
                       href={m.recommendation.orderUrl}
+                      data-track-handled="true"
+                      onClick={() =>
+                        sendGTMEvent("ai_chat_order_click", {
+                          model_title: m.recommendation!.modelTitle,
+                          board_width: m.recommendation!.width,
+                          locale: lang,
+                          page_path: pathname,
+                        })
+                      }
                       className="mt-2.5 inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-teal-800"
                     >
                       <span>{m.recommendation.ctaLabel}</span>
@@ -734,16 +758,21 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                         href={ql.href}
                         target={ql.external ? "_blank" : undefined}
                         rel={ql.external ? "noopener noreferrer" : undefined}
+                        data-track-location={ql.external ? "ai_chat_chip" : undefined}
                         onClick={() => {
-                          if (ql.external) {
-                            sendGTMEvent("click_whatsapp", { location: "ai_chat_chip" });
+                            if (!ql.external) {
+                              sendGTMEvent("ai_chat_quicklink_click", {
+                                target_url: ql.href,
+                                locale: lang,
+                                page_path: pathname,
+                              });
+                            }
                           }
-                        }}
-                        className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${
-                          ql.external
+                        }
+                        className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${ql.external
                             ? "bg-[#16A34A] text-white hover:bg-emerald-600"
                             : "border border-teal-200 bg-teal-50 text-teal-900 hover:bg-teal-100"
-                        }`}
+                          }`}
                       >
                         <span>{ql.label}</span>
                         {!ql.external && <ArrowRight className="h-3 w-3 shrink-0" />}
@@ -763,7 +792,14 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                         <button
                           key={prompt}
                           type="button"
-                          onClick={() => void submitPrompt(prompt)}
+                          onClick={() => {
+                            sendGTMEvent("ai_chat_followup_click", {
+                              prompt: prompt.slice(0, 80),
+                              locale: lang,
+                              page_path: pathname,
+                            });
+                            void submitPrompt(prompt);
+                          }}
                           className="cursor-pointer rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-left text-[11px] font-semibold text-slate-700 transition hover:border-teal-500 hover:bg-teal-50/60 hover:text-teal-950"
                         >
                           {prompt}
@@ -781,7 +817,14 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                   <button
                     key={prompt}
                     type="button"
-                    onClick={() => void submitPrompt(prompt)}
+                    onClick={() => {
+                      sendGTMEvent("ai_chat_starter_click", {
+                        prompt: prompt.slice(0, 80),
+                        locale: lang,
+                        page_path: pathname,
+                      });
+                      void submitPrompt(prompt);
+                    }}
                     className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-[11.5px] font-semibold text-slate-800 shadow-2xs transition hover:border-teal-500 hover:bg-teal-50/50 hover:text-teal-900"
                   >
                     {prompt}
@@ -841,11 +884,10 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                 onClick={() => void toggleVoiceInput()}
                 aria-label={recording ? ex.micStopAria : ex.micStartAria}
                 title={recording ? ex.micStopAria : ex.micStartAria}
-                className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
-                  recording
+                className={`inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border transition ${recording
                     ? "border-rose-300 bg-rose-600 text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
-                }`}
+                  }`}
               >
                 {recording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
               </button>
@@ -871,7 +913,7 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => sendGTMEvent("click_whatsapp", { location: "ai_chat_footer" })}
+                data-track-location="ai_chat_footer"
                 className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-emerald-700 hover:underline"
               >
                 <MessageCircle className="h-3 w-3" />

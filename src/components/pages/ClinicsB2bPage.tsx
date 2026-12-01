@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,7 +26,12 @@ import {
 } from "@/data/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getCanonicalUrl, getLocalizedHref } from "@/lib/url";
-import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
+import {
+  getAttributionSummary,
+  sendGTMEvent,
+  setClarityTag,
+  trackLeadEvent,
+} from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 function formatAsciiInt(value: number): string {
@@ -83,6 +88,27 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [orderRef, setOrderRef] = useState<string | null>(null);
+  const roiInteractedRef = useRef(false);
+  const formStartedRef = useRef(false);
+
+  const trackRoiInteract = (control: string) => {
+    if (roiInteractedRef.current) return;
+    roiInteractedRef.current = true;
+    sendGTMEvent("b2b_roi_interact", {
+      control,
+      stations,
+      locale: lang,
+    });
+  };
+
+  const trackQuoteFormStart = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    sendGTMEvent("lead_form_start", {
+      form_name: "b2b_clinic_quote",
+      locale: lang,
+    });
+  };
 
   const discountRate = getDiscountRate(stations);
   const discountPercent = Math.round(discountRate * 100);
@@ -115,8 +141,8 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
 
   const handleSelectTier = (presetStations: number) => {
     setStations(presetStations);
-    sendGTMEvent("calculator_complete", {
-      lead_type: "b2b_tier_select",
+    setClarityTag("lead_channel", "b2b_quote");
+    sendGTMEvent("b2b_tier_select", {
       stations: presetStations,
       locale: lang,
     });
@@ -133,6 +159,11 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setErrorMsg(calc.errorInvalidEmail);
+      sendGTMEvent("lead_form_error", {
+        form_name: "b2b_clinic_quote",
+        reason: "invalid_email",
+        locale: lang,
+      });
       return;
     }
 
@@ -184,19 +215,37 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
 
       if (!response.ok || !data.ok) {
         setErrorMsg(data.error || calc.errorSubmitFailed);
+        sendGTMEvent("lead_form_error", {
+          form_name: "b2b_clinic_quote",
+          status: response.status,
+          locale: lang,
+        });
         return;
       }
 
       setOrderRef(data.orderRef || "EV-B2B-QUOTE");
-      sendGTMEvent("generate_lead", {
-        lead_type: "b2b_clinic_quote",
-        stations,
+      trackLeadEvent({
+        specificEvent: "b2b_clinic_quote_submit",
+        leadChannel: "b2b_quote",
+        leadTier: "high",
         value: netBundleTotal,
         currency,
+        productSlug: flagshipBoard.slug,
         locale: lang,
+        meta: {
+          stations,
+          discount_percent: discountPercent,
+          include_wall_panels: includeWallPanels,
+          include_stands: includeFreestandingStands,
+          has_phone: Boolean(phone.trim()),
+        },
       });
     } catch {
       setErrorMsg(calc.errorSubmitFailed);
+      sendGTMEvent("lead_form_error", {
+        form_name: "b2b_clinic_quote",
+        locale: lang,
+      });
     } finally {
       setSubmitting(false);
     }
@@ -273,9 +322,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    sendGTMEvent("click_whatsapp", { location: "clinics_hero" })
-                  }
+                  data-track-location="clinics_hero"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-emerald-300" />
@@ -533,7 +580,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                     <button
                       key={num}
                       type="button"
-                      onClick={() => setStations(num)}
+                      onClick={() => {
+                        setStations(num);
+                        trackRoiInteract("stations_preset");
+                      }}
                       className={`min-h-[44px] min-w-[44px] rounded-xl border px-3 text-sm font-black transition ${
                         stations === num
                           ? "border-teal-700 bg-teal-700 text-white"
@@ -552,7 +602,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                   max={10}
                   step={1}
                   value={stations}
-                  onChange={(e) => setStations(Number(e.target.value))}
+                  onChange={(e) => {
+                    setStations(Number(e.target.value));
+                    trackRoiInteract("stations_slider");
+                  }}
                   className="mt-4 w-full accent-teal-700"
                 />
               </div>
@@ -598,7 +651,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                     <input
                       type="checkbox"
                       checked={includeWallPanels}
-                      onChange={(e) => setIncludeWallPanels(e.target.checked)}
+                      onChange={(e) => {
+                        setIncludeWallPanels(e.target.checked);
+                        trackRoiInteract("addon_wall_panel");
+                      }}
                       className="mt-0.5 h-5 w-5 rounded border-slate-300 text-teal-700"
                     />
                     <span className="text-xs leading-relaxed">
@@ -613,9 +669,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                     <input
                       type="checkbox"
                       checked={includeFreestandingStands}
-                      onChange={(e) =>
-                        setIncludeFreestandingStands(e.target.checked)
-                      }
+                      onChange={(e) => {
+                        setIncludeFreestandingStands(e.target.checked);
+                        trackRoiInteract("addon_stands");
+                      }}
                       className="mt-0.5 h-5 w-5 rounded border-slate-300 text-teal-700"
                     />
                     <span className="text-xs leading-relaxed">
@@ -650,7 +707,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       max={60}
                       step={1}
                       value={weeklySessions}
-                      onChange={(e) => setWeeklySessions(Number(e.target.value))}
+                      onChange={(e) => {
+                        setWeeklySessions(Number(e.target.value));
+                        trackRoiInteract("weekly_sessions");
+                      }}
                       className="mt-2 w-full accent-emerald-600"
                     />
                   </div>
@@ -669,7 +729,10 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       max={75}
                       step={5}
                       value={sessionFee}
-                      onChange={(e) => setSessionFee(Number(e.target.value))}
+                      onChange={(e) => {
+                        setSessionFee(Number(e.target.value));
+                        trackRoiInteract("session_fee");
+                      }}
                       className="mt-2 w-full accent-emerald-600"
                     />
                   </div>
@@ -773,11 +836,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                         href={prefilledWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() =>
-                          sendGTMEvent("click_whatsapp", {
-                            location: "clinics_quote_success",
-                          })
-                        }
+                        data-track-location="clinics_calculator"
                         className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-black text-white shadow transition hover:bg-emerald-700"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" />
@@ -810,6 +869,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                         id="b2b-clinic-name"
                         type="text"
                         value={clinicName}
+                        onFocus={trackQuoteFormStart}
                         onChange={(e) => setClinicName(e.target.value)}
                         placeholder={calc.clinicNamePlaceholder}
                         className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base text-slate-950 focus:border-teal-700 focus:outline-none sm:text-sm"
@@ -828,6 +888,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                           id="b2b-contact-name"
                           type="text"
                           value={contactName}
+                          onFocus={trackQuoteFormStart}
                           onChange={(e) => setContactName(e.target.value)}
                           placeholder={calc.contactNamePlaceholder}
                           className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base text-slate-950 focus:border-teal-700 focus:outline-none sm:text-sm"
@@ -846,6 +907,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                           type="email"
                           required
                           value={email}
+                          onFocus={trackQuoteFormStart}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder={calc.emailPlaceholder}
                           className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base text-slate-950 focus:border-teal-700 focus:outline-none sm:text-sm"
@@ -928,11 +990,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                         href={prefilledWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() =>
-                          sendGTMEvent("click_whatsapp", {
-                            location: "clinics_calculator_form",
-                          })
-                        }
+                        data-track-location="clinics_bottom"
                         className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white sm:text-sm"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" />

@@ -86,6 +86,20 @@ function hasSchemaType(node, typeName) {
   return t === typeName || (Array.isArray(t) && t.includes(typeName));
 }
 
+function countSchemaType(node, typeName) {
+  if (!node || typeof node !== "object") return 0;
+  if (Array.isArray(node)) {
+    return node.reduce((sum, item) => sum + countSchemaType(item, typeName), 0);
+  }
+  let count = hasSchemaType(node, typeName) ? 1 : 0;
+  for (const val of Object.values(node)) {
+    if (val && typeof val === "object") {
+      count += countSchemaType(val, typeName);
+    }
+  }
+  return count;
+}
+
 function auditReturnPolicy(policy, relContext) {
   if (!policy || typeof policy !== "object") return;
   const fees = policy.returnFees;
@@ -417,21 +431,53 @@ function auditHtml(html, expectedCanonical, relContext) {
     recordError(relContext, "Missing <h1> heading");
   }
 
-  // 7. JSON-LD validity & no duplicate FAQPage schema
+  // 7. JSON-LD validity & no duplicate FAQPage schema + Watch Page video invariants
   const jsonLdRegex = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   let m;
   let jsonLdCount = 0;
   let faqSchemaCount = 0;
   let breadcrumbCount = 0;
+  let videoObjectCount = 0;
   while ((m = jsonLdRegex.exec(html)) !== null) {
     jsonLdCount++;
     try {
       const parsedJson = JSON.parse(m[1].trim());
       if (parsedJson["@type"] === "FAQPage") faqSchemaCount++;
       if (parsedJson["@type"] === "BreadcrumbList") breadcrumbCount++;
+      videoObjectCount += countSchemaType(parsedJson, "VideoObject");
       auditJsonLdTree(parsedJson, relContext);
     } catch (err) {
       recordError(relContext, `Invalid JSON-LD: ${err.message}`);
+    }
+  }
+  const isVideoWatchPage = /^(?:\/[a-z]{2})?\/watch\/[^/]+\/$/.test(parsed.pathname);
+  const hasYouTubeEmbedIframe =
+    /<iframe\b[^>]*\bsrc=["']https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//i.test(html);
+  if (isVideoWatchPage) {
+    if (videoObjectCount !== 1) {
+      recordError(
+        relContext,
+        `Dedicated watch page must emit exactly 1 VideoObject JSON-LD, found ${videoObjectCount}`
+      );
+    }
+    if (!hasYouTubeEmbedIframe) {
+      recordError(
+        relContext,
+        "Dedicated watch page is missing above-the-fold YouTube embed <iframe> in SSR HTML"
+      );
+    }
+  } else {
+    if (videoObjectCount > 0) {
+      recordError(
+        relContext,
+        `VideoObject JSON-LD must not be emitted on non-watch page (found ${videoObjectCount})`
+      );
+    }
+    if (hasYouTubeEmbedIframe) {
+      recordError(
+        relContext,
+        "YouTube embed <iframe> must not appear in SSR HTML on non-watch pages"
+      );
     }
   }
   if (jsonLdCount === 0) recordWarning(relContext, "No JSON-LD found");
@@ -524,6 +570,22 @@ async function runStaticAudit() {
   }
   if (!xml.includes("<video:player_loc>") || !xml.includes("<video:publication_date>2025-09-01T12:00:00+00:00</video:publication_date>")) {
     recordError("SitemapVideo", "out/sitemap.xml is missing <video:player_loc> or <video:publication_date>2025-09-01T12:00:00+00:00</video:publication_date>");
+  }
+  const urlBlockRegex = /<url>([\s\S]*?)<\/url>/gi;
+  let urlBlockMatch;
+  while ((urlBlockMatch = urlBlockRegex.exec(xml)) !== null) {
+    const block = urlBlockMatch[1];
+    const locMatch = block.match(/<loc>\s*(https?:\/\/[^<\s]+)\s*<\/loc>/i);
+    if (!locMatch) continue;
+    const locUrl = new URL(locMatch[1].trim());
+    const videoTagCount = (block.match(/<video:video>/g) || []).length;
+    const isWatchSlug = /^(?:\/[a-z]{2})?\/watch\/[^/]+\/$/.test(locUrl.pathname);
+    if (!isWatchSlug && videoTagCount > 0) {
+      recordError("SitemapVideo", `Non-watch sitemap URL ${locUrl.pathname} must not include <video:video>`);
+    }
+    if (isWatchSlug && videoTagCount !== 1) {
+      recordError("SitemapVideo", `Watch sitemap URL ${locUrl.pathname} must include exactly 1 <video:video>, found ${videoTagCount}`);
+    }
   }
   if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(xml)) {
     recordError("SitemapXml", "out/sitemap.xml contains unescaped '&' entity");

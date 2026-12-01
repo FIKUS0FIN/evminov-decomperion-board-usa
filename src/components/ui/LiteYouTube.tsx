@@ -14,6 +14,7 @@ interface LiteYouTubeProps {
   subtitle?: string;
   featured?: boolean;
   playAriaPrefix?: string;
+  watchHref?: string;
 }
 
 export function LiteYouTube({
@@ -25,6 +26,7 @@ export function LiteYouTube({
   subtitle,
   featured = false,
   playAriaPrefix = "Play video",
+  watchHref,
 }: LiteYouTubeProps) {
   const [activated, setActivated] = useState(false);
 
@@ -130,12 +132,12 @@ export function LiteYouTube({
       )}
       {!activated && (
         <noscript>
-          <iframe
-            className="h-full w-full"
-            src={`https://www.youtube.com/embed/${videoId}`}
-            title={title}
-            allowFullScreen
-          />
+          <a
+            href={watchHref || `https://www.youtube.com/watch?v=${videoId}`}
+            className="block p-4 text-sm font-bold text-emerald-300 underline"
+          >
+            {title}
+          </a>
         </noscript>
       )}
     </div>

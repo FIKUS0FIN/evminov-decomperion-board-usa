@@ -223,6 +223,7 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
               </div>
               <Link
                 href={getLocalizedHref("/order/", lang)}
+                data-track-location="heritage_roi_order"
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-black text-slate-950 transition hover:bg-emerald-400"
               >
                 <span>{c.ctaReserve}</span>

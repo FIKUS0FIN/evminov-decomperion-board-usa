@@ -238,6 +238,14 @@ export function Footer({ lang }: { lang: Locale }) {
                   {fc.guidesLink}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={getLocalizedHref("/watch/", lang)}
+                  className="font-semibold text-emerald-300 transition hover:text-emerald-200"
+                >
+                  {fc.videosLink}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -270,6 +278,7 @@ export function Footer({ lang }: { lang: Locale }) {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-location="footer_whatsapp"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-2.5 py-1.5 font-extrabold text-emerald-300 ring-1 ring-emerald-400/30 transition hover:bg-emerald-500 hover:text-slate-950"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
@@ -576,6 +585,7 @@ export function Footer({ lang }: { lang: Locale }) {
               href={usHref}
               hrefLang={getRegionalHreflang(lang, "US")}
               aria-current={!IS_CANADA ? "true" : undefined}
+              data-track-location="footer_store_switch"
               className={`inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 font-bold transition ${
                 !IS_CANADA
                   ? "border border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
@@ -588,6 +598,7 @@ export function Footer({ lang }: { lang: Locale }) {
               href={caHref}
               hrefLang={getRegionalHreflang(lang, "CA")}
               aria-current={IS_CANADA ? "true" : undefined}
+              data-track-location="footer_store_switch"
               className={`inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 font-bold transition ${
                 IS_CANADA
                   ? "border border-emerald-400/50 bg-emerald-500/15 text-emerald-300"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -14,7 +14,7 @@ import { Locale } from "@/i18n/types";
 import { PRODUCTS } from "@/data/products";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { getAttributionSummary, sendGTMEvent } from "@/lib/gtm";
+import { getAttributionSummary, sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
 
 interface LeadMagnetCopy {
   badge: string;
@@ -240,6 +240,16 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
   const [wantNewYearVip, setWantNewYearVip] = useState(true);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const formStartedRef = useRef(false);
+
+  const trackFormStart = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    sendGTMEvent("lead_form_start", {
+      form_name: "vip_lead_magnet",
+      locale: lang,
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -247,7 +257,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
     setBusy(true);
     const attr = getAttributionSummary();
     try {
-      await fetch("/api/submit-order", {
+      const res = await fetch("/api/submit-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -270,14 +280,33 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
           lang,
         }),
       });
+      if (!res.ok) {
+        sendGTMEvent("lead_form_error", {
+          form_name: "vip_lead_magnet",
+          status: res.status,
+          locale: lang,
+        });
+      } else {
+        trackLeadEvent({
+          specificEvent: "vip_lead_magnet_submit",
+          leadChannel: "vip_kit",
+          leadTier: "high",
+          value: minDirect,
+          productSlug: "3-piece-travel-board",
+          locale: lang,
+          meta: {
+            want_lmn: wantLmn,
+            want_new_year_vip: wantNewYearVip,
+            has_phone: Boolean(phone.trim()),
+          },
+        });
+      }
       setSent(true);
-      sendGTMEvent("vip_lead_magnet_submit", {
-        want_lmn: wantLmn,
-        want_new_year_vip: wantNewYearVip,
-        has_phone: Boolean(phone.trim()),
+    } catch {
+      sendGTMEvent("lead_form_error", {
+        form_name: "vip_lead_magnet",
         locale: lang,
       });
-    } catch {
       setSent(true);
     } finally {
       setBusy(false);
@@ -348,7 +377,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                     href={SITE_CONFIG.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => sendGTMEvent("click_whatsapp", { location: "vip_kit_success" })}
+                    data-track-location="vip_kit_success"
                     className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-xs font-extrabold text-white shadow transition hover:bg-emerald-600"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
@@ -361,6 +390,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                     <input
                       type="text"
                       value={name}
+                      onFocus={trackFormStart}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={c.namePlaceholder}
                       aria-label={c.namePlaceholder}
@@ -372,6 +402,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                       type="email"
                       required
                       value={email}
+                      onFocus={trackFormStart}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={c.emailPlaceholder}
                       aria-label={c.emailPlaceholder}
@@ -382,6 +413,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                     <input
                       type="tel"
                       value={phone}
+                      onFocus={trackFormStart}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={c.phonePlaceholder}
                       aria-label={c.phonePlaceholder}
@@ -422,7 +454,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                     href={SITE_CONFIG.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => sendGTMEvent("click_whatsapp", { location: "vip_kit_card" })}
+                    data-track-location="vip_kit_card"
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />

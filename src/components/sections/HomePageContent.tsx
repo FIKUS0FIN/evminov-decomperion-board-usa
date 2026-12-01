@@ -38,7 +38,6 @@ import {
   FaqJsonLd,
   HomepageRichSchemas,
   ImageLicenseJsonLd,
-  VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
 
 const HERO_VIDEO_TEASER: Record<
@@ -102,7 +101,6 @@ export function HomePageContent({ lang }: { lang: Locale }) {
     <>
       <HomepageRichSchemas lang={lang} />
       <FaqJsonLd faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
-      <VideoObjectJsonLd lang={lang} />
       <ImageLicenseJsonLd
         lang={lang}
         images={[
@@ -151,6 +149,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
             <div className="mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={getLocalizedHref("/order/", lang)}
+                data-track-location="hero_order_cta"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-black text-slate-950 shadow-xl transition hover:bg-emerald-400 sm:w-auto"
               >
                 <span>{h.ctaPrimary}</span>
@@ -167,6 +166,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-location="hero_whatsapp"
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl bg-[#16A34A] px-3.5 py-3 text-xs font-extrabold text-white shadow-lg transition hover:bg-emerald-500 sm:px-4 sm:py-3.5 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
@@ -187,6 +187,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                   "/guides/hsa-fsa-spinal-decompression-lmn-guide/",
                   lang
                 )}
+                data-track-location="hero_hsa_guide"
                 className="underline decoration-emerald-400/60 underline-offset-2 hover:text-emerald-200"
               >
                 {h.hsaSavedNote}:{" "}
@@ -507,6 +508,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
           </div>
           <Link
             href={getLocalizedHref("/order/", lang)}
+            data-track-location="home_bottom_order_cta"
             className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-emerald-400 px-7 py-4 text-sm font-black text-slate-950 shadow-xl transition hover:bg-emerald-300"
           >
             <ShieldCheck className="h-5 w-5" />

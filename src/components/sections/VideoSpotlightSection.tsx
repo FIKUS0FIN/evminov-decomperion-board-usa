@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -8,6 +9,8 @@ import {
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { getLocalizedHref } from "@/lib/url";
+import { getVideoWatchUi } from "@/data/videos";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 
 interface VideoChapter {
@@ -426,15 +429,24 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
               </p>
             </div>
 
-            <a
-              href={SITE_CONFIG.youtubeChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur transition hover:border-emerald-400/60 hover:bg-white/15 md:self-end"
-            >
-              <span>{c.channelCta}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-emerald-300" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-end">
+              <Link
+                href={getLocalizedHref("/watch/", lang)}
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-extrabold text-emerald-200 backdrop-blur transition hover:border-emerald-400/80 hover:bg-emerald-500/25"
+              >
+                <span>{getVideoWatchUi(lang).breadcrumbVideos}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={SITE_CONFIG.youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur transition hover:border-emerald-400/60 hover:bg-white/15"
+              >
+                <span>{c.channelCta}</span>
+                <ExternalLink className="h-3.5 w-3.5 text-emerald-300" />
+              </a>
+            </div>
           </div>
 
           {/* 12-Col Asymmetric Cinema Grid */}
@@ -450,13 +462,23 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 badge={c.video1Badge}
                 durationLabel="4:15"
                 playAriaPrefix={PLAY_VIDEO_PREFIX[lang]}
+                watchHref={getLocalizedHref("/watch/evminov-method-demo/", lang)}
               />
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                  <span>{c.chaptersHeading}</span>
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                    <span>{c.chaptersHeading}</span>
+                  </p>
+                  <Link
+                    href={getLocalizedHref("/watch/evminov-method-demo/", lang)}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 hover:underline"
+                  >
+                    <span>{getVideoWatchUi(lang).openWatchPageShort}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   {c.chapters.map((chapter) => (
                     <div
@@ -488,7 +510,15 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 badge={c.video2Badge}
                 durationLabel="3:40"
                 playAriaPrefix={PLAY_VIDEO_PREFIX[lang]}
+                watchHref={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
               />
+              <Link
+                href={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
+                className="inline-flex items-center gap-1.5 self-start text-xs font-bold text-emerald-300 hover:underline"
+              >
+                <span>{getVideoWatchUi(lang).watchFullPageLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
 
               <div className="flex flex-1 flex-col justify-between rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-slate-900/70 to-slate-950/90 p-5 backdrop-blur-sm">
                 <div>

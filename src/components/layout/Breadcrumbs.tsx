@@ -13,6 +13,27 @@ const SEGMENT_LABELS: Record<string, Record<Locale, string>> = {
   compare: { en: "Compare", es: "Comparar", fr: "Comparer", de: "Vergleich", pl: "Porównanie", nl: "Vergelijken", uk: "Порівняння", ru: "Сравнение" },
   conditions: { en: "Spine Goals", es: "Objetivos", fr: "Objectifs", de: "Rückenziele", pl: "Programy", nl: "Rugdoelen", uk: "Програми", ru: "Программы" },
   guides: { en: "Guides", es: "Guías", fr: "Guides", de: "Ratgeber", pl: "Poradniki", nl: "Gidsen", uk: "Гайди", ru: "Статьи" },
+  watch: { en: "Watch Videos", es: "Videos", fr: "Vidéos", de: "Videos", pl: "Wideo", nl: "Video's", uk: "Відео", ru: "Видео" },
+  "evminov-method-demo": {
+    en: "Evminov Method Demo",
+    es: "Demostración del Método Evminov",
+    fr: "Démo Méthode Evminov",
+    de: "Evminov Methoden-Demo",
+    pl: "Pokaz Metody Jewminowa",
+    nl: "Evminov Methode Demo",
+    uk: "Демонстрація методики Євмінова",
+    ru: "Демонстрация методики Евминова",
+  },
+  "wall-mounting-setup-guide": {
+    en: "Wall Mounting & Setup Guide",
+    es: "Guía de Montaje en Pared",
+    fr: "Guide de Fixation Murale",
+    de: "Wandmontage-Anleitung",
+    pl: "Instrukcja Montażu Ściennego",
+    nl: "Wandmontage Gids",
+    uk: "Інструкція монтажу на стіну",
+    ru: "Инструкция по монтажу к стене",
+  },
   shipping: { en: "US, CA, EU & Global Shipping", es: "Envíos EE. UU., Canadá, UE y Mundo", fr: "Livraison USA, Canada, UE & Monde", de: "USA, Kanada, EU & Weltweiter Versand", pl: "Wysyłka Polska, UE, USA i Świat", nl: "Verzending NL, BE, EU, VS & Wereldwijd", uk: "Доставка США, Канада, ЄС і Світ", ru: "Доставка США, Канада, ЕС и Мир" },
   centers: { en: "Heritage 1996", es: "Historia 1996", fr: "Histoire 1996", de: "Tradition 1996", pl: "Dziedzictwo 1996", nl: "Erfgoed 1996", uk: "Історія 1996", ru: "История 1996" },
   calculator: { en: "Angle Calculator", es: "Calculadora", fr: "Calculateur", de: "Winkelrechner", pl: "Kalkulator kąta", nl: "Hoekcalculator", uk: "Калькулятор", ru: "Калькулятор" },
@@ -84,7 +105,7 @@ export function Breadcrumbs({ lang }: { lang: Locale }) {
   const hasDetailBreadcrumbSchema =
     segments[0] === "clinics" ||
     (segments.length >= 2 &&
-      ["conditions", "guides", "compare", "shipping"].includes(segments[0]));
+      ["conditions", "guides", "compare", "shipping", "watch"].includes(segments[0]));
 
   return (
     <div className="border-b border-slate-100 bg-slate-50/70">

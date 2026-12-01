@@ -25,7 +25,6 @@ import {
 import { IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
-import { sendGTMEvent } from "@/lib/gtm";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
 import { HEADER_EXTRA } from "@/i18n/locales/chrome";
 
@@ -357,6 +356,7 @@ export function Header({ lang }: { lang: Locale }) {
             <a
               href={sisterStoreHref}
               hrefLang={getRegionalHreflang(lang, sisterRegion)}
+              data-track-location="header_store_switch"
               className="hidden sm:inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-slate-200 transition hover:border-emerald-400/50 hover:bg-white/10 hover:text-white"
             >
               <span>{IS_CANADA ? "🇺🇸 USA (USD)" : "🇨🇦 Canada (CAD)"}</span>
@@ -403,6 +403,9 @@ export function Header({ lang }: { lang: Locale }) {
                     key={loc}
                     href={getLocalizedHref(switchBasePath, loc)}
                     hrefLang={getRegionalHreflang(loc)}
+                    data-track-event="language_switch"
+                    data-track-locale={loc}
+                    data-track-location="header_lang"
                     className={`shrink-0 rounded px-1.5 py-1 text-[11px] font-bold transition ${
                       active
                         ? "bg-emerald-500 text-slate-950"
@@ -495,7 +498,7 @@ export function Header({ lang }: { lang: Locale }) {
               href={SITE_CONFIG.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => sendGTMEvent("click_whatsapp", { location: "header_pill" })}
+              data-track-location="header_pill"
               className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-[#16A34A] hover:text-white"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
@@ -525,7 +528,7 @@ export function Header({ lang }: { lang: Locale }) {
             <Link
               href={getLocalizedHref("/order/", lang)}
               aria-label={hl.cartOrder}
-              onClick={() => sendGTMEvent("click_order_cta", { location: "header_cart" })}
+              data-track-location="header_cart"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#EFF3F8] px-3 py-2 text-xs font-extrabold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white sm:px-4 sm:text-[13px]"
             >
               <ShoppingCart className="h-4 w-4 shrink-0" />
@@ -609,6 +612,7 @@ export function Header({ lang }: { lang: Locale }) {
                   href={usStoreHref}
                   hrefLang={getRegionalHreflang(lang, "US")}
                   aria-current={!IS_CANADA ? "true" : undefined}
+                  data-track-location="header_store_switch"
                   className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-xs font-extrabold transition ${
                     !IS_CANADA
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900"
@@ -621,6 +625,7 @@ export function Header({ lang }: { lang: Locale }) {
                   href={caStoreHref}
                   hrefLang={getRegionalHreflang(lang, "CA")}
                   aria-current={IS_CANADA ? "true" : undefined}
+                  data-track-location="header_store_switch"
                   className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-xs font-extrabold transition ${
                     IS_CANADA
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900"
@@ -634,7 +639,7 @@ export function Header({ lang }: { lang: Locale }) {
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => sendGTMEvent("click_whatsapp", { location: "mobile_drawer" })}
+                data-track-location="mobile_drawer"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700"
               >
                 <MessageCircle className="h-4 w-4" />

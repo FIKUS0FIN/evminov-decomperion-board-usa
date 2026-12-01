@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Star, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
@@ -24,6 +24,7 @@ import { buildPrefilledOrderUrl, getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { IS_CANADA } from "@/lib/region-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
+import { sendEcommerceEvent, sendGTMEvent } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import {
@@ -430,6 +431,31 @@ export function ProductDetailView({
       getProductPrice(product, "standard", shipping)
   );
   const shownPrice = applyHsaSavings ? calculateHsaPrice(activePrice) : activePrice;
+  const viewTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (viewTrackedRef.current) return;
+    viewTrackedRef.current = true;
+    sendEcommerceEvent("view_item", {
+      value: activePrice,
+      items: [
+        {
+          item_id: product.sku,
+          item_name: product.name,
+          item_brand: "Evminov",
+          item_category: "Spine Decompression Board",
+          item_variant: `${boardWidth}_${shipping}`,
+          price: activePrice,
+          quantity: 1,
+        },
+      ],
+      extraParams: {
+        product_slug: product.slug,
+        locale: lang,
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.slug]);
 
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
   const regionalBrief = getRegionalMarketBrief({
@@ -550,7 +576,16 @@ export function ProductDetailView({
               <div className="mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => setShipping("express")}
+                  onClick={() => {
+                    setShipping("express");
+                    sendGTMEvent("select_item_variant", {
+                      product_slug: product.slug,
+                      variant_type: "shipping",
+                      variant_value: "express",
+                      price: getProductPrice(product, boardWidth, "express"),
+                      locale: lang,
+                    });
+                  }}
                   className={`min-h-[56px] rounded-xl border p-3 text-left text-xs transition ${
                     shipping === "express"
                       ? "border-teal-700 bg-white font-bold text-slate-950 shadow-sm"
@@ -564,7 +599,16 @@ export function ProductDetailView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShipping("direct")}
+                  onClick={() => {
+                    setShipping("direct");
+                    sendGTMEvent("select_item_variant", {
+                      product_slug: product.slug,
+                      variant_type: "shipping",
+                      variant_value: "direct",
+                      price: getProductPrice(product, boardWidth, "direct"),
+                      locale: lang,
+                    });
+                  }}
                   className={`min-h-[56px] rounded-xl border p-3 text-left text-xs transition ${
                     shipping === "direct"
                       ? "border-teal-700 bg-white font-bold text-slate-950 shadow-sm"
@@ -580,6 +624,7 @@ export function ProductDetailView({
               <div className="mt-3 border-t border-slate-200 pt-2.5">
                 <Link
                   href={`${getLocalizedHref("/guides/hsa-fsa-spinal-decompression-lmn-guide/", lang)}#lmn-builder`}
+                  data-track-location="pdp_lmn_helper"
                   className="inline-flex items-center text-xs font-bold text-teal-800 hover:underline"
                 >
                   {cro.lmnHelperLink}
@@ -595,7 +640,16 @@ export function ProductDetailView({
               <div className="mt-2 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => setBoardWidth("standard")}
+                  onClick={() => {
+                    setBoardWidth("standard");
+                    sendGTMEvent("select_item_variant", {
+                      product_slug: product.slug,
+                      variant_type: "width",
+                      variant_value: "standard",
+                      price: getProductPrice(product, "standard", shipping),
+                      locale: lang,
+                    });
+                  }}
                   className={`min-h-[56px] rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition ${
                     boardWidth === "standard"
                       ? "border-slate-950 bg-slate-950 text-white"
@@ -609,7 +663,16 @@ export function ProductDetailView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setBoardWidth("wide")}
+                  onClick={() => {
+                    setBoardWidth("wide");
+                    sendGTMEvent("select_item_variant", {
+                      product_slug: product.slug,
+                      variant_type: "width",
+                      variant_value: "wide",
+                      price: getProductPrice(product, "wide", shipping),
+                      locale: lang,
+                    });
+                  }}
                   className={`min-h-[56px] rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition ${
                     boardWidth === "wide"
                       ? "border-slate-950 bg-slate-950 text-white"
@@ -636,7 +699,16 @@ export function ProductDetailView({
                   <button
                     key={f}
                     type="button"
-                    onClick={() => setSelectedFinish(f)}
+                    onClick={() => {
+                      setSelectedFinish(f);
+                      sendGTMEvent("select_item_variant", {
+                        product_slug: product.slug,
+                        variant_type: "finish",
+                        variant_value: f,
+                        price: activePrice,
+                        locale: lang,
+                      });
+                    }}
                     className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-bold transition ${
                       selectedFinish === f
                         ? "bg-slate-950 text-white"
@@ -658,6 +730,30 @@ export function ProductDetailView({
                   shipping,
                   step: 1,
                 }).replace("#order-form", "")}&width=${boardWidth}#order-form`}
+                data-track-handled="true"
+                onClick={() =>
+                  sendEcommerceEvent("begin_checkout", {
+                    value: activePrice,
+                    items: [
+                      {
+                        item_id: product.sku,
+                        item_name: product.name,
+                        item_brand: "Evminov",
+                        item_category: "Spine Decompression Board",
+                        item_variant: `${boardWidth}_${shipping}`,
+                        price: activePrice,
+                        quantity: 1,
+                      },
+                    ],
+                    extraParams: {
+                      location: "pdp_primary",
+                      product_slug: product.slug,
+                      board_width: boardWidth,
+                      shipping_mode: shipping,
+                      locale: lang,
+                    },
+                  })
+                }
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-6 py-4 text-sm font-black text-white shadow-lg transition hover:bg-teal-800"
               >
                 <span>{ui.orderModel}</span>
@@ -672,6 +768,46 @@ export function ProductDetailView({
                   stand: true,
                   step: 1,
                 }).replace("#order-form", "")}&width=${boardWidth}#order-form`}
+                data-track-handled="true"
+                onClick={() => {
+                  const standItem = OFFICIAL_ACCESSORIES.find(
+                    (a) => a.id === "ladder-stand-4pc"
+                  );
+                  const standPrice = standItem?.priceUsd ?? 0;
+                  sendEcommerceEvent("begin_checkout", {
+                    value: activePrice + standPrice,
+                    items: [
+                      {
+                        item_id: product.sku,
+                        item_name: product.name,
+                        item_brand: "Evminov",
+                        item_category: "Spine Decompression Board",
+                        item_variant: `${boardWidth}_${shipping}`,
+                        price: activePrice,
+                        quantity: 1,
+                      },
+                      ...(standItem
+                        ? [
+                            {
+                              item_id: standItem.sku,
+                              item_name: standItem.name.en,
+                              item_brand: "Evminov",
+                              item_category: "Accessory",
+                              price: standItem.priceUsd,
+                              quantity: 1,
+                            },
+                          ]
+                        : []),
+                    ],
+                    extraParams: {
+                      location: "pdp_add_stand",
+                      product_slug: product.slug,
+                      board_width: boardWidth,
+                      shipping_mode: shipping,
+                      locale: lang,
+                    },
+                  });
+                }}
                 className="inline-flex items-center justify-center rounded-2xl border border-slate-300 px-5 py-4 text-xs font-bold text-slate-900 hover:bg-slate-50"
               >
                 + {ui.addStand}
@@ -853,6 +989,28 @@ export function ProductDetailView({
                   </span>
                   <Link
                     href={`${getLocalizedHref("/order/", lang)}?product=${product.slug}&width=${boardWidth}&addon=${acc.id}&step=1#order-form`}
+                    data-track-handled="true"
+                    onClick={() =>
+                      sendEcommerceEvent("add_to_cart", {
+                        value: acc.priceUsd,
+                        items: [
+                          {
+                            item_id: acc.sku,
+                            item_name: acc.name.en,
+                            item_brand: "Evminov",
+                            item_category: "Accessory",
+                            price: acc.priceUsd,
+                            quantity: 1,
+                          },
+                        ],
+                        extraParams: {
+                          location: "pdp_accessory",
+                          addon_id: acc.id,
+                          product_slug: product.slug,
+                          locale: lang,
+                        },
+                      })
+                    }
                     className="rounded-lg bg-slate-950 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-teal-700"
                   >
                     {accCopy.addToOrder} →
