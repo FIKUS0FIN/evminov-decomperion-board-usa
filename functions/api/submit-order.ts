@@ -47,18 +47,6 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const mode = String(payload.mode || "order_reservation").slice(0, 40);
     const sessionUser = await getSessionUser(request, env);
 
-    // Mandatory login before placing an order reservation
-    if (mode === "order_reservation" && env.DB && !sessionUser) {
-      return new Response(
-        JSON.stringify({
-          ok: false,
-          code: "AUTH_REQUIRED",
-          error: "Please sign in with Google or Email & Password before placing an order.",
-        }),
-        { status: 401, headers: { "Content-Type": "application/json; charset=utf-8" } }
-      );
-    }
-
     const name = String(payload.name || sessionUser?.name || "").trim().slice(0, 120);
     const email = normalizeEmail(payload.email || sessionUser?.email || "");
     const phone = String(payload.phone || sessionUser?.phone || "").trim().slice(0, 40);
@@ -73,6 +61,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const address = String(payload.address || "").trim().slice(0, 220);
     const notes = String(payload.notes || "").trim().slice(0, 5000);
     const lang = String(payload.lang || "en").slice(0, 10);
+
+    if (mode === "order_reservation" && !name) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Customer name is required." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return new Response(
@@ -180,7 +175,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         customer_email: email,
         billing_address_collection: "auto",
         success_url: `${siteOrigin}/welcome/?order=${orderRef}`,
-        cancel_url: `${siteOrigin}/order/?product=${encodeURIComponent(product)}&step=3`,
+        cancel_url: `${siteOrigin}${localePrefix}/order/?product=${encodeURIComponent(product)}&step=2`,
         "line_items[0][price_data][currency]": stripeCurrency,
         "line_items[0][price_data][product_data][name]": `${productName} (${finish}, ${shipping})`,
         "line_items[0][price_data][unit_amount]": String(Math.round(totalUsd * 100)),

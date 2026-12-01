@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Lock, LogOut, MessageCircle, Mic, MicOff, ShieldCheck, Truck } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Lock,
+  LogOut,
+  MessageCircle,
+  Mic,
+  MicOff,
+  Package,
+  ShieldCheck,
+  Truck,
+  UserCheck,
+} from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
@@ -49,15 +61,152 @@ import {
   trackLeadEvent,
 } from "@/lib/gtm";
 
-const CONTINUE_ORDER_CTA: Record<Locale, string> = {
-  en: "Continue Making Order →",
-  es: "Continuar con el pedido →",
-  fr: "Continuer la commande →",
-  de: "Bestellung fortsetzen →",
-  pl: "Kontynuuj zamówienie →",
-  nl: "Ga verder met bestellen →",
-  uk: "Продовжити оформлення →",
-  ru: "Продолжить оформление →",
+interface FastOrderCopy {
+  step1Label: string;
+  step2Label: string;
+  continueStep2: string;
+  payNowBtn: string;
+  accessoriesToggle: string;
+  accessoriesAddedSuffix: string;
+  notesToggle: string;
+  guestBadge: string;
+  signInToggle: string;
+  hideSignInToggle: string;
+  autofilledBadge: string;
+  mobileTotalLabel: string;
+  shippingRegionNote: string;
+  editConfigBtn: string;
+}
+
+export const FAST_ORDER_COPY: Record<Locale, FastOrderCopy> = {
+  en: {
+    step1Label: "1. Board & Shipping",
+    step2Label: "2. Delivery & Pay",
+    continueStep2: "Continue to Delivery & Pay",
+    payNowBtn: "Continue to Secure Checkout",
+    accessoriesToggle: "Add Official Accessories (Optional)",
+    accessoriesAddedSuffix: "selected",
+    notesToggle: "Add delivery note or voice memo (optional)",
+    guestBadge: "Guest checkout enabled — no account required. Order tracking link sent to email.",
+    signInToggle: "Have an account? Sign in to autofill",
+    hideSignInToggle: "Hide sign in",
+    autofilledBadge: "Account connected (details autofilled)",
+    mobileTotalLabel: "Total",
+    shippingRegionNote: "Direct international air courier selected automatically for destinations outside US & Canada.",
+    editConfigBtn: "Edit",
+  },
+  es: {
+    step1Label: "1. Tabla y Envío",
+    step2Label: "2. Entrega y Pago",
+    continueStep2: "Continuar a Entrega y Pago",
+    payNowBtn: "Continuar al Pago Seguro",
+    accessoriesToggle: "Añadir Accesorios Oficiales (Opcional)",
+    accessoriesAddedSuffix: "seleccionados",
+    notesToggle: "Añadir nota de entrega o voz (opcional)",
+    guestBadge: "Compra sin registro — no necesitas cuenta. Seguimiento enviado a tu correo.",
+    signInToggle: "¿Ya tienes cuenta? Inicia sesión para autocompletar",
+    hideSignInToggle: "Ocultar acceso",
+    autofilledBadge: "Cuenta conectada (datos autocompletados)",
+    mobileTotalLabel: "Total",
+    shippingRegionNote: "Envío directo internacional seleccionado automáticamente fuera de EE. UU. y Canadá.",
+    editConfigBtn: "Editar",
+  },
+  fr: {
+    step1Label: "1. Planche & Livraison",
+    step2Label: "2. Coordonnées & Paiement",
+    continueStep2: "Continuer vers Livraison & Paiement",
+    payNowBtn: "Passer au Paiement Sécurisé",
+    accessoriesToggle: "Ajouter des Accessoires Officiels (Optionnel)",
+    accessoriesAddedSuffix: "sélectionné(s)",
+    notesToggle: "Ajouter une note ou mémo vocal (optionnel)",
+    guestBadge: "Commande sans compte activée — lien de suivi envoyé directement par e-mail.",
+    signInToggle: "Déjà un compte ? Se connecter pour préremplir",
+    hideSignInToggle: "Masquer la connexion",
+    autofilledBadge: "Compte connecté (coordonnées préremplies)",
+    mobileTotalLabel: "Total",
+    shippingRegionNote: "Expédition directe internationale sélectionnée automatiquement hors USA & Canada.",
+    editConfigBtn: "Modifier",
+  },
+  de: {
+    step1Label: "1. Board & Versand",
+    step2Label: "2. Lieferung & Zahlung",
+    continueStep2: "Weiter zu Lieferung & Zahlung",
+    payNowBtn: "Zur Sicheren Zahlung",
+    accessoriesToggle: "Offizielles Zubehör hinzufügen (Optional)",
+    accessoriesAddedSuffix: "ausgewählt",
+    notesToggle: "Lieferhinweis oder Sprachnotiz hinzufügen (optional)",
+    guestBadge: "Gast-Checkout aktiv — kein Konto nötig. Sendungsverfolgung per E-Mail.",
+    signInToggle: "Bereits ein Konto? Zum Ausfüllen anmelden",
+    hideSignInToggle: "Anmeldung ausblenden",
+    autofilledBadge: "Konto verbunden (Daten automatisch ausgefüllt)",
+    mobileTotalLabel: "Gesamt",
+    shippingRegionNote: "Direktversand wird außerhalb der USA & Kanadas automatisch gewählt.",
+    editConfigBtn: "Ändern",
+  },
+  pl: {
+    step1Label: "1. Ławka i Dostawa",
+    step2Label: "2. Dane i Płatność",
+    continueStep2: "Przejdź do Danych i Płatności",
+    payNowBtn: "Przejdź do Bezpiecznej Płatności",
+    accessoriesToggle: "Dodaj Oficjalne Akcesoria (Opcjonalnie)",
+    accessoriesAddedSuffix: "wybrano",
+    notesToggle: "Dodaj uwagę do dostawy lub notatkę głosową (opcjonalnie)",
+    guestBadge: "Szybkie zakupy bez rejestracji — link do śledzenia wyślemy na e-mail.",
+    signInToggle: "Masz już konto? Zaloguj się, aby uzupełnić dane",
+    hideSignInToggle: "Ukryj logowanie",
+    autofilledBadge: "Konto połączone (dane uzupełnione)",
+    mobileTotalLabel: "Suma",
+    shippingRegionNote: "Bezpośredni kurier lotniczy wybrany automatycznie dla dostaw poza USA i Kanadę.",
+    editConfigBtn: "Zmień",
+  },
+  nl: {
+    step1Label: "1. Board & Verzending",
+    step2Label: "2. Gegevens & Betalen",
+    continueStep2: "Verder naar Gegevens & Betalen",
+    payNowBtn: "Naar Veilig Afrekenen",
+    accessoriesToggle: "Officiële Accessoires Toevoegen (Optioneel)",
+    accessoriesAddedSuffix: "geselecteerd",
+    notesToggle: "Bezorgnotitie of spraakmemo toevoegen (optioneel)",
+    guestBadge: "Afrekenen als gast — geen account vereist. Track & trace per e-mail.",
+    signInToggle: "Al een account? Inloggen om vooraf in te vullen",
+    hideSignInToggle: "Inloggen verbergen",
+    autofilledBadge: "Account gekoppeld (gegevens ingevuld)",
+    mobileTotalLabel: "Totaal",
+    shippingRegionNote: "Internationale directe koerier automatisch geselecteerd buiten de VS & Canada.",
+    editConfigBtn: "Wijzig",
+  },
+  uk: {
+    step1Label: "1. Дошка та доставка",
+    step2Label: "2. Контакти та оплата",
+    continueStep2: "Перейти до оформлення",
+    payNowBtn: "Перейти до безпечної оплати",
+    accessoriesToggle: "Додати офіційні аксесуари (за бажанням)",
+    accessoriesAddedSuffix: "обрано",
+    notesToggle: "Додати коментар або голосову нотатку (необовʼязково)",
+    guestBadge: "Швидке замовлення без реєстрації — трекінг надійде одразу на ваш Email.",
+    signInToggle: "Вже є акаунт? Увійти для автозаповнення",
+    hideSignInToggle: "Сховати вхід",
+    autofilledBadge: "Акаунт підключено (дані заповнено)",
+    mobileTotalLabel: "Разом",
+    shippingRegionNote: "Пряма міжнародна доставка обрана автоматично для країн поза США та Канадою.",
+    editConfigBtn: "Змінити",
+  },
+  ru: {
+    step1Label: "1. Доска и доставка",
+    step2Label: "2. Контакты и оплата",
+    continueStep2: "Перейти к оформлению",
+    payNowBtn: "Перейти к безопасной оплате",
+    accessoriesToggle: "Добавить официальные аксессуары (по желанию)",
+    accessoriesAddedSuffix: "выбрано",
+    notesToggle: "Добавить комментарий или голосовую заметку (необязательно)",
+    guestBadge: "Быстрый заказ без регистрации — ссылка для отслеживания придёт на Email.",
+    signInToggle: "Уже есть аккаунт? Войти для автозаполнения",
+    hideSignInToggle: "Скрыть вход",
+    autofilledBadge: "Аккаунт подключён (данные заполнены)",
+    mobileTotalLabel: "Итого",
+    shippingRegionNote: "Прямая международная доставка выбрана автоматически для стран вне США и Канады.",
+    editConfigBtn: "Изменить",
+  },
 };
 
 const CONFIG_COPY: Record<
@@ -68,21 +217,6 @@ const CONFIG_COPY: Record<
     standardWidthSub: string;
     wideWidth: string;
     wideWidthSub: string;
-    standHeading: string;
-    standIncludedTitle: string;
-    standIncludedDesc: string;
-    standWith: string;
-    standWithDesc: string;
-    standWithout: string;
-    standWithoutDesc: string;
-    standWithoutWarning: string;
-    step4Label: string;
-    continueToSummary: string;
-    summaryStepTitle: string;
-    deliveryReviewTitle: string;
-    editDetails: string;
-    shippingTwoWeekNote: string;
-    signInToConfirmNote: string;
   }
 > = {
   en: {
@@ -91,43 +225,13 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Up to 100 kg (220 lbs) • Up to 6'4\"",
     wideWidth: "Reinforced Wide — 30 cm",
     wideWidthSub: "For users over 100 kg (up to 330 lbs / 150 kg) • 6'9\"",
-    standHeading: "Official Accessories & Add-Ons",
-    standIncludedTitle: "4-Piece Demountable Ladder Stand",
-    standIncludedDesc: "Optional 4-piece ladder stand (max height 123 cm) fits both 26 cm and 30 cm boards.",
-    standWith: "With 4-Piece Ladder Stand",
-    standWithDesc: "Max height 123 cm — fits 26 cm & 30 cm boards.",
-    standWithout: "Board Only (Wall Mount Kit Included)",
-    standWithoutDesc: "Includes wall mounting hardware & Glisson Loop.",
-    standWithoutWarning: "Note: Wall mounting hardware is included. Add the 4-Piece Ladder Stand (max 123 cm) or Mounting Hooks below if you prefer freestanding or Swedish Wall setup.",
-    step4Label: "4. Order Summary",
-    continueToSummary: "Continue to Order Summary",
-    summaryStepTitle: "Review Your Order & Confirm",
-    deliveryReviewTitle: "Delivery Details",
-    editDetails: "Edit",
-    shippingTwoWeekNote: "International Courier Delivery: All US & Canada demountable board orders deliver via tracked international carriers in approximately 2 weeks. Every board includes a 1-Year Warranty.",
-    signInToConfirmNote: "Sign in or create your free Evminov account below to confirm your reservation and unlock live order tracking in your Patient Portal.",
   },
   es: {
-    widthHeading: "Selecciona el Ancho de la Tabla (26 cm / 30 cm)",
+    widthHeading: "Selecciona el Ancho (26 cm / 30 cm)",
     standardWidth: "Ancho Estándar — 26 cm",
     standardWidthSub: "Hasta 100 kg (220 lbs) • Hasta 193 cm",
     wideWidth: "Reforzada Ancha — 30 cm",
     wideWidthSub: "Para peso superior a 100 kg (hasta 150 kg / 330 lbs)",
-    standHeading: "Accesorios Oficiales",
-    standIncludedTitle: "Soporte-Escalera Desmontable de 4 Piezas",
-    standIncludedDesc: "Soporte desmontable en 4 partes (altura máx. 123 cm) para modelos de 26 cm y 30 cm.",
-    standWith: "Con Soporte-Escalera 4 Piezas",
-    standWithDesc: "Altura máx. 123 cm — compatible con 26 cm y 30 cm.",
-    standWithout: "Solo Tabla (Incluye Kit de Pared)",
-    standWithoutDesc: "Incluye herrajes de pared y Lazo de Glisson.",
-    standWithoutWarning: "Nota: Incluye herrajes de pared. Añade el Soporte-Escalera de 4 piezas o Ganchos abajo si lo deseas.",
-    step4Label: "4. Resumen y Confirmar",
-    continueToSummary: "Continuar al Resumen del Pedido",
-    summaryStepTitle: "Revisa Tu Pedido y Confirma",
-    deliveryReviewTitle: "Datos de Entrega",
-    editDetails: "Editar",
-    shippingTwoWeekNote: "Envío Internacional: Todos los pedidos para EE. UU. y Canadá se entregan por mensajería internacional en aproximadamente 2 semanas. Garantía de 1 Año.",
-    signInToConfirmNote: "Inicia sesión o crea tu cuenta Evminov abajo para confirmar tu reserva y seguir tu envío en tiempo real.",
   },
   fr: {
     widthHeading: "Choisissez la Largeur (26 cm / 30 cm)",
@@ -135,21 +239,6 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Jusqu'à 100 kg (220 lbs) • 193 cm",
     wideWidth: "Large Renforcée — 30 cm",
     wideWidthSub: "Pour plus de 100 kg (jusqu'à 150 kg / 330 lbs)",
-    standHeading: "Accessoires Officiels",
-    standIncludedTitle: "Support-Échelle Démontable 4 Pièces",
-    standIncludedDesc: "Support démontable en 4 pièces (hauteur max 123 cm) pour modèles 26 cm et 30 cm.",
-    standWith: "Avec Support-Échelle 4 Pièces",
-    standWithDesc: "Hauteur max 123 cm — compatible 26 cm et 30 cm.",
-    standWithout: "Planche Seule (Kit Mural Inclus)",
-    standWithoutDesc: "Inclut kit de fixation murale et Boucle de Glisson.",
-    standWithoutWarning: "Remarque : Kit mural inclus. Ajoutez le Support-Échelle 4 pièces ou les Crochets ci-dessous si besoin.",
-    step4Label: "4. Récapitulatif",
-    continueToSummary: "Continuer vers le Récapitulatif",
-    summaryStepTitle: "Vérifiez et Confirmez Votre Commande",
-    deliveryReviewTitle: "Coordonnées de Livraison",
-    editDetails: "Modifier",
-    shippingTwoWeekNote: "Livraison Internationale : Les commandes USA et Canada sont livrées par transporteurs internationaux en environ 2 semaines. Garantie 1 An incluse.",
-    signInToConfirmNote: "Connectez-vous ou créez votre compte Evminov ci-dessous pour confirmer votre commande et accéder au suivi en direct.",
   },
   de: {
     widthHeading: "Board-Breite wählen (26 cm / 30 cm)",
@@ -157,43 +246,13 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Bis 100 kg (220 lbs) • Bis 193 cm",
     wideWidth: "Verstärkt Breit — 30 cm",
     wideWidthSub: "Für über 100 kg Körpergewicht (bis 150 kg / 330 lbs)",
-    standHeading: "Offizielles Zubehör",
-    standIncludedTitle: "4-teiliger Zerlegbarer Leiterständer",
-    standIncludedDesc: "Zerlegbarer Leiterständer (max. 123 cm) passend für 26 cm und 30 cm Boards.",
-    standWith: "Mit 4-teiligem Leiterständer",
-    standWithDesc: "Max. Höhe 123 cm — für 26 cm & 30 cm Boards.",
-    standWithout: "Nur Board (Wandmontageset inkl.)",
-    standWithoutDesc: "Inkl. Wandhalterung und Glisson-Schlaufe.",
-    standWithoutWarning: "Hinweis: Wandhalterung ist enthalten. Optionalen 4-teiligen Leiterständer oder Haken unten auswählen.",
-    step4Label: "4. Bestellübersicht",
-    continueToSummary: "Weiter zur Bestellübersicht",
-    summaryStepTitle: "Bestellung prüfen & bestätigen",
-    deliveryReviewTitle: "Lieferdaten",
-    editDetails: "Bearbeiten",
-    shippingTwoWeekNote: "Internationaler Kurierversand: Bestellungen in die USA & nach Kanada dauern ca. 2 Wochen; EU-Direktversand 5–12 Werktage ($0 Aufpreis). Jedes Board beinhaltet 1 Jahr Garantie.",
-    signInToConfirmNote: "Melden Sie sich unten an oder erstellen Sie ein kostenloses Evminov-Konto, um Ihre Bestellung zu bestätigen und im Portal zu verfolgen.",
   },
   pl: {
-    widthHeading: "Wybierz Szerokość Ławki (26 cm / 30 cm)",
+    widthHeading: "Wybierz Szerokość (26 cm / 30 cm)",
     standardWidth: "Szerokość Standardowa — 26 cm",
     standardWidthSub: "Do 100 kg (220 lbs) • Wzrost do 193 cm",
     wideWidth: "Wzmocniona Szeroka — 30 cm",
     wideWidthSub: "Dla wagi powyżej 100 kg (do 150 kg / 330 lbs) • 205 cm",
-    standHeading: "Oficjalne Akcesoria i Dodatki",
-    standIncludedTitle: "4-Częściowy Składany Stojak Drabinkowy",
-    standIncludedDesc: "Opcjonalny 4-częściowy stojak (maks. wysokość 123 cm) pasuje do modeli 26 cm i 30 cm.",
-    standWith: "Ze Stojakiem Drabinkowym (4 części)",
-    standWithDesc: "Maks. wysokość 123 cm — do modeli 26 cm i 30 cm.",
-    standWithout: "Sama Ławka (Uchwyt Ścienny w Zestawie)",
-    standWithoutDesc: "Zawiera okucia do montażu ściennego i Pętlę Glissona.",
-    standWithoutWarning: "Uwaga: okucia ścienne są w zestawie. Poniżej możesz dodać Stojak Drabinkowy lub Haki na drabinkę.",
-    step4Label: "4. Podsumowanie",
-    continueToSummary: "Przejdź do Podsumowania",
-    summaryStepTitle: "Sprawdź Zamówienie i Potwierdź",
-    deliveryReviewTitle: "Dane Dostawy",
-    editDetails: "Edytuj",
-    shippingTwoWeekNote: "Wysyłka Kurierska: Polska i UE Direct w 5–12 dni roboczych (0 $ dopłaty); USA i Kanada w ~2 tygodnie; cały świat w 10–18 dni. Każde zamówienie ma 1 rok gwarancji.",
-    signInToConfirmNote: "Zaloguj się lub utwórz bezpłatne konto Evminov poniżej, aby potwierdzić rezerwację i śledzić przesyłkę w Portalu Pacjenta.",
   },
   nl: {
     widthHeading: "Kies Boardbreedte (26 cm / 30 cm)",
@@ -201,21 +260,6 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Tot 100 kg (220 lbs) • Tot 193 cm",
     wideWidth: "Versterkt Breed — 30 cm",
     wideWidthSub: "Voor gebruikers boven 100 kg (tot 150 kg / 330 lbs)",
-    standHeading: "Officiële Accessoires & Uitbreidingen",
-    standIncludedTitle: "4-Delige Demontabele Ladderstandaard",
-    standIncludedDesc: "Optionele 4-delige standaard (max. hoogte 123 cm) past op zowel 26 cm als 30 cm boards.",
-    standWith: "Met 4-Delige Ladderstandaard",
-    standWithDesc: "Max. hoogte 123 cm — past op 26 cm & 30 cm boards.",
-    standWithout: "Alleen Board (Muurbeugel Inbegrepen)",
-    standWithoutDesc: "Inclusief wandbevestigingsmateriaal & Glisson-lus.",
-    standWithoutWarning: "Opmerking: wandbevestiging is inbegrepen. Voeg hieronder de 4-delige ladderstandaard of montagehaken toe indien gewenst.",
-    step4Label: "4. Overzicht",
-    continueToSummary: "Doorgaan naar Besteloverzicht",
-    summaryStepTitle: "Controleer & Bevestig Uw Bestelling",
-    deliveryReviewTitle: "Aflevergegevens",
-    editDetails: "Bewerken",
-    shippingTwoWeekNote: "Internationale Koerier: Nederland, België & EU Direct in 5–12 werkdagen ($0 toeslag); VS & Canada in ~2 weken; wereldwijde luchtkoerier in 10–18 dagen. Inclusief 1 jaar garantie.",
-    signInToConfirmNote: "Log hieronder in of maak een gratis Evminov-account aan om uw reservering te bevestigen en live te volgen in het Patiëntenportaal.",
   },
   uk: {
     widthHeading: "Оберіть ширину панелі (26 см / 30 см)",
@@ -223,21 +267,6 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Для ваги до 100 кг (220 lbs) • Зріст до 193 см",
     wideWidth: "Посилена широка — 30 см",
     wideWidthSub: "Для ваги понад 100 кг (до 150 кг / 330 lbs)",
-    standHeading: "Офіційні аксесуари",
-    standIncludedTitle: "Стійка-драбинка розбірна (4 частини)",
-    standIncludedDesc: "Макс. висота 123 см — підходить для стандартної (26 см) та посиленої (30 см) моделей.",
-    standWith: "Зі стійкою-драбинкою (4 частини)",
-    standWithDesc: "Макс. 123 см — без свердління стін.",
-    standWithout: "Лише дошка (кріплення у стіну в комплекті)",
-    standWithoutDesc: "У комплекті петля Гліссона, кріплення у стіну та паспорт.",
-    standWithoutWarning: "Примітка: кріплення у стіну вже в комплекті. Нижче можна додати стійку-драбинку, гачки або чохол.",
-    step4Label: "4. Підсумок і підтвердження",
-    continueToSummary: "Перейти до підсумку замовлення",
-    summaryStepTitle: "Перевірте замовлення та підтвердіть",
-    deliveryReviewTitle: "Дані доставки",
-    editDetails: "Змінити",
-    shippingTwoWeekNote: "Доставка міжнародними перевізниками по США та Канаді займає приблизно 2 тижні. Офіційна гарантія — 1 рік.",
-    signInToConfirmNote: "Увійдіть або зареєструйтесь нижче, щоб підтвердити замовлення та відстежувати його статус у Клієнтському Порталі.",
   },
   ru: {
     widthHeading: "Выберите ширину панели (26 см / 30 см)",
@@ -245,21 +274,6 @@ const CONFIG_COPY: Record<
     standardWidthSub: "Для веса до 100 кг (220 lbs) • Рост до 193 см",
     wideWidth: "Усиленная широкая — 30 см",
     wideWidthSub: "Для веса более 100 кг (до 150 кг / 330 lbs)",
-    standHeading: "Официальные аксессуары",
-    standIncludedTitle: "Стойка-лесенка разборная (4 части)",
-    standIncludedDesc: "Макс. высота 123 см — для стандартной (26 см) и усиленной (30 см) моделей.",
-    standWith: "Со стойкой-лесенкой (4 части)",
-    standWithDesc: "Макс. 123 см — без сверления стен.",
-    standWithout: "Только доска (крепление в стену в комплекте)",
-    standWithoutDesc: "В комплекте петля Глиссона, крепление в стену и паспорт.",
-    standWithoutWarning: "Примечание: крепление в стену уже в комплекте. Ниже можно добавить стойку-лесенку, крючки или чехол.",
-    step4Label: "4. Итог и Подтверждение",
-    continueToSummary: "Перейти к Итогу Заказа",
-    summaryStepTitle: "Проверьте Заказ и Подтвердите",
-    deliveryReviewTitle: "Данные Доставки",
-    editDetails: "Изменить",
-    shippingTwoWeekNote: "Доставка международными перевозчиками по США и Канаде занимает примерно 2 недели. Официальная гарантия — 1 год.",
-    signInToConfirmNote: "Войдите или зарегистрируйтесь ниже, чтобы подтвердить заказ и отслеживать его статус в Личном Кабинете.",
   },
 };
 
@@ -313,6 +327,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const ow = ORDER_WIZARD_COPY[lang];
   const accCopy = ACCESSORIES_SECTION_COPY[lang];
   const cfg = CONFIG_COPY[lang];
+  const f = FAST_ORDER_COPY[lang];
   const authCopy = AUTH_UI_COPY[lang];
   const intl = INTL_SHIPPING_COPY[lang];
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
@@ -321,7 +336,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const defaultProduct =
     PRODUCTS.find((item) => item.slug === "3-piece-travel-board") || PRODUCTS[0];
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [step, setStep] = useState<1 | 2>(1);
   const [productSlug, setProductSlug] = useState(defaultProduct.slug);
   const [boardWidth, setBoardWidth] = useState<"standard" | "wide">("standard");
   const [finish, setFinish] = useState(defaultProduct.finishes[0]);
@@ -331,6 +346,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       : "express"
   );
   const [selectedAddons, setSelectedAddons] = useState<OfficialAccessoryId[]>([]);
+  const [showAccessories, setShowAccessories] = useState(false);
+  const [showNotes, setShowNotes] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
+
   const includeStand = selectedAddons.includes("ladder-stand-4pc");
   const toggleAddon = (id: OfficialAccessoryId) => {
     const isRemoving = selectedAddons.includes(id);
@@ -471,6 +490,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     }
     if (qsAddons.length > 0) {
       setSelectedAddons(qsAddons);
+      setShowAccessories(true);
     }
 
     const angle = qs.get("angle");
@@ -481,45 +501,49 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           angle ? ` ${ow.calcAngleWord}=${angle}°` : ""
         }`.trim()
       );
+      setShowNotes(true);
     }
 
     const qsStep = Number(qs.get("step"));
     if (qsStep === 2 || qsStep === 3 || qsStep === 4) {
-      setStep(qsStep);
+      setStep(2);
     }
 
     try {
       const raw = window.sessionStorage.getItem(ORDER_DRAFT_STORAGE_KEY);
-      if (!raw) return;
-      const draft = JSON.parse(raw) as {
-        name?: string;
-        email?: string;
-        phone?: string;
-        stateOrCountry?: string;
-        address?: string;
-        notes?: string;
-        boardWidth?: "standard" | "wide";
-        finish?: string;
-        selectedAddons?: OfficialAccessoryId[];
-      };
-      if (draft.name) setName((prev) => prev || draft.name!);
-      if (draft.email) setEmail((prev) => prev || draft.email!);
-      if (draft.phone) setPhone((prev) => prev || draft.phone!);
-      if (!qsState && draft.stateOrCountry) {
-        handleDestinationChange(draft.stateOrCountry);
-      }
-      if (draft.address) setAddress((prev) => prev || draft.address!);
-      if (!angle && !goal && draft.notes) {
-        setNotes((prev) => prev || draft.notes!);
-      }
-      if (!qsWidth && (draft.boardWidth === "wide" || draft.boardWidth === "standard")) {
-        setBoardWidth(draft.boardWidth);
-      }
-      if (!qsFinish && draft.finish) {
-        setFinish(draft.finish);
-      }
-      if (qsAddons.length === 0 && Array.isArray(draft.selectedAddons) && draft.selectedAddons.length > 0) {
-        setSelectedAddons(draft.selectedAddons);
+      if (raw) {
+        const draft = JSON.parse(raw) as {
+          name?: string;
+          email?: string;
+          phone?: string;
+          stateOrCountry?: string;
+          address?: string;
+          notes?: string;
+          boardWidth?: "standard" | "wide";
+          finish?: string;
+          selectedAddons?: OfficialAccessoryId[];
+        };
+        if (draft.name) setName((prev) => prev || draft.name!);
+        if (draft.email) setEmail((prev) => prev || draft.email!);
+        if (draft.phone) setPhone((prev) => prev || draft.phone!);
+        if (!qsState && draft.stateOrCountry) {
+          handleDestinationChange(draft.stateOrCountry);
+        }
+        if (draft.address) setAddress((prev) => prev || draft.address!);
+        if (!angle && !goal && draft.notes) {
+          setNotes((prev) => prev || draft.notes!);
+          setShowNotes(true);
+        }
+        if (!qsWidth && (draft.boardWidth === "wide" || draft.boardWidth === "standard")) {
+          setBoardWidth(draft.boardWidth);
+        }
+        if (!qsFinish && draft.finish) {
+          setFinish(draft.finish);
+        }
+        if (qsAddons.length === 0 && Array.isArray(draft.selectedAddons) && draft.selectedAddons.length > 0) {
+          setSelectedAddons(draft.selectedAddons);
+          setShowAccessories(true);
+        }
       }
     } catch {
       // ignore storage errors
@@ -574,73 +598,6 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const saveDraftAndGoToSummary = () => {
-    setErrorMsg("");
-    if (!name.trim() || !email.trim()) {
-      setErrorMsg(ow.validationNameEmail);
-      sendGTMEvent("order_validation_error", {
-        step: 3,
-        missing_name: !name.trim(),
-        missing_email: !email.trim(),
-        locale: lang,
-      });
-      return;
-    }
-    try {
-      window.sessionStorage.setItem(
-        ORDER_DRAFT_STORAGE_KEY,
-        JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          stateOrCountry,
-          address: address.trim(),
-          notes: notes.trim(),
-          boardWidth,
-          finish,
-          selectedAddons,
-        })
-      );
-    } catch {
-      // ignore storage errors
-    }
-    const summaryItems: Ga4Item[] = [
-      {
-        item_id: selectedProduct.sku,
-        item_name: selectedProduct.name,
-        item_brand: "Evminov",
-        item_category: "Spine Decompression Board",
-        item_variant: `${boardWidth}_${effectiveShipping}`,
-        price: boardPrice,
-        quantity: 1,
-      },
-      ...selectedAccessoryItems.map((accItem) => ({
-        item_id: accItem.sku,
-        item_name: accItem.name.en,
-        item_brand: "Evminov",
-        item_category: "Accessory",
-        price: accItem.priceUsd,
-        quantity: 1,
-      })),
-    ];
-    sendEcommerceEvent("add_shipping_info", {
-      value: totalUsd,
-      shipping_tier: effectiveShipping,
-      items: summaryItems,
-      extraParams: {
-        product_slug: selectedProduct.slug,
-        board_width: boardWidth,
-        shipping_mode: effectiveShipping,
-        destination_zone: destZone,
-        has_phone: Boolean(phone.trim()),
-        has_address: Boolean(address.trim()),
-        include_hsa: includeHsaDoc,
-        locale: lang,
-      },
-    });
-    setStep(4);
-  };
 
   useEffect(() => {
     if (!user) return;
@@ -757,7 +714,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const totalUsd = boardPrice + accessoriesTotal + longHaulSurcharge;
   const estimatedHsaNet = calculateHsaPrice(totalUsd);
 
-  // Track 4-step order funnel view progression & auth state
+  // Track 2-step order funnel progression & auth state
   useEffect(() => {
     setClarityTag("auth_state", user ? "authenticated" : "guest");
   }, [user]);
@@ -783,6 +740,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
+  const goToStep2 = () => {
+    setErrorMsg("");
+    setStep(2);
+    document
+      .getElementById("order-form")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const renderDestinationSelector = (id: string, labelText: string) => (
     <div>
       <label htmlFor={id} className="block text-xs font-bold text-slate-700">
@@ -790,6 +755,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       </label>
       <select
         id={id}
+        autoComplete="country-name"
         value={stateOrCountry}
         onChange={(e) => handleDestinationChange(e.target.value, true)}
         className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
@@ -905,13 +871,33 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     if (!name.trim() || !email.trim()) {
       setErrorMsg(ow.validationNameEmail);
       sendGTMEvent("order_validation_error", {
-        step: 4,
+        step: 2,
         missing_name: !name.trim(),
         missing_email: !email.trim(),
         locale: lang,
       });
       return;
     }
+
+    try {
+      window.sessionStorage.setItem(
+        ORDER_DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          stateOrCountry,
+          address: address.trim(),
+          notes: notes.trim(),
+          boardWidth,
+          finish,
+          selectedAddons,
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
+
     setSubmitting(true);
     const submitItems: Ga4Item[] = [
       {
@@ -932,6 +918,22 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         quantity: 1,
       })),
     ];
+
+    sendEcommerceEvent("add_shipping_info", {
+      value: totalUsd,
+      shipping_tier: effectiveShipping,
+      items: submitItems,
+      extraParams: {
+        product_slug: selectedProduct.slug,
+        board_width: boardWidth,
+        shipping_mode: effectiveShipping,
+        destination_zone: destZone,
+        has_phone: Boolean(phone.trim()),
+        has_address: Boolean(address.trim()),
+        include_hsa: includeHsaDoc,
+        locale: lang,
+      },
+    });
     sendEcommerceEvent("add_payment_info", {
       value: totalUsd,
       shipping_tier: effectiveShipping,
@@ -944,6 +946,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         locale: lang,
       },
     });
+
     const attr = getAttributionSummary();
     const addonsSummary =
       selectedAccessoryItems.length > 0
@@ -959,6 +962,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     ]
       .filter(Boolean)
       .join(" | ");
+
     try {
       const res = await fetch("/api/submit-order", {
         method: "POST",
@@ -1056,7 +1060,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       setErrorMsg(msg);
       sendGTMEvent("order_reservation_error", {
         error_message: msg,
-        step: 4,
+        step: 2,
         locale: lang,
       });
     } finally {
@@ -1105,51 +1109,60 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   return (
     <>
       <div id="order-form" className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-      <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:p-8 lg:col-span-8">
-        {/* 4-Step Stepper */}
-        <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {([1, 2, 3, 4] as const).map((s) => {
-            const label =
-              s === 1
-                ? t.step1
-                : s === 2
-                ? t.step2
-                : s === 3
-                ? t.step3
-                : cfg.step4Label;
-            const active = step === s;
-            const done = step > s;
-            return (
-              <button
-                key={s}
-                type="button"
-                onClick={() => {
-                  if (s === 4) {
-                    saveDraftAndGoToSummary();
-                  } else {
-                    setStep(s);
-                  }
-                }}
-                className={`min-h-[44px] cursor-pointer rounded-xl px-2.5 py-2.5 text-[11px] font-bold transition sm:text-xs ${
-                  active
-                    ? "bg-slate-950 text-white"
-                    : done
-                    ? "border border-emerald-200 bg-emerald-50 text-emerald-900"
-                    : "bg-slate-100 text-slate-600"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:p-8 lg:col-span-8">
+          {/* Mobile Compact Live Summary Bar */}
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-950 px-4 py-3 text-white lg:hidden">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-extrabold text-white">
+                {localizedSelected.name}
+              </p>
+              <p className="truncate text-[11px] text-slate-300">
+                {boardWidth === "wide" ? "30 cm" : "26 cm"} •{" "}
+                {getLocalizedFinish(finish, lang)} •{" "}
+                {effectiveShipping === "express" ? ow.caExpressShort : ow.directShort}
+              </p>
+            </div>
+            <div className="shrink-0 text-right">
+              <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                {f.mobileTotalLabel}
+              </p>
+              <p className="text-base font-black text-emerald-400">
+                {formatUSD(totalUsd, lang)}
+              </p>
+            </div>
+          </div>
 
-        <div className="space-y-6">
+          {/* 2-Step Stepper */}
+          <div className="mb-6 grid grid-cols-2 gap-2.5">
+            {([1, 2] as const).map((s) => {
+              const label = s === 1 ? f.step1Label : f.step2Label;
+              const active = step === s;
+              const done = step > s;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => (s === 2 ? goToStep2() : setStep(1))}
+                  className={`min-h-[46px] cursor-pointer rounded-xl px-3 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+                    active
+                      ? "bg-slate-950 text-white shadow-sm"
+                      : done
+                      ? "border border-emerald-300 bg-emerald-50 text-emerald-900"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
           {step === 1 && (
             <div className="space-y-5">
+              {/* 1. Model */}
               <div>
                 <p className="text-sm font-bold text-slate-900">{t.selectModel}</p>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
                   {PRODUCTS.map((p) => {
                     const active = p.slug === productSlug;
                     const lp = getLocalizedProduct(p, lang);
@@ -1167,20 +1180,18 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                             locale: lang,
                           });
                         }}
-                        className={`rounded-2xl border p-4 text-left transition ${
+                        className={`cursor-pointer rounded-2xl border p-4 text-left transition ${
                           active
                             ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
                             : "border-slate-200 hover:border-slate-300"
                         }`}
                       >
-                        <p className="text-sm font-bold text-slate-950">
-                          {lp.name}
-                        </p>
+                        <p className="text-sm font-bold text-slate-950">{lp.name}</p>
                         <p className="mt-1 text-xs text-slate-600">
                           {lp.heightLimitLabel} •{" "}
                           {formatWeightLimit(p.weightLimitLbs, lang)}
                         </p>
-                        <p className="mt-2 text-sm font-extrabold text-teal-800">
+                        <p className="mt-2 text-xs font-extrabold text-teal-800 sm:text-sm">
                           {formatUSD(p.directPriceUsd, lang)} {ow.directShort} •{" "}
                           {formatUSD(p.expressPriceUsd, lang)} {ow.caExpressShort}
                         </p>
@@ -1190,172 +1201,111 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 </div>
               </div>
 
-              {/* Board Width Selector: Standard vs Wide Heavy-Duty */}
-              <div>
-                <p className="text-sm font-bold text-slate-900">{cfg.widthHeading}</p>
-                <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBoardWidth("standard");
-                      setClarityTag("board_width", "standard");
-                      sendGTMEvent("order_option_select", {
-                        option_type: "width",
-                        board_width: "standard",
-                        product_slug: selectedProduct.slug,
-                        locale: lang,
-                      });
-                    }}
-                    className={`rounded-2xl border p-3.5 text-left transition ${
-                      boardWidth === "standard"
-                        ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
-                        : "border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    <p className="text-xs font-extrabold text-slate-950">
-                      {cfg.standardWidth}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">
-                      {cfg.standardWidthSub}
-                    </p>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setBoardWidth("wide");
-                      setClarityTag("board_width", "wide");
-                      sendGTMEvent("order_option_select", {
-                        option_type: "width",
-                        board_width: "wide",
-                        product_slug: selectedProduct.slug,
-                        locale: lang,
-                      });
-                    }}
-                    className={`rounded-2xl border p-3.5 text-left transition ${
-                      boardWidth === "wide"
-                        ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
-                        : "border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    <p className="text-xs font-extrabold text-slate-950">
-                      {cfg.wideWidth} (+{formatUSD(activeWideDelta, lang)})
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-slate-600">
-                      {cfg.wideWidthSub}
-                    </p>
-                  </button>
-                </div>
-              </div>
-
-              {/* Official US & Canada Accessories Multi-Select */}
-              <div>
-                <p className="text-sm font-bold text-slate-900">
-                  {accCopy.wizardHeading}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {accCopy.wizardHint}
-                </p>
-                <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
-                  {compatibleAccessories.map((accItem) => {
-                    const checked = selectedAddons.includes(accItem.id);
-                    return (
-                      <label
-                        key={accItem.id}
-                        className={`flex cursor-pointer items-start gap-2.5 rounded-2xl border p-3 text-left transition ${
-                          checked
-                            ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
-                            : "border-slate-200 hover:border-slate-300"
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleAddon(accItem.id)}
-                          className="mt-0.5 h-4 w-4 shrink-0 accent-teal-700"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-extrabold text-slate-950">
-                              {accItem.name[lang]}
-                            </span>
-                            <span className="shrink-0 text-xs font-black text-teal-800">
-                              +{formatUSD(accItem.priceUsd, lang)}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-[11px] text-slate-600">
-                            {accItem.spec[lang]}
-                          </p>
-                        </div>
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-slate-900">{t.selectFinish}</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {selectedProduct.finishes.map((f) => (
+              {/* 2. Width & Finish */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-sm font-bold text-slate-900">
+                    {cfg.widthHeading}
+                  </p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
                     <button
-                      key={f}
                       type="button"
                       onClick={() => {
-                        setFinish(f);
+                        setBoardWidth("standard");
+                        setClarityTag("board_width", "standard");
                         sendGTMEvent("order_option_select", {
-                          option_type: "finish",
-                          finish: f,
+                          option_type: "width",
+                          board_width: "standard",
                           product_slug: selectedProduct.slug,
                           locale: lang,
                         });
                       }}
-                      className={`min-h-[42px] rounded-xl px-4 py-2 text-xs font-bold transition ${
-                        finish === f
-                          ? "bg-slate-950 text-white"
-                          : "border border-slate-200 bg-slate-50 text-slate-700"
+                      className={`min-h-[56px] cursor-pointer rounded-xl border p-2.5 text-left transition ${
+                        boardWidth === "standard"
+                          ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                          : "border-slate-200 hover:border-slate-300"
                       }`}
                     >
-                      {getLocalizedFinish(f, lang)}
+                      <p className="text-xs font-extrabold text-slate-950">
+                        {cfg.standardWidth}
+                      </p>
+                      <p className="mt-0.5 text-[10px] leading-tight text-slate-600">
+                        {cfg.standardWidthSub}
+                      </p>
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBoardWidth("wide");
+                        setClarityTag("board_width", "wide");
+                        sendGTMEvent("order_option_select", {
+                          option_type: "width",
+                          board_width: "wide",
+                          product_slug: selectedProduct.slug,
+                          locale: lang,
+                        });
+                      }}
+                      className={`min-h-[56px] cursor-pointer rounded-xl border p-2.5 text-left transition ${
+                        boardWidth === "wide"
+                          ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                          : "border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      <p className="text-xs font-extrabold text-slate-950">
+                        {cfg.wideWidth} (+{formatUSD(activeWideDelta, lang)})
+                      </p>
+                      <p className="mt-0.5 text-[10px] leading-tight text-slate-600">
+                        {cfg.wideWidthSub}
+                      </p>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold text-slate-900">{t.selectFinish}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {selectedProduct.finishes.map((fin) => (
+                      <button
+                        key={fin}
+                        type="button"
+                        onClick={() => {
+                          setFinish(fin);
+                          sendGTMEvent("order_option_select", {
+                            option_type: "finish",
+                            finish: fin,
+                            product_slug: selectedProduct.slug,
+                            locale: lang,
+                          });
+                        }}
+                        className={`min-h-[44px] flex-1 cursor-pointer rounded-xl px-3 py-2 text-xs font-bold transition ${
+                          finish === fin
+                            ? "bg-slate-950 text-white"
+                            : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                        }`}
+                      >
+                        {getLocalizedFinish(fin, lang)}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="min-h-[48px] w-full rounded-xl bg-teal-700 py-3.5 text-sm font-extrabold text-white hover:bg-teal-800"
-              >
-                {t.nextStep} →
-              </button>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div className="space-y-5">
-              {/* Current US, Canada, EU & Worldwide Shipping Notice */}
-              <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300/80 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
-                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-                <p className="font-semibold">{cfg.shippingTwoWeekNote}</p>
-              </div>
-
-              {renderDestinationSelector("order-dest-step2", intl.destLabel)}
-              {renderZoneNote()}
-
+              {/* 3. Shipping Speed right on Step 1 */}
               <div>
                 <p className="text-sm font-bold text-slate-900">
                   {t.selectShipping}
                 </p>
-                <div className="mt-3 grid gap-3">
+                <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
                   <label
-                    className={`flex items-start justify-between gap-4 rounded-2xl border p-4 ${
+                    className={`flex items-start justify-between gap-3 rounded-2xl border p-3.5 transition ${
                       destZone !== "north_america"
                         ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-50"
                         : effectiveShipping === "express"
-                        ? "cursor-pointer border-teal-700 bg-teal-50/70"
-                        : "cursor-pointer border-slate-200"
+                        ? "cursor-pointer border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                        : "cursor-pointer border-slate-200 hover:border-slate-300"
                     }`}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-2.5">
                       <input
                         type="radio"
                         name="shipping"
@@ -1374,27 +1324,30 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                         className="mt-1 accent-teal-700"
                       />
                       <div>
-                        <p className="text-sm font-bold text-slate-950">
+                        <p className="text-xs font-extrabold text-slate-950 sm:text-sm">
                           {ow.shippingExpress}
                         </p>
-                        <p className="text-xs text-slate-600">
+                        <p className="mt-0.5 text-[11px] text-slate-600">
                           {ow.shippingExpressDesc}
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 font-extrabold text-slate-950">
-                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "express"), lang)}
+                    <span className="shrink-0 text-sm font-black text-slate-950">
+                      {formatUSD(
+                        getProductPrice(selectedProduct, boardWidth, "express"),
+                        lang
+                      )}
                     </span>
                   </label>
 
                   <label
-                    className={`flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 ${
+                    className={`flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-3.5 transition ${
                       effectiveShipping === "direct"
-                        ? "border-teal-700 bg-teal-50/70"
-                        : "border-slate-200"
+                        ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                        : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-2.5">
                       <input
                         type="radio"
                         name="shipping"
@@ -1412,461 +1365,525 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                         className="mt-1 accent-teal-700"
                       />
                       <div>
-                        <p className="text-sm font-bold text-slate-950">
+                        <p className="text-xs font-extrabold text-slate-950 sm:text-sm">
                           {ow.shippingDirect}
                         </p>
-                        <p className="text-xs text-slate-600">
+                        <p className="mt-0.5 text-[11px] text-slate-600">
                           {ow.shippingDirectDesc}
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 font-extrabold text-slate-950">
-                      {formatUSD(getProductPrice(selectedProduct, boardWidth, "direct"), lang)}
+                    <span className="shrink-0 text-sm font-black text-slate-950">
+                      {formatUSD(
+                        getProductPrice(selectedProduct, boardWidth, "direct"),
+                        lang
+                      )}
                     </span>
                   </label>
                 </div>
+                {destZone !== "north_america" && (
+                  <p className="mt-1.5 text-[11px] font-semibold text-teal-800">
+                    {f.shippingRegionNote}
+                  </p>
+                )}
               </div>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <input
-                  type="checkbox"
-                  checked={includeHsaDoc}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    setIncludeHsaDoc(checked);
-                    setClarityTag("has_hsa_interest", checked);
-                    sendGTMEvent("order_option_select", {
-                      option_type: "hsa_receipt",
-                      enabled: checked,
-                      product_slug: selectedProduct.slug,
-                      locale: lang,
-                    });
-                  }}
-                  className="mt-1 h-4 w-4 accent-emerald-700"
-                />
-                <span className="text-xs font-semibold text-emerald-950">
-                  {ow.hsaCheckbox}
-                </span>
-              </label>
-
-              <div className="flex gap-3">
+              {/* 4. Collapsible Official Accessories Drawer */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70">
                 <button
                   type="button"
-                  onClick={() => setStep(1)}
-                  className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
+                  aria-expanded={showAccessories}
+                  onClick={() => setShowAccessories((prev) => !prev)}
+                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 px-4 py-3 text-left text-xs font-extrabold text-slate-900 sm:text-sm"
                 >
-                  ← {t.prevStep}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStep(3)}
-                  className="flex-1 rounded-xl bg-teal-700 py-3 text-sm font-extrabold text-white hover:bg-teal-800"
-                >
-                  {t.nextStep} →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <div className="space-y-4">
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950">
-                {ow.stripeNotice}
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700">
-                    {t.nameLabel} *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700">
-                    {t.emailLabel} *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700">
-                    {t.phoneLabel}
-                  </label>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder={ow.phonePlaceholder}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                {renderDestinationSelector("order-dest-step3", t.stateLabel)}
-              </div>
-
-              {renderZoneNote()}
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700">
-                  {t.addressLabel}
-                </label>
-                <input
-                  type="text"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-slate-700">
-                    {t.notesLabel}
-                  </label>
-                  <button
-                    type="button"
-                    onClick={toggleVoice}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold ${
-                      recording
-                        ? "bg-red-600 text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    }`}
-                  >
-                    {recording ? (
-                      <MicOff className="h-3.5 w-3.5" />
-                    ) : (
-                      <Mic className="h-3.5 w-3.5" />
-                    )}
-                    <span>{recording ? t.voiceRecording : t.voiceDictate}</span>
-                  </button>
-                </div>
-                <textarea
-                  rows={3}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                />
-              </div>
-
-              {errorMsg && (
-                <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
-                  {errorMsg}
-                </p>
-              )}
-
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setStep(2)}
-                  className="cursor-pointer rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
-                >
-                  ← {t.prevStep}
-                </button>
-                <button
-                  type="button"
-                  onClick={saveDraftAndGoToSummary}
-                  className="flex-1 cursor-pointer rounded-xl bg-teal-700 py-3.5 text-sm font-extrabold text-white shadow hover:bg-teal-800"
-                >
-                  {cfg.continueToSummary} →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {step === 4 && (
-            <div className="space-y-5">
-              {/* Full Order Summary Review Card */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                  <h3 className="font-display text-base font-black text-slate-950">
-                    {cfg.summaryStepTitle}
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setStep(3)}
-                    className="cursor-pointer text-xs font-bold text-teal-700 hover:underline"
-                  >
-                    {cfg.editDetails}
-                  </button>
-                </div>
-
-                <dl className="mt-3.5 grid gap-3 text-xs sm:grid-cols-2">
-                  <div>
-                    <dt className="font-semibold text-slate-500">{t.selectModel}</dt>
-                    <dd className="mt-0.5 font-extrabold text-slate-950">
-                      {localizedSelected.name}
-                    </dd>
-                    <dd className="text-slate-600">
-                      {boardWidth === "wide" ? cfg.wideWidth : cfg.standardWidth} •{" "}
-                      {getLocalizedFinish(finish, lang)}
-                    </dd>
+                  <span className="inline-flex items-center gap-2">
+                    <Package className="h-4 w-4 shrink-0 text-teal-700" />
+                    <span>{f.accessoriesToggle}</span>
                     {selectedAccessoryItems.length > 0 && (
-                      <dd className="mt-1 text-[11px] font-semibold text-teal-800">
-                        + {selectedAccessoryItems.map((a) => a.name[lang]).join(" • ")}
-                      </dd>
+                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
+                        {selectedAccessoryItems.length} {f.accessoriesAddedSuffix}
+                      </span>
                     )}
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-slate-500">
-                      {cfg.deliveryReviewTitle}
-                    </dt>
-                    <dd className="mt-0.5 font-extrabold text-slate-950">
-                      {name || user?.name}
-                    </dd>
-                    <dd className="text-slate-600">
-                      {email || user?.email}
-                      {phone ? ` • ${phone}` : ""}
-                    </dd>
-                    <dd className="text-slate-600">
-                      {[address, stateOrCountry].filter(Boolean).join(", ")}
-                    </dd>
-                  </div>
-                </dl>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                      showAccessories ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
 
-                {longHaulSurcharge > 0 && (
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-xs text-amber-900">
-                    <span className="font-semibold">{intl.surchargeLine}</span>
-                    <span className="font-extrabold">+{formatUSD(longHaulSurcharge, lang)}</span>
+                {showAccessories && (
+                  <div className="border-t border-slate-200 p-4">
+                    <p className="mb-2.5 text-xs text-slate-500">
+                      {accCopy.wizardHint}
+                    </p>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {compatibleAccessories.map((accItem) => {
+                        const checked = selectedAddons.includes(accItem.id);
+                        return (
+                          <label
+                            key={accItem.id}
+                            className={`flex cursor-pointer items-start gap-2.5 rounded-2xl border bg-white p-3 text-left transition ${
+                              checked
+                                ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                                : "border-slate-200 hover:border-slate-300"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleAddon(accItem.id)}
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-teal-700"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <span className="text-xs font-extrabold text-slate-950">
+                                  {accItem.name[lang]}
+                                </span>
+                                <span className="shrink-0 text-xs font-black text-teal-800">
+                                  +{formatUSD(accItem.priceUsd, lang)}
+                                </span>
+                              </div>
+                              <p className="mt-0.5 text-[11px] text-slate-600">
+                                {accItem.spec[lang]}
+                              </p>
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
+              </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 text-sm">
-                  <span className="font-bold text-slate-700">{t.totalLabel}</span>
-                  <span className="text-xl font-black text-teal-800">
+              <button
+                type="button"
+                onClick={goToStep2}
+                className="min-h-[52px] w-full cursor-pointer rounded-2xl bg-emerald-600 px-5 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-emerald-700 sm:text-base"
+              >
+                {f.continueStep2} ({formatUSD(totalUsd, lang)}) →
+              </button>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="space-y-4">
+              {/* Compact Order Recap Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
+                <div className="min-w-0">
+                  <p className="font-extrabold text-slate-950">
+                    {localizedSelected.name} •{" "}
+                    {boardWidth === "wide" ? "30 cm" : "26 cm"} •{" "}
+                    {getLocalizedFinish(finish, lang)}
+                  </p>
+                  <p className="mt-0.5 text-slate-600">
+                    {effectiveShipping === "express"
+                      ? ow.shippingExpress
+                      : ow.shippingDirect}
+                    {selectedAccessoryItems.length > 0
+                      ? ` + ${selectedAccessoryItems.map((a) => a.name[lang]).join(", ")}`
+                      : ""}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-base font-black text-teal-800">
                     {formatUSD(totalUsd, lang)}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                  >
+                    {f.editConfigBtn}
+                  </button>
                 </div>
               </div>
 
-              {/* Auth Step on Order Summary Screen */}
-              {authLoading && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm font-semibold text-slate-600">
-                  {authCopy.loadingSession}
+              {/* Optional Sign-In Autofill Strip (Non-Blocking!) */}
+              {!authLoading && user && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-950">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <UserCheck className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <span>
+                      {authCopy.signedInAs}: <strong>{user.email}</strong> (
+                      {f.autofilledBadge})
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void logout()}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"
+                  >
+                    <LogOut className="h-3 w-3" />
+                    <span>{authCopy.signOut}</span>
+                  </button>
                 </div>
               )}
 
               {!authLoading && !user && (
-                <div className="space-y-3">
-                  <p className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs font-semibold text-emerald-950">
-                    {cfg.signInToConfirmNote}
-                  </p>
-                  <AuthCard
-                    lang={lang}
-                    context="order"
-                    returnTo={`${getLocalizedHref("/order/", lang)}?product=${encodeURIComponent(productSlug)}&width=${boardWidth}&shipping=${effectiveShipping}&stand=${includeStand ? "1" : "0"}&step=4`}
-                    googleOAuthEnabled={googleOAuthEnabled}
-                    onAuthenticated={(authedUser) => {
-                      setUser(authedUser);
-                    }}
-                  />
-                  <div className="text-center">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-slate-700">
+                      {f.guestBadge}
+                    </span>
                     <button
                       type="button"
-                      onClick={() => setStep(3)}
-                      className="cursor-pointer rounded-xl border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      onClick={() => setShowSignIn((prev) => !prev)}
+                      className="cursor-pointer font-extrabold text-teal-700 underline-offset-2 hover:underline"
                     >
-                      ← {t.prevStep}
+                      {showSignIn ? f.hideSignInToggle : f.signInToggle}
                     </button>
                   </div>
+                  {showSignIn && (
+                    <div className="mt-3">
+                      <AuthCard
+                        lang={lang}
+                        context="order"
+                        returnTo={`${getLocalizedHref("/order/", lang)}?product=${encodeURIComponent(productSlug)}&width=${boardWidth}&shipping=${effectiveShipping}&stand=${includeStand ? "1" : "0"}&step=2`}
+                        googleOAuthEnabled={googleOAuthEnabled}
+                        onAuthenticated={(authedUser) => {
+                          setUser(authedUser);
+                          setShowSignIn(false);
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               )}
 
-              {!authLoading && user && (
-                <form
-                  id="evminov-order-submit-form"
-                  onSubmit={handleSubmit}
-                  className="space-y-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-950">
-                    <div>
-                      <span className="font-semibold text-emerald-800">
-                        {authCopy.signedInAs}:{" "}
-                      </span>
-                      <span className="font-extrabold">{user.email}</span>
+              {/* Direct Guest-Enabled Checkout Form */}
+              <form
+                id="evminov-order-submit-form"
+                onSubmit={handleSubmit}
+                className="space-y-4"
+              >
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="order-name"
+                      className="block text-xs font-bold text-slate-700"
+                    >
+                      {t.nameLabel} *
+                    </label>
+                    <input
+                      id="order-name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="order-email"
+                      className="block text-xs font-bold text-slate-700"
+                    >
+                      {t.emailLabel} *
+                    </label>
+                    <input
+                      id="order-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="order-phone"
+                      className="block text-xs font-bold text-slate-700"
+                    >
+                      {t.phoneLabel}
+                    </label>
+                    <input
+                      id="order-phone"
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder={ow.phonePlaceholder}
+                      className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  {renderDestinationSelector("order-dest-step2", t.stateLabel)}
+                </div>
+
+                {renderZoneNote()}
+
+                <div>
+                  <label
+                    htmlFor="order-address"
+                    className="block text-xs font-bold text-slate-700"
+                  >
+                    {t.addressLabel}
+                  </label>
+                  <input
+                    id="order-address"
+                    type="text"
+                    autoComplete="street-address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                {/* Pre-checked HSA/FSA Itemized Receipt */}
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
+                  <input
+                    type="checkbox"
+                    checked={includeHsaDoc}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setIncludeHsaDoc(checked);
+                      setClarityTag("has_hsa_interest", checked);
+                      sendGTMEvent("order_option_select", {
+                        option_type: "hsa_receipt",
+                        enabled: checked,
+                        product_slug: selectedProduct.slug,
+                        locale: lang,
+                      });
+                    }}
+                    className="h-4 w-4 shrink-0 accent-emerald-700"
+                  />
+                  <span className="text-xs font-semibold text-emerald-950">
+                    {ow.hsaCheckbox}
+                  </span>
+                </label>
+
+                {/* Collapsible Delivery Notes & Voice Dictation */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={showNotes}
+                    onClick={() => setShowNotes((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-teal-800 hover:underline"
+                  >
+                    <span>{f.notesToggle}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        showNotes ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {showNotes && (
+                    <div className="mt-2">
+                      <div className="flex items-center justify-between">
+                        <label
+                          htmlFor="order-notes"
+                          className="block text-xs font-bold text-slate-700"
+                        >
+                          {t.notesLabel}
+                        </label>
+                        <button
+                          type="button"
+                          onClick={toggleVoice}
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold ${
+                            recording
+                              ? "bg-red-600 text-white"
+                              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          }`}
+                        >
+                          {recording ? (
+                            <MicOff className="h-3.5 w-3.5" />
+                          ) : (
+                            <Mic className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            {recording ? t.voiceRecording : t.voiceDictate}
+                          </span>
+                        </button>
+                      </div>
+                      <textarea
+                        id="order-notes"
+                        rows={2}
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+                      />
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void logout()}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"
-                    >
-                      <LogOut className="h-3 w-3" />
-                      <span>{authCopy.signOut}</span>
-                    </button>
-                  </div>
-
-                  {errorMsg && (
-                    <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
-                      {errorMsg}
-                    </p>
                   )}
+                </div>
 
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
-                    <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
-                      <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>{STRIPE_TRUST_COPY[lang].title}</span>
-                    </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
-                      {STRIPE_TRUST_COPY[lang].subtitle}
-                    </p>
-                  </div>
+                {/* Stripe Trust Notice */}
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
+                  <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                    <span>{STRIPE_TRUST_COPY[lang].title}</span>
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
+                    {STRIPE_TRUST_COPY[lang].subtitle}
+                  </p>
+                </div>
 
-                  <div className="flex gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setStep(3)}
-                      className="cursor-pointer rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
-                    >
-                      ← {t.prevStep}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="flex-1 cursor-pointer rounded-xl bg-emerald-600 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-50"
-                    >
-                      {submitting ? t.submitting : t.submitReservation}
-                    </button>
-                  </div>
-                </form>
-              )}
+                {errorMsg && (
+                  <p className="rounded-xl bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="min-h-[50px] cursor-pointer rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
+                  >
+                    ← {t.prevStep}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="min-h-[50px] flex-1 cursor-pointer rounded-2xl bg-emerald-600 px-5 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-50 sm:text-base"
+                  >
+                    {submitting
+                      ? t.submitting
+                      : `${f.payNowBtn} • ${formatUSD(totalUsd, lang)}`}
+                  </button>
+                </div>
+              </form>
             </div>
           )}
         </div>
+
+        {/* Sticky Desktop Live Summary Sidebar */}
+        <aside className="rounded-3xl bg-slate-950 p-6 text-white lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+          <h2 className="font-display text-lg font-extrabold">{t.summaryTitle}</h2>
+          <div className="mt-4 space-y-3 border-b border-white/10 pb-4 text-sm">
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-300">{localizedSelected.name}</span>
+              <span className="font-bold">{formatUSD(boardPrice, lang)}</span>
+            </div>
+            <p className="text-xs text-slate-400">
+              {boardWidth === "wide" ? cfg.wideWidth : cfg.standardWidth} •{" "}
+              {ow.finishLabel}: {getLocalizedFinish(finish, lang)}
+            </p>
+            {selectedAccessoryItems.map((accItem) => (
+              <div key={accItem.id} className="flex justify-between gap-2 text-xs">
+                <span className="text-slate-300">{accItem.name[lang]}</span>
+                <span className="shrink-0 font-bold">
+                  +{formatUSD(accItem.priceUsd, lang)}
+                </span>
+              </div>
+            ))}
+            {longHaulSurcharge > 0 && (
+              <div className="flex justify-between gap-2 text-xs text-amber-300">
+                <span>{intl.surchargeLine}</span>
+                <span className="shrink-0 font-bold">
+                  +{formatUSD(longHaulSurcharge, lang)}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 space-y-2">
+            <div className="flex items-baseline justify-between">
+              <span className="text-sm text-slate-300">{t.totalLabel}</span>
+              <span className="text-2xl font-black text-white">
+                {formatUSD(totalUsd, lang)}
+              </span>
+            </div>
+            <div className="flex items-baseline justify-between text-xs text-emerald-400">
+              <span>{ow.estimatedHsaLabel}</span>
+              <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
+            </div>
+            <p className="text-[11px] text-slate-400">
+              {ow.klarnaInstallments.replace(/:+$/, "")}:{" "}
+              {formatKlarnaBiWeekly(totalUsd, lang)}
+            </p>
+          </div>
+
+          <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-slate-300">
+            <li className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <span>{ow.trialWarrantyLine}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <Truck className="h-4 w-4 text-emerald-400" />
+              <span>{ow.trackingLine}</span>
+            </li>
+            <li className="flex items-start gap-2 text-[11px] text-emerald-300">
+              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>{STRIPE_TRUST_COPY[lang].title}</span>
+            </li>
+          </ul>
+
+          <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-xs text-slate-300">
+            <button
+              type="button"
+              onClick={() => {
+                if (step === 1) {
+                  goToStep2();
+                  return;
+                }
+                if (!name.trim() || !email.trim()) {
+                  setErrorMsg(ow.validationNameEmail);
+                  sendGTMEvent("order_validation_error", {
+                    step: 2,
+                    missing_name: !name.trim(),
+                    missing_email: !email.trim(),
+                    locale: lang,
+                  });
+                  document
+                    .getElementById("order-form")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  window.setTimeout(() => {
+                    const targetId = !name.trim() ? "order-name" : "order-email";
+                    document.getElementById(targetId)?.focus();
+                  }, 150);
+                  return;
+                }
+                if (!submitting) {
+                  const formEl = document.getElementById(
+                    "evminov-order-submit-form"
+                  ) as HTMLFormElement | null;
+                  formEl?.requestSubmit();
+                }
+              }}
+              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-2.5 text-xs font-black text-slate-950 shadow-sm transition hover:bg-emerald-400"
+            >
+              <span>
+                {step === 2
+                  ? submitting
+                    ? t.submitting
+                    : f.payNowBtn
+                  : f.continueStep2}
+              </span>
+            </button>
+            <a
+              href={SITE_CONFIG.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="order_summary"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
+            </a>
+            <a
+              href={`mailto:${SITE_CONFIG.ordersEmail}`}
+              className="block font-semibold text-emerald-300 hover:text-emerald-200"
+            >
+              {SITE_CONFIG.ordersEmail}
+            </a>
+            <a
+              href={`mailto:${SITE_CONFIG.supportEmail}`}
+              className="block text-slate-300 hover:text-white"
+            >
+              {SITE_CONFIG.supportEmail}
+            </a>
+          </div>
+        </aside>
       </div>
 
-      {/* Live Summary Sidebar */}
-      <aside className="rounded-3xl bg-slate-950 p-6 text-white lg:col-span-4 lg:self-start">
-        <h2 className="font-display text-lg font-extrabold">{t.summaryTitle}</h2>
-        <div className="mt-4 space-y-3 border-b border-white/10 pb-4 text-sm">
-          <div className="flex justify-between gap-2">
-            <span className="text-slate-300">{localizedSelected.name}</span>
-            <span className="font-bold">{formatUSD(boardPrice, lang)}</span>
-          </div>
-          <p className="text-xs text-slate-400">
-            {boardWidth === "wide" ? cfg.wideWidth : cfg.standardWidth} •{" "}
-            {ow.finishLabel}: {getLocalizedFinish(finish, lang)}
-          </p>
-          {selectedAccessoryItems.map((accItem) => (
-            <div key={accItem.id} className="flex justify-between gap-2 text-xs">
-              <span className="text-slate-300">{accItem.name[lang]}</span>
-              <span className="shrink-0 font-bold">
-                +{formatUSD(accItem.priceUsd, lang)}
-              </span>
-            </div>
-          ))}
-          {longHaulSurcharge > 0 && (
-            <div className="flex justify-between gap-2 text-xs text-amber-300">
-              <span>{intl.surchargeLine}</span>
-              <span className="shrink-0 font-bold">
-                +{formatUSD(longHaulSurcharge, lang)}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-4 space-y-2">
-          <div className="flex items-baseline justify-between">
-            <span className="text-sm text-slate-300">{t.totalLabel}</span>
-            <span className="text-2xl font-black text-white">
-              {formatUSD(totalUsd, lang)}
-            </span>
-          </div>
-          <div className="flex items-baseline justify-between text-xs text-emerald-400">
-            <span>{ow.estimatedHsaLabel}</span>
-            <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
-          </div>
-          <p className="text-[11px] text-slate-400">
-            {ow.klarnaInstallments.replace(/:+$/, "")}: {formatKlarnaBiWeekly(totalUsd, lang)}
-          </p>
-        </div>
-
-        <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-slate-300">
-          <li className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span>{ow.trialWarrantyLine}</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <Truck className="h-4 w-4 text-emerald-400" />
-            <span>{ow.trackingLine}</span>
-          </li>
-          <li className="flex items-start gap-2 text-[11px] text-emerald-300">
-            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>{STRIPE_TRUST_COPY[lang].title}</span>
-          </li>
-        </ul>
-
-        <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-xs text-slate-300">
-          <a
-            href={SITE_CONFIG.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-location="order_summary"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
-          >
-            <MessageCircle className="h-4 w-4 shrink-0" />
-            <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              if (step === 1) {
-                setStep(2);
-              } else if (step === 2) {
-                setStep(3);
-              } else if (step === 3) {
-                saveDraftAndGoToSummary();
-              } else if (step === 4 && user && !submitting) {
-                const formEl = document.getElementById(
-                  "evminov-order-submit-form"
-                ) as HTMLFormElement | null;
-                formEl?.requestSubmit();
-                return;
-              }
-              document
-                .getElementById("order-form")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-xs font-black text-slate-950 shadow-sm transition hover:bg-emerald-300"
-          >
-            <span>
-              {step === 4 && user
-                ? submitting
-                  ? t.submitting
-                  : t.submitReservation
-                : CONTINUE_ORDER_CTA[lang]}
-            </span>
-          </button>
-          <a
-            href={`mailto:${SITE_CONFIG.ordersEmail}`}
-            className="block font-semibold text-emerald-300 hover:text-emerald-200"
-          >
-            {SITE_CONFIG.ordersEmail}
-          </a>
-          <a
-            href={`mailto:${SITE_CONFIG.supportEmail}`}
-            className="block text-slate-300 hover:text-white"
-          >
-            {SITE_CONFIG.supportEmail}
-          </a>
-        </div>
-      </aside>
-    </div>
-
-    <div className="mt-10">
-      <FactoryPassportAuthenticityCard lang={lang} />
-    </div>
+      <div className="mt-10">
+        <FactoryPassportAuthenticityCard lang={lang} />
+      </div>
     </>
   );
 }

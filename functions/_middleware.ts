@@ -678,6 +678,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   newHeaders.set("Link", LINK_HEADERS);
   if (contentType.toLowerCase().includes("text/html")) {
     newHeaders.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
+    newHeaders.set("Cache-Control", "public, max-age=0, must-revalidate");
   }
   newHeaders.set("X-Content-Type-Options", "nosniff");
   newHeaders.set("X-Frame-Options", "SAMEORIGIN");
@@ -691,7 +692,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     url.pathname.startsWith("/images/") ||
     url.pathname.startsWith("/fonts/")
   ) {
-    newHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+    if (response.ok) {
+      newHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (url.pathname.startsWith("/_next/static/")) {
+      newHeaders.set("Cache-Control", "no-store");
+    }
   }
   if (effectiveRobotsTag) newHeaders.set("X-Robots-Tag", effectiveRobotsTag);
 

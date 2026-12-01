@@ -20,6 +20,8 @@ import {
   CONSENT_SHOW_DELAY_MS,
   MOBILE_AUTO_DISMISS_MS,
 } from "@/components/analytics/ConsentBanner";
+import { SIMPLE_CALC_COPY } from "@/components/sections/BiomechanicalCalculator";
+import { FAST_ORDER_COPY } from "@/components/sections/OrderWizard";
 
 describe("Error recovery & auto-translate guards", () => {
   beforeEach(() => {
@@ -248,5 +250,87 @@ describe("404 auto-redirect & bot preservation", () => {
     expect(CONSENT_SHOW_DELAY_MS).toBeGreaterThanOrEqual(3000);
     expect(MOBILE_AUTO_DISMISS_MS).toBeGreaterThanOrEqual(4000);
     expect(MOBILE_AUTO_DISMISS_MS).toBeLessThanOrEqual(8000);
+  });
+});
+
+describe("Simplified calculator & 2-step guest checkout", () => {
+  const forbidden =
+    /backbrush|555-\d{4}|@gmail\.com|FDA\s+Listed|HIPAA-Compliant|\$349|\$435|180€/i;
+
+  it("renders BiomechanicalCalculator with zero range sliders and complete 8-locale copy", () => {
+    const calcSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/sections/BiomechanicalCalculator.tsx"),
+      "utf-8"
+    );
+    expect(calcSrc).not.toContain('type="range"');
+    expect(calcSrc).toContain("handleEmailPlan");
+    expect(calcSrc).toContain("handleShareProtocol");
+
+    for (const loc of LOCALES) {
+      const copy = SIMPLE_CALC_COPY[loc];
+      expect(copy).toBeDefined();
+      for (const val of Object.values(copy)) {
+        expect(String(val).trim().length).toBeGreaterThan(2);
+      }
+      expect(Object.values(copy).join(" ")).not.toMatch(forbidden);
+    }
+  });
+
+  it("uses 2-step guest checkout without a login gate in OrderWizard and submit-order API", () => {
+    const wizardSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/sections/OrderWizard.tsx"),
+      "utf-8"
+    );
+    expect(wizardSrc).toContain("([1, 2] as const)");
+    expect(wizardSrc).toContain("if (qsStep === 2 || qsStep === 3 || qsStep === 4)");
+    expect(wizardSrc).toContain("setStep(2);");
+    expect(wizardSrc).toContain('autoComplete="name"');
+    expect(wizardSrc).toContain('autoComplete="email"');
+    expect(wizardSrc).toContain('autoComplete="tel"');
+    expect(wizardSrc).toContain('autoComplete="street-address"');
+    expect(wizardSrc).not.toContain("step === 4");
+
+    for (const loc of LOCALES) {
+      const copy = FAST_ORDER_COPY[loc];
+      expect(copy).toBeDefined();
+      for (const val of Object.values(copy)) {
+        expect(String(val).trim().length).toBeGreaterThan(2);
+      }
+      expect(Object.values(copy).join(" ")).not.toMatch(forbidden);
+    }
+
+    const apiSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "functions/api/submit-order.ts"),
+      "utf-8"
+    );
+    expect(apiSrc).not.toContain("AUTH_REQUIRED");
+    expect(apiSrc).toContain("Customer name is required.");
+    expect(apiSrc).toContain("&step=2");
+  });
+
+  it("prevents caching 404 chunks in _middleware.ts, installs global ChunkLoadError reload guard, and focuses missing fields from Order Summary CTA", () => {
+    const mwSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "functions/_middleware.ts"),
+      "utf-8"
+    );
+    expect(mwSrc).toContain('newHeaders.set("Cache-Control", "public, max-age=0, must-revalidate")');
+    expect(mwSrc).toContain("if (response.ok)");
+    expect(mwSrc).toContain('newHeaders.set("Cache-Control", "no-store")');
+
+    const layoutSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/layout/WebsiteLayout.tsx"),
+      "utf-8"
+    );
+    expect(layoutSrc).toContain("__evminovChunkGuardInstalled");
+    expect(layoutSrc).toContain("unhandledrejection");
+    expect(layoutSrc).toContain("evminov_auto_reload_v1");
+    expect(layoutSrc).toContain("/_next/static/");
+
+    const wizardSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/sections/OrderWizard.tsx"),
+      "utf-8"
+    );
+    expect(wizardSrc).toContain('const targetId = !name.trim() ? "order-name" : "order-email"');
+    expect(wizardSrc).toContain("document.getElementById(targetId)?.focus()");
   });
 });

@@ -261,6 +261,48 @@ gtag('set', 'url_passthrough', true);
     Node.prototype.insertBefore = sib;
   }
 })();
+(function(){
+  if (window.__evminovChunkGuardInstalled) return;
+  window.__evminovChunkGuardInstalled = true;
+  var KEY = 'evminov_auto_reload_v1';
+  var RE = /ChunkLoadError|Loading chunk|Loading CSS chunk|Failed to fetch dynamically imported module|Importing a module script failed/i;
+  function tryChunkReload() {
+    try {
+      var raw = sessionStorage.getItem(KEY);
+      if (raw) {
+        var prev = JSON.parse(raw);
+        if (prev && prev.path === location.pathname && (Date.now() - Number(prev.at || 0)) < 30000) {
+          return;
+        }
+      }
+      sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, at: Date.now() }));
+      location.reload();
+    } catch (e) {}
+  }
+  window.addEventListener('unhandledrejection', function(ev) {
+    var r = ev && ev.reason;
+    var msg = typeof r === 'string' ? r : (r && (r.message || r.name || String(r))) || '';
+    if ((r && r.name === 'ChunkLoadError') || RE.test(msg)) {
+      if (ev.preventDefault) ev.preventDefault();
+      tryChunkReload();
+    }
+  });
+  window.addEventListener('error', function(ev) {
+    var tgt = ev && ev.target;
+    if (tgt && (tgt.tagName === 'SCRIPT' || tgt.tagName === 'LINK')) {
+      var src = tgt.src || tgt.href || '';
+      if (src.indexOf('/_next/static/') !== -1) {
+        tryChunkReload();
+        return;
+      }
+    }
+    var msg = (ev && (ev.message || (ev.error && ev.error.message))) || '';
+    var name = (ev && ev.error && ev.error.name) || '';
+    if (name === 'ChunkLoadError' || RE.test(msg)) {
+      tryChunkReload();
+    }
+  }, true);
+})();
 `;
 
   return (
