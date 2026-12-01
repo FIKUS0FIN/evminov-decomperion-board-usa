@@ -130,14 +130,15 @@ export function WebMcpInitializer() {
   }, []);
 
   // Declarative WebMCP forms discoverable in static HTML (verified by SEO gate)
+  // Uses GET -> /order/ so form-scraping bots cannot POST directly to /api/submit-order
   return (
     <div className="sr-only" aria-hidden="true">
       <form
-        action="/api/submit-order"
-        method="POST"
+        action="/order/"
+        method="GET"
         {...({
           toolname: "reserve_evminov_board",
-          tooldescription: `Reserve a demountable Evminov Spine Decompression Board or request an itemized HSA/FSA / Extended Health invoice from ${SITE_CONFIG.brandName}.`,
+          tooldescription: `Open a pre-filled Evminov Spine Decompression Board reservation configurator (${SITE_CONFIG.brandName}) with product, width, and shipping parameters.`,
         } as Record<string, string>)}
       >
         <input
@@ -161,26 +162,10 @@ export function WebMcpInitializer() {
           defaultValue="direct"
           {...({
             toolparamdescription:
-              "Fulfillment mode: direct (~2 weeks tracked international courier) or express (upcoming local warehouse priority waitlist)",
+              "Fulfillment mode: direct (~2 weeks tracked international courier) or express (local North America hub)",
           } as Record<string, string>)}
         />
-        <input
-          name="name"
-          {...({ toolparamdescription: "Customer full name" } as Record<string, string>)}
-        />
-        <input
-          name="email"
-          type="email"
-          {...({ toolparamdescription: "Customer email address" } as Record<string, string>)}
-        />
-        <input
-          name="phone"
-          {...({ toolparamdescription: "Customer phone or WhatsApp number" } as Record<string, string>)}
-        />
-        <input
-          name="state"
-          {...({ toolparamdescription: "US State, Canadian Province, or Country" } as Record<string, string>)}
-        />
+        <input type="hidden" name="step" defaultValue="1" />
       </form>
     </div>
   );

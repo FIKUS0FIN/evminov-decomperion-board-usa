@@ -20,6 +20,7 @@ import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { useAuth } from "@/components/auth/useAuth";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { getLocalizedHref } from "@/lib/url";
 import {
   ACCESSORIES_SECTION_COPY,
@@ -415,8 +416,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [orderRef, setOrderRef] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [recording, setRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mountedAtRef = useRef<number>(0);
   const beginCheckoutTrackedRef = useRef(false);
   const lastTrackedStepRef = useRef<number | null>(null);
   const maxStepReachedRef = useRef<number>(1);
@@ -424,6 +429,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
 
   // Hydrate deep-link query params (?product=...&step=...) + saved sessionStorage draft on client mount
   useEffect(() => {
+    mountedAtRef.current = Date.now();
     const qs = new URLSearchParams(window.location.search);
     const qsProduct = qs.get("product");
     const matchedProduct =
@@ -991,6 +997,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           address: address.trim(),
           notes: combinedNotes,
           lang,
+          website: honeypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       const data = (await res.json()) as {
@@ -1065,6 +1074,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       });
     } finally {
       setSubmitting(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -1555,8 +1565,18 @@ export function OrderWizard({ lang }: { lang: Locale }) {
               <form
                 id="evminov-order-submit-form"
                 onSubmit={handleSubmit}
-                className="space-y-4"
+                className="relative space-y-4"
               >
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
                     <label
@@ -1727,6 +1747,12 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                     {errorMsg}
                   </p>
                 )}
+
+                <TurnstileWidget
+                  action="order_reservation"
+                  onToken={setTurnstileToken}
+                  resetKey={turnstileResetKey}
+                />
 
                 <div className="flex gap-3">
                   <button

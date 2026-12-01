@@ -4,8 +4,196 @@ import {
   getSessionUser,
   normalizeEmail,
   sendTelegramAdminAlert,
+  sha256Hex,
 } from "../_lib/auth";
 import { dispatchServerConversion } from "../_lib/server-analytics";
+
+const PRODUCTION_SUBMIT_ORIGINS = new Set([
+  "https://evminovusa.com",
+  "https://www.evminovusa.com",
+  "https://evminovcanada.com",
+  "https://www.evminovcanada.com",
+]);
+
+const PRODUCTION_TURNSTILE_HOSTS = new Set([
+  "evminovusa.com",
+  "www.evminovusa.com",
+  "evminovcanada.com",
+  "www.evminovcanada.com",
+]);
+
+const VALID_SUBMIT_MODES = new Set([
+  "order_reservation",
+  "protocol_lead",
+  "warranty_registration",
+]);
+
+const VALID_ORDER_PRODUCTS = new Set([
+  "3-piece-travel-board",
+  "2-piece-folding-board",
+]);
+
+function isPreviewOrLocalHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  return (
+    lower === "localhost" ||
+    lower === "127.0.0.1" ||
+    lower.endsWith(".pages.dev")
+  );
+}
+
+export function isAllowedSubmitOrigin(request: Request): boolean {
+  let reqUrl: URL;
+  try {
+    reqUrl = new URL(request.url);
+  } catch {
+    return false;
+  }
+
+  let candidateOrigin = (request.headers.get("origin") || "").trim();
+  if (!candidateOrigin) {
+    const referer = (request.headers.get("referer") || "").trim();
+    if (referer) {
+      try {
+        candidateOrigin = new URL(referer).origin;
+      } catch {
+        candidateOrigin = "";
+      }
+    }
+  }
+  if (!candidateOrigin) return false;
+
+  if (PRODUCTION_SUBMIT_ORIGINS.has(candidateOrigin)) {
+    return true;
+  }
+
+  if (isPreviewOrLocalHost(reqUrl.hostname) && candidateOrigin === reqUrl.origin) {
+    return true;
+  }
+
+  return false;
+}
+
+export async function verifyTurnstileToken(
+  token: string,
+  request: Request,
+  env: AuthEnv
+): Promise<{ ok: boolean; skipped?: boolean; reason?: string }> {
+  const secret = (env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET || "").trim();
+  if (!secret) {
+    return { ok: true, skipped: true };
+  }
+
+  if (typeof token !== "string" || token.trim().length === 0 || token.length > 2048) {
+    return { ok: false, reason: "missing_token" };
+  }
+
+  const reqHost = new URL(request.url).hostname.toLowerCase();
+  const allowedHostnames = new Set(PRODUCTION_TURNSTILE_HOSTS);
+  if (isPreviewOrLocalHost(reqHost)) {
+    allowedHostnames.add(reqHost);
+  }
+
+  try {
+    const verifyRes = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        signal: AbortSignal.timeout(10_000),
+        body: new URLSearchParams({
+          secret,
+          response: token.trim(),
+          remoteip: request.headers.get("cf-connecting-ip") || "",
+        }),
+      }
+    );
+    if (!verifyRes.ok) {
+      return { ok: false, reason: "siteverify_http_error" };
+    }
+    const data = (await verifyRes.json()) as {
+      success?: boolean;
+      hostname?: string;
+    };
+    if (
+      data.success !== true ||
+      typeof data.hostname !== "string" ||
+      !allowedHostnames.has(data.hostname.toLowerCase())
+    ) {
+      return { ok: false, reason: "siteverify_rejected" };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, reason: "siteverify_error" };
+  }
+}
+
+export async function checkSubmitRateLimit(
+  env: AuthEnv,
+  request: Request,
+  email: string
+): Promise<{ allowed: boolean; retryAfterSec?: number }> {
+  if (!env.DB) return { allowed: true };
+
+  try {
+    const oneHourAgoIso = new Date(Date.now() - 3600_000).toISOString();
+    const emailRow = await env.DB.prepare(
+      "SELECT COUNT(*) as cnt FROM orders WHERE lower(customer_email) = ? AND created_at >= ?"
+    )
+      .bind(email, oneHourAgoIso)
+      .first<{ cnt: number }>();
+    if (Number(emailRow?.cnt || 0) >= 4) {
+      return { allowed: false, retryAfterSec: 900 };
+    }
+
+    const rawIp =
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-forwarded-for")?.split(",")[0] ||
+      "";
+    const ip = rawIp.trim();
+    if (ip) {
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS submit_rate_limits (
+          ip_hash TEXT PRIMARY KEY,
+          count INTEGER NOT NULL,
+          window_start_ms INTEGER NOT NULL
+        )`
+      ).run();
+
+      const ipHash = await sha256Hex(ip);
+      const nowMs = Date.now();
+      const windowMs = 900_000;
+      const existing = await env.DB.prepare(
+        "SELECT count, window_start_ms FROM submit_rate_limits WHERE ip_hash = ? LIMIT 1"
+      )
+        .bind(ipHash)
+        .first<{ count: number; window_start_ms: number }>();
+
+      if (existing && nowMs - Number(existing.window_start_ms || 0) < windowMs) {
+        if (Number(existing.count || 0) >= 6) {
+          return { allowed: false, retryAfterSec: 900 };
+        }
+        await env.DB.prepare(
+          "UPDATE submit_rate_limits SET count = count + 1 WHERE ip_hash = ?"
+        )
+          .bind(ipHash)
+          .run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO submit_rate_limits (ip_hash, count, window_start_ms)
+           VALUES (?, 1, ?)
+           ON CONFLICT(ip_hash) DO UPDATE SET count = 1, window_start_ms = excluded.window_start_ms`
+        )
+          .bind(ipHash, nowMs)
+          .run();
+      }
+    }
+  } catch {
+    // Do not block legitimate customers if rate-limit table/query is unavailable
+  }
+
+  return { allowed: true };
+}
 
 export function escapeHtml(input: string): string {
   return input
@@ -18,20 +206,48 @@ export function escapeHtml(input: string): string {
 
 export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
   try {
-    const contentType = request.headers.get("content-type") || "";
-    let payload: Record<string, unknown> = {};
-
-    if (contentType.includes("application/json")) {
-      payload = (await request.json()) as Record<string, unknown>;
-    } else if (contentType.includes("form")) {
-      const fd = await request.formData();
-      fd.forEach((v, k) => {
-        if (typeof v === "string") payload[k] = v;
-      });
+    const contentType = (request.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("application/json")) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "JSON payload required." }),
+        { status: 415, headers: { "Content-Type": "application/json" } }
+      );
     }
 
-    // Silent honeypot filter against automated form spam bots
-    if (String(payload.website || payload.company_url || "").trim().length > 0) {
+    if (!isAllowedSubmitOrigin(request)) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Untrusted submission origin." }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    let payload: Record<string, unknown> = {};
+    try {
+      const parsed = await request.json();
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Invalid JSON payload." }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      payload = parsed as Record<string, unknown>;
+    } catch {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Invalid JSON payload." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // Silent honeypot & ultra-fast bot-submission trap
+    const honeypotTriggered =
+      String(payload.website || payload.company_url || payload.fax || "").trim().length > 0;
+    const tooFastBot =
+      typeof payload.dwellMs === "number" &&
+      Number.isFinite(payload.dwellMs) &&
+      payload.dwellMs >= 0 &&
+      payload.dwellMs < 800;
+
+    if (honeypotTriggered || tooFastBot) {
       return new Response(
         JSON.stringify({ ok: true, orderRef: "EV-RECEIVED" }),
         {
@@ -45,6 +261,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     }
 
     const mode = String(payload.mode || "order_reservation").slice(0, 40);
+    if (!VALID_SUBMIT_MODES.has(mode)) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Invalid submission mode." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
     const sessionUser = await getSessionUser(request, env);
 
     const name = String(payload.name || sessionUser?.name || "").trim().slice(0, 120);
@@ -69,10 +292,78 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       );
     }
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (mode === "order_reservation" && name.length < 2) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Valid customer name is required." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (
+      !email ||
+      email.length > 160 ||
+      /[\r\n]/.test(email) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
       return new Response(
         JSON.stringify({ ok: false, error: "Valid email address is required." }),
         { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (mode === "order_reservation") {
+      if (!VALID_ORDER_PRODUCTS.has(product)) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Valid product selection is required." }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      if (!Number.isFinite(totalUsd) || totalUsd < 400 || totalUsd > 15000) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Valid order total is required." }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      if (
+        typeof payload.productName !== "string" ||
+        payload.productName.trim().length < 10 ||
+        payload.productName.trim() === product
+      ) {
+        return new Response(
+          JSON.stringify({ ok: false, error: "Valid product selection is required." }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+    }
+
+    const turnstileToken = String(
+      payload.turnstileToken || payload["cf-turnstile-response"] || ""
+    );
+    const turnstileResult = await verifyTurnstileToken(turnstileToken, request, env);
+    if (!turnstileResult.ok) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: "Human verification failed. Please refresh and try again.",
+        }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const rateLimitResult = await checkSubmitRateLimit(env, request, email);
+    if (!rateLimitResult.allowed) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: "Too many submissions. Please wait a few minutes and try again.",
+        }),
+        {
+          status: 429,
+          headers: {
+            "Content-Type": "application/json",
+            "Retry-After": String(rateLimitResult.retryAfterSec || 900),
+          },
+        }
       );
     }
 

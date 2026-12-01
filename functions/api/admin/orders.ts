@@ -547,12 +547,61 @@ export const onRequestDelete: PagesFunction<AuthEnv> = async ({ request, env }) 
   try {
     const url = new URL(request.url);
     let orderId = String(url.searchParams.get("id") || "").trim();
-    if (!orderId) {
-      const contentType = request.headers.get("content-type") || "";
-      if (contentType.includes("application/json")) {
-        const body = (await request.json()) as Record<string, unknown>;
-        orderId = String(body.id || "").trim();
+    let bulkIds: string[] = [];
+    const contentType = request.headers.get("content-type") || "";
+    if (!orderId && contentType.includes("application/json")) {
+      const body = (await request.json()) as Record<string, unknown>;
+      orderId = String(body.id || "").trim();
+      if (Array.isArray(body.ids)) {
+        bulkIds = Array.from(
+          new Set(
+            body.ids
+              .map((v) => String(v || "").trim())
+              .filter(Boolean)
+          )
+        ).slice(0, 100);
       }
+    }
+
+    if (bulkIds.length > 0) {
+      const placeholders = bulkIds.map(() => "?").join(", ");
+      const existingRows = await env.DB.prepare(
+        `SELECT id, order_ref, customer_email FROM orders WHERE id IN (${placeholders})`
+      )
+        .bind(...bulkIds)
+        .all<{ id: string; order_ref: string; customer_email: string }>();
+      const matched = existingRows.results || [];
+      if (matched.length === 0) {
+        return jsonResponse({ ok: false, error: "No matching orders found." }, 404);
+      }
+      const matchedIds = matched.map((r) => r.id);
+      const matchPlaceholders = matchedIds.map(() => "?").join(", ");
+      await env.DB.prepare(
+        `DELETE FROM order_events WHERE order_id IN (${matchPlaceholders})`
+      )
+        .bind(...matchedIds)
+        .run();
+      await env.DB.prepare(
+        `DELETE FROM orders WHERE id IN (${matchPlaceholders})`
+      )
+        .bind(...matchedIds)
+        .run();
+
+      const emailCfg = getRegionalEmailConfig(request, env);
+      await sendTelegramAdminAlert(
+        env,
+        [
+          `🗑️ Масово видалено ${matched.length} записів (${emailCfg.isCanada ? "CA" : "US"})`,
+          `Коди: ${matched.slice(0, 10).map((r) => r.order_ref).join(", ")}${matched.length > 10 ? " ..." : ""}`,
+          `Адмін: ${user.name || user.email}`,
+        ].join("\n")
+      );
+
+      return jsonResponse({
+        ok: true,
+        deletedCount: matched.length,
+        deletedIds: matchedIds,
+      });
     }
 
     if (!orderId) {

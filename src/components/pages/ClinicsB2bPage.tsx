@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -33,6 +33,7 @@ import {
   trackLeadEvent,
 } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 function formatAsciiInt(value: number): string {
   const sign = value < 0 ? "-" : "";
@@ -88,8 +89,15 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [orderRef, setOrderRef] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const roiInteractedRef = useRef(false);
   const formStartedRef = useRef(false);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const trackRoiInteract = (control: string) => {
     if (roiInteractedRef.current) return;
@@ -189,6 +197,8 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
           stateOrCountry: stateOrProvince.trim() || (SITE_CONFIG.currency === "CAD" ? "Canada" : "US"),
           lang,
           website: honeypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
           notes: [
             "[B2B CLINIC / STUDIO WHOLESALE QUOTE]",
             `Clinic/Studio: ${clinicName.trim() || "Not specified"}`,
@@ -248,6 +258,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
       });
     } finally {
       setSubmitting(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -973,6 +984,12 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                         {errorMsg}
                       </p>
                     )}
+
+                    <TurnstileWidget
+                      action="protocol_lead"
+                      onToken={setTurnstileToken}
+                      resetKey={turnstileResetKey}
+                    />
 
                     <div className="space-y-2.5 pt-1">
                       <button

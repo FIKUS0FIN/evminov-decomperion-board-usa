@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -15,6 +15,7 @@ import { PRODUCTS } from "@/data/products";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getAttributionSummary, sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 interface LeadMagnetCopy {
   badge: string;
@@ -240,7 +241,15 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
   const [wantNewYearVip, setWantNewYearVip] = useState(true);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const formStartedRef = useRef(false);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const trackFormStart = () => {
     if (formStartedRef.current) return;
@@ -278,6 +287,9 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
             .filter(Boolean)
             .join(" | "),
           lang,
+          website: honeypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       if (!res.ok) {
@@ -310,6 +322,7 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
       setSent(true);
     } finally {
       setBusy(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -385,7 +398,17 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                   </a>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3">
+                <form onSubmit={handleSubmit} className="relative space-y-3">
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+                  />
                   <div>
                     <input
                       type="text"
@@ -441,6 +464,12 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                       <span className="font-semibold">{c.optNewYear}</span>
                     </label>
                   </div>
+
+                  <TurnstileWidget
+                    action="protocol_lead"
+                    onToken={setTurnstileToken}
+                    resetKey={turnstileResetKey}
+                  />
 
                   <button
                     type="submit"

@@ -256,6 +256,14 @@ function computeBundlePricing(
   };
 }
 
+function isLikelySpamOrder(ord: OrderRecord): boolean {
+  return (
+    ord.mode === "order_reservation" &&
+    Number(ord.total_usd || 0) <= 0 &&
+    (!ord.product_name || ord.product_name === ord.product_slug)
+  );
+}
+
 export function AdminDashboard() {
   const { user, setUser, loading, googleOAuthEnabled, logout } = useAuth();
   const [tab, setTab] = useState<AdminTab>("orders");
@@ -294,6 +302,9 @@ export function AdminDashboard() {
   const [savingOrder, setSavingOrder] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingOrder, setDeletingOrder] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [confirmBulkSpam, setConfirmBulkSpam] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   // Manual / Convert Order modal
@@ -359,6 +370,10 @@ export function AdminDashboard() {
   const realOrders = useMemo(
     () => orders.filter((o) => o.mode === "order_reservation"),
     [orders]
+  );
+  const spamOrders = useMemo(
+    () => realOrders.filter(isLikelySpamOrder),
+    [realOrders]
   );
   const planLeads = useMemo(
     () => orders.filter((o) => o.mode === "protocol_lead"),
@@ -594,12 +609,46 @@ export function AdminDashboard() {
       }
       setSelectedOrder(null);
       setConfirmDeleteId(null);
+      setSelectedIds((prev) => prev.filter((id) => id !== orderId));
       setToast("Запис видалено.");
       void loadOrders();
     } catch (err) {
       setToast(err instanceof Error ? err.message : "Помилка видалення");
     } finally {
       setDeletingOrder(false);
+    }
+  };
+
+  const handleBulkDelete = async (idsToDelete: string[]) => {
+    if (idsToDelete.length === 0) return;
+    setBulkDeleting(true);
+    setToast(null);
+    try {
+      const res = await fetch("/api/admin/orders", {
+        method: "DELETE",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: idsToDelete }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        deletedCount?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Не вдалося видалити записи");
+      }
+      if (selectedOrder && idsToDelete.includes(selectedOrder.id)) {
+        setSelectedOrder(null);
+      }
+      setSelectedIds((prev) => prev.filter((id) => !idsToDelete.includes(id)));
+      setConfirmBulkSpam(false);
+      setToast(`Видалено записів: ${data.deletedCount ?? idsToDelete.length}.`);
+      void loadOrders();
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Помилка масового видалення");
+    } finally {
+      setBulkDeleting(false);
     }
   };
 
@@ -1069,6 +1118,48 @@ export function AdminDashboard() {
                     </option>
                   ))}
                 </select>
+                {selectedIds.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={bulkDeleting}
+                    onClick={() => void handleBulkDelete(selectedIds)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>Видалити вибрані ({selectedIds.length})</span>
+                  </button>
+                )}
+                {tab === "orders" && spamOrders.length > 0 && (
+                  confirmBulkSpam ? (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={bulkDeleting}
+                        onClick={() => void handleBulkDelete(spamOrders.map((o) => o.id))}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-rose-700 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-rose-800 disabled:opacity-60"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Підтвердити видалення {spamOrders.length} спам-записів</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmBulkSpam(false)}
+                        className="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                      >
+                        Скасувати
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmBulkSpam(true)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-extrabold text-rose-800 transition hover:bg-rose-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Очистити спам ({spamOrders.length})</span>
+                    </button>
+                  )
+                )}
               </div>
 
               {/* Orders Table */}
@@ -1076,6 +1167,24 @@ export function AdminDashboard() {
                 <table className="w-full min-w-[680px] border-collapse text-left text-xs">
                   <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase text-slate-500">
                     <tr>
+                      <th className="w-9 p-3.5">
+                        <input
+                          type="checkbox"
+                          aria-label="Вибрати всі"
+                          checked={
+                            visibleOrders.length > 0 &&
+                            visibleOrders.every((o) => selectedIds.includes(o.id))
+                          }
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedIds(visibleOrders.map((o) => o.id));
+                            } else {
+                              setSelectedIds([]);
+                            }
+                          }}
+                          className="h-3.5 w-3.5 accent-teal-700"
+                        />
+                      </th>
                       <th className="p-3.5 font-bold">Номер / Дата</th>
                       <th className="p-3.5 font-bold">Клієнт</th>
                       <th className="p-3.5 font-bold">
@@ -1092,7 +1201,7 @@ export function AdminDashboard() {
                   <tbody className="divide-y divide-slate-100">
                     {visibleOrders.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="p-8 text-center text-slate-500">
+                        <td colSpan={6} className="p-8 text-center text-slate-500">
                           Записів за цим фільтром поки немає.
                         </td>
                       </tr>
@@ -1101,6 +1210,8 @@ export function AdminDashboard() {
                         const active = selectedOrder?.id === ord.id;
                         const replyWaiting = needsOperatorReply(ord);
                         const b2b = tab === "leads" && isB2bLead(ord);
+                        const likelySpam = isLikelySpamOrder(ord);
+                        const checked = selectedIds.includes(ord.id);
                         return (
                           <tr
                             key={ord.id}
@@ -1109,9 +1220,36 @@ export function AdminDashboard() {
                               active ? "bg-teal-50/60" : ""
                             }`}
                           >
+                            <td
+                              className="p-3.5"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <input
+                                type="checkbox"
+                                aria-label={`Вибрати ${ord.order_ref}`}
+                                checked={checked}
+                                onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setSelectedIds((prev) =>
+                                      prev.includes(ord.id) ? prev : [...prev, ord.id]
+                                    );
+                                  } else {
+                                    setSelectedIds((prev) =>
+                                      prev.filter((id) => id !== ord.id)
+                                    );
+                                  }
+                                }}
+                                className="h-3.5 w-3.5 accent-teal-700"
+                              />
+                            </td>
                             <td className="p-3.5">
-                              <div className="font-mono font-extrabold text-slate-950">
-                                {ord.order_ref}
+                              <div className="flex items-center gap-1.5 font-mono font-extrabold text-slate-950">
+                                <span>{ord.order_ref}</span>
+                                {likelySpam && (
+                                  <span className="rounded bg-rose-100 px-1.5 py-0.5 font-sans text-[10px] font-extrabold text-rose-700">
+                                    СПАМ?
+                                  </span>
+                                )}
                               </div>
                               <div className="mt-0.5 text-[11px] text-slate-500">
                                 {formatDateShort(ord.created_at)}

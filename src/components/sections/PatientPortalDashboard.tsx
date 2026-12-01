@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -43,6 +43,7 @@ import { getLocalizedHref } from "@/lib/url";
 import { ConditionGoal, recommendIncline } from "@/lib/physics";
 import { PRODUCTS } from "@/data/products";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
 import { sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
 
@@ -389,6 +390,14 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
   const [warrantyBusy, setWarrantyBusy] = useState(false);
   const [warrantyRefResult, setWarrantyRefResult] = useState<string | null>(null);
   const [warrantyError, setWarrantyError] = useState<string | null>(null);
+  const [warrantyHoneypot, setWarrantyHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const inclineRec = recommendIncline(goal);
   const completedCount = trainingState.completedDays.length;
@@ -515,6 +524,9 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
             effectiveWarrantyOrderRef || "Pending Verification"
           }`,
           lang,
+          website: warrantyHoneypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       const json = (await res.json()) as {
@@ -538,6 +550,7 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
       setWarrantyError(err instanceof Error ? err.message : ui.warrantyNetError);
     } finally {
       setWarrantyBusy(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -1386,7 +1399,17 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                     <p className="mt-2 text-xs text-emerald-800">{ui.warrantySuccessNote}</p>
                   </div>
                 ) : (
-                  <form onSubmit={handleRegisterWarranty} className="mt-6 space-y-4">
+                  <form onSubmit={handleRegisterWarranty} className="relative mt-6 space-y-4">
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={warrantyHoneypot}
+                      onChange={(e) => setWarrantyHoneypot(e.target.value)}
+                      className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label className="block text-xs font-bold text-slate-700">
@@ -1483,6 +1506,12 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                         {warrantyError}
                       </p>
                     )}
+
+                    <TurnstileWidget
+                      action="warranty_registration"
+                      onToken={setTurnstileToken}
+                      resetKey={turnstileResetKey}
+                    />
 
                     <button
                       type="submit"

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   canonicalizePathname,
   convertHtmlToMarkdown,
@@ -14,7 +14,12 @@ import {
   getRegionalEdgeProducts,
   queryEvminovKnowledge,
 } from "../../functions/api/ask";
-import { escapeHtml } from "../../functions/api/submit-order";
+import {
+  escapeHtml,
+  isAllowedSubmitOrigin,
+  onRequestPost as submitOrderPost,
+  verifyTurnstileToken,
+} from "../../functions/api/submit-order";
 import {
   computeConciergeRecommendation,
   extractConversationProfile,
@@ -653,5 +658,301 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(sanitizeComplianceReply("BackBrush ISO 13485 180€", true)).not.toMatch(
       /BackBrush|ISO 13485|180€/i
     );
+  });
+
+  it("blocks form-encoded spam, untrusted origins, honeypot/too-fast bots, invalid $0/slug orders, and enforces Turnstile + bulk admin delete", async () => {
+    const createOrderDbMock = () => {
+      const insertedSql: string[] = [];
+      const db = {
+        prepare(sql: string) {
+          return {
+            bind() {
+              return {
+                async first() {
+                  if (sql.includes("COUNT(*) as cnt")) return { cnt: 0 };
+                  return null;
+                },
+                async all() {
+                  return { results: [] };
+                },
+                async run() {
+                  insertedSql.push(sql.trim());
+                  return { success: true };
+                },
+              };
+            },
+            async run() {
+              insertedSql.push(sql.trim());
+              return { success: true };
+            },
+          };
+        },
+      } as unknown as D1Database;
+      return { db, insertedSql };
+    };
+
+    // 1. Rejects form-urlencoded bot POSTs with 415
+    const formRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Origin: "https://evminovusa.com",
+        },
+        body: "name=RobertFloif&email=bot@mail.ru",
+      }),
+      env: {},
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(formRes.status).toBe(415);
+
+    // 2. Rejects missing or foreign Origin/Referer with 403
+    expect(
+      isAllowedSubmitOrigin(
+        new Request("https://evminovusa.com/api/submit-order", { method: "POST" })
+      )
+    ).toBe(false);
+    expect(
+      isAllowedSubmitOrigin(
+        new Request("https://evminovusa.com/api/submit-order", {
+          method: "POST",
+          headers: { Origin: "https://evil-spam.example" },
+        })
+      )
+    ).toBe(false);
+    expect(
+      isAllowedSubmitOrigin(
+        new Request("https://evminovusa.com/api/submit-order", {
+          method: "POST",
+          headers: { Origin: "https://evminovusa.com" },
+        })
+      )
+    ).toBe(true);
+
+    const untrustedRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evil.example",
+        },
+        body: JSON.stringify({ name: "Test", email: "test@example.com" }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(untrustedRes.status).toBe(403);
+
+    // 3. Silently drops honeypot and sub-800ms bot submissions without writing to DB
+    const { db: trapDb, insertedSql: trapSql } = createOrderDbMock();
+    const honeypotRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovusa.com",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Spam Bot",
+          email: "bot@example.com",
+          website: "https://spam.example",
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board",
+          totalUsd: 595,
+        }),
+      }),
+      env: { DB: trapDb },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(honeypotRes.status).toBe(200);
+    expect(await honeypotRes.json()).toEqual({ ok: true, orderRef: "EV-RECEIVED" });
+    expect(trapSql).toHaveLength(0);
+
+    const fastBotRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovusa.com",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Fast Bot",
+          email: "fast@example.com",
+          dwellMs: 120,
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board",
+          totalUsd: 595,
+        }),
+      }),
+      env: { DB: trapDb },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(fastBotRes.status).toBe(200);
+    expect(await fastBotRes.json()).toEqual({ ok: true, orderRef: "EV-RECEIVED" });
+    expect(trapSql).toHaveLength(0);
+
+    // 4. Rejects $0 / bare-slug order_reservation payloads with 400
+    const zeroOrderRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovusa.com",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "RobertFloif",
+          email: "mlonan@mail.ru",
+          product: "3-piece-travel-board",
+          productName: "3-piece-travel-board",
+          totalUsd: 0,
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(zeroOrderRes.status).toBe(400);
+
+    // 5. Accepts valid JSON order_reservation with trusted origin and persists to DB
+    const { db: validDb, insertedSql: validSql } = createOrderDbMock();
+    const validRes = await submitOrderPost({
+      request: new Request("https://evminovusa.com/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovusa.com",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Jane Buyer",
+          email: "jane@example.com",
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 595,
+          dwellMs: 4200,
+        }),
+      }),
+      env: { DB: validDb },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(validRes.status).toBe(200);
+    expect(validSql.some((s) => s.startsWith("INSERT INTO orders"))).toBe(true);
+
+    // 6. Enforces Turnstile siteverify when TURNSTILE_SECRET_KEY is configured
+    const reqForTurnstile = new Request("https://evminovusa.com/api/submit-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://evminovusa.com",
+      },
+    });
+    const missingTs = await verifyTurnstileToken("", reqForTurnstile, {
+      TURNSTILE_SECRET_KEY: "secret_123",
+    });
+    expect(missingTs.ok).toBe(false);
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    fetchSpy.mockResolvedValueOnce(
+      new Response(JSON.stringify({ success: true, hostname: "evil.com" }), {
+        status: 200,
+      })
+    );
+    const wrongHostTs = await verifyTurnstileToken("tok_abc", reqForTurnstile, {
+      TURNSTILE_SECRET_KEY: "secret_123",
+    });
+    expect(wrongHostTs.ok).toBe(false);
+
+    fetchSpy.mockResolvedValueOnce(
+      new Response(JSON.stringify({ success: true, hostname: "evminovusa.com" }), {
+        status: 200,
+      })
+    );
+    const okTs = await verifyTurnstileToken("tok_valid", reqForTurnstile, {
+      TURNSTILE_SECRET_KEY: "secret_123",
+    });
+    expect(okTs.ok).toBe(true);
+    fetchSpy.mockRestore();
+
+    // 7. Supports bulk DELETE /api/admin/orders for admin and rejects non-admin
+    const { onRequestDelete: adminDeleteOrder } = await import(
+      "../../functions/api/admin/orders"
+    );
+    const { sha256Hex } = await import("../../functions/_lib/auth");
+    const adminToken = "bulk-admin-token";
+    const adminHash = await sha256Hex(adminToken);
+    const bulkSql: string[] = [];
+    const bulkDb = (role: "admin" | "user") =>
+      ({
+        prepare(sql: string) {
+          return {
+            bind() {
+              return {
+                async first() {
+                  if (sql.includes("FROM sessions s")) {
+                    return {
+                      id: "u-1",
+                      email: "admin@evminovusa.com",
+                      name: "Admin",
+                      phone: "",
+                      password_hash: null,
+                      google_id: null,
+                      avatar_url: null,
+                      role,
+                      locale: "en",
+                      created_at: "2026-12-01T00:00:00Z",
+                      last_login_at: "2026-12-01T00:00:00Z",
+                    };
+                  }
+                  return null;
+                },
+                async all() {
+                  if (sql.includes("SELECT id, order_ref, customer_email FROM orders")) {
+                    return {
+                      results: [
+                        { id: "ord-1", order_ref: "EV-1", customer_email: "a@mail.ru" },
+                        { id: "ord-2", order_ref: "EV-2", customer_email: "b@mail.ru" },
+                      ],
+                    };
+                  }
+                  return { results: [] };
+                },
+                async run() {
+                  bulkSql.push(sql.trim());
+                  return { success: true };
+                },
+              };
+            },
+          };
+        },
+      }) as unknown as D1Database;
+    void adminHash;
+
+    const forbiddenBulkRes = await adminDeleteOrder({
+      request: new Request("https://evminovusa.com/api/admin/orders", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `evminov_session=${adminToken}`,
+        },
+        body: JSON.stringify({ ids: ["ord-1", "ord-2"] }),
+      }),
+      env: { DB: bulkDb("user") },
+    } as Parameters<typeof adminDeleteOrder>[0]);
+    expect(forbiddenBulkRes.status).toBe(403);
+
+    const okBulkRes = await adminDeleteOrder({
+      request: new Request("https://evminovusa.com/api/admin/orders", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `evminov_session=${adminToken}`,
+        },
+        body: JSON.stringify({ ids: ["ord-1", "ord-2"] }),
+      }),
+      env: { DB: bulkDb("admin") },
+    } as Parameters<typeof adminDeleteOrder>[0]);
+    expect(okBulkRes.status).toBe(200);
+    expect(await okBulkRes.json()).toEqual({
+      ok: true,
+      deletedCount: 2,
+      deletedIds: ["ord-1", "ord-2"],
+    });
+    expect(bulkSql.some((s) => s.includes("DELETE FROM orders WHERE id IN"))).toBe(true);
   });
 });

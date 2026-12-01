@@ -23,6 +23,9 @@ export const onRequestGet: PagesFunction<HealthEnv> = async ({ request, env }) =
         env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()
       ),
       emailConfigured: Boolean(emailCfg.apiKey),
+      turnstileConfigured: Boolean(
+        (env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET || "").trim()
+      ),
       endpoints: [
         "/api/health",
         "/api/ask",

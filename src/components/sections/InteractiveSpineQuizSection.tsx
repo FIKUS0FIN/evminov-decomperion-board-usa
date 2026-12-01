@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -23,6 +23,7 @@ import {
   setClarityTag,
   trackLeadEvent,
 } from "@/lib/gtm";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 type QuizGoal = "lumbar" | "sciatica" | "neck" | "athlete" | "family";
 type ComfortFlag = "sitting" | "extension" | "vascular" | "general";
@@ -468,7 +469,15 @@ export function InteractiveSpineQuizSection({
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const formStartedRef = useRef(false);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const recommendation = useMemo(() => {
     const slug =
@@ -565,6 +574,9 @@ export function InteractiveSpineQuizSection({
             .filter(Boolean)
             .join(" | "),
           lang,
+          website: honeypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       if (!res.ok) {
@@ -598,6 +610,7 @@ export function InteractiveSpineQuizSection({
       setSent(true);
     } finally {
       setBusy(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -872,7 +885,17 @@ export function InteractiveSpineQuizSection({
                     <span>{c.emailDone}</span>
                   </p>
                 ) : (
-                  <form onSubmit={handleLeadSubmit} className="space-y-2">
+                  <form onSubmit={handleLeadSubmit} className="relative space-y-2">
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
                     <label
                       htmlFor="quiz-lead-email"
                       className="flex items-center gap-1.5 text-xs font-bold text-slate-200"
@@ -907,6 +930,11 @@ export function InteractiveSpineQuizSection({
                         {busy ? c.emailSending : c.emailBtn}
                       </button>
                     </div>
+                    <TurnstileWidget
+                      action="protocol_lead"
+                      onToken={setTurnstileToken}
+                      resetKey={turnstileResetKey}
+                    />
                   </form>
                 )}
               </div>

@@ -42,6 +42,7 @@ import {
   sendGTMEvent,
   trackLeadEvent,
 } from "@/lib/gtm";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 const GOAL_KEYS: ConditionGoal[] = [
   "hernia",
@@ -217,9 +218,17 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const [leadEmail, setLeadEmail] = useState("");
   const [leadSent, setLeadSent] = useState(false);
   const [leadBusy, setLeadBusy] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
   const engagedRef = useRef(false);
   const formStartedRef = useRef(false);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const weightLbs = build === "wide" ? 240 : 175;
   const heightIn = build === "wide" ? 77 : 70;
@@ -375,6 +384,9 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
             prefilledOrderPath: prefilledHref,
           },
           lang,
+          website: honeypot,
+          dwellMs: mountedAtRef.current > 0 ? Date.now() - mountedAtRef.current : 1500,
+          ...(turnstileToken ? { turnstileToken } : {}),
         }),
       });
       if (!res.ok) {
@@ -407,6 +419,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
       setLeadSent(true);
     } finally {
       setLeadBusy(false);
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -803,32 +816,49 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 ) : (
                   <form
                     onSubmit={handleEmailPlan}
-                    className="flex flex-col gap-2 sm:flex-row"
+                    className="relative flex flex-col gap-2"
                   >
                     <input
-                      type="email"
-                      required
-                      value={leadEmail}
-                      onFocus={() => {
-                        if (!formStartedRef.current) {
-                          formStartedRef.current = true;
-                          sendGTMEvent("lead_form_start", {
-                            form_name: "calculator_protocol_lead",
-                            locale: lang,
-                          });
-                        }
-                      }}
-                      onChange={(e) => setLeadEmail(e.target.value)}
-                      placeholder={cx.emailPlaceholder}
-                      className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-400 focus:outline-none"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
                     />
-                    <button
-                      type="submit"
-                      disabled={leadBusy}
-                      className="min-h-[40px] cursor-pointer rounded-xl bg-teal-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-teal-500 disabled:opacity-50"
-                    >
-                      {c.emailProtocolButton}
-                    </button>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="email"
+                        required
+                        value={leadEmail}
+                        onFocus={() => {
+                          if (!formStartedRef.current) {
+                            formStartedRef.current = true;
+                            sendGTMEvent("lead_form_start", {
+                              form_name: "calculator_protocol_lead",
+                              locale: lang,
+                            });
+                          }
+                        }}
+                        onChange={(e) => setLeadEmail(e.target.value)}
+                        placeholder={cx.emailPlaceholder}
+                        className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-400 focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={leadBusy}
+                        className="min-h-[40px] cursor-pointer rounded-xl bg-teal-600 px-4 py-2 text-xs font-extrabold text-white transition hover:bg-teal-500 disabled:opacity-50"
+                      >
+                        {c.emailProtocolButton}
+                      </button>
+                    </div>
+                    <TurnstileWidget
+                      action="protocol_lead"
+                      onToken={setTurnstileToken}
+                      resetKey={turnstileResetKey}
+                    />
                   </form>
                 )}
                 <button

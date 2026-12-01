@@ -15,6 +15,8 @@ export interface AuthEnv {
   META_PIXEL_ID?: string;
   META_CAPI_ACCESS_TOKEN?: string;
   META_TEST_EVENT_CODE?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  TURNSTILE_SECRET?: string;
 }
 
 export interface RegionalEmailConfig {
