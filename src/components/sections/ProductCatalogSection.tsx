@@ -585,12 +585,13 @@ export function ProductCatalogSection({
               {cc.matrixTitle}
             </SubHeadingTag>
           </div>
-          <a
-            href="#calculator"
+          <Link
+            href={getLocalizedHref("/calculator/", lang)}
+            data-track-location="catalog_matrix_calc"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:underline"
           >
             {cc.matrixCalcCta} <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          </Link>
         </div>
 
         <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">

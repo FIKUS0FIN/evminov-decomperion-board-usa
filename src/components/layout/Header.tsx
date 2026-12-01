@@ -222,10 +222,14 @@ export function Header({ lang }: { lang: Locale }) {
   const shippingNavLabel = caOverride ? caOverride.shippingNav : hl.shipping50;
   const hx = HEADER_EXTRA[lang];
   const pathname = usePathname() || "/";
+  const safePathname =
+    pathname.startsWith("/_not-found") || pathname.startsWith("/404")
+      ? "/"
+      : pathname;
   const sisterRegion = IS_CANADA ? "US" : "CA";
-  const sisterStoreHref = getCrossRegionStoreUrl(pathname, lang, sisterRegion);
-  const usStoreHref = getCrossRegionStoreUrl(pathname, lang, "US");
-  const caStoreHref = getCrossRegionStoreUrl(pathname, lang, "CA");
+  const sisterStoreHref = getCrossRegionStoreUrl(safePathname, lang, sisterRegion);
+  const usStoreHref = getCrossRegionStoreUrl(safePathname, lang, "US");
+  const caStoreHref = getCrossRegionStoreUrl(safePathname, lang, "CA");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -234,8 +238,8 @@ export function Header({ lang }: { lang: Locale }) {
   const navRef = useRef<HTMLElement>(null);
   const { applyHsaSavings, toggleHsaSavings } = useHsaSavings();
 
-  const isStateDetailPage = /^\/shipping\/[^/]+\/?$/.test(pathname);
-  const switchBasePath = isStateDetailPage ? "/shipping/" : pathname;
+  const isStateDetailPage = /^\/shipping\/[^/]+\/?$/.test(safePathname);
+  const switchBasePath = isStateDetailPage ? "/shipping/" : safePathname;
 
   const navLinks = [
     {

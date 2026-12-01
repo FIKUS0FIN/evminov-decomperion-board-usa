@@ -16,6 +16,10 @@ import {
   NOT_FOUND_COPY,
   NOT_FOUND_REDIRECT_SECONDS,
 } from "@/components/ui/NotFoundAutoRedirect";
+import {
+  CONSENT_SHOW_DELAY_MS,
+  MOBILE_AUTO_DISMISS_MS,
+} from "@/components/analytics/ConsentBanner";
 
 describe("Error recovery & auto-translate guards", () => {
   beforeEach(() => {
@@ -160,6 +164,12 @@ describe("Error recovery & auto-translate guards", () => {
       expect(combined).not.toMatch(forbidden);
     }
   });
+
+  it("keeps mobile Cookie Consent banner delayed and short-lived", () => {
+    expect(CONSENT_SHOW_DELAY_MS).toBeGreaterThanOrEqual(3000);
+    expect(MOBILE_AUTO_DISMISS_MS).toBeGreaterThanOrEqual(4000);
+    expect(MOBILE_AUTO_DISMISS_MS).toBeLessThanOrEqual(8000);
+  });
 });
 
 describe("404 auto-redirect & bot preservation", () => {
@@ -214,5 +224,29 @@ describe("404 auto-redirect & bot preservation", () => {
       const combined = Object.values(copy).join(" ");
       expect(combined).not.toMatch(forbidden);
     }
+  });
+
+  it("uses /calculator/ route in ProductCatalogSection and sanitizes /_not-found in Header and Footer", () => {
+    const catalogSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/sections/ProductCatalogSection.tsx"),
+      "utf-8"
+    );
+    expect(catalogSrc).not.toContain('href="#calculator"');
+    expect(catalogSrc).toContain('getLocalizedHref("/calculator/", lang)');
+
+    for (const rel of [
+      "src/components/layout/Header.tsx",
+      "src/components/layout/Footer.tsx",
+    ]) {
+      const src = fs.readFileSync(path.resolve(process.cwd(), rel), "utf-8");
+      expect(src).toContain('pathname.startsWith("/_not-found")');
+      expect(src).toContain("safePathname");
+    }
+  });
+
+  it("keeps mobile ConsentBanner delayed and short-lived", () => {
+    expect(CONSENT_SHOW_DELAY_MS).toBeGreaterThanOrEqual(3000);
+    expect(MOBILE_AUTO_DISMISS_MS).toBeGreaterThanOrEqual(4000);
+    expect(MOBILE_AUTO_DISMISS_MS).toBeLessThanOrEqual(8000);
   });
 });

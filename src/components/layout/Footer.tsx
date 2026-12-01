@@ -90,12 +90,16 @@ const REGION_SWITCHER_COPY: Record<
 
 export function Footer({ lang }: { lang: Locale }) {
   const pathname = usePathname() || "/";
+  const safePathname =
+    pathname.startsWith("/_not-found") || pathname.startsWith("/404")
+      ? "/"
+      : pathname;
   const dict = getDictionary(lang);
   const f = dict.footer;
   const fc = getFooterContent(lang);
   const rs = REGION_SWITCHER_COPY[lang];
-  const usHref = getCrossRegionStoreUrl(pathname, lang, "US");
-  const caHref = getCrossRegionStoreUrl(pathname, lang, "CA");
+  const usHref = getCrossRegionStoreUrl(safePathname, lang, "US");
+  const caHref = getCrossRegionStoreUrl(safePathname, lang, "CA");
 
   const trustCardStyles = [
     { href: getLocalizedHref("/centers/", lang), icon: ShieldCheck, iconBg: "bg-emerald-500/15 text-emerald-400", tagColor: "text-emerald-400" },
