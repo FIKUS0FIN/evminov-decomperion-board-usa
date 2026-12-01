@@ -64,7 +64,7 @@ export async function GET(): Promise<Response> {
       return `    <item>
       <g:id>${escXml(`${p.sku}-${v.skuSuffix}`)}</g:id>
       <g:item_group_id>${escXml(p.sku)}</g:item_group_id>
-      <g:title>${escXml(`${p.name} ${v.titleSuffix}`)}</g:title>
+      <g:title>${escXml(`${p.name} — Home Spinal Decompression Board & Wooden Back Stretcher (${v.titleSuffix.replace(/^—\s*/, "")})`)}</g:title>
       <g:description>${escXml(`${p.subtitle} ${p.keyFeature} Available in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine). Includes free Glisson Cervical Loop, wall mounting kit, 1-Year Warranty, and ${IS_CANADA ? "itemized Extended Health / HSA receipt" : "itemized HSA/FSA receipt"}. ~2-week tracked international delivery.`)}</g:description>
       <g:link>${escXml(v.link)}</g:link>
       <g:image_link>${escXml(primaryImage)}</g:image_link>
@@ -79,7 +79,7 @@ ${additionalImages}
       <g:shipping_weight>${v.width === "wide" ? "16 kg" : "14 kg"}</g:shipping_weight>
       <g:custom_label_0>${IS_CANADA ? "Extended-Health-HSA-Canada" : "HSA-FSA-Eligible-With-LMN"}</g:custom_label_0>
       <g:google_product_category>Sporting Goods &gt; Exercise &amp; Fitness &gt; Exercise Benches</g:google_product_category>
-      <g:product_type>Home Spine Conditioning &amp; Inclined Traction Equipment</g:product_type>
+      <g:product_type>Home Spinal Decompression Board &amp; Inclined Back Stretcher &gt; Inversion Table Alternative</g:product_type>
       <g:material>${escXml(p.material)}</g:material>
       <g:shipping>
         <g:country>${primaryCountry}</g:country>

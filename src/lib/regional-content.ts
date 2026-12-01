@@ -56,6 +56,7 @@ function getZoneFocusTag(slug: string, lang: Locale): string {
     s.includes("neck") ||
     s.includes("glisson") ||
     s.includes("cervical") ||
+    s.includes("saunders") ||
     s.includes("dentist") ||
     s.includes("software") ||
     s.includes("thoracic") ||
@@ -421,7 +422,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Jak działa bezcłowa wysyłka do Polski / UE i jak rozliczyć fakturę?",
-          a: "Zamówienia do Polski i UE jalk.dą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
+          a: "Zamówienia do Polski i UE jadą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
         },
         {
           q: "Na jakich ścianach można zamontować deskę Jewminowa?",
@@ -529,12 +530,12 @@ const US_PROVENANCE_LINE: Record<Locale, string> = {
   ru: "Методика Евминова (С 1996 года • 30 лет) • Патент США 6,869,387 B2 • Патент ЕС EP 1 038 512 B1 • Оздоровительное оборудование (HTS 9506.91.0030) • Хаб в Glendale, CA и EU Direct",
 };
 const TOPIC_CLUSTERS = [
-  ["neck", "glisson", "cervical", "loupe", "dentist", "hump", "thoracic", "y-strap", "ring-dinger", "over-the-door"],
-  ["sciatica", "piriformis", "si-joint", "sacroiliac", "flossing", "sleeping"],
-  ["l4-l5", "l5-s1", "herniated", "bulging", "disc", "stenosis", "spondylolisthesis", "facet", "mri", "drx9000", "clinic", "surgery"],
+  ["neck", "glisson", "cervical", "loupe", "dentist", "hump", "thoracic", "y-strap", "ring-dinger", "over-the-door", "saunders", "comfortrac", "wooden", "stretcher", "plastic"],
+  ["sciatica", "piriformis", "si-joint", "sacroiliac", "flossing", "sleeping", "tens"],
+  ["l4-l5", "l5-s1", "herniated", "bulging", "disc", "stenosis", "spondylolisthesis", "facet", "mri", "drx9000", "clinic", "surgery", "forbidden"],
   ["athlete", "lifter", "reverse-hyper", "dead-hang", "mckenzie", "veteran", "pilates", "reformer"],
   ["desk", "software", "remote", "pelvic-tilt", "psoas", "cdl", "truck", "toothbrush"],
-  ["hsa", "fsa", "lmn", "buy", "shipping", "inversion", "teeter", "nubax", "chirp", "pediatric", "scoliosis"],
+  ["hsa", "fsa", "lmn", "buy", "shipping", "inversion", "teeter", "nubax", "chirp", "pediatric", "scoliosis", "dimensions", "stud", "mounting", "diy", "original", "copies", "cra", "manulife", "quebec", "canada", "foldable"],
 ];
 
 function scoreSemanticAffinity(seedText: string, candidateText: string): number {

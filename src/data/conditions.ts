@@ -26,13 +26,13 @@ export const CONDITIONS: ConditionPageData[] = [
     slug: "herniated-disc-l4-l5",
     goalKey: "hernia",
     shortTitle: "Herniated & Bulging Discs (L4–L5 / L5–S1)",
-    title: "Home Spine Unloading for Herniated & Bulging Discs (L4–L5 & L5–S1)",
-    metaTitle: "Herniated & Bulging Disc (L4–L5 & L5–S1) Home Unloading | Evminov",
+    title: "Home Spinal Decompression for Herniated & Bulging Discs (L4–L5 & L5–S1)",
+    metaTitle: "Spinal Decompression for Herniated & Bulging Disc (L4–L5 / L5–S1) | Evminov",
     metaDescription:
-      "Safe 10°–18° inclined unloading routine for herniated & bulging lumbar discs (L4–L5 & L5–S1) on flexing Carpathian pine — zero upside-down inversion.",
+      "Controlled 10°–18° home spinal decompression and slip disc traction for L4–L5 & L5–S1 herniated or bulging discs on Carpathian pine — zero inversion.",
     eyebrow: "Lumbar Wellness Funnel • L4–S1 Focus",
     summary:
-      "The lower lumbar discs (L4–L5 and L5–S1) absorb over 60% of upper-body axial load and are the most common sites of disc bulges and herniations. Controlled low-angle traction removes gravitational compression while gentle micro-movements activate deep stabilizing muscles.",
+      "The lower lumbar discs (L4–L5 and L5–S1) absorb over 60% of upper-body axial load and are the most common sites of bulging, protruding, and herniated ('slip') discs. Controlled low-angle home spinal decompression removes gravitational compression while micro-movements activate deep stabilizing muscles—available in Standard 26 cm or Reinforced Wide 30 cm (up to 330 lbs).",
     recommendedAngle: "10° – 18° Low Incline",
     dailyDuration: "10–12 min, 1–2× daily",
     targetZone: "Lumbar L4–L5 & L5–S1",
@@ -65,6 +65,10 @@ export const CONDITIONS: ConditionPageData[] = [
         a: "Start gently at 8° to 12° for 6–8 minutes so your lower back muscles relax completely without guarding. Only increase angle once low-angle sessions feel effortless.",
       },
       {
+        q: "How do L4–L5 vs. L5–S1 traction angles work, and should I choose Standard 26 cm or Wide 30 cm?",
+        a: "For acute L4–L5 or L5–S1 bulging and herniated discs, begin at 8°–15° with slightly bent knees before progressing to 15°–20°. Choose Standard 26 cm up to 100 kg (220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) for wider shoulder support and extra panel stability.",
+      },
+      {
         q: "Should I mount the board or use the Free-Standing Stand?",
         a: "Both provide identical biomechanics. Choose the 16\" stud wall mount if you own your home, or add the Demountable Stand if you rent.",
       },
@@ -74,13 +78,13 @@ export const CONDITIONS: ConditionPageData[] = [
     slug: "sciatica-relief",
     goalKey: "sciatica",
     shortTitle: "Sciatica & Pinched Nerve",
-    title: "Controlled Inclined Traction for Sciatic Nerve & Lower Back Relief",
+    title: "Sciatica & Pinched Nerve Relief at Home — Safe Spine Decompression",
     metaTitle: "Sciatica Relief Equipment at Home | Evminov Inclined Spine Board",
     metaDescription:
-      "Ease tight lower-back nerve tension safely at home. Controlled 10°–18° inclined traction on natural pine without ankle clamps or upside-down inversion.",
+      "Immediate lower-back nerve tension unloading at home for sciatica & pinched nerves. Non-inverted 10°–18° lumbar traction on pine with zero ankle clamps.",
     eyebrow: "Lower Back & Leg Tension • Sciatica Comfort",
     summary:
-      "Radiating glute and leg discomfort is often worsened by prolonged sitting and compressed lumbar segments. Gentle low-angle unloading paired with bent-knee relaxation lets tight piriformis and lumbar tissues release smoothly.",
+      "Radiating glute and leg discomfort from a lumbar pinched nerve is worsened by sitting and compressed L4–S1 discs. Non-inverted 10°–18° home lumbar traction paired with bent-knee relaxation delivers controlled nerve-root unloading while piriformis and lower-back muscles release smoothly.",
     recommendedAngle: "10° – 18° Incline",
     dailyDuration: "10–12 min daily",
     targetZone: "L4–S1 & Sciatic Pathway",
@@ -107,6 +111,10 @@ export const CONDITIONS: ConditionPageData[] = [
       {
         q: "Why is an inclined board better than floor stretching for sciatic discomfort?",
         a: "Floor stretches can compress lumbar discs when bending forward. The Evminov board unloads axial gravity first, letting muscles lengthen while spinal pressure stays low.",
+      },
+      {
+        q: "How does Evminov lumbar decompression compare to a TENS unit or ankle-clamped inversion table?",
+        a: "A TENS unit only masks sciatic nerve pain signals electrically without relieving mechanical disc pressure, and ankle-clamped inversion tables can pull unevenly on hip flexors and raise cranial blood pressure. The Evminov Board gently lengthens L4–S1 at 10°–18° with your head elevated and legs relaxed.",
       },
     ],
   },

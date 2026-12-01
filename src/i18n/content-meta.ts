@@ -19,19 +19,19 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Compara la tabla inclinada Evminov (8°–35° cabeza arriba) frente a mesas de inversión 90°: sin presión ocular ni dolor de tobillos y con activación del core.",
     },
     fr: {
-      title: "Alternative Table d'Inversion : Planche Evminov vs. 90°",
+      title: "Alternative Table d'Inversion Pliable Québec : Evminov vs. 90°",
       description:
-        "Comparez la planche inclinée Evminov (8°–35° tête haute) aux tables d'inversion 90° : zéro afflux sanguin crânien, zéro pincement des chevilles.",
+        "Comparez la planche d'inversion inclinée Evminov (8°–35° tête haute) aux tables d'inversion 90° au Québec : zéro pression crânienne, zéro pincement des chevilles.",
     },
     uk: {
-      title: "Профілактор Євмінова чи Інверсійний Стіл: Порівняння",
+      title: "Дошка Євмінова чи Інверсійний Стіл: Безпечна Альтернатива",
       description:
-        "Порівняйте похилу дошку Євмінова (8°–35° головою вгору) з інверсійними столами 90°: без тиску в голові, без затиску щиколоток і з тренуванням м'язів спини.",
+        "Порівняйте похилий Профілактор Євмінова (8°–35° головою вгору) з інверсійними столами 90°: без тиску в очах і голові, без болю в щиколотках, до 150 кг.",
     },
     ru: {
-      title: "Доска Евминова или Инверсионный Стол: Безопасное Сравнение",
+      title: "Доска Евминова или Инверсионный Стол: Безопасная Альтернатива",
       description:
-        "Сравните наклонную доску Евминова (8°–35° головой вверх) с инверсионными столами 90°: без прилива крови к голове и нагрузки на голеностоп.",
+        "Сравните наклонную Доску Евминова (8°–35° головой вверх) с инверсионными столами 90°: без прилива крови к голове и нагрузки на голеностоп, до 150 кг.",
     },
     de: {
       title: "Alternative zur Inversionsbank: Evminov Board vs. Kopfüber-Hängen",
@@ -511,24 +511,116 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Vergelijk echte 8°–35° zwaartekracht-ondersteunde wervelkolomverlenging en core-training met Wall Pilates op de vloer, Reformers van $2.500+ en plastic rugwielen.",
     },
   },
+  "evminov-vs-saunders-traction": {
+    en: {
+      title: IS_CANADA
+        ? "Evminov Board vs. Saunders Cervical Traction (CA, 2026)"
+        : "Evminov Board vs. Saunders Cervical Traction (2026)",
+      description: IS_CANADA
+        ? "Compare Comfortrac & Saunders cervical hometrac ($395–$595 CAD) with the Evminov Board + free Glisson Loop ($620–$835 CAD) for whole-spine relief."
+        : "Compare Comfortrac & Saunders cervical hometrac ($299–$450 USD) with the Evminov Board + free Glisson Loop ($455–$630 USD) for whole-spine relief.",
+    },
+    es: {
+      title: "Tabla Evminov vs. Tracción Cervical Saunders y Comfortrac",
+      description: IS_CANADA
+        ? "Compara Saunders Cervical HomeTrac con la Tabla Evminov + Arnés de Glisson incluido ($620–$835 CAD) para aliviar cuello C4–C7 y zona lumbar."
+        : "Compara Saunders Cervical HomeTrac con la Tabla Evminov + Arnés de Glisson incluido ($455–$630 USD) para aliviar cuello C4–C7 y zona lumbar.",
+    },
+    fr: {
+      title: "Planche Evminov vs Traction Cervicale Saunders (2026)",
+      description: IS_CANADA
+        ? "Comparez Saunders Cervical HomeTrac et Comfortrac à la Planche Evminov + boucle de Glisson incluse ($620–$835 CAD) pour toute la colonne."
+        : "Comparez Saunders Cervical HomeTrac et Comfortrac à la Planche Evminov + boucle de Glisson incluse ($455–$630 USD) pour toute la colonne.",
+    },
+    de: {
+      title: "Evminov-Brett vs. Saunders HWS-Traktion & Comfortrac (2026)",
+      description:
+        "Vergleichen Sie Saunders Cervical HomeTrac mit dem Evminov-Brett inkl. Glisson-Schlinge für ganzheitliche HWS- und LWS-Entlastung zu Hause.",
+    },
+    pl: {
+      title: "Deska Evminova vs. Wyciąg Szyjny Saunders i Comfortrac",
+      description:
+        "Porównaj domowy wyciąg szyjny Saunders z Deską Evminova + bezpłatną Pętlą Glissona dla pełnego odciążenia kręgosłupa szyjnego i lędźwiowego.",
+    },
+    nl: {
+      title: "Evminov Plank vs. Saunders Nektractie & Comfortrac (2026)",
+      description:
+        "Vergelijk Saunders Cervical HomeTrac met de Evminov Plank + gratis Glisson-lus voor actieve ontlasting van zowel nek als onderrug thuis.",
+    },
+    uk: {
+      title: "Дошка Євмінова vs. Шийний Витягувач Saunders (2026)",
+      description: IS_CANADA
+        ? "Порівняння Saunders HomeTrac і Дошки Євмінова з петлею Гліссона у комплекті ($620–$835 CAD) для комплексної декомпресії шиї та спини."
+        : "Порівняння Saunders HomeTrac і Дошки Євмінова з петлею Гліссона у комплекті ($455–$630 USD) для комплексної декомпресії шиї та спини.",
+    },
+    ru: {
+      title: "Доска Евминова vs. Шейный Вытягиватель Saunders (2026)",
+      description: IS_CANADA
+        ? "Сравнение Saunders Cervical HomeTrac и Доски Евминова с петлей Глиссона в комплекте ($620–$835 CAD) для всей спины и шеи."
+        : "Сравнение Saunders Cervical HomeTrac и Доски Евминова с петлей Глиссона в комплекте ($455–$630 USD) для всей спины и шеи.",
+    },
+  },
+  "evminov-vs-tens-unit-for-sciatica": {
+    en: {
+      title: "Evminov Board vs. TENS Unit for Sciatica & Back Pain",
+      description: IS_CANADA
+        ? "TENS masks sciatic pain signals without unloading L4–L5 discs. Compare electrotherapy vs. true 8°–35° spinal decompression from $620 CAD."
+        : "TENS masks sciatic pain signals without unloading L4–L5 discs. Compare electrotherapy vs. true 8°–35° spinal decompression from $455 USD.",
+    },
+    es: {
+      title: "Tabla Evminov vs. Electroestimulador TENS para la Ciática",
+      description:
+        "El TENS solo bloquea temporalmente la señal de dolor sin descomprimir L4–L5. Descubre por qué la tracción en ángulo 8°–35° ataca la causa.",
+    },
+    fr: {
+      title: "Planche Evminov vs Appareil TENS pour la Sciatique",
+      description:
+        "Le TENS masque le signal nerveux sans décompresser les disques L4–L5. Comparez l'électrothérapie à l'élongation rachidienne à 8°–35°.",
+    },
+    de: {
+      title: "Evminov-Brett vs. TENS-Gerät bei Ischias & Rückenschmerzen",
+      description:
+        "TENS überdeckt Schmerzsignale ohne Bandscheibenentlastung bei L4–L5. Vergleichen Sie Reizstrom mit aktiver Wirbelsäulen-Dekompression.",
+    },
+    pl: {
+      title: "Deska Evminova vs. Elektrostymulator TENS na Rwę Kulszową",
+      description:
+        "TENS tylko maskuje ból bez odciążenia krążków L4–L5. Porównaj elektroterapię z aktywną dekompresją kręgosłupa pod kątem 8°–35°.",
+    },
+    nl: {
+      title: "Evminov Plank vs. TENS-Apparaat bij Ischias & Rugpijn",
+      description:
+        "TENS maskeert pijnsignalen zonder L4–L5 schijven te ontlasten. Vergelijk elektrostimulatie met actieve decompressie bij 8°–35°.",
+    },
+    uk: {
+      title: "Дошка Євмінова vs. TENS-апарат при Ішіасі та Болю в Спині",
+      description:
+        "TENS лише тимчасово глушить больовий сигнал без розвантаження L4–L5. Порівняйте міостимуляцію з декомпресією хребта під кутом 8°–35°.",
+    },
+    ru: {
+      title: "Доска Евминова vs. TENS-аппарат при Ишиасе и Боли в Спине",
+      description:
+        "TENS лишь временно приглушает сигнал боли без разгрузки дисков L4–L5. Сравните электротерапию с декомпрессией позвоночника под углом 8°–35°.",
+    },
+  },
 };
 
 const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
   "herniated-disc-l4-l5": {
     en: {
-      title: "Herniated & Bulging Disc (L4–L5 & L5–S1) Home Unloading",
+      title: "Spinal Decompression for Herniated & Bulging Disc (L4–L5 / L5–S1)",
       description:
-        "Safe 10°–18° inclined unloading routine for herniated & bulging lumbar discs (L4–L5 & L5–S1) on flexing Carpathian pine — zero upside-down inversion.",
+        "Gentle 10°–18° home spinal decompression & slip disc traction for L4–L5 & L5–S1 on Carpathian pine — zero upside-down inversion or ankle clamps.",
     },
     es: {
-      title: "Hernia y Protrusión Discal L4–L5 y L5–S1: Descarga en Casa",
+      title: "Ejercicios y Descompresión para Hernia Discal L4–L5 y L5–S1",
       description:
-        "Protocolo suave a 10°–18° en tabla inclinada Evminov para aliviar presión en hernia discal L4–L5 y L5–S1 sin cirugía ni colgarte boca abajo.",
+        "Protocolo suave a 10°–18° en tabla inclinada Evminov para hernia o protrusión discal L4–L5 y L5–S1 en casa sin colgarte boca abajo ni cirugía.",
     },
     fr: {
-      title: "Hernie Discale L4–L5 & L5–S1 : Décompression Neurovertébrale Douce",
+      title: "Hernie Discale L4–L5 & L5–S1 : Exercices et Décompression Douce",
       description:
-        "Protocole doux à 10°–18° sur planche inclinée Evminov pour hernie ou protrusion discale L4–L5 et L5–S1 à domicile, tête haute et sans chirurgie.",
+        "Exercices sécurisés à 10°–18° sur planche inclinée Evminov pour hernie ou protrusion discale L4–L5 et L5–S1 à domicile, tête haute sans inversion.",
     },
     uk: {
       title: "Міжхребцева Грижа та Протрузія L4–L5, L5–S1: Вправи Вдома",
@@ -558,19 +650,19 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
   },
   "sciatica-relief": {
     en: {
-      title: "Sciatica & Pinched Nerve Relief at Home — Low-Angle Traction",
+      title: "Sciatica & Pinched Nerve Relief at Home — Safe Spine Decompression",
       description:
-        "Ease lower-back pinched nerve & sciatic leg tension with calm 10°–18° inclined lumbar unloading, single-leg glides, and gentle core stabilization at home.",
+        "Ease lower-back pinched nerve & sciatic leg tension with non-inverted 10°–18° home lumbar traction, single-leg glides, and gentle core conditioning.",
     },
     es: {
-      title: "Alivio de Ciática y Nervio Ciático Inflamado en Casa (10°–18°)",
+      title: "Ejercicios para la Ciática y Nervio Ciático en Casa (10°–18°)",
       description:
-        "Calma la tensión del nervio ciático inflamado en casa con descompresión inclinada a 10°–18°, deslizamientos suaves y activación lumbar sin inversión 90°.",
+        "Alivia la ciática y el nervio ciático inflamado en casa con descompresión inclinada a 10°–18°, deslizamientos suaves y sin colgarte de los tobillos.",
     },
     fr: {
-      title: "Nerf Sciatique Coincé & Sciatalgie : Décompression à Domicile",
+      title: "Sciatique & Nerf Sciatique Coincé : Étirement et Décompression",
       description:
-        "Soulagez le nerf sciatique coincé et les tensions lombaires chez vous grâce à l'inclinaison douce 10°–18° sur planche Evminov sans pince aux chevilles.",
+        "Soulagez le nerf sciatique coincé avec des étirements sécurisés à 10°–18° sur planche Evminov à domicile : zéro inversion, zéro pince aux chevilles.",
     },
     uk: {
       title: "Защемлення Сідничного Нерва та Ішіас: М'яке Витяжіння Вдома",
@@ -1070,9 +1162,9 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Step-by-step low-angle biomechanics guide: choosing 10°–18° starting inclines, calm breathing, and 3-phase home progression.",
     },
     es: {
-      title: "Cómo Descomprimir Hernia Discal L4–L5 y L5–S1 en Casa",
+      title: "Ejercicios para Hernia Discal L4–L5 y L5–S1 en Casa (Tabla)",
       description:
-        "Guía paso a paso de biomecánica en plano inclinado: ángulo inicial de 10°–18°, respiración relajada y progresión segura en 3 fases.",
+        "Guía segura paso a paso de ejercicios y descompresión inclinada para hernia discal L4–L5 y L5–S1 a 10°–18°: movimientos permitidos y progresión en 3 fases.",
     },
     fr: {
       title: "Comment Décompresser une Hernie Discale L4–L5 & L5–S1 Chez Soi",
@@ -1154,14 +1246,14 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Discover low-amplitude heel slides, supine elongation, and side-roll exits designed to keep lower-back muscles calm and relaxed.",
     },
     es: {
-      title: "Ejercicios Suaves para Nervio Ciático en Tabla Inclinada",
+      title: "Ejercicios para la Ciática en Casa (Incluidos Adultos Mayores)",
       description:
-        "Descubre deslizamientos de talón, elongación supina y salidas laterales diseñadas para relajar el nervio ciático y la espalda baja con suavidad.",
+        "Ejercicios suaves para el dolor de nervio ciático en casa sin colgarse boca abajo: deslizamientos de talón y descarga segura en tabla inclinada Evminov.",
     },
     fr: {
-      title: "Exercices Doux Nerf Sciatique sur Planche Inclinée à Domicile",
+      title: "Exercices Nerf Sciatique Coincé & Étirements Doux sur Planche",
       description:
-        "Découvrez les glissés de talon, l'élongation dorsale douce et les sorties latérales sur planche inclinée Evminov pour soulager le nerf sciatique.",
+        "Étirements doux pour nerf sciatique coincé sur planche inclinée Evminov : glissés de talon, soulagement bas du dos et sortie latérale sécurisée.",
     },
     uk: {
       title: "Вправи при Защемленні Сідничного Нерва та Ішіасі Вдома",
@@ -1359,9 +1451,12 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
   },
   "hsa-fsa-spinal-decompression-lmn-guide": {
     en: {
-      title: "HSA, FSA & Canadian Benefits Guide for Evminov Board (LMN)",
-      description:
-        "Save ~25%–35% pre-tax with US HSA/FSA funds (Dec 31 FSA deadline) or Canadian Extended Health & CRA Medical Expense claims using a Letter of Medical Necessity.",
+      title: IS_CANADA
+        ? "Canada Extended Health & CRA Guide for Evminov Board (2026)"
+        : "HSA & FSA Reimbursement Guide for Evminov Board (LMN 2026)",
+      description: IS_CANADA
+        ? "Submit itemized Evminov wellness receipts ($620–$835 CAD) to Sun Life, Manulife, Canada Life, or CRA Line 33099 with a healthcare practitioner's written order."
+        : "Save ~25%–35% pre-tax with US HSA/FSA funds (Dec 31 FSA deadline) using a doctor's Letter of Medical Necessity (LMN) and itemized Evminov wellness receipt.",
     },
     es: {
       title: "Guía HSA, FSA y Beneficios de Salud para Tabla Evminov (LMN)",
@@ -1416,14 +1511,20 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Guide officiel USA & Canada : modèles démontables 3 pièces (230–245 cm) et 2 pièces, largeur 26 ou 30 cm, 6 accessoires, livraison ~2 semaines et garantie 1 an.",
     },
     uk: {
-      title: "Купити Оригінальний Профілактор Євмінова в США та Канаді (~2 Тижні)",
-      description:
-        "Офіційна лінійка для США і Канади: 3-секційний (230–245 см) та 2-секційна «Зубна щітка», 26 або 30 см, 6 аксесуарів, доставка ~2 тижні, гарантія 1 рік.",
+      title: IS_CANADA
+        ? "Дошка Євмінова Купити в Канаді — Офіційний Сайт (Ціни в CAD)"
+        : "Дошка Євмінова Купити в США — Офіційний Сайт (Glendale, CA)",
+      description: IS_CANADA
+        ? "Оригінальний Профілактор Євмінова з доставкою по Канаді ($620–$835 CAD): 2- та 3-секційні моделі, 26 і 30 см, 6 аксесуарів, гарантія 1 рік."
+        : "Оригінальний Профілактор Євмінова у США ($455–$630 USD): Express із Каліфорнії або напряму з України, 2 і 3 секції, 26/30 см, гарантія 1 рік.",
     },
     ru: {
-      title: "Купить Оригинальный Профилактор Евминова в США и Канаде (~2 Недели)",
-      description:
-        "Официальная линейка для США и Канады: 3-секционный (230–245 см) и 2-секционная «Зубная щётка», 26 или 30 см, 6 аксессуаров, доставка ~2 недели, гарантия 1 год.",
+      title: IS_CANADA
+        ? "Доска Евминова Купить в Канаде — Официальный Сайт (Цены в CAD)"
+        : "Доска Евминова Купить в США — Официальный Сайт (Glendale, CA)",
+      description: IS_CANADA
+        ? "Оригинальный Профилактор Евминова с доставкой по Канаде ($620–$835 CAD): 2- и 3-секционные модели, 26 и 30 см, 6 аксессуаров, гарантия 1 год."
+        : "Оригинальная Доска Евминова в США ($455–$630 USD): Express из Калифорнии или напрямую из Украины, 2 и 3 секции, оплата HSA/FSA (с LMN).",
     },
     de: {
       title: "Original Evminov Board in den USA & Kanada kaufen (3- & 2-teilig)",
@@ -1623,7 +1724,7 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
     fr: {
       title: "Syndrome du Piriforme vs. Sciatique : Auto-Tests et Soulagement",
       description:
-        "Comment distinguer le syndrome du piriforme d'une sciatique discale L4–S1, auto-tests doux et décharge inclinée sécurisée à 10°–16°.",
+        "Distinguez le syndrome du piriforme d'une sciatique L4–S1 (ou sciatique jambe droite), auto-tests simples et décharge douce 10°–16° sans inversion.",
     },
     uk: {
       title: "Синдром Грушоподібного М'яза чи Ішіас: Тест і Полегшення Вдома",
@@ -1663,9 +1764,9 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "Combina movilización suave del nervio ciático, descarga nocturna a 10°–15° y posturas con almohada para despertar sin rigidez lumbar.",
     },
     fr: {
-      title: "Glissement du Nerf Sciatique et Positions de Sommeil (2026)",
+      title: "Sciatique : Positions à Éviter, Glissement du Nerf et Sommeil",
       description:
-        "Associez neuro-glissement doux du nerf sciatique, décharge du soir à 10°–15° et coussins ergonomiques pour des matins sans raideur.",
+        "Positions à éviter en cas de sciatique, glissement doux du nerf sciatique, décharge du soir 10°–15° sur planche Evminov et postures de sommeil.",
     },
     uk: {
       title: "Нейрофлосінг Сідничного Нерва та Найкращі Пози для Сну (2026)",
@@ -1826,9 +1927,9 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         `Compare $2,400–$5,000+ clinic DRX9000 packages across North America against owning a patented Evminov Board (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) with ${IS_CANADA ? "Extended Health / LMN" : "HSA/FSA"}.`,
     },
     es: {
-      title: "Costo Descompresión Espinal: Clínica DRX9000 vs. Casa (2026)",
+      title: "DRX9000 Precio vs. Descompresión Espinal en Casa (2026)",
       description:
-        `Compara $2,400–$5,000+ en clínicas DRX9000 frente a la tabla Evminov propia (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) para toda la familia y uso con ${IS_CANADA ? "Seguro Extendido" : "HSA/FSA"}.`,
+        `Compara el precio de DRX9000 en clínica ($2,400–$5,000+) frente a la tabla Evminov propia (${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) para casa y con ${IS_CANADA ? "Seguro Extendido" : "HSA/FSA"}.`,
     },
     fr: {
       title: "Prix Décompression Neurovertébrale Québec (SpineMED/DRX9000 vs. Maison)",
@@ -2027,6 +2128,259 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
       title: "Thoracale Stijfheid & Bovenrugknopen (T1–T12) Mobiliteitsgids",
       description:
         "Verlicht hardnekkige knopen tussen de schouderbladen (T1–T12) door ronde schouders — volledige verlenging op grenen bij 10°–18° + gratis Glisson-lus.",
+    },
+  },
+  "wooden-thoracic-back-stretcher-vs-plastic-arches": {
+    en: {
+      title: "Wooden Thoracic Stretcher vs. Chirp Wheel & Plastic Arches",
+      description: IS_CANADA
+        ? "Why passive plastic spine arches & Chirp wheels hyperextend the lower back vs. active muscle-engaged traction on the Evminov Pine Board ($620–$835 CAD)."
+        : "Why passive plastic spine arches & Chirp wheels hyperextend the lower back vs. active muscle-engaged traction on the Evminov Pine Board ($455–$630 USD).",
+    },
+    es: {
+      title: "Estirador Torácico de Madera vs. Arcos Plásticos y Chirp Wheel",
+      description:
+        "Por qué los arcos de plástico pasivos hiperextienden la zona lumbar vs. la tracción activa en pino calibrado de la Tabla Evminov.",
+    },
+    fr: {
+      title: "Étireur Thoracique en Bois vs Arches Plastiques & Roue Chirp",
+      description:
+        "Pourquoi les arches passives en plastique et roues Chirp créent une hyperextension lombaire face à la traction active sur bois de pin calibré.",
+    },
+    de: {
+      title: "Holz-Thoraxstrecker vs. Chirp Wheel & Plastik-Rückentrainer",
+      description:
+        "Warum starre Plastikbögen die LWS überstrecken und wie aktive Wirbelsäulen-Traktion auf kalibriertem Kiefernholz die Brustwirbelsäule befreit.",
+    },
+    pl: {
+      title: "Drewniany Przyrząd do Rozciągania Pleców vs. Łuki Plastikowe",
+      description:
+        "Dlaczego plastikowe łuki i koła Chirp przeprostowują lędźwia, a aktywna trakcja na sośnie kalibrowanej bezpiecznie rozluźnia odcinek piersiowy.",
+    },
+    nl: {
+      title: "Houten Borstrugstrekker vs. Chirp Wheel & Plastic Rugbogen",
+      description:
+        "Waarom passieve plastic rugbogen de onderrug overstrekken tegenover actieve tractie op gekalibreerd grenenhout voor veilige thoracale mobiliteit.",
+    },
+    uk: {
+      title: "Дерев’яний Тренажер для Грудного Відділу vs. Пластикові Дуги",
+      description:
+        "Чому пасивні пластикові містки та Chirp Wheel перерозгинають поперек, а активна тракція на сосні Євмінова безпечно розкриває грудний відділ.",
+    },
+    ru: {
+      title: "Деревянный Тренажер для Грудного Отдела vs. Пластиковые Дуги",
+      description:
+        "Почему пассивные пластиковые мостики и Chirp Wheel переразгибают поясницу, а активная тракция на сосне Евминова безопасно раскрывает грудной отдел.",
+    },
+  },
+  "evminov-board-dimensions-weight-limit-16-inch-stud-mounting": {
+    en: {
+      title: "Evminov Dimensions, Weight Limit & 16-Inch Stud Mounting",
+      description:
+        "Complete US & Canada specs: 26 cm Standard vs. 30 cm Wide (>100 kg / 330 lbs), 230–245 cm length, ceiling height, and 16-inch stud installation.",
+    },
+    es: {
+      title: "Dimensiones, Límite de Peso e Instalación en Postes de 16\"",
+      description:
+        "Especificaciones completas en EE. UU. y Canadá: ancho 26 cm vs. 30 cm reforzado (hasta 150 kg / 330 lb), largo 230–245 cm y montaje en pared.",
+    },
+    fr: {
+      title: "Dimensions, Limite de Poids et Fixation sur Montants 16 po",
+      description:
+        "Spécifications complètes Amérique du Nord : 26 cm Standard vs 30 cm Renforcée (330 lb), longueur 230–245 cm et installation sur montants 16 po.",
+    },
+    de: {
+      title: "Evminov Maße, Belastbarkeit & US/CA-Wandmontage (Studs)",
+      description:
+        "Alle technischen Daten: 26 cm Standard vs. 30 cm Breit (>100 kg / 150 kg Limit), 230–245 cm Länge, Deckenhöhe und sichere Wandbefestigung.",
+    },
+    pl: {
+      title: "Wymiary Deski Evminova, Nośność i Montaż Ścienny",
+      description:
+        "Pełna specyfikacja: wersja Standard 26 cm vs. Wzmocniona 30 cm (do 150 kg / 330 lbs), długość 230–245 cm oraz montaż do ściany i słupków.",
+    },
+    nl: {
+      title: "Evminov Afmetingen, Draagvermogen & Wandmontage Gids",
+      description:
+        "Complete specificaties: 26 cm Standaard vs. 30 cm Breed (tot 150 kg / 330 lbs), 230–245 cm lengte, plafondhoogte en veilige wandbevestiging.",
+    },
+    uk: {
+      title: "Розміри Дошки Євмінова, Вага до 150 кг та Кріплення (16\" Stud)",
+      description:
+        "Точні характеристики: 26 см Стандарт vs. 30 см Посилена (>100 кг / 330 lbs), довжина 230–245 см, висота стелі та монтаж у США й Канаді.",
+    },
+    ru: {
+      title: "Размеры Доски Евминова, Вес до 150 кг и Крепление (16\" Stud)",
+      description:
+        "Полные характеристики: 26 см Стандарт vs. 30 см Усиленная (>100 кг / 330 lbs), длина 230–245 см, высота потолка и монтаж на стену в США и Канаде.",
+    },
+  },
+  "forbidden-vs-safe-exercises-herniated-disc-l4-l5-l5-s1": {
+    en: {
+      title: "Forbidden vs. Safe Exercises for L4–L5 & L5–S1 Herniated Disc",
+      description:
+        "Avoid flexion & twisting mistakes that worsen L4–L5/L5–S1 herniations. Learn safe unloaded Evminov Board angles (8°–15°) & deep stabilizer drills.",
+    },
+    es: {
+      title: "Ejercicios Prohibidos vs. Seguros para Hernia Discal L4–L5 / L5–S1",
+      description:
+        "Evita flexiones y rotaciones que empeoran la ciática por hernia L4–L5 y L5–S1. Protocolo seguro en ángulo suave de 8°–15° con Tabla Evminov.",
+    },
+    fr: {
+      title: "Exercices Interdits vs Sûrs : Hernie Discale L4–L5 et L5–S1",
+      description:
+        "Évitez les flexions et torsions risquées avec une hernie L4–L5 ou L5–S1. Mouvements décompressifs sécurisés à 8°–15° sur Planche Evminov.",
+    },
+    de: {
+      title: "Verbotene vs. Sichere Übungen bei Bandscheibenvorfall L4–L5",
+      description:
+        "Vermeiden Sie Beuge- und Rotationsfehler bei L4–L5 und L5–S1. Sichere Entlastungswinkel (8°–15°) und Tiefenmuskel-Aktivierung.",
+    },
+    pl: {
+      title: "Zakazane vs. Bezpieczne Ćwiczenia przy Przepuklinie L4–L5 i L5–S1",
+      description:
+        "Unikaj błędów zgięcia i skrętów przy przepuklinie krążka L4–L5/L5–S1. Bezpieczne kąty odciążenia 8°–15° na Desce Evminova.",
+    },
+    nl: {
+      title: "Verboden vs. Veilige Oefeningen bij Hernia L4–L5 & L5–S1",
+      description:
+        "Vermijd buig- en draaifouten die L4–L5 of L5–S1 ischias verergeren. Veilige ontlastingshoeken (8°–15°) op de Evminov Plank.",
+    },
+    uk: {
+      title: "Заборонені та Безпечні Вправи при Грижі Диска L4–L5 і L5–S1",
+      description:
+        "Чому скручування і глибокі згинання погіршують грижу L4–L5 / L5–S1. Безпечні кути 8°–15° та мікродвиження на Дошці Євмінова.",
+    },
+    ru: {
+      title: "Запрещённые и Безопасные Упражнения при Грыже L4–L5 и L5–S1",
+      description:
+        "Почему скручивания и резкие наклоны ухудшают грыжу L4–L5 / L5–S1. Безопасные углы 8°–15° и микродвижения на Доске Евминова.",
+    },
+  },
+  "original-evminov-board-vs-diy-and-used-copies": {
+    en: {
+      title: "Original Evminov Board vs. DIY & Used Copies (Buyer Alert)",
+      description:
+        "Why DIY pine planks & used knockoffs fail: calibrated wood flex, dual-bearing carriage safety, serial verification, and 5-year Glendale Hub warranty.",
+    },
+    es: {
+      title: "Tabla Evminov Original vs. Imitaciones DIY y Usadas (Guía)",
+      description:
+        "Diferencias críticas entre el panel calibrado original de Kiev y copias caseras: flexión amortiguada, carro con rodamientos y garantía de 5 años.",
+    },
+    fr: {
+      title: "Planche Evminov Originale vs Copies Maison (DIY) et Usagées",
+      description:
+        "Pourquoi les copies en bois brut échouent : flexibilité calibrée, sécurité du chariot à double roulement et garantie de 5 ans en Amérique du Nord.",
+    },
+    de: {
+      title: "Original Evminov-Brett vs. Eigenbau (DIY) & Gebrauchte Kopien",
+      description:
+        "Warum Heimwerker-Bretter riskant sind: kalibrierte Holz-Dämpfung, kugelgelagerter Schlitten, Seriennummernprüfung und 5 Jahre Garantie.",
+    },
+    pl: {
+      title: "Oryginalna Deska Evminova vs. Podróbki DIY i Używane Kopie",
+      description:
+        "Dlaczego domowe deski zawodzą: kalibrowana sprężystość drewna, podwójne łożyska wózka, weryfikacja numeru seryjnego i 5-letnia gwarancja.",
+    },
+    nl: {
+      title: "Originele Evminov Plank vs. Doe-Het-Zelf & Gebruikte Kopieën",
+      description:
+        "Waarom zelfgemaakte planken falen: gekalibreerde houtflexibiliteit, dubbel gelagerde wagen, serienummercontrole en 5 jaar garantie.",
+    },
+    uk: {
+      title: "Оригінальний Профілактор Євмінова vs. Саморобки (DIY) та Копії",
+      description:
+        "Чому саморобні дошки небезпечні для спини: калібрована амортизація сосни, підшипникова каретка, перевірка серійного номера й гарантія 5 років.",
+    },
+    ru: {
+      title: "Оригинальный Профилактор Евминова vs. Самоделки (DIY) и Копии",
+      description:
+        "Почему самодельные доски опасны для спины: калиброванная амортизация сосны, каретка на подшипниках, серийный номер и гарантия 5 лет.",
+    },
+  },
+  "canada-extended-health-benefits-cra-line-33099-spine-decompression": {
+    en: {
+      title: "Canada Extended Health & CRA Line 33099 Spine Guide (CAD)",
+      description:
+        "Claim home spine decompression in Canada via Sun Life, Manulife, Canada Life, Desjardins & CRA Line 33099 (requires written Rx) with CAD receipts.",
+    },
+    es: {
+      title: "Beneficios Extended Health y Crédito CRA Línea 33099 (Canadá)",
+      description:
+        "Cómo reclamar equipos Evminov en Canadá mediante Sun Life, Manulife, Desjardins o CRA Línea 33099 (con orden médica escrita) en CAD.",
+    },
+    fr: {
+      title: "Assurances Collectives Canada et ARC Ligne 33099 (Prix CAD)",
+      description:
+        "Demandez un remboursement via Desjardins, Sun Life, Manuvie ou l'ARC (ligne 33099 avec ordonnance écrite) grâce à nos factures en CAD.",
+    },
+    de: {
+      title: "Kanada Extended Health & CRA Line 33099 Leitfaden (CAD)",
+      description:
+        "Erstattung in Kanada über Sun Life, Manulife, Canada Life oder CRA Line 33099 (mit ärztlichem Rezept) anhand detaillierter CAD-Quittungen.",
+    },
+    pl: {
+      title: "Kanada Extended Health i Ulga CRA Line 33099 (Faktura CAD)",
+      description:
+        "Rozlicz Deskę Evminova w Kanadzie przez Sun Life, Manulife, Desjardins lub ulgę CRA Line 33099 (z pisemnym zaleceniem) i fakturą w CAD.",
+    },
+    nl: {
+      title: "Canada Extended Health & CRA Line 33099 Vergoedingsgids (CAD)",
+      description:
+        "Vraag vergoeding aan in Canada via Sun Life, Manulife, Canada Life of CRA Line 33099 (met schriftelijk voorschrift) op basis van CAD-facturen.",
+    },
+    uk: {
+      title: "Канада: Extended Health і податкова знижка CRA Line 33099 (CAD)",
+      description:
+        "Як оформити відшкодування через Sun Life, Manulife, Canada Life або CRA Line 33099 (за приписом лікаря) із прозорими цінами в CAD.",
+    },
+    ru: {
+      title: "Канада: Extended Health и налоговый вычет CRA Line 33099 (CAD)",
+      description:
+        "Как оформить компенсацию через Sun Life, Manulife, Desjardins или вычет CRA Line 33099 (по назначению врача) с официальным счётом в CAD.",
+    },
+  },
+  "foldable-inversion-table-alternative-quebec-canada": {
+    en: {
+      title: "Foldable & Mini Inversion Table Alternative (Canada & Quebec)",
+      description:
+        "Save space in Toronto, Montreal, Winnipeg & Vancouver condos. Compare foldable or mini inversion tables with the 2-Piece & 3-Piece Evminov Board.",
+    },
+    es: {
+      title: "Alternativa Plegable y Compacta a la Mesa de Inversión (Canadá)",
+      description:
+        "Ahorra espacio en apartamentos de Canadá y Quebec frente a mesas de inversión plegables o mini: tablero Evminov sin colgarse boca abajo.",
+    },
+    fr: {
+      title: "Alternative Table d'Inversion Pliable au Québec (Sans Risque)",
+      description:
+        "Alternative compacte à la table à inversion pliable au Québec : exercices hernie discale et nerf sciatique à 8°–35°, zéro pince aux chevilles (CAD).",
+    },
+    de: {
+      title: "Faltbare & Mini-Inversionsbank Alternative für Kanada (CAD)",
+      description:
+        "Platzsparend für Wohnungen in Toronto und Montréal: Vergleichen Sie faltbare Inversionsgeräte mit dem zerlegbaren Evminov Board (8°–35°).",
+    },
+    pl: {
+      title: "Alternatywa dla Składanego Stołu Inwersyjnego w Kanadzie (CAD)",
+      description:
+        "Oszczędź miejsce w mieszkaniach w Toronto i Montrealu. Porównaj składane stoły inwersyjne z 2- i 3-częściową Deską Evminova w CAD.",
+    },
+    nl: {
+      title: "Opvouwbaar & Mini Inversietafel Alternatief voor Canada (CAD)",
+      description:
+        "Bespaar ruimte in Canadese appartementen. Vergelijk opvouwbare of mini-inversietafels met het compacte 2- en 3-delige Evminov-bord.",
+    },
+    uk: {
+      title: "Складна Альтернатива Інверсійному Столу в Канаді й Квебеку",
+      description:
+        "Економте простір у кондо Торонто, Монреаля й Вінніпега: порівняйте складні та міні-інверсійні столи з 2- і 3-секційною Дошкою Євмінова.",
+    },
+    ru: {
+      title: "Складная Альтернатива Инверсионному Столу в Канаде и Квебеке",
+      description:
+        "Экономьте место в кондо Торонто, Монреаля и Виннипега: сравните складные и мини-инверсионные столы с компактной Доской Евминова.",
     },
   },
 };

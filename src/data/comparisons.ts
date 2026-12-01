@@ -126,6 +126,10 @@ export const COMPARISONS: ComparisonPageData[] = [
         body: "According to basic inclined-plane mechanics (F = W × sin θ − friction), a 180 lb user resting at 18° experiences roughly 42 lbs of smooth, steady axial unloading — enough to ease intervertebral pressure without triggering protective paraspinal spasms or forcing blood into the head.",
       },
       {
+        heading: "Inversion Therapy Dangers, Side Effects & Real User Tradeoffs",
+        body: "Searches for inversion table negative side effects and inversion therapy risks continue to surge because full head-down suspension spikes intraocular eye pressure, raises systolic blood pressure, and strains ankles and knees. On the Evminov board, your head stays upright on resonant Carpathian pine—and our Reinforced Wide 30 cm deck supports users over 100 kg (up to 330 lbs) while 2-Piece and 3-Piece models fold compactly for apartments.",
+      },
+      {
         heading: "Active Stabilization vs. Temporary Passive Hanging",
         body: "Hanging passively may feel relieving for 5 minutes, but as soon as you stand up, weak deep spinal stabilizers let the vertebrae re-compress. On the Evminov board, gentle unloaded micro-movements train the deep multifidus and rotatores so your posture stays tall long after your 10-minute session ends.",
       },
@@ -138,6 +142,10 @@ export const COMPARISONS: ComparisonPageData[] = [
       {
         q: "Does the Evminov board give as much spinal stretch as an inversion table?",
         a: "Yes — and with far greater control. Adjusting the incline rung by rung changes traction force smoothly from ~15 lbs up to 80+ lbs while keeping your ankles completely stress-free.",
+      },
+      {
+        q: "Is there a heavy-duty or foldable alternative to bulky inversion tables?",
+        a: "Yes — our Reinforced Wide 30 cm model is rated up to 330 lbs (150 kg), and both the 2-Piece Folding and 3-Piece Travel boards fold flat to 2.4 inches or pack into carry bags.",
       },
     ],
     recommendedProductSlug: "2-piece-folding-board",
@@ -194,14 +202,18 @@ export const COMPARISONS: ComparisonPageData[] = [
     ],
     deepDiveSections: [
       {
-        heading: "Why Buyers Switch From Teeter to Evminov",
-        body: "Most Teeter owners stop using their table after 3 weeks because strapping into ankle locks and flipping upside down feels uncomfortable and takes up half a room. The Evminov board takes 10 seconds to unhook, weighs just 19–26 lbs, and feels soothing from minute one.",
+        heading: "Why Buyers Switch From Teeter FitSpine X3 / LX9 / EP-560 & Innova ITX9600 to Evminov",
+        body: "Most Teeter FitSpine (X3, LX9, EP-560) and Innova ITX9600 owners stop using their steel table after 3 weeks because strapping into ankle locks, managing 65–75 lbs of steel tubing, and flipping upside down feels uncomfortable. The Evminov board takes 10 seconds to unhook, weighs just 19–26 lbs, supports head-up lumbar AND Glisson cervical decompression, and feels soothing from minute one.",
       },
     ],
     faqs: [
       {
-        q: "Is the Evminov board easier to get on and off than a Teeter table?",
+        q: "Is the Evminov board easier to get on and off than a Teeter FitSpine table?",
         a: "Yes. You simply sit on the lower section of the inclined board, lie back smoothly, and hold the padded carriage handles — no ankle-lock lever and no risk of getting stuck upside down.",
+      },
+      {
+        q: "How does Evminov compare to Teeter EP-560 or Innova ITX9600 for herniated discs?",
+        a: "Teeter and Innova rely on passive upside-down ankle hanging. Evminov keeps your head upright at 8°–25° while flexing Carpathian pine supports the lumbar curve and lets you strengthen deep stabilizers.",
       },
     ],
     recommendedProductSlug: "2-piece-folding-board",
@@ -251,14 +263,18 @@ export const COMPARISONS: ComparisonPageData[] = [
     ],
     deepDiveSections: [
       {
-        heading: "Why Axial Length Beats Forced Arching",
-        body: "When your lower back is stiff from sitting or lifting, forcing it over a hard plastic hump compresses the back edge of the discs and facet joints. Lying on a gentle 12°–20° Evminov incline elongates the entire vertebral column smoothly so discs and tight hip flexors can release simultaneously.",
+        heading: "Why Axial Length Beats Forced Plastic Lower & Upper Back Stretchers",
+        body: "When your lower back or thoracic upper back is stiff from sitting or lifting, forcing it over a hard plastic arch or adjustable back stretcher compresses the posterior edge of the discs and facet joints. Lying on a gentle 12°–20° wooden Evminov incline elongates the entire vertebral column smoothly so lumbar discs, thoracic posture, and tight hip flexors release together.",
       },
     ],
     faqs: [
       {
         q: "Can I use a foam roller alongside the Evminov board?",
-        a: "Yes — foam rolling is great for myofascial warm-up on quads and upper back, while the Evminov board provides true axial spine unloading that no floor roller can replicate.",
+        a: "Yes — foam rolling is great for myofascial warm-up on quads and upper back, while the wooden Evminov board provides true longitudinal axial spine unloading that no plastic floor back stretcher can replicate.",
+      },
+      {
+        q: "Does the Evminov board work as both an upper back and lower back posture stretcher?",
+        a: "Yes — unlike single-curve plastic arches, its full-length Carpathian pine deck and included Glisson Loop align lumbar, thoracic, and cervical segments in one session.",
       },
     ],
     recommendedProductSlug: "2-piece-folding-board",
@@ -429,18 +445,18 @@ export const COMPARISONS: ComparisonPageData[] = [
     ],
     deepDiveSections: [
       {
-        heading: "Passive Rolling & Air Pumps vs. Active Axial Decompression",
-        body: "Motorized roller beds like the Chirp Contour feel soothing on tight superficial back muscles, and pneumatic devices like Posture Pump gently arch one localized segment. However, neither creates true full-length axial unloading paired with unloaded deep stabilizer training. The Evminov Method combines smooth longitudinal gravity traction (8°–35°) with targeted micro-exercises that teach your deep multifidus muscles to hold the gained disc space throughout the day.",
+        heading: "Passive Chirp Wheel / Restcloud / Air Pumps vs. Active Axial Decompression",
+        body: "Motorized roller beds like the Chirp Contour, rigid wheels (Chirp Wheel Plus, Pro, and XR), foam neck blocks like Restcloud, and pneumatic Posture Pumps target localized superficial muscles or force passive extension. However, none of them create true full-length axial unloading paired with unloaded deep stabilizer training. The Evminov Method combines smooth longitudinal gravity traction (8°–35°) with targeted micro-exercises that teach your deep multifidus muscles to hold gained disc space throughout the day.",
       },
       {
         heading: "One Lifetime Mechanical Station vs. Multiple Single-Zone Gadgets",
-        body: "Many back-pain sufferers end up spending $600–$900 across a lumbar air belt, a neck air collar, and a roller mat — only to replace worn bladders or motors within a couple of years. One folding Evminov Board (3-Piece 230–245 cm or 2-Piece compact) handles cervical, thoracic, and lumbar care for the whole family with zero electronics.",
+        body: "Many back-pain sufferers end up spending $600–$900 across a lumbar air belt, a neck foam stretcher, and a wheel set — only to replace worn bladders or foam within a couple of years. One folding Evminov Board (3-Piece 230–245 cm or 2-Piece compact) handles cervical, thoracic, and lumbar care for the whole family with zero electronics.",
       },
     ],
     faqs: [
       {
-        q: "Is the Evminov Board better than a Chirp Contour or Posture Pump for long-term disc support?",
-        a: "If you want soothing heated massage, Chirp Contour focuses on surface muscles. If you want calibrated full-spine axial unloading combined with active deep stabilizer strengthening and zero motors to wear out, the Evminov Board addresses both decompression and long-term muscular support.",
+        q: "Is the Evminov Board better than a Chirp Wheel, Chirp Contour, or Restcloud for long-term disc support?",
+        a: "Chirp Wheels and Restcloud focus on surface muscle pressure and brief extension. If you want calibrated full-spine axial unloading combined with active deep stabilizer strengthening and zero motors or foam to wear out, the Evminov Board addresses both decompression and long-term muscular support.",
       },
       {
         q: "Can I use my HSA/FSA or Canadian Extended Health Benefits for an Evminov Board?",
@@ -899,6 +915,186 @@ export const COMPARISONS: ComparisonPageData[] = [
       {
         q: "Do I still get a deep core workout on the 2-Piece Folding Board?",
         a: "Absolutely — adjusting the incline from 15° up to 35° turns slow leg raises, bicycles, and pelvic holds into intensely targeted deep-core conditioning with zero spinal compression.",
+      },
+    ],
+    recommendedProductSlug: "2-piece-folding-board",
+  },
+  {
+    slug: "evminov-vs-saunders-traction",
+    shortTitle: "Evminov vs. Saunders Traction",
+    title: "Evminov Board vs. Saunders Cervical & Lumbar Traction (HomeTrac)",
+    metaTitle: "Evminov vs. Saunders Cervical & Lumbar Traction (2026)",
+    metaDescription:
+      "Compare the all-in-one Evminov Spine Board (with free Glisson Loop) vs. Saunders HomeTrac & ComforTrac pneumatic traction units on full-spine reach, cost, and core strength.",
+    competitorName: "Saunders / ComforTrac Pneumatic Traction",
+    eyebrow: "2026 High-Demand Comparison • Cervical + Lumbar",
+    summary:
+      "Saunders HomeTrac and ComforTrac pneumatic units pull a single isolated segment using a hand air pump. The patented Evminov Board delivers both lumbar unloading and cervical traction via the free cotton-padded Glisson Loop — plus active core stabilization — in one lifetime wooden station.",
+    heroImage: "/images/products/glisson-loop-studio.jpg",
+    keyTakeaways: [
+      "Replaces TWO separate pneumatic units: covers cervical (Glisson Loop included free), thoracic, AND lumbar spine on one board.",
+      "Zero hydraulic leaks, air-bladder wear, or brittle Velcro harness failures over 20+ years.",
+      "Combines gentle 8°–12° neck unloading and 8°–35° lumbar traction with active deep stabilizer conditioning.",
+      `One-time ownership (${IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) instead of paying $400–$600+ per single-zone device.`,
+    ],
+    rows: [
+      {
+        metric: "Spine Coverage",
+        evminov: "Full Spine: Cervical (free Glisson Loop) + Thoracic + Lumbar",
+        alternative: "Single-zone only (separate cervical vs. lumbar units needed)",
+        winner: "evminov",
+      },
+      {
+        metric: "Traction Control",
+        evminov: "Gravity-calibrated 8°–35° inclined plane (8°–12° for neck)",
+        alternative: "Hand-pumped pneumatic air cylinder & Velcro pelvic/neck straps",
+        winner: "evminov",
+      },
+      {
+        metric: "Active Muscle Conditioning",
+        evminov: "Yes — builds deep multifidus & cervical stabilizers unloaded",
+        alternative: "No — 100% passive lying while pumped",
+        winner: "evminov",
+      },
+      {
+        metric: "Maintenance & Wear Parts",
+        evminov: "Zero hoses, gauges, gaskets, or leaking air bladders",
+        alternative: "Pneumatic seals, gauges, and straps wear over time",
+        winner: "evminov",
+      },
+      {
+        metric: "Total Family Cost",
+        evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} one-time (both neck & lower back)`,
+        alternative: "$400–$650+ per unit ($900–$1,200+ for both zones)",
+        winner: "evminov",
+      },
+      {
+        metric: "Storage & Footprint",
+        evminov: "Folds flat to 2.4\" against wall or packs into travel case",
+        alternative: "Bulky suitcase unit requiring flat floor space",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Why Buyers Compare Evminov Against Saunders Cervical & Lumbar Units",
+        body: "Saunders Cervical HomeTrac, Saunders Lumbar Traction, and ComforTrac are popular pneumatic pull units, but each treats only one end of the spine. People dealing with both C5–C6 tech-neck stiffness and L4–L5 lower-back compression often end up buying two separate pneumatic cases totaling $900–$1,200+. Every Evminov Board includes the cotton-padded Glisson Cervical Loop free so one inclined Carpathian pine station addresses your entire vertebral column.",
+      },
+      {
+        heading: "Smooth Inclined Gravity vs. Mechanical Straps & Air Gauges",
+        body: "Pneumatic harnesses rely on tight pelvic belts or rigid occipital wedges that can feel abrupt when pressure climbs. On the Evminov Board at 8°–12° (cervical) or 12°–20° (lumbar), your full back rests comfortably on flexing timber while gravity provides predictable, smooth longitudinal unloading that you control in one second with your hands.",
+      },
+      {
+        heading: "Long-Term Stability Requires Unloaded Core Movement",
+        body: "Passive decompression feels relaxing while lying down, but deep paraspinal stabilizers still need gentle activation to protect posture once you stand up. Evminov routines transition seamlessly from calm unloading into low-amplitude stabilizer micro-movements.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Does the Evminov Board include cervical traction hardware like Saunders HomeTrac?",
+        a: "Yes — every 2-Piece and 3-Piece Evminov Board ships with the genuine cotton-padded Glisson Cervical Loop included free for gentle 8°–12° neck unloading.",
+      },
+      {
+        q: "Can one Evminov Board replace both a Saunders cervical and Saunders lumbar unit?",
+        a: "Yes for daily home wellness and spine conditioning: you use the Glisson Loop at 8°–12° for upper-neck tension and the padded carriage grips at 10°–25° for lumbar unloading.",
+      },
+      {
+        q: "What if I am over 220 lbs (100 kg)?",
+        a: "Choose our Reinforced Wide 30 cm Evminov Board, engineered for adults up to 330 lbs (150 kg) and heights up to 6'9\".",
+      },
+      {
+        q: "Is an itemized HSA/FSA or Canadian benefits receipt included?",
+        a: `Yes — every order includes an itemized General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) receipt (${IS_CANADA ? "for Extended Health / CRA with practitioner prescription" : "for US HSA/FSA reimbursement with a doctor's LMN"}).`,
+      },
+    ],
+    recommendedProductSlug: "3-piece-travel-board",
+  },
+  {
+    slug: "evminov-vs-tens-unit-for-sciatica",
+    shortTitle: "Evminov vs. TENS for Sciatica",
+    title: "Evminov Spine Board vs. TENS Unit for Sciatica Pain: Decompression vs. Nerve Masking",
+    metaTitle: "Evminov Board vs. TENS Unit for Sciatica Relief (2026)",
+    metaDescription:
+      "Compare an Evminov Spine Decompression Board vs. a TENS machine for sciatica pain: mechanical disc unloading & posture conditioning vs. temporary nerve signal masking.",
+    competitorName: "TENS Units & EMS Muscle Stimulators",
+    eyebrow: "Sciatica Comparison • Root Mechanics vs. Signal Masking",
+    summary:
+      "A $35–$80 TENS machine uses electrical pulses to temporarily distract pain nerves without changing disc pressure. The Evminov Spine Board uses gentle 8°–18° inclined unloading on flexing pine to physically relieve axial compression along L4–L5 and L5–S1 while keeping your head upright.",
+    heroImage: "/images/gallery/supine-spinal-elongation.jpg",
+    keyTakeaways: [
+      "Physical axial unloading vs. temporary Gate-Control sensory masking that wears off once pads are removed.",
+      "Zero sticky electrode pads, skin irritation, replacement wires, or rechargeable batteries.",
+      "Safe bent-knee 8°–16° supine position calms tight piriformis and lower-back spasms in 8–10 minutes.",
+      "Strengthens the deep lumbar stabilizers that help keep everyday posture tall and supported.",
+    ],
+    rows: [
+      {
+        metric: "Primary Action",
+        evminov: "Mechanical 8°–20° inclined spinal unloading + deep core activation",
+        alternative: "Electrical tingling pulses that temporarily mask pain signals",
+        winner: "evminov",
+      },
+      {
+        metric: "Disc Pressure Impact",
+        evminov: "Reduces axial gravitational load on L4–L5 & L5–S1 while supine",
+        alternative: "Zero change to mechanical disc or nerve-root compression",
+        winner: "evminov",
+      },
+      {
+        metric: "Recurring Supplies",
+        evminov: "None — lifetime Carpathian pine deck (zero consumables)",
+        alternative: "Sticky gel pads, lead wires, and batteries need constant replacing",
+        winner: "evminov",
+      },
+      {
+        metric: "Neck & Posture Benefit",
+        evminov: "Aligns full spine from sacrum to neck (Glisson Loop included)",
+        alternative: "Localized skin pad placement only",
+        winner: "evminov",
+      },
+      {
+        metric: "Upfront Price",
+        evminov: `${IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} lifetime equipment (1-Yr Warranty)`,
+        alternative: "$35–$120 device + ongoing replacement electrode packs",
+        winner: "tie",
+      },
+      {
+        metric: "Can They Be Used Together?",
+        evminov: "Yes — TENS can relax surface spasms before calm Evminov unloading",
+        alternative: "Works best as a short-term comfort bridge, not standalone posture care",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Why TENS Machines Only Mute the Alarm Bell",
+        body: "TENS (Transcutaneous Electrical Nerve Stimulation) units work via the Gate Control Theory of pain: mild electrical tingling competes with pain signals traveling up sensory nerves. While a TENS unit can feel helpful during a flare-up, it exerts zero mechanical unloading on a compressed L4–L5 or L5–S1 disc or a tight psoas pulling your pelvis forward.",
+      },
+      {
+        heading: "How 8–10 Minutes of Gentle Inclined Unloading Addresses the Mechanical Load",
+        body: "Resting supine with knees softly bent at 8°–16° on a flexing Carpathian pine Evminov Board smoothly removes ~20–45 lbs of vertical gravity load from your lower spine. As paraspinal muscles let go, slow heel glides and calm diaphragmatic breathing support natural disc comfort without ankle clamping or head-down inversion.",
+      },
+      {
+        heading: "Combining Short-Term Comfort With Long-Term Spine Conditioning",
+        body: "Remember that Evminov Boards are General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — always get clinical clearance for progressive numbness, leg weakness, or acute sciatica. Once cleared, pairing light daily Evminov unloading with deep core stability targets the mechanical habits behind recurring stiffness rather than just numbing the surface.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is a TENS unit enough to fix sciatica caused by a compressed disc?",
+        a: "A TENS unit can temporarily dull surface discomfort, but it does not physically decompress the spine or strengthen deep lumbar stabilizers. Mechanical load management, walking, and clinician-cleared spine conditioning address the underlying stiffness.",
+      },
+      {
+        q: "Can I use a TENS unit before getting on the Evminov Board?",
+        a: "Yes — many users apply a TENS unit for 10 minutes first to relax tight glute or lumbar muscles, then transition to calm 8°–14° bent-knee unloading on the Evminov Board.",
+      },
+      {
+        q: "How fast does an Evminov session provide comfort for tight lower backs?",
+        a: "Many users report noticeable decompression relief within an 8–10 minute evening routine at a mild 10°–16° angle, followed by calmer morning mobility over 2–4 weeks.",
+      },
+      {
+        q: "Which Evminov model is best for tall users or sciatica routines?",
+        a: "The 3-Piece Folding Travel Board (230–245 cm) offers maximum legroom for heel slides and supine sciatica routines, while the 2-Piece Folding Board fits tighter closets and apartments.",
       },
     ],
     recommendedProductSlug: "2-piece-folding-board",

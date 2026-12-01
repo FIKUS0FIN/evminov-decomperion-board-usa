@@ -37,18 +37,15 @@
 | `Inversion_Fear_Safety` | 39 | `4,550` | 6 |
 | `Brand_Evminov_EN` | 2 | `100` | 0 |
 
-## 4. Google Trends — Імпортовані дані (`analiticsv1/Google Trends/`, 36 файлів) та 3 опціональні довивантаження
+## 4. Google Trends — Усі 65 імпортованих файлів (`analiticsv1/Google Trends/`)
 
-**Вже імпортовано та інтегровано в мастерплан (`36` CSV-файлів):**
+**Пакет 1 (36 файлів — базові категорії USA, Canada, Québec FR, діаспора 5y):**
 - **USA Category 12m** (`multiTimeline (1)`, `geoMap`, `geoMap (1..5)`, `relatedQueries`, `relatedQueries (1..4)`): `spinal decompression`, `inversion table`, `back stretcher`, `lumbar traction`, `sciatica relief`.
 - **Canada Category 12m** (`multiTimeline (2)`, `geoMap (6..11)`, `relatedQueries (5..9)`): ті самі 5 термінів по провінціях і запитах Канади.
 - **Québec FR 12m** (`multiTimeline (3)`, `geoMap (12..13)`, `relatedQueries (10..11)`): `hernie discale`, `table d'inversion`, `décompression vertébrale`, `sciatique`.
 - **Бренд і діаспора 5y** (`multiTimeline (4)`, `geoMap (14..17)`, `relatedQueries (12)`): `evminov`, `доска евминова`, `дошка євмінова` по США та Канаді.
 
-**3 додаткові Google Trends (опціонально, щоб закрити останні 10% питань щодо сезонності та географії конкурентів):**
-1. **США: Шийна тракція (`+900%`), `Saunders`, `TENS` і `DRX9000` (12m):**  
-   `https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=cervical%20traction,neck%20stretcher,saunders%20traction,tens%20unit%20sciatica,drx9000`
-2. **США: Прямі конкуренти та страхи інверсії (12m):**  
-   `https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=teeter%20inversion%20table,chirp%20wheel,innova%20inversion%20table,inversion%20table%20side%20effects,restcloud`
-3. **США: Іспаномовний попит по штатах (CA, TX, FL, NY, IL — 12m):**  
-   `https://trends.google.com/trends/explore?date=today%2012-m&geo=US&q=hernia%20discal%20ejercicios,descompresi%C3%B3n%20espinal,estirador%20de%20espalda,ciatica%20ejercicios`
+**Пакет 2 (29 файлів — уточнювальні конкуренти, шия та іспаномовні США):**
+- **USA Cervical, Saunders, TENS, DRX9000 (12m)** (`multiTimeline (5)`, `geoMap (18..23)`, `relatedQueries (13..17)`): піки квітня, Breakouts `comfortrac`, `saunders cervical hometrac (+500%)`, `cervical radiculopathy (+120%)`, `DRX9000` лідери `IL/FL/NV/NJ/TX`.
+- **USA Competitors & Side Effects (12m)** (`multiTimeline (6)`, `geoMap (24..29)`, `relatedQueries (18..22)`): `chirp wheel` (`55.3` avg, **пік у грудні 83.2**) > `teeter` (`31.2`) > `innova` (`12.1`); Breakouts `chirp wheel plus (+1,400%)`, `teeter ep-560 ltd (+500%)`, `used teeter (+250%)`.
+- **USA Spanish (`US_ES`, 12m)** (`multiTimeline (7)`, `geoMap (30..31)`, `relatedQueries (23..24)`): `ciatica ejercicios` (`11.3` avg, 6× > `hernia discal ejercicios`), ТОП-5 штатів `FL/TX/CA/NJ/IL`, `ejercicios para la ciatica para adultos mayores (+60%)`.

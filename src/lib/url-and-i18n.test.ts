@@ -104,12 +104,12 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     }
   });
 
-  it("has all 50 US states, 12 conditions, 12 comparisons, 24 guides, 16 Google Maps reviews, 4 verified Odesa branches, and 2 verified products without legacy bugs", () => {
+  it("has all 50 US states, 12 conditions, 14 comparisons, 30 guides, 16 Google Maps reviews, 4 verified Odesa branches, and 2 verified products without legacy bugs", () => {
     expect(US_STATES).toHaveLength(50);
     expect(PRODUCTS).toHaveLength(2);
     expect(CONDITIONS).toHaveLength(12);
-    expect(COMPARISONS).toHaveLength(12);
-    expect(GUIDES).toHaveLength(24);
+    expect(COMPARISONS).toHaveLength(14);
+    expect(GUIDES).toHaveLength(30);
     expect(VERIFIED_REVIEWS).toHaveLength(16);
     expect(GLOBAL_BRAND_RATING.ratingValue).toBe("4.9");
     expect(GLOBAL_BRAND_RATING.reviewCount).toBe(296);

@@ -31,16 +31,16 @@ const CANADA_HOME_META: Record<
   { siteTitle: string; siteDescription: string; keywords: string[] }
 > = {
   en: {
-    siteTitle: "Evminov Spine Systems Canada | Inclined Spine Decompression Board (CAD)",
+    siteTitle: "Evminov Spine Systems Canada | Home Spinal Decompression Board & Back Stretcher (CAD)",
     siteDescription:
-      "Authentic handcrafted Carpathian pine Evminov spine decompression boards shipped across Canada (all 13 provinces) in CAD. Safer 8°–35° alternative to inversion tables, 60-day trial & itemized Extended Health / HSA receipt.",
+      "Authentic Carpathian pine Evminov spine decompression boards & wooden back stretchers shipped across Canada (all 13 provinces) in CAD. Safe 8°–35° inversion table alternative with free Glisson Cervical Loop & Extended Health / CRA Line 33099 receipt.",
     keywords: [
       "evminov board canada",
       "spinal decompression board canada",
       "inversion table alternative canada",
-      "herniated disc bulging disc relief canada",
-      "si joint pain vs sciatica",
-      "extended health benefits spine equipment",
+      "wooden back stretcher canada",
+      "glisson cervical loop traction",
+      "extended health benefits cra line 33099 spine",
     ],
   },
   es: {
@@ -56,15 +56,15 @@ const CANADA_HOME_META: Record<
     ],
   },
   fr: {
-    siteTitle: "Evminov Spine Systems Canada | Planche de Décompression Neurovertébrale (CAD)",
+    siteTitle: "Evminov Canada | Alternative Table d'Inversion Pliable & Décompression Vertébrale (CAD)",
     siteDescription:
-      "Planches Evminov authentiques livrées partout au Canada en CAD (Québec, Ontario, 13 provinces). Décompression neurovertébrale douce 8°–35° tête haute, alternative aux tables d'inversion et cliniques SpineMED.",
+      "Planches Evminov authentiques livrées au Québec et partout au Canada en CAD. Alternative sécuritaire à la table à inversion à 8°–35° tête haute pour hernie discale exercices, nerf sciatique et cervicales.",
     keywords: [
-      "planche evminov canada",
-      "decompression neurovertebrale quebec prix",
-      "hernie discale L4 L5 maison",
-      "nerf sciatique coince soulager",
-      "alternative table inversion canada",
+      "alternative table d inversion pliable canada",
+      "table a inversion quebec",
+      "hernie discale exercices maison",
+      "nerf sciatique etirement doux",
+      "planche evminov canada cad",
     ],
   },
   de: {

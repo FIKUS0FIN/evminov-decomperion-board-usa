@@ -2,6 +2,7 @@ import { ComparisonPageData } from "@/data/comparisons";
 import { Locale } from "@/i18n/types";
 import { IS_CANADA } from "@/lib/region-config";
 import { TRENDS_2026_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/trends-2026-comparisons-i18n";
+import { KEYWORD_CAPTURE_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/keyword-capture-comparisons-i18n";
 
 export type ComparisonItem = ComparisonPageData;
 
@@ -109,22 +110,22 @@ const COMPARISONS_TRANSLATIONS: Record<
       ],
     },
     fr: {
-      shortTitle: "Evminov vs. Tables d'Inversion",
+      shortTitle: "Evminov vs. Table d'Inversion",
       title:
-        "Planche Vertébrale Evminov vs. Tables d'Inversion : L'Alternative Douce à Faible Angle",
+        "Planche Evminov vs. Table d'Inversion Pliable : L'Alternative Douce Sans Pression Crânienne",
       metaTitle:
-        "Alternative à la Table d'Inversion : Planche Evminov vs. Suspension Tête en Bas",
+        "Alternative Table d'Inversion Pliable : Planche Evminov (Hernie & Sciatique)",
       metaDescription:
-        "Comparez la planche inclinée Evminov (8°–35°) aux tables d'inversion à 90°. Zéro afflux sanguin vers la tête, zéro pincement des chevilles, soutien complet en bois et gainage actif.",
+        "Comparez la planche inclinée Evminov (8°–35°) à la table à inversion à 90°. Idéale pour hernie discale et nerf sciatique : zéro afflux sanguin, zéro pince aux chevilles.",
       competitorName: "Tables d'Inversion Traditionnelles",
-      eyebrow: "Comparatif Haute Intention • Alternative à l'Inversion",
+      eyebrow: "Comparatif Québec & Canada • Alternative Table à Inversion",
       summary:
-        "Les tables d'inversion traditionnelles vous obligent à pendre tête en bas par les chevilles, faisant grimper la pression crânienne et oculaire. La planche brevetée Evminov offre une décharge calibrée de 8° à 35° tandis que votre dos repose intégralement sur du pin souple des Carpates.",
+        "Une table à inversion classique ou pliable vous oblige à pendre tête en bas par les chevilles, augmentant la pression crânienne et oculaire. La planche brevetée Evminov offre une décompression sécuritaire de 8° à 35° (idéale en cas de hernie discale ou de nerf sciatique) tandis que votre dos repose intégralement sur du pin souple des Carpates.",
       keyTakeaways: [
-        "La tête reste au-dessus du torse : zéro afflux sanguin, adaptée aux adultes attentifs à leur tension artérielle ou sensibles aux vertiges.",
-        "Le poids du corps repose uniformément sur le pin résonant des Carpates au lieu de suspendre vos articulations des chevilles.",
-        "Combine une traction douce avec des micro-mouvements actifs qui renforcent le corset musculaire paravertébral profond.",
-        "Se replie à seulement 6 cm (2.4\") contre un mur au lieu d'encombrer plus de 1,4 m² (15 pi²) au sol.",
+        "La tête reste toujours au-dessus du torse : alternative sécuritaire à la table d'inversion sans afflux sanguin ni vertiges.",
+        "Le poids repose uniformément sur le pin résonant des Carpates — zéro serrage douloureux sur les chevilles, genoux ou hanches.",
+        "Soulage la pression sur le nerf sciatique et la hernie discale tout en activant les muscles stabilisateurs profonds.",
+        "Compacte et démontable (2 ou 3 pièces) : se range dans un placard ou sur support autoportant au lieu d'encombrer 1,4 m² au sol.",
       ],
       rows: [
         {
@@ -2952,6 +2953,7 @@ const COMPARISONS_TRANSLATIONS: Record<
     },
   },
   ...TRENDS_2026_COMPARISONS_TRANSLATIONS,
+  ...KEYWORD_CAPTURE_COMPARISONS_TRANSLATIONS,
 };
 
 export function getLocalizedComparison(

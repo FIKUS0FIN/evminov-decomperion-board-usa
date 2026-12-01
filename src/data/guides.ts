@@ -84,9 +84,10 @@ export const GUIDES: GuideItem[] = [
       },
       {
         id: "who-should-switch",
-        heading: "4. Choosing the Right Alternative for Your Home",
+        heading: "4. Choosing the Right Alternative (Heavy-Duty 330 lbs & Compact Folding)",
         paragraphs: [
           "If you want consistent daily spinal decompression without dizzy spells, ankle pain, or a massive steel A-frame dominating your living room, an inclined wooden decompression board delivers finer force control, built-in cervical traction via the Glisson Loop, and a 20+ year heirloom timber lifespan.",
+          "Online buyer reviews (including Reddit inversion table threads) consistently cite storage bulk and blood-pressure discomfort as the top reasons steel tables end up unused. Our Reinforced Wide 30 cm deck supports users up to 330 lbs (150 kg), while 2-Piece and 3-Piece models fold compactly for apartments and closets.",
         ],
       },
     ],
@@ -98,6 +99,10 @@ export const GUIDES: GuideItem[] = [
       {
         q: "Is an inclined spine board safer than a Teeter inversion table for adults over 50?",
         a: "Yes for most adults, because lying head-up at 8°–25° avoids upside-down cranial and eye pressure surges while eliminating ankle-clamp strain. Always consult your physician if you have cardiovascular or bone-density conditions.",
+      },
+      {
+        q: "What are the most common negative side effects of inversion therapy?",
+        a: "Reported side effects of hanging upside down at 60°–90° include temporary spikes in systolic blood pressure and intraocular eye pressure, sinus congestion, headaches, dizziness, and ankle or knee discomfort from foot clamps.",
       },
       {
         q: "How much traction force does a 15° to 20° incline create?",
@@ -162,6 +167,10 @@ export const GUIDES: GuideItem[] = [
       {
         q: "How long should beginners stay on the Evminov board at first?",
         a: "Start with 6 to 8 minutes at a low 8°–12° incline once or twice per day, then gradually work up to 10–15 minutes as comfort improves.",
+      },
+      {
+        q: "Does gentle inclined traction help L5–S1 as well as L4–L5?",
+        a: "Yes — bent-knee supine unloading at 8°–16° reduces axial pressure across both L4–L5 and L5–S1 motion segments while supporting natural disc fluid exchange.",
       },
     ],
   },
@@ -701,8 +710,12 @@ export const GUIDES: GuideItem[] = [
         a: "Yes! Every authentic Evminov Board ships with the genuine cotton-padded Glisson Cervical Loop at no extra charge.",
       },
       {
+        q: "How does Evminov cervical traction at home compare to ComforTrac, Saunders HomeTrac, or foam neck stretchers?",
+        a: "Foam pillows only press passively under the neck curve, while dedicated pneumatic units like Saunders HomeTrac or ComforTrac treat only the cervical spine. With the Glisson Loop on an Evminov Board, you get controlled 8°–12° neck unloading plus full thoracic and lumbar decompression on one lifetime wooden platform.",
+      },
+      {
         q: "What angle should I use for neck traction on the Evminov Board?",
-        a: "Always stay in the ultra-gentle 8° to 12° range for cervical sessions and keep sessions brief (3–5 minutes). Consult your healthcare provider first if you have a diagnosed cervical disc bulge or nerve symptoms.",
+        a: "Always stay in the ultra-gentle 8° to 12° range for cervical sessions and keep sessions brief (3–5 minutes). Consult your healthcare provider first if you have a diagnosed cervical disc bulge, cervical radiculopathy, or pinched nerve symptoms.",
       },
     ],
   },
@@ -1268,6 +1281,10 @@ export const GUIDES: GuideItem[] = [
     ],
     faqs: [
       {
+        q: "What is the average spinal decompression therapy cost vs. buying a home board?",
+        a: `In-clinic DRX9000 or motorized spinal decompression therapy packages typically cost $2,400–$5,000+ ($75–$200 per visit across 20–30 visits). An original folding Evminov Board is a one-time ${IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct (${IS_CANADA ? "$770–$835 CAD" : "$565–$630 USD"} Express) for daily family use.`,
+      },
+      {
         q: "Does an Evminov Board replace emergency clinic care?",
         a: "No — Evminov Boards are General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Severe acute radiculopathy or progressive weakness always needs licensed clinical evaluation, while an Evminov Board shines for safe daily home maintenance and conditioning.",
       },
@@ -1406,11 +1423,11 @@ export const GUIDES: GuideItem[] = [
     ],
     faqs: [
       {
-        q: "Can a bulging or mildly herniated disc calm down without surgery?",
-        a: "Yes — peer-reviewed spine studies observe that the majority of non-emergency lumbar disc bulges and protrusions improve substantially with conservative physical therapy, posture hygiene, walking, and gentle load management.",
+        q: "Can spinal decompression for a bulging disc or mild protrusion be done safely at home?",
+        a: "Yes — peer-reviewed spine studies observe that the majority of non-emergency lumbar disc bulges and protrusions improve substantially with conservative physical therapy, posture hygiene, walking, and gentle low-angle load management once cleared by a physician.",
       },
       {
-        q: "Should I start at a steep angle like 30° if my MRI shows a protrusion?",
+        q: "Should I start at a steep angle like 30° if my MRI shows a bulging or slipped disc?",
         a: "No — always begin mildly at 8°–12° for 6–8 minutes with bent knees once cleared by your physician, focusing purely on calm pain-free unloading.",
       },
       {
@@ -1546,6 +1563,448 @@ export const GUIDES: GuideItem[] = [
       {
         q: "Does the 2-Piece 'Spine Toothbrush' work well for thoracic and shoulder posture?",
         a: "Yes — it is our bestselling compact daily posture station for homes, apartments, and home offices.",
+      },
+    ],
+  },
+  {
+    id: "wooden-thoracic-stretcher-vs-plastic",
+    slug: "wooden-thoracic-back-stretcher-vs-plastic-arches",
+    title: "Wooden Thoracic & Upper Back Stretcher vs. Plastic Back Arches: What Actually Unloads the Spine",
+    metaTitle: "Wooden Back & Thoracic Stretcher vs. Plastic Arches (2026)",
+    metaDescription:
+      "Compare a full-length wooden spine & upper back stretcher (Evminov Carpathian Pine) vs. $25 plastic lower back arches and rollers on lumbar safety, thoracic posture, and neck relief.",
+    category: "Posture & Equipment",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Ergonomics & Timber Engineering",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/gallery/thoracic-opening-stretch.jpg",
+    excerpt:
+      "Hundreds of thousands of buyers try $25 plastic lower back stretchers only to feel bruised ribs or pinched facet joints. Learn why a flexing Carpathian pine inclined board delivers true longitudinal unloading for lower, thoracic, and upper back.",
+    recommendedProductSlug: "2-piece-folding-board",
+    sections: [
+      {
+        id: "plastic-arch-flaw",
+        heading: "1. Why Plastic Lower Back Stretcher Arches Miss True Decompression",
+        paragraphs: [
+          "Plastic floor arches push upward at a single steep hump right under L3–L5. Instead of lengthening the space between vertebrae, forced passive extension crowds the posterior facet joints and jams rigid thoracic segments.",
+          "While a 2-minute stretch on a floor arch can feel intense, brittle ABS plastic gives zero dynamic spring, offers zero upper-back or cervical traction, and provides no way to train the deep postural muscles that hold your spine tall.",
+        ],
+      },
+      {
+        id: "carpathian-pine-physics",
+        heading: "2. Full-Length Carpathian Pine Flex: Lower, Thoracic & Upper Back Together",
+        paragraphs: [
+          "An original Evminov Board is laminated from multi-layer Carpathian pine so the entire deck acts like a tuned wooden leaf spring. When you lie supine at 10°–20° and grip the padded overhead carriage, axial gravity gently lengthens lumbar, thoracic (mid-back), and cervical segments simultaneously.",
+          "Reaching overhead onto the padded handles stretches tight pecs and latissimus dorsi muscles that pull shoulders forward—turning every 10-minute session into a combined upper back posture stretcher and gentle lumbar decompression routine.",
+        ],
+        bullets: [
+          "True axial lengthening along the spine instead of sharp plastic pressure on spinous processes.",
+          "Adjustable 8°–35° incline works smoothly for stiff beginners, desk workers, and tall athletes.",
+          "Includes the cotton-padded Glisson Cervical Loop free for upper thoracic & C5–C7 neck relief.",
+        ],
+      },
+      {
+        id: "three-step-thoracic-reset",
+        heading: "3. 8-Minute Thoracic & Lower-Back Wooden Board Reset",
+        paragraphs: [
+          "Perform this simple sequence at a mild 10°–15° incline after long laptop hours:",
+        ],
+        bullets: [
+          "Overhead Rib-Cage Elongation (3 min): Lie head-up with knees bent, inhale deeply into side ribs while holding the carriage lightly.",
+          "Slow Scapular & Pelvic Glides (3 min): Gently tuck chin and flatten lower back softly against the flexing pine deck for 5-second holds.",
+          "Optional Glisson Neck Unwind (2 min at 8°–10°): Clear upper-trapezius tension once cleared by a healthcare provider.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Heneghan NR et al. Thoracic spine mobility and posture in sedentary populations. BMJ Open Sport Exerc Med. 2018.", source: "NIH / PMC" },
+      { citation: "Evminov VI. Patented Inclined Plane Spinal Conditioning System (US Patent 6,869,387 B2).", source: "USPTO" },
+    ],
+    faqs: [
+      {
+        q: "Why choose a wooden back stretcher board over a $25 plastic floor stretcher?",
+        a: "Plastic floor arches force localized hyperextension on one spot. A flexing Carpathian pine Evminov Board provides true longitudinal axial unloading across all 32 vertebrae plus active stabilizer strengthening and a 20+ year lifespan.",
+      },
+      {
+        q: "Does the Evminov Board work for upper back and thoracic stiffness as well as lower back?",
+        a: "Yes — gripping the overhead carriage opens tight shoulders and thoracic segments while calming lower-back compression at the same time.",
+      },
+      {
+        q: "What sizes and finishes are available for home interiors?",
+        a: "Both 2-Piece Folding and 3-Piece Travel models come in Natural Light Pine or Dark Walnut stain, in 26 cm Standard or 30 cm Reinforced Wide.",
+      },
+      {
+        q: "Is a wooden Evminov Board adjustable for different family members?",
+        a: "Yes — the sliding alloy carriage locks at height-specific notches along the board, and wall-hook or ladder-stand rungs let anyone change incline angle in 5 seconds.",
+      },
+    ],
+  },
+  {
+    id: "evminov-dimensions-16-stud-mounting",
+    slug: "evminov-board-dimensions-weight-limit-16-inch-stud-mounting",
+    title: "Evminov Board Dimensions (230–245 cm), 330 lb Weight Limit & 16-Inch US/Canada Stud Mounting",
+    metaTitle: "Evminov Board Dimensions, 330 lb Limit & Wall Mounting Guide",
+    metaDescription:
+      "Exact specs for 2-Piece & 3-Piece Evminov Boards (26 cm vs. 30 cm Wide up to 330 lbs), folded storage size, 16-inch US drywall stud mounting, and no-drill Ladder Stand.",
+    category: "Setup & Specs",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "8 min read",
+    author: {
+      name: "Evminov North America Engineering Desk",
+      role: "Home Installation & Sizing Specialists",
+      credentials: "Glendale CA & Canadian Residential Specs",
+    },
+    heroImage: "/images/authentic/home-3piece-ladder-stand.jpg",
+    excerpt:
+      "Will it fit your apartment, drywall studs, or body weight? Get exact measurements for 2-Piece vs. 3-Piece folding boards, Standard 26 cm vs. Reinforced Wide 30 cm (>100 kg / 330 lbs), carry cases, and the no-drill 4-Piece Ladder Stand.",
+    recommendedProductSlug: "3-piece-travel-board",
+    sections: [
+      {
+        id: "exact-dimensions-and-weight",
+        heading: "1. Exact Dimensions, Widths & Heavy-Duty 330 lb Capacity",
+        paragraphs: [
+          `Both US (${IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) and Canadian lineups use precision-jointed <=120 cm panels that assemble rigidly in minutes for affordable courier delivery:`,
+        ],
+        bullets: [
+          "3-Piece Folding Travel Board (230–245 cm assembled, ONLY 3-piece panels): Best for tall adults (up to 6'9\" / 206 cm) and full leg-slide range; packs into the 2-Bag Case Set ($105 USD / $150 CAD).",
+          "2-Piece Folding 'Spine Toothbrush' (ONLY 2-piece panels): Compact footprint for bedrooms, condos, and home offices; packs into the Single Case Bag ($105 USD / $150 CAD).",
+          "Standard 26 cm Width: Designed for adults up to 100 kg (220 lbs) — $480/$595 USD (3-Piece) or $455/$565 USD (2-Piece); $635/$777 CAD (3-Piece) or $620/$770 CAD (2-Piece).",
+          "Reinforced Wide 30 cm Width (Heavy-Duty): Engineered for users >100 kg (220–330 lbs / 150 kg) or broad shoulders — $510/$630 USD (3-Piece) or $495/$595 USD (2-Piece); $735/$835 CAD (3-Piece) or $705/$830 CAD (2-Piece).",
+        ],
+      },
+      {
+        id: "wall-stud-vs-ladder-stand",
+        heading: "2. 16-Inch US/Canada Drywall Stud Mounting vs. No-Drill Ladder Stand",
+        paragraphs: [
+          "Every Evminov Board uses a hooked top mounting bracket that attaches to either a single wall anchor point or a horizontal Swedish-ladder rung. Standard North American homes use 16-inch on-center wood studs behind drywall, while high-rise condos in Toronto, NYC, Miami, or Vancouver often have concrete or metal studs.",
+        ],
+        bullets: [
+          `Standard Wall Hook Setup: Attach a secure ledger plate or Mounting Hooks ($35 USD / $50 CAD) into a verified 16-inch wood stud (never drywall alone) or solid masonry.`,
+          `No-Drill 4-Piece Ladder Stand ($275 USD / $395 CAD): Ideal for renters, glass/concrete condos, and multi-angle progression from 8° up to 35° without drilling a single hole in your wall.`,
+          `2-Piece Wall Protection Panel ($155 USD / $220 CAD for 26 cm; $175 USD / $250 CAD for 30 cm): Protects painted drywall where the lower rubber foot rests.`,
+        ],
+      },
+      {
+        id: "compact-storage-comparison",
+        heading: "3. Folding Flat vs. Bulky Steel Inversion Frames",
+        paragraphs: [
+          "Unlike 70 lb steel inversion tables that stay permanently parked in the middle of your living room, an Evminov Board unhooks in 3 seconds and stands flat against a wall (2.4 inches deep) or disassembles into its zippered carry bag inside a hallway closet.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Evminov North America Residential Mounting & Load Specification Manual (2026).", source: "Evminov Spine Systems USA & Canada" },
+    ],
+    faqs: [
+      {
+        q: "What is the maximum user weight for the Evminov Board?",
+        a: "Standard 26 cm models support up to 100 kg (220 lbs). Our Heavy-Duty Reinforced Wide 30 cm models are engineered for users over 100 kg up to 330 lbs (150 kg).",
+      },
+      {
+        q: "How much floor space do I need while exercising?",
+        a: "You need roughly 6.5–7.5 feet of clear floor length in front of the wall or Ladder Stand while lying down, and only 2.4 inches of wall depth when stored upright.",
+      },
+      {
+        q: "Can renters use the Evminov Board without drilling into apartment walls?",
+        a: `Yes — pair any 2-Piece or 3-Piece board with our freestanding 4-Piece Ladder Stand (${IS_CANADA ? "$395 CAD" : "$275 USD"}) for instant multi-angle setup with zero wall drilling.`,
+      },
+      {
+        q: "Are replacement carriage pins, sleeves, or carrying bags available?",
+        a: `Yes — Mounting Hooks (${IS_CANADA ? "$50 CAD" : "$35 USD"}), 2-Bag / Single Carry Cases (${IS_CANADA ? "$150 CAD" : "$105 USD"}), and Wall Protection Panels (${IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}) ship with US and Canada orders.`,
+      },
+    ],
+  },
+  {
+    id: "forbidden-vs-safe-exercises-l4-l5-s1",
+    slug: "forbidden-vs-safe-exercises-herniated-disc-l4-l5-l5-s1",
+    title: "Forbidden vs. Safe Exercises for L4–L5 & L5–S1 Herniated Discs and Sciatica",
+    metaTitle: "Forbidden vs. Safe Exercises for L4–L5 & L5–S1 Hernia (2026)",
+    metaDescription:
+      "Which exercises to avoid with L4–L5 or L5–S1 disc bulges and sciatica — and safe, gentle 8°–16° inclined decompression movements for adults and seniors.",
+    category: "Clinical Safety",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "8 min read",
+    author: {
+      name: "Evminov Spine Biomechanics Editorial Team",
+      role: "Disc Load & Exercise Safety Research",
+      credentials: "30 Years of Evminov Method Documentation (Since 1996)",
+    },
+    heroImage: "/images/authentic/evminov-disc-injury-mri.jpg",
+    excerpt:
+      "Standard floor crunches, toe touches, and heavy leg twists spike intradiscal pressure at L4–L5 and L5–S1. Learn which movements to skip during disc flare-ups and how gentle inclined unloading protects healing tissue.",
+    recommendedProductSlug: "2-piece-folding-board",
+    sections: [
+      {
+        id: "exercises-to-avoid",
+        heading: "1. Movements That Spike L4–L5 & L5–S1 Disc Pressure",
+        paragraphs: [
+          "Biomechanical studies (Nachemson, McGill) show that combining lumbar flexion (rounding forward) with compressive load or rapid twisting drives posterior disc pressure sharply upward—often aggravating sciatica down the leg.",
+        ],
+        bullets: [
+          "Avoid: Full floor sit-ups, Russian twists, standing bent-over toe touches, and heavy loaded squats during acute disc sensitivity.",
+          "Avoid: Hanging 90° upside down if it triggers back-muscle guarding, hip/ankle pain, or cranial blood-pressure spikes.",
+          "Avoid: Sleeping curled tightly or slumping on soft low couches immediately after stretching.",
+        ],
+      },
+      {
+        id: "safe-inclined-alternatives",
+        heading: "2. Safe, Gentle Inclined Alternatives (Including Older Adults)",
+        paragraphs: [
+          "On a 8°–16° head-up Evminov Board, gravity gently unloads the lower spine before your limbs even move. This lets adults of all ages—including seniors with stiff hips—restore gentle mobility without spinal compression.",
+        ],
+        bullets: [
+          "Bent-Knee Supine Rest (8°–12°, 5 min): Keeps lumbar curve neutral and quiet.",
+          "Alternating Supported Heel Slides (10°–14°, 3 min): Gently mobilizes the sciatic nerve path without pelvic torsion.",
+          "Diaphragmatic Core Flattening (12°–16°, 2 min): Activates deep transverse abdominis and multifidus without raising the rib cage.",
+        ],
+      },
+      {
+        id: "clinical-clearance-disclaimer",
+        heading: "3. Medical Clearance & General Wellness Classification",
+        paragraphs: [
+          "Evminov Boards are General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Always obtain physician clearance before exercising with an extruded disc, spinal stenosis, osteoporosis, or radiating numbness/weakness.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "McGill SM. Low Back Disorders: Evidence-Based Prevention and Rehabilitation. 3rd ed. Human Kinetics; 2015.", source: "Spine Biomechanics Reference" },
+      { citation: "Nachemson A. Towards a better understanding of low-back pain: disc pressure measurements. Rheumatol Rehabil. 1975.", source: "PubMed" },
+    ],
+    faqs: [
+      {
+        q: "Are crunches or abdominal exercises safe with an L5–S1 herniated disc?",
+        a: "Traditional floor sit-ups and loaded trunk flexion should be avoided during disc flare-ups because they compress the anterior disc and push gel backward. Unloaded pelvic bracing at 8°–14° on an inclined board trains deep core muscles without compressive flexion.",
+      },
+      {
+        q: "Can older adults with sciatica safely perform inclined decompression exercises?",
+        a: "Yes — once cleared by a doctor, seniors start at ultra-gentle 8°–12° angles with knees bent and head elevated above the heart, avoiding the dizziness and ankle clamping of inversion tables.",
+      },
+      {
+        q: "What sleeping positions should I avoid during sciatica recovery?",
+        a: "Avoid twisting face-down with one knee pulled high. Side-sleeping with a pillow between knees or supine with a bolster under knees keeps L4–S1 neutral.",
+      },
+      {
+        q: "How do I know whether to choose the 26 cm or 30 cm board?",
+        a: "Standard 26 cm fits adults up to 100 kg (220 lbs); Reinforced Wide 30 cm is engineered for users over 100 kg (up to 330 lbs) or broader builds.",
+      },
+    ],
+  },
+  {
+    id: "original-evminov-vs-diy-used",
+    slug: "original-evminov-board-vs-diy-and-used-copies",
+    title: "Original Evminov Board vs. DIY Homemade & Used Copies: Official USA & Canada Buying Guide",
+    metaTitle: "Original Evminov Board vs. DIY & Used Copies (Official Guide)",
+    metaDescription:
+      "Thinking of building a DIY Evminov board or buying a used table? Why precision Carpathian pine flex, calibrated carriage notches, and official US/Canada warranty matter.",
+    category: "Buyer's Guide",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Official Authenticity Desk",
+      role: "USA & Canada Distribution Verification",
+      credentials: "Official Glendale CA & Canada Channels",
+    },
+    heroImage: "/images/authentic/factory-passport-glisson-kit.jpg",
+    excerpt:
+      "Searching for DIY homemade plans or used decompression boards? Discover the 4 engineering and safety differences between a hardware-store plank and a patented, warranty-backed Carpathian pine Evminov Board.",
+    recommendedProductSlug: "3-piece-travel-board",
+    sections: [
+      {
+        id: "why-diy-pine-fails",
+        heading: "1. Why Hardware-Store Lumber Is Not a Tuned Pine Spring",
+        paragraphs: [
+          "Standard construction 2×10 pine or MDF plywood from a hardware store is either dead rigid or warps unevenly under moisture and bodyweight. An original Evminov Board uses calibrated, multi-layer kiln-dried Carpathian pine glued in opposing grain orientations so it delivers micro-elastic shock absorption without splintering or bowing.",
+          "Drilling imprecise pin holes or improvising steel carriage brackets risks sudden pin slippage while your body is under axial traction.",
+        ],
+      },
+      {
+        id: "used-board-risks",
+        heading: "2. Hidden Risks of Buying Unverified Used Boards or Missing Carriages",
+        paragraphs: [
+          "Unverified secondhand boards often arrive missing the genuine alloy carriage locking pin, replacement foot sleeves, the padded Glisson Cervical Loop, or wall hardware—and may have hairline laminate fatigue from improper damp-garage storage with zero manufacturer warranty.",
+        ],
+        bullets: [
+          `Official Direct & Express Pricing: 2-Piece ($455–$595 USD / $620–$830 CAD) and 3-Piece ($480–$630 USD / $635–$835 CAD).`,
+          "Includes: Original locking carriage, free cotton-padded Glisson Cervical Loop, 1-Year Official Warranty, and 60-Day Home Trial.",
+          "Official US Hub: 4525 San Fernando Rd, Unit H, Glendale, CA 91204 • Support: +1 (747) 306-0140.",
+        ],
+      },
+      {
+        id: "how-to-verify-official",
+        heading: "3. Verifying Official USA & Canada Fulfillment",
+        paragraphs: [
+          `Authentic North American orders are fulfilled exclusively through evminovusa.com (USA USD) and evminovcanada.com (Canada CAD) with tracked courier delivery (~2 weeks Direct or faster Express dispatch) and itemized wellness receipts (HTS 9506.91.0030).`,
+        ],
+      },
+    ],
+    references: [
+      { citation: "Evminov VI. Patented Multi-Layer Timber Spinal Conditioning Board (US Patent 6,869,387 B2).", source: "USPTO" },
+    ],
+    faqs: [
+      {
+        q: "Can I build a DIY Evminov board safely at home?",
+        a: "DIY lumber planks lack calibrated multi-layer pine flex, tested steel carriage locking pins, and warranty backing. A failing pin or warped plank under inclined bodyweight creates unnecessary injury risk.",
+      },
+      {
+        q: "Do official US and Canada orders include the sliding carriage and Glisson Loop?",
+        a: "Yes — every official board ships complete with the alloy locking carriage, padded handles, and free Glisson Cervical Loop.",
+      },
+      {
+        q: "Can I purchase replacement hooks, cases, or wall panels separately?",
+        a: `Yes — Mounting Hooks (${IS_CANADA ? "$50 CAD" : "$35 USD"}), Travel Cases (${IS_CANADA ? "$150 CAD" : "$105 USD"}), Wall Protection Panels (${IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}), and Ladder Stands (${IS_CANADA ? "$395 CAD" : "$275 USD"}) are available on our order page.`,
+      },
+      {
+        q: "Where is the official US support hub located?",
+        a: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA — reachable at +1 (747) 306-0140 or support@evminovusa.com.",
+      },
+    ],
+  },
+  {
+    id: "canada-extended-health-benefits-cra-line-33099",
+    slug: "canada-extended-health-benefits-cra-line-33099-spine-decompression",
+    title: "Canada Extended Health Benefits & CRA Line 33099 Guide for Home Spinal Decompression (CAD)",
+    metaTitle: "Canada Extended Health Benefits & CRA Line 33099 Spine Guide | Evminov",
+    metaDescription:
+      "Claim home spinal decompression equipment in Canada via Sun Life, Manulife, Canada Life, Desjardins & CRA Line 33099 (requires written Rx) with CAD receipts.",
+    category: "Canada Benefits & Insurance",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "7 min read",
+    author: {
+      name: "Evminov Canada Documentation Team",
+      role: "Canadian Extended Health & Tax Guidance",
+      credentials: "Official Evminov Methodology Since 1996",
+    },
+    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    excerpt:
+      "Navigating Sun Life, Manulife, Canada Life, Desjardins, Health Spending Accounts (HSA), and CRA Line 33099 Medical Expense Tax Credit claims for an Evminov Spine Decompression Board in Canada.",
+    recommendedProductSlug: "3-piece-travel-board",
+    sections: [
+      {
+        id: "canada-benefits-overview",
+        heading: "1. How Canadian Extended Health Plans & HSAs Evaluate Home Spine Equipment",
+        paragraphs: [
+          "Provincial health plans (OHIP, RAMQ, MSP, AHCIP) rarely reimburse private clinic neurovertebral decompression packages that run $110–$165 CAD per session across 20 visits ($2,200–$3,300+ CAD). By contrast, many employer Extended Health plans and Health Spending Accounts (HSA) reimburse physician-prescribed home conditioning devices when supported by an itemized CAD receipt.",
+          "Evminov Boards are classified in Canada under General Wellness & Spine Conditioning Equipment (HS 9506.91.0030). Coverage rules differ by insurer and policy tier (Sun Life, Manulife, Canada Life, Desjardins, Green Shield, Blue Cross), so pre-authorization is always recommended.",
+        ],
+        bullets: [
+          `Transparent CAD Pricing: 2-Piece Standard 26 cm ($620 CAD Direct / $770 Express), Wide 30 cm ($705 / $830 CAD); 3-Piece Standard 26 cm ($635 Direct / $777 Express), Wide 30 cm ($735 / $835 CAD).`,
+          "Includes free cotton-padded Glisson Cervical Loop, wall mounting hardware, 1-Year Warranty, and 60-Day Home Trial.",
+          "Every evminovcanada.com order generates an itemized CAD equipment invoice ready for benefit or tax review.",
+        ],
+      },
+      {
+        id: "cra-line-33099-rules",
+        heading: "2. CRA Line 33099 Medical Expense Tax Credit: Prescription & Non-Reimbursed Rules",
+        paragraphs: [
+          "When claiming rehabilitation or spine conditioning equipment under CRA Line 33099 (and Revenu Québec medical expenses), two strict requirements apply: (1) you must obtain a written medical practitioner prescription/note dated for your condition, and (2) you may only claim the out-of-pocket portion not already reimbursed by Extended Health or an employer HSA.",
+        ],
+        bullets: [
+          "Keep your Evminov CAD itemized receipt showing customer name, HS 9506.91.0030 description, and amount paid.",
+          "Ask your physician, physiotherapist, or chiropractor (where eligible under your policy) for a signed prescription specifying 'Inclined Spinal Decompression & Spine Conditioning Board'.",
+          "No surprise cross-border currency conversion fees when ordering in CAD for Ontario, Manitoba, Quebec, BC, and Alberta delivery.",
+        ],
+      },
+      {
+        id: "condo-stand-shipping",
+        heading: "3. Winter Delivery & Condo Installation Across All 10 Provinces",
+        paragraphs: [
+          "Tracked courier delivery takes ~2 weeks across Toronto/GTA, Montréal, Winnipeg, Calgary, and Vancouver in <=120 cm parcel boxes. Renters and concrete-condo owners simply add the freestanding 4-Piece Demountable Ladder Stand ($395 CAD) for zero-drill setup.",
+        ],
+      },
+    ],
+    references: [
+      { citation: "Canada Revenue Agency (CRA). Income Tax Folio S1-F1-C1 / Line 33099 Eligible Medical Expenses & Written Prescription Rules.", source: "Canada.ca" },
+      { citation: "Evminov Canada Direct Ownership Specifications (HS 9506.91.0030, CAD Pricing Schedule).", source: "EvminovCanada.com" },
+    ],
+    faqs: [
+      {
+        q: "Does OHIP, RAMQ, or MSP pay for an Evminov Board?",
+        a: "No. Provincial health plans do not cover home spine decompression boards or private clinic decompression series. Buyers use private Extended Health, employer HSAs, or CRA Line 33099 tax credits where eligible.",
+      },
+      {
+        q: "Can I claim CRA Line 33099 if my Sun Life or Manulife plan already reimbursed part of the cost?",
+        a: "You may only claim the unreimbursed balance remaining after Extended Health or HSA payouts, provided you hold a practitioner's written prescription/order.",
+      },
+      {
+        q: "Are there surprise USD exchange fees on evminovcanada.com?",
+        a: "No — Canadian orders are priced transparently in CAD ($620–$835 CAD for demountable boards; $395 CAD for the freestanding 4-Piece Ladder Stand).",
+      },
+    ],
+  },
+  {
+    id: "foldable-inversion-table-alternative-quebec-canada",
+    slug: "foldable-inversion-table-alternative-quebec-canada",
+    title: "Foldable & Mini Inversion Table Alternative for Canada & Quebec Condos (CAD)",
+    metaTitle: "Foldable & Mini Inversion Table Alternative (Canada & Quebec) | Evminov",
+    metaDescription:
+      "Save space in Toronto, Montreal, Winnipeg & Vancouver condos. Compare clunky foldable or mini inversion tables with the 2-Piece & 3-Piece Evminov Board.",
+    category: "Canada & Quebec Guide",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "6 min read",
+    author: {
+      name: "Evminov Canada Ergonomics Team",
+      role: "Compact Home & Condo Decompression",
+      credentials: "Since 1996 • US Patent 6,869,387 B2",
+    },
+    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    excerpt:
+      "Why Canadian and Quebec shoppers searching for a foldable, mini, or Costco-style inversion table switch to the compact 2-Piece and 3-Piece Evminov Board—zero ankle locks, zero head-down pressure, and easy closet storage.",
+    recommendedProductSlug: "2-piece-folding-board",
+    sections: [
+      {
+        id: "winter-condo-problem",
+        heading: "1. Why Heavy Steel Inversion Frames Fail Winter Condo Living",
+        paragraphs: [
+          "During Canada's December–February winter peak in Manitoba, Ontario, Quebec, Alberta, and BC, indoor back stiffness surges—prompting searches for foldable or mini inversion tables. Yet even 'foldable' steel inversion tables weigh 65–85 lbs, dominate living-room space, clamp sore ankles, and spike blood pressure when inverted.",
+          "The 2-Piece Folding Evminov Board ('Spine Toothbrush') packs into two lightweight timber halves that tuck behind a bedroom door or in an optional Single Carry Bag ($150 CAD / $105 USD), while the 3-Piece Folding model ships in <=120 cm boxes anywhere in Canada.",
+        ],
+        bullets: [
+          "No-Drill Condo Setup: Pair with the 4-Piece Demountable Ladder Stand ($395 CAD / $275 USD) for concrete or steel-stud apartments.",
+          "Safe Head-Up Angle (8°–35°): Decompress L4–L5, L5–S1, and cervical C4–C7 (with free Glisson Loop) without blood rushing to your head.",
+          "Standard 26 cm (up to 100 kg / 220 lbs) & Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 330 lbs).",
+        ],
+      },
+      {
+        id: "back-stretcher-comparison",
+        heading: "2. Back Stretcher for Lower Back Pain vs. Active Spine Conditioning",
+        paragraphs: [
+          "Unlike cheap foam or plastic back stretcher arches sold at big-box stores, the calibrated Carpathian pine and natural alder Evminov panel pairs fractional axial unloading with micro-amplitude core drills that stabilize lumbar segments for upright winter shoveling and desk work.",
+        ],
+      },
+      {
+        id: "cad-shipping-warranty",
+        heading: "3. Fast Tracked Delivery Across Canada & Quebec",
+        paragraphs: [
+          `Direct CAD pricing ($620–$835 CAD) includes tracked ~2-week courier delivery, itemized wellness receipt (HS 9506.91.0030), 60-Day Home Trial, and 1-Year Warranty.`,
+        ],
+      },
+    ],
+    references: [
+      { citation: "Evminov Spine Biomechanics Manual — Low-Angle Supine Decompression vs. 90° Inversion.", source: "Evminov Archive" },
+      { citation: "Google Trends Canada & Quebec Winter Category Seasonality Analysis (2025–2026).", source: "Internal Research" },
+    ],
+    faqs: [
+      {
+        q: "How much space does a folded 2-Piece or 3-Piece Evminov Board require?",
+        a: "Wall-mounted boards protrude only ~2.4 inches (~6 cm) flat against a wall, and disassembled 2-Piece or 3-Piece panels slide easily into a hallway closet or carry bag.",
+      },
+      {
+        q: "Can I use it in a Montreal or Toronto condo without drilling into concrete walls?",
+        a: "Yes — add the freestanding 4-Piece Demountable Ladder Stand ($395 CAD / $275 USD) and Mounting Hooks ($50 CAD / $35 USD) for complete floor-standing stability with zero wall drilling.",
+      },
+      {
+        q: "Is a mini inversion table or big-box back stretcher comparable to the Evminov Board?",
+        a: "Mini inversion frames still hang users by the ankles without core training, while plastic back arches passively hyperextend the lower back. The Evminov Board supports your full torso on flexing timber with active stabilizer conditioning and cervical Glisson traction.",
       },
     ],
   },

@@ -402,9 +402,9 @@ export const PRODUCTS: ProductItem[] = [
     },
     badge: "US & Canada Flagship • 3-Piece (230–245 cm) • 26 cm / 30 cm",
     subtitle:
-      "Full-length 230–245 cm (90.5\"–96.5\") Evminov Board engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark wood finish.",
+      "Full-length 230–245 cm (90.5\"–96.5\") home spinal decompression device engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — a head-up inversion table alternative.",
     keyFeature:
-      "3 demountable sections only (230–245 cm total) with precision steel couplers. Available in Standard 26 cm or Reinforced Wide 30 cm (>100 kg), Light or Dark finish. 1-Year Warranty.",
+      "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 330 lbs), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set.",
     directPriceUsd: IS_CANADA ? 635 : 480,
     expressPriceUsd: IS_CANADA ? 777 : 595,
     wideDirectPriceUsd: IS_CANADA ? 735 : 510,
@@ -453,6 +453,12 @@ export const PRODUCTS: ProductItem[] = [
           ? "Choose Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($735 Direct / $835 Express CAD) if you weigh over 100 kg (up to 150 kg / 330 lbs). Both widths are available in Light and Dark finishes."
           : "Choose Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($510 Direct / $630 Express USD) if you weigh over 100 kg (rated up to 150 kg / 330 lbs) or prefer extra shoulder width. Both widths are available in Light and Dark finishes and fit our 4-Piece Demountable Ladder Stand.",
       },
+      {
+        q: "Why choose the 3-Piece Evminov Board as a home spinal decompression device instead of an inversion table?",
+        a: IS_CANADA
+          ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($395 CAD) or 2-Bag Case Set ($150 CAD)."
+          : "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression device (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($275 USD) or 2-Bag Case Set ($105 USD).",
+      },
     ],
   },
   {
@@ -474,9 +480,9 @@ export const PRODUCTS: ProductItem[] = [
     },
     badge: "Compact 2-Piece Only • 26 cm Standard / 30 cm Reinforced",
     subtitle:
-      "Compact 2-section Evminov model (available exclusively in 2 demountable sections) for daily home spine hygiene and fast closet storage. Choose Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish.",
+      "Compact portable lumbar traction device built exclusively in 2 demountable sections for fast apartment or closet storage — an ideal foldable, mini inversion table alternative without upside-down inversion. Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish.",
     keyFeature:
-      "Built exclusively in 2 precision demountable sections. Available in Standard 26 cm or Reinforced Wide 30 cm (>100 kg), Light or Dark finish. Optional Single Carry Bag & 4-Piece Ladder Stand.",
+      "Portable 2-section foldable lumbar traction & decompression board (26 cm or Heavy-Duty 30 cm up to 330 lbs), Light or Dark finish. Optional Single Carry Bag & 4-Piece Ladder Stand.",
     directPriceUsd: IS_CANADA ? 620 : 455,
     expressPriceUsd: IS_CANADA ? 770 : 565,
     wideDirectPriceUsd: IS_CANADA ? 705 : 495,
@@ -522,6 +528,12 @@ export const PRODUCTS: ProductItem[] = [
       {
         q: "How long does shipping take to the US and Canada?",
         a: "All demountable 2-piece and 3-piece Evminov Boards ship via tracked international couriers and typically arrive in approximately 2 weeks across the United States and Canada.",
+      },
+      {
+        q: "Is the 2-Piece model a good portable lumbar traction device or mini inversion table alternative?",
+        a: IS_CANADA
+          ? "Yes — it packs into 2 compact sections that store inside a closet or the optional Single Carry Bag ($150 CAD), weighs far less than bulky mini inversion tables, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
+          : "Yes — it packs into 2 compact sections that fit inside an apartment closet or the optional Single Carry Bag ($105 USD), takes up minimal space compared to mini inversion tables, and provides 8°–35° lumbar and cervical traction without hanging upside down.",
       },
     ],
   },

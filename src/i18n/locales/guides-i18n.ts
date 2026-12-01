@@ -2,6 +2,7 @@ import { Locale } from "@/i18n/types";
 import { GuideItem } from "@/data/guides";
 import { IS_CANADA } from "@/lib/region-config";
 import { TRENDS_2026_GUIDES_TRANSLATIONS } from "@/i18n/locales/trends-2026-guides-i18n";
+import { KEYWORD_CAPTURE_GUIDES_TRANSLATIONS } from "@/i18n/locales/keyword-capture-guides-i18n";
 
 type GuidePatch = Pick<
   GuideItem,
@@ -4613,6 +4614,7 @@ const GUIDE_TRANSLATIONS: Record<
     },
   },
   ...TRENDS_2026_GUIDES_TRANSLATIONS,
+  ...KEYWORD_CAPTURE_GUIDES_TRANSLATIONS,
 };
 
 export function getLocalizedGuide(guide: GuideItem, lang: Locale): GuideItem {
