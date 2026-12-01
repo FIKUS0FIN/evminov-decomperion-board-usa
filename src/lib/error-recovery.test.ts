@@ -11,6 +11,11 @@ import {
   shouldAttemptAutoReload,
 } from "@/lib/error-recovery";
 import { ERROR_COPY } from "@/components/ui/RouteErrorFallback";
+import {
+  isBotUserAgent,
+  NOT_FOUND_COPY,
+  NOT_FOUND_REDIRECT_SECONDS,
+} from "@/components/ui/NotFoundAutoRedirect";
 
 describe("Error recovery & auto-translate guards", () => {
   beforeEach(() => {
@@ -150,6 +155,61 @@ describe("Error recovery & auto-translate guards", () => {
       expect(copy.boardsBtn.trim().length).toBeGreaterThan(3);
       expect(copy.orderBtn.trim().length).toBeGreaterThan(3);
       expect(copy.refLabel.trim().length).toBeGreaterThan(2);
+
+      const combined = Object.values(copy).join(" ");
+      expect(combined).not.toMatch(forbidden);
+    }
+  });
+});
+
+describe("404 auto-redirect & bot preservation", () => {
+  it("skips client auto-redirect for search/AI crawlers and allows human browsers", () => {
+    expect(
+      isBotUserAgent("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)")
+    ).toBe(true);
+    expect(
+      isBotUserAgent("Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)")
+    ).toBe(true);
+    expect(isBotUserAgent("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) GPTBot/1.2")).toBe(
+      true
+    );
+    expect(isBotUserAgent("Chrome-Lighthouse")).toBe(true);
+    expect(isBotUserAgent("HeadlessChrome/125.0.0.0")).toBe(true);
+
+    expect(
+      isBotUserAgent(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+      )
+    ).toBe(false);
+    expect(
+      isBotUserAgent(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/320.0.640343723 Mobile/15E148 Safari/604.1"
+      )
+    ).toBe(false);
+    expect(
+      isBotUserAgent(
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      )
+    ).toBe(false);
+  });
+
+  it("uses a sensible countdown window and complete localized copy across all 8 locales", () => {
+    expect(NOT_FOUND_REDIRECT_SECONDS).toBeGreaterThanOrEqual(3);
+    expect(NOT_FOUND_REDIRECT_SECONDS).toBeLessThanOrEqual(8);
+
+    const forbidden =
+      /backbrush|555-\d{4}|@gmail\.com|FDA\s+Listed|HIPAA-Compliant|\$349|\$435|180€/i;
+
+    for (const loc of LOCALES) {
+      const copy = NOT_FOUND_COPY[loc];
+      expect(copy).toBeDefined();
+      expect(copy.title.trim().length).toBeGreaterThan(5);
+      expect(copy.body.trim().length).toBeGreaterThan(20);
+      expect(copy.redirectingIn).toContain("{seconds}");
+      expect(copy.cancelBtn.trim().length).toBeGreaterThan(2);
+      expect(copy.stayedNote.trim().length).toBeGreaterThan(10);
+      expect(copy.homeBtn.trim().length).toBeGreaterThan(3);
+      expect(copy.boardsBtn.trim().length).toBeGreaterThan(3);
 
       const combined = Object.values(copy).join(" ");
       expect(combined).not.toMatch(forbidden);

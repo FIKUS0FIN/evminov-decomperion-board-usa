@@ -197,9 +197,11 @@ export function getSharedMetadata(lang: Locale): Metadata {
 export function WebsiteLayout({
   children,
   lang,
+  showBreadcrumbs = true,
 }: {
   children: React.ReactNode;
   lang: Locale;
+  showBreadcrumbs?: boolean;
 }) {
   const dict = getDictionary(lang);
 
@@ -342,7 +344,7 @@ gtag('set', 'url_passthrough', true);
               id="main-content"
               className="relative flex-grow"
             >
-              <Breadcrumbs lang={lang} />
+              {showBreadcrumbs && <Breadcrumbs lang={lang} />}
               {children}
             </main>
             <Footer lang={lang} />

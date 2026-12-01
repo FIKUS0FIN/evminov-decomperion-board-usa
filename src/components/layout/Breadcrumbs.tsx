@@ -83,7 +83,7 @@ export function Breadcrumbs({ lang }: { lang: Locale }) {
       ? rawSegments.slice(1)
       : rawSegments;
 
-  if (segments.length === 0) return null;
+  if (segments.length === 0 || segments[0] === "_not-found") return null;
 
   const homeHref = getLocalizedHref("/", lang);
   const crumbs = [
