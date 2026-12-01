@@ -399,7 +399,7 @@ export function Header({ lang }: { lang: Locale }) {
               {LOCALES.map((loc) => {
                 const active = loc === lang;
                 return (
-                  <Link
+                  <a
                     key={loc}
                     href={getLocalizedHref(switchBasePath, loc)}
                     hrefLang={getRegionalHreflang(loc)}
@@ -413,7 +413,7 @@ export function Header({ lang }: { lang: Locale }) {
                     }`}
                   >
                     {LOCALE_META[loc].shortLabel}
-                  </Link>
+                  </a>
                 );
               })}
             </nav>

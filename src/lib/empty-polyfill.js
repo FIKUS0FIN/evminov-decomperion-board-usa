@@ -60,12 +60,16 @@ if (typeof window !== "undefined" && typeof Node === "function") {
   if (!origRemoveChild.__evminovTranslatePatched) {
     var safeRemoveChild = function (child) {
       if (child && child.parentNode !== this) {
-        if (child.parentNode) {
-          return origRemoveChild.call(child.parentNode, child);
-        }
         return child;
       }
-      return origRemoveChild.apply(this, arguments);
+      try {
+        return origRemoveChild.apply(this, arguments);
+      } catch (err) {
+        if (err && err.name === "NotFoundError") {
+          return child;
+        }
+        throw err;
+      }
     };
     safeRemoveChild.__evminovTranslatePatched = true;
     Node.prototype.removeChild = safeRemoveChild;
@@ -75,9 +79,16 @@ if (typeof window !== "undefined" && typeof Node === "function") {
   if (!origInsertBefore.__evminovTranslatePatched) {
     var safeInsertBefore = function (newNode, referenceNode) {
       if (referenceNode && referenceNode.parentNode !== this) {
-        return this.appendChild(newNode);
+        return newNode;
       }
-      return origInsertBefore.apply(this, arguments);
+      try {
+        return origInsertBefore.apply(this, arguments);
+      } catch (err) {
+        if (err && (err.name === "NotFoundError" || err.name === "HierarchyRequestError")) {
+          return newNode;
+        }
+        throw err;
+      }
     };
     safeInsertBefore.__evminovTranslatePatched = true;
     Node.prototype.insertBefore = safeInsertBefore;

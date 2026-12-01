@@ -1,0 +1,158 @@
+// @vitest-environment jsdom
+import fs from "fs";
+import path from "path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { LOCALES } from "@/i18n/types";
+import {
+  inferLocaleFromPathname,
+  isRecoverableClientError,
+  RELOAD_COOLDOWN_MS,
+  RELOAD_STORAGE_KEY,
+  shouldAttemptAutoReload,
+} from "@/lib/error-recovery";
+import { ERROR_COPY } from "@/components/ui/RouteErrorFallback";
+
+describe("Error recovery & auto-translate guards", () => {
+  beforeEach(() => {
+    window.sessionStorage.clear();
+  });
+
+  it("identifies recoverable chunk and DOM mutation errors while ignoring ordinary errors", () => {
+    const chunkErr = new Error("Loading chunk 4821 failed");
+    chunkErr.name = "ChunkLoadError";
+    expect(isRecoverableClientError(chunkErr)).toBe(true);
+
+    expect(
+      isRecoverableClientError(new Error("Loading CSS chunk 123 failed."))
+    ).toBe(true);
+    expect(
+      isRecoverableClientError(
+        new Error("Failed to fetch dynamically imported module")
+      )
+    ).toBe(true);
+    expect(
+      isRecoverableClientError(new Error("Importing a module script failed."))
+    ).toBe(true);
+    expect(
+      isRecoverableClientError(
+        new Error("Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.")
+      )
+    ).toBe(true);
+    expect(
+      isRecoverableClientError(
+        new Error("Failed to execute 'insertBefore' on 'Node'")
+      )
+    ).toBe(true);
+
+    const notFound = new DOMException("Missing node", "NotFoundError");
+    expect(isRecoverableClientError(notFound)).toBe(true);
+
+    const hierarchy = new DOMException("Bad hierarchy", "HierarchyRequestError");
+    expect(isRecoverableClientError(hierarchy)).toBe(true);
+
+    expect(
+      isRecoverableClientError(new Error("Validation failed: invalid email"))
+    ).toBe(false);
+    expect(isRecoverableClientError(new TypeError("Cannot read foo"))).toBe(
+      false
+    );
+  });
+
+  it("enforces per-path auto-reload cooldown and fails closed when sessionStorage throws", () => {
+    const t0 = 1_700_000_000_000;
+    expect(shouldAttemptAutoReload("/uk/order/", t0)).toBe(true);
+    expect(shouldAttemptAutoReload("/uk/order/", t0 + 5_000)).toBe(false);
+    expect(shouldAttemptAutoReload("/products/", t0 + 5_000)).toBe(true);
+    expect(
+      shouldAttemptAutoReload("/uk/order/", t0 + RELOAD_COOLDOWN_MS)
+    ).toBe(true);
+
+    expect(window.sessionStorage.getItem(RELOAD_STORAGE_KEY)).toBeTruthy();
+
+    const spy = vi
+      .spyOn(Storage.prototype, "getItem")
+      .mockImplementation(() => {
+        throw new DOMException("Blocked", "SecurityError");
+      });
+    try {
+      expect(shouldAttemptAutoReload("/any/", t0 + 100_000)).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("infers localized route prefixes accurately", () => {
+    expect(inferLocaleFromPathname("/")).toBe("en");
+    expect(inferLocaleFromPathname("/products/")).toBe("en");
+    expect(inferLocaleFromPathname("/uk/order/")).toBe("uk");
+    expect(inferLocaleFromPathname("/ru/")).toBe("ru");
+    expect(inferLocaleFromPathname("/es/guides/")).toBe("es");
+    expect(inferLocaleFromPathname("/fr/calculator/")).toBe("fr");
+    expect(inferLocaleFromPathname("/de/centers/")).toBe("de");
+    expect(inferLocaleFromPathname("/pl/clinics/")).toBe("pl");
+    expect(inferLocaleFromPathname("/nl/watch/")).toBe("nl");
+  });
+
+  it("prevents NotFoundError and HierarchyRequestError in empty-polyfill.js under Google Translate mutations", async () => {
+    await import("@/lib/empty-polyfill.js");
+
+    const parent = document.createElement("div");
+    const span = document.createElement("span");
+    const text = document.createTextNode("Hello Evminov");
+    span.appendChild(text);
+    parent.appendChild(span);
+
+    // Simulate Google Translate wrapping the text node inside <font><font>text</font></font>
+    const f1 = document.createElement("font");
+    const f2 = document.createElement("font");
+    span.insertBefore(f1, text);
+    f1.appendChild(f2);
+    f2.appendChild(text);
+
+    // Must not throw NotFoundError when React calls removeChild or insertBefore against original parent
+    expect(() => span.removeChild(text)).not.toThrow();
+    const newNode = document.createTextNode("Updated");
+    expect(() => span.insertBefore(newNode, text)).not.toThrow();
+
+    // Must not throw HierarchyRequestError if insertBefore is called on document with detached reference
+    const detachedRef = document.createElement("div");
+    const extraEl = document.createElement("p");
+    expect(() => document.insertBefore(extraEl, detachedRef)).not.toThrow();
+  });
+
+  it("renders Header language switcher using native anchors rather than Next Link", () => {
+    const headerPath = path.resolve(
+      process.cwd(),
+      "src/components/layout/Header.tsx"
+    );
+    const source = fs.readFileSync(headerPath, "utf-8");
+    const langBlockMatch = source.match(
+      /\{LOCALES\.map\(\(loc\)\s*=>\s*\{[\s\S]*?\}\)\}/
+    );
+    expect(langBlockMatch).not.toBeNull();
+    const langBlock = langBlockMatch![0];
+    expect(langBlock).toContain('data-track-event="language_switch"');
+    expect(langBlock).toContain("<a");
+    expect(langBlock).not.toContain("<Link");
+  });
+
+  it("provides complete localized error copy across all 8 locales without forbidden claims", () => {
+    const forbidden =
+      /backbrush|555-\d{4}|@gmail\.com|FDA\s+Listed|HIPAA-Compliant|\$349|\$435|180€/i;
+
+    for (const loc of LOCALES) {
+      const copy = ERROR_COPY[loc];
+      expect(copy).toBeDefined();
+      expect(copy.title.trim().length).toBeGreaterThan(5);
+      expect(copy.body.trim().length).toBeGreaterThan(20);
+      expect(copy.reloadBtn.trim().length).toBeGreaterThan(3);
+      expect(copy.reloadingBtn.trim().length).toBeGreaterThan(3);
+      expect(copy.boardsBtn.trim().length).toBeGreaterThan(3);
+      expect(copy.orderBtn.trim().length).toBeGreaterThan(3);
+      expect(copy.refLabel.trim().length).toBeGreaterThan(2);
+
+      const combined = Object.values(copy).join(" ");
+      expect(combined).not.toMatch(forbidden);
+    }
+  });
+});

@@ -238,6 +238,27 @@ gtag('set', 'url_passthrough', true);
     }
   } catch(e) {}
 })();
+(function(){
+  if (typeof Node !== 'function') return;
+  var orc = Node.prototype.removeChild;
+  if (orc && !orc.__evminovTranslatePatched) {
+    var src = function(child) {
+      if (child && child.parentNode !== this) return child;
+      try { return orc.apply(this, arguments); } catch(err) { if (err && err.name === 'NotFoundError') return child; throw err; }
+    };
+    src.__evminovTranslatePatched = true;
+    Node.prototype.removeChild = src;
+  }
+  var oib = Node.prototype.insertBefore;
+  if (oib && !oib.__evminovTranslatePatched) {
+    var sib = function(newNode, referenceNode) {
+      if (referenceNode && referenceNode.parentNode !== this) return newNode;
+      try { return oib.apply(this, arguments); } catch(err) { if (err && (err.name === 'NotFoundError' || err.name === 'HierarchyRequestError')) return newNode; throw err; }
+    };
+    sib.__evminovTranslatePatched = true;
+    Node.prototype.insertBefore = sib;
+  }
+})();
 `;
 
   return (

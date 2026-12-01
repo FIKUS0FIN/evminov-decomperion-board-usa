@@ -217,7 +217,13 @@ export function GoogleTagManager() {
     };
 
     const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
+      const rawTarget = e.target;
+      const target =
+        rawTarget instanceof Element
+          ? rawTarget
+          : rawTarget instanceof Node
+          ? rawTarget.parentElement
+          : null;
       if (!target) return;
       const clientX = e.clientX;
       const clientY = e.clientY;
