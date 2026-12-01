@@ -31,7 +31,6 @@ import {
   FaqJsonLd,
   ImageLicenseJsonLd,
   ProductJsonLd,
-  VideoObjectJsonLd,
 } from "@/components/seo/JsonLd";
 import {
   ACCESSORIES_SECTION_COPY,
@@ -469,7 +468,6 @@ export function ProductDetailView({
     <>
       <ProductJsonLd product={product} lang={lang} />
       <FaqJsonLd faqs={mergedFaqs} />
-      <VideoObjectJsonLd lang={lang} />
       <ImageLicenseJsonLd
         lang={lang}
         images={product.galleryImages.map((g) => ({
@@ -888,8 +886,16 @@ export function ProductDetailView({
                 title={cro.demoTitle}
                 thumbnail={SITE_CONFIG.videos.methodDemo.thumbnail}
                 playAriaPrefix={cro.playVideoPrefix}
+                watchHref={getLocalizedHref("/watch/evminov-method-demo/", lang)}
               />
-              <p className="mt-2 text-xs font-bold text-slate-800">{cro.demoTitle}</p>
+              <p className="mt-2 text-xs font-bold text-slate-800">
+                <Link
+                  href={getLocalizedHref("/watch/evminov-method-demo/", lang)}
+                  className="hover:text-teal-700 hover:underline"
+                >
+                  {cro.demoTitle} →
+                </Link>
+              </p>
             </div>
             <div>
               <LiteYouTube
@@ -897,8 +903,16 @@ export function ProductDetailView({
                 title={cro.mountTitle}
                 thumbnail={SITE_CONFIG.videos.wallMounting.thumbnail}
                 playAriaPrefix={cro.playVideoPrefix}
+                watchHref={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
               />
-              <p className="mt-2 text-xs font-bold text-slate-800">{cro.mountTitle}</p>
+              <p className="mt-2 text-xs font-bold text-slate-800">
+                <Link
+                  href={getLocalizedHref("/watch/wall-mounting-setup-guide/", lang)}
+                  className="hover:text-teal-700 hover:underline"
+                >
+                  {cro.mountTitle} →
+                </Link>
+              </p>
             </div>
           </div>
         </section>

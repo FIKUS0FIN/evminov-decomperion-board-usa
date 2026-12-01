@@ -8,6 +8,13 @@ export interface AuthEnv {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   STRIPE_SECRET_KEY?: string;
+  GA4_MEASUREMENT_ID?: string;
+  GA4_MEASUREMENT_ID_CA?: string;
+  GA4_API_SECRET?: string;
+  GA4_API_SECRET_CA?: string;
+  META_PIXEL_ID?: string;
+  META_CAPI_ACCESS_TOKEN?: string;
+  META_TEST_EVENT_CODE?: string;
 }
 
 export interface RegionalEmailConfig {

@@ -5,6 +5,7 @@ import {
   normalizeEmail,
   sendTelegramAdminAlert,
 } from "../_lib/auth";
+import { dispatchServerConversion } from "../_lib/server-analytics";
 
 export function escapeHtml(input: string): string {
   return input
@@ -935,6 +936,29 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         })
       );
     }
+
+    // 3. Server-Side Conversion Tracking (GA4 Measurement Protocol + Meta CAPI)
+    tasks.push(
+      dispatchServerConversion({
+        request,
+        env,
+        isCanada: isCanadaOrigin,
+        siteOrigin,
+        orderRef,
+        mode,
+        productSlug: product,
+        productName,
+        totalUsd,
+        currency: orderCurrency,
+        email,
+        phone,
+        name,
+        notes,
+        locale: lang,
+        shipping,
+        stateOrCountry,
+      })
+    );
 
     await Promise.allSettled(tasks);
 

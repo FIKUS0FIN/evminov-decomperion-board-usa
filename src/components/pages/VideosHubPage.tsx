@@ -108,6 +108,7 @@ export function VideosHubPage({ lang }: { lang: Locale }) {
             </Link>
             <Link
               href={getLocalizedHref("/order/", lang)}
+              data-track-location="videos_hub_order"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-3 text-xs font-black text-slate-950 transition hover:bg-emerald-400"
             >
               <span>{ui.ctaOrder}</span>

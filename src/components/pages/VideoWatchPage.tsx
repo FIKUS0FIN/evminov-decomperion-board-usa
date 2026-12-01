@@ -151,6 +151,7 @@ export function VideoWatchPage({
             </Link>
             <Link
               href={getLocalizedHref("/order/", lang)}
+              data-track-location="video_watch_order"
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-black text-slate-950 transition hover:bg-emerald-400"
             >
               <span>{ui.ctaOrder}</span>

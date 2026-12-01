@@ -60,6 +60,11 @@ function classifyPageContext(pathname: string): {
   if (clean.startsWith("/portal")) return { locale, pageType: "patient_portal" };
   if (clean.startsWith("/centers")) return { locale, pageType: "heritage_centers" };
   if (clean.startsWith("/welcome")) return { locale, pageType: "owner_qr_welcome" };
+  if (clean.startsWith("/watch/")) {
+    const slug = clean.replace("/watch/", "").replace(/\//g, "");
+    return { locale, pageType: slug ? "video_watch" : "videos_hub", slug: slug || undefined };
+  }
+  if (clean === "/watch") return { locale, pageType: "videos_hub" };
   return { locale, pageType: "other" };
 }
 

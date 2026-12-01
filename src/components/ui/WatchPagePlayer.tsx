@@ -43,6 +43,8 @@ export function WatchPagePlayer({
     sendGTMEvent("video_play", {
       video_id: videoId,
       video_title: `${title} (${chapter.timeLabel})`,
+      video_chapter: chapter.timeLabel,
+      video_offset_sec: chapter.startOffset,
     });
   };
 
@@ -87,6 +89,7 @@ export function WatchPagePlayer({
             href={`https://www.youtube.com/watch?v=${videoId}`}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-location="video_watch_youtube"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:underline"
           >
             <span>{watchOnYoutubeLabel}</span>
