@@ -17,6 +17,7 @@ import { IS_CANADA } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import {
   getAttributionSummary,
   sendGTMEvent,
@@ -544,7 +545,8 @@ export function InteractiveSpineQuizSection({
       hsaNet,
       guideHref: getLocalizedHref(guidePath, lang),
       orderHref: `${getLocalizedHref("/order/", lang)}?${orderParams.toString()}#order-form`,
-      waHref: `${SITE_CONFIG.whatsappHref}?text=${waText}`,
+      waHref: `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`,
+      tgHref: `${SITE_CONFIG.telegramHref}?text=${waText}`,
     };
   }, [goal, comfort, body, space, lang, c]);
 
@@ -864,16 +866,28 @@ export function InteractiveSpineQuizSection({
                   >
                     {c.ctaGuide}
                   </Link>
-                  <a
-                    href={recommendation.waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-location="quiz_result"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2 text-center text-xs font-extrabold text-white transition hover:bg-emerald-500"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>WhatsApp</span>
-                  </a>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={recommendation.waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="quiz_result"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-2.5 py-2 text-center text-xs font-extrabold text-white transition hover:bg-emerald-500"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <a
+                      href={recommendation.tgHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="quiz_result_telegram"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-2.5 py-2 text-center text-xs font-extrabold text-white transition hover:bg-[#1b8cc2]"
+                    >
+                      <TelegramIcon className="h-4 w-4 shrink-0" />
+                      <span>Telegram</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 

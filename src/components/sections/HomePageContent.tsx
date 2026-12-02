@@ -16,6 +16,7 @@ import { CONDITIONS } from "@/data/conditions";
 import { GUIDES } from "@/data/guides";
 import { PRODUCTS } from "@/data/products";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { HeroShowcaseGallery } from "@/components/sections/HeroShowcaseGallery";
 import { VideoSpotlightSection } from "@/components/sections/VideoSpotlightSection";
 import { ClinicalPathwaysNav } from "@/components/sections/ClinicalPathwaysNav";
@@ -155,10 +156,10 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                 <span>{h.ctaPrimary}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
-              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                 <a
                   href="#calculator"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-3.5 py-3 text-center text-xs font-bold text-white backdrop-blur transition hover:bg-white/20 sm:px-5 sm:py-3.5 sm:text-sm"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-2xl border border-white/25 bg-white/10 px-3.5 py-3 text-center text-xs font-bold text-white backdrop-blur transition hover:bg-white/20 sm:flex-none sm:px-5 sm:py-3.5 sm:text-sm"
                 >
                   <span className="truncate">{h.ctaSecondary}</span>
                 </a>
@@ -171,6 +172,16 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>WhatsApp</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="hero_telegram"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl bg-[#229ED9] px-3.5 py-3 text-xs font-extrabold text-white shadow-lg transition hover:bg-[#1b8cc2] sm:px-4 sm:py-3.5 sm:text-sm"
+                >
+                  <TelegramIcon className="h-4 w-4 shrink-0" />
+                  <span>Telegram</span>
                 </a>
               </div>
             </div>

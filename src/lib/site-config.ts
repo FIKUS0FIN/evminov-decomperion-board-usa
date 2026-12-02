@@ -14,6 +14,10 @@ export const SITE_CONFIG = {
   whatsappNumber: "17473060140",
   whatsappHref:
     "https://wa.me/17473060140?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
+  telegramHandle: "@evminovusa",
+  telegramHref: "https://t.me/evminovusa",
+  telegramPrefillHref:
+    "https://t.me/evminovusa?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
   supportEmail: REGION_CONFIG.supportEmail,
   ordersEmail: REGION_CONFIG.ordersEmail,
   address: {
@@ -55,6 +59,7 @@ export const SITE_CONFIG = {
   },
   socialProfiles: [
     "https://www.youtube.com/channel/UCwsC2K28uWYijzAKnZljzsw",
+    "https://t.me/evminovusa",
     "https://evminov.com/",
     "https://evminov.od.ua/",
     "https://evminovusa.com/",

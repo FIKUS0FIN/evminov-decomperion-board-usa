@@ -15,6 +15,7 @@ import {
   User,
   X,
 } from "lucide-react";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { LOCALES, LOCALE_META, Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -501,7 +502,7 @@ export function Header({ lang }: { lang: Locale }) {
 
           {/* Right Action Pills: WhatsApp + Patient Portal + Find My Angle + Cart/Order */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Primary WhatsApp Instant-Chat Pill */}
+            {/* Primary WhatsApp & Telegram Instant-Chat Pills */}
             <a
               href={SITE_CONFIG.whatsappHref}
               target="_blank"
@@ -511,6 +512,16 @@ export function Header({ lang }: { lang: Locale }) {
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
               <span>WhatsApp</span>
+            </a>
+            <a
+              href={SITE_CONFIG.telegramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="header_pill_telegram"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-50 px-3 py-2 text-xs font-extrabold text-sky-800 shadow-xs transition hover:bg-[#229ED9] hover:text-white"
+            >
+              <TelegramIcon className="h-4 w-4 shrink-0" />
+              <span>Telegram</span>
             </a>
 
             {/* Patient Portal Outlined Pill */}
@@ -643,16 +654,28 @@ export function Header({ lang }: { lang: Locale }) {
                   🇨🇦 Canada (CAD)
                 </a>
               </div>
-              <a
-                href={SITE_CONFIG.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-location="mobile_drawer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={SITE_CONFIG.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="mobile_drawer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="mobile_drawer_telegram"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#1b8cc2]"
+                >
+                  <TelegramIcon className="h-4 w-4 shrink-0" />
+                  <span>Telegram</span>
+                </a>
+              </div>
             </div>
           </div>
         )}

@@ -344,6 +344,7 @@ function sanitizeEventParams(
 
 const DEDUP_CLICK_EVENTS = new Set([
   "click_whatsapp",
+  "click_telegram",
   "click_phone",
   "click_email",
   "click_order_cta",
@@ -369,6 +370,7 @@ function isDuplicateClick(
       params?.target_url ||
       params?.external_url ||
       params?.whatsapp_url ||
+      params?.telegram_url ||
       params?.phone_number ||
       params?.email_address ||
       params?.state_slug ||
@@ -407,6 +409,7 @@ const CONVERSION_INTENT_EVENTS = new Set([
   "order_reservation_submit",
   "purchase",
   "click_whatsapp",
+  "click_telegram",
   "click_phone",
 ]);
 
@@ -523,6 +526,7 @@ const CLARITY_BRIDGED_EVENTS = new Set([
   "lmn_template_copy",
   "warranty_registered",
   "click_whatsapp",
+  "click_telegram",
   "click_phone",
   "click_email",
   "sign_up",
@@ -599,6 +603,7 @@ const CLARITY_PRIORITY_UPGRADE_EVENTS = new Set([
   "lmn_template_copy",
   "warranty_registered",
   "click_whatsapp",
+  "click_telegram",
   "click_phone",
   "click_email",
   "sign_up",
@@ -765,6 +770,7 @@ export function sendEcommerceEvent(
 export type LeadChannel =
   | "order_wizard"
   | "whatsapp"
+  | "telegram"
   | "phone"
   | "email"
   | "quiz_plan"

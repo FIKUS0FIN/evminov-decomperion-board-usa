@@ -163,6 +163,30 @@ describe("Lead-Generation & Funnel Analytics Engine", () => {
     vi.useRealTimers();
   });
 
+  it("tracks and deduplicates click_telegram leads identically to click_whatsapp", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-01T10:10:00Z"));
+
+    trackLeadEvent({
+      specificEvent: "click_telegram",
+      leadChannel: "telegram",
+      leadTier: "high",
+      locale: "en",
+      meta: { location: "header_pill_telegram" },
+    });
+    trackLeadEvent({
+      specificEvent: "click_telegram",
+      leadChannel: "telegram",
+      leadTier: "high",
+      locale: "en",
+      meta: { location: "header_pill_telegram" },
+    });
+
+    const dl = getWindowAnalytics().dataLayer!;
+    expect(dl.map((e) => e.event)).toEqual(["click_telegram", "generate_lead"]);
+    vi.useRealTimers();
+  });
+
   it("pushes GA4 ecommerce reset + structured items and bridges to Clarity", () => {
     sendEcommerceEvent("begin_checkout", {
       value: 480,

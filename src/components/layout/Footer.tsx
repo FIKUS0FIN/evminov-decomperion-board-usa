@@ -17,6 +17,7 @@ import {
   Truck,
   Youtube,
 } from "lucide-react";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -287,6 +288,18 @@ export function Footer({ lang }: { lang: Locale }) {
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>WhatsApp {SITE_CONFIG.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="footer_telegram"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 px-2.5 py-1.5 font-extrabold text-sky-300 ring-1 ring-sky-400/30 transition hover:bg-[#229ED9] hover:text-white"
+                >
+                  <TelegramIcon className="h-4 w-4 shrink-0" />
+                  <span>Telegram {SITE_CONFIG.telegramHandle}</span>
                 </a>
               </li>
               <li>

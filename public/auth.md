@@ -33,4 +33,4 @@ When a buyer-authorized agent manages saved shipping profiles, views past orders
 ## 4. Direct Merchant & Wholesale Contacts
 - **Classification**: General Wellness & Spine Conditioning Equipment (`HTS 9506.91.0030`); HSA/FSA reimbursement (~25–35% pre-tax estimate) requires a healthcare provider Letter of Medical Necessity (LMN) and plan approval.
 - **B2B Clinics & Pilates Studios (5%–15% Multi-Station Tiers)**: `https://evminovusa.com/clinics/`
-- **Support (WhatsApp Primary)**: `+1 (747) 306-0140` (`https://wa.me/17473060140`) • `support@evminovusa.com` / `orders@evminovusa.com` • `4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA`.
+- **Support (WhatsApp & Telegram Primary)**: `+1 (747) 306-0140` (`https://wa.me/17473060140`) • `@evminovusa` (`https://t.me/evminovusa`) • `support@evminovusa.com` / `orders@evminovusa.com` • `4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA`.

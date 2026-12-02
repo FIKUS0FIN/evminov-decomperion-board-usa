@@ -297,7 +297,7 @@ export function convertHtmlToMarkdown(
     "---",
     `## AI Agent Summary & 1-Click Ordering (${isCanada ? "Evminov Spine Systems Canada" : "Evminov Spine Systems USA"})`,
     "- **Brand**: Evminov Spine Systems (Patented Since 1996 • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1)",
-    `- **Support (WhatsApp Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140) | **Email**: \`${isCanada ? "support@evminovcanada.com" : "support@evminovusa.com"}\``,
+    `- **Support (WhatsApp & Telegram Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140 | https://t.me/evminovusa) | **Email**: \`${isCanada ? "support@evminovcanada.com" : "support@evminovusa.com"}\``,
     `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (~5–12 days to EU/UK at $0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD long-haul air courier Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
     pricingLine,
     `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,

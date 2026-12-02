@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { getLocalizedHref } from "@/lib/url";
 import { getVideoWatchUi } from "@/data/videos";
 import { LiteYouTube } from "@/components/ui/LiteYouTube";
@@ -547,10 +548,21 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                     href={SITE_CONFIG.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-track-location="video_spotlight_whatsapp"
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-emerald-500 sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
                     <span>{c.ctaWhatsApp}</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.telegramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location="video_spotlight_telegram"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-[#1b8cc2] sm:text-sm"
+                  >
+                    <TelegramIcon className="h-4 w-4 shrink-0" />
+                    <span>Telegram</span>
                   </a>
                 </div>
               </div>

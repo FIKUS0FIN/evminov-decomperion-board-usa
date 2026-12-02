@@ -310,6 +310,21 @@ export function GoogleTagManager() {
           });
           return;
         }
+        if (href.includes("t.me/") || href.includes("telegram.me/")) {
+          trackLeadEvent({
+            specificEvent: "click_telegram",
+            leadChannel: "telegram",
+            leadTier: "high",
+            locale: pageCtx.locale,
+            meta: {
+              telegram_url: href,
+              location: trackLocation,
+              click_location: currentPath,
+              anchor_text: anchorText,
+            },
+          });
+          return;
+        }
 
         if (href.startsWith("http")) {
           try {

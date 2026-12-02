@@ -177,6 +177,10 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
             "@type": "CommunicateAction",
             target: SITE_CONFIG.whatsappHref,
           },
+          {
+            "@type": "CommunicateAction",
+            target: SITE_CONFIG.telegramHref,
+          },
         ],
         hasMerchantReturnPolicy: buildMerchantReturnPolicy(),
       },

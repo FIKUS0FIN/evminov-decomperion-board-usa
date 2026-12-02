@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { CENTERS_PAGE_COPY } from "@/i18n/locales/centers";
 import { LOCALIZED_CONTRAINDICATIONS } from "@/i18n/locales/portal";
 import { HOMEPAGE_EXTRA_COPY } from "@/i18n/locales/home-part2";
@@ -1035,9 +1036,21 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-location="centers_whatsapp"
                   className="font-bold text-emerald-700 hover:underline"
                 >
                   WhatsApp {SITE_CONFIG.phoneDisplay}
+                </a>{" "}
+                •{" "}
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="centers_telegram"
+                  className="inline-flex items-center gap-1 font-bold text-sky-700 hover:underline"
+                >
+                  <TelegramIcon className="h-3.5 w-3.5" />
+                  <span>Telegram {SITE_CONFIG.telegramHandle}</span>
                 </a>{" "}
                 •{" "}
                 <a

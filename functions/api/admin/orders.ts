@@ -469,8 +469,8 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
                   </div>`
                 : ""
             }
-            <p>Need faster help? Message our operator directly on <a href="https://wa.me/17473060140" style="color:#059669;font-weight:bold;">WhatsApp (+1 747 306-0140)</a>, track your live timeline in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>, or simply reply to this email.</p>
-            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: +1 (747) 306-0140 • ${emailCfg.supportEmail}</p>
+            <p>Need faster help? Message our operator directly on <a href="https://wa.me/17473060140" style="color:#059669;font-weight:bold;">WhatsApp (+1 747 306-0140)</a> or <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:bold;">Telegram (@evminovusa)</a>, track your live timeline in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>, or simply reply to this email.</p>
+            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: +1 (747) 306-0140 • Telegram: @evminovusa • ${emailCfg.supportEmail}</p>
           </div>
         </div>
       `;

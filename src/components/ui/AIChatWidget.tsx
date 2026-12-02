@@ -22,6 +22,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
 
 interface QuickLink {
@@ -94,7 +95,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Stop voice recording",
     micListening: "Listening… tap mic to stop",
     liveBadge: "AI Concierge",
-    offlineReply: `Our live specialist is ready on WhatsApp at https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) or ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Our live specialist is ready on WhatsApp at https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa or ${SITE_CONFIG.supportEmail}.`,
   },
   es: {
     starters: [
@@ -116,7 +117,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Detener grabación",
     micListening: "Escuchando… pulsa para detener",
     liveBadge: "Asistente IA",
-    offlineReply: `Nuestro especialista atiende en WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) o ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Nuestro especialista atiende en WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa o ${SITE_CONFIG.supportEmail}.`,
   },
   fr: {
     starters: [
@@ -138,7 +139,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Arrêter la dictée",
     micListening: "Écoute… cliquez pour arrêter",
     liveBadge: "Concierge IA",
-    offlineReply: `Notre spécialiste est disponible sur WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) ou ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Notre spécialiste est disponible sur WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa ou ${SITE_CONFIG.supportEmail}.`,
   },
   de: {
     starters: [
@@ -160,7 +161,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Aufnahme beenden",
     micListening: "Aufnahme läuft… tippen zum Stoppen",
     liveBadge: "KI-Berater",
-    offlineReply: `Unser Berater hilft Ihnen direkt per WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) oder ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Unser Berater hilft Ihnen direkt per WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa oder ${SITE_CONFIG.supportEmail}.`,
   },
   pl: {
     starters: [
@@ -182,7 +183,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Zatrzymaj nagrywanie",
     micListening: "Nagrywam… kliknij, aby zakończyć",
     liveBadge: "Asystent AI",
-    offlineReply: `Nasz specjalista odpowiada bezpośrednio na WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) lub ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Nasz specjalista odpowiada bezpośrednio na WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa lub ${SITE_CONFIG.supportEmail}.`,
   },
   nl: {
     starters: [
@@ -204,7 +205,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Opname stoppen",
     micListening: "Luisteren… tik om te stoppen",
     liveBadge: "AI-Conciërge",
-    offlineReply: `Onze specialist is bereikbaar via WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) of ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Onze specialist is bereikbaar via WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa of ${SITE_CONFIG.supportEmail}.`,
   },
   uk: {
     starters: [
@@ -226,7 +227,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Зупинити запис голосу",
     micListening: "Запис голосу… натисніть для зупинки",
     liveBadge: "AI-Консьєрж",
-    offlineReply: `Наш спеціаліст на зв'язку у WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) або ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Наш спеціаліст на зв'язку у WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa або ${SITE_CONFIG.supportEmail}.`,
   },
   ru: {
     starters: [
@@ -248,7 +249,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Остановить запись",
     micListening: "Идет запись… нажмите для остановки",
     liveBadge: "AI-Консьерж",
-    offlineReply: `Наш специалист на связи в WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) или ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Наш специалист на связи в WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa или ${SITE_CONFIG.supportEmail}.`,
   },
 };
 
@@ -314,15 +315,19 @@ function renderInlineMarkdown(line: string) {
     if (/^https?:\/\//.test(part)) {
       const cleanUrl = part.replace(/[.,;!?]+$/, "");
       const trailing = part.slice(cleanUrl.length);
+      const isMessengerLink =
+        cleanUrl.includes("wa.me") || cleanUrl.includes("t.me");
       const label = cleanUrl.includes("wa.me")
         ? "WhatsApp (+1 747 306-0140)"
-        : cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        : cleanUrl.includes("t.me")
+          ? "Telegram (@evminovusa)"
+          : cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
       return (
         <span key={idx}>
           <a
             href={cleanUrl}
-            target={cleanUrl.includes("wa.me") ? "_blank" : undefined}
-            rel={cleanUrl.includes("wa.me") ? "noopener noreferrer" : undefined}
+            target={isMessengerLink ? "_blank" : undefined}
+            rel={isMessengerLink ? "noopener noreferrer" : undefined}
             className="font-bold underline decoration-current/60 underline-offset-2 hover:opacity-80"
           >
             {label}
@@ -770,7 +775,9 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                           }
                         }
                         className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${ql.external
-                            ? "bg-[#16A34A] text-white hover:bg-emerald-600"
+                            ? ql.href.includes("t.me")
+                              ? "bg-[#229ED9] text-white hover:bg-[#1b8cc2]"
+                              : "bg-[#16A34A] text-white hover:bg-emerald-600"
                             : "border border-teal-200 bg-teal-50 text-teal-900 hover:bg-teal-100"
                           }`}
                       >
@@ -909,16 +916,28 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
             </div>
             <div className="mt-2 flex items-center justify-between gap-2">
               <p className="truncate text-[10px] text-slate-500">{t.disclaimer}</p>
-              <a
-                href={SITE_CONFIG.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-location="ai_chat_footer"
-                className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-emerald-700 hover:underline"
-              >
-                <MessageCircle className="h-3 w-3" />
-                <span>WhatsApp</span>
-              </a>
+              <div className="flex shrink-0 items-center gap-2.5">
+                <a
+                  href={SITE_CONFIG.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="ai_chat_footer"
+                  className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-emerald-700 hover:underline"
+                >
+                  <MessageCircle className="h-3 w-3" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="ai_chat_footer_telegram"
+                  className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-sky-700 hover:underline"
+                >
+                  <TelegramIcon className="h-3 w-3" />
+                  <span>Telegram</span>
+                </a>
+              </div>
             </div>
           </form>
         </div>

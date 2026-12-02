@@ -39,6 +39,7 @@ export interface RegionalEdgeConfig {
   currency: "USD" | "CAD";
   phone: string;
   whatsapp: string;
+  telegram: string;
   email: string;
   ordersEmail: string;
   hub: string;
@@ -61,6 +62,7 @@ export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig 
       currency: "CAD",
       phone: "+1 (747) 306-0140",
       whatsapp: "https://wa.me/17473060140",
+      telegram: "https://t.me/evminovusa",
       email: "support@evminovcanada.com",
       ordersEmail: "orders@evminovcanada.com",
       hub: "Canada Nationwide Courier Delivery (All Provinces) • North American Hub: Glendale, CA",
@@ -78,6 +80,7 @@ export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig 
     currency: "USD",
     phone: "+1 (747) 306-0140",
     whatsapp: "https://wa.me/17473060140",
+    telegram: "https://t.me/evminovusa",
     email: "support@evminovusa.com",
     ordersEmail: "orders@evminovusa.com",
     hub: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",

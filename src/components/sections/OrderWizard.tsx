@@ -21,6 +21,7 @@ import { AuthCard } from "@/components/auth/AuthCard";
 import { useAuth } from "@/components/auth/useAuth";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { getLocalizedHref } from "@/lib/url";
 import {
   ACCESSORIES_SECTION_COPY,
@@ -1103,6 +1104,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           >
             WhatsApp {SITE_CONFIG.phoneDisplay}
           </a>{" "}
+          /{" "}
+          <a
+            href={SITE_CONFIG.telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="order_success_telegram"
+            className="font-bold text-sky-700 underline"
+          >
+            Telegram {SITE_CONFIG.telegramHandle}
+          </a>{" "}
           {ow.orEmail}{" "}
           <a
             href={`mailto:${SITE_CONFIG.supportEmail}`}
@@ -1881,16 +1892,28 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   : f.continueStep2}
               </span>
             </button>
-            <a
-              href={SITE_CONFIG.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-location="order_summary"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
-            </a>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={SITE_CONFIG.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="order_summary"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={SITE_CONFIG.telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="order_summary_telegram"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1b8cc2]"
+              >
+                <TelegramIcon className="h-4 w-4 shrink-0" />
+                <span>Telegram</span>
+              </a>
+            </div>
             <a
               href={`mailto:${SITE_CONFIG.ordersEmail}`}
               className="block font-semibold text-emerald-300 hover:text-emerald-200"

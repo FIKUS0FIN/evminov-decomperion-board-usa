@@ -16,6 +16,7 @@ import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getAttributionSummary, sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 
 interface LeadMagnetCopy {
   badge: string;
@@ -386,16 +387,28 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {c.successBody}
                   </p>
-                  <a
-                    href={SITE_CONFIG.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-location="vip_kit_success"
-                    className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-xs font-extrabold text-white shadow transition hover:bg-emerald-600"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
-                  </a>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <a
+                      href={SITE_CONFIG.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="vip_kit_success"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-3 text-xs font-extrabold text-white shadow transition hover:bg-emerald-600"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.telegramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="vip_kit_success_telegram"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-3 text-xs font-extrabold text-white shadow transition hover:bg-[#1b8cc2]"
+                    >
+                      <TelegramIcon className="h-4 w-4 shrink-0" />
+                      <span>Telegram</span>
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="relative space-y-3">
@@ -479,16 +492,28 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
                     {busy ? c.ctaSending : c.ctaSubmit}
                   </button>
 
-                  <a
-                    href={SITE_CONFIG.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-location="vip_kit_card"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>{c.ctaWhatsApp}</span>
-                  </a>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={SITE_CONFIG.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="vip_kit_card"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.telegramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="vip_kit_card_telegram"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 px-3 py-2.5 text-xs font-extrabold text-sky-900 transition hover:bg-[#229ED9] hover:text-white"
+                    >
+                      <TelegramIcon className="h-4 w-4 shrink-0" />
+                      <span>Telegram</span>
+                    </a>
+                  </div>
 
                   <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-slate-500">
                     <Lock className="h-3 w-3 shrink-0 text-emerald-600" />

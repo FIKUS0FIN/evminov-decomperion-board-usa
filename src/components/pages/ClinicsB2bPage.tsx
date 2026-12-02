@@ -33,6 +33,7 @@ import {
   trackLeadEvent,
 } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 function formatAsciiInt(value: number): string {
@@ -135,9 +136,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const finishLabel =
     finish === "light" ? calc.finishLight : calc.finishDark;
 
-  const prefilledWhatsappUrl = `https://wa.me/${
-    SITE_CONFIG.whatsappNumber
-  }?text=${encodeURIComponent(
+  const b2bPrefillMessage = encodeURIComponent(
     `${copy.hero.whatsappPrefill}\n\n• Bundle: ${stations}x 3-Piece Wide 30 cm\n• Finish: ${finishLabel}\n• Wall Panels (30 cm): ${
       includeWallPanels ? "Yes" : "No"
     }\n• Freestanding Stands + Hooks: ${
@@ -145,7 +144,9 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
     }\n• Est. Net Total: $${netBundleTotal} ${currency} (-${discountPercent}% B2B Tier)${
       clinicName ? `\n• Clinic/Studio: ${clinicName}` : ""
     }`
-  )}`;
+  );
+  const prefilledWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${b2bPrefillMessage}`;
+  const prefilledTelegramUrl = `${SITE_CONFIG.telegramHref}?text=${b2bPrefillMessage}`;
 
   const handleSelectTier = (presetStations: number) => {
     setStations(presetStations);
@@ -328,16 +329,24 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                   <span>{copy.hero.primaryCta}</span>
                 </a>
                 <a
-                  href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                    copy.hero.whatsappPrefill
-                  )}`}
+                  href={prefilledWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-location="clinics_hero"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-emerald-400/40 bg-[#16A34A]/90 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-[#16A34A]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-300" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>{copy.hero.whatsappCta}</span>
+                </a>
+                <a
+                  href={prefilledTelegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="clinics_hero_telegram"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-sky-400/40 bg-[#229ED9]/90 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-[#229ED9]"
+                >
+                  <TelegramIcon className="h-4 w-4 shrink-0" />
+                  <span>Telegram</span>
                 </a>
               </div>
             </div>
@@ -842,16 +851,26 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                     <p className="mt-3 inline-block rounded-lg bg-white px-3 py-1.5 font-mono text-xs font-extrabold text-emerald-900 shadow-xs">
                       {calc.orderRefLabel}: {orderRef}
                     </p>
-                    <div className="mt-5">
+                    <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <a
                         href={prefilledWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-track-location="clinics_calculator"
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-black text-white shadow transition hover:bg-emerald-700"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-black text-white shadow transition hover:bg-emerald-700"
                       >
                         <MessageCircle className="h-4 w-4 shrink-0" />
                         <span>{calc.whatsappDeskBtn}</span>
+                      </a>
+                      <a
+                        href={prefilledTelegramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-location="clinics_calculator_telegram"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 py-3 text-sm font-black text-white shadow transition hover:bg-[#1b8cc2]"
+                      >
+                        <TelegramIcon className="h-4 w-4 shrink-0" />
+                        <span>Telegram (@evminovusa)</span>
                       </a>
                     </div>
                   </div>
@@ -1003,16 +1022,28 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                         </span>
                       </button>
 
-                      <a
-                        href={prefilledWhatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-track-location="clinics_bottom"
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white sm:text-sm"
-                      >
-                        <MessageCircle className="h-4 w-4 shrink-0" />
-                        <span>{calc.whatsappDeskBtn}</span>
-                      </a>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <a
+                          href={prefilledWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-track-location="clinics_bottom"
+                          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 transition hover:bg-[#16A34A] hover:text-white sm:text-sm"
+                        >
+                          <MessageCircle className="h-4 w-4 shrink-0" />
+                          <span>{calc.whatsappDeskBtn}</span>
+                        </a>
+                        <a
+                          href={prefilledTelegramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-track-location="clinics_bottom_telegram"
+                          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-sky-500/40 bg-sky-50 px-4 py-2.5 text-xs font-extrabold text-sky-900 transition hover:bg-[#229ED9] hover:text-white sm:text-sm"
+                        >
+                          <TelegramIcon className="h-4 w-4 shrink-0" />
+                          <span>Telegram (@evminovusa)</span>
+                        </a>
+                      </div>
                     </div>
                   </form>
                 )}

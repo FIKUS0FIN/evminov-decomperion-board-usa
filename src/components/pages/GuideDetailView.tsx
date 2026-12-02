@@ -22,6 +22,7 @@ import {
   regionalizeBodyText,
 } from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { BreadcrumbJsonLd, FaqJsonLd, GuideArticleJsonLd } from "@/components/seo/JsonLd";
 import { InteractiveLmnBuilder } from "@/components/sections/InteractiveLmnBuilder";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
@@ -446,10 +447,21 @@ export function GuideDetailView({
                         href={SITE_CONFIG.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track-location="guide_inline_whatsapp"
                         className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-500"
                       >
                         <MessageCircle className="h-4 w-4" />
                         <span>{cro.waBtn}</span>
+                      </a>
+                      <a
+                        href={SITE_CONFIG.telegramHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-location="guide_inline_telegram"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1b8cc2]"
+                      >
+                        <TelegramIcon className="h-4 w-4" />
+                        <span>Telegram</span>
                       </a>
                     </div>
                   </div>
@@ -590,6 +602,16 @@ export function GuideDetailView({
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.telegramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="guide_sidebar_telegram"
+                  className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1b8cc2]"
+                >
+                  <TelegramIcon className="h-4 w-4" />
+                  <span>Telegram • {SITE_CONFIG.telegramHandle}</span>
                 </a>
                 <Link
                   href={getLocalizedHref("/calculator/", lang)}

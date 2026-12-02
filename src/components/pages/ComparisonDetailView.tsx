@@ -18,6 +18,7 @@ import {
   regionalizeBodyText,
 } from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { BreadcrumbJsonLd, ComparisonArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 import { ClinicalMethodologyReviewBar } from "@/components/sections/ClinicalMethodologyReviewBar";
@@ -205,10 +206,21 @@ export function ComparisonDetailView({
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-location="comparison_whatsapp"
                 className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-[#16A34A] px-5 py-3.5 text-sm font-extrabold text-white hover:bg-emerald-500"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp</span>
+              </a>
+              <a
+                href={SITE_CONFIG.telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="comparison_telegram"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-[#229ED9] px-5 py-3.5 text-sm font-extrabold text-white hover:bg-[#1b8cc2]"
+              >
+                <TelegramIcon className="h-4 w-4" />
+                <span>Telegram</span>
               </a>
             </div>
           </div>

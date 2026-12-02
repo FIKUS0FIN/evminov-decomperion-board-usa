@@ -714,13 +714,13 @@ COMPLIANCE & FACTUAL GUARDRAILS (STRICT):
   * EU & UK (Poland, Netherlands, Germany, Belgium, France, UK, etc.): Direct from Ukraine workshop in 5–12 business days at base Direct price ($480/$510 3-Piece, $455/$495 2-Piece), $0 extra shipping, 0% EU duty under EU–Ukraine FTA (HS 9506.91).
   * US & Canada: Tracked international Direct (~2 weeks) or regional Express (1–4 business days where stocked).
   * Worldwide Long-Haul (Australia, UAE, Israel, Asia, LATAM): 10–18 business days Direct + flat +$65 USD (+$90 CAD) courier surcharge.
-  * Ordering flow: Reserve risk-free online at ${origin}${localePrefix}/order/ or message WhatsApp (+1 747 306-0140) to receive an official itemized invoice and secure payment link.
+  * Ordering flow: Reserve risk-free online at ${origin}${localePrefix}/order/ or message WhatsApp (+1 747 306-0140) or Telegram (@evminovusa) to receive an official itemized invoice and secure payment link.
 - ${pricesBlock}
 ${retrievedKnowledge ? `\nRELEVANT DOMAIN CONTEXT FOR THIS QUERY:\n${retrievedKnowledge}` : ""}
-- Contact: WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Email ${email} | Glendale, CA 91204.
+- Contact: WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Telegram https://t.me/evminovusa (@evminovusa) | Email ${email} | Glendale, CA 91204.
 - Current page: ${pathname}
 
-End with 1 crisp action step matching their context (opening their pre-filled configuration below, testing the Calculator, or sending a wall photo/message on WhatsApp).`;
+End with 1 crisp action step matching their context (opening their pre-filled configuration below, testing the Calculator, or sending a wall photo/message on WhatsApp or Telegram).`;
 }
 
 function buildDynamicQuickLinks(
@@ -745,6 +745,7 @@ function buildDynamicQuickLinks(
     `Hello Evminov! Config: [${summaryBits}]. Question: "${userMessage.slice(0, 120)}"`
   );
   const waUrl = `https://wa.me/17473060140?text=${waText}`;
+  const tgUrl = `https://t.me/evminovusa?text=${waText}`;
   const calcUrl = `${origin}${prefix}/calculator/`;
   const lmnUrl = `${origin}${prefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder`;
   const clinicsUrl = `${origin}${prefix}/clinics/`;
@@ -753,7 +754,7 @@ function buildDynamicQuickLinks(
   const isHsa = /hsa|fsa|lmn|insur|tax|cra|mutuelle|kasse|фактур|страхов|чек|налог|подат/i.test(q);
   const isCompare = /teeter|inversion|reverse.?hyper|інверс|инверс/i.test(q);
 
-  const labels: Record<ChatLocale, { order: string; calc: string; lmn: string; clinics: string; compare: string; wa: string }> = {
+  const labels: Record<ChatLocale, { order: string; calc: string; lmn: string; clinics: string; compare: string; wa: string; tg: string }> = {
     en: {
       order: rec.width === "wide" ? "Configure Wide 30 cm →" : "Configure Standard 26 cm →",
       calc: "Angle Calculator",
@@ -761,6 +762,7 @@ function buildDynamicQuickLinks(
       clinics: "Clinic B2B Bundles",
       compare: "Evminov vs Inversion",
       wa: "WhatsApp Specialist",
+      tg: "Telegram (@evminovusa)",
     },
     uk: {
       order: rec.width === "wide" ? "Оформити Широку 30 см →" : "Оформити Стандарт 26 см →",
@@ -769,6 +771,7 @@ function buildDynamicQuickLinks(
       clinics: "Для клінік (знижки -15%)",
       compare: "Профілактор vs Інверсія",
       wa: "Написати у WhatsApp",
+      tg: "Написати в Telegram",
     },
     ru: {
       order: rec.width === "wide" ? "Оформить Широкую 30 см →" : "Оформить Стандарт 26 см →",
@@ -777,6 +780,7 @@ function buildDynamicQuickLinks(
       clinics: "Для клиник (до -15%)",
       compare: "Доска vs Инверсия",
       wa: "Написать в WhatsApp",
+      tg: "Написать в Telegram",
     },
     pl: {
       order: rec.width === "wide" ? "Skonfiguruj Szeroką 30 cm →" : "Skonfiguruj Standard 26 cm →",
@@ -785,6 +789,7 @@ function buildDynamicQuickLinks(
       clinics: "Oferta dla klinik",
       compare: "Deska vs Stół inwersyjny",
       wa: "Zapytaj na WhatsApp",
+      tg: "Zapytaj na Telegram",
     },
     de: {
       order: rec.width === "wide" ? "Breit 30 cm konfigurieren →" : "Standard 26 cm konfigurieren →",
@@ -793,6 +798,7 @@ function buildDynamicQuickLinks(
       clinics: "Klinik- & Studio-Pakete",
       compare: "Evminov vs Inversionsbank",
       wa: "WhatsApp-Berater",
+      tg: "Telegram-Berater",
     },
     nl: {
       order: rec.width === "wide" ? "Kies Breed 30 cm →" : "Kies Standaard 26 cm →",
@@ -801,6 +807,7 @@ function buildDynamicQuickLinks(
       clinics: "Kliniek- & studiopakketten",
       compare: "Evminov vs Inversietafel",
       wa: "Chat via WhatsApp",
+      tg: "Chat via Telegram",
     },
     es: {
       order: rec.width === "wide" ? "Configurar Ancha 30 cm →" : "Configurar Estándar 26 cm →",
@@ -809,6 +816,7 @@ function buildDynamicQuickLinks(
       clinics: "Paquetes para Clínicas",
       compare: "Evminov vs Inversión",
       wa: "Especialista WhatsApp",
+      tg: "Especialista Telegram",
     },
     fr: {
       order: rec.width === "wide" ? "Configurer Large 30 cm →" : "Configurer Standard 26 cm →",
@@ -817,6 +825,7 @@ function buildDynamicQuickLinks(
       clinics: "Offre Cliniques B2B",
       compare: "Evminov vs Inversion",
       wa: "Spécialiste WhatsApp",
+      tg: "Spécialiste Telegram",
     },
   };
 
@@ -833,6 +842,7 @@ function buildDynamicQuickLinks(
     { label: l.order, href: rec.orderUrl },
     secondary,
     { label: l.wa, href: waUrl, external: true },
+    { label: l.tg, href: tgUrl, external: true },
   ];
 }
 

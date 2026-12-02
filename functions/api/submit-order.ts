@@ -1013,6 +1013,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
                         </td>
                       </tr>
                       <tr>
+                        <td style="padding-bottom:10px;">
+                          <a href="https://t.me/evminovusa?text=Hello%20Evminov!%20My%20calculator%20angle%20is%20${calcAngle}%C2%B0%20(${calcWeightLbs}%20lbs)%20and%20I%20want%20help%20choosing%20my%20folding%20board." style="display:block;background-color:#229ed9;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
+                            ✈️ Telegram (@evminovusa)
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
                         <td>
                           <a href="${calcReopenUrl}" style="display:block;background-color:#f8fafc;color:#0f172a;text-align:center;text-decoration:none;font-weight:700;font-size:13px;padding:11px 16px;border-radius:12px;border:1px solid #cbd5e1;">
                             ${protocolEmailCopy.ctaCalc}
@@ -1117,7 +1124,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
               <!-- Footer -->
               <div style="border-top:1px solid #e2e8f0;padding-top:16px;font-size:11px;line-height:1.6;color:#64748b;">
                 <p style="margin:0;"><strong style="color:#0f172a;">${emailCfg.brandHeader}</strong> • ${isCanadaOrigin ? "Nationwide Canadian Delivery" : "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA"}</p>
-                <p style="margin:4px 0 0;">WhatsApp (Fastest): <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Email: <a href="mailto:${emailCfg.supportEmail}" style="color:#0f766e;text-decoration:none;">${emailCfg.supportEmail}</a></p>
+                <p style="margin:4px 0 0;">WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • Email: <a href="mailto:${emailCfg.supportEmail}" style="color:#0f766e;text-decoration:none;">${emailCfg.supportEmail}</a></p>
                 <p style="margin:8px 0 0;font-size:10px;color:#94a3b8;">General Wellness &amp; Spine Conditioning Equipment (HTS 9506.91.0030). Not intended to diagnose, treat, cure, or prevent any disease. HSA/FSA pre-tax reimbursement requires a Letter of Medical Necessity (LMN) from your healthcare provider and plan approval.</p>
               </div>
             </td>
@@ -1155,7 +1162,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             <p>Thank you for contacting Evminov Spine Systems. Our team has received your request with the following details:</p>
             ${detailsRowsHtml}
             <p>Track your order status anytime in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>. We will follow up within 1 business day with shipping confirmation and your itemized invoice${includeHsaDoc ? (isCanadaOrigin ? " (Extended Health / HSA ready)" : " (HSA/FSA ready)") : ""}.</p>
-            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • ${emailCfg.supportEmail}</p>
+            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • ${emailCfg.supportEmail}</p>
           </div>
         </div>
       `;

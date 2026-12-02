@@ -21,6 +21,7 @@ import {
   regionalizeBodyText,
 } from "@/lib/regional-content";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { BreadcrumbJsonLd, ConditionArticleJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 import { ClinicalMethodologyReviewBar } from "@/components/sections/ClinicalMethodologyReviewBar";
@@ -267,6 +268,16 @@ export function ConditionDetailView({
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp</span>
+              </a>
+              <a
+                href={SITE_CONFIG.telegramHref}
+                target="_blank"
+                data-track-location="condition_telegram"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#229ED9] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#1b8cc2]"
+              >
+                <TelegramIcon className="h-4 w-4" />
+                <span>Telegram</span>
               </a>
             </div>
           </div>

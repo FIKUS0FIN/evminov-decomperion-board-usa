@@ -28,6 +28,7 @@ import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { OrderEvent, OrderRecord, useAuth } from "@/components/auth/useAuth";
 import { MarketplaceOrderHub } from "@/components/portal/MarketplaceOrderHub";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import {
   getPortalUiCopy,
   LOCALIZED_CONTRAINDICATIONS,
@@ -1544,6 +1545,16 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                   >
                     <Phone className="h-4 w-4 text-white" />
                     <span>WhatsApp • {SITE_CONFIG.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.telegramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location="patient_portal_telegram"
+                    className="flex items-center gap-3 rounded-2xl border border-sky-400/40 bg-[#229ED9] px-4 py-3 font-extrabold text-white shadow-sm transition hover:bg-[#1b8cc2]"
+                  >
+                    <TelegramIcon className="h-4 w-4 text-white" />
+                    <span>Telegram • {SITE_CONFIG.telegramHandle}</span>
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.supportEmail}`}

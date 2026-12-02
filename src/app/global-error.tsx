@@ -88,7 +88,16 @@ export default function GlobalError({
                 rel="noopener noreferrer"
                 className="font-bold text-emerald-700 underline"
               >
-                {SITE_CONFIG.phoneDisplay}
+                WhatsApp {SITE_CONFIG.phoneDisplay}
+              </a>{" "}
+              •{" "}
+              <a
+                href={SITE_CONFIG.telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-sky-700 underline"
+              >
+                Telegram {SITE_CONFIG.telegramHandle}
               </a>{" "}
               •{" "}
               <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="underline">

@@ -9,6 +9,7 @@ import {
   reportAndRecoverClientError,
 } from "@/lib/error-recovery";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { getLocalizedHref } from "@/lib/url";
 
 export interface ErrorFallbackCopy {
@@ -183,6 +184,15 @@ export function RouteErrorFallback({
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp {SITE_CONFIG.phoneDisplay}</span>
+          </a>
+          <a
+            href={SITE_CONFIG.telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold text-sky-700 hover:underline"
+          >
+            <TelegramIcon className="h-4 w-4" />
+            <span>Telegram {SITE_CONFIG.telegramHandle}</span>
           </a>
           <a
             href={`mailto:${SITE_CONFIG.supportEmail}`}
