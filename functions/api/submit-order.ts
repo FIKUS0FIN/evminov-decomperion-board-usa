@@ -321,6 +321,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       );
     }
 
+    const emailCfg = getRegionalEmailConfig(request, env);
+    const siteOrigin = emailCfg.siteOrigin;
+    const isCanadaOrigin = emailCfg.isCanada;
+    const isEuropeOrigin = emailCfg.isEurope;
+    const isUkraineOrigin = emailCfg.isUkraine;
+    const regionTag = emailCfg.region;
+
     if (mode === "order_reservation") {
       if (!VALID_ORDER_PRODUCTS.has(product)) {
         return new Response(
@@ -328,7 +335,9 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
           { status: 400, headers: { "Content-Type": "application/json" } }
         );
       }
-      if (!Number.isFinite(totalUsd) || totalUsd < 400 || totalUsd > 50000) {
+      const minOrderTotal = isEuropeOrigin ? 150 : isUkraineOrigin ? 5000 : 400;
+      const maxOrderTotal = isUkraineOrigin ? 500000 : 50000;
+      if (!Number.isFinite(totalUsd) || totalUsd < minOrderTotal || totalUsd > maxOrderTotal) {
         return new Response(
           JSON.stringify({ ok: false, error: "Valid order total is required." }),
           { status: 400, headers: { "Content-Type": "application/json" } }
@@ -380,12 +389,6 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const orderId = crypto.randomUUID();
     const orderRef = `EV-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
     const nowIso = new Date().toISOString();
-    const emailCfg = getRegionalEmailConfig(request, env);
-    const siteOrigin = emailCfg.siteOrigin;
-    const isCanadaOrigin = emailCfg.isCanada;
-    const isEuropeOrigin = emailCfg.isEurope;
-    const isUkraineOrigin = emailCfg.isUkraine;
-    const regionTag = emailCfg.region;
     const orderCurrency: "USD" | "CAD" | "EUR" | "UAH" = isCanadaOrigin
       ? "CAD"
       : isEuropeOrigin
@@ -484,11 +487,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
 
     // Optional live Stripe Checkout Session creation once STRIPE_SECRET_KEY is configured in Cloudflare
     let checkoutUrl: string | undefined;
+    const stripeMinTotal = isUkraineOrigin ? 2000 : 100;
+    const stripeMaxTotal = isUkraineOrigin ? 250000 : 15000;
     if (
       env.STRIPE_SECRET_KEY &&
       mode === "order_reservation" &&
-      totalUsd >= 100 &&
-      totalUsd <= 5000
+      totalUsd >= stripeMinTotal &&
+      totalUsd <= stripeMaxTotal
     ) {
       // Intentionally omit payment_method_types so Stripe Dynamic Payment Methods
       // automatically surfaces Card, Apple Pay, Google Pay, Link, Klarna, and Affirm.

@@ -987,6 +987,97 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(validRes.status).toBe(200);
     expect(validSql.some((s) => s.startsWith("INSERT INTO orders"))).toBe(true);
 
+    // 5b. Accepts valid EU (€240) and UA (9550 UAH) totals while rejecting under-minimum totals
+    const { db: euDb, insertedSql: euSql } = createOrderDbMock();
+    const euValidRes = await submitOrderPost({
+      request: new Request("https://evminov.shop/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminov.shop",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Dmytro Symonenko",
+          email: "buyer@example.eu",
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 240,
+          dwellMs: 4200,
+        }),
+      }),
+      env: { DB: euDb },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(euValidRes.status).toBe(200);
+    expect(euSql.some((s) => s.startsWith("INSERT INTO orders"))).toBe(true);
+
+    const euLowRes = await submitOrderPost({
+      request: new Request("https://evminov.shop/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminov.shop",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Dmytro Symonenko",
+          email: "buyer@example.eu",
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 50,
+          dwellMs: 4200,
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(euLowRes.status).toBe(400);
+    expect(await euLowRes.json()).toEqual({ ok: false, error: "Valid order total is required." });
+
+    const { db: uaDb, insertedSql: uaSql } = createOrderDbMock();
+    const uaValidRes = await submitOrderPost({
+      request: new Request("https://evminovsboard.kyiv.ua/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovsboard.kyiv.ua",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Dmytro Symonenko",
+          email: "buyer@example.ua",
+          product: "1-piece-solid-board",
+          productName: "1-Piece Solid Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 9550,
+          dwellMs: 4200,
+        }),
+      }),
+      env: { DB: uaDb },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(uaValidRes.status).toBe(200);
+    expect(uaSql.some((s) => s.startsWith("INSERT INTO orders"))).toBe(true);
+
+    const uaLowRes = await submitOrderPost({
+      request: new Request("https://evminovsboard.kyiv.ua/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminovsboard.kyiv.ua",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Dmytro Symonenko",
+          email: "buyer@example.ua",
+          product: "1-piece-solid-board",
+          productName: "1-Piece Solid Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 500,
+          dwellMs: 4200,
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+    expect(uaLowRes.status).toBe(400);
+    expect(await uaLowRes.json()).toEqual({ ok: false, error: "Valid order total is required." });
+
     // 6. Enforces Turnstile siteverify when TURNSTILE_SECRET_KEY is configured
     const reqForTurnstile = new Request("https://evminovusa.com/api/submit-order", {
       method: "POST",
