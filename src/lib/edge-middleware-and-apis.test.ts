@@ -218,6 +218,25 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(robotsEu).toContain("https://evminov.shop/.well-known/ai-catalog.json");
     expect(robotsEu).toContain("https://evminov.shop/sitemap.xml");
     expect(robotsEu).not.toContain("evminovusa.com");
+
+    const cardUs = JSON.stringify({
+      name: "com.evminovusa/mcp-server",
+      description: "6 official factory accessories, and US/Canada checkout session tools.",
+      endpoint: "https://evminovusa.com/api/mcp",
+    });
+    const cardCa = localizeDiscoveryText(cardUs, "evminovcanada.com");
+    expect(cardCa).toContain("com.evminovcanada/mcp-server");
+    expect(cardCa).not.toContain("com.evminovusa");
+    const cardEu = localizeDiscoveryText(cardUs, "evminov.shop");
+    expect(cardEu).toContain("shop.evminov/mcp-server");
+    expect(cardEu).toContain("8 official factory accessories");
+    expect(cardEu).toContain("Europe (EUR) checkout session tools");
+    expect(cardEu).not.toContain("com.evminovusa");
+    const cardUa = localizeDiscoveryText(cardUs, "evminovsboard.kyiv.ua");
+    expect(cardUa).toContain("ua.kyiv.evminovsboard/mcp-server");
+    expect(cardUa).toContain("8 official factory accessories");
+    expect(cardUa).toContain("Ukraine (UAH) checkout session tools");
+    expect(cardUa).not.toContain("com.evminovusa");
   });
 
   it("routes NLWeb queries to 2026 folding models, widths, 6 languages, and regional currencies", () => {

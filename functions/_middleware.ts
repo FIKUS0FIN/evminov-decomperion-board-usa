@@ -252,6 +252,8 @@ export function prefersMarkdown(acceptHeader: string): boolean {
 export function localizeDiscoveryText(text: string, activeHost: string): string {
   if (activeHost === "evminovcanada.com") {
     return text
+      .replaceAll("com.evminovusa/mcp-server", "com.evminovcanada/mcp-server")
+      .replaceAll("US/Canada checkout session tools", "Canada (CAD) & US checkout session tools")
       .replaceAll("https://evminovusa.com", "https://evminovcanada.com")
       .replaceAll("did:web:evminovusa.com", "did:web:evminovcanada.com")
       .replaceAll("support@evminovusa.com", "support@evminovcanada.com")
@@ -261,6 +263,9 @@ export function localizeDiscoveryText(text: string, activeHost: string): string 
   }
   if (activeHost === "evminov.shop") {
     return text
+      .replaceAll("com.evminovusa/mcp-server", "shop.evminov/mcp-server")
+      .replaceAll("US/Canada checkout session tools", "Europe (EUR) checkout session tools")
+      .replaceAll("6 official factory accessories", "8 official factory accessories")
       .replaceAll("https://evminovusa.com", "https://evminov.shop")
       .replaceAll("did:web:evminovusa.com", "did:web:evminov.shop")
       .replaceAll("support@evminovusa.com", "support@evminov.shop")
@@ -270,6 +275,9 @@ export function localizeDiscoveryText(text: string, activeHost: string): string 
   }
   if (activeHost === "evminovsboard.kyiv.ua") {
     return text
+      .replaceAll("com.evminovusa/mcp-server", "ua.kyiv.evminovsboard/mcp-server")
+      .replaceAll("US/Canada checkout session tools", "Ukraine (UAH) checkout session tools")
+      .replaceAll("6 official factory accessories", "8 official factory accessories")
       .replaceAll("https://evminovusa.com", "https://evminovsboard.kyiv.ua")
       .replaceAll("did:web:evminovusa.com", "did:web:evminovsboard.kyiv.ua")
       .replaceAll("support@evminovusa.com", "support@evminovsboard.kyiv.ua")
@@ -826,7 +834,22 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const res = await next();
     if (res.ok) {
       const rawText = await res.text();
-      let localized = localizeDiscoveryText(rawText, activeHost);
+      let localized =
+        pathname === "/auth.md" && activeHost === "evminov.shop"
+          ? sanitizeRegionalLlmsTail(
+              rawText,
+              activeHost,
+              "9 Kostolna Street, Kyiv, 01001, Ukraine",
+              "Kyiv, Ukraine"
+            )
+          : pathname === "/auth.md" && activeHost === "evminovsboard.kyiv.ua"
+            ? sanitizeRegionalLlmsTail(
+                rawText,
+                activeHost,
+                "вул. Костьольна, 9, Київ, 01001, Україна",
+                "Київ, Україна"
+              )
+            : localizeDiscoveryText(rawText, activeHost);
       if (pathname === "/openapi.json") {
         if (activeHost === "evminovcanada.com") {
           localized = localized

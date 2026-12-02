@@ -1,12 +1,12 @@
 # auth.md — Evminov Spine Systems Agent Authentication & Commerce API Guide
 
-This document describes authentication, registration, and public commerce API access for AI shopping agents, clinical assistants, MCP clients, and automated workflows interacting with `https://evminovusa.com` (USA / USD) and `https://evminovcanada.com` (Canada / CAD).
+This document describes authentication, registration, and public commerce API access for AI shopping agents, clinical assistants, MCP clients, and automated workflows interacting with `https://evminovusa.com` (USA / USD), `https://evminovcanada.com` (Canada / CAD), `https://evminov.shop` (Europe / EUR), and `https://evminovsboard.kyiv.ua` (Ukraine / UAH).
 
 ## 1. Audience & Access Overview
 - **Target Audience**: Autonomous commerce agents, MCP tool runners, A2A agents, and buyer-authorized personal agents.
 - **Public Read, Search, Sizing & Checkout Quote Endpoints (No Authentication Required)**:
-  - `GET /.well-known/search?q={query}&lang={en|es|fr|de|uk|ru}` — One-shot Markdown site & product search (`Accept-Query: q`)
-  - `GET /api/ask?q={query}&lang={en|es|fr|de|uk|ru}` — NLWeb structured board/width/clinical guide recommendation
+  - `GET /.well-known/search?q={query}&lang={en|es|fr|de|pl|nl|uk|ru}` — One-shot Markdown site & product search (`Accept-Query: q`)
+  - `GET /api/ask?q={query}&lang={en|es|fr|de|pl|nl|uk|ru}` — NLWeb structured board/width/clinical guide recommendation
   - `POST /api/chat` — Multilingual AI Spine Concierge (text + wall-photo mounting analysis)
   - `POST /api/mcp` — JSON-RPC 2.0 Model Context Protocol (`initialize`, `tools/list`, `tools/call` including `create_evminov_checkout_session`)
   - `GET /api/acp/checkout_sessions` & `POST /api/acp/checkout_sessions` — ACP catalog (2 folding boards + 6 official accessories) & pre-filled order session URLs
