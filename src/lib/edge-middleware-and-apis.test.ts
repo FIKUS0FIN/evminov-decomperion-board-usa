@@ -981,12 +981,8 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(isNextRscPayloadPath("/__next.!KGRlZmF1bHQp.__PAGE__.txt")).toBe(true);
     expect(isNextRscPayloadPath("/robots.txt")).toBe(false);
 
-    expect(getHtmlCacheControl("/", 200)).toBe(
-      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate"
-    );
-    expect(getHtmlCacheControl("/uk/products/", 200)).toBe(
-      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate"
-    );
+    expect(getHtmlCacheControl("/", 200)).toBe("public, max-age=0, must-revalidate");
+    expect(getHtmlCacheControl("/uk/products/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/order/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/uk/portal/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/admin/", 200)).toBe("public, max-age=0, must-revalidate");

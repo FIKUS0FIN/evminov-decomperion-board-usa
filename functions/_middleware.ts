@@ -408,13 +408,11 @@ export function isNextRscPayloadPath(pathname: string): boolean {
 }
 
 export function getHtmlCacheControl(pathname: string, status: number): string {
-  if (
-    status !== 200 ||
-    /^\/(?:[a-z]{2}\/)?(?:admin|portal|order)(?:\/|$)/i.test(pathname)
-  ) {
-    return "public, max-age=0, must-revalidate";
-  }
-  return "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate";
+  // Omit s-maxage on HTML: Cloudflare CDN ignores `Vary: Accept` and would serve cached
+  // `text/html` instead of letting middleware negotiate `Accept: text/markdown` for AI agents.
+  void pathname;
+  void status;
+  return "public, max-age=0, must-revalidate";
 }
 
 export const onRequest: PagesFunction<Env> = async (context) => {
