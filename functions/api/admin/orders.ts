@@ -8,6 +8,7 @@ import {
 } from "../../_lib/auth";
 import {
   formatRegionalTotal,
+  getDeliveredOnboardingHtml,
   getEmailLocalePrefix,
   getLocalizedOrderSubject,
   getLocalizedStatusLabel,
@@ -473,6 +474,10 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
 
       const originalSubject = getLocalizedOrderSubject(mode, orderRef, effectiveLang);
       const threadId = `<order-${orderRef.toLowerCase()}@${emailCfg.threadDomain}>`;
+      const onboardingBlock =
+        nextStatus === "delivered"
+          ? getDeliveredOnboardingHtml(effectiveLang, emailCfg, portalUrl)
+          : "";
 
       const htmlBody = `
         <div lang="${effectiveLang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
@@ -496,6 +501,7 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
                   </div>`
                 : ""
             }
+            ${onboardingBlock}
             <p>${orderCopy.helpPrefix}<a href="${contacts.waUrl}" style="color:#059669;font-weight:bold;">WhatsApp (${contacts.phoneDisplay})</a> / <a href="${contacts.tgUrl}" style="color:#0284c7;font-weight:bold;">Telegram (${contacts.tgLabel})</a>${contacts.viberUrl ? ` / <a href="${contacts.viberUrl}" style="color:#7360f2;font-weight:bold;">Viber</a>` : ""}${orderCopy.helpOrPortal}<a href="${portalUrl}" style="color:#0f766e;font-weight:bold;">${orderCopy.portalLinkText}</a>${orderCopy.helpOrReply}</p>
             <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: ${contacts.phoneDisplay} • Telegram: ${contacts.tgLabel} • ${emailCfg.supportEmail}</p>
           </div>

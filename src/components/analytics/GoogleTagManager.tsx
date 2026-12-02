@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
 import {
   captureAttributionFromUrl,
+  captureReferralCodeFromUrl,
   CLARITY_ID,
+  CROSS_DOMAIN_HOSTS,
   getAttributionPayload,
   getTotalForegroundTime,
   GTM_ID,
@@ -95,6 +97,7 @@ export function GoogleTagManager() {
     forceClarityFullConsent(storedChoice || "unanswered");
 
     const attr = captureAttributionFromUrl();
+    const refCode = captureReferralCodeFromUrl();
     const attrPayload = getAttributionPayload();
     setClarityTag("site_region", REGION_CONFIG.region);
     if (attr?.traffic_channel) setClarityTag("traffic_channel", attr.traffic_channel);
@@ -102,8 +105,14 @@ export function GoogleTagManager() {
     if (attr?.utm_medium) setClarityTag("utm_medium", attr.utm_medium);
     if (attr?.utm_campaign) setClarityTag("utm_campaign", attr.utm_campaign);
     if (attr?.referrer) setClarityTag("traffic_referrer", attr.referrer);
+    if (refCode) setClarityTag("referral_code", refCode);
     setClarityTag("paid_click_id", attrPayload.paid_click_id || "none");
     setClarityTag("lead_status", "browsing");
+
+    sendGTMEvent("cross_domain_config", {
+      linker_domains: [...CROSS_DOMAIN_HOSTS],
+      site_region: REGION_CONFIG.region,
+    });
   }, []);
 
   // Route-change page_view + page context tagging

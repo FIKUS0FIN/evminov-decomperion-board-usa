@@ -101,5 +101,6 @@ Every board includes the patented cotton-padded Glisson Cervical Loop, wall moun
 - **NLWeb AI Search API (`lang` supports `en`, `es`, `fr`, `de`, `pl`, `nl`, `uk`, `ru`):** `GET https://evminovusa.com/api/ask?q=lumbar+disc&lang=en`
 - **ACP Commerce Sessions**: `GET/POST https://evminovusa.com/api/acp/checkout_sessions`
 - **Full Knowledge Base**: `https://evminovusa.com/llms-full.txt`
-- **Google Shopping / Merchant Feeds**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA) • `https://evminov.shop/merchant-feed.xml` (EU/UK) • `https://evminovsboard.kyiv.ua/merchant-feed.xml` (UA)
+- **Google Shopping / Merchant Feeds**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA EN) • `https://evminovcanada.com/fr/merchant-feed.xml` (CA FR) • `https://evminov.shop/merchant-feed.xml` (EU EN) • `https://evminov.shop/de/merchant-feed.xml` (DE/AT/CH) • `https://evminov.shop/pl/merchant-feed.xml` (PL) • `https://evminov.shop/nl/merchant-feed.xml` (NL/BE) • `https://evminov.shop/fr/merchant-feed.xml` (FR) • `https://evminov.shop/es/merchant-feed.xml` (ES) • `https://evminovsboard.kyiv.ua/merchant-feed.xml` (UA)
+- **Embeddable Clinic Biomechanics Widget**: `https://evminovusa.com/embed/calculator/` • `https://evminov.shop/embed/calculator/`
 - **RSS 2.0 Feed**: `https://evminovusa.com/rss.xml`

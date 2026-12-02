@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
+  applyEmbedFrameHeaders,
   canonicalizePathname,
   convertHtmlToMarkdown,
   getHtmlCacheControl,
@@ -15,6 +16,9 @@ import {
   resolveRedirectHost,
   shouldNoindexHost,
 } from "../../functions/_middleware";
+import { buildMerchantFeedXml } from "../lib/merchant-feed";
+import { evaluatePromoCode } from "../../functions/api/promo/validate";
+import { onRequestPost as followupsPost } from "../../functions/api/admin/followups";
 import {
   getRegionalEdgeAccessories,
   getRegionalEdgeProducts,
@@ -34,9 +38,12 @@ import {
   type ChatResponsePayload,
 } from "../../functions/api/chat";
 import {
+  buildReviewRequestHtml,
+  getDeliveredOnboardingHtml,
   getLocalizedOrderSubject,
   getLocalizedStatusLabel,
   getOrderEmailCopy,
+  getReviewRequestEmailCopy,
   inferLocaleFromPath,
   normalizeEmailLocale,
   type EmailLocale,
@@ -1383,6 +1390,166 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(customerMail?.html).toContain("Вітаємо Олена Коваль");
     expect(customerMail?.html).toContain("https://evminov.shop/uk/portal/");
     expect(customerMail?.html).not.toContain("Hello Олена");
+
+    fetchSpy.mockRestore();
+  });
+
+  it("builds localized merchant feeds for de/pl/uk with regional links and prices", () => {
+    for (const loc of ["de", "pl", "uk"] as const) {
+      const xml = buildMerchantFeedXml(loc);
+      expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+      expect(xml).toContain("<g:price>");
+      expect(xml).toContain(`/${loc}/products/`);
+      expect(xml).toContain("<g:title>");
+      expect(xml).toContain("</g:title>");
+    }
+  });
+
+  it("strips X-Frame-Options and adds frame-ancestors * on embed routes only", () => {
+    const embedHeaders = new Headers({
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none';",
+    });
+    applyEmbedFrameHeaders(embedHeaders, "/embed/calculator/");
+    expect(embedHeaders.get("X-Frame-Options")).toBeNull();
+    expect(embedHeaders.get("Content-Security-Policy")).toContain("frame-ancestors *");
+
+    const normalHeaders = new Headers({
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none';",
+    });
+    applyEmbedFrameHeaders(normalHeaders, "/calculator/");
+    expect(normalHeaders.get("X-Frame-Options")).toBe("DENY");
+  });
+
+  it("validates partner promo codes and owner referral codes", async () => {
+    const ev5 = await evaluatePromoCode("evminov5");
+    expect(ev5.valid).toBe(true);
+    expect(ev5.discountPct).toBe(5);
+
+    const partner10 = await evaluatePromoCode("PARTNER10");
+    expect(partner10.valid).toBe(true);
+    expect(partner10.discountPct).toBe(10);
+
+    const ref = await evaluatePromoCode("ev-ref-ab12cd");
+    expect(ref.valid).toBe(true);
+    expect(ref.discountPct).toBe(5);
+    expect(ref.code).toBe("EV-REF-AB12CD");
+    expect(ref.label.toLowerCase()).toContain("referral");
+
+    const invalid = await evaluatePromoCode("INVALID99");
+    expect(invalid.valid).toBe(false);
+    expect(invalid.discountPct).toBe(0);
+  });
+
+  it("renders 8-language post-delivery onboarding and review-request emails", () => {
+    const locales: EmailLocale[] = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"];
+    const cfg = {
+      isCanada: false,
+      isEurope: true,
+      isUkraine: false,
+      brandHeader: "Evminov Spine Systems EU",
+      supportEmail: "support@evminov.shop",
+    };
+    for (const loc of locales) {
+      const onboarding = getDeliveredOnboardingHtml(loc, cfg, `https://evminov.shop/${loc}/portal/`);
+      expect(onboarding).toContain("8°–12°");
+      const copy = getReviewRequestEmailCopy(loc, cfg);
+      expect(copy.subject("EV-12345678")).toContain("EV-12345678");
+      const reviewHtml = buildReviewRequestHtml({
+        lang: loc,
+        cfg,
+        customerName: "Olena",
+        orderRef: "EV-12345678",
+        productName: "3-Piece Folding Evminov Board",
+        referralCode: "EV-REF-USER01",
+        portalUrl: `https://evminov.shop/${loc}/portal/`,
+        orderShareUrl: `https://evminov.shop/${loc}/order/?ref=EV-REF-USER01`,
+      });
+      expect(reviewHtml).toContain("EV-REF-USER01");
+      expect(reviewHtml).toContain(`lang="${loc}"`);
+    }
+  });
+
+  it("authorizes followups via CRON_SECRET, sends localized review email, and rejects unauthenticated callers", async () => {
+    const dbEvents: Array<{ sql: string; args: unknown[] }> = [];
+    const mockDb = {
+      prepare(sql: string) {
+        return {
+          bind(...args: unknown[]) {
+            return {
+              async first() {
+                if (sql.includes("FROM orders")) {
+                  return {
+                    id: "ord_1",
+                    order_ref: "EV-88881111",
+                    user_id: "usr_abc123",
+                    customer_name: "Іван Петренко",
+                    customer_email: "ivan@example.ua",
+                    product_name: "Профілактор Євмінова 3-секційний",
+                    status: "delivered",
+                    locale: "uk",
+                    updated_at: "2026-10-01T10:00:00.000Z",
+                  };
+                }
+                if (sql.includes("SELECT locale FROM users")) return { locale: "uk" };
+                return null;
+              },
+              async all() {
+                return { results: [] };
+              },
+              async run() {
+                dbEvents.push({ sql, args });
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+
+    const unauthRes = await followupsPost({
+      request: new Request("https://evminovusa.com/api/admin/followups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId: "ord_1" }),
+      }),
+      env: { DB: mockDb, CRON_SECRET: "secret-cron-token" },
+    } as unknown as Parameters<typeof followupsPost>[0]);
+    expect(unauthRes.status).toBe(403);
+
+    const sentEmails: Array<{ to: string[]; subject: string; html: string }> = [];
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input) === "https://api.resend.com/emails" && init?.body) {
+        sentEmails.push(JSON.parse(String(init.body)));
+      }
+      return new Response(JSON.stringify({ id: "re_followup_1" }), { status: 200 });
+    });
+
+    const cronRes = await followupsPost({
+      request: new Request("https://evminovsboard.kyiv.ua/api/admin/followups", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer secret-cron-token",
+        },
+        body: JSON.stringify({ orderId: "ord_1" }),
+      }),
+      env: {
+        DB: mockDb,
+        CRON_SECRET: "secret-cron-token",
+        RESEND_API_KEY: "re_test_ua",
+      },
+    } as unknown as Parameters<typeof followupsPost>[0]);
+
+    expect(cronRes.status).toBe(200);
+    const json = (await cronRes.json()) as { ok: boolean; sentCount: number };
+    expect(json.ok).toBe(true);
+    expect(json.sentCount).toBe(1);
+    expect(sentEmails[0]?.to).toEqual(["ivan@example.ua"]);
+    expect(sentEmails[0]?.subject).toContain("EV-88881111");
+    expect(sentEmails[0]?.html).toContain("EV-REF-USRABC");
+    expect(dbEvents.some((e) => e.sql.includes("review_request_sent"))).toBe(true);
 
     fetchSpy.mockRestore();
   });

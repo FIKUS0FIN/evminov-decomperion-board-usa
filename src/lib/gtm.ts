@@ -87,7 +87,49 @@ export function resolveCloudflareAnalyticsToken(hostname?: string): string {
 const ATTRIBUTION_KEY = "evminov_attribution_v1";
 const FIRST_TOUCH_KEY = "evminov_attribution_first_v1";
 const FIRST_TOUCH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const REFERRAL_CODE_KEY = "evminov_referral_code_v1";
 const INTENT_KEY = "evminov_intent_v1";
+
+export const CROSS_DOMAIN_HOSTS = [
+  "evminovusa.com",
+  "evminovcanada.com",
+  "evminov.shop",
+  "evminovsboard.kyiv.ua",
+] as const;
+
+export function captureReferralCodeFromUrl(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("ref") || params.get("promo") || "").trim().toUpperCase();
+    if (/^[A-Z0-9-]{4,32}$/.test(raw)) {
+      window.localStorage.setItem(
+        REFERRAL_CODE_KEY,
+        JSON.stringify({ code: raw, expiresAt: Date.now() + FIRST_TOUCH_TTL_MS })
+      );
+      return raw;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return getStoredReferralCode();
+}
+
+export function getStoredReferralCode(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(REFERRAL_CODE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { code?: string; expiresAt?: number };
+    if (!parsed?.code || typeof parsed.expiresAt !== "number" || Date.now() > parsed.expiresAt) {
+      window.localStorage.removeItem(REFERRAL_CODE_KEY);
+      return null;
+    }
+    return parsed.code;
+  } catch {
+    return null;
+  }
+}
 const CLICK_DEDUP_WINDOW_MS = 350;
 
 let sessionStartMs = typeof performance !== "undefined" ? performance.now() : 0;
@@ -328,6 +370,10 @@ export function getAttributionPayload(): Record<string, string> {
   payload.paid_click_id = paidClickId;
   if (data.first_touch_source) {
     payload.first_touch_source = data.first_touch_source;
+  }
+  const refCode = getStoredReferralCode();
+  if (refCode) {
+    payload.referral_code = refCode;
   }
   return payload;
 }

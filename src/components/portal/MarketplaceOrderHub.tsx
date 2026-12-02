@@ -29,6 +29,75 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 import { sendGTMEvent } from "@/lib/gtm";
 
+export function deriveOwnerReferralCode(userId: string): string {
+  const clean = String(userId || "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toUpperCase();
+  return `EV-REF-${(clean || "SPINE1").padEnd(6, "X").slice(0, 6)}`;
+}
+
+const REFERRAL_BOX_COPY: Record<
+  Locale,
+  { title: string; desc: string; copyCode: string; copyLink: string; copied: string }
+> = {
+  en: {
+    title: "Share Evminov • Give 5% Off to Friends & Family",
+    desc: "Anyone using your personal code or link gets 5% off any Evminov Board on all 4 regional stores:",
+    copyCode: "Copy Code",
+    copyLink: "Copy Order Link",
+    copied: "Copied!",
+  },
+  es: {
+    title: "Comparte Evminov • 5% de Descuento para Amigos",
+    desc: "Cualquiera que use tu código o enlace obtiene 5% de descuento en cualquier Tabla Evminov:",
+    copyCode: "Copiar Código",
+    copyLink: "Copiar Enlace",
+    copied: "¡Copiado!",
+  },
+  fr: {
+    title: "Partager Evminov • 5 % de Remise pour vos Proches",
+    desc: "Vos proches bénéficient de 5 % de réduction avec votre code ou lien personnel :",
+    copyCode: "Copier le Code",
+    copyLink: "Copier le Lien",
+    copied: "Copié !",
+  },
+  de: {
+    title: "Evminov Empfehlen • 5 % Rabatt für Freunde & Familie",
+    desc: "Jeder, der Ihren Code oder Link nutzt, erhält 5 % Rabatt auf jedes Evminov Board:",
+    copyCode: "Code Kopieren",
+    copyLink: "Bestelllink Kopieren",
+    copied: "Kopiert!",
+  },
+  pl: {
+    title: "Poleć Evminov • 5% Zniżki dla Znajomych",
+    desc: "Każdy, kto użyje Twojego kodu lub linku, otrzyma 5% rabatu na dowolną Deskę Jewminowa:",
+    copyCode: "Kopiuj Kod",
+    copyLink: "Kopiuj Link",
+    copied: "Skopiowano!",
+  },
+  nl: {
+    title: "Deel Evminov • 5% Korting voor Vrienden & Familie",
+    desc: "Iedereen die uw persoonlijke code of link gebruikt krijgt 5% korting op elk Evminov Board:",
+    copyCode: "Kopieer Code",
+    copyLink: "Kopieer Link",
+    copied: "Gekopieerd!",
+  },
+  uk: {
+    title: "Поділіться Evminov • Знижка 5% для друзів та рідних",
+    desc: "Кожен, хто замовить Профілактор за вашим кодом або посиланням, отримає 5% знижки:",
+    copyCode: "Копіювати код",
+    copyLink: "Копіювати посилання",
+    copied: "Скопійовано!",
+  },
+  ru: {
+    title: "Поделитесь Evminov • Скидка 5% для друзей и близких",
+    desc: "Каждый, кто оформит заказ по вашему коду или ссылке, получит скидку 5% на любую доску:",
+    copyCode: "Копировать код",
+    copyLink: "Копировать ссылку",
+    copied: "Скопировано!",
+  },
+};
+
 const TIMELINE_STEPS = [
   "new",
   "operator_review",
@@ -656,6 +725,24 @@ export function MarketplaceOrderHub({
   const [newPassword, setNewPassword] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileMsg, setProfileMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [refCopied, setRefCopied] = useState<"code" | "link" | null>(null);
+
+  const ownerRefCode = deriveOwnerReferralCode(user.id);
+  const ownerRefLink = `${SITE_CONFIG.canonicalOrigin}${getLocalizedHref("/order/", lang)}?ref=${ownerRefCode}`;
+  const refCopy = REFERRAL_BOX_COPY[lang];
+
+  const handleCopyReferral = async (kind: "code" | "link", value: string) => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(value);
+        setRefCopied(kind);
+        sendGTMEvent("portal_referral_copy", { kind, code: ownerRefCode, locale: lang });
+        window.setTimeout(() => setRefCopied(null), 2500);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   const handleSendReply = async (orderId: string) => {
     const message = (replyText[orderId] || "").trim();
@@ -868,6 +955,36 @@ export function MarketplaceOrderHub({
               >
                 {authCopy.placeFirstOrder}
               </Link>
+            </div>
+          </div>
+
+          {/* OWNER REFERRAL / SHARE & EARN CARD */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-950">
+                <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+                <span>{refCopy.title}</span>
+              </p>
+              <p className="mt-0.5 text-xs text-slate-600">{refCopy.desc}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <code className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 font-mono text-xs font-black text-emerald-900">
+                {ownerRefCode}
+              </code>
+              <button
+                type="button"
+                onClick={() => void handleCopyReferral("code", ownerRefCode)}
+                className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+              >
+                {refCopied === "code" ? refCopy.copied : refCopy.copyCode}
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopyReferral("link", ownerRefLink)}
+                className="cursor-pointer rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-800"
+              >
+                {refCopied === "link" ? refCopy.copied : refCopy.copyLink}
+              </button>
             </div>
           </div>
 

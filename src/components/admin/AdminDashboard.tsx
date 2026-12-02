@@ -319,6 +319,7 @@ export function AdminDashboard() {
   const [editCustomerNotes, setEditCustomerNotes] = useState("");
   const [notifyCustomer, setNotifyCustomer] = useState(true);
   const [savingOrder, setSavingOrder] = useState(false);
+  const [sendingFollowup, setSendingFollowup] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingOrder, setDeletingOrder] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -628,6 +629,41 @@ export function AdminDashboard() {
       setToast(err instanceof Error ? err.message : "Помилка відправки");
     } finally {
       setSavingOrder(false);
+    }
+  };
+
+  const handleSendReviewRequest = async (orderId: string) => {
+    setSendingFollowup(true);
+    setToast(null);
+    try {
+      const res = await fetch("/api/admin/followups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ orderId }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        sentCount?: number;
+        results?: Array<{ status?: string }>;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Не вдалося надіслати запит на відгук");
+      }
+      const firstStatus = data.results?.[0]?.status;
+      if (firstStatus === "already_sent") {
+        setToast("Запит на відгук для цього замовлення вже надсилався раніше.");
+      } else if (data.sentCount && data.sentCount > 0) {
+        setToast("⭐ Запит на відгук, фото та персональний промокод 5% надіслано клієнту!");
+      } else {
+        setToast("Лист не надіслано (перевірте налаштування Resend або email клієнта).");
+      }
+      void loadOrders();
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Помилка надсилання запиту");
+    } finally {
+      setSendingFollowup(false);
     }
   };
 
@@ -1868,6 +1904,19 @@ export function AdminDashboard() {
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                       <span>{toast}</span>
                     </div>
+                  )}
+
+                  {selectedOrder.status === "delivered" && (
+                    <button
+                      type="button"
+                      disabled={sendingFollowup}
+                      onClick={() => void handleSendReviewRequest(selectedOrder.id)}
+                      className="w-full rounded-2xl border border-amber-300 bg-amber-50 py-2.5 text-xs font-black text-amber-950 transition hover:bg-amber-100 disabled:opacity-50"
+                    >
+                      {sendingFollowup
+                        ? "Надсилаємо запит..."
+                        : "⭐ Надіслати запит на відгук і фото (+5% код)"}
+                    </button>
                   )}
 
                   <button

@@ -23,6 +23,7 @@ export interface AuthEnv {
   META_TEST_EVENT_CODE?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_SECRET?: string;
+  CRON_SECRET?: string;
 }
 
 export interface RegionalEmailConfig {

@@ -6,14 +6,17 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
+  Code2,
   Home,
   Luggage,
   Mail,
+  Printer,
   Share2,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
   buildCalculatorShareText,
@@ -264,11 +267,261 @@ export const SIMPLE_CALC_COPY: Record<Locale, SimpleCalcCopy> = (
   return acc;
 }, {} as Record<Locale, SimpleCalcCopy>);
 
-export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
+const VIRAL_CALC_COPY: Record<
+  Locale,
+  {
+    printPosterBtn: string;
+    embedBtn: string;
+    embedHint: string;
+    embedCopyBtn: string;
+    embedCopiedBtn: string;
+    posterHeader: string;
+    posterAngle: string;
+    posterPull: string;
+    posterRelief: string;
+    posterBoard: string;
+    posterStarter: string;
+    posterDisclaimer: string;
+    studyBadge: string;
+    studyTitle: string;
+    studyDatasetCta: string;
+    colMethod: string;
+    colAngle: string;
+    colPressure: string;
+    colMuscles: string;
+    rows: Array<{ method: string; angle: string; pressure: string; muscles: string; highlight?: boolean }>;
+  }
+> = {
+  en: {
+    printPosterBtn: "Print / Save A4 Poster (PDF)",
+    embedBtn: "Embed on Site (</>)",
+    embedHint: "Free for clinics, physiotherapists & spine blogs — paste into any HTML page:",
+    embedCopyBtn: "Copy Embed HTML",
+    embedCopiedBtn: "Copied Embed Code!",
+    posterHeader: "Personal 14-Day Inclined Spine Protocol (8°–35° Head-Up)",
+    posterAngle: "Target Angle",
+    posterPull: "Axial Pull",
+    posterRelief: "Disc Unloading",
+    posterBoard: "Recommended Setup",
+    posterStarter: "14-Day Gentle Start: Days 1–3 warm-up (5–8 min), Days 4–14 smooth axial glides + free Glisson neck loop (8°–12°).",
+    posterDisclaimer: "General Wellness & Spine Conditioning Reference (HTS 9506.91.0030). Consult a clinician for acute pain or numbness.",
+    studyBadge: "2026 BIOMECHANICS STUDY • OPEN DATASET",
+    studyTitle: "Why 8°–35° Head-Up Inclined Timber Outperforms Passive Inversion & Floor Arches",
+    studyDatasetCta: "Inspect JSON Dataset",
+    colMethod: "Method",
+    colAngle: "Angle / Load",
+    colPressure: "Head & Eye Pressure",
+    colMuscles: "Deep Stabilizer Activation",
+    rows: [
+      { method: "Evminov Board (Head-Up Pine)", angle: "8°–35° (15%–57% BW)", pressure: "Zero head rush", muscles: "High active paraspinal training", highlight: true },
+      { method: "Ankle Inversion Table", angle: "60°–90° upside down", pressure: "Elevated cranial/eye spike", muscles: "Passive hang only" },
+      { method: "Pull-Up Bar Dead Hang", angle: "90° full gravity (100%)", pressure: "Neutral head, high grip strain", muscles: "Fatigues forearms before spine" },
+      { method: "Plastic Lumbar Arch", angle: "Sharp floor hyper-extension", pressure: "Neutral head", muscles: "Zero axial traction" },
+    ],
+  },
+  es: {
+    printPosterBtn: "Imprimir / Guardar Póster A4 (PDF)",
+    embedBtn: "Incrustar en Web (</>)",
+    embedHint: "Gratis para clínicas, fisioterapeutas y blogs de espalda:",
+    embedCopyBtn: "Copiar Código Embed",
+    embedCopiedBtn: "¡Código Copiado!",
+    posterHeader: "Protocolo Espinal Personal de 14 Días (8°–35° Cabeza Arriba)",
+    posterAngle: "Ángulo Ideal",
+    posterPull: "Tracción Axial",
+    posterRelief: "Descarga Discal",
+    posterBoard: "Modelo Recomendado",
+    posterStarter: "Inicio de 14 días: Días 1–3 adaptación suave (5–8 min), Días 4–14 elongación + Lazo Glisson cervical (8°–12°).",
+    posterDisclaimer: "Equipo de bienestar general (HTS 9506.91.0030). Consulta a tu médico ante síntomas agudos.",
+    studyBadge: "ESTUDIO BIOMECÁNICO 2026 • DATOS ABIERTOS",
+    studyTitle: "Comparativa de Descarga Inclinada 8°–35° frente a Inversión y Arcos de Suelo",
+    studyDatasetCta: "Ver Dataset JSON",
+    colMethod: "Método",
+    colAngle: "Ángulo / Carga",
+    colPressure: "Presión en Cabeza",
+    colMuscles: "Activación Muscular",
+    rows: [
+      { method: "Tabla Evminov (Cabeza Arriba)", angle: "8°–35° (15%–57% peso)", pressure: "Cero congestión craneal", muscles: "Alta activación profunda", highlight: true },
+      { method: "Mesa de Inversión", angle: "60°–90° boca abajo", pressure: "Picos de presión cefálica", muscles: "Solo tracción pasiva" },
+      { method: "Suspensión en Barra", angle: "90° carga completa (100%)", pressure: "Sin presión craneal, fatiga agarre", muscles: "Cansa manos antes que espalda" },
+      { method: "Arco Lumbar Plástico", angle: "Hiperextensión puntual", pressure: "Normal", muscles: "Sin tracción axial" },
+    ],
+  },
+  fr: {
+    printPosterBtn: "Imprimer / Poster A4 (PDF)",
+    embedBtn: "Intégrer sur Site (</>)",
+    embedHint: "Gratuit pour cliniques, kinés et blogs santé :",
+    embedCopyBtn: "Copier le Code",
+    embedCopiedBtn: "Code Copié !",
+    posterHeader: "Protocole Vertébral 14 Jours (8°–35° Tête en Haut)",
+    posterAngle: "Angle Cible",
+    posterPull: "Traction Axiale",
+    posterRelief: "Décharge Discale",
+    posterBoard: "Modèle Recommandé",
+    posterStarter: "Démarrage 14 jours : Jours 1–3 adaptation douce (5–8 min), Jours 4–14 élongation + Sangle Glisson (8°–12°).",
+    posterDisclaimer: "Équipement de bien-être général (HS 9506.91). Consultez un médecin en cas de douleur aiguë.",
+    studyBadge: "ÉTUDE BIOMÉCANIQUE 2026 • DONNÉES OUVERTES",
+    studyTitle: "Pourquoi l'Inclinaison 8°–35° Surpasse l'Inversion Passive et les Arcs Plastiques",
+    studyDatasetCta: "Voir Dataset JSON",
+    colMethod: "Méthode",
+    colAngle: "Angle / Charge",
+    colPressure: "Pression Crânienne",
+    colMuscles: "Activation Profonde",
+    rows: [
+      { method: "Planche Evminov (Tête Haute)", angle: "8°–35° (15–57 % poids)", pressure: "Zéro afflux sanguin", muscles: "Gainage paravertébral actif", highlight: true },
+      { method: "Table d'Inversion", angle: "60°–90° tête en bas", pressure: "Hausse pression crânienne", muscles: "Suspension passive uniquement" },
+      { method: "Barre de Traction", angle: "90° gravité totale (100 %)", pressure: "Tête neutre, fatigue poigne", muscles: "Avant-bras limitants" },
+      { method: "Pont Lombaire Plastique", angle: "Extension ponctuelle au sol", pressure: "Neutre", muscles: "Zéro traction axiale" },
+    ],
+  },
+  de: {
+    printPosterBtn: "A4-Poster Drucken / PDF",
+    embedBtn: "Auf Website Einbetten (</>)",
+    embedHint: "Kostenlos für Praxen, Physiotherapeuten & Blogs:",
+    embedCopyBtn: "Embed-Code Kopieren",
+    embedCopiedBtn: "Code Kopiert!",
+    posterHeader: "Persönliches 14-Tage-Entlastungsprotokoll (8°–35° Kopf oben)",
+    posterAngle: "Zielwinkel",
+    posterPull: "Axialer Zug",
+    posterRelief: "Bandscheiben-Entlastung",
+    posterBoard: "Empfohlenes Board",
+    posterStarter: "14-Tage-Start: Tage 1–3 Eingewöhnung (5–8 Min.), Tage 4–14 sanfte Streckung + Glisson-Schlinge (8°–12°).",
+    posterDisclaimer: "Allgemeines Wellness-Gerät (HS 9506.91). Bei akuten Beschwerden ärztlich abklären.",
+    studyBadge: "BIOMECHANIK-STUDIE 2026 • OFFENE DATEN",
+    studyTitle: "Warum 8°–35° Kopf-oben-Holz passiver Inversion & Hartplastikbögen überlegen ist",
+    studyDatasetCta: "JSON-Datensatz öffnen",
+    colMethod: "Methode",
+    colAngle: "Winkel / Last",
+    colPressure: "Kopf- & Augendruck",
+    colMuscles: "Tiefenmuskel-Aktivierung",
+    rows: [
+      { method: "Evminov Board (Kopf oben)", angle: "8°–35° (15–57 % Körpergewicht)", pressure: "Kein Blutstau im Kopf", muscles: "Hohe aktive Stabilisierung", highlight: true },
+      { method: "Inversionsbank (SportPlus/Teeter)", angle: "60°–90° kopfüber", pressure: "Spürbarer Druckanstieg", muscles: "Rein passives Aushängen" },
+      { method: "Klimmzugstange (Dead Hang)", angle: "90° volle Schwerkraft", pressure: "Kopf neutral, hohe Handlast", muscles: "Unterarme ermüden zuerst" },
+      { method: "Plastik-Rückenstrecker", angle: "Steiles Hohlkreuz am Boden", pressure: "Neutral", muscles: "Kein axialer Zug" },
+    ],
+  },
+  pl: {
+    printPosterBtn: "Drukuj Plakat A4 (PDF)",
+    embedBtn: "Osadź na Stronie (</>)",
+    embedHint: "Bezpłatnie dla gabinetów, fizjoterapeutów i blogów:",
+    embedCopyBtn: "Kopiuj Kod HTML",
+    embedCopiedBtn: "Skopiowano!",
+    posterHeader: "Osobisty 14-Dniowy Plan Odciążenia (8°–35° Głową w Górę)",
+    posterAngle: "Kąt Startowy",
+    posterPull: "Siła Osiowa",
+    posterRelief: "Odciążenie Dysków",
+    posterBoard: "Zalecany Zestaw",
+    posterStarter: "Start 14 dni: Dni 1–3 adaptacja (5–8 min), Dni 4–14 płynne ćwiczenia + Pętla Glissona (8°–12°).",
+    posterDisclaimer: "Sprzęt wellness (HS 9506.91). W ostrych stanach skonsultuj się z lekarzem.",
+    studyBadge: "BADANIE BIOMECHANICZNE 2026 • OTWARTE DANE",
+    studyTitle: "Dlaczego Kąt 8°–35° Przewyższa Inwersję i Plastikowe Mostki",
+    studyDatasetCta: "Zobacz Zbiór JSON",
+    colMethod: "Metoda",
+    colAngle: "Kąt / Obciążenie",
+    colPressure: "Ciśnienie w Głowie",
+    colMuscles: "Aktywacja Mięśni Głębokich",
+    rows: [
+      { method: "Deska Jewminowa (Głową w Górę)", angle: "8°–35° (15–57% masy)", pressure: "Zero napływu krwi", muscles: "Wysoka praca mięśni głębokich", highlight: true },
+      { method: "Ławka Inwersyjna", angle: "60°–90° głową w dół", pressure: "Wzrost ciśnienia w głowie", muscles: "Wyłącznie bierny zwis" },
+      { method: "Zwis na Drążku", angle: "90° pełna grawitacja", pressure: "Głowa neutralnie, duży chwyt", muscles: "Przedramiona męczą się szybciej" },
+      { method: "Plastikowy Łuk Lędźwiowy", angle: "Ostry przeprost na podłodze", pressure: "Neutralne", muscles: "Brak trakcji osiowej" },
+    ],
+  },
+  nl: {
+    printPosterBtn: "A4-Poster Printen (PDF)",
+    embedBtn: "Insluiten op Site (</>)",
+    embedHint: "Gratis voor fysiotherapiepraktijken en rugblogs:",
+    embedCopyBtn: "Kopieer Embedcode",
+    embedCopiedBtn: "Gekopieerd!",
+    posterHeader: "Persoonlijk 14-Daags Rugprotocol (8°–35° Hoofd Omhoog)",
+    posterAngle: "Doelhoek",
+    posterPull: "Axiale Trek",
+    posterRelief: "Schijfontlasting",
+    posterBoard: "Aanbevolen Model",
+    posterStarter: "14-Daagse Start: Dag 1–3 wennen (5–8 min), Dag 4–14 soepele oefeningen + Glisson-lus (8°–12°).",
+    posterDisclaimer: "Algemeen wellness-apparaat (HS 9506.91). Raadpleeg een arts bij acute klachten.",
+    studyBadge: "BIOMECHANISCHE STUDIE 2026 • OPEN DATA",
+    studyTitle: "Waarom 8°–35° Hout Beter Werkt dan Inversietafels & Kunststof Rugbogen",
+    studyDatasetCta: "Bekijk JSON-Dataset",
+    colMethod: "Methode",
+    colAngle: "Hoek / Belasting",
+    colPressure: "Hoofd- & Oogdruk",
+    colMuscles: "Diepe Spieractivatie",
+    rows: [
+      { method: "Evminov Board (Hoofd Omhoog)", angle: "8°–35° (15–57% gewicht)", pressure: "Geen bloeddrukstuw", muscles: "Hoge actieve stabilisatie", highlight: true },
+      { method: "Inversietafel", angle: "60°–90° ondersteboven", pressure: "Verhoogde hoofddruk", muscles: "Alleen passief hangen" },
+      { method: "Optrekstang Hang", angle: "90° volledige zwaartekracht", pressure: "Hoofd neutraal, zware grip", muscles: "Onderarmen verzuren eerst" },
+      { method: "Kunststof Rugboog", angle: "Scherpe vloerextensie", pressure: "Neutraal", muscles: "Geen axiale tractie" },
+    ],
+  },
+  uk: {
+    printPosterBtn: "Друк / Зберегти Постер А4 (PDF)",
+    embedBtn: "Вбудувати на сайт (</>)",
+    embedHint: "Безкоштовно для клінік, реабілітологів та блогів про спину:",
+    embedCopyBtn: "Копіювати Embed-код",
+    embedCopiedBtn: "Код скопійовано!",
+    posterHeader: "Персональний 14-денний план розвантаження (8°–35° головою вгору)",
+    posterAngle: "Стартовий кут",
+    posterPull: "Осьова тяга",
+    posterRelief: "Розвантаження",
+    posterBoard: "Оптимальна модель",
+    posterStarter: "М’який старт: дні 1–3 адаптація (5–8 хв), дні 4–14 плавне витяжіння + Петля Гліссона (8°–12°).",
+    posterDisclaimer: "Загальнооздоровче обладнання. При гострому болю чи онімінні проконсультуйтеся з лікарем.",
+    studyBadge: "БІОМЕХАНІЧНЕ ПОРІВНЯННЯ 2026 • ВІДКРИТИЙ ДАТАСЕТ",
+    studyTitle: "Чому похиле дерево 8°–35° переважає інверсійний стіл та пластикові містки",
+    studyDatasetCta: "Відкрити JSON-датасет",
+    colMethod: "Метод",
+    colAngle: "Кут / Навантаження",
+    colPressure: "Тиск у голові й очах",
+    colMuscles: "Робота глибоких м’язів",
+    rows: [
+      { method: "Дошка Євмінова (головою вгору)", angle: "8°–35° (15%–57% ваги)", pressure: "Без припливу крові", muscles: "Висока активна стабілізація", highlight: true },
+      { method: "Інверсійний стіл", angle: "60°–90° головою вниз", pressure: "Різкий стрибок тиску", muscles: "Тільки пасивне висіння" },
+      { method: "Вис на турніку", angle: "90° повна вага тіла (100%)", pressure: "Голова рівно, спазм кистей", muscles: "Руки втомлюються швидше спини" },
+      { method: "Пластиковий місток", angle: "Локальний прогин на підлозі", pressure: "Нейтральний", muscles: "Немає осьового витяжіння" },
+    ],
+  },
+  ru: {
+    printPosterBtn: "Печать / Сохранить Постер А4 (PDF)",
+    embedBtn: "Встроить на сайт (</>)",
+    embedHint: "Бесплатно для клиник, реабилитологов и блогов о спине:",
+    embedCopyBtn: "Копировать Embed-код",
+    embedCopiedBtn: "Код скопирован!",
+    posterHeader: "Персональный 14-дневный план разгрузки (8°–35° головой вверх)",
+    posterAngle: "Стартовый угол",
+    posterPull: "Осевая тяга",
+    posterRelief: "Разгрузка дисков",
+    posterBoard: "Рекомендуемая модель",
+    posterStarter: "Мягкий старт: дни 1–3 адаптация (5–8 мин), дни 4–14 плавное вытяжение + Петля Глиссона (8°–12°).",
+    posterDisclaimer: "Общеоздоровительное оборудование. При острой боли или онемении проконсультируйтесь с врачом.",
+    studyBadge: "БИОМЕХАНИЧЕСКОЕ СРАВНЕНИЕ 2026 • ОТКРЫТЫЙ ДАТАСЕТ",
+    studyTitle: "Почему наклонное дерево 8°–35° превосходит инверсионный стол и пластиковые мостики",
+    studyDatasetCta: "Открыть JSON-датасет",
+    colMethod: "Метод",
+    colAngle: "Угол / Нагрузка",
+    colPressure: "Давление в голове",
+    colMuscles: "Работа глубоких мышц",
+    rows: [
+      { method: "Доска Евминова (головой вверх)", angle: "8°–35° (15%–57% веса)", pressure: "Без прилива крови", muscles: "Высокая активная стабилизация", highlight: true },
+      { method: "Инверсионный стол", angle: "60°–90° головой вниз", pressure: "Скачок внутричерепного давления", muscles: "Только пассивный вис" },
+      { method: "Вис на турнике", angle: "90° полный вес тела (100%)", pressure: "Голова ровно, нагрузка на хват", muscles: "Предплечья устают раньше спины" },
+      { method: "Пластиковый мостик", angle: "Резкий прогиб на полу", pressure: "Нейтральное", muscles: "Нет осевого вытяжения" },
+    ],
+  },
+};
+
+export function BiomechanicalCalculator({
+  lang,
+  embedded = false,
+}: {
+  lang: Locale;
+  embedded?: boolean;
+}) {
   const dict = getDictionary(lang);
   const c = dict.calculatorUi;
   const cx = CALCULATOR_COPY[lang];
   const sc = SIMPLE_CALC_COPY[lang];
+  const vc = VIRAL_CALC_COPY[lang];
   const { applyHsaSavings } = useHsaSavings();
 
   const [goal, setGoal] = useState<ConditionGoal>("hernia");
@@ -276,6 +529,8 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const [portable, setPortable] = useState(false);
   const [angleOverride, setAngleOverride] = useState<number | null>(null);
   const [showProtocolDrawer, setShowProtocolDrawer] = useState(false);
+  const [showEmbedBox, setShowEmbedBox] = useState(false);
+  const [embedCopied, setEmbedCopied] = useState(false);
 
   const [leadEmail, setLeadEmail] = useState("");
   const [leadSent, setLeadSent] = useState(false);
@@ -369,6 +624,69 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
     boardRec.width === "wide"
       ? baseOrderHref.replace("#order-form", "&width=wide#order-form")
       : baseOrderHref;
+
+  const handlePrintPoster = () => {
+    if (typeof window === "undefined") return;
+    const calcUrl = getCanonicalUrl("/calculator/", lang);
+    const pullLabel =
+      IS_EUROPE || IS_UKRAINE
+        ? `${lbsToKg(physics.netTractionLbs)} kg (${physics.percentBodyWeight}%)`
+        : `${physics.netTractionLbs} lbs (${physics.percentBodyWeight}%)`;
+    sendGTMEvent("calculator_poster_print", {
+      goal,
+      angle,
+      product_slug: matchedProduct.slug,
+      locale: lang,
+    });
+    const w = window.open("", "_blank", "width=760,height=920");
+    if (!w) return;
+    w.document.write(`<!DOCTYPE html>
+<html><head><meta charset="utf-8"/><title>${vc.posterHeader}</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 24px; max-width: 720px; }
+  .hdr { background: #0b1f3a; color: #fff; padding: 22px; border-radius: 14px; }
+  .hdr h1 { margin: 8px 0 0; font-size: 22px; }
+  .badge { display: inline-block; background: #064e3b; color: #6ee7b7; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .card { border: 1px solid #cbd5e1; border-top: 4px solid #059669; border-radius: 12px; padding: 14px; text-align: center; }
+  .val { font-size: 26px; font-weight: 900; color: #059669; }
+  .lbl { font-size: 12px; font-weight: 700; color: #475569; margin-top: 4px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #f8fafc; }
+  .foot { font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 16px; }
+</style></head><body>
+  <div class="hdr">
+    <span class="badge">${SITE_CONFIG.brandName.toUpperCase()}</span>
+    <h1>${vc.posterHeader}</h1>
+    <p style="margin:6px 0 0;color:#cbd5e1;font-size:13px;">${localizedInclineRec.label}</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="val">${angle}°</div><div class="lbl">${vc.posterAngle} (${inclineRec.startAngle}°–${inclineRec.maxAngle}°)</div></div>
+    <div class="card"><div class="val">${pullLabel}</div><div class="lbl">${vc.posterPull}</div></div>
+    <div class="card"><div class="val">-${physics.estimatedDiscUnloadingPct}%</div><div class="lbl">${vc.posterRelief}</div></div>
+  </div>
+  <div class="box"><strong>${vc.posterBoard}:</strong> ${localizedProduct.name} (${formatUSD(shownDirect, lang)})</div>
+  <div class="box">${vc.posterStarter}</div>
+  <div class="foot">${vc.posterDisclaimer}<br/>${calcUrl} • ${SITE_CONFIG.supportEmail}</div>
+  <script>window.print();</script>
+</body></html>`);
+    w.document.close();
+  };
+
+  const embedSnippet = `<iframe src="${SITE_CONFIG.canonicalOrigin}/embed/calculator/" width="100%" height="860" style="border:0;border-radius:16px;" loading="lazy" title="Evminov Spine Angle Calculator"></iframe>\n<p><a href="${SITE_CONFIG.canonicalOrigin}/calculator/" target="_blank" rel="noopener">Powered by Evminov Spine Biomechanics</a></p>`;
+
+  const handleCopyEmbed = async () => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(embedSnippet);
+        setEmbedCopied(true);
+        sendGTMEvent("calculator_embed_copy", { locale: lang });
+        window.setTimeout(() => setEmbedCopied(false), 3000);
+      }
+    } catch {
+      // clipboard denied
+    }
+  };
 
   const handleShareProtocol = async () => {
     const shareUrl = `${getCanonicalUrl("/calculator/", lang)}?goal=${goal}&weight=${weightLbs}&angle=${angle}`;
@@ -942,9 +1260,98 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                 </button>
               </div>
             )}
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={handlePrintPoster}
+                className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+              >
+                <Printer className="h-3.5 w-3.5 text-emerald-400" />
+                <span>{vc.printPosterBtn}</span>
+              </button>
+              {!embedded && (
+                <button
+                  type="button"
+                  aria-expanded={showEmbedBox}
+                  onClick={() => setShowEmbedBox((prev) => !prev)}
+                  className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+                >
+                  <Code2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>{vc.embedBtn}</span>
+                </button>
+              )}
+            </div>
+
+            {!embedded && showEmbedBox && (
+              <div className="space-y-2 rounded-2xl border border-white/15 bg-white/5 p-3">
+                <p className="text-[11px] text-slate-300">{vc.embedHint}</p>
+                <pre className="overflow-x-auto rounded-lg bg-slate-950 p-2 text-[10px] text-emerald-300">
+                  {embedSnippet}
+                </pre>
+                <button
+                  type="button"
+                  onClick={handleCopyEmbed}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-teal-500"
+                >
+                  <Code2 className="h-3.5 w-3.5" />
+                  <span>{embedCopied ? vc.embedCopiedBtn : vc.embedCopyBtn}</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
+
+      {!embedded && (
+        <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-emerald-800">
+                {vc.studyBadge}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-black text-slate-950">
+                {vc.studyTitle}
+              </h3>
+            </div>
+            <a
+              href="/datasets/evminov-axial-traction-biomechanics.json"
+              target="_blank"
+              rel="noopener"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-slate-100"
+            >
+              {vc.studyDatasetCta} →
+            </a>
+          </div>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-500">
+                  <th className="py-2 pr-3 font-bold">{vc.colMethod}</th>
+                  <th className="py-2 pr-3 font-bold">{vc.colAngle}</th>
+                  <th className="py-2 pr-3 font-bold">{vc.colPressure}</th>
+                  <th className="py-2 font-bold">{vc.colMuscles}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {vc.rows.map((r) => (
+                  <tr
+                    key={r.method}
+                    className={`border-b border-slate-100 ${
+                      r.highlight ? "bg-emerald-50/70 font-semibold text-slate-950" : "text-slate-700"
+                    }`}
+                  >
+                    <td className="py-2.5 pr-3 font-bold">{r.method}</td>
+                    <td className="py-2.5 pr-3">{r.angle}</td>
+                    <td className="py-2.5 pr-3">{r.pressure}</td>
+                    <td className="py-2.5">{r.muscles}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

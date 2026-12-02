@@ -335,8 +335,9 @@ export function localizeLlmsTxt(
       "- [Evminov + Glisson Loop vs. Neck Cloud, Callixe & Neck Hammock](https://evminov.shop/compare/evminov-vs-neck-cloud-callixe-and-neck-hammock/)",
       "- [Evminov Pine Board vs. Adjustable Back Stretchers & Posture Correctors](https://evminov.shop/compare/evminov-vs-adjustable-back-stretchers-and-posture-correctors/)",
       "- [Interactive Incline Angle & Width Calculator](https://evminov.shop/calculator/)",
+      "- [Embeddable Biomechanics Calculator Widget for EU Clinics](https://evminov.shop/embed/calculator/)",
       "- [Clinics & Physiotherapy Partner Pricing (B2B EUR)](https://evminov.shop/clinics/)",
-      "- [Europe Google Shopping / Merchant Feed](https://evminov.shop/merchant-feed.xml)",
+      "- **Google Shopping / Merchant Feeds (EU):** `/merchant-feed.xml` (EN), `/de/merchant-feed.xml` (DE/AT/CH), `/pl/merchant-feed.xml` (PL), `/nl/merchant-feed.xml` (NL/BE), `/fr/merchant-feed.xml` (FR), `/es/merchant-feed.xml` (ES), `/uk/merchant-feed.xml` (UK), `/ru/merchant-feed.xml` (RU)",
       "- **APIs:** `GET https://evminov.shop/api/ask?q=Bandscheibenvorfall&lang=de` | `POST https://evminov.shop/api/chat` | `POST https://evminov.shop/api/mcp`",
     ].join("\n");
 
@@ -626,6 +627,14 @@ export function isStaticMediaPath(pathname: string): boolean {
 
 export function isNextRscPayloadPath(pathname: string): boolean {
   return /\/__next\.[^/]+\.txt$/i.test(pathname);
+}
+
+export function applyEmbedFrameHeaders(headers: Headers, pathname: string): void {
+  if (!pathname.startsWith("/embed/")) return;
+  headers.delete("X-Frame-Options");
+  const baseCsp =
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors *;";
+  headers.set("Content-Security-Policy", baseCsp);
 }
 
 export function getHtmlCacheControl(pathname: string, status: number): string {
@@ -1015,6 +1024,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     "Permissions-Policy",
     'camera=(self), microphone=(self), geolocation=(), payment=(self "https://js.stripe.com" "https://checkout.stripe.com"), usb=()'
   );
+  applyEmbedFrameHeaders(newHeaders, url.pathname);
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/images/") ||

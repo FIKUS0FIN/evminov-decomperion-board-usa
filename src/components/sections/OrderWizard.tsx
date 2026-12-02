@@ -66,11 +66,26 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import {
   Ga4Item,
   getAttributionSummary,
+  getStoredReferralCode,
   sendEcommerceEvent,
   sendGTMEvent,
   setClarityTag,
   trackLeadEvent,
 } from "@/lib/gtm";
+
+const PROMO_UI_COPY: Record<
+  Locale,
+  { toggle: string; placeholder: string; apply: string; applied: string; invalid: string; remove: string; discountLine: string }
+> = {
+  en: { toggle: "Have a promo or friend referral code?", placeholder: "e.g. EVMINOV5 or EV-REF-...", apply: "Apply", applied: "Applied", invalid: "Code not recognized", remove: "Remove", discountLine: "Promo Discount" },
+  es: { toggle: "¿Tienes código promocional o de referido?", placeholder: "ej. EVMINOV5 o EV-REF-...", apply: "Aplicar", applied: "Aplicado", invalid: "Código no válido", remove: "Quitar", discountLine: "Descuento Promo" },
+  fr: { toggle: "Code promo ou parrainage ?", placeholder: "ex. EVMINOV5 ou EV-REF-...", apply: "Appliquer", applied: "Appliqué", invalid: "Code non valide", remove: "Retirer", discountLine: "Remise Promo" },
+  de: { toggle: "Promo- oder Empfehlungscode vorhanden?", placeholder: "z.B. EVMINOV5 oder EV-REF-...", apply: "Einlösen", applied: "Aktiv", invalid: "Code ungültig", remove: "Entfernen", discountLine: "Aktionsrabatt" },
+  pl: { toggle: "Masz kod rabatowy lub polecający?", placeholder: "np. EVMINOV5 lub EV-REF-...", apply: "Zastosuj", applied: "Aktywny", invalid: "Nieprawidłowy kod", remove: "Usuń", discountLine: "Rabat" },
+  nl: { toggle: "Heeft u een kortings- of vriendencode?", placeholder: "bijv. EVMINOV5 of EV-REF-...", apply: "Toepassen", applied: "Actief", invalid: "Ongeldige code", remove: "Verwijderen", discountLine: "Korting" },
+  uk: { toggle: "Маєте промокод або реферальний код?", placeholder: "напр. EVMINOV5 або EV-REF-...", apply: "Застосувати", applied: "Застосовано", invalid: "Код не знайдено", remove: "Прибрати", discountLine: "Знижка за промокодом" },
+  ru: { toggle: "Есть промокод или реферальный код?", placeholder: "напр. EVMINOV5 или EV-REF-...", apply: "Применить", applied: "Применён", invalid: "Код не найден", remove: "Убрать", discountLine: "Скидка по промокоду" },
+};
 
 interface FastOrderCopy {
   step1Label: string;
@@ -574,6 +589,15 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [recording, setRecording] = useState(false);
+  const [showPromo, setShowPromo] = useState(false);
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string;
+    discountPct: number;
+    label: string;
+  } | null>(null);
+  const [promoError, setPromoError] = useState("");
+  const [promoChecking, setPromoChecking] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mountedAtRef = useRef<number>(0);
   const beginCheckoutTrackedRef = useRef(false);
@@ -667,6 +691,37 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     const qsStep = Number(qs.get("step"));
     if (qsStep === 2 || qsStep === 3 || qsStep === 4) {
       setStep(2);
+    }
+
+    const initialRefCode = (qs.get("ref") || qs.get("promo") || getStoredReferralCode() || "")
+      .trim()
+      .toUpperCase();
+    if (/^[A-Z0-9-]{4,32}$/.test(initialRefCode)) {
+      setPromoInput(initialRefCode);
+      setShowPromo(true);
+      void (async () => {
+        try {
+          const res = await fetch(
+            `/api/promo/validate?code=${encodeURIComponent(initialRefCode)}`
+          );
+          if (!res.ok) return;
+          const data = (await res.json()) as {
+            valid?: boolean;
+            code?: string;
+            discountPct?: number;
+            label?: string;
+          };
+          if (data.valid && data.code && data.discountPct) {
+            setAppliedPromo({
+              code: data.code,
+              discountPct: data.discountPct,
+              label: data.label || data.code,
+            });
+          }
+        } catch {
+          // ignore network errors during silent hydration
+        }
+      })();
     }
 
     try {
@@ -885,8 +940,47 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     (sum, item) => sum + item.priceUsd,
     0
   );
-  const totalUsd = boardPrice + accessoriesTotal + longHaulSurcharge;
+  const promoDiscount = appliedPromo
+    ? Math.round(boardPrice * (appliedPromo.discountPct / 100))
+    : 0;
+  const totalUsd = Math.max(0, boardPrice + accessoriesTotal + longHaulSurcharge - promoDiscount);
   const estimatedHsaNet = calculateHsaPrice(totalUsd);
+
+  const promoCopy = PROMO_UI_COPY[lang];
+  const handleValidatePromo = async (codeRaw?: string) => {
+    const code = (codeRaw ?? promoInput).trim().toUpperCase();
+    if (!code) return;
+    setPromoChecking(true);
+    setPromoError("");
+    try {
+      const res = await fetch(`/api/promo/validate?code=${encodeURIComponent(code)}`);
+      const data = (await res.json()) as {
+        valid?: boolean;
+        code?: string;
+        discountPct?: number;
+        label?: string;
+      };
+      if (res.ok && data.valid && data.code && data.discountPct) {
+        setAppliedPromo({
+          code: data.code,
+          discountPct: data.discountPct,
+          label: data.label || data.code,
+        });
+        sendGTMEvent("promo_code_applied", {
+          promo_code: data.code,
+          discount_pct: data.discountPct,
+          locale: lang,
+        });
+      } else {
+        setAppliedPromo(null);
+        setPromoError(promoCopy.invalid);
+      }
+    } catch {
+      setPromoError(promoCopy.invalid);
+    } finally {
+      setPromoChecking(false);
+    }
+  };
 
   // Track 2-step order funnel progression & auth state
   useEffect(() => {
@@ -1172,6 +1266,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     const combinedNotes = [
       uaPrefsSummary,
       addonsSummary,
+      appliedPromo && promoDiscount > 0
+        ? `Promo: ${appliedPromo.code} (-${appliedPromo.discountPct}% / -${formatUSD(promoDiscount, lang)})`
+        : "",
       longHaulSurcharge > 0
         ? `Destination Zone: ${destZone} (+${formatUSD(longHaulSurcharge, lang)} air-freight surcharge)`
         : "",
@@ -1202,6 +1299,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           includeStand,
           includeHsaDoc,
           totalUsd,
+          ...(appliedPromo ? { promoCode: appliedPromo.code, discountAmount: promoDiscount } : {}),
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -2050,6 +2148,64 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   )}
                 </div>
 
+                {/* Collapsible Promo / Referral Code */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={showPromo}
+                    onClick={() => setShowPromo((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-emerald-800 hover:underline"
+                  >
+                    <span>{promoCopy.toggle}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        showPromo ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {showPromo && (
+                    <div className="mt-2 space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={promoInput}
+                          onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                          placeholder={promoCopy.placeholder}
+                          className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-slate-900"
+                        />
+                        <button
+                          type="button"
+                          disabled={promoChecking}
+                          onClick={() => void handleValidatePromo()}
+                          className="cursor-pointer rounded-xl bg-[#0B1F3A] px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-teal-800 disabled:opacity-50"
+                        >
+                          {promoCopy.apply}
+                        </button>
+                      </div>
+                      {appliedPromo && (
+                        <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+                          <span>
+                            ✓ {appliedPromo.code} — {appliedPromo.label}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedPromo(null);
+                              setPromoInput("");
+                            }}
+                            className="cursor-pointer underline"
+                          >
+                            {promoCopy.remove}
+                          </button>
+                        </div>
+                      )}
+                      {promoError && (
+                        <p className="text-xs font-semibold text-red-700">{promoError}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 {/* Stripe Trust Notice */}
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
                   <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
@@ -2121,6 +2277,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <span>{intl.surchargeLine}</span>
                 <span className="shrink-0 font-bold">
                   +{formatUSD(longHaulSurcharge, lang)}
+                </span>
+              </div>
+            )}
+            {promoDiscount > 0 && appliedPromo && (
+              <div className="flex justify-between gap-2 text-xs text-emerald-400">
+                <span>
+                  {promoCopy.discountLine} ({appliedPromo.code})
+                </span>
+                <span className="shrink-0 font-bold">
+                  -{formatUSD(promoDiscount, lang)}
                 </span>
               </div>
             )}

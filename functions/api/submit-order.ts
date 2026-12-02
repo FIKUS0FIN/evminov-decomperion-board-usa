@@ -303,6 +303,12 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const address = String(payload.address || "").trim().slice(0, 220);
     const notes = String(payload.notes || "").trim().slice(0, 5000);
     const rawSubmittedLang = String(payload.lang || "en").slice(0, 10);
+    const promoCode = String(payload.promoCode || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9-]/g, "")
+      .slice(0, 32);
+    const discountAmount = Math.max(0, Number(payload.discountAmount || 0) || 0);
 
     if (mode === "order_reservation" && !name) {
       return new Response(
@@ -546,6 +552,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         `Товар: ${productName} (${finish})`,
         `Доставка: ${shipping}${includeStand ? " + Стійка" : ""}`,
         totalUsd > 0 ? `Орієнтовна сума: ${fmtOrderTotal(totalUsd)}` : "",
+        promoCode ? `Промокод: ${promoCode}${discountAmount > 0 ? ` (-${fmtOrderTotal(discountAmount)})` : ""}` : "",
         `HSA/FSA чек: ${includeHsaDoc ? "Так" : "Ні"}`,
         `Ім'я: ${name || "—"}`,
         `Email: ${email}`,

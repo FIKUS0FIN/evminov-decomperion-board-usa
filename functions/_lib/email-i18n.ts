@@ -711,3 +711,338 @@ export function getProtocolLeadPlNlCopy(
     shippingNote: "Aangetekende koeriersbezorging voor vouwborden (0% EU-invoerrecht onder HS 9506.91). 1 jaar garantie.",
   };
 }
+
+function escapeMailHtml(s: string): string {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+interface OnboardingCopy {
+  badge: string;
+  title: string;
+  intro: string;
+  steps: [string, string, string];
+  cta: string;
+}
+
+const DELIVERED_ONBOARDING_COPY: Record<EmailLocale, OnboardingCopy> = {
+  en: {
+    badge: "Days 1–7 Quick-Start Checklist",
+    title: "Your Evminov Board Has Arrived — Start Gently (8°–12°)",
+    intro: "To let your paraspinal muscles and discs adapt smoothly during the first week:",
+    steps: [
+      "Verify mounting hooks or Ladder Stand lock pins before the first session.",
+      "Set a gentle 8°–12° angle for Days 1–7: 3–5 minutes per session, 1–2 times daily, breathing calmly with relaxed shoulders.",
+      "Avoid sudden jumps or pushing into sharp pain. Log angle & comfort in your Patient Portal.",
+    ],
+    cta: "Open Setup & Training Checklist →",
+  },
+  es: {
+    badge: "Guía Rápida Días 1–7",
+    title: "Su Tabla Evminov Ha Llegado — Comience Suavemente (8°–12°)",
+    intro: "Para que su musculatura paravertebral y discos se adapten progresivamente:",
+    steps: [
+      "Verifique la fijación de los ganchos de pared o la escalera antes de usar.",
+      "Use un ángulo suave de 8°–12° los días 1–7: 3–5 minutos, 1–2 veces al día, sin dolor agudo.",
+      "Registre su ángulo diario y siga la guía ilustrada en su Portal de Paciente.",
+    ],
+    cta: "Abrir Guía de Inicio en el Portal →",
+  },
+  fr: {
+    badge: "Guide Rapide Jours 1–7",
+    title: "Votre Planche Evminov Est Arrivée — Démarrez en Douceur (8°–12°)",
+    intro: "Pour habituer progressivement vos muscles profonds du dos durant la première semaine :",
+    steps: [
+      "Vérifiez la fixation murale ou les goupilles de sécurité du support avant la 1ʳᵉ séance.",
+      "Réglez une pente douce de 8°–12° (3–5 min, 1 à 2 fois/jour) sans jamais forcer sur une douleur.",
+      "Suivez votre checklist et vos séances guidées depuis votre Portail Client.",
+    ],
+    cta: "Ouvrir la Checklist d'Installation →",
+  },
+  de: {
+    badge: "Schnellstart Tage 1–7",
+    title: "Ihr Evminov-Brett Ist Angekommen — Sanft Starten (8°–12°)",
+    intro: "So gewöhnen sich Ihre tiefe Rückenmuskulatur und Bandscheiben optimal ein:",
+    steps: [
+      "Wandhaken bzw. Sprossenleiter-Arretierung vor dem ersten Training fest prüfen.",
+      "In Woche 1 mit flachem Winkel (8°–12°) starten: 3–5 Minuten ruhig atmen, ohne Schmerz.",
+      "Montage-Checkliste und Übungsprotokolle direkt im Patientenportal aufrufen.",
+    ],
+    cta: "Einrichtungs-Checkliste Öffnen →",
+  },
+  pl: {
+    badge: "Szybki Start Dni 1–7",
+    title: "Twoja Deska Evminowa Dotarła — Zacznij Spokojnie (8°–12°)",
+    intro: "Aby bezpiecznie rozluźnić mięśnie przykręgosłupowe w pierwszym tygodniu:",
+    steps: [
+      "Przed pierwszym użyciem sprawdź stabilność haków ściennych lub stojaka.",
+      "Ustaw łagodny kąt 8°–12° na 3–5 minut (1–2 razy dziennie) bez gwałtownych ruchów.",
+      "Otwórz listę kontrolną montażu i dziennik postępów w Panelu Klienta.",
+    ],
+    cta: "Otwórz Instrukcję Startową →",
+  },
+  nl: {
+    badge: "Snelstart Dag 1–7",
+    title: "Uw Evminov-Bord Is Bezorgd — Begin Rustig (8°–12°)",
+    intro: "Laat uw diepe rugspieren en tussenwervelschijven in week 1 geleidelijk wennen:",
+    steps: [
+      "Controleer voor de eerste sessie altijd de muurhaken of de vergrendeling van de standaard.",
+      "Start met een lichte hoek van 8°–12° (3–5 minuten, 1–2x per dag) zonder pijn te forceren.",
+      "Bekijk de montage-checklist en oefengids in uw Patiëntenportaal.",
+    ],
+    cta: "Open Startgids in Portaal →",
+  },
+  uk: {
+    badge: "Чек-лист перших 7 днів",
+    title: "Ваш Профілактор Євмінова доставлено — починайте плавно (8°–12°)",
+    intro: "Щоб глибокі м’язи спини та міжхребцеві диски комфортно адаптувалися у 1-й тиждень:",
+    steps: [
+      "Перед першим заняттям перевірте надійність дюбель-гаків або фіксаторів стійки-драбинки.",
+      "Почніть із м’якого кута 8°–12°: 3–5 хвилин 1–2 рази на день, плавне дихання, без різких рухів та гострого болю.",
+      "Відкрийте покрокову інструкцію монтажу та щоденник занять у Кабінеті пацієнта.",
+    ],
+    cta: "Відкрити інструкцію у Кабінеті →",
+  },
+  ru: {
+    badge: "Чек-лист первых 7 дней",
+    title: "Ваш Профилактор Евминова доставлен — начинайте плавно (8°–12°)",
+    intro: "Чтобы глубокие мышцы спины и диски мягко адаптировались в первую неделю:",
+    steps: [
+      "Перед первым занятием проверьте фиксацию настенных крюков или замков стойки-лесенки.",
+      "Начните с мягкого угла 8°–12°: 3–5 минут 1–2 раза в день, без резких движений и боли.",
+      "Откройте пошаговую инструкцию установки и дневник занятий в Личном кабинете.",
+    ],
+    cta: "Открыть инструкцию в Кабинете →",
+  },
+};
+
+export function getDeliveredOnboardingHtml(
+  lang: EmailLocale,
+  _cfg: { isCanada: boolean; isEurope: boolean; isUkraine: boolean },
+  portalUrl: string
+): string {
+  const c = DELIVERED_ONBOARDING_COPY[lang] || DELIVERED_ONBOARDING_COPY.en;
+  return `
+    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:16px 18px;margin:16px 0;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;font-weight:800;">${escapeMailHtml(c.badge)}</div>
+      <div style="font-size:16px;font-weight:800;color:#0f172a;margin:4px 0 8px;">${escapeMailHtml(c.title)}</div>
+      <p style="margin:0 0 8px;font-size:13px;color:#334155;">${escapeMailHtml(c.intro)}</p>
+      <ol style="margin:0 0 12px;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.55;">
+        <li style="margin-bottom:4px;">${escapeMailHtml(c.steps[0])}</li>
+        <li style="margin-bottom:4px;">${escapeMailHtml(c.steps[1])}</li>
+        <li>${escapeMailHtml(c.steps[2])}</li>
+      </ol>
+      <a href="${escapeMailHtml(portalUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:8px;">${escapeMailHtml(c.cta)}</a>
+    </div>`;
+}
+
+export interface ReviewRequestCopy {
+  subject: (orderRef: string) => string;
+  tag: string;
+  hello: string;
+  intro: (orderRef: string, productName: string) => string;
+  askBody: string;
+  photoTip: string;
+  referralHeadline: string;
+  referralDesc: string;
+  referralLabel: string;
+  portalCta: string;
+  replyHint: string;
+}
+
+const REVIEW_REQUEST_COPY: Record<EmailLocale, ReviewRequestCopy> = {
+  en: {
+    subject: (ref) => `How is your Evminov Board? Quick check-in & 5% friend pass (${ref})`,
+    tag: "2-Week Spine Check-In",
+    hello: "Hello",
+    intro: (ref, product) =>
+      `It has been a couple of weeks since your <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}) arrived.`,
+    askBody:
+      "If you have 30 seconds, simply reply to this email or leave a quick note in your Portal about how your gentle decompression routine feels.",
+    photoTip:
+      "Home setup photos (on a wall hook or Ladder Stand) help future buyers see how compact the board fits in a real room — feel free to attach one in reply!",
+    referralHeadline: "Give 5% Off to a Friend or Clinic",
+    referralDesc:
+      "Share your personal owner referral code below — anyone ordering a board gets 5% off, and our team prioritizes your referrals:",
+    referralLabel: "Your Owner Code",
+    portalCta: "Leave Note or Copy Referral Link →",
+    replyHint: "Or simply reply to this email — our specialist team reads every message.",
+  },
+  es: {
+    subject: (ref) => `¿Cómo va su Tabla Evminov? Seguimiento y cupón 5% (${ref})`,
+    tag: "Seguimiento 2 Semanas",
+    hello: "Hola",
+    intro: (ref, product) =>
+      `Han pasado dos semanas desde que recibió su <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}).`,
+    askBody:
+      "¿Cómo se siente con sus primeros ejercicios? Responda a este correo con su comentario breve.",
+    photoTip:
+      "Una foto de cómo instaló la tabla en casa ayuda muchísimo a otros clientes a visualizar el espacio necesario.",
+    referralHeadline: "Regale un 5% de Descuento",
+    referralDesc:
+      "Comparta su código personal de propietario para que amigos o fisioterapeutas reciban 5% en su tabla:",
+    referralLabel: "Su Código Personal",
+    portalCta: "Abrir Portal y Enlace de Referido →",
+    replyHint: "También puede responder directamente a este correo.",
+  },
+  fr: {
+    subject: (ref) => `Vos premières semaines avec Evminov ? + Code -5% (${ref})`,
+    tag: "Suivi à 2 Semaines",
+    hello: "Bonjour",
+    intro: (ref, product) =>
+      `Cela fait environ deux semaines que votre <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}) a été livrée.`,
+    askBody:
+      "Répondez simplement à cet e-mail pour nous partager vos premières sensations ou poser une question sur l'angle d'inclinaison.",
+    photoTip:
+      "Une photo de votre installation murale ou sur support aide beaucoup les futurs utilisateurs — n'hésitez pas à la joindre en réponse !",
+    referralHeadline: "Offrez -5% à un Proche ou Kiné",
+    referralDesc:
+      "Partagez votre code personnel ci-dessous pour offrir 5 % de réduction sur toute planche Evminov :",
+    referralLabel: "Votre Code Propriétaire",
+    portalCta: "Accéder au Portail & Lien →",
+    replyHint: "Ou répondez directement à cet e-mail.",
+  },
+  de: {
+    subject: (ref) => `Wie läuft Ihr Evminov-Training? Kurzes Check-in & 5% Code (${ref})`,
+    tag: "2-Wochen-Check-in",
+    hello: "Hallo",
+    intro: (ref, product) =>
+      `Ihr <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}) ist nun seit rund zwei Wochen bei Ihnen.`,
+    askBody:
+      "Antworten Sie uns gerne kurz auf diese E-Mail, wie sich die sanften Dehnungsübungen anfühlen oder falls Sie Tipps zum Neigungswinkel wünschen.",
+    photoTip:
+      "Ein kurzes Foto Ihrer Wand- oder Ständermontage hilft anderen Kundinnen und Kunden bei der Raumplanung — einfach per Antwort senden!",
+    referralHeadline: "5% Empfehlungscode für Freunde & Praxis",
+    referralDesc:
+      "Teilen Sie Ihren persönlichen Eigentümer-Code für 5 % Rabatt auf jedes neue Evminov-Brett:",
+    referralLabel: "Ihr Persönlicher Code",
+    portalCta: "Zum Portal & Empfehlungslink →",
+    replyHint: "Oder antworten Sie einfach direkt auf diese E-Mail.",
+  },
+  pl: {
+    subject: (ref) => `Jak pierwsze treningi na Desce Evminowa? + Kod -5% (${ref})`,
+    tag: "Kontrola po 2 Tygodniach",
+    hello: "Dzień dobry",
+    intro: (ref, product) =>
+      `Minęły około dwa tygodnie od dostarczenia Państwa modelu <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}).`,
+    askBody:
+      "Będziemy wdzięczni za krótką odpowiedź na ten e-mail, jak sprawdza się łagodna dekompresja w pierwszych tygodniach.",
+    photoTip:
+      "Zdjęcie montażu w domu lub gabinecie bardzo pomaga innym osobom zobaczyć, jak mało miejsca zajmuje deska.",
+    referralHeadline: "Podaruj 5% Zniżki Znajomym",
+    referralDesc:
+      "Udostępnij swój indywidualny kod właściciela, aby znajomi lub fizjoterapeuci otrzymali 5% rabatu:",
+    referralLabel: "Twój Kod Polecający",
+    portalCta: "Otwórz Panel i Link Polecający →",
+    replyHint: "Możesz też po prostu odpowiedzieć na tę wiadomość.",
+  },
+  nl: {
+    subject: (ref) => `Hoe bevalt uw Evminov-Bord? Check-in & 5% code (${ref})`,
+    tag: "Check-in na 2 Weken",
+    hello: "Hallo",
+    intro: (ref, product) =>
+      `Uw <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}) is nu ongeveer twee weken in huis.`,
+    askBody:
+      "Laat ons in een korte reactie op deze e-mail weten hoe uw eerste sessies verlopen of stel gerust vragen over de hellingshoek.",
+    photoTip:
+      "Een foto van hoe het bord bij u thuis hangt helpt toekomstige gebruikers enorm — stuur hem gerust mee!",
+    referralHeadline: "Geef 5% Korting aan Vrienden",
+    referralDesc:
+      "Deel uw persoonlijke eigenaarscode zodat kennissen of therapeuten 5% korting krijgen:",
+    referralLabel: "Uw Persoonlijke Code",
+    portalCta: "Open Portaal & Deellink →",
+    replyHint: "Of beantwoord direct deze e-mail.",
+  },
+  uk: {
+    subject: (ref) => `Як перші заняття на Профілакторі Євмінова? + Код -5% (${ref})`,
+    tag: "Турбота через 2 тижні після доставки",
+    hello: "Вітаємо",
+    intro: (ref, product) =>
+      `Минуло вже близько двох тижнів після доставки вашого <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}).`,
+    askBody:
+      "Поділіться у відповідь на цей лист, як почувається спина після перших плавних занять на куті 8°–12° — наші методисти завжди раді підказати по комплексу.",
+    photoTip:
+      "Якщо сфотографуєте Профілактор у вашому інтер’єрі (на стіні чи стійці-драбинці) і надішлете у відповідь — це дуже допоможе новим власникам оцінити компактність.",
+    referralHeadline: "Подаруйте близьким знижку 5%",
+    referralDesc:
+      "Поділіться вашим персональним кодом власника — друзі або реабілітологи отримають 5% знижки при замовленні:",
+    referralLabel: "Ваш реферальний код",
+    portalCta: "Відкрити Кабінет і посилання →",
+    replyHint: "Або просто дайте відповідь на цей лист — ми читаємо кожне повідомлення.",
+  },
+  ru: {
+    subject: (ref) => `Как первые занятия на Профилакторе Евминова? + Код -5% (${ref})`,
+    tag: "Забота через 2 недели после доставки",
+    hello: "Здравствуйте",
+    intro: (ref, product) =>
+      `Прошло около двух недель с момента доставки вашего <strong>${escapeMailHtml(product)}</strong> (${escapeMailHtml(ref)}).`,
+    askBody:
+      "Напишите в ответ на это письмо, как проходят первые плавные занятия — наши специалисты с радостью подскажут по углу наклона и упражнениям.",
+    photoTip:
+      "Фотография Профилактора в вашем интерьере в ответном письме очень поможет будущим покупателям увидеть компактность конструкции.",
+    referralHeadline: "Подарите близким скидку 5%",
+    referralDesc:
+      "Поделитесь персональным кодом владельца — друзья или специалисты получат 5% скидки на любой Профилактор:",
+    referralLabel: "Ваш реферальный код",
+    portalCta: "Открыть Личный кабинет →",
+    replyHint: "Или просто ответьте на это письмо.",
+  },
+};
+
+export function getReviewRequestEmailCopy(
+  lang: EmailLocale,
+  _cfg: { isCanada: boolean; isEurope: boolean; isUkraine: boolean }
+): ReviewRequestCopy {
+  return REVIEW_REQUEST_COPY[lang] || REVIEW_REQUEST_COPY.en;
+}
+
+export function buildReviewRequestHtml(params: {
+  lang: EmailLocale;
+  cfg: {
+    isCanada: boolean;
+    isEurope: boolean;
+    isUkraine: boolean;
+    brandHeader: string;
+    supportEmail: string;
+  };
+  customerName: string;
+  orderRef: string;
+  productName: string;
+  referralCode: string;
+  portalUrl: string;
+  orderShareUrl: string;
+}): string {
+  const { lang, cfg, customerName, orderRef, productName, referralCode, portalUrl, orderShareUrl } =
+    params;
+  const c = getReviewRequestEmailCopy(lang, cfg);
+  const contacts = getRegionalSupportContacts(cfg);
+
+  return `
+    <div lang="${lang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+      <div style="background:#0b1f3a;color:#fff;padding:24px;">
+        <h1 style="margin:0;font-size:20px;">${escapeMailHtml(cfg.brandHeader)}</h1>
+        <p style="margin:6px 0 0;font-size:12px;color:#34d399;">${escapeMailHtml(c.tag)} • ${escapeMailHtml(orderRef)}</p>
+      </div>
+      <div style="padding:24px;color:#1e293b;font-size:14px;line-height:1.6;">
+        <p>${escapeMailHtml(c.hello)} ${escapeMailHtml(customerName)},</p>
+        <p>${c.intro(orderRef, productName)}</p>
+        <p>${escapeMailHtml(c.askBody)}</p>
+        <p style="background:#f8fafc;border-left:4px solid #0f766e;padding:12px 14px;border-radius:6px;font-size:13px;color:#334155;">${escapeMailHtml(c.photoTip)}</p>
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:16px 18px;margin:18px 0;">
+          <div style="font-size:15px;font-weight:800;color:#065f46;">${escapeMailHtml(c.referralHeadline)}</div>
+          <p style="margin:6px 0 10px;font-size:13px;color:#064e3b;">${escapeMailHtml(c.referralDesc)}</p>
+          <div style="font-size:12px;color:#047857;font-weight:700;text-transform:uppercase;">${escapeMailHtml(c.referralLabel)}</div>
+          <div style="font-family:monospace;font-size:20px;font-weight:900;color:#0b1f3a;letter-spacing:0.06em;margin:4px 0 8px;">${escapeMailHtml(referralCode)}</div>
+          <div style="font-size:12px;word-break:break-all;margin-bottom:12px;"><a href="${escapeMailHtml(orderShareUrl)}" style="color:#0f766e;">${escapeMailHtml(orderShareUrl)}</a></div>
+          <a href="${escapeMailHtml(portalUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:8px;">${escapeMailHtml(c.portalCta)}</a>
+        </div>
+        <p style="font-size:13px;color:#475569;">${escapeMailHtml(c.replyHint)}</p>
+        <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: ${escapeMailHtml(contacts.phoneDisplay)} • Telegram: ${escapeMailHtml(contacts.tgLabel)} • ${escapeMailHtml(cfg.supportEmail)}</p>
+      </div>
+    </div>
+  `;
+}
