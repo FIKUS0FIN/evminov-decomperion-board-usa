@@ -39,18 +39,19 @@ export async function GET(): Promise<Response> {
       )
       .join("\n");
 
+    const boardShortName = p.localizedNames.en;
     const variants = [
       {
         width: "standard" as const,
         skuSuffix: "26CM",
-        titleSuffix: "— Standard 26 cm (Up to 100 kg / 220 lbs)",
+        shortSize: "Standard 26 cm, 220 lbs",
         link: `${origin}/products/${p.slug}/`,
         sizeLabel: "26 cm Standard",
       },
       {
         width: "wide" as const,
         skuSuffix: "30CM",
-        titleSuffix: "— Reinforced Wide 30 cm (>100 kg / Up to 330 lbs)",
+        shortSize: "Wide 30 cm, 330 lbs",
         link: `${origin}/products/${p.slug}/?width=wide`,
         sizeLabel: "30 cm Reinforced Wide",
       },
@@ -64,7 +65,7 @@ export async function GET(): Promise<Response> {
       return `    <item>
       <g:id>${escXml(`${p.sku}-${v.skuSuffix}`)}</g:id>
       <g:item_group_id>${escXml(p.sku)}</g:item_group_id>
-      <g:title>${escXml(`${p.name} — Home Spinal Decompression Board & Wooden Back Stretcher (${v.titleSuffix.replace(/^—\s*/, "")})`)}</g:title>
+      <g:title>${escXml(`${boardShortName} — Spinal Decompression Board & Wooden Back Stretcher (${v.shortSize})`)}</g:title>
       <g:description>${escXml(`${p.subtitle} ${p.keyFeature} Available in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine). Includes free Glisson Cervical Loop, wall mounting kit, 1-Year Warranty, and ${IS_CANADA ? "itemized Extended Health / HSA receipt" : "itemized HSA/FSA receipt"}. ~2-week tracked international delivery.`)}</g:description>
       <g:link>${escXml(v.link)}</g:link>
       <g:image_link>${escXml(primaryImage)}</g:image_link>
@@ -98,10 +99,13 @@ ${additionalImages}
   const accessoryItemsXml = OFFICIAL_ACCESSORIES.map((acc) => {
     const accUrl = `${origin}/products/`;
     const accImage = `${origin}${acc.image}`;
+    const accTitle = acc.name.en.startsWith("Evminov")
+      ? acc.name.en
+      : `Evminov ${acc.name.en}`;
 
     return `    <item>
       <g:id>${escXml(acc.sku)}</g:id>
-      <g:title>${escXml(`Evminov ${acc.name.en}`)}</g:title>
+      <g:title>${escXml(accTitle)}</g:title>
       <g:description>${escXml(`${acc.desc.en} (${acc.spec.en}). Official Evminov factory accessory compatible with US & Canada folding boards. 1-Year Manufacturer Warranty.`)}</g:description>
       <g:link>${escXml(accUrl)}</g:link>
       <g:image_link>${escXml(accImage)}</g:image_link>
