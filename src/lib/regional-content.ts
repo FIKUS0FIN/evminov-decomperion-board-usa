@@ -54,9 +54,9 @@ export function regionalizeBodyText(text: string, lang: Locale): string {
       .replace(/evminovusa\.com/gi, "evminovsboard.kyiv.ua")
       .replace(/support@evminovusa\.com/gi, "support@evminovsboard.kyiv.ua")
       .replace(/orders@evminovusa\.com/gi, "orders@evminovsboard.kyiv.ua")
-      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "9 950–11 700 ₴")
-      .replace(/\$455–\$510\s*USD/gi, "9 950–11 700 ₴")
-      .replace(/\$455–\$630\s*(?:USD)?/gi, "9 950–11 700 ₴")
+      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "9 550–12 200 ₴")
+      .replace(/\$455–\$510\s*USD/gi, "9 550–12 200 ₴")
+      .replace(/\$455–\$630\s*(?:USD)?/gi, "9 550–12 200 ₴")
       .replace(/\+\$275\b/g, "+5 000 ₴")
       .replace(/\(\$275(?:\s*USD)?\)/gi, "(5 000 ₴)")
       .replace(/\(275\s*\$\)/g, "(5 000 ₴)");
@@ -67,12 +67,12 @@ export function regionalizeBodyText(text: string, lang: Locale): string {
       .replace(/evminovusa\.com/gi, "evminov.shop")
       .replace(/support@evminovusa\.com/gi, "support@evminov.shop")
       .replace(/orders@evminovusa\.com/gi, "orders@evminov.shop")
-      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "€420–€475 EUR")
-      .replace(/\$455–\$510\s*USD/gi, "€420–€475 EUR")
-      .replace(/\$455–\$630\s*(?:USD)?/gi, "€420–€475 EUR")
-      .replace(/\+\$275\b/g, "+€255")
-      .replace(/\(\$275(?:\s*USD)?\)/gi, "(€255)")
-      .replace(/\(275\s*\$\)/g, "(255 €)")
+      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "€195–€250 EUR")
+      .replace(/\$455–\$510\s*USD/gi, "€195–€250 EUR")
+      .replace(/\$455–\$630\s*(?:USD)?/gi, "€195–€250 EUR")
+      .replace(/\+\$275\b/g, "+€100")
+      .replace(/\(\$275(?:\s*USD)?\)/gi, "(€100)")
+      .replace(/\(275\s*\$\)/g, "(100 €)")
       .replace(/\bHSA\s*\/\s*FSA\b/gi, EU_BENEFITS_TOKEN[lang]);
   }
   if (!IS_CANADA) return text;
@@ -159,50 +159,50 @@ export function getRegionalMarketBrief(opts: {
   if (IS_UKRAINE) {
     const uaBrief: Record<"uk" | "ru", RegionalMarketBriefData> = {
       uk: {
-        badge: "🇺🇦 Україна • Офіційні ціни в гривнях (₴ UAH) та Нова Пошта 1–3 дні",
-        heading: "Замовлення по Україні напряму з виробництва (Київ, Одеса та Нова Пошта)",
+        badge: "🇺🇦 Україна • Ціни в гривнях (від 9 550 ₴) та доставка 3–5 робочих днів",
+        heading: "Замовлення по Україні напряму з виробництва (цільна та розбірні моделі)",
         intro:
-          "На evminovsboard.kyiv.ua діють прямі ціни в гривнях: 2-секційна («Зубна щітка») — 9 950 ₴ (Стандарт 26 см) / 10 750 ₴ (Широка 30 см); 3-секційна (230–245 см) — 10 900 ₴ / 11 700 ₴. Відправка Новою Поштою в усі міста України за 1–3 дні або самовивіз у Києві та 4 філіях в Одесі.",
+          "На evminovsboard.kyiv.ua діють прямі ціни виробника: вибір №1 — цільний Профілактор з 1 частини (9 550 ₴ Стандарт 26 см / 10 000 ₴ Посилений 30 см), з 2-х частин 230–245 см — 11 100 / 11 550 ₴, з 3-х частин або «Зубна щітка» (2 ч.) — 11 750 / 12 200 ₴. Доставка по Україні за 3–5 робочих днів або самовивіз у Києві й Одесі.",
         bullets: [
           "Офіційна комплектація: Петля Гліссона у подарунок, настінне кріплення (цегла/бетон), техпаспорт із голограмою, 60 днів домашнього тесту та 1 рік гарантії.",
-          "Без свердління для орендованих квартир і газоблоку: Доступна розбірна підлогова стійка-драбинка (5 000 ₴), гачки (850 ₴), захисна панель на стіну (3 600 / 4 100 ₴) та сумки-чохли (2 400 ₴).",
+          "Усі 8 офіційних аксесуарів (UAH): стійка-драбинка (5 000 ₴), гачки (755 ₴), чохли 2 сумки або 1 сумка ЗЩ (2 450 ₴), цільна захисна панель (3 600 / 3 750 ₴) або з 2 частин (3 900 / 4 250 ₴).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Обрати свою модель",
-        shippingCtaLabel: "Терміни доставки Новою Поштою",
+        shippingCtaLabel: "Терміни доставки по Україні",
         regionalFaqs: [
           {
-            q: "Скільки коштує доставка Новою Поштою та яка максимальна довжина посилки?",
-            a: "Завдяки розбірній конструкції кожна секція коротша за 120 см — посилка приїжджає на стандартне відділення Нової Пошти за 1–3 дні без доплати за негабаритний вантаж.",
+            q: "Чому в Україні вигідніше обрати цільний Профілактор з 1 частини?",
+            a: "Він коштує дешевше у виробництві та пересиланні (9 550 ₴ замість 11 100–11 750 ₴ за розбірну модель), не має стиків і доставляється по Україні за 3–5 робочих днів.",
           },
           {
             q: "Як встановити Профілактор у Києві чи Україні без свердління стіни?",
-            a: "Додайте розбірну 4-секційну підлогову стійку-драбинку (5 000 ₴, висота до 123 см) + гачки (850 ₴) — нуль отворів у стіні.",
+            a: "Додайте розбірну 4-секційну підлогову стійку-драбинку (5 000 ₴, висота до 123 см) + гачки (755 ₴) — нуль отворів у стіні.",
           },
         ],
         provenanceLine:
           "Методика Євмінова (З 1996 року • 30 років) • Патент України 27976 • Патент ЄС EP 1 038 512 B1 • Офіційний техпаспорт • 60 днів тесту й 1 рік гарантії",
       },
       ru: {
-        badge: "🇺🇦 Украина • Официальные цены в гривнах (₴ UAH) и Новая Почта 1–3 дня",
-        heading: "Заказ по Украине напрямую с производства (Киев, Одесса и Новая Почта)",
+        badge: "🇺🇦 Украина • Цены в гривнах (от 9 550 ₴) и доставка 3–5 рабочих дней",
+        heading: "Заказ по Украине напрямую с производства (цельная и разборные модели)",
         intro:
-          "На evminovsboard.kyiv.ua действуют прямые цены в гривнах: 2-секционная («Зубная щётка») — 9 950 ₴ (Стандарт 26 см) / 10 750 ₴ (Широкая 30 см); 3-секционная (230–245 см) — 10 900 ₴ / 11 700 ₴. Отправка Новой Почтой по всей Украине за 1–3 дня или самовывоз в Киеве и 4 филиалах в Одессе.",
+          "На evminovsboard.kyiv.ua действуют прямые цены производителя: выбор №1 — цельный Профилактор из 1 части (9 550 ₴ Стандарт 26 см / 10 000 ₴ Усиленный 30 см), из 2-х частей 230–245 см — 11 100 / 11 550 ₴, из 3-х частей или «Зубная щётка» (2 ч.) — 11 750 / 12 200 ₴. Доставка по Украине за 3–5 рабочих дней или самовывоз в Киеве и Одессе.",
         bullets: [
           "Официальная комплектация: Петля Глиссона в подарок, настенный крепёж (кирпич/бетон), техпаспорт с голограммой, 60 дней теста дома и 1 год гарантии.",
-          "Без сверления для съёмных квартир и газоблока: Доступна разборная напольная стойка-лесенка (5 000 ₴), крючки (850 ₴), защитная панель на стену (3 600 / 4 100 ₴) и чехлы-сумки (2 400 ₴).",
+          "Все 8 официальных аксессуаров (UAH): стойка-лесенка (5 000 ₴), крючки (755 ₴), чехлы 2 сумки или 1 сумка ЗЩ (2 450 ₴), цельная защитная панель (3 600 / 3 750 ₴) или из 2 частей (3 900 / 4 250 ₴).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Подобрать модель",
-        shippingCtaLabel: "Сроки доставки Новой Почтой",
+        shippingCtaLabel: "Сроки доставки по Украине",
         regionalFaqs: [
           {
-            q: "Какая длина упаковки и на какое отделение Новой Почты приходит заказ?",
-            a: "Каждая разборная секция короче 120 см — посылка приходит на обычное отделение Новой Почты за 1–3 дня без доплаты за негабаритный груз.",
+            q: "Почему по Украине выгоднее выбрать цельный Профилактор из 1 части?",
+            a: "Цельная панель дешевле в производстве и доставке (9 550 ₴ вместо 11 100–11 750 ₴ за разборную), не имеет стыков и доставляется по Украине за 3–5 рабочих дней.",
           },
           {
             q: "Как установить Профилактор без сверления стены?",
-            a: "Выберите разборную 4-секционную стойку-лесенку (5 000 ₴, до 123 см) и крючки (850 ₴) — ни одного отверстия в стене.",
+            a: "Выберите разборную 4-секционную стойку-лесенку (5 000 ₴, до 123 см) и крючки (755 ₴) — ни одного отверстия в стене.",
           },
         ],
         provenanceLine:
@@ -215,36 +215,36 @@ export function getRegionalMarketBrief(opts: {
   if (IS_EUROPE) {
     const euCopy: Record<Locale, Omit<RegionalMarketBriefData, "provenanceLine">> = {
       en: {
-        badge: "🇪🇺 Europe & UK Direct • EUR Pricing • 0% EU Customs Duty",
-        heading: "European Workshop Direct Delivery, EUR Pricing & Brick/Concrete Setup",
+        badge: "🇪🇺 Europe & UK Direct • EUR Pricing (€195–€250) • 0% EU Duty",
+        heading: "European Delivery (€195–€250 EUR), Private-Carrier Option & Brick/Concrete Setup",
         intro:
-          "Ordered on evminov.shop in euros (€420 2-Piece / €445 3-Piece Standard; €460–€475 Reinforced Wide), every board dispatches directly from our Ukrainian workshop to the EU & UK in 5–12 business days via Nova Post Europe, DHL, and DPD (€0 extra shipping) with 0% EU customs duty on HS 9506.91.",
+          "Ordered on evminov.shop in euros (€225 2-Piece Full / €240 3-Piece & Toothbrush; €235–€250 Reinforced Wide), folding models dispatch disassembled across the EU & UK in 1–2 weeks (€0 extra shipping, 0% EU duty HS 9506.91). The 1-piece solid board (€195 / €205) ships to Europe exclusively via private carrier (flat-packed on request).",
         bullets: [
           "Named EUR Invoice & EU Consumer Rights: Every order includes an itemized EUR commercial invoice (HS 9506.91) for private supplemental insurance or employer wellness budgets, plus our 60-day home trial and 1-year warranty.",
-          "Built for European Brick, Concrete & Rental Flats: Includes a heavy-duty steel wall bracket (>180 kg) with masonry anchors, or choose the zero-drill 4-Piece Demountable Ladder Stand (€255) to keep rental walls untouched.",
+          "Built for European Brick, Concrete & Rental Flats: Includes a heavy-duty steel wall bracket (>180 kg) with masonry anchors, or choose the zero-drill 4-Piece Demountable Ladder Stand (€100) to keep rental walls untouched.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Open Invoice & Doctor Note Helper",
         shippingCtaLabel: "Check EU & UK Delivery Times",
         regionalFaqs: [
           {
-            q: "Are there any EU customs duties or extra shipping fees on evminov.shop?",
-            a: "Orders to all 27 EU member states qualify for 0% EU customs duty on wooden spine conditioning equipment (HS 9506.91) under the EU–Ukraine Free Trade Agreement, with €0 extra shipping and 5–12 business day delivery.",
+            q: "Are there any EU customs duties or private-carrier options on evminov.shop?",
+            a: "Orders to all 27 EU member states qualify for 0% EU customs duty on wooden spine conditioning equipment (HS 9506.91) under the EU–Ukraine Free Trade Agreement. Folding 2-piece & 3-piece boards (€225–€250) arrive in 1–2 weeks via courier; the 1-piece solid board (€195 / €205) ships via private carrier (flat-packed bare panel + carriage/legs box on request).",
           },
           {
             q: "How do European apartment renters mount the Evminov Board?",
-            a: "Use the included masonry anchors on solid brick or concrete walls, or add our freestanding 4-Piece Demountable Ladder Stand (€255) for zero wall drilling.",
+            a: "Use the included masonry anchors on solid brick or concrete walls, or add our freestanding 4-Piece Demountable Ladder Stand (€100) for zero wall drilling.",
           },
         ],
       },
       de: {
-        badge: "🇩🇪🇦🇹🇨🇭 Europa-Direktversand: EUR-Preise & 0% EU-Zoll",
-        heading: "Bestellung in EUR, EU-Direktlieferung (5–12 Werktage) & Wandmontage",
+        badge: "🇩🇪🇦🇹🇨🇭 Europa-Direktversand: EUR-Preise (€195–€250) & 0% EU-Zoll",
+        heading: "Bestellung in EUR (€195–€250), EU-Direktlieferung (1–2 Wochen) & Wandmontage",
         intro:
-          "Auf evminov.shop bestellen Sie direkt in Euro (€420 2-teilig / €445 3-teilig Standard; €460–€475 Wide) mit Direktversand ab Werk per DHL/DPD/Nova Post Europe in 5–12 Werktagen (€0 Zusatzversand, 0 % EU-Zoll auf HS 9506.91 dank EU-Ukraine-Abkommen).",
+          "Auf evminov.shop bestellen Sie direkt in Euro (€225 2-teilig Voll / €240 3-teilig & Zahnbürste; €235–€250 Wide) per EU-Direktversand in 1–2 Wochen (0 % EU-Zoll HS 9506.91). Das 1-teilige Massiv-Board (€195 / €205) liefern wir europaweit per Privattransport/Kleinbus (auf Wunsch platzsparend zerlegt).",
         bullets: [
           "Rechnung auf Namen & 60 Tage Heimtest: Sie erhalten eine aufgeschlüsselte EUR-Rechnung (HS 9506.91) zur Vorlage bei Zusatzversicherung (PKV) oder Arbeitgeber-Gesundheitsbudget sowie 60 Tage Rückgaberecht.",
-          "Ideal für Altbau, Beton, Ziegel & Mietwohnungen: Massive Stahlhalterung (>180 kg) mit Schwerlastdübeln inklusive — oder bohrungsfreier 4-teiliger Leiterständer (€255) für Mietwohnungen.",
+          "Ideal für Altbau, Beton, Ziegel & Mietwohnungen: Massive Stahlhalterung (>180 kg) mit Schwerlastdübeln inklusive — oder bohrungsfreier 4-teiliger Leiterständer (€100) für Mietwohnungen.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Erstattungs-Vorlage & Beleg öffnen",
@@ -252,22 +252,22 @@ export function getRegionalMarketBrief(opts: {
         regionalFaqs: [
           {
             q: "Fallen beim Versand nach Deutschland oder Österreich EU-Zölle an?",
-            a: "Nein — Holz-Trainingsgeräte unter HS 9506.91 genießen 0 % EU-Zoll gemäß EU-Ukraine-Freihandelsabkommen; der Direktversand dauert 5–12 Werktage ohne Versandaufpreis.",
+            a: "Nein — Holz-Trainingsgeräte unter HS 9506.91 genießen 0 % EU-Zoll gemäß EU-Ukraine-Freihandelsabkommen; zerlegbare 2-/3-teilige Modelle (€225–€250) kommen in 1–2 Wochen per Paketdienst, das 1-teilige Massiv-Board (€195 / €205) per Privattransport.",
           },
           {
             q: "Wie montiert man das Board in deutschen Mietwohnungen ohne Bohren?",
-            a: "Mit unserem freistehenden 4-teiligen Leiterständer (€255, max. 123 cm) steht das System stabil am Boden — ganz ohne Wandbohrungen.",
+            a: "Mit unserem freistehenden 4-teiligen Leiterständer (€100, max. 123 cm) steht das System stabil am Boden — ganz ohne Wandbohrungen.",
           },
         ],
       },
       pl: {
-        badge: "🇵🇱🇪🇺 Polska i UE Direct: Ceny w EUR i 0% Cła UE (HS 9506.91)",
-        heading: "Bezpośrednia wysyłka do Polski i UE (5–12 dni) oraz faktura imienna",
+        badge: "🇵🇱🇪🇺 Polska i UE Direct: Ceny EUR (€195–€250) i 0% Cła UE (HS 9506.91)",
+        heading: "Wysyłka do Polski i UE (1–2 tygodnie), przewoźnik prywatny i faktura imienna",
         intro:
-          "Na evminov.shop zamawiasz w euro (€420 2-częściowa / €445 3-częściowa Standard; €460–€475 Szeroka 30 cm) z bezpośrednią wysyłką z Ukrainy w 5–12 dni roboczych przez Nova Post, DPD i DHL (€0 dopłaty i 0% cła UE dla HS 9506.91).",
+          "Na evminov.shop zamawiasz w euro (€225 2-częściowa pełna / €240 3-częściowa i Szczoteczka; €235–€250 Szeroka 30 cm) z wysyłką po UE w 1–2 tygodnie (0% cła HS 9506.91). Jednoczęściowa deska lita (€195 / €205) jest wysyłana do Europy wyłącznie przez prywatnego przewoźnika (bus/auto, na życzenie rozkręcana płasko).",
         bullets: [
           "Faktura imienna EUR i 60 dni testu: Każde zamówienie zawiera szczegółową fakturę imienną (HS 9506.91) do prywatnych pakietów medycznych lub benefitów pracowniczych oraz 60-dniowy test w domu.",
-          "Montaż w cegle, betonie lub bez wiercenia: W zestawie uchwyt stalowy (>180 kg) z kołkami rozporowymi do muru oraz opcjonalny wolnostojący stojak 4-częściowy (€255) do mieszkań wynajmowanych.",
+          "Montaż w cegle, betonie lub bez wiercenia: W zestawie uchwyt stalowy (>180 kg) z kołkami rozporowymi do muru oraz opcjonalny wolnostojący stojak 4-częściowy (€100) do mieszkań wynajmowanych.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Otwórz generator zaświadczenia",
@@ -275,22 +275,22 @@ export function getRegionalMarketBrief(opts: {
         regionalFaqs: [
           {
             q: "Czy przy wysyłce z Ukrainy do Polski doliczane jest cło?",
-            a: "Nie — drewniany sprzęt kondycyjny (kod HS 9506.91) jest zwolniony z cła UE (0% stawka) w ramach umowy o wolnym handlu UE–Ukraina, a wysyłka przez Nova Post/DPD trwa 5–9 dni roboczych do Polski.",
+            a: "Nie — drewniany sprzęt kondycyjny (kod HS 9506.91) ma 0% cła UE. Modele składane 2- i 3-częściowe (€225–€250) docierają kurierem w 1–2 tygodnie, a deska jednoczęściowa (€195 / €205) jedzie prywatnym przewoźnikiem.",
           },
           {
             q: "Jak zamontować ławkę Jewminowa w wynajmowanym mieszkaniu?",
-            a: "Wybierz 4-częściowy wolnostojący stojak drabinkowy (€255), który nie wymaga żadnego wiercenia w ścianach.",
+            a: "Wybierz 4-częściowy wolnostojący stojak drabinkowy (€100), który nie wymaga żadnego wiercenia w ścianach.",
           },
         ],
       },
       nl: {
-        badge: "🇳🇱🇧🇪 EU Direct: EUR-Prijzen, 0% EU-Invoerrechten & 5–12 Werkdagen",
+        badge: "🇳🇱🇧🇪 EU Direct: EUR-Prijzen (€195–€250), 0% EU-Invoerrechten & 1–2 Weken",
         heading: "Directe levering in Nederland, België & EU in EUR",
         intro:
-          "Op evminov.shop bestelt u in euro's (€420 2-delig / €445 3-delig Standaard; €460–€475 Versterkt Breed) met rechtstreekse verzending via DHL, DPD en Nova Post Europe in 5–12 werkdagen (€0 toeslag, 0% EU-invoerrechten HS 9506.91).",
+          "Op evminov.shop bestelt u in euro's (€225 2-delig volledig / €240 3-delig & Tandenborstel; €235–€250 Versterkt Breed) met EU-verzending in 1–2 weken (0% EU-invoerrechten HS 9506.91). Het 1-delige massieve board (€195 / €205) wordt geleverd via een privévervoerder (busje/auto, op verzoek plat gedemonteerd).",
         bullets: [
           "Factuur op naam & 60 dagen thuisproef: U ontvangt een gespecificeerde EUR-factuur (HS 9506.91) voor een vitaliteitsbudget, Arbo-regeling of aanvullende polis, met 60 dagen proeftijd.",
-          "Baksteen, beton of boorvrije standaard: Inclusief stalen muurbeugel (>180 kg) voor stenen en betonnen muren, of kies de vrijstaande 4-delige standaard (€255) zonder boren.",
+          "Baksteen, beton of boorvrije standaard: Inclusief stalen muurbeugel (>180 kg) voor stenen en betonnen muren, of kies de vrijstaande 4-delige standaard (€100) zonder boren.",
           zoneFocus,
         ],
         benefitsCtaLabel: "Open factuur- & aanvraaghelper",
@@ -298,22 +298,22 @@ export function getRegionalMarketBrief(opts: {
         regionalFaqs: [
           {
             q: "Gelden er EU-invoerrechten bij bestelling op evminov.shop?",
-            a: "Nee — onder het EU–Oekraïne-handelsverdrag geldt 0% invoerrecht voor houten trainingsapparatuur (HS 9506.91), met €0 extra verzendkosten en levering binnen 6–10 werkdagen in Nederland en België.",
+            a: "Nee — onder HS 9506.91 geldt 0% invoerrecht. Opvouwbare 2- & 3-delige borden (€225–€250) leveren we in 1–2 weken; het 1-delige model (€195 / €205) gaat per privévervoerder.",
           },
           {
             q: "Hoe plaats ik het Evminov-bord zonder in de muur te boren?",
-            a: "Voeg onze 4-delige vrijstaande ladderstandaard (€255) toe — ideaal voor huurwoningen en smalle trappenhuizen.",
+            a: "Voeg onze 4-delige vrijstaande ladderstandaard (€100) toe — ideaal voor huurwoningen en smalle trappenhuizen.",
           },
         ],
       },
       fr: {
-        badge: "🇫🇷🇧🇪🇪🇺 Expédition Directe Europe : Prix EUR & 0 % Droits de Douane UE",
-        heading: "Livraison Directe Europe (5–12 Jours), Facture EUR & Fixation Murale",
+        badge: "🇫🇷🇧🇪🇪🇺 Expédition Directe Europe : Prix EUR (€195–€250) & 0 % Douane UE",
+        heading: "Livraison Directe Europe (1–2 Semaines), Transporteur Privé & Facture EUR",
         intro:
-          "Sur evminov.shop, commandez directement en euros (420 € 2 pièces / 445 € 3 pièces Standard ; 460–475 € Large 30 cm) avec livraison suivie en France, Belgique et UE en 5–12 jours ouvrés (0 € de supplément, 0 % droits de douane UE SH 9506.91).",
+          "Sur evminov.shop, commandez en euros (225 € 2 pièces / 240 € 3 pièces & Brosse ; 235–250 € Large 30 cm) avec livraison UE en 1–2 semaines (0 % droits de douane SH 9506.91). La planche monobloc 1 pièce (€195 / €205) est livrée uniquement par transporteur privé (minibus/voiture, démontage plat sur demande).",
         bullets: [
           "Facture Nominative EUR & Essai 60 Jours : Chaque commande inclut une facture détaillée en EUR (SH 9506.91) compatible mutuelle ou budget bien-être CSE, plus 60 jours d'essai à domicile.",
-          "Murs en brique, béton ou location sans perçage : Ferrure acier (>180 kg) et chevilles maçonnerie incluses, ou optez pour le Support-Échelle 4 Pièces autoportant (255 €).",
+          "Murs en brique, béton ou location sans perçage : Ferrure acier (>180 kg) et chevilles maçonnerie incluses, ou optez pour le Support-Échelle 4 Pièces autoportant (100 €).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Préparer mon justificatif mutuelle",
@@ -321,22 +321,22 @@ export function getRegionalMarketBrief(opts: {
         regionalFaqs: [
           {
             q: "Y a-t-il des droits de douane vers la France ou la Belgique ?",
-            a: "Non : les équipements en bois classés SH 9506.91 bénéficient de 0 % de droits de douane dans l'UE au titre de l'accord UE–Ukraine, avec expédition suivie en 6–11 jours ouvrés.",
+            a: "Non : les équipements en bois SH 9506.91 bénéficient de 0 % de droits de douane dans l'UE. Les modèles démontables 2 et 3 pièces (€225–€250) arrivent en 1–2 semaines ; le monobloc 1 pièce (€195 / €205) passe par transporteur privé.",
           },
           {
             q: "Comment installer la planche sans percer en appartement locatif ?",
-            a: "Ajoutez notre Support-Échelle 4 Pièces autoportant (255 €, max 123 cm), qui se pose au sol sans aucun perçage mural.",
+            a: "Ajoutez notre Support-Échelle 4 Pièces autoportant (100 €, max 123 cm), qui se pose au sol sans aucun perçage mural.",
           },
         ],
       },
       es: {
-        badge: "🇪🇸🇪🇺 Envío Directo Europa: Precios en EUR y 0 % Arancel UE",
-        heading: "Envío Directo a España y Europa (5–12 Días) con Factura en EUR",
+        badge: "🇪🇸🇪🇺 Envío Directo Europa: Precios EUR (€195–€250) y 0 % Arancel UE",
+        heading: "Envío Directo a España y Europa (1–2 Semanas) con Factura en EUR",
         intro:
-          "En evminov.shop compras en euros (420 € 2 piezas / 445 € 3 piezas Estándar; 460–475 € Reforzada 30 cm) con envío directo desde Ucrania a España y la UE en 5–12 días hábiles (0 € envío extra, 0 % arancel UE HS 9506.91).",
+          "En evminov.shop compras en euros (225 € 2 piezas / 240 € 3 piezas y Cepillo; 235–250 € Reforzada 30 cm) con envío UE en 1–2 semanas (0 % arancel HS 9506.91). La tabla maciza de 1 pieza (€195 / €205) se entrega solo con transportista privado (desmontaje plano opcional).",
         bullets: [
           "Factura Nominal EUR y Prueba de 60 Días: Incluye factura detallada en EUR (HS 9506.91) útil para seguros privados o programas de bienestar laboral, además de 60 días de prueba en casa.",
-          "Apto para ladrillo, hormigón o alquiler sin taladrar: Incluye soporte metálico (>180 kg) con tacos de pared o añade el Soporte-Escalera de 4 Piezas independiente (255 €).",
+          "Apto para ladrillo, hormigón o alquiler sin taladrar: Incluye soporte metálico (>180 kg) con tacos de pared o añade el Soporte-Escalera de 4 Piezas independiente (100 €).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Crear justificante médico",
@@ -344,57 +344,57 @@ export function getRegionalMarketBrief(opts: {
         regionalFaqs: [
           {
             q: "¿Se pagan aranceles aduaneros en España o la Unión Europea?",
-            a: "No: el equipamiento de madera HS 9506.91 tiene 0 % de arancel en la UE bajo el acuerdo UE–Ucrania y llega en 7–12 días hábiles sin coste extra de envío.",
+            a: "No: el equipamiento HS 9506.91 tiene 0 % de arancel en la UE. Las tablas plegables (2 y 3 piezas, €225–€250) llegan en 1–2 semanas; la maciza de 1 pieza (€195 / €205) va con transportista privado.",
           },
           {
             q: "¿Puedo instalarla sin hacer agujeros en un piso de alquiler?",
-            a: "Sí: con nuestro Soporte-Escalera desmontable de 4 piezas (255 €) no necesitas taladrar paredes.",
+            a: "Sí: con nuestro Soporte-Escalera desmontable de 4 piezas (100 €) no necesitas taladrar paredes.",
           },
         ],
       },
       uk: {
-        badge: "🇪🇺 Для Покупців у Європі: Ціни в EUR, 0% Мита ЄС та Доставка 5–12 Днів",
-        heading: "Пряма Доставка з України по ЄС, Великій Британії та Іменний Інвойс EUR",
+        badge: "🇪🇺 Для Європи: Ціни в EUR (€195–€250), 0% Мита ЄС та Доставка 1–2 Тижні",
+        heading: "Доставка по ЄС (1–2 тижні), Приватний Перевізник для Цільної та Інвойс EUR",
         intro:
-          "На evminov.shop усі ціни вказано в євро (420 € 2-секційна / 445 € 3-секційна Стандарт; 460–475 € Широка 30 см). Пряма доставка в Польщу, Німеччину, Нідерланди, Іспанію, Францію, Британію та весь ЄС через Nova Post Europe, DHL і DPD займає 5–12 робочих днів без доплат та з 0% мита ЄС (код HS 9506.91).",
+          "На evminov.shop усі ціни в євро: розбірна 2-секційна (€225 / €235), 3-секційна та «Зубна щітка» (€240 / €250) із доставкою по ЄС за 1–2 тижні (0% мита HS 9506.91). Цільна дошка з 1 частини (€195 / €205) доставляється в Європу лише приватним перевізником (бус/авто, на запит пакуємо плоско).",
         bullets: [
           "Офіційний іменний інвойс EUR та 60 днів тесту: Надаємо деталізований рахунок у євро для приватного страхування чи роботодавця, 60 днів домашнього тесту та 1 рік гарантії.",
-          "Цегла, бетон або орендоване житло без свердління: У комплекті сталеве кріплення (>180 кг) під цеглу й бетон, а для орендованих квартир у ЄС доступна розбірна підлогова стійка (255 €).",
+          "Цегла, бетон або орендоване житло без свердління: У комплекті сталеве кріплення (>180 кг) під цеглу й бетон, а для орендованих квартир доступна розбірна підлогова стійка (100 €).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Створити шаблон для страховки",
         shippingCtaLabel: "Терміни доставки по країнах Європи",
         regionalFaqs: [
           {
-            q: "Чи потрібно платити ввізне мито в Польщі, Німеччині чи інших країнах ЄС?",
-            a: "Ні — дерев’яне обладнання за кодом HS 9506.91 має ставку 0% ввізного мита в ЄС згідно з угодою про вільну торгівлю між Україною та ЄС. Доставка займає 5–12 робочих днів без доплат.",
+            q: "Чи потрібно платити ввізне мито в ЄС та як доставити цільну дошку?",
+            a: "Ввізне мито становить 0% (HS 9506.91). Розбірні моделі 2 і 3 частини (€225–€250) доставляємо кур'єрами за 1–2 тижні; цільну дошку (€195 / €205) — приватним перевізником (окремо плоска дошка + коробка з кареткою й ніжками на запит).",
           },
           {
             q: "Як встановити Профілактор в орендованій квартирі в Європі без свердління стін?",
-            a: "Додайте розбірну підлогову стійку-драбинку з 4 частин (255 €, висота 123 см) — вона не потребує жодного отвору в стіні.",
+            a: "Додайте розбірну підлогову стійку-драбинку з 4 частин (100 €, висота 123 см) — вона не потребує жодного отвору в стіні.",
           },
         ],
       },
       ru: {
-        badge: "🇪🇺 Для Покупателей в Европе: Цены в EUR, 0% Пошлины ЕС и Доставка 5–12 Дней",
-        heading: "Прямая Доставка по ЕС и Великобритании в EUR + Именной Инвойс",
+        badge: "🇪🇺 Для Европы: Цены в EUR (€195–€250), 0% Пошлины ЕС и Доставка 1–2 Недели",
+        heading: "Доставка по ЕС (1–2 недели), Частный Перевозчик для Цельной и Инвойс EUR",
         intro:
-          "На evminov.shop все цены указаны в евро (420 € 2-секционная / 445 € 3-секционная Стандарт; 460–475 € Широкая 30 см). Прямая доставка в Германию, Польшу, Нидерланды, Францию, Испанию, Великобританию и весь ЕС через Nova Post Europe, DHL и DPD занимает 5–12 рабочих дней без доплат и с 0% таможенной пошлины ЕС (код HS 9506.91).",
+          "На evminov.shop все цены в евро: разборная 2-секционная (€225 / €235), 3-секционная и «Зубная щётка» (€240 / €250) с доставкой по ЕС за 1–2 недели (0% пошлины HS 9506.91). Цельный Профилактор из 1 части (€195 / €205) отправляется в Европу только частным перевозчиком (бус/авто, по запросу пакуем плоско).",
         bullets: [
           "Именной инвойс EUR и 60 дней теста: Вы получаете детализированный счёт в евро для частного страхования или работодателя, 60 дней теста дома и 1 год гарантии.",
-          "Кирпич, бетон или съёмная квартира без сверления: В комплекте стальной кронштейн (>180 кг) для бетона/кирпича, а для арендованных квартир доступна напольная стойка-лесенка (255 €).",
+          "Кирпич, бетон или съёмная квартира без сверления: В комплекте стальной кронштейн (>180 кг) для бетона/кирпича, а для арендованных квартир доступна напольная стойка-лесенка (100 €).",
           zoneFocus,
         ],
         benefitsCtaLabel: "Создать шаблон для страховки",
         shippingCtaLabel: "Сроки доставки по странам Европы",
         regionalFaqs: [
           {
-            q: "Есть ли таможенная пошлина в Германии, Польше и странах ЕС?",
-            a: "Нет — деревянное оборудование по коду HS 9506.91 ввозится в ЕС по ставке 0% пошлины в рамках соглашения о свободной торговле ЕС–Украина. Доставка занимает 5–12 рабочих дней.",
+            q: "Есть ли таможенная пошлина в ЕС и как привезти цельный Профилактор?",
+            a: "Пошлина — 0% (код HS 9506.91). Разборные 2- и 3-секционные доски (€225–€250) доставляются по ЕС за 1–2 недели, а цельная 1-секционная доска (€195 / €205) — частным перевозчиком (отдельно плоская доска + коробочка для каретки и ножек).",
           },
           {
             q: "Как установить Доску Евминова в съёмной квартире в Европе без сверления?",
-            a: "Добавьте разборную напольную стойку из 4 частей (255 €, до 123 см) — она устанавливается без сверления стен.",
+            a: "Добавьте разборную напольную стойку из 4 частей (100 €, до 123 см) — она устанавливается без сверления стен.",
           },
         ],
       },
@@ -631,7 +631,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Guía EE. UU. y global: precios USD, ahorro HSA/FSA y envíos",
       heading: "Compra en Estados Unidos, reembolso HSA/FSA (~25 %–35 %) y montaje versátil",
       intro:
-        "En evminovusa.com pides en USD ($455 2 piezas / $480 3 piezas Estándar; $495–$510 Reforzada 30 cm) bajo código HTS 9506.91.0030, con envío en ~2 semanas a los 50 estados de EE. UU., envío directo UE (5–12 días hábiles, $0 extra) y mensajería aérea mundial (+$65 USD).",
+        "En evminovusa.com pides en USD ($455 2 piezas / $480 3 piezas Estándar; $495–$510 Reforzada 30 cm) bajo código HTS 9506.91.0030, con envío en ~2 semanas a los 50 estados de EE. UU., envío directo UE (1–2 semanas, $0 extra) y mensajería aérea mundial (+$65 USD).",
       bullets: [
         "Ahorro fiscal HSA/FSA y factura detallada: En EE. UU. puedes ahorrar ~25 %–35 % antes de impuestos con una Carta de Necesidad Médica (LMN) y nuestra factura detallada; en Europa y otros países sirve para seguros privados o reembolso laboral.",
         "Montaje en pared o sin taladrar: Incluye anclajes para ladrillo, hormigón o vigas de madera de 16\" (EE. UU.), o añade el soporte-escalera independiente de 4 piezas ($275 USD) — más económico que 3–5 citas clínicas.",
@@ -654,7 +654,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 Guide USA & Europe : prix USD, HSA/FSA ou mutuelle & livraison",
       heading: "Commande USD, justificatif santé (HSA/FSA / mutuelle) et fixation polyvalente",
       intro:
-        "Sur evminovusa.com, commandez en USD (455 $ US 2 sections / 480 $ US 3 sections Standard ; 495–510 $ US Large) avec livraison suivie dans les 50 États US (~2 sem.), envoi direct UE sans droits de douane (5–12 jours ouvrés, 0 $ extra, SH 9506.91) et courrier aérien mondial.",
+        "Sur evminovusa.com, commandez en USD (455 $ US 2 sections / 480 $ US 3 sections Standard ; 495–510 $ US Large) avec livraison suivie dans les 50 États US (~2 sem.), envoi direct UE sans droits de douane (1–2 semaines, 0 $ extra, SH 9506.91) et courrier aérien mondial.",
       bullets: [
         "Facture détaillée santé & HSA/FSA : Aux États-Unis, économisez ~25 %–35 % avant impôts avec une LMN ; en Europe, notre facture nominative s'utilise pour votre mutuelle ou forfait bien-être employeur.",
         "Murs béton, brique ou montants 16\" : Kit acier inclus pour maçonnerie européenne ou cloisons US 16\", ou ajoutez le support-échelle 4 pièces sans perçage (275 $ US).",
@@ -677,7 +677,7 @@ export function getRegionalMarketBrief(opts: {
       badge: "🇺🇸 EU-Direkt & USA-Info: USD-Preise, Privatkasse / HSA & Versand",
       heading: "Bestellung in USD, Erstattungsbeleg & flexible Wandmontage",
       intro:
-        "Auf evminovusa.com bestellen Sie in USD ($455 2-teilig / $480 3-teilig Standard; $495–$510 Wide) als allgemeines Wellnessgerät (HTS 9506.91.0030) — mit EU-Direktversand (5–12 Werktage, $0 Aufpreis, zollfrei dank EU–Ukraine-Ursprung HS 9506.91), US-Versand in alle 50 Staaten und weltweitem Luftkurier (+$65 USD).",
+        "Auf evminovusa.com bestellen Sie in USD ($455 2-teilig / $480 3-teilig Standard; $495–$510 Wide) als allgemeines Wellnessgerät (HTS 9506.91.0030) — mit EU-Direktversand (1–2 Wochen, $0 Aufpreis, zollfrei dank EU–Ukraine-Ursprung HS 9506.91), US-Versand in alle 50 Staaten und weltweitem Luftkurier (+$65 USD).",
       bullets: [
         "Aufgeschlüsselte Rechnung für Gesundheitsbudget & HSA/FSA: In Europa nutzbar für private Zusatzversicherung oder betriebliches Gesundheitsbudget; in den USA für HSA/FSA (~25 %–35 % vor Steuern mit ärztlichem LMN).",
         "Beton, Ziegel oder US-Holzständer (16\"): Stahlhalterung für Massivwände & Trockenbau enthalten — alternativ bohrungsfreier 4-teiliger Leiterständer ($275 USD).",
@@ -698,9 +698,9 @@ export function getRegionalMarketBrief(opts: {
     },
     pl: {
       badge: "🇵🇱🇺🇸 Informacje dla UE i USA: ceny USD, faktura imienna / HSA i wysyłka",
-      heading: "Wysyłka EU Direct (5–12 dni, bez cła), rynek USA i montaż ścienny",
+      heading: "Wysyłka EU Direct (1–2 tygodnie, bez cła), rynek USA i montaż ścienny",
       intro:
-        "Na evminovusa.com zamawiasz w USD ($455 2-częściowa / $480 3-częściowa Standard; $495–$510 Szeroka 30 cm) jako sprzęt ogólnego wellness (HTS 9506.91.0030) z bezpośrednią wysyłką do Polski i UE (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), dostawą do wszystkich 50 stanów USA oraz kurierem lotniczym na cały świat (+$65 USD).",
+        "Na evminovusa.com zamawiasz w USD ($455 2-częściowa / $480 3-częściowa Standard; $495–$510 Szeroka 30 cm) jako sprzęt ogólnego wellness (HTS 9506.91.0030) z bezpośrednią wysyłką do Polski i UE (1–2 tygodnie, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), dostawą do wszystkich 50 stanów USA oraz kurierem lotniczym na cały świat (+$65 USD).",
       bullets: [
         "Faktura imienna (UE) oraz ulga HSA/FSA (USA): W Polsce i UE wystawiamy szczegółowy rachunek do rozliczeń prywatnego ubezpieczenia lub świadczeń firmowych; w USA umożliwia odpis HSA/FSA (~25%–35% z LMN).",
         "Montaż w betonie, cegle lub konstrukcjach 16\": W zestawie stalowy uchwyt ścienny pod mur (beton/cegła) i belki drewniane (w USA 16\"), a dla mieszkań wynajmowanych — wolnostojący stojak bez wiercenia ($275 USD).",
@@ -711,7 +711,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Jak działa bezcłowa wysyłka do Polski / UE i jak rozliczyć fakturę?",
-          a: "Zamówienia do Polski i UE jadą w trybie EU Direct w 5–12 dni roboczych ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
+          a: "Zamówienia do Polski i UE jadą w trybie EU Direct w 1–2 tygodnie ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Na życzenie wystawiamy szczegółową fakturę imienną (oraz wzór LMN dla klientów w USA).",
         },
         {
           q: "Na jakich ścianach można zamontować deskę Jewminowa?",
@@ -721,9 +721,9 @@ export function getRegionalMarketBrief(opts: {
     },
     nl: {
       badge: "🇳🇱🇺🇸 Info voor EU & VS: USD-prijzen, vitaliteitsbudget / HSA & verzending",
-      heading: "EU Direct (5–12 werkdagen, invoerrechtvrij), VS-levering & wandmontage",
+      heading: "EU Direct (1–2 weken, invoerrechtvrij), VS-levering & wandmontage",
       intro:
-        "Op evminovusa.com bestelt u in USD ($455 2-delig / $480 3-delig Standaard; $495–$510 Versterkt Breed) als algemeen wellnessapparaat (HTS 9506.91.0030) met directe levering naar Nederland, België en de rest van de EU (5–12 werkdagen, $0 toeslag, invoerrechtvrij onder EU–Oekraïne HS 9506.91), alle 50 Amerikaanse staten en wereldwijde luchtkoerier (+$65 USD).",
+        "Op evminovusa.com bestelt u in USD ($455 2-delig / $480 3-delig Standaard; $495–$510 Versterkt Breed) als algemeen wellnessapparaat (HTS 9506.91.0030) met directe levering naar Nederland, België en de rest van de EU (1–2 weken, $0 toeslag, invoerrechtvrij onder EU–Oekraïne HS 9506.91), alle 50 Amerikaanse staten en wereldwijde luchtkoerier (+$65 USD).",
       bullets: [
         "Factuur op naam (EU) & HSA/FSA (VS): Voor Nederland en België leveren wij een gespecificeerde factuur op naam (geschikt voor vitaliteits-/Arbo-budget of aanvullende polis); voor de VS ondersteunt dit HSA/FSA (~25%–35% belastingvoordeel met LMN).",
         "Steen, beton of houten spanten (16\"): Inclusief stalen muurbeugel voor baksteen/beton en houten balken (VS 16\"), of kies de boorvrije 4-delige standaard ($275 USD).",
@@ -734,7 +734,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Hoe werkt EU Direct naar Nederland en België, en ontvang ik een factuur op naam?",
-          a: "EU Direct verzendt in 5–12 werkdagen zonder toeslag ($0 extra) onder de invoerrechtvrije EU–Oekraïne-regeling (HS 9506.91). U ontvangt altijd een gespecificeerde factuur op naam (ook bruikbaar voor Amerikaanse HSA/FSA met LMN).",
+          a: "EU Direct verzendt in 1–2 weken zonder toeslag ($0 extra) onder de invoerrechtvrije EU–Oekraïne-regeling (HS 9506.91). U ontvangt altijd een gespecificeerde factuur op naam (ook bruikbaar voor Amerikaanse HSA/FSA met LMN).",
         },
         {
           q: "Kan het Evminov-bord op baksteen, beton of houten stijlen worden gemonteerd?",
@@ -744,9 +744,9 @@ export function getRegionalMarketBrief(opts: {
     },
     uk: {
       badge: "🇺🇸🇪🇺 Для покупців у США та ЄС: ціни в USD, HSA/FSA та доставка",
-      heading: "Доставка по 50 штатах США, EU Direct (5–12 днів) та кріплення",
+      heading: "Доставка по 50 штатах США, EU Direct (1–2 тижні) та кріплення",
       intro:
-        "На evminovusa.com замовлення оформлюються в доларах США ($455 2-секційна / $480 3-секційна Стандарт; $495–$510 Широка 30 см) за кодом HTS 9506.91.0030 — з відстежуваною доставкою по США, безкоштовною прямою доставкою в ЄС (5–12 робочих днів, без мита HS 9506.91) та авіакур’єром по світу (+$65 USD).",
+        "На evminovusa.com замовлення оформлюються в доларах США ($455 2-секційна / $480 3-секційна Стандарт; $495–$510 Широка 30 см) за кодом HTS 9506.91.0030 — з відстежуваною доставкою по США, безкоштовною прямою доставкою в ЄС (1–2 тижні, без мита HS 9506.91) та авіакур’єром по світу (+$65 USD).",
       bullets: [
         "HSA/FSA у США та офіційний інвойс для ЄС: З листом LMN від лікаря в США компенсація через HSA/FSA становить ~25%–35%, а для покупців у ЄС ми формуємо деталізований іменний інвойс.",
         "Цегла, бетон або дерев’яний брус США 16\": У комплекті сталевий кронштейн (>180 кг) під цеглу/бетон або брус 16\", а для орендованих квартир доступна підлогова стійка без свердління ($275 USD).",
@@ -757,7 +757,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Як покупцям у США заощадити ~25%–35% через HSA або FSA, а в ЄС отримати безмитну доставку?",
-          a: "У США подайте деталізований інвойс з evminovusa.com разом із листом LMN у ваш фонд HSA/FSA. До країн ЄС дошка їде напряму з України за 5–12 робочих днів ($0 доплати) без мита за преференцією ЄС–Україна (HS 9506.91).",
+          a: "У США подайте деталізований інвойс з evminovusa.com разом із листом LMN у ваш фонд HSA/FSA. До країн ЄС дошка їде напряму з України за 1–2 тижні ($0 доплати) без мита за преференцією ЄС–Україна (HS 9506.91).",
         },
         {
           q: "На які стіни кріпиться Профілактор Євмінова?",
@@ -767,9 +767,9 @@ export function getRegionalMarketBrief(opts: {
     },
     ru: {
       badge: "🇺🇸🇪🇺 Для покупателей в США и ЕС: цены в USD, HSA/FSA и доставка",
-      heading: "Доставка по 50 штатам США, EU Direct (5–12 дней) и крепление",
+      heading: "Доставка по 50 штатам США, EU Direct (1–2 недели) и крепление",
       intro:
-        "На evminovusa.com заказы оформляются в долларах США ($455 2-секционная / $480 3-секционная Стандарт; $495–$510 Широкая 30 см) по коду HTS 9506.91.0030 — с отслеживаемой доставкой по США, прямой доставкой в ЕС (5–12 рабочих дней, $0 доплаты, беспошлинно по HS 9506.91) и авиакурьером по миру (+$65 USD).",
+        "На evminovusa.com заказы оформляются в долларах США ($455 2-секционная / $480 3-секционная Стандарт; $495–$510 Широкая 30 см) по коду HTS 9506.91.0030 — с отслеживаемой доставкой по США, прямой доставкой в ЕС (1–2 недели, $0 доплаты, беспошлинно по HS 9506.91) и авиакурьером по миру (+$65 USD).",
       bullets: [
         "HSA/FSA в США и именной инвойс для ЕС: В США с письмом LMN расходы компенсируются через HSA/FSA (~25%–35%), а покупатели в Европе получают детализированный именной счёт.",
         "Бетон, кирпич или стойки 16\" в США: В комплекте стальной кронштейн (>180 кг) под бетон/кирпич и деревянные стойки 16\", а без сверления доступна разборная стойка-лесенка ($275 USD).",
@@ -780,7 +780,7 @@ export function getRegionalMarketBrief(opts: {
       regionalFaqs: [
         {
           q: "Как сэкономить ~25%–35% через HSA/FSA в США и получить беспошлинную доставку в ЕС?",
-          a: "В США подайте детализированный инвойс evminovusa.com с письмом LMN в ваш фонд HSA/FSA. В страны ЕС доска доставляется напрямую за 5–12 рабочих дней ($0 доплаты) без пошлин по режиму ЕС–Украина (HS 9506.91).",
+          a: "В США подайте детализированный инвойс evminovusa.com с письмом LMN в ваш фонд HSA/FSA. В страны ЕС доска доставляется напрямую за 1–2 недели ($0 доплаты) без пошлин по режиму ЕС–Украина (HS 9506.91).",
         },
         {
           q: "На какие стены устанавливается Доска Евминова?",

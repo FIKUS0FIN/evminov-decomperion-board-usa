@@ -167,12 +167,12 @@ const GUIDE_CRO_COPY: Record<
     homeLabel: "Strona główna",
     guidesLabel: "Poradniki",
     midCardBadge: IS_CANADA
-      ? "Sklep Kanada (CAD) • Wysyłka UE 5–12 dni • 1 Rok Gwarancji"
-      : "Sklep USA & UE Direct (5–12 dni do Polski, $0 dopłaty) • 1 Rok Gwarancji",
+      ? "Sklep Kanada (CAD) • Wysyłka UE 1–2 tyg. • 1 Rok Gwarancji"
+      : "Sklep USA & UE Direct (1–2 tyg. do Polski, $0 dopłaty) • 1 Rok Gwarancji",
     midCardTitle: "Gotowy skonfigurować składaną Ławkę Jewminowa?",
     midCardDesc: IS_CANADA
       ? "Wybierz Standard 26 cm (≤100 kg) lub Wzmocnioną 30 cm (>100 kg) w wykończeniu Jasnym lub Ciemnym — Pętla Glissona gratis oraz faktura Extended Health / CRA."
-      : "Wybierz Standard 26 cm (≤100 kg) lub Wzmocnioną 30 cm (>100 kg) w wykończeniu Jasnym lub Ciemnym — Pętla Glissona gratis, wysyłka Direct do Polski/UE w 5–12 dni oraz faktura.",
+      : "Wybierz Standard 26 cm (≤100 kg) lub Wzmocnioną 30 cm (>100 kg) w wykończeniu Jasnym lub Ciemnym — Pętla Glissona gratis, wysyłka Direct do Polski/UE w 1–2 tygodnie oraz faktura.",
     stdBtn: "Standard 26 cm →",
     wideBtn: "Wzmocniona 30 cm →",
     waBtn: "Zapytaj na WhatsApp",
@@ -182,12 +182,12 @@ const GUIDE_CRO_COPY: Record<
     homeLabel: "Home",
     guidesLabel: "Gidsen",
     midCardBadge: IS_CANADA
-      ? "Canada Winkel (CAD) • EU Direct 5–12d • 1 Jaar Garantie"
-      : "VS & EU Direct (5–12 werkdagen naar NL/BE, $0 toeslag) • 1 Jaar Garantie",
+      ? "Canada Winkel (CAD) • EU Direct 1–2 wk • 1 Jaar Garantie"
+      : "VS & EU Direct (1–2 weken naar NL/BE, $0 toeslag) • 1 Jaar Garantie",
     midCardTitle: "Klaar om uw opvouwbare Evminov Board samen te stellen?",
     midCardDesc: IS_CANADA
       ? "Kies Standaard 26 cm (≤100 kg) of Versterkt Breed 30 cm (>100 kg) in Licht of Donker — gratis Glisson-lus & Extended Health / CRA-bon inbegrepen."
-      : "Kies Standaard 26 cm (≤100 kg) of Versterkt Breed 30 cm (>100 kg) in Licht of Donker — gratis Glisson-lus, rechtstreekse EU-levering in 5–12 werkdagen & gespecificeerde factuur.",
+      : "Kies Standaard 26 cm (≤100 kg) of Versterkt Breed 30 cm (>100 kg) in Licht of Donker — gratis Glisson-lus, rechtstreekse EU-levering in 1–2 weken & gespecificeerde factuur.",
     stdBtn: "Standaard 26 cm →",
     wideBtn: "Versterkt Breed 30 cm →",
     waBtn: "Vraag via WhatsApp",

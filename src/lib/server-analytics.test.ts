@@ -234,10 +234,10 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
       "measurement_id=G-C5BKFLJSWK"
     );
 
-    // EU sends EUR / site_region=EU when GA4_MEASUREMENT_ID_EU is set, and skips safely when unset
+    // EU skips safely when API secret is unset, and defaults to G-YW103J2P86 when secret is configured
     const euSkipped = await sendGa4MeasurementEvent({
       request: req,
-      env: { GA4_API_SECRET: "secret_shared" },
+      env: {},
       isCanada: false,
       isEurope: true,
       siteOrigin: "https://evminov.shop",
@@ -256,6 +256,59 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
       stateOrCountry: "Germany (DE)",
     });
     expect(euSkipped).toEqual({ sent: false, skipped: true });
+
+    const euDefaultId = await sendGa4MeasurementEvent({
+      request: req,
+      env: { GA4_API_SECRET_EU: "secret_eu_default" },
+      isCanada: false,
+      isEurope: true,
+      siteOrigin: "https://evminov.shop",
+      orderRef: "EV-EU777B",
+      mode: "order_reservation",
+      productSlug: "3-piece-travel-board",
+      productName: "3-Piece Travel Board",
+      totalUsd: 445,
+      currency: "EUR",
+      email: "private@example.com",
+      phone: "",
+      name: "Anna",
+      notes: "",
+      locale: "de",
+      shipping: "direct",
+      stateOrCountry: "Germany (DE)",
+    });
+    expect(euDefaultId).toEqual({ sent: true, status: 204 });
+    expect(String(fetchMock.mock.calls[3][0])).toContain("measurement_id=G-YW103J2P86");
+
+    const uaDefaultId = await sendGa4MeasurementEvent({
+      request: req,
+      env: { GA4_API_SECRET_UA: "secret_ua_default" },
+      isCanada: false,
+      isEurope: false,
+      isUkraine: true,
+      siteOrigin: "https://evminovsboard.kyiv.ua",
+      orderRef: "EV-UA888",
+      mode: "order_reservation",
+      productSlug: "1-piece-solid-board",
+      productName: "1-Piece Solid Evminov Board",
+      totalUsd: 9550,
+      currency: "UAH",
+      email: "client@example.ua",
+      phone: "+380989009293",
+      name: "Olena",
+      notes: "",
+      locale: "uk",
+      shipping: "direct",
+      stateOrCountry: "Kyiv",
+    });
+    expect(uaDefaultId).toEqual({ sent: true, status: 204 });
+    expect(String(fetchMock.mock.calls[4][0])).toContain("measurement_id=G-83DKDDNTTK");
+    const uaBody = JSON.parse(String(fetchMock.mock.calls[4][1]?.body || "{}"));
+    expect(uaBody.events[0].params).toMatchObject({
+      currency: "UAH",
+      value: 9550,
+      site_region: "UA",
+    });
 
     const euSent = await sendGa4MeasurementEvent({
       request: req,
@@ -281,8 +334,8 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
       stateOrCountry: "Germany (DE)",
     });
     expect(euSent).toEqual({ sent: true, status: 204 });
-    expect(String(fetchMock.mock.calls[3][0])).toContain("measurement_id=G-EU123456");
-    const euBody = JSON.parse(String(fetchMock.mock.calls[3][1]?.body || "{}"));
+    expect(String(fetchMock.mock.calls[5][0])).toContain("measurement_id=G-EU123456");
+    const euBody = JSON.parse(String(fetchMock.mock.calls[5][1]?.body || "{}"));
     expect(euBody.events[0].params).toMatchObject({
       currency: "EUR",
       value: 445,

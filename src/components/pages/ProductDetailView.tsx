@@ -34,6 +34,7 @@ import {
 } from "@/components/seo/JsonLd";
 import {
   ACCESSORIES_SECTION_COPY,
+  EU_PRIVATE_CARRIER_CALLOUT,
   getLocalizedFinish,
   getLocalizedProduct,
   PRODUCT_DETAIL_COPY,
@@ -433,7 +434,7 @@ export function ProductDetailView({
   const ratingStats =
     product.slug in PRODUCT_RATING_SUMMARY
       ? PRODUCT_RATING_SUMMARY[
-          product.slug as "3-piece-travel-board" | "2-piece-folding-board"
+          product.slug as keyof typeof PRODUCT_RATING_SUMMARY
         ]
       : { ratingValue: "4.9", reviewCount: 296 };
   const wideDelta = Math.max(
@@ -553,6 +554,15 @@ export function ProductDetailView({
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               {lp.subtitle}
             </p>
+
+            {IS_EUROPE && product.slug === "1-piece-solid-board" && (
+              <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 sm:text-sm">
+                <p className="font-extrabold">{EU_PRIVATE_CARRIER_CALLOUT[lang].title}</p>
+                <p className="mt-1 leading-relaxed text-amber-900">
+                  {EU_PRIVATE_CARRIER_CALLOUT[lang].body}
+                </p>
+              </div>
+            )}
 
             {/* Price & HSA Toggle */}
             <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
@@ -934,65 +944,69 @@ export function ProductDetailView({
         </section>
 
         {/* 3-Piece vs 2-Piece Quick Comparison */}
-        <section className="mt-12">
-          <h2 className="font-display text-2xl font-black text-slate-950">
-            {cro.compareHeading}
-          </h2>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-            <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-slate-900">
-                <tr>
-                  <th className="px-4 py-3 font-extrabold">{cro.colFeature}</th>
-                  <th
-                    className={`px-4 py-3 font-extrabold ${
-                      product.slug === "3-piece-travel-board" ? "bg-emerald-50 text-emerald-950" : ""
-                    }`}
-                  >
-                    {cro.colThreePiece}
-                    {product.slug === "3-piece-travel-board" && (
-                      <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
-                        {cro.activeBadge}
-                      </span>
-                    )}
-                  </th>
-                  <th
-                    className={`px-4 py-3 font-extrabold ${
-                      product.slug === "2-piece-folding-board" ? "bg-emerald-50 text-emerald-950" : ""
-                    }`}
-                  >
-                    {cro.colTwoPiece}
-                    {product.slug === "2-piece-folding-board" && (
-                      <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
-                        {cro.activeBadge}
-                      </span>
-                    )}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
-                {cro.rows.map((row) => (
-                  <tr key={row.label}>
-                    <td className="px-4 py-3 font-bold text-slate-900">{row.label}</td>
-                    <td
-                      className={`px-4 py-3 ${
-                        product.slug === "3-piece-travel-board" ? "bg-emerald-50/40 font-semibold text-slate-900" : ""
+        {((!IS_UKRAINE && !IS_EUROPE) ||
+          product.slug === "3-piece-travel-board" ||
+          product.slug === "2-piece-folding-board") && (
+          <section className="mt-12">
+            <h2 className="font-display text-2xl font-black text-slate-950">
+              {cro.compareHeading}
+            </h2>
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-slate-900">
+                  <tr>
+                    <th className="px-4 py-3 font-extrabold">{cro.colFeature}</th>
+                    <th
+                      className={`px-4 py-3 font-extrabold ${
+                        product.slug === "3-piece-travel-board" ? "bg-emerald-50 text-emerald-950" : ""
                       }`}
                     >
-                      {row.three}
-                    </td>
-                    <td
-                      className={`px-4 py-3 ${
-                        product.slug === "2-piece-folding-board" ? "bg-emerald-50/40 font-semibold text-slate-900" : ""
+                      {cro.colThreePiece}
+                      {product.slug === "3-piece-travel-board" && (
+                        <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
+                          {cro.activeBadge}
+                        </span>
+                      )}
+                    </th>
+                    <th
+                      className={`px-4 py-3 font-extrabold ${
+                        product.slug === "2-piece-folding-board" ? "bg-emerald-50 text-emerald-950" : ""
                       }`}
                     >
-                      {row.two}
-                    </td>
+                      {cro.colTwoPiece}
+                      {product.slug === "2-piece-folding-board" && (
+                        <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
+                          {cro.activeBadge}
+                        </span>
+                      )}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {cro.rows.map((row) => (
+                    <tr key={row.label}>
+                      <td className="px-4 py-3 font-bold text-slate-900">{row.label}</td>
+                      <td
+                        className={`px-4 py-3 ${
+                          product.slug === "3-piece-travel-board" ? "bg-emerald-50/40 font-semibold text-slate-900" : ""
+                        }`}
+                      >
+                        {row.three}
+                      </td>
+                      <td
+                        className={`px-4 py-3 ${
+                          product.slug === "2-piece-folding-board" ? "bg-emerald-50/40 font-semibold text-slate-900" : ""
+                        }`}
+                      >
+                        {row.two}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {/* Official Accessories Add-Ons */}
         <section className="mt-12">

@@ -39,10 +39,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Shopping from the United States? Switch to our US store for USD pricing, Glendale CA support & HSA/FSA LMN reimbursement tools.",
     toUsaCta: "🇺🇸 Switch to evminovusa.com (USD)",
     toEuropeText:
-      "Shopping from Europe or the UK? Switch to our European store for EUR pricing, 5–12 day EU Direct delivery & 0% EU customs duty (HS 9506.91).",
+      "Shopping from Europe or the UK? Switch to our European store for EUR pricing, 1–2 week EU Direct delivery & 0% EU customs duty (HS 9506.91).",
     toEuropeCta: "🇪🇺 Switch to evminov.shop (EUR)",
     toUkraineText:
-      "Shopping from Ukraine? Switch to our Ukrainian store for UAH pricing, Nova Poshta 1–3 day delivery & Kyiv/Odesa support.",
+      "Shopping from Ukraine? Switch to our Ukrainian store for UAH pricing, 3–5 business day delivery & Kyiv/Odesa support.",
     toUkraineCta: "🇺🇦 Switch to evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Dismiss store region suggestion",
   },
@@ -54,10 +54,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "¿Compras desde Estados Unidos? Cambia a nuestra tienda de EE. UU. para ver precios en USD, soporte en Glendale CA y herramientas HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Ir a evminovusa.com (USD)",
     toEuropeText:
-      "¿Compras desde España o Europa? Cambia a nuestra tienda europea para ver precios en EUR, envío directo en 5–12 días y 0% arancel UE.",
+      "¿Compras desde España o Europa? Cambia a nuestra tienda europea para ver precios en EUR, envío directo en 1–2 semanas y 0% arancel UE.",
     toEuropeCta: "🇪🇺 Ir a evminov.shop (EUR)",
     toUkraineText:
-      "¿Compras desde Ucrania? Cambia a nuestra tienda ucraniana con precios en UAH (₴) y entrega por Nova Poshta en 1–3 días.",
+      "¿Compras desde Ucrania? Cambia a nuestra tienda ucraniana con precios en UAH (₴) y entrega en 3–5 días hábiles.",
     toUkraineCta: "🇺🇦 Ir a evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Cerrar sugerencia de tienda regional",
   },
@@ -69,10 +69,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Vous commandez depuis les États-Unis ? Passez à notre boutique US : prix en USD, support à Glendale CA et outils de remboursement HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Aller sur evminovusa.com (USD)",
     toEuropeText:
-      "Vous commandez depuis l'Europe ? Passez à notre boutique européenne : prix en EUR, livraison directe 5–12 jours et 0 % de droits de douane UE.",
+      "Vous commandez depuis l'Europe ? Passez à notre boutique européenne : prix en EUR, livraison directe 1–2 semaines et 0 % de droits de douane UE.",
     toEuropeCta: "🇪🇺 Aller sur evminov.shop (EUR)",
     toUkraineText:
-      "Vous commandez depuis l'Ukraine ? Passez à notre boutique ukrainienne en UAH (₴) avec livraison Nova Poshta sous 1–3 jours.",
+      "Vous commandez depuis l'Ukraine ? Passez à notre boutique ukrainienne en UAH (₴) avec livraison sous 3–5 jours ouvrés.",
     toUkraineCta: "🇺🇦 Aller sur evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Fermer la suggestion de boutique régionale",
   },
@@ -84,10 +84,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Sie bestellen aus den USA? Wechseln Sie in unseren US-Shop für USD-Preise, Support aus Glendale CA & HSA/FSA-LMN-Belege.",
     toUsaCta: "🇺🇸 Zu evminovusa.com (USD)",
     toEuropeText:
-      "Sie bestellen aus Deutschland, Österreich, der Schweiz oder der EU? Wechseln Sie zu unserem Europa-Shop mit EUR-Preisen, 5–12 Tagen Direktversand & 0 % EU-Zoll.",
+      "Sie bestellen aus Deutschland, Österreich, der Schweiz oder der EU? Wechseln Sie zu unserem Europa-Shop mit EUR-Preisen, 1–2 Wochen Direktversand & 0 % EU-Zoll.",
     toEuropeCta: "🇪🇺 Zu evminov.shop (EUR)",
     toUkraineText:
-      "Sie bestellen aus der Ukraine? Wechseln Sie in unseren Ukraine-Shop mit UAH-Preisen (₴) & Nova Poshta 1–3 Tagen Versand.",
+      "Sie bestellen aus der Ukraine? Wechseln Sie in unseren Ukraine-Shop mit UAH-Preisen (₴) & 3–5 Werktagen Versand.",
     toUkraineCta: "🇺🇦 Zu evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Regionale Shop-Empfehlung schließen",
   },
@@ -99,10 +99,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Zamawiasz z USA? Przejdź do sklepu w USA po ceny w USD, wsparcie z Glendale CA oraz dokumenty HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Przejdź na evminovusa.com (USD)",
     toEuropeText:
-      "Zamawiasz z Polski lub UE? Przejdź do sklepu europejskiego: ceny w EUR, bezpośrednia wysyłka w 5–12 dni roboczych i 0% cła UE (HS 9506.91).",
+      "Zamawiasz z Polski lub UE? Przejdź do sklepu europejskiego: ceny w EUR, bezpośrednia wysyłka w 1–2 tygodnie i 0% cła UE (HS 9506.91).",
     toEuropeCta: "🇪🇺 Przejdź na evminov.shop (EUR)",
     toUkraineText:
-      "Zamawiasz z Ukrainy? Przejdź do sklepu ukraińskiego z cenami w UAH (₴) i dostawą Nova Poshta w 1–3 dni.",
+      "Zamawiasz z Ukrainy? Przejdź do sklepu ukraińskiego z cenami w UAH (₴) i dostawą w 3–5 dni roboczych.",
     toUkraineCta: "🇺🇦 Przejdź na evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Zamknij sugestię sklepu regionalnego",
   },
@@ -114,10 +114,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Bestelt u vanuit de VS? Schakel over naar onze Amerikaanse winkel voor USD-prijzen, Glendale CA-support & HSA/FSA LMN-formulieren.",
     toUsaCta: "🇺🇸 Ga naar evminovusa.com (USD)",
     toEuropeText:
-      "Bestelt u vanuit Nederland, België of Europa? Schakel naar onze Europese winkel: EUR-prijzen, 5–12 werkdagen EU Direct & 0% EU-invoerrechten.",
+      "Bestelt u vanuit Nederland, België of Europa? Schakel naar onze Europese winkel: EUR-prijzen, 1–2 weken EU Direct & 0% EU-invoerrechten.",
     toEuropeCta: "🇪🇺 Ga naar evminov.shop (EUR)",
     toUkraineText:
-      "Bestelt u vanuit Oekraïne? Schakel naar onze Oekraïense winkel voor UAH-prijzen (₴) en Nova Poshta-levering binnen 1–3 dagen.",
+      "Bestelt u vanuit Oekraïne? Schakel naar onze Oekraïense winkel voor UAH-prijzen (₴) en levering binnen 3–5 werkdagen.",
     toUkraineCta: "🇺🇦 Ga naar evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Suggestie voor regionale winkel sluiten",
   },
@@ -129,10 +129,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Замовляєте зі США? Перейдіть до американського магазину: ціни в USD, підтримка в Glendale CA та інструменти для HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Перейти на evminovusa.com (USD)",
     toEuropeText:
-      "Замовляєте з Європи? Перейдіть до європейського магазину: ціни в EUR, пряма доставка за 5–12 робочих днів і 0% мита ЄС.",
+      "Замовляєте з Європи? Перейдіть до європейського магазину: ціни в EUR, пряма доставка за 1–2 тижні та 0% мита ЄС.",
     toEuropeCta: "🇪🇺 Перейти на evminov.shop (EUR)",
     toUkraineText:
-      "Замовляєте з України? Перейдіть на український сайт: прямі ціни в гривнях (₴ UAH), Нова Пошта 1–3 дні та самовивіз у Києві й Одесі.",
+      "Замовляєте з України? Перейдіть на український сайт: прямі ціни в гривнях (від 9 550 ₴), доставка 3–5 робочих днів та самовивіз у Києві й Одесі.",
     toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Закрити підказку регіонального магазину",
   },
@@ -144,10 +144,10 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
       "Заказываете из США? Переключитесь на американский магазин: цены в USD, поддержка в Glendale CA и документы для HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Перейти на evminovusa.com (USD)",
     toEuropeText:
-      "Заказываете из Европы? Переключитесь на европейский магазин: цены в EUR, прямая доставка за 5–12 рабочих дней и 0% пошлины ЕС.",
+      "Заказываете из Европы? Переключитесь на европейский магазин: цены в EUR, прямая доставка за 1–2 недели и 0% пошлины ЕС.",
     toEuropeCta: "🇪🇺 Перейти на evminov.shop (EUR)",
     toUkraineText:
-      "Заказываете из Украины? Переключитесь на украинский сайт: прямые цены в гривнах (₴ UAH), Новая Почта 1–3 дня и самовывоз в Киеве и Одессе.",
+      "Заказываете из Украины? Переключитесь на украинский сайт: прямые цены в гривнах (от 9 550 ₴), доставка 3–5 рабочих дней и самовывоз в Киеве и Одессе.",
     toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Закрыть подсказку регионального магазина",
   },

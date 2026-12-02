@@ -383,9 +383,32 @@ function auditHtml(html, expectedCanonical, relContext) {
 
   // 5. Reciprocal & self-referencing hreflang checks
   const isStatePage = /^\/shipping\/[^/]+\/$/.test(parsed.pathname);
+  const isEuUaOnlyProduct =
+    /^\/(?:(?:es|fr|de|pl|nl|uk|ru)\/)?products\/(?:1-piece-solid-board|2-piece-full-board)\/$/.test(
+      parsed.pathname
+    );
   const isHomepage = /^\/(?:(?:es|fr|de|pl|nl|uk|ru|it|cs|sk|ro)\/)?$/.test(parsed.pathname);
   const requiredHreflangs = isStatePage
     ? [IS_UKRAINE ? "uk-UA" : IS_CANADA ? "en-CA" : IS_EUROPE ? "en-GB" : "en-US", "x-default"]
+    : isEuUaOnlyProduct
+    ? [
+        "en-GB",
+        "en-IE",
+        "es-ES",
+        "fr-FR",
+        "fr-BE",
+        "de-DE",
+        "de-AT",
+        "de-CH",
+        "pl-PL",
+        "nl-NL",
+        "nl-BE",
+        "uk-UA",
+        "uk-PL",
+        "ru-UA",
+        "ru",
+        "x-default",
+      ]
     : [
         "en-US",
         "en-CA",

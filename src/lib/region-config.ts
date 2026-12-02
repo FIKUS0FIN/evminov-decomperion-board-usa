@@ -117,7 +117,7 @@ export const REGION_CONFIG: RegionConfig = IS_EUROPE
       supportEmail: "support@evminov.shop",
       ordersEmail: "orders@evminov.shop",
       hsaFsaNote:
-        "European Union orders ship directly from our Ukrainian workshop (5–12 business days, €0 extra shipping) with 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement. Every order includes an itemized EUR invoice for private supplemental insurance or employer wellness budgets, backed by a 60-day home trial and 1-year warranty.",
+        "European Union orders ship directly from our Ukrainian workshop (1–2 weeks, €0 extra shipping) with 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement. Every order includes an itemized EUR invoice for private supplemental insurance or employer wellness budgets, backed by a 60-day home trial and 1-year warranty.",
     }
   : IS_UKRAINE
   ? {
@@ -134,7 +134,7 @@ export const REGION_CONFIG: RegionConfig = IS_EUROPE
       supportEmail: "support@evminovsboard.kyiv.ua",
       ordersEmail: "orders@evminovsboard.kyiv.ua",
       hsaFsaNote:
-        "Офіційний розбірний Профілактор Євмінова напряму з виробництва: швидка доставка Новою Поштою по всій Україні (1–3 дні), самовивіз та встановлення у Києві та Одесі, 60 днів домашнього тесту, офіційний техпаспорт із голограмою та гарантія 1 рік від виробника.",
+        "Офіційний цільний (від 9 550 ₴) та розбірний Профілактор Євмінова напряму з виробництва в Україні: доставка по всій Україні (3–5 робочих днів), самовивіз у Києві та Одесі, 60 днів домашнього тесту, офіційний техпаспорт із голограмою та гарантія 1 рік від виробника.",
     }
   : IS_CANADA
   ? {

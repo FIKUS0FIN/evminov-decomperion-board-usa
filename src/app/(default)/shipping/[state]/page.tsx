@@ -47,7 +47,7 @@ export async function generateMetadata({
     : `Evminov Spine Board Delivery in ${location.name} (${location.expressDays})`;
 
   const description = IS_UKRAINE
-    ? `Офіційна доставка розбірного Профілактора Євмінова у ${location.majorCities.join(", ")} (${location.expressDays}, ${location.carrier}). Ціни від 9 950 ₴, Петля Гліссона у подарунок і гарантія 1 рік.`
+    ? `Офіційна доставка цільного (від 9 550 ₴) та розбірного Профілактора Євмінова у ${location.majorCities.join(", ")} (${location.expressDays}, ${location.carrier}). Петля Гліссона у подарунок і гарантія 1 рік.`
     : IS_EUROPE
     ? `Direct EUR workshop delivery to ${location.majorCities.join(", ")} and across ${location.name} in ${location.expressDays} via ${location.carrier}. 0% EU customs duty (HS 9506.91), €0 extra shipping & 60-day trial.`
     : IS_CANADA

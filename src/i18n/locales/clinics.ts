@@ -1357,7 +1357,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Jak szybko 3–10 stanowisk dociera do USA, Kanady lub Europy?",
-        a: "Dzięki rozkładanym paczkom o długości <=120 cm wysyłamy zamówienia śledzonym kurierem bez opóźnień paletowych — dostawa do USA/Kanady trwa ok. 2 tygodni (do Europy 5–12 dni roboczych).",
+        a: "Dzięki rozkładanym paczkom o długości <=120 cm wysyłamy zamówienia śledzonym kurierem bez opóźnień paletowych — dostawa do USA/Kanady trwa ok. 2 tygodni (do Europy 1–2 tygodnie).",
       },
       {
         q: "Czy pacjenci mogą zamówić identyczny sprzęt do ćwiczeń w domu?",
@@ -1604,7 +1604,7 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Hoe snel arriveren 3–10 stations in de VS, Canada of Europa?",
-        a: "Dankzij demontabele dozen van <=120 cm verzenden wij via snelle koeriersdiensten zonder trage palletlading — levering in de VS/Canada duurt ca. 2 weken (5–12 werkdagen in Europa).",
+        a: "Dankzij demontabele dozen van <=120 cm verzenden wij via snelle koeriersdiensten zonder trage palletlading — levering in de VS/Canada duurt ca. 2 weken (1–2 weken in Europa).",
       },
       {
         q: "Kunnen cliënten ditzelfde systeem voor thuis bestellen?",

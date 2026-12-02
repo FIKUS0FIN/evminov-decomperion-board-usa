@@ -9,7 +9,13 @@ type WindowWithAnalytics = Window & {
   clarity?: ClarityFn;
 };
 
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
+export const GTM_ID =
+  process.env.NEXT_PUBLIC_GTM_ID ||
+  (REGION_CONFIG.region === "EU"
+    ? "GTM-NKCTD2XB"
+    : REGION_CONFIG.region === "UA"
+    ? "GTM-TQ3RZ5L8"
+    : "");
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zk40l7z943";
 export const CF_ANALYTICS_TOKEN_US = "98efbc9e09aa4777b3b2406b1bf00c77";
 export const CF_ANALYTICS_TOKEN_CA = "6159e1358fd9402e8d5bc996210b22e3";

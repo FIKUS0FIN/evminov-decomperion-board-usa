@@ -49,7 +49,10 @@ export const GLOBAL_BRAND_RATING = {
 } as const;
 
 export const PRODUCT_RATING_SUMMARY: Record<
-  "3-piece-travel-board" | "2-piece-folding-board",
+  | "1-piece-solid-board"
+  | "2-piece-full-board"
+  | "3-piece-travel-board"
+  | "2-piece-folding-board",
   {
     ratingValue: string;
     reviewCount: number;
@@ -57,6 +60,18 @@ export const PRODUCT_RATING_SUMMARY: Record<
     worstRating: string;
   }
 > = {
+  "1-piece-solid-board": {
+    ratingValue: "4.9",
+    reviewCount: 296,
+    bestRating: "5",
+    worstRating: "1",
+  },
+  "2-piece-full-board": {
+    ratingValue: "4.9",
+    reviewCount: 296,
+    bestRating: "5",
+    worstRating: "1",
+  },
   "3-piece-travel-board": {
     ratingValue: "4.9",
     reviewCount: 296,

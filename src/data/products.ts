@@ -63,13 +63,17 @@ export type OfficialAccessoryId =
   | "carry-case-2bag-3pc"
   | "carry-case-1bag-2pc"
   | "wall-panel-standard-2pc"
-  | "wall-panel-wide-2pc";
+  | "wall-panel-wide-2pc"
+  | "wall-panel-solid-standard"
+  | "wall-panel-solid-wide";
 
-export const STAND_PRICE = IS_UKRAINE ? 5000 : IS_EUROPE ? 255 : IS_CANADA ? 395 : 275;
-export const HOOKS_PRICE = IS_UKRAINE ? 850 : IS_EUROPE ? 35 : IS_CANADA ? 50 : 35;
-export const CARRY_CASE_PRICE = IS_UKRAINE ? 2400 : IS_EUROPE ? 95 : IS_CANADA ? 150 : 105;
-export const WALL_PANEL_STD_PRICE = IS_UKRAINE ? 3600 : IS_EUROPE ? 145 : IS_CANADA ? 220 : 155;
-export const WALL_PANEL_WIDE_PRICE = IS_UKRAINE ? 4100 : IS_EUROPE ? 165 : IS_CANADA ? 250 : 175;
+export const STAND_PRICE = IS_UKRAINE ? 5000 : IS_EUROPE ? 100 : IS_CANADA ? 395 : 275;
+export const HOOKS_PRICE = IS_UKRAINE ? 755 : IS_EUROPE ? 17 : IS_CANADA ? 50 : 35;
+export const CARRY_CASE_PRICE = IS_UKRAINE ? 2450 : IS_EUROPE ? 50 : IS_CANADA ? 150 : 105;
+export const WALL_PANEL_STD_PRICE = IS_UKRAINE ? 3900 : IS_EUROPE ? 80 : IS_CANADA ? 220 : 155;
+export const WALL_PANEL_WIDE_PRICE = IS_UKRAINE ? 4250 : IS_EUROPE ? 87 : IS_CANADA ? 250 : 175;
+export const WALL_PANEL_SOLID_STD_PRICE = IS_UKRAINE ? 3600 : 75;
+export const WALL_PANEL_SOLID_WIDE_PRICE = IS_UKRAINE ? 3750 : 78;
 
 export interface OfficialAccessory {
   id: OfficialAccessoryId;
@@ -80,21 +84,26 @@ export interface OfficialAccessory {
   priceEur: number;
   priceUah: number;
   image: string;
-  compatibleWith: "all" | "3-piece-travel-board" | "2-piece-folding-board";
+  compatibleWith:
+    | "all"
+    | "1-piece-solid-board"
+    | "2-piece-full-board"
+    | "3-piece-travel-board"
+    | "2-piece-folding-board";
   tag: Record<Locale, string>;
   name: Record<Locale, string>;
   spec: Record<Locale, string>;
   desc: Record<Locale, string>;
 }
 
-export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
+const BASE_OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   {
     id: "ladder-stand-4pc",
     sku: "EV-STAND-4PC-123",
     priceUsd: STAND_PRICE,
     priceUsdBase: 275,
     priceCad: 395,
-    priceEur: 255,
+    priceEur: 100,
     priceUah: 5000,
     image: "/images/authentic/evminov-board-profile.jpg",
     compatibleWith: "all",
@@ -145,8 +154,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: HOOKS_PRICE,
     priceUsdBase: 35,
     priceCad: 50,
-    priceEur: 35,
-    priceUah: 850,
+    priceEur: 17,
+    priceUah: 755,
     image: "/images/products/board-wall-mount-hardware.jpg",
     compatibleWith: "all",
     tag: {
@@ -196,8 +205,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: CARRY_CASE_PRICE,
     priceUsdBase: 105,
     priceCad: 150,
-    priceEur: 95,
-    priceUah: 2400,
+    priceEur: 50,
+    priceUah: 2450,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -247,8 +256,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: CARRY_CASE_PRICE,
     priceUsdBase: 105,
     priceCad: 150,
-    priceEur: 95,
-    priceUah: 2400,
+    priceEur: 50,
+    priceUah: 2450,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "2-piece-folding-board",
     tag: {
@@ -298,8 +307,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: WALL_PANEL_STD_PRICE,
     priceUsdBase: 155,
     priceCad: 220,
-    priceEur: 145,
-    priceUah: 3600,
+    priceEur: 80,
+    priceUah: 3900,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -349,8 +358,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: WALL_PANEL_WIDE_PRICE,
     priceUsdBase: 175,
     priceCad: 250,
-    priceEur: 165,
-    priceUah: 4100,
+    priceEur: 87,
+    priceUah: 4250,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -396,16 +405,132 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
   },
 ];
 
-export const PRODUCTS: ProductItem[] = [
+const UA_SOLID_WALL_PANELS: OfficialAccessory[] = [
+  {
+    id: "wall-panel-solid-standard",
+    sku: "EV-WALL-PANEL-1P-26",
+    priceUsd: WALL_PANEL_SOLID_STD_PRICE,
+    priceUsdBase: 140,
+    priceCad: 200,
+    priceEur: 75,
+    priceUah: 3600,
+    image: "/images/products/board-studio-woodgrain.jpg",
+    compatibleWith: "1-piece-solid-board",
+    tag: {
+      en: "Solid 1-Piece • 26 cm",
+      es: "Panel Sólido • 26 cm",
+      fr: "Panneau Monobloc • 26 cm",
+      de: "Einteilig • 26 cm",
+      pl: "Jednoczęściowy • 26 cm",
+      nl: "Uit 1 stuk • 26 cm",
+      uk: "Цільна • Стандарт 26 см",
+      ru: "Цельная • Стандарт 26 см",
+    },
+    name: {
+      en: "Solid Wall Protection Panel (Standard 26 cm)",
+      es: "Panel Protector Sólido (Estándar 26 cm)",
+      fr: "Panneau Mural Monobloc (Standard 26 cm)",
+      de: "Einteilige Wandschutzplatte (Standard 26 cm)",
+      pl: "Jednoczęściowy panel ochronny (Standard 26 cm)",
+      nl: "Massief wandpaneel (Standaard 26 cm)",
+      uk: "Захисна панель на стіну цільна для стандартного 26 см",
+      ru: "Защитная панель на стену цельная для стандартного 26 см",
+    },
+    spec: {
+      en: "1-piece wooden wall shield for Standard 26 cm Evminov Board",
+      es: "Escudo mural sólido de 1 pieza para tabla de 26 cm",
+      fr: "Protection murale monobloc pour planche Standard 26 cm",
+      de: "Einteiliger Wandschutz für Standard 26 cm Board",
+      pl: "Jednoczęściowa osłona ścienna dla deski 26 cm",
+      nl: "Massief wandscherm voor Standaard 26 cm Board",
+      uk: IS_UKRAINE
+        ? "Цільна захисна панель для стандартного Профілактора 26 см — 3 600 ₴"
+        : "Цільна захисна панель для стандартного Профілактора 26 см — €75",
+      ru: IS_UKRAINE
+        ? "Цельная защитная панель для стандартного Профилактора 26 см — 3 600 ₴"
+        : "Цельная защитная панель для стандартного Профилактора 26 см — €75",
+    },
+    desc: {
+      en: "One-piece wooden wall shield mounted behind your Standard 26 cm Evminov Board.",
+      es: "Panel sólido de madera para proteger la pared detrás del modelo de 26 cm.",
+      fr: "Panneau mural monobloc en bois protégeant votre mur derrière la planche 26 cm.",
+      de: "Einteilige Holz-Wandschutzplatte hinter dem Standard 26 cm Board.",
+      pl: "Jednoczęściowy panel ochronny montowany na ścianie za deską 26 cm.",
+      nl: "Massief houten beschermpaneel voor achter het Standaard 26 cm Board.",
+      uk: "Цільна дерев'яна панель на стіну для стандартного Профілактора шириною 26 см — ідеально захищає шпалери та стіну без стиків.",
+      ru: "Цельная деревянная панель на стену для стандартного Профилактора 26 см — защищает обои и отделку без стыков.",
+    },
+  },
+  {
+    id: "wall-panel-solid-wide",
+    sku: "EV-WALL-PANEL-1P-30",
+    priceUsd: WALL_PANEL_SOLID_WIDE_PRICE,
+    priceUsdBase: 150,
+    priceCad: 215,
+    priceEur: 78,
+    priceUah: 3750,
+    image: "/images/products/board-studio-woodgrain.jpg",
+    compatibleWith: "1-piece-solid-board",
+    tag: {
+      en: "Solid 1-Piece • Wide 30 cm",
+      es: "Panel Sólido • Ancha 30 cm",
+      fr: "Panneau Monobloc • Large 30 cm",
+      de: "Einteilig • Breit 30 cm",
+      pl: "Jednoczęściowy • Szeroka 30 cm",
+      nl: "Uit 1 stuk • Breed 30 cm",
+      uk: "Цільна • Широка 30 см",
+      ru: "Цельная • Широкая 30 см",
+    },
+    name: {
+      en: "Solid Wall Protection Panel (Wide 30 cm)",
+      es: "Panel Protector Sólido (Ancha 30 cm)",
+      fr: "Panneau Mural Monobloc (Large 30 cm)",
+      de: "Einteilige Wandschutzplatte (Breit 30 cm)",
+      pl: "Jednoczęściowy panel ochronny (Szeroka 30 cm)",
+      nl: "Massief wandpaneel (Breed 30 cm)",
+      uk: "Захисна панель на стіну цільна для широкого 30 см",
+      ru: "Защитная панель для широкого Профилактора цельная (30 см)",
+    },
+    spec: {
+      en: "1-piece wide wooden wall shield for 30 cm Reinforced Evminov Board",
+      es: "Escudo mural sólido ancho para tabla de 30 cm",
+      fr: "Protection murale monobloc large pour planche 30 cm",
+      de: "Einteiliger breiter Wandschutz für 30 cm Board",
+      pl: "Jednoczęściowa szeroka osłona dla deski 30 cm",
+      nl: "Massief breed wandscherm voor 30 cm Board",
+      uk: IS_UKRAINE
+        ? "Цільна широка панель для посиленого Профілактора 30 см — 3 750 ₴"
+        : "Цільна широка панель для посиленого Профілактора 30 см — €78",
+      ru: IS_UKRAINE
+        ? "Цельная широкая панель для усиленного Профилактора 30 см — 3 750 ₴"
+        : "Цельная широкая панель для усиленного Профилактора 30 см — €78",
+    },
+    desc: {
+      en: "Wide one-piece wooden wall shield tailored for Reinforced Wide 30 cm Evminov Boards.",
+      es: "Panel sólido ancho para proteger la pared detrás del modelo reforzado de 30 cm.",
+      fr: "Panneau mural monobloc large conçu pour la planche renforcée 30 cm.",
+      de: "Breite einteilige Holz-Wandschutzplatte für verstärkte 30 cm Boards.",
+      pl: "Szeroki jednoczęściowy panel ochronny dla wzmocnionej deski 30 cm.",
+      nl: "Breed massief wandpaneel voor Versterkte 30 cm Boards.",
+      uk: "Цільна широка панель на стіну спеціально для посиленого Профілактора шириною 30 см — бездоганний захист без стиків.",
+      ru: "Цельная широкая панель на стену специально для усиленного Профилактора шириной 30 см — надёжная защита без стыков.",
+    },
+  },
+];
+
+export const OFFICIAL_ACCESSORIES: OfficialAccessory[] =
+  IS_UKRAINE || IS_EUROPE
+    ? [...BASE_OFFICIAL_ACCESSORIES, ...UA_SOLID_WALL_PANELS]
+    : BASE_OFFICIAL_ACCESSORIES;
+
+const BASE_GLOBAL_PRODUCTS: ProductItem[] = [
   {
     id: "evminov-folding-3part",
     slug: "3-piece-travel-board",
     sku: "EV-FOLD-3P-245",
     category: "board",
     boardType: "folding-3",
-    name: IS_UKRAINE
-      ? "Профілактор Євмінова розбірний з 3-х частин (230–245 см)"
-      : IS_EUROPE
+    name: IS_EUROPE
       ? "3-Piece Folding Evminov Board (230–245 cm • EU Direct)"
       : "3-Piece Folding Evminov Board (230–245 cm • US & Canada Flagship)",
     localizedNames: {
@@ -418,65 +543,49 @@ export const PRODUCTS: ProductItem[] = [
       uk: "Профілактор Євмінова з 3-х частин (230–245 см)",
       ru: "Профилактор Евминова из 3-х частей (230–245 см)",
     },
-    badge: IS_UKRAINE
-      ? "Україна • 3 секції (230–245 см) • 26 см / 30 см"
-      : IS_EUROPE
+    badge: IS_EUROPE
       ? "EU Direct • 3-Piece (230–245 cm) • 26 cm / 30 cm"
       : "US & Canada Flagship • 3-Piece (230–245 cm) • 26 cm / 30 cm",
-    subtitle: IS_UKRAINE
-      ? "Повнорозмірний 3-секційний Профілактор Євмінова (230–245 см) напряму з виробництва: швидка доставка Новою Поштою по Україні (1–3 дні) або самовивіз у Києві та Одесі. Стандарт 26 см (до 100 кг) або Посилений широкий 30 см (до 150 кг), світла вільха або темний горіх."
-      : IS_EUROPE
-      ? "Full-length 230–245 cm home spinal decompression device engineered in 3 demountable sections for direct European courier delivery (5–12 business days, €0 extra shipping, 0% EU customs duty under HS 9506.91). Choose Standard 26 cm (up to 100 kg) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 150 kg) in Light or Dark finish — a head-up inversion table alternative."
+    subtitle: IS_EUROPE
+      ? "Full-length 230–245 cm home spinal decompression device engineered in 3 demountable sections for direct European courier delivery (1–2 weeks, €0 extra shipping, 0% EU customs duty under HS 9506.91). Choose Standard 26 cm (up to 100 kg) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 150 kg) in Light or Dark finish — a head-up inversion table alternative."
       : "Full-length 230–245 cm (90.5\"–96.5\") home spinal decompression device engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — a head-up inversion table alternative.",
-    keyFeature: IS_UKRAINE
-      ? "Повна довжина 230–245 см, 3 секції до 120 см для зручної доставки Новою Поштою. Стандарт 26 см (10 900 ₴) або Посилена 30 см (11 700 ₴). Опційно: стійка-драбинка та сумки-чохли."
-      : IS_EUROPE
+    keyFeature: IS_EUROPE
       ? "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 150 kg), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set."
       : "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 330 lbs), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set.",
-    directPriceUsd: IS_UKRAINE ? 10900 : IS_EUROPE ? 445 : IS_CANADA ? 635 : 480,
-    expressPriceUsd: IS_UKRAINE ? 10900 : IS_EUROPE ? 445 : IS_CANADA ? 777 : 595,
-    wideDirectPriceUsd: IS_UKRAINE ? 11700 : IS_EUROPE ? 475 : IS_CANADA ? 735 : 510,
-    wideExpressPriceUsd: IS_UKRAINE ? 11700 : IS_EUROPE ? 475 : IS_CANADA ? 835 : 630,
-    wideSurchargeUsd: IS_UKRAINE ? 800 : IS_EUROPE ? 30 : IS_CANADA ? 100 : 30,
+    directPriceUsd: IS_EUROPE ? 240 : IS_CANADA ? 635 : 480,
+    expressPriceUsd: IS_EUROPE ? 240 : IS_CANADA ? 777 : 595,
+    wideDirectPriceUsd: IS_EUROPE ? 250 : IS_CANADA ? 735 : 510,
+    wideExpressPriceUsd: IS_EUROPE ? 250 : IS_CANADA ? 835 : 630,
+    wideSurchargeUsd: IS_EUROPE ? 10 : IS_CANADA ? 100 : 30,
     standIncluded: false,
     standOptional: true,
     standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
-    heightLimitLabel: IS_UKRAINE
-      ? "Довжина 230–245 см (Зріст до 193 см / Широка до 205 см)"
-      : IS_EUROPE
+    heightLimitLabel: IS_EUROPE
       ? "Board 230–245 cm (Users up to 193 cm / Wide 205 cm)"
       : "Board 230–245 cm (Users up to 6'4\" / Wide 6'9\")",
     boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
     material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with dual steel couplers",
     construction: "3-Piece Demountable Panel Only (230–245 cm) • 26 cm or 30 cm Width",
-    mobility: IS_UKRAINE
-      ? "Нова Пошта по Україні (1–3 дні) • Київ та Одеса самовивіз • 6 аксесуарів"
-      : IS_EUROPE
-      ? "EU Direct Courier (5–12 business days • 0% EU Duty HS 9506.91) • 6 Official Accessories"
+    mobility: IS_EUROPE
+      ? "EU Direct Courier (1–2 weeks • 0% EU Duty HS 9506.91) • 8 Official Accessories"
       : "International Courier Ready (~2 weeks US & Canada) • 6 Official Accessories",
     inclineRange: "8° to 90°",
     foldedDepth: "3 demountable sections (under 120 cm packed for international parcel transit)",
     includes: [
-      IS_UKRAINE
-        ? "Ширина на вибір: Стандарт 26 см (10 900 ₴, до 100 кг) або Посилена широка 30 см (11 700 ₴, до 150 кг)"
-        : IS_EUROPE
-        ? "Width choice: Standard 26 cm (€445 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€475 EU Direct, up to 150 kg)"
+      IS_EUROPE
+        ? "Width choice: Standard 26 cm (€240 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€250 EU Direct, up to 150 kg)"
         : IS_CANADA
         ? "Width choice: Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) or Reinforced Wide 30 cm ($735 Direct / $835 Express CAD, for >100 kg)"
         : "Width choice: Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) or Reinforced Wide 30 cm ($510 Direct / $630 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
-      IS_UKRAINE
-        ? "Петля Гліссона у подарунок, набір кріплення на стіну (цегла/бетон), методичка вправ та техпаспорт із голограмою"
-        : IS_EUROPE
+      IS_EUROPE
         ? "Patented Glisson Cervical Loop, brick/concrete/wood wall mounting kit, illustrated manual & official product passport"
         : "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
-      "Compatible with 4-Piece Ladder Stand (max 123 cm), Mounting Hooks, 2-Bag Case Set & 2-Piece Wall Protection Panels",
-      IS_UKRAINE
-        ? "Доставка Новою Поштою 1–3 дні по Україні • 60 днів тесту та гарантія 1 рік від виробника"
-        : IS_EUROPE
-        ? "5–12 business days EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
+      "Compatible with 4-Piece Ladder Stand (max 123 cm), Mounting Hooks, 2-Bag Case Set & Wall Protection Panels",
+      IS_EUROPE
+        ? "1–2 weeks EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
         : "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
     ],
     finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
@@ -496,13 +605,13 @@ export const PRODUCTS: ProductItem[] = [
           ? "Why does the full-length Evminov Board ship across Europe in 3 demountable sections?"
           : "Why does the full-length Evminov Board ship to the US & Canada in 3 pieces?",
         a: IS_EUROPE
-          ? "European parcel couriers (Nova Post Europe, DHL, DPD) enforce a 120 cm parcel limit. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm clinical training length while packing safely under 120 cm for 5–12 business day EU Direct delivery with €0 extra shipping."
+          ? "European parcel couriers (Nova Post Europe, DHL, DPD) enforce a 120 cm parcel limit. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm clinical training length while packing safely under 120 cm for 1–2 weeks EU Direct delivery (€240 Standard / €250 Wide)."
           : "International parcel couriers enforce a 120 cm maximum package length. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm (90.5\"–96.5\") clinical training length while packing safely under 120 cm for ~2-week courier delivery across the US and Canada.",
       },
       {
         q: "Should I choose Standard 26 cm or Reinforced Wide 30 cm?",
         a: IS_EUROPE
-          ? "Choose Standard 26 cm (€445 EU Direct) if you weigh up to 100 kg. Choose Reinforced Wide 30 cm (€475 EU Direct) if you weigh over 100 kg (rated up to 150 kg) or prefer extra shoulder width. Both widths come in Light or Dark finish and fit our 4-Piece Demountable Ladder Stand (€255)."
+          ? "Choose Standard 26 cm (€240 EUR) if you weigh up to 100 kg. Choose Reinforced Wide 30 cm (€250 EUR) if you weigh over 100 kg (rated up to 150 kg) or prefer extra shoulder width. Both widths come in Light or Dark finish and fit our 4-Piece Demountable Ladder Stand (€100)."
           : IS_CANADA
           ? "Choose Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($735 Direct / $835 Express CAD) if you weigh over 100 kg (up to 150 kg / 330 lbs). Both widths are available in Light and Dark finishes."
           : "Choose Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($510 Direct / $630 Express USD) if you weigh over 100 kg (rated up to 150 kg / 330 lbs) or prefer extra shoulder width. Both widths are available in Light and Dark finishes and fit our 4-Piece Demountable Ladder Stand.",
@@ -510,7 +619,7 @@ export const PRODUCTS: ProductItem[] = [
       {
         q: "Why choose the 3-Piece Evminov Board as a home spinal decompression device instead of an inversion table?",
         a: IS_EUROPE
-          ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 150 kg in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, mounts easily to European brick/concrete walls, and pairs with the optional 4-Piece Ladder Stand (€255) or 2-Bag Case Set (€95)."
+          ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 150 kg in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, mounts easily to European brick/concrete walls, and pairs with the optional 4-Piece Ladder Stand (€100) or 2-Bag Case Set (€50)."
           : IS_CANADA
           ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($395 CAD) or 2-Bag Case Set ($150 CAD)."
           : "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression device (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($275 USD) or 2-Bag Case Set ($105 USD).",
@@ -539,50 +648,40 @@ export const PRODUCTS: ProductItem[] = [
       "Compact portable lumbar traction device built exclusively in 2 demountable sections for fast apartment or closet storage — an ideal foldable, mini inversion table alternative without upside-down inversion. Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish.",
     keyFeature:
       "Portable 2-section foldable lumbar traction & decompression board (26 cm or Heavy-Duty 30 cm up to 330 lbs), Light or Dark finish. Optional Single Carry Bag & 4-Piece Ladder Stand.",
-    directPriceUsd: IS_UKRAINE ? 9950 : IS_EUROPE ? 420 : IS_CANADA ? 620 : 455,
-    expressPriceUsd: IS_UKRAINE ? 9950 : IS_EUROPE ? 420 : IS_CANADA ? 770 : 565,
-    wideDirectPriceUsd: IS_UKRAINE ? 10750 : IS_EUROPE ? 460 : IS_CANADA ? 705 : 495,
-    wideExpressPriceUsd: IS_UKRAINE ? 10750 : IS_EUROPE ? 460 : IS_CANADA ? 830 : 595,
-    wideSurchargeUsd: IS_UKRAINE ? 800 : IS_EUROPE ? 40 : IS_CANADA ? 85 : 40,
+    directPriceUsd: IS_EUROPE ? 240 : IS_CANADA ? 620 : 455,
+    expressPriceUsd: IS_EUROPE ? 240 : IS_CANADA ? 770 : 565,
+    wideDirectPriceUsd: IS_EUROPE ? 250 : IS_CANADA ? 705 : 495,
+    wideExpressPriceUsd: IS_EUROPE ? 250 : IS_CANADA ? 830 : 595,
+    wideSurchargeUsd: IS_EUROPE ? 10 : IS_CANADA ? 85 : 40,
     standIncluded: false,
     standOptional: true,
     standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
-    heightLimitLabel: IS_UKRAINE
-      ? "Компактна 2-секційна (Зріст до 193 см / Широка до 205 см)"
-      : IS_EUROPE
+    heightLimitLabel: IS_EUROPE
       ? "Compact 2-Piece (Users up to 193 cm / Wide 205 cm)"
       : "Compact 2-Piece (Users up to 6'4\" / Wide 6'9\")",
     boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
     material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with steel coupler",
     construction: "2-Piece Demountable Panel (2 Sections Only) • 26 cm or 30 cm Width",
-    mobility: IS_UKRAINE
-      ? "Зберігання у шафі • Нова Пошта по Україні 1–3 дні"
-      : IS_EUROPE
-      ? "Compact Home Storage • EU Direct Courier (5–12 business days, €0 extra)"
+    mobility: IS_EUROPE
+      ? "Compact Home Storage • EU Direct Courier (1–2 weeks, €0 extra)"
       : "Compact Home Storage • International Courier (~2 weeks US & Canada)",
     inclineRange: "8° to 90°",
     foldedDepth: "2 compact demountable halves (fits closets, under bed, or single carry bag)",
     includes: [
-      IS_UKRAINE
-        ? "Ширина на вибір: Стандарт 26 см (9 950 ₴, до 100 кг) або Посилена широка 30 см (10 750 ₴, до 150 кг)"
-        : IS_EUROPE
-        ? "Width choice: Standard 26 cm (€420 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€460 EU Direct, up to 150 kg)"
+      IS_EUROPE
+        ? "Width choice: Standard 26 cm (€240 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€250 EU Direct, up to 150 kg)"
         : IS_CANADA
         ? "Width choice: Standard 26 cm ($620 Direct from Ukraine / $770 Express CAD) or Reinforced Wide 30 cm ($705 Direct / $830 Express CAD, for >100 kg)"
         : "Width choice: Standard 26 cm ($455 Direct from Ukraine / $565 Express USD) or Reinforced Wide 30 cm ($495 Direct / $595 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
-      IS_UKRAINE
-        ? "Петля Гліссона у подарунок, набір кріплення на стіну, методичка та техпаспорт із голограмою"
-        : IS_EUROPE
+      IS_EUROPE
         ? "Patented Glisson Cervical Loop, brick/concrete/wood wall mounting kit, illustrated manual & official product passport"
         : "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
-      `Compatible with Single Carry Case Bag (${IS_UKRAINE ? `${CARRY_CASE_PRICE} ₴` : IS_EUROPE ? `€${CARRY_CASE_PRICE}` : `$${CARRY_CASE_PRICE}`}), 4-Piece Ladder Stand (max 123 cm, ${IS_UKRAINE ? `${STAND_PRICE} ₴` : IS_EUROPE ? `€${STAND_PRICE}` : `$${STAND_PRICE}`}), and Mounting Hooks (${IS_UKRAINE ? `${HOOKS_PRICE} ₴` : IS_EUROPE ? `€${HOOKS_PRICE}` : `$${HOOKS_PRICE}`})`,
-      IS_UKRAINE
-        ? "Доставка Новою Поштою 1–3 дні по Україні • 60 днів тесту та гарантія 1 рік"
-        : IS_EUROPE
-        ? "5–12 business days EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
+      `Compatible with Single Carry Case Bag (${IS_EUROPE ? `€${CARRY_CASE_PRICE}` : `$${CARRY_CASE_PRICE}`}), 4-Piece Ladder Stand (max 123 cm, ${IS_EUROPE ? `€${STAND_PRICE}` : `$${STAND_PRICE}`}), and Mounting Hooks (${IS_EUROPE ? `€${HOOKS_PRICE}` : `$${HOOKS_PRICE}`})`,
+      IS_EUROPE
+        ? "1–2 weeks EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
         : "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
     ],
     finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
@@ -606,13 +705,13 @@ export const PRODUCTS: ProductItem[] = [
           ? "How long does delivery take across Europe and is there customs duty?"
           : "How long does shipping take to the US and Canada?",
         a: IS_EUROPE
-          ? "EU Direct orders dispatch from our Ukrainian workshop via Nova Post Europe, DHL, or DPD in 5–12 business days with €0 extra shipping and 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement."
+          ? "EU Direct orders dispatch from our Ukrainian workshop via Nova Post Europe, DHL, or DPD in 1–2 weeks with €0 extra shipping and 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement."
           : "All demountable 2-piece and 3-piece Evminov Boards ship via tracked international couriers and typically arrive in approximately 2 weeks across the United States and Canada.",
       },
       {
         q: "Is the 2-Piece model a good portable lumbar traction device or mini inversion table alternative?",
         a: IS_EUROPE
-          ? "Yes — it packs into 2 compact sections that store neatly inside an apartment wardrobe or the optional Single Carry Bag (€95), takes up minimal floor space, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
+          ? "Yes — it packs into 2 compact sections that store neatly inside an apartment wardrobe or the optional Single Carry Bag (€50), takes up minimal floor space, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
           : IS_CANADA
           ? "Yes — it packs into 2 compact sections that store inside a closet or the optional Single Carry Bag ($150 CAD), weighs far less than bulky mini inversion tables, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
           : "Yes — it packs into 2 compact sections that fit inside an apartment closet or the optional Single Carry Bag ($105 USD), takes up minimal space compared to mini inversion tables, and provides 8°–35° lumbar and cervical traction without hanging upside down.",
@@ -620,6 +719,427 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
 ];
+
+const UA_PRODUCTS: ProductItem[] = [
+  {
+    id: "evminov-solid-1part",
+    slug: "1-piece-solid-board",
+    sku: "EV-SOLID-1P-245",
+    category: "board",
+    boardType: "solid",
+    name: "Профілактор Євмінова цільний (230–245 см • з 1 частини)",
+    localizedNames: {
+      en: "1-Piece Solid Evminov Board (230–245 cm)",
+      es: "Tabla Evminov Maciza de 1 Pieza (230–245 cm)",
+      fr: "Planche Evminov Monobloc 1 Pièce (230–245 cm)",
+      de: "1-teiliges Massiv-Evminov Board (230–245 cm)",
+      pl: "Jednoczęściowa deska Evminova (230–245 cm)",
+      nl: "1-delig massief Evminov Board (230–245 cm)",
+      uk: "Профілактор Євмінова цільний (230–245 см • 1 частина)",
+      ru: "Профилактор Евминова цельный (230–245 см • 1 часть)",
+    },
+    badge: "Вибір №1 в Україні • Цільний з 1 частини • 26 см / 30 см",
+    subtitle:
+      "Монолітний класичний Профілактор Євмінова (230–245 см) без стиків — найвигідніша ціна та найдешевша доставка по Україні (3–5 робочих днів). Стандарт 26 см (9 550 ₴, до 100 кг) або Посилений 30 см (10 000 ₴, >100 кг) у світлому або темному дереві.",
+    keyFeature:
+      "Цільна нерозбірна панель 230–245 см з виробництва в Україні: Стандарт 26 см (9 550 ₴) або Посилений 30 см (10 000 ₴). Найкраще співвідношення ціни та жорсткості для дому.",
+    directPriceUsd: 9550,
+    expressPriceUsd: 9550,
+    wideDirectPriceUsd: 10000,
+    wideExpressPriceUsd: 10000,
+    wideSurchargeUsd: 450,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Довжина 230–245 см (Зріст до 193 см / Широкий до 205 см)",
+    boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
+    material: "Цільне резонансне дерево: Світлий (Бурштинова Вільха) або Темний (Темний Горіх)",
+    construction: "Цільна монолітна панель з 1 частини (230–245 см) • 26 см або 30 см",
+    mobility: "Доставка по Україні 3–5 робочих днів • Мінімальна вартість пересилання • 8 аксесуарів",
+    inclineRange: "8° до 90°",
+    foldedDepth: "Цільна панель 230–245 см (кріплення на стіну, шведську стінку або стійку-драбинку)",
+    includes: [
+      "Ширина на вибір: Стандарт 26 см (9 550 ₴, до 100 кг) або Посилений широкий 30 см (10 000 ₴, понад 100 кг)",
+      "Колір на вибір: Світлий (Вільха) або Темний (Темний Горіх)",
+      "Петля Гліссона у подарунок, набір кріплення на стіну, методичка вправ та техпаспорт із голограмою",
+      "Сумісний зі стійкою-драбинкою (5 000 ₴), гачками (755 ₴) та цільною захисною панеллю на стіну (3 600 / 3 750 ₴)",
+      "Доставка по Україні 3–5 робочих днів • 60 днів тесту та гарантія 1 рік від виробника",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/authentic/hero-full-device-traction.jpg",
+    galleryImages: [
+      { url: "/images/authentic/hero-full-device-traction.jpg", label: "Цільний Профілактор Євмінова (230–245 см)" },
+      { url: "/images/products/board-perspective-view.jpg", label: "Світлий та Темний кольори" },
+      { url: "/images/products/board-studio-woodgrain.jpg", label: "Цільна захисна панель на стіну (опція)" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Гачки на стійку / шведську стінку (опція)" },
+      { url: "/images/authentic/hero-carriage-traction-detail.jpg", label: "М'які ручки рухомої каретки" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Петля Гліссона у подарунок" },
+    ],
+    popular: true,
+    faqs: [
+      {
+        q: "Чому цільний Профілактор з 1 частини — найкращий вибір для України?",
+        a: "В Україні ми виробляємо та доставляємо Профілактор напряму без міжнародних поштових обмежень у 120 см. Цільна дошка дешевша у виробництві (9 550 ₴ замість 11 100–11 750 ₴ за розбірну), не потребує збірки муфт і має максимальну монолітну пружність.",
+      },
+      {
+        q: "Яку ширину обрати: Стандарт 26 см чи Посилений 30 см?",
+        a: "Обирайте Стандарт 26 см (9 550 ₴) при вазі до 100 кг. Для ваги понад 100 кг (розрахований до 150 кг) або більшої площі опори плечей обирайте Посилений широкий 30 см (10 000 ₴).",
+      },
+      {
+        q: "Скільки триває доставка цільної дошки по Україні?",
+        a: "Відправляємо вантажним відділенням або кур'єром по всій Україні за 3–5 робочих днів. Для цільної моделі також доступна цільна захисна панель на стіну (3 600 ₴ / 3 750 ₴) та розбірна стійка-драбинка (5 000 ₴).",
+      },
+    ],
+  },
+  {
+    id: "evminov-folding-2part-full",
+    slug: "2-piece-full-board",
+    sku: "EV-FOLD-2P-245",
+    category: "board",
+    boardType: "folding-2",
+    name: "Профілактор Євмінова з 2-х частин (230–245 см)",
+    localizedNames: {
+      en: "2-Piece Folding Full Evminov Board (230–245 cm)",
+      es: "Tabla Evminov Plegable Completa de 2 Piezas (230–245 cm)",
+      fr: "Planche Evminov Complète Pliable 2 Pièces (230–245 cm)",
+      de: "2-teiliges Voll-Evminov Board (230–245 cm)",
+      pl: "2-częściowa pełna deska Evminova (230–245 cm)",
+      nl: "2-delig volledig Evminov Board (230–245 cm)",
+      uk: "Профілактор Євмінова з 2-х частин (230–245 см)",
+      ru: "Профилактор Евминова из 2-х частей (230–245 см)",
+    },
+    badge: "Розбірний з 2-х частин (230–245 см) • 26 см / 30 см",
+    subtitle:
+      "Повнорозмірний Профілактор 230–245 см у розбірній конструкції з 2-х частин — зручно заносити в ліфт, перевозити в авто або зберігати між тренуваннями. Доставка по Україні 3–5 робочих днів.",
+    keyFeature:
+      "Повна довжина 230–245 см з 2 секцій зі сталевим замком: Стандарт 26 см (11 100 ₴) або Посилений 30 см (11 550 ₴). Світлий або темний колір.",
+    directPriceUsd: 11100,
+    expressPriceUsd: 11100,
+    wideDirectPriceUsd: 11550,
+    wideExpressPriceUsd: 11550,
+    wideSurchargeUsd: 450,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Довжина 230–245 см (Зріст до 193 см / Широкий до 205 см)",
+    boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
+    material: "Резонансне дерево: Світлий (Вільха) або Темний (Горіх) зі сталевою муфтою",
+    construction: "Розбірна панель з 2-х частин (230–245 см) • 26 см або 30 см",
+    mobility: "Доставка по Україні 3–5 робочих днів • Зручне транспортування в авто",
+    inclineRange: "8° до 90°",
+    foldedDepth: "2 секції зі сталевим стикувальним замком",
+    includes: [
+      "Ширина на вибір: Стандарт 26 см (11 100 ₴, до 100 кг) або Посилений широкий 30 см (11 550 ₴, понад 100 кг)",
+      "Колір на вибір: Світлий (Вільха) або Темний (Темний Горіх)",
+      "Петля Гліссона у подарунок, набір кріплення на стіну, методичка та техпаспорт із голограмою",
+      "Сумісний зі стійкою-драбинкою (5 000 ₴), гачками (755 ₴) та захисними панелями на стіну",
+      "Доставка по Україні 3–5 робочих днів • 60 днів тесту та гарантія 1 рік",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/products/board-perspective-view.jpg",
+    galleryImages: [
+      { url: "/images/products/board-perspective-view.jpg", label: "Профілактор з 2-х частин (230–245 см)" },
+      { url: "/images/authentic/hero-full-device-traction.jpg", label: "Світлий та Темний кольори" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Гачки на стійку / шведську стінку (опція)" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Петля Гліссона у подарунок" },
+    ],
+    popular: false,
+    faqs: [
+      {
+        q: "Кому підійде Профілактор 230–245 см з 2-х частин?",
+        a: "Тим, хто планує перевозити повнорозмірний Профілактор у багажнику авто, заносити у вузький ліфт чи знімати на зберігання. Якщо перевозити не потрібно, вигідніше обрати цільну модель за 9 550 ₴.",
+      },
+      {
+        q: "Чим він відрізняється від «Зубної щітки» з 2-х частин?",
+        a: "Ця модель має повну довжину класичного Профілактора 230–245 см (ціна 11 100 ₴ / 11 550 ₴), а «Зубна щітка» — спеціальна компактна модель для щоденної профілактики з 2-х частин (11 750 ₴ / 12 200 ₴).",
+      },
+    ],
+  },
+  {
+    id: "evminov-folding-3part",
+    slug: "3-piece-travel-board",
+    sku: "EV-FOLD-3P-245",
+    category: "board",
+    boardType: "folding-3",
+    name: "Профілактор Євмінова з 3-х частин (230–245 см)",
+    localizedNames: {
+      en: "3-Piece Folding Evminov Board (230–245 cm)",
+      es: "Tabla Evminov Plegable de 3 Piezas (230–245 cm)",
+      fr: "Planche Evminov Pliable 3 Pièces (230–245 cm)",
+      de: "3-teiliges Faltbares Evminov Board (230–245 cm)",
+      pl: "3-częściowa składana deska Evminova (230–245 cm)",
+      nl: "3-delig opvouwbaar Evminov Board (230–245 cm)",
+      uk: "Профілактор Євмінова з 3-х частин (230–245 см)",
+      ru: "Профилактор Евминова из 3-х частей (230–245 см)",
+    },
+    badge: "3 розбірні частини (230–245 см) • 26 см / 30 см",
+    subtitle:
+      "Максимально компактний у перевезенні повнорозмірний Профілактор (230–245 см) із 3-х частин — зручно брати в поїздки або пересилати навіть у невеликому пакуванні. Доставка по Україні 3–5 робочих днів.",
+    keyFeature:
+      "Розбірна панель з 3-х частин 230–245 см: Стандарт 26 см (11 750 ₴) або Посилений 30 см (12 200 ₴). Опційно: комплект чохлів із 2 сумок (2 450 ₴).",
+    directPriceUsd: 11750,
+    expressPriceUsd: 11750,
+    wideDirectPriceUsd: 12200,
+    wideExpressPriceUsd: 12200,
+    wideSurchargeUsd: 450,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Довжина 230–245 см (Зріст до 193 см / Широкий до 205 см)",
+    boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
+    material: "Резонансне дерево: Світлий (Вільха) або Темний (Горіх) з подвійними сталевими муфтами",
+    construction: "Розбірна панель з 3-х частин (230–245 см) • 26 см або 30 см",
+    mobility: "Доставка по Україні 3–5 робочих днів • Компактний формат для подорожей",
+    inclineRange: "8° до 90°",
+    foldedDepth: "3 розбірні секції (уміщуються в комплект чохлів із 2 сумок)",
+    includes: [
+      "Ширина на вибір: Стандарт 26 см (11 750 ₴, до 100 кг) або Посилений широкий 30 см (12 200 ₴, понад 100 кг)",
+      "Колір на вибір: Світлий (Вільха) або Темний (Темний Горіх)",
+      "Петля Гліссона у подарунок, набір кріплення на стіну, методичка та техпаспорт із голограмою",
+      "Сумісний із комплектом чохлів з 2 сумок (2 450 ₴), стійкою-драбинкою (5 000 ₴) та гачками (755 ₴)",
+      "Доставка по Україні 3–5 робочих днів • 60 днів тесту та гарантія 1 рік",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/authentic/hero-full-device-traction.jpg",
+    galleryImages: [
+      { url: "/images/authentic/hero-full-device-traction.jpg", label: "Профілактор з 3-х частин (230–245 см)" },
+      { url: "/images/products/board-perspective-view.jpg", label: "Світлий та Темний кольори" },
+      { url: "/images/products/board-natural-pine-finish.jpg", label: "Комплект чохлів із 2 сумок (опція)" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Гачки на стійку / шведську стінку (опція)" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Петля Гліссона у подарунок" },
+    ],
+    popular: false,
+    faqs: [
+      {
+        q: "Кому підійде модель з 3-х частин в Україні?",
+        a: "Вона зручна, якщо вам потрібен мінімальний розмір кожної секції для перевезення за кордон чи частих подорожей разом із комплектом чохлів з двох сумок (2 450 ₴).",
+      },
+      {
+        q: "Чи відрізняється навантаження від цільної дошки?",
+        a: "Ні: при виборі Посиленої ширини 30 см (12 200 ₴) модель так само витримує користувачів вагою понад 100 кг (до 150 кг).",
+      },
+    ],
+  },
+  {
+    id: "evminov-folding-2part",
+    slug: "2-piece-folding-board",
+    sku: "EV-FOLD-2P-ST",
+    category: "board",
+    boardType: "folding-2",
+    name: "«Зубна щітка для хребта» (тільки з 2-х частин)",
+    localizedNames: {
+      en: "2-Piece Folding Evminov Board (\"Spine Toothbrush\")",
+      es: "Tabla Evminov Plegable de 2 Piezas (\"Cepillo Espinal\")",
+      fr: "Planche Evminov Pliable 2 Pièces (\"Brosse Vertébrale\")",
+      de: "2-teiliges Evminov Board (\"Wirbelsäulen-Zahnbürste\")",
+      pl: "2-częściowa składana deska Evminova („Szczoteczka do kręgosłupa”)",
+      nl: "2-delig opvouwbaar Evminov Board (\"Ruggengraat-tandenborstel\")",
+      uk: "Профілактор «Зубна щітка для хребта» (тільки з 2-х частин)",
+      ru: "«Зубная щётка для позвоночника» (только из 2-х частей)",
+    },
+    badge: "Тільки з 2-х частин • 26 см Стандарт / 30 см Посилена",
+    subtitle:
+      "Фірмова компактна модель «Зубна щітка для хребта» — виготовляється виключно з 2-х розбірних частин для зручного щоденного використання та зберігання у шафі. Доставка по Україні 3–5 робочих днів.",
+    keyFeature:
+      "Тільки з 2-х частин: Стандарт 26 см (11 750 ₴) або Посилена 30 см (12 200 ₴), світла або темна. Окремий чохол — 1 сумка (2 450 ₴).",
+    directPriceUsd: 11750,
+    expressPriceUsd: 11750,
+    wideDirectPriceUsd: 12200,
+    wideExpressPriceUsd: 12200,
+    wideSurchargeUsd: 450,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Компактна 2-секційна (Зріст до 193 см / Широка до 205 см)",
+    boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилена",
+    material: "Резонансне дерево: Світлий (Вільха) або Темний (Горіх) зі сталевим замком",
+    construction: "Тільки з 2-х розбірних частин • 26 см або 30 см",
+    mobility: "Доставка по Україні 3–5 робочих днів • Компактне зберігання вдома",
+    inclineRange: "8° до 90°",
+    foldedDepth: "2 компактні секції (уміщуються в 1 сумку-чохол для ЗЩ за 2 450 ₴)",
+    includes: [
+      "Ширина на вибір: Стандарт 26 см (11 750 ₴, до 100 кг) або Посилена 30 см (12 200 ₴, понад 100 кг)",
+      "Колір на вибір: Світлий (Вільха) або Темний (Темний Горіх)",
+      "Петля Гліссона у подарунок, набір кріплення на стіну, методичка та техпаспорт із голограмою",
+      "Сумісна з чохлом для ЗЩ (1 сумка — 2 450 ₴), стійкою-драбинкою (5 000 ₴) та гачками (755 ₴)",
+      "Доставка по Україні 3–5 робочих днів • 60 днів тесту та гарантія 1 рік",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/authentic/evminov-board-profile.jpg",
+    galleryImages: [
+      { url: "/images/authentic/evminov-board-profile.jpg", label: "«Зубна щітка» з 2-х частин" },
+      { url: "/images/products/board-perspective-view.jpg", label: "Світлий та Темний кольори" },
+      { url: "/images/products/board-studio-incline.jpg", label: "Темний Горіх" },
+      { url: "/images/authentic/hero-carriage-traction-detail.jpg", label: "М'які рукоятки каретки" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Гачки на стійку / шведську стінку (опція)" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Петля Гліссона у подарунок" },
+    ],
+    popular: false,
+    faqs: [
+      {
+        q: "Чи буває «Зубна щітка для хребта» цільною з 1 частини?",
+        a: "Ні, ця модель випускається виключно з 2-х розбірних частин (Стандарт 26 см — 11 750 ₴, Посилена 30 см — 12 200 ₴).",
+      },
+      {
+        q: "Який чохол підходить до «Зубної щітки»?",
+        a: "Для неї створено окремий компактний чохол (одна сумка) за 2 450 ₴.",
+      },
+    ],
+  },
+];
+
+const EU_PRODUCTS: ProductItem[] = [
+  BASE_GLOBAL_PRODUCTS[0],
+  {
+    id: "evminov-folding-2part-full",
+    slug: "2-piece-full-board",
+    sku: "EV-FOLD-2P-245",
+    category: "board",
+    boardType: "folding-2",
+    name: "2-Piece Folding Full Evminov Board (230–245 cm • EU)",
+    localizedNames: {
+      en: "2-Piece Folding Full Evminov Board (230–245 cm)",
+      es: "Tabla Evminov Plegable Completa de 2 Piezas (230–245 cm)",
+      fr: "Planche Evminov Complète Pliable 2 Pièces (230–245 cm)",
+      de: "2-teiliges Voll-Evminov Board (230–245 cm)",
+      pl: "2-częściowa pełna deska Evminova (230–245 cm)",
+      nl: "2-delig volledig Evminov Board (230–245 cm)",
+      uk: "Профілактор Євмінова з 2-х частин (230–245 см)",
+      ru: "Профилактор Евминова из 2-х частей (230–245 см)",
+    },
+    badge: "EU 2-Piece Full Length (230–245 cm) • €225 / €235",
+    subtitle:
+      "Full-length 230–245 cm Evminov Board in 2 demountable sections with precision steel coupler (€225 Standard 26 cm up to 100 kg / €235 Reinforced Wide 30 cm >100 kg) in Light or Dark finish. Ships disassembled in compact format across Europe.",
+    keyFeature:
+      "Full 230–245 cm 2-section board for Europe: Standard 26 cm (€225 EUR) or Reinforced Wide 30 cm (€235 EUR, >100 kg), Light or Dark finish.",
+    directPriceUsd: 225,
+    expressPriceUsd: 225,
+    wideDirectPriceUsd: 235,
+    wideExpressPriceUsd: 235,
+    wideSurchargeUsd: 10,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Board 230–245 cm (Users up to 193 cm / Wide 205 cm)",
+    boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
+    material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with steel coupler",
+    construction: "2-Piece Demountable Panel (230–245 cm) • 26 cm or 30 cm Width",
+    mobility: "Disassembled 2-section transit across Europe • 1–2 weeks EU delivery",
+    inclineRange: "8° to 90°",
+    foldedDepth: "2 demountable sections with steel coupler",
+    includes: [
+      "Width choice: Standard 26 cm (€225 EUR, up to 100 kg) or Reinforced Wide 30 cm (€235 EUR, >100 kg / up to 150 kg)",
+      "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
+      "Patented Glisson Cervical Loop, brick/concrete/wood wall mounting kit, illustrated manual & official product passport",
+      "Compatible with 4-Piece Ladder Stand (€100), Mounting Hooks (€17) & Wall Protection Panels (€75–€87)",
+      "1–2 weeks EU dispatch • 60-Day Home Trial & 1-Year Warranty",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/products/board-perspective-view.jpg",
+    galleryImages: [
+      { url: "/images/products/board-perspective-view.jpg", label: "2-Piece Full Evminov Board (230–245 cm)" },
+      { url: "/images/authentic/hero-full-device-traction.jpg", label: "Light & Dark Wood Finishes" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Optional Ladder/Wall Mounting Hooks (€17)" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Free Glisson Cervical Loop" },
+    ],
+    popular: false,
+    faqs: [
+      {
+        q: "How does the 2-Piece Full Evminov Board differ from the 3-Piece model in Europe?",
+        a: "Both span the full 230–245 cm clinical length: the 2-Piece model (€225 Standard / €235 Wide) splits into 2 sections for tighter single-joint rigidity, while the 3-Piece model (€240 / €250) splits under 120 cm for standard EU parcel couriers.",
+      },
+      {
+        q: "Are the carriage and feet shipped disassembled?",
+        a: "Yes — all European orders ship safely packed with the sliding carriage and feet wrapped separately for maximum protection and minimal volume in transit.",
+      },
+    ],
+  },
+  BASE_GLOBAL_PRODUCTS[1],
+  {
+    id: "evminov-solid-1part",
+    slug: "1-piece-solid-board",
+    sku: "EV-SOLID-1P-245",
+    category: "board",
+    boardType: "solid",
+    name: "1-Piece Solid Evminov Board (230–245 cm • Private Carrier EU)",
+    localizedNames: {
+      en: "1-Piece Solid Evminov Board (230–245 cm)",
+      es: "Tabla Evminov Maciza de 1 Pieza (230–245 cm)",
+      fr: "Planche Evminov Monobloc 1 Pièce (230–245 cm)",
+      de: "1-teiliges Massiv-Evminov Board (230–245 cm)",
+      pl: "Jednoczęściowa deska Evminova (230–245 cm)",
+      nl: "1-delig massief Evminov Board (230–245 cm)",
+      uk: "Профілактор Євмінова цільний (230–245 см • 1 частина)",
+      ru: "Профилактор Евминова цельный (230–245 см • 1 часть)",
+    },
+    badge: "Solid 1-Piece (230–245 cm) • Private Carrier EU • €195 / €205",
+    subtitle:
+      "Full 230–245 cm one-piece solid board (€195 Standard 26 cm / €205 Reinforced Wide 30 cm >100 kg, Light or Dark). Available to Europe strictly via buyer's private carrier (minibus, van, or car) — upon request we flat-pack only the bare wrapped wooden board while packing the sliding carriage and feet in a separate small box to occupy minimal space.",
+    keyFeature:
+      "One-piece solid panel (€195 Std / €205 Wide) — Private Carrier Delivery Only in Europe. Flat-packed on request: bare wooden panel + separate box with carriage & legs.",
+    directPriceUsd: 195,
+    expressPriceUsd: 195,
+    wideDirectPriceUsd: 205,
+    wideExpressPriceUsd: 205,
+    wideSurchargeUsd: 10,
+    standIncluded: false,
+    standOptional: true,
+    standAddUsd: STAND_PRICE,
+    weightLimitLbs: 220,
+    wideWeightLimitLbs: 330,
+    heightLimitLabel: "Solid 230–245 cm (Users up to 193 cm / Wide 205 cm)",
+    boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
+    material: "Solid Resonant Light (Alder) or Dark (Dark Walnut Pine) 1-piece panel",
+    construction: "1-Piece Solid Panel (230–245 cm) • 26 cm or 30 cm • Private Carrier Only",
+    mobility: "Private carrier (minibus/van/car) • Disassembled bare panel + separate carriage/legs box",
+    inclineRange: "8° to 90°",
+    foldedDepth: "230–245 cm flat wooden plank (carriage & feet packed separately in a small box)",
+    includes: [
+      "Width choice: Standard 26 cm (€195 EUR, up to 100 kg) or Reinforced Wide 30 cm (€205 EUR, >100 kg / up to 150 kg)",
+      "Finish choice: Light (Alder) or Dark (Dark Walnut Pine)",
+      "Private Carrier Flat-Pack Option: On request we detach the sliding carriage & legs into a separate small box so only the wrapped flat board rests on the vehicle floor or overhead rack",
+      "Free Glisson Cervical Loop, wall mounting kit, illustrated manual & official product passport",
+      "Compatible with 4-Piece Ladder Stand (€100), Hooks (€17) & Solid Wall Panels (€75 / €78)",
+    ],
+    finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
+    image: "/images/authentic/hero-full-device-traction.jpg",
+    galleryImages: [
+      { url: "/images/authentic/hero-full-device-traction.jpg", label: "1-Piece Solid Evminov Board (230–245 cm)" },
+      { url: "/images/products/board-perspective-view.jpg", label: "Light & Dark Wood Finishes" },
+      { url: "/images/products/board-studio-woodgrain.jpg", label: "Optional Solid Wall Protection Panel (€75/€78)" },
+      { url: "/images/products/board-wall-mount-hardware.jpg", label: "Optional Ladder/Wall Hooks (€17)" },
+      { url: "/images/authentic/hero-carriage-traction-detail.jpg", label: "Removable Sliding Handle Carriage" },
+      { url: "/images/products/glisson-loop-studio.jpg", label: "Free Glisson Cervical Loop" },
+    ],
+    popular: false,
+    faqs: [
+      {
+        q: "How can I order the 1-Piece Solid Evminov Board to Europe?",
+        a: "While our 2-piece (€225–€250) and 3-piece (€240–€250) folding boards ship via standard EU couriers, the 230–245 cm one-piece solid board (€195 Standard / €205 Wide) exceeds standard 120 cm parcel limits and is delivered to Europe exclusively via your private carrier (minibus, bus, van, or personal car).",
+      },
+      {
+        q: "How do you pack it so it takes minimal space in a minibus or car?",
+        a: "Upon request, we disassemble the 1-piece board for ultra-compact transport: we wrap only the flat wooden panel (which easily lies flat on the vehicle floor or overhead bus rack), and place the sliding handle carriage and support feet into a separate small box.",
+      },
+    ],
+  },
+];
+
+export const PRODUCTS: ProductItem[] = IS_UKRAINE
+  ? UA_PRODUCTS
+  : IS_EUROPE
+  ? EU_PRODUCTS
+  : BASE_GLOBAL_PRODUCTS;
 
 export function getProductBySlug(slug: string): ProductItem | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

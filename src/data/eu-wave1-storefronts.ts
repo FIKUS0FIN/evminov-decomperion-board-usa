@@ -72,7 +72,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     hreflangMain: "it-IT",
     metaTitle: "Tavola Evminov Italia & Europa (EUR) | Alternativa Panca ad Inversione",
     metaDescription:
-      "Tavola di decompressione vertebrale Evminov originale (3 o 2 sezioni, €420–€475 EUR). Alternativa sicura alla panca ad inversione 90° per ernia del disco L4–L5 e sciatica. 0% dazi UE (HS 9506.91), consegna 5–12 giorni.",
+      "Tavola di decompressione vertebrale Evminov originale (3 o 2 sezioni, €195–€250 EUR). Alternativa sicura alla panca ad inversione 90° per ernia del disco L4–L5 e sciatica. 0% dazi UE (HS 9506.91), consegna 1–2 settimane.",
     keywords: [
       "tavola evminov",
       "alternativa panca ad inversione",
@@ -81,7 +81,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       "sciatica decompressione lombare casa",
       "trazione cervicale glisson",
     ],
-    topBadge: "Spedizione Diretta UE 5–12 gg • €0 Extra • 0% Dazi Doganali (HS 9506.91)",
+    topBadge: "Spedizione Diretta UE 1–2 sett. • €0 Extra • 0% Dazi Doganali (HS 9506.91)",
     nav: {
       models: "Modelli & Prezzi",
       compare: "Vs. Panca Inversione",
@@ -92,8 +92,8 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     },
     heroTitle: "Tavola Evminov per Decompressione Vertebrale a Casa — Senza Appendersi a Testa in Giù",
     heroSubtitle:
-      "L'alternativa brevettata dal 1996 alla panca ad inversione: testa sopra il cuore a 8°–35°, pino dei Carpazi risonante, cinghia cervicale Glisson inclusa gratis. Consegna diretta in tutta Italia e UE in 5–12 giorni lavorativi con 0% di dazi (HS 9506.91).",
-    heroPrimaryCta: "Configura & Ordina (€420–€475) →",
+      "L'alternativa brevettata dal 1996 alla panca ad inversione: testa sopra il cuore a 8°–35°, pino dei Carpazi risonante, cinghia cervicale Glisson inclusa gratis. Consegna diretta in tutta Italia e UE in 1–2 settimane con 0% di dazi (HS 9506.91).",
+    heroPrimaryCta: "Configura & Ordina (€195–€250) →",
     heroSecondaryCta: "Calcola il Tuo Angolo Sicuro",
     trustPills: [
       "Prezzi fissi in EUR (€0 spedizione extra UE)",
@@ -191,15 +191,15 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     faqs: [
       {
         q: "Sono inclusi dazi doganali o spese extra per spedizioni in Italia?",
-        a: "No: per l'Italia e tutti i paesi dell'Unione Europea i dazi doganali sono lo 0% grazie all'accordo UE–Ucraina (codice HS 9506.91). Non ci sono costi extra di spedizione rispetto al prezzo in EUR (€420–€475) e l'IVA viene regolata secondo la normativa europea con fattura dettagliata.",
+        a: "No: per l'Italia e tutti i paesi dell'Unione Europea i dazi doganali sono lo 0% grazie all'accordo UE–Ucraina (codice HS 9506.91). Non ci sono costi extra di spedizione rispetto al prezzo in EUR (€195–€250) e l'IVA viene regolata secondo la normativa europea con fattura dettagliata.",
       },
       {
         q: "Quanto tempo impiega la consegna a Milano, Roma o nel resto d'Italia?",
-        a: "La spedizione tracciata diretta dal laboratorio impiega 5–12 giorni lavorativi tramite Nova Post Europe, DHL o DPD in colli protetti sotto i 120 cm.",
+        a: "La spedizione tracciata diretta dal laboratorio impiega 1–2 settimane tramite Nova Post Europe, DHL o DPD in colli protetti sotto i 120 cm.",
       },
       {
         q: "Serve forare il muro se vivo in affitto?",
-        a: "Ogni tavola include il kit di fissaggio a muro (ideale per mattoni e cemento armato), ma se preferisci non forare puoi aggiungere il Supporto a Scala Autoportante in 4 sezioni (€255).",
+        a: "Ogni tavola include il kit di fissaggio a muro (ideale per mattoni e cemento armato), ma se preferisci non forare puoi aggiungere il Supporto a Scala Autoportante in 4 sezioni (€100).",
       },
       {
         q: "Quale larghezza scegliere tra Standard 26 cm e Rinforzata 30 cm?",
@@ -208,7 +208,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     ],
     footerTagline: "Evminov Spine Systems Europe • Attrezzatura per il benessere vertebrale dal 1996 (Brevetto UE EP 1 038 512 B1)",
     footerDisclaimer: "Dispositivo di condizionamento e benessere generale (HTS 9506.91.0030). Non sostituisce la diagnosi o la terapia medica.",
-    footerShippingNote: "Supporto WhatsApp / Telegram +1 (747) 306-0140 • Email support@evminov.shop",
+    footerShippingNote: "Supporto WhatsApp / Telegram +380 98 900 92 93 • Email support@evminov.shop",
   },
   cs: {
     lang: "cs",
@@ -218,7 +218,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     hreflangMain: "cs-CZ",
     metaTitle: "Evminova deska Česko & EU (EUR) | Alternativa k autotrakčnímu lehátku",
     metaDescription:
-      "Originální skládací Evminova deska (3dílná a 2dílná, €420–€475 EUR). Bezpečná alternativa k autotrakčnímu lehátku při výhřezu ploténky L4–L5 a ischiasu. 0 % clo v EU, dodání 5–9 dní.",
+      "Originální skládací Evminova deska (3dílná a 2dílná, €195–€250 EUR). Bezpečná alternativa k autotrakčnímu lehátku při výhřezu ploténky L4–L5 a ischiasu. 0 % clo v EU, dodání 5–9 dní.",
     keywords: [
       "evminova deska cena",
       "alternativa autotrakční lehátko",
@@ -239,7 +239,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     heroTitle: "Evminova deska pro domácí dekompresi páteře — bez visení hlavou dolů",
     heroSubtitle:
       "Patentovaná alternativa k autotrakčnímu lehátku již od roku 1996: šetrný náklon 8°–35° hlavou nahoru, rezonanční karpatské dřevo a Glissonova smyčka zdarma. Doručení do ČR za 5–9 pracovních dní s 0 % clem (HS 9506.91).",
-    heroPrimaryCta: "Vybrat & Objednat (€420–€475) →",
+    heroPrimaryCta: "Vybrat & Objednat (€195–€250) →",
     heroSecondaryCta: "Spočítat bezpečný úhel",
     trustPills: [
       "Konečné ceny v EUR (€0 příplatek za dopravu v EU)",
@@ -337,7 +337,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     faqs: [
       {
         q: "Platí se při dovozu do Česka clo nebo příplatek za dopravu?",
-        a: "Ne — v rámci dohody EU–Ukrajina je na kód HS 9506.91 clo 0 %. Doprava po EU stojí €0 navíc k ceně desky (€420–€475 EUR) a ke každé objednávce přikládáme fakturu v EUR.",
+        a: "Ne — v rámci dohody EU–Ukrajina je na kód HS 9506.91 clo 0 %. Doprava po EU stojí €0 navíc k ceně desky (€195–€250 EUR) a ke každé objednávce přikládáme fakturu v EUR.",
       },
       {
         q: "Jak dlouho trvá doručení do Prahy, Brna nebo Ostravy?",
@@ -345,7 +345,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       },
       {
         q: "Co když bydlím v panelovém bytě nebo pronájmu?",
-        a: "Součástí je sada hmoždinek do betonu i cihel. Pokud nechcete vrtat vůbec, přidejte 4dílný volně stojící stojan (€255 EUR).",
+        a: "Součástí je sada hmoždinek do betonu i cihel. Pokud nechcete vrtat vůbec, přidejte 4dílný volně stojící stojan (€100 EUR).",
       },
       {
         q: "Kdy zvolit šířku Standard 26 cm a kdy Zesílenou 30 cm?",
@@ -354,7 +354,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     ],
     footerTagline: "Evminov Spine Systems Europe • Od roku 1996 (Evropský patent EP 1 038 512 B1)",
     footerDisclaimer: "Vybavení pro všeobecnou tělesnou kondici a péči o záda (HTS 9506.91.0030). Nenahrazuje lékařskou péči.",
-    footerShippingNote: "WhatsApp / Telegram +1 (747) 306-0140 • Email support@evminov.shop",
+    footerShippingNote: "WhatsApp / Telegram +380 98 900 92 93 • Email support@evminov.shop",
   },
   sk: {
     lang: "sk",
@@ -364,7 +364,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     hreflangMain: "sk-SK",
     metaTitle: "Evminovova doska Slovensko & EÚ (EUR) | Alternatíva k inverznej lavici",
     metaDescription:
-      "Originálna skladacia Evminovova doska (3-dielna a 2-dielna, €420–€475 EUR). Šetrná domáca dekompresia chrbtice bez visenia dolu hlavou. 0 % clo v EÚ, dodanie 5–9 dní.",
+      "Originálna skladacia Evminovova doska (3-dielna a 2-dielna, €195–€250 EUR). Šetrná domáca dekompresia chrbtice bez visenia dolu hlavou. 0 % clo v EÚ, dodanie 5–9 dní.",
     keywords: [
       "evminovova doska",
       "alternatíva inverzná lavica",
@@ -385,7 +385,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     heroTitle: "Evminovova doska na domácu dekompresiu chrbtice — bez visenia hlavou dolu",
     heroSubtitle:
       "Patentovaná alternatíva k inverznej lavici od roku 1996: kontrolovaný uhol 8°–35° hlavou hore, pružné karpatské drevo a Glissonova slučka zadarmo. Doručenie do Bratislavy, Košíc a celého Slovenska za 5–9 pracovných dní s 0 % clom.",
-    heroPrimaryCta: "Vybrať & Objednať (€420–€475) →",
+    heroPrimaryCta: "Vybrať & Objednať (€195–€250) →",
     heroSecondaryCta: "Vypočítať bezpečný uhol",
     trustPills: [
       "Pevné ceny v EUR (€0 príplatok za dopravu v EÚ)",
@@ -491,7 +491,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       },
       {
         q: "Môžem dosku používať v byte bez vŕtania do steny?",
-        a: "Áno, stačí pridať voľne stojaci 4-dielny stojan-rebrík (€255 EUR), ktorý nevyžaduje ani jeden otvor do steny.",
+        a: "Áno, stačí pridať voľne stojaci 4-dielny stojan-rebrík (€100 EUR), ktorý nevyžaduje ani jeden otvor do steny.",
       },
       {
         q: "Akú šírku zvoliť: Štandard 26 cm alebo Zosilnenú 30 cm?",
@@ -500,7 +500,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     ],
     footerTagline: "Evminov Spine Systems Europe • Od roku 1996 (Európsky patent EP 1 038 512 B1)",
     footerDisclaimer: "Wellness a kondičné zariadenie pre chrbticu (HTS 9506.91.0030). Nenahrádza lekárske vyšetrenie.",
-    footerShippingNote: "WhatsApp / Telegram +1 (747) 306-0140 • Email support@evminov.shop",
+    footerShippingNote: "WhatsApp / Telegram +380 98 900 92 93 • Email support@evminov.shop",
   },
   ro: {
     lang: "ro",
@@ -510,7 +510,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     hreflangMain: "ro-RO",
     metaTitle: "Placă Evminov România & UE (EUR) | Alternativă Masă de Inversie",
     metaDescription:
-      "Placă decompresie coloană Evminov originală (3 sau 2 secțiuni, €420–€475 EUR). Alternativă sigură la masa de inversie 90° pentru hernie de disc L4–L5 și sciatică. 0% taxe vamale UE, livrare 4–8 zile.",
+      "Placă decompresie coloană Evminov originală (3 sau 2 secțiuni, €195–€250 EUR). Alternativă sigură la masa de inversie 90° pentru hernie de disc L4–L5 și sciatică. 0% taxe vamale UE, livrare 4–8 zile.",
     keywords: [
       "placa evminov pret",
       "alternativa masa de inversie",
@@ -531,7 +531,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     heroTitle: "Placă Evminov pentru Decompresie Vertebrală Acasă — Fără Să Stai cu Capul în Jos",
     heroSubtitle:
       "Alternativa patentată din 1996 la masa de inversie: înclinație controlată de 8°–35° cu capul deasupra inimii, lemn rezonant din Carpați și chingă cervicală Glisson inclusă gratuit. Livrare în București, Cluj și toată România în 4–8 zile cu 0% taxe vamale UE (HS 9506.91).",
-    heroPrimaryCta: "Configurează & Comandă (€420–€475) →",
+    heroPrimaryCta: "Configurează & Comandă (€195–€250) →",
     heroSecondaryCta: "Calculează Unghiul Sigur",
     trustPills: [
       "Prețuri fixe în EUR (€0 transport suplimentar în UE)",
@@ -629,7 +629,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     faqs: [
       {
         q: "Există taxe vamale sau costuri suplimentare la livrarea în România?",
-        a: "Nu: conform acordului UE–Ucraina, taxele vamale sunt 0% pentru codul HS 9506.91. Livrarea în UE costă €0 suplimentar față de prețul în EUR (€420–€475) și include factură detaliată.",
+        a: "Nu: conform acordului UE–Ucraina, taxele vamale sunt 0% pentru codul HS 9506.91. Livrarea în UE costă €0 suplimentar față de prețul în EUR (€195–€250) și include factură detaliată.",
       },
       {
         q: "În câte zile ajunge comanda la București, Cluj-Napoca sau Iași?",
@@ -637,7 +637,7 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       },
       {
         q: "Ce fac dacă stau în chirie și nu pot găuri peretele?",
-        a: "Fiecare placă include ancore pentru zidărie și beton, iar dacă dorești montaj fără nicio gaură poți adăuga Suportul Tip Scară din 4 părți (€255 EUR).",
+        a: "Fiecare placă include ancore pentru zidărie și beton, iar dacă dorești montaj fără nicio gaură poți adăuga Suportul Tip Scară din 4 părți (€100 EUR).",
       },
       {
         q: "Să aleg lățimea Standard 26 cm sau Întărită 30 cm?",
@@ -646,6 +646,6 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
     ],
     footerTagline: "Evminov Spine Systems Europe • Metodă brevetată din 1996 (Brevet UE EP 1 038 512 B1)",
     footerDisclaimer: "Echipament de condiționare fizică și wellness vertebral (HTS 9506.91.0030). Nu înlocuiește consultul medical.",
-    footerShippingNote: "Asistență WhatsApp / Telegram +1 (747) 306-0140 • Email support@evminov.shop",
+    footerShippingNote: "Asistență WhatsApp / Telegram +380 98 900 92 93 • Email support@evminov.shop",
   },
 };

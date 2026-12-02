@@ -38,7 +38,7 @@ function regionalizeMetaText(raw: string): string {
     return raw
       .replace(/\b50 US states\b/gi, "EU & UK")
       .replace(/\bUS & Canada\b/gi, "Europe & UK")
-      .replace(/Glendale CA express or direct delivery/gi, "EU Direct 5–12 day workshop delivery")
+      .replace(/Glendale CA express or direct delivery/gi, "EU Direct 1–2 week workshop delivery")
       .replace(/\bGlendale CA\b/gi, "EU Direct")
       .replace(/\bDirect US delivery\b/gi, "EU Direct delivery")
       .replace(/\bUS delivery\b/gi, "EU delivery")

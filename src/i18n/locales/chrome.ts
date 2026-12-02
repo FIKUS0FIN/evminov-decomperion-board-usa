@@ -612,7 +612,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       "Międzynarodowo opatentowana deska pochylna w USA, Unii Europejskiej i WIPO — ręcznie wytwarzana z rezonującej sosny karpackiej i selekcjonowanej olchy.",
     securitySsl: "Szyfrowanie SSL 256-Bit",
     securityPrivacy: "Ochrona Prywatności CCPA i RODO",
-    securityShipping: "EU Direct (5–12 dni) i UPS/FedEx z Kalifornii",
+    securityShipping: "EU Direct (1–2 tyg.) i UPS/FedEx z Kalifornii",
     acceptedLabel: "Akceptowane / Planowane:",
     wellnessNotice:
       "Informacja o sprzęcie ogólnego wellness: Deski Evminov Spine Systems są klasyfikowane jako sprzęt General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Treści w tym serwisie mają charakter wyłącznie edukacyjny i nie służą diagnozowaniu, leczeniu ani zapobieganiu chorobom. Przed rozpoczęciem nowego programu ćwiczeń lub trakcji skonsultuj się z lekarzem, zwłaszcza przy ostrych urazach kręgosłupa.",
@@ -674,7 +674,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       "Internationaal gepatenteerd hellend vlak in de VS, de Europese Unie en WIPO — handgemaakt van veerkrachtig Karpatisch grenen en geselecteerd Oekraïens elzenhout.",
     securitySsl: "256-Bit SSL-Versleuteld",
     securityPrivacy: "CCPA & AVG (GDPR) Privacybescherming",
-    securityShipping: "EU Direct (5–12 dgn) & Verzekerde UPS/FedEx",
+    securityShipping: "EU Direct (1–2 wkn) & Verzekerde UPS/FedEx",
     acceptedLabel: "Geaccepteerd / Gepland:",
     wellnessNotice:
       "Kennisgeving Algemene Wellness-uitrusting: Evminov Spine Systems-borden zijn geclassificeerd als General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Informatie op deze website is uitsluitend educatief en niet bedoeld om ziekten te diagnosticeren, behandelen, genezen of voorkomen. Raadpleeg een erkende arts voordat u met een nieuw oefen- of tractieprogramma begint, vooral bij acuut wervelletsel.",
@@ -851,13 +851,13 @@ export const MOBILE_DOCK_EXTRA: Record<Locale, MobileDockExtra> = {
     navAria: "Szybkie akcje mobilne",
     fromPrefix: "Od",
     orPrefix: "lub",
-    trialExpress: "1 Rok Gwar. • 5–12 dni UE",
+    trialExpress: "1 Rok Gwar. • 1–2 tyg. UE",
   },
   nl: {
     navAria: "Mobiele snelle acties",
     fromPrefix: "Vanaf",
     orPrefix: "of",
-    trialExpress: "1 Jaar Gar. • 5–12 dgn EU",
+    trialExpress: "1 Jaar Gar. • 1–2 wkn EU",
   },
 };
 
@@ -1250,7 +1250,7 @@ export const HUB_VIEWS_COPY: Record<Locale, HubViewsCopy> = {
       caDesc:
         "Śledzona dostawa UPS / Canada Post do Ontario, Quebecu, Kolumbii Brytyjskiej i Alberty.",
       euLabel: "Unia Europejska i Ukraina",
-      euTime: "EU Direct (5–12 dni, $0 dopłaty)",
+      euTime: "EU Direct (1–2 tyg., $0 dopłaty)",
       euDesc:
         "Bezcłowa wysyłka bezpośrednia z pochodzeniem UE–Ukraina (HS 9506.91) do Polski, UE i Ukrainy.",
     },
@@ -1270,7 +1270,7 @@ export const HUB_VIEWS_COPY: Record<Locale, HubViewsCopy> = {
       caDesc:
         "Traceerbare UPS / Canada Post-levering naar Ontario, Québec, British Columbia & Alberta.",
       euLabel: "Europese Unie & Oekraïne",
-      euTime: "EU Direct (5–12 dgn, $0 toeslag)",
+      euTime: "EU Direct (1–2 wkn, $0 toeslag)",
       euDesc:
         "Invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91) rechtstreeks naar Nederland, België, de EU en Oekraïne.",
     },
@@ -2206,12 +2206,12 @@ export const LEGAL_PAGES_CONTENT: Record<
     "shipping-returns": {
       title: "Wysyłka, 60-Dniowy Test w Domu i Zwroty",
       metaDescription:
-        "Wysyłka EU Direct (5–12 dni roboczych, $0 dopłaty, bez cła HS 9506.91), Ekspres 1–4 dni z Glendale (CA) w USA, kurier lotniczy na świat i 60 dni testu w domu.",
+        "Wysyłka EU Direct (1–2 tygodnie, $0 dopłaty, bez cła HS 9506.91), Ekspres 1–4 dni z Glendale (CA) w USA, kurier lotniczy na świat i 60 dni testu w domu.",
       updated: "Listopad 2026",
       sections: [
         {
           h: "1. Dostawa do UE (EU Direct), USA i na Cały Świat",
-          p: `Wysyłka bezpośrednia do UE (EU Direct) dociera w 5–12 dni roboczych bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Zamówienia California Warehouse Express wysyłane są z ${SITE_CONFIG.address.full} ubezpieczonym kurierem UPS/FedEx (1–4 dni robocze w USA). Dostępny jest również światowy kurier lotniczy (+$65 USD / +$90 CAD).`,
+          p: `Wysyłka bezpośrednia do UE (EU Direct) dociera w 1–2 tygodnie bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Zamówienia California Warehouse Express wysyłane są z ${SITE_CONFIG.address.full} ubezpieczonym kurierem UPS/FedEx (1–4 dni robocze w USA). Dostępny jest również światowy kurier lotniczy (+$65 USD / +$90 CAD).`,
         },
         {
           h: "2. 60-Dniowy Test w Domu Bez Ryzyka",
@@ -2288,12 +2288,12 @@ export const LEGAL_PAGES_CONTENT: Record<
     "shipping-returns": {
       title: "Verzending, 60 Dagen Thuisproef & Retourbeleid",
       metaDescription:
-        "EU Direct levering (5–12 werkdagen, $0 toeslag, invoerrechtvrij HS 9506.91), 1–4 dagen VS Express vanuit Glendale (CA), wereldwijde luchtkoerier en 60 dagen thuisproef.",
+        "EU Direct levering (1–2 weken, $0 toeslag, invoerrechtvrij HS 9506.91), 1–4 dagen VS Express vanuit Glendale (CA), wereldwijde luchtkoerier en 60 dagen thuisproef.",
       updated: "November 2026",
       sections: [
         {
           h: "1. Levering in de EU (EU Direct), VS & Wereldwijd",
-          p: `EU Direct levert binnen 5–12 werkdagen zonder extra kosten ($0 toeslag) onder de invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). Bestellingen via California Warehouse Express vertrekken verzekerd met UPS/FedEx vanaf ${SITE_CONFIG.address.full} (1–4 werkdagen in de VS). Wereldwijde luchtkoerier is beschikbaar als upgrade (+$65 USD / +$90 CAD).`,
+          p: `EU Direct levert binnen 1–2 weken zonder extra kosten ($0 toeslag) onder de invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). Bestellingen via California Warehouse Express vertrekken verzekerd met UPS/FedEx vanaf ${SITE_CONFIG.address.full} (1–4 werkdagen in de VS). Wereldwijde luchtkoerier is beschikbaar als upgrade (+$65 USD / +$90 CAD).`,
         },
         {
           h: "2. 60 Dagen Risicoloos Thuis Proberen",

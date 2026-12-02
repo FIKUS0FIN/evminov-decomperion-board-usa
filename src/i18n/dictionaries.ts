@@ -415,7 +415,7 @@ const es: SiteDictionary = {
     hsaToggleHint: "Estimación antes de impuestos con carta LMN",
   },
   hero: {
-    badge: "Patentada desde 1996 • Envío a EE. UU., Canadá, UE (5–12d) y mundo",
+    badge: "Patentada desde 1996 • Envío a EE. UU., Canadá, UE (1–2 sem.) y mundo",
     title: "Descompresión espinal inclinada segura",
     titleHighlight: "sin colgar boca abajo",
     subtitle:
@@ -457,9 +457,9 @@ const es: SiteDictionary = {
     patentsTitle: "30 años de trayectoria y patentes internacionales (desde 1996)",
     patentsSubtitle:
       "Protegida en EE. UU., Unión Europea, WIPO y Ucrania — creada por Vyacheslav Evminov.",
-    shippingTitle: "Envío asegurado a los 50 estados de EE. UU., Europa (5–12d) y todo el mundo",
+    shippingTitle: "Envío asegurado a los 50 estados de EE. UU., Europa (1–2 sem.) y todo el mundo",
     shippingSubtitle:
-      "Envío directo UE (5–12 días hábiles, $0 extra, libre de arancel HS 9506.91), despacho desde Glendale, California, o mensajería aérea internacional (+$65 USD).",
+      "Envío directo UE (1–2 semanas, $0 extra, libre de arancel HS 9506.91), despacho desde Glendale, California, o mensajería aérea internacional (+$65 USD).",
     guidesTitle: "Guías educativas sobre salud espinal",
     guidesSubtitle:
       "Artículos profundos sobre seguridad de mesas de inversión, hidratación discal, recuperación de atletas e instalación doméstica.",
@@ -512,14 +512,14 @@ const es: SiteDictionary = {
     ...en.orderUi,
     pageTitle: "Configura y reserva tu tabla Evminov",
     pageSubtitle:
-      "Sin riesgo inicial. Reserva tu tabla con nuestro equipo en Glendale, California — confirmamos stock, envío (EE. UU., UE Directo 5–12d o Mundial) y enviamos tu enlace de pago o factura detallada.",
+      "Sin riesgo inicial. Reserva tu tabla con nuestro equipo en Glendale, California — confirmamos stock, envío (EE. UU., UE Directo 1–2 sem. o Mundial) y enviamos tu enlace de pago o factura detallada.",
     step1: "1. Elegir tabla",
     step2: "2. Envío y extras",
     step3: "3. Datos de entrega",
     selectModel: "Selecciona el modelo",
     selectFinish: "Selecciona el acabado",
     selectShipping: "Velocidad de envío",
-    shippingDirect: "Envío directo UE / taller (5–12 días hábiles UE / ~2 sem. EE. UU., $0 extra)",
+    shippingDirect: "Envío directo UE / taller (1–2 semanas UE / ~2 sem. EE. UU., $0 extra)",
     shippingDirectDesc: "Mejor precio — envío directo desde nuestro taller (libre de arancel UE–Ucrania HS 9506.91).",
     shippingExpress: "Almacén California Express (EE. UU.) / Aéreo Mundial (+$65 USD)",
     shippingExpressDesc: "Despacho asegurado UPS / FedEx en EE. UU. o mensajería aérea prioritaria mundial.",
@@ -629,7 +629,7 @@ const fr: SiteDictionary = {
     hsaToggleHint: "Estimation avant impôts (USA)",
   },
   hero: {
-    badge: "Breveté depuis 1996 • Livraison USA, Canada, UE Direct (5–12j) & monde",
+    badge: "Breveté depuis 1996 • Livraison USA, Canada, UE Direct (1–2 sem.) & monde",
     title: "Décompression vertébrale inclinée contrôlée",
     titleHighlight: "sans pendre la tête en bas",
     subtitle:
@@ -671,9 +671,9 @@ const fr: SiteDictionary = {
     patentsTitle: "30 ans d'expertise et brevets internationaux (depuis 1996)",
     patentsSubtitle:
       "Protégé aux États-Unis, en Europe (OEB), WIPO et Ukraine — conçu par Vyacheslav Evminov.",
-    shippingTitle: "Livraison assurée en Amérique du Nord, en Europe (5–12j) et dans le monde",
+    shippingTitle: "Livraison assurée en Amérique du Nord, en Europe (1–2 sem.) et dans le monde",
     shippingSubtitle:
-      "Envoi direct UE sans droits de douane (5–12 jours ouvrés, 0 $ extra, SH 9506.91), expédition depuis Glendale, Californie ou courrier aérien mondial (+65 $ US).",
+      "Envoi direct UE sans droits de douane (1–2 semaines, 0 $ extra, SH 9506.91), expédition depuis Glendale, Californie ou courrier aérien mondial (+65 $ US).",
     guidesTitle: "Guides éducatifs sur la biomécanique du dos",
     guidesSubtitle:
       "Analyses détaillées sur les tables d'inversion, l'hydratation discale, la récupération sportive et l'installation.",
@@ -733,7 +733,7 @@ const fr: SiteDictionary = {
     selectModel: "Choisir le modèle",
     selectFinish: "Choisir la finition",
     selectShipping: "Mode d'expédition",
-    shippingDirect: "Envoi direct UE / atelier (5–12 j ouvrés en Europe, ~2 sem. USA/Canada, 0 $ extra)",
+    shippingDirect: "Envoi direct UE / atelier (1–2 semaines en Europe, ~2 sem. USA/Canada, 0 $ extra)",
     shippingDirectDesc: "Meilleur tarif — exonéré de droits UE–Ukraine (SH 9506.91), colis compacts ≤120 cm.",
     shippingExpress: "Express USA (Glendale, CA 1–4 j) / Courrier aérien mondial (+65 $ US)",
     shippingExpressDesc: "Envoi assuré par UPS/FedEx en Amérique du Nord ou courrier aérien prioritaire mondial.",
@@ -843,7 +843,7 @@ const uk: SiteDictionary = {
     hsaToggleHint: "Оцінка для США з листом LMN",
   },
   hero: {
-    badge: "Запатентовано з 1996 року • Доставка у США, Канаду, ЄС (5–12 дн.) та по світу",
+    badge: "Запатентовано з 1996 року • Доставка у США, Канаду, ЄС (1–2 тиж.) та по світу",
     title: "Керована похила декомпресія хребта",
     titleHighlight: "Без висіння догори ногами",
     subtitle:
@@ -854,7 +854,7 @@ const uk: SiteDictionary = {
       "Патент США US 6,869,387 B2, ЄС EP 1 038 512 B1 та України № 27976",
       "Петля Гліссона для шиї в подарунок",
       "60 днів тесту вдома та 1 рік гарантії на раму",
-      "Пряма доставка в ЄС (5–12 дн., HS 9506.91 без мита) або США Express",
+      "Пряма доставка в ЄС (1–2 тижні, HS 9506.91 без мита) або США Express",
     ],
     startingFrom: "Від",
     klarnaNote: "4 безвідсоткові платежі кожні 2 тижні від",
@@ -885,9 +885,9 @@ const uk: SiteDictionary = {
     patentsTitle: "30 років досвіду та міжнародні патенти (з 1996 року)",
     patentsSubtitle:
       "Запатентовано у США, Європі, WIPO та Україні — винахід В’ячеслава Євмінова для щоденної гігієни хребта.",
-    shippingTitle: "Доставка Профілактора Євмінова по США, Канаді, в ЄС (5–12 дн.) та світі",
+    shippingTitle: "Доставка Профілактора Євмінова по США, Канаді, в ЄС (1–2 тиж.) та світі",
     shippingSubtitle:
-      "Пряма безмитна доставка в ЄС (5–12 робочих днів, $0 доплати, HS 9506.91), експрес у США з Каліфорнії або авіакур’єр по світу (+$65 USD).",
+      "Пряма безмитна доставка в ЄС (1–2 тижні, $0 доплати, HS 9506.91), експрес у США з Каліфорнії або авіакур’єр по світу (+$65 USD).",
     guidesTitle: "Експертні статті та гайди про здоров’я спини",
     guidesSubtitle:
       "Біомеханіка дисків, ризики інверсійних столів, відновлення після тренувань, профілактика сутулості та домашній монтаж.",
@@ -940,14 +940,14 @@ const uk: SiteDictionary = {
     ...en.orderUi,
     pageTitle: "Оформлення та бронювання Профілактора Євмінова",
     pageSubtitle:
-      "Без передоплати на сайті. Забронюйте потрібну модель напряму в нашому центрі в Каліфорнії — ми підтвердимо наявність, доставку (США, ЄС Direct 5–12 дн. або Світ) та надішлемо офіційний інвойс.",
+      "Без передоплати на сайті. Забронюйте потрібну модель напряму в нашому центрі в Каліфорнії — ми підтвердимо наявність, доставку (США, ЄС Direct 1–2 тиж. або Світ) та надішлемо офіційний інвойс.",
     step1: "1. Вибір дошки",
     step2: "2. Доставка та опції",
     step3: "3. Контакти доставки",
     selectModel: "Оберіть модель дошки",
     selectFinish: "Оберіть покриття",
     selectShipping: "Спосіб доставки",
-    shippingDirect: "Пряма доставка в ЄС / із виробництва (5–12 дн. ЄС / ~2 тижні США, $0 доплати)",
+    shippingDirect: "Пряма доставка в ЄС / із виробництва (1–2 тижні ЄС / ~2 тижні США, $0 доплати)",
     shippingDirectDesc: "Найвигідніша ціна — безмитне походження ЄС–Україна (HS 9506.91), компактні секції.",
     shippingExpress: "Експрес США (Glendale, CA 1–4 дні) / Авіакур’єр Світ (+$65 USD)",
     shippingExpressDesc: "Швидка застрахована доставка UPS/FedEx у США або пріоритетний авіакур’єр по світу.",
@@ -1083,7 +1083,7 @@ const ru: SiteDictionary = {
       : "Купить доску (профилактор) Евминова — модели и цены (USD / ЕС / мир)",
     catalogSubtitle: IS_CANADA
       ? "Оригинальные разборные доски из карпатской сосны с петлёй Глиссона в комплекте, кодом HS 9506.91.0030 и квитанциями для Extended Health / CRA."
-      : "Оригинальные разборные доски из карпатской сосны с петлёй Глиссона в комплекте: прямая доставка в ЕС (5–12 дн., $0 доплаты, HS 9506.91), экспресс по США, монтаж на кирпич/бетон или стойки 16\" и гарантия 1 год.",
+      : "Оригинальные разборные доски из карпатской сосны с петлёй Глиссона в комплекте: прямая доставка в ЕС (1–2 недели, $0 доплаты, HS 9506.91), экспресс по США, монтаж на кирпич/бетон или стойки 16\" и гарантия 1 год.",
     compareTitle: "Доска Евминова vs инверсионные столы, тренажёры и клиники",
     compareSubtitle:
       "Почему специалисты и спортсмены выбирают управляемую наклонную тракцию с полной опорой спины (8°–35°) вместо виса под 90°.",
@@ -1101,7 +1101,7 @@ const ru: SiteDictionary = {
       "Запатентовано в США, Европе, WIPO и Украине — изобретение Вячеслава Евминова для ежедневной гигиены позвоночника.",
     shippingTitle: "Доставка доски Евминова в США, ЕС, Великобританию и по всему миру",
     shippingSubtitle:
-      "Застрахованная доставка компактными разборными секциями с трекингом: ЕС Direct (5–12 дн., $0 доплаты, беспошлинно по HS 9506.91), США и мир.",
+      "Застрахованная доставка компактными разборными секциями с трекингом: ЕС Direct (1–2 недели, $0 доплаты, беспошлинно по HS 9506.91), США и мир.",
     guidesTitle: "Экспертные статьи и руководства о здоровье спины",
     guidesSubtitle:
       "Биомеханика дисков, риски инверсионных столов, восстановление после тренировок, осанка детей и домашний монтаж.",
@@ -1161,7 +1161,7 @@ const ru: SiteDictionary = {
     selectModel: "Выберите модель доски",
     selectFinish: "Выберите покрытие",
     selectShipping: "Способ доставки",
-    shippingDirect: "Прямая доставка с производства (США 10–16 дн. / ЕС 5–12 дн., $0 доплаты)",
+    shippingDirect: "Прямая доставка с производства (США 10–16 дн. / ЕС 1–2 нед., $0 доплаты)",
     shippingDirectDesc: "Лучшая цена напрямую от производителя с беспошлинным кодом HS 9506.91.",
     shippingExpress: "Экспресс со склада в Glendale, CA (1–4 рабочих дня по США)",
     shippingExpressDesc: "Быстрая застрахованная доставка UPS/FedEx по всем 50 штатам США.",
@@ -1270,7 +1270,7 @@ const de: SiteDictionary = {
     hsaToggleHint: "Steuerfreie Schätzung mit ärztlichem LMN (USA)",
   },
   hero: {
-    badge: "Patentiert seit 1996 • EU-Direktversand (5–12T, $0 Aufpreis), USA & Kanada",
+    badge: "Patentiert seit 1996 • EU-Direktversand (1–2 Wo., $0 Aufpreis), USA & Kanada",
     title: "Kontrollierte geneigte Wirbelsäulen-Dekompression",
     titleHighlight: "Ohne kopfüber zu hängen",
     subtitle:
@@ -1312,9 +1312,9 @@ const de: SiteDictionary = {
     patentsTitle: "30 Jahre Tradition & Internationale Patente (Seit 1996)",
     patentsSubtitle:
       "Geschützt in den USA, der Europäischen Union, bei der WIPO/PCT und in der Ukraine — entwickelt von Wjatscheslaw Ewminow für tägliche Wirbelsäulenhygiene.",
-    shippingTitle: "Direkter versicherter Versand in die EU (5–12T), USA & weltweit",
+    shippingTitle: "Direkter versicherter Versand in die EU (1–2 Wo.), USA & weltweit",
     shippingSubtitle:
-      "Zollfreier EU-Direktversand (5–12 Werktage, $0 Aufpreis, HS 9506.91), US-Lager in Glendale, Kalifornien (1–4 Werktage) oder weltweiter Luftkurier (+$65 USD).",
+      "Zollfreier EU-Direktversand (1–2 Wochen, $0 Aufpreis, HS 9506.91), US-Lager in Glendale, Kalifornien (1–4 Werktage) oder weltweiter Luftkurier (+$65 USD).",
     guidesTitle: "Evidenzbasierte Wirbelsäulen-Ratgeber & Wissen",
     guidesSubtitle:
       "Fundierte biomechanische Analysen zu Inversionsbank-Sicherheit, Bandscheiben-Hydratation, Regeneration nach schwerem Heben, Bürohaltung und Montage.",
@@ -1372,7 +1372,7 @@ const de: SiteDictionary = {
     selectModel: "Board-Modell wählen",
     selectFinish: "Holzoberfläche wählen",
     selectShipping: "Versandart",
-    shippingDirect: "EU-Direkt- / Werkstattversand (5–12 Werktage EU / ~2 Wo. USA, $0 Aufpreis)",
+    shippingDirect: "EU-Direkt- / Werkstattversand (1–2 Wochen EU / ~2 Wo. USA, $0 Aufpreis)",
     shippingDirectDesc: "Bestes Preis-Leistungs-Verhältnis — zollfreier EU–Ukraine-Ursprung (HS 9506.91).",
     shippingExpress: "US-Lager Express (Glendale, CA 1–4 T.) / Weltweit Luftkurier (+$65 USD)",
     shippingExpressDesc: "Schneller versicherter UPS/FedEx-Versand in den USA oder weltweiter Prioritäts-Luftkurier.",
@@ -1453,7 +1453,7 @@ const pl: SiteDictionary = {
   meta: {
     siteTitle: "Evminov Spine Systems | Deska Jewminowa do Odciążenia Kręgosłupa",
     siteDescription:
-      "Oryginalna Deska Jewminowa (Profilaktor Jewminowa) z sosny karpackiej do odciążenia kręgosłupa pod kątem 8°–35° z głową w górze. Bezpośrednia wysyłka do UE (5–12 dni, bez cła) i USA, 60 dni testu w domu.",
+      "Oryginalna Deska Jewminowa (Profilaktor Jewminowa) z sosny karpackiej do odciążenia kręgosłupa pod kątem 8°–35° z głową w górze. Bezpośrednia wysyłka do UE (1–2 tygodnie, bez cła) i USA, 60 dni testu w domu.",
     keywords: [
       "deska jewminowa",
       "profilaktor jewminowa",
@@ -1479,7 +1479,7 @@ const pl: SiteDictionary = {
     hsaToggleHint: "Szacunek przed opodatkowaniem z LMN (USA)",
   },
   hero: {
-    badge: "Patent od 1996 • Wysyłka do UE (5–12 dni, $0 dopłaty), USA i Kanady",
+    badge: "Patent od 1996 • Wysyłka do UE (1–2 tyg., $0 dopłaty), USA i Kanady",
     title: "Kontrolowane odciążenie kręgosłupa pod kątem 8°–35°",
     titleHighlight: "z głową w górze — bez wiszenia do góry nogami",
     subtitle:
@@ -1523,7 +1523,7 @@ const pl: SiteDictionary = {
       "Ochrona patentowa w USA, Unii Europejskiej, WIPO/PCT oraz w Ukrainie — stworzone przez Wiaczesława Jewminowa do codziennej higieny kręgosłupa.",
     shippingTitle: "Ubezpieczona wysyłka bezpośrednia do UE, USA, Kanady i na świat",
     shippingSubtitle:
-      "Wysyłka EU Direct (5–12 dni roboczych, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), Ekspres z Glendale w Kalifornii (1–4 dni w USA) lub kurier lotniczy na cały świat (+$65 USD / +$90 CAD).",
+      "Wysyłka EU Direct (1–2 tygodnie, $0 dopłaty, bezcłowe pochodzenie UE–Ukraina HS 9506.91), Ekspres z Glendale w Kalifornii (1–4 dni w USA) lub kurier lotniczy na cały świat (+$65 USD / +$90 CAD).",
     guidesTitle: "Rzetelne poradniki biomechaniczne o kręgosłupie",
     guidesSubtitle:
       "Szczegółowe analizy bezpieczeństwa ławek inwersyjnych, nawodnienia krążków międzykręgowych, regeneracji sportowców, postawy przy biurku i montażu domowego.",
@@ -1574,14 +1574,14 @@ const pl: SiteDictionary = {
   orderUi: {
     pageTitle: "Skonfiguruj i zarezerwuj swoją Deskę Jewminowa",
     pageSubtitle:
-      "Zero ryzyka z góry. Zarezerwuj deskę bezpośrednio w naszym zespole — potwierdzimy dostępność, wysyłkę (EU Direct 5–12 dni, Ekspres USA lub Kurier Lotniczy) i prześlemy bezpieczny link do płatności.",
+      "Zero ryzyka z góry. Zarezerwuj deskę bezpośrednio w naszym zespole — potwierdzimy dostępność, wysyłkę (EU Direct 1–2 tyg., Ekspres USA lub Kurier Lotniczy) i prześlemy bezpieczny link do płatności.",
     step1: "1. Wybierz deskę",
     step2: "2. Wysyłka i dodatki",
     step3: "3. Dane dostawy",
     selectModel: "Wybierz model deski",
     selectFinish: "Wybierz wykończenie drewna",
     selectShipping: "Sposób wysyłki",
-    shippingDirect: "Wysyłka bezpośrednia UE / warsztat (5–12 dni UE / ~2 tyg. USA, $0 dopłaty)",
+    shippingDirect: "Wysyłka bezpośrednia UE / warsztat (1–2 tyg. UE / ~2 tyg. USA, $0 dopłaty)",
     shippingDirectDesc: "Najlepsza cena — bezcłowe pochodzenie UE–Ukraina (HS 9506.91), wysyłka bezpośrednia z warsztatu.",
     shippingExpress: "Ekspres USA (Glendale, CA 1–4 dni) / Kurier lotniczy świat (+$65 USD)",
     shippingExpressDesc: "Szybka ubezpieczona wysyłka UPS/FedEx w USA lub priorytetowy kurier lotniczy na cały świat.",
@@ -1618,7 +1618,7 @@ const pl: SiteDictionary = {
     subtitle: "Dobór 26 vs 30 cm, siła ciągu, foto ściany i wysyłka UE/USA",
     placeholder: "Podaj wagę, wzrost, cel lub pytanie…",
     welcome:
-      "Cześć! Podaj wagę, wzrost i cel (np. L4–L5, rwa kulszowa, szyja lub gabinet) — od razu dobiorę szerokość deski (26 vs 30 cm), bezpieczny kąt, odciążenie i dostawę do Polski (5–12 dni, $0 dopłaty), UE, USA lub Kanady.",
+      "Cześć! Podaj wagę, wzrost i cel (np. L4–L5, rwa kulszowa, szyja lub gabinet) — od razu dobiorę szerokość deski (26 vs 30 cm), bezpieczny kąt, odciążenie i dostawę do Polski (1–2 tyg., $0 dopłaty), UE, USA lub Kanady.",
     photoHint: "Dołącz zdjęcie ściany lub pokoju",
     send: "Wyślij",
     disclaimer: "Wyłącznie ogólne wskazówki wellness — nie stanowi diagnozy medycznej.",
@@ -1662,7 +1662,7 @@ const nl: SiteDictionary = {
   meta: {
     siteTitle: "Evminov Spine Systems | Hellend Evminov Rugdecompressiebord",
     siteDescription:
-      "Origineel handgemaakt Evminov-bord van Karpatisch grenen voor hellende wervelkolomdecompressie onder 8°–35° met het hoofd omhoog. EU Direct levering (5–12 werkdagen, invoerrechtvrij) en 60 dagen thuisproef.",
+      "Origineel handgemaakt Evminov-bord van Karpatisch grenen voor hellende wervelkolomdecompressie onder 8°–35° met het hoofd omhoog. EU Direct levering (1–2 weken, invoerrechtvrij) en 60 dagen thuisproef.",
     keywords: [
       "evminov bord kopen",
       "rugdecompressie thuis",
@@ -1688,7 +1688,7 @@ const nl: SiteDictionary = {
     hsaToggleHint: "Schatting vóór belasting met LMN (VS)",
   },
   hero: {
-    badge: "Gepatenteerd sinds 1996 • EU Direct (5–12 dgn, $0 toeslag), VS & Canada",
+    badge: "Gepatenteerd sinds 1996 • EU Direct (1–2 wk, $0 toeslag), VS & Canada",
     title: "Hellende wervelkolomdecompressie onder 8°–35°",
     titleHighlight: "met het hoofd omhoog — zonder ondersteboven hangen",
     subtitle:
@@ -1699,7 +1699,7 @@ const nl: SiteDictionary = {
       "VS-patent 6,869,387 B2 & EU-patent EP 1 038 512 B1",
       "Gratis Glisson-neklus meegeleverd",
       "60 dagen thuis proberen & 1 jaar framegarantie",
-      "EU Direct (5–12 dgn, HS 9506.91 invoerrechtvrij) of VS Express",
+      "EU Direct (1–2 weken, HS 9506.91 invoerrechtvrij) of VS Express",
     ],
     startingFrom: "Vanaf",
     klarnaNote: "4 rentevrije tweewekelijkse termijnen vanaf",
@@ -1730,9 +1730,9 @@ const nl: SiteDictionary = {
     patentsTitle: "30 jaar traditie & internationale patenten (sinds 1996)",
     patentsSubtitle:
       "Beschermd in de Verenigde Staten, de Europese Unie, WIPO/PCT en Oekraïne — ontwikkeld door Vjatsjeslav Evminov voor dagelijkse rugverzorging.",
-    shippingTitle: "Verzekerde verzending naar EU (5–12 dgn), alle 50 VS-staten, Canada & wereldwijd",
+    shippingTitle: "Verzekerde verzending naar EU (1–2 wk), alle 50 VS-staten, Canada & wereldwijd",
     shippingSubtitle:
-      "EU Direct verzending (5–12 werkdagen, $0 toeslag, invoerrechtvrije EU-Oekraïne-oorsprong HS 9506.91), CA Express vanuit Glendale, CA (1–4 werkdagen in de VS) of wereldwijde luchtkoerier (+$65 USD / +$90 CAD).",
+      "EU Direct verzending (1–2 weken, $0 toeslag, invoerrechtvrije EU-Oekraïne-oorsprong HS 9506.91), CA Express vanuit Glendale, CA (1–4 werkdagen in de VS) of wereldwijde luchtkoerier (+$65 USD / +$90 CAD).",
     guidesTitle: "Biomechanische ruggidsen & kennisbank",
     guidesSubtitle:
       "Diepgaande analyses over veiligheid van inversietafels, tussenwervelschijf-hydratatie, sportherstel, bureau-ergonomie en wandmontage.",
@@ -1783,14 +1783,14 @@ const nl: SiteDictionary = {
   orderUi: {
     pageTitle: "Configureer & reserveer uw Evminov-bord",
     pageSubtitle:
-      "Geen risico vooraf. Reserveer rechtstreeks bij ons team — wij bevestigen voorraad, verzending (EU Direct 5–12d, VS Express of wereldwijde luchtkoerier) en sturen uw beveiligde betaallink.",
+      "Geen risico vooraf. Reserveer rechtstreeks bij ons team — wij bevestigen voorraad, verzending (EU Direct 1–2 wk, VS Express of wereldwijde luchtkoerier) en sturen uw beveiligde betaallink.",
     step1: "1. Kies bord",
     step2: "2. Verzending & extra's",
     step3: "3. Bezorggegevens",
     selectModel: "Selecteer model",
     selectFinish: "Kies houtafwerking",
     selectShipping: "Verzendmethode",
-    shippingDirect: "EU Direct / werkplaatsverzending (5–12 werkdagen EU / ~2 wkn VS, $0 toeslag)",
+    shippingDirect: "EU Direct / werkplaatsverzending (1–2 weken EU / ~2 wkn VS, $0 toeslag)",
     shippingDirectDesc: "Beste prijs — invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91), rechtstreeks uit onze meesterwerkplaats.",
     shippingExpress: "VS Express (Glendale, CA 1–4 dgn) / wereldwijde luchtkoerier (+$65 USD)",
     shippingExpressDesc: "Snelle verzekerde UPS/FedEx-verzending in de VS of prioritaire wereldwijde luchtkoerier.",
@@ -1827,7 +1827,7 @@ const nl: SiteDictionary = {
     subtitle: "26 vs. 30 cm advies, trekkracht, muurfoto & EU/NL-levering",
     placeholder: "Typ uw gewicht, lengte, doel of vraag…",
     welcome:
-      "Hallo! Deel uw gewicht, lengte en rugdoel (bijv. L4–L5, ischias, nek of praktijk) — dan bereken ik direct uw breedte (26 vs. 30 cm), veilige hellingshoek, trekkracht en EU Direct-levering naar NL/BE (5–12 dagen, $0 toeslag).",
+      "Hallo! Deel uw gewicht, lengte en rugdoel (bijv. L4–L5, ischias, nek of praktijk) — dan bereken ik direct uw breedte (26 vs. 30 cm), veilige hellingshoek, trekkracht en EU Direct-levering naar NL/BE (1–2 weken, $0 toeslag).",
     photoHint: "Voeg muur- of kamerfoto toe",
     send: "Verzenden",
     disclaimer: "Alleen algemene wellness-informatie — geen medische diagnose.",

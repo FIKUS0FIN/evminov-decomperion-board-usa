@@ -18,6 +18,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { ViberIcon } from "@/components/ui/ViberIcon";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -322,6 +323,20 @@ export function Footer({ lang }: { lang: Locale }) {
                   <span>Telegram {SITE_CONFIG.telegramHandle}</span>
                 </a>
               </li>
+              {SITE_CONFIG.viberHref && (
+                <li>
+                  <a
+                    href={SITE_CONFIG.viberHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location="footer_viber"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/15 px-2.5 py-1.5 font-extrabold text-violet-300 ring-1 ring-violet-400/30 transition hover:bg-[#7360F2] hover:text-white"
+                  >
+                    <ViberIcon className="h-4 w-4 shrink-0" />
+                    <span>Viber {SITE_CONFIG.phoneDisplay}</span>
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={SITE_CONFIG.youtubeChannelUrl}
@@ -596,9 +611,9 @@ export function Footer({ lang }: { lang: Locale }) {
             <span>{fc.acceptedLabel}</span>
             {[
               IS_UKRAINE
-                ? "Нова Пошта 1–3 дні"
+                ? "Доставка 3–5 робочих днів"
                 : IS_EUROPE
-                ? "0% EU Duty (HS 9506.91)"
+                ? "0% EU Duty (HS 9506.91) • 1–2 Weeks"
                 : IS_CANADA
                 ? "Extended Health / CRA"
                 : "HSA / FSA",

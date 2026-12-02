@@ -185,7 +185,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(mdEu).toContain("endpoint: \"https://evminov.shop/.well-known/search?q={query}\"");
     expect(mdEu).toContain("https://evminov.shop/order/");
     expect(mdEu).toContain("support@evminov.shop");
-    expect(mdEu).toContain("2026 Folding Models (EUR)");
+    expect(mdEu).toContain("2026 Europe Models (EUR)");
 
     const searchUs = renderAgentSearchMarkdown("l4-l5 hernia", "en", "https://evminovusa.com");
     expect(searchUs.startsWith('# Search results for: "l4-l5 hernia"')).toBe(true);
@@ -201,7 +201,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     const searchEu = renderAgentSearchMarkdown("l4-l5 hernia", "de", "https://evminov.shop");
     expect(searchEu.startsWith('# Search results for: "l4-l5 hernia"')).toBe(true);
     expect(searchEu).toContain("EUR");
-    expect(searchEu).toContain("€445");
+    expect(searchEu).toContain("€240");
     expect(searchEu).toContain("https://evminov.shop/de/order/");
   });
 
@@ -250,14 +250,22 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(caAccessories.map((a) => a.price)).toEqual([395, 50, 150, 150, 220, 250]);
 
     const euProducts = getRegionalEdgeProducts("https://evminov.shop");
+    expect(euProducts).toHaveLength(4);
     expect(euProducts[0].currency).toBe("EUR");
-    expect(euProducts[0].directPrice).toBe(445);
-    expect(euProducts[0].wideDirectPrice).toBe(475);
-    expect(euProducts[1].directPrice).toBe(420);
-    expect(euProducts[1].wideDirectPrice).toBe(460);
+    expect(euProducts[0].directPrice).toBe(240);
+    expect(euProducts[0].wideDirectPrice).toBe(250);
+    expect(euProducts[1].slug).toBe("2-piece-full-board");
+    expect(euProducts[1].directPrice).toBe(225);
+    expect(euProducts[1].wideDirectPrice).toBe(235);
+    expect(euProducts[2].slug).toBe("2-piece-folding-board");
+    expect(euProducts[2].directPrice).toBe(240);
+    expect(euProducts[2].wideDirectPrice).toBe(250);
+    expect(euProducts[3].slug).toBe("1-piece-solid-board");
+    expect(euProducts[3].directPrice).toBe(195);
+    expect(euProducts[3].wideDirectPrice).toBe(205);
 
     const euAccessories = getRegionalEdgeAccessories("https://evminov.shop");
-    expect(euAccessories.map((a) => a.price)).toEqual([255, 35, 95, 95, 145, 165]);
+    expect(euAccessories.map((a) => a.price)).toEqual([100, 17, 50, 50, 80, 87, 75, 78]);
 
     const renter = queryEvminovKnowledge("small apartment renter no drill stand", "es");
     expect(renter.recommendedSlug).toBe("2-piece-folding-board");
@@ -704,7 +712,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(usData.lang).toBe("uk");
     expect(usData.recommendation?.width).toBe("wide");
     expect(usData.recommendation?.priceSummary).toContain("$510");
-    expect(usData.recommendation?.shippingSummary).toMatch(/5–12.*HS 9506\.91/);
+    expect(usData.recommendation?.shippingSummary).toMatch(/1–2.*HS 9506\.91/);
     expect(usData.recommendation?.orderUrl).toContain("width=wide");
     expect(usData.recommendation?.orderUrl).toContain("shipping=direct");
     expect(usData.followUps.length).toBeGreaterThanOrEqual(2);
@@ -743,8 +751,13 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     } as unknown as Parameters<typeof chatPost>[0]);
     expect(euRes.status).toBe(200);
     const euData = (await euRes.json()) as ChatResponsePayload;
-    expect(euData.recommendation?.priceSummary).toContain("€445 EUR");
+    expect(euData.recommendation?.priceSummary).toContain("€240 EUR");
     expect(euData.recommendation?.orderUrl).toContain("https://evminov.shop/de/order/");
+
+    const euSolidProfile = extractConversationProfile([], "Хочу цільну дошку приватним перевізником", "uk", "EU");
+    const euSolidRec = computeConciergeRecommendation(euSolidProfile, "EU", "https://evminov.shop");
+    expect(euSolidRec.recommendation.modelSlug).toBe("1-piece-solid-board");
+    expect(euSolidRec.recommendation.priceSummary).toContain("€195 EUR");
 
     // 3. Red-flag clinical caution triage
     const rfProfile = extractConversationProfile(
@@ -1130,7 +1143,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     const uaKnowledge = queryEvminovKnowledge("грижа L4 L5", "uk", "https://evminovsboard.kyiv.ua");
     expect(uaKnowledge.region).toBe("UA");
     expect(uaKnowledge.currency).toBe("UAH");
-    expect(uaKnowledge.directPrice).toBe(10900);
+    expect(uaKnowledge.directPrice).toBe(9550);
     expect(uaKnowledge.orderUrl.startsWith("https://evminovsboard.kyiv.ua/order/")).toBe(true);
     expect(uaKnowledge.orderUrl).not.toContain("/uk/");
 
@@ -1140,7 +1153,8 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       "UA",
       "https://evminovsboard.kyiv.ua"
     );
-    expect(recommendation.priceSummary).toContain("10900 ₴");
+    expect(recommendation.modelSlug).toBe("1-piece-solid-board");
+    expect(recommendation.priceSummary).toContain("9550 ₴");
     expect(recommendation.orderUrl.startsWith("https://evminovsboard.kyiv.ua/order/")).toBe(true);
   });
 });

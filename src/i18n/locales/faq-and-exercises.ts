@@ -353,7 +353,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Jak szybka jest wysyłka do UE (w tym Polski), wszystkich 50 stanów USA, Kanady i ponad 40 krajów?",
-      answer: "Wysyłka bezpośrednia do UE (EU Direct) trwa 5–12 dni roboczych bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Ekspres z Glendale, CA dociera w 1–4 dni robocze w USA, a kurier lotniczy na cały świat to opcja +$65 USD / +$90 CAD.",
+      answer: "Wysyłka bezpośrednia do UE (EU Direct) trwa 1–2 tygodnie bez dodatkowych opłat ($0 dopłaty) w ramach bezcłowego pochodzenia UE–Ukraina (HS 9506.91). Ekspres z Glendale, CA dociera w 1–4 dni robocze w USA, a kurier lotniczy na cały świat to opcja +$65 USD / +$90 CAD.",
     },
     {
       question: "Który model wybrać przy wzroście ponad 193 cm lub wadze ponad 95 kg?",
@@ -415,7 +415,7 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
     },
     {
       question: "Hoe snel is de levering in de EU (Nederland & België), alle 50 Amerikaanse staten, Canada en 40+ landen?",
-      answer: "EU Direct levert binnen 5–12 werkdagen zonder extra kosten ($0 toeslag) dankzij invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). CA Express levert in 1–4 werkdagen in de VS, en wereldwijde luchtkoerier is beschikbaar (+$65 USD / +$90 CAD).",
+      answer: "EU Direct levert binnen 1–2 weken zonder extra kosten ($0 toeslag) dankzij invoerrechtvrije EU-Oekraïne-oorsprong (HS 9506.91). CA Express levert in 1–4 werkdagen in de VS, en wereldwijde luchtkoerier is beschikbaar (+$65 USD / +$90 CAD).",
     },
     {
       question: "Welk model kies ik boven 1,93 m lengte of boven 95 kg?",

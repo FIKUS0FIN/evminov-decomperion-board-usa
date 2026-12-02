@@ -140,8 +140,8 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
                 },
                 transitTime: {
                   "@type": "QuantitativeValue",
-                  minValue: 4,
-                  maxValue: 12,
+                  minValue: 7,
+                  maxValue: 14,
                   unitCode: "DAY",
                 },
               },

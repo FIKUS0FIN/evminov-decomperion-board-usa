@@ -139,7 +139,7 @@ const LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
     heading: "Jeszcze Wybierasz? Zablokuj Cenę i Odbierz",
     headingHighlight: "Bezpłatny Zestaw Doboru (26 vs 30 cm) + Plan 14 Dni",
     subtitle:
-      "Wysyłka Direct do Polski i UE trwa już 5–12 dni roboczych ($0 dopłaty, 0% cła UE dla HS 9506.91). Podaj swój e-mail, aby otrzymać gotowy 14-dniowy plan ćwiczeń głową w górę, przewodnik doboru szerokości (26 vs 30 cm) oraz szablon zaświadczenia LMN.",
+      "Wysyłka Direct do Polski i UE trwa już 1–2 tygodnie ($0 dopłaty, 0% cła UE dla HS 9506.91). Podaj swój e-mail, aby otrzymać gotowy 14-dniowy plan ćwiczeń głową w górę, przewodnik doboru szerokości (26 vs 30 cm) oraz szablon zaświadczenia LMN.",
     perks: [
       "Gotowy szablon zaświadczenia dla lekarza / fizjoterapeuty oraz faktura HS 9506.91",
       "Gwarancja ceny 2026 + powiadomienie VIP o starcie nowych płatności kartą online",
@@ -155,7 +155,7 @@ const LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
     ctaWhatsApp: "Lub Zapytaj na WhatsApp",
     successTitle: "Twój Zestaw VIP Evminov jest już w drodze!",
     successBody:
-      "Sprawdź skrzynkę odbiorczą, aby pobrać plan 14 dni i listę kontrolną. Chcesz zamówić od razu z dostawą do Polski w 5–12 dni? Napisz do nas na WhatsApp.",
+      "Sprawdź skrzynkę odbiorczą, aby pobrać plan 14 dni i listę kontrolną. Chcesz zamówić od razu z dostawą do Polski w 1–2 tygodnie? Napisz do nas na WhatsApp.",
     privacyNote: "Zero spamu. Natychmiastowa wysyłka na e-mail.",
   },
   nl: {
@@ -163,7 +163,7 @@ const LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
     heading: "Nog aan het Vergelijken? Zet Uw Prijs Vast & Ontvang het",
     headingHighlight: "Gratis Maatadvies (26 vs 30 cm) + 14-Daags Startpakket",
     subtitle:
-      "Rechtstreekse EU-levering naar Nederland en België duurt slechts 5–12 werkdagen ($0 extra verzendkosten, 0% EU-invoerrechten HS 9506.91). Vul uw e-mail in voor het gratis 14-daagse startplan, breedte-advies en LMN-sjabloon.",
+      "Rechtstreekse EU-levering naar Nederland en België duurt slechts 1–2 weken ($0 extra verzendkosten, 0% EU-invoerrechten HS 9506.91). Vul uw e-mail in voor het gratis 14-daagse startplan, breedte-advies en LMN-sjabloon.",
     perks: [
       "Kant-en-klaar LMN-sjabloon voor arts / fysiotherapeut en gespecificeerde HS 9506.91 factuur",
       "2026 Prijsgarantie & VIP-melding zodra online kaartbetaling en lokale voorraad uitbreiden",
@@ -179,7 +179,7 @@ const LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
     ctaWhatsApp: "Of Vraag Live via WhatsApp",
     successTitle: "Uw Evminov VIP-Pakket is Onderweg!",
     successBody:
-      "Controleer uw inbox voor het persoonlijke startplan en de checklist. Vandaag nog direct bestellen naar NL/BE (5–12 werkdagen)? Stuur ons een bericht op WhatsApp.",
+      "Controleer uw inbox voor het persoonlijke startplan en de checklist. Vandaag nog direct bestellen naar NL/BE (1–2 weken)? Stuur ons een bericht op WhatsApp.",
     privacyNote: "Geen spam. Direct per e-mail verzonden.",
   },
   uk: {

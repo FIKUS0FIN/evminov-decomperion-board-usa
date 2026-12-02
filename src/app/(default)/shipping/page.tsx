@@ -7,10 +7,10 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/shipping/",
   lang: DEFAULT_SITE_LOCALE,
   title: IS_UKRAINE
-    ? "Доставка Профілактора Євмінова по Україні (Нова Пошта 1–3 дні)"
+    ? "Доставка Профілактора Євмінова по Україні (3–5 робочих днів)"
     : "US 50-State & Global Shipping Directory",
   description: IS_UKRAINE
-    ? "Терміни та умови доставки розбірного Профілактора Євмінова Новою Поштою по Києву, Одесі, Львову, Дніпру, Харкову та всіх областях України."
+    ? "Терміни та умови доставки цільного (від 9 550 ₴) і розбірних Профілакторів Євмінова по Києву, Одесі, Львову, Дніпру, Харкову та всіх областях України за 3–5 робочих днів."
     : "Check insured UPS/FedEx transit times from Glendale, California to all 50 US states, plus Canada, European Union, and Ukraine delivery timelines.",
 });
 

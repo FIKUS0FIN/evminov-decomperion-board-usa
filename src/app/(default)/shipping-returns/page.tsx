@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
     ? "Доставка, повернення та 60 днів домашнього тесту"
     : "Shipping Policy & 60-Day Risk-Free Home Trial",
   description: IS_UKRAINE
-    ? "Умови доставки Новою Поштою по Україні за 1–3 дні, самовивіз у Києві та Одесі й процедура повернення протягом 60 днів."
+    ? "Умови доставки по Україні за 3–5 робочих днів, самовивіз у Києві та Одесі й процедура повернення протягом 60 днів."
     : "Glendale CA 1-4 day express shipping across all 50 US states, global workshop delivery, and 60-day home trial return procedure.",
 });
 

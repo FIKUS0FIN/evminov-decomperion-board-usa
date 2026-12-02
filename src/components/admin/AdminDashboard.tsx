@@ -222,12 +222,16 @@ const REGIONAL_BOARD_PRICING: Record<
     "2-piece-folding-board": { stdDirect: 620, stdExpress: 770, wideDirect: 705, wideExpress: 830 },
   },
   EUR: {
-    "3-piece-travel-board": { stdDirect: 445, stdExpress: 445, wideDirect: 475, wideExpress: 475 },
-    "2-piece-folding-board": { stdDirect: 420, stdExpress: 420, wideDirect: 460, wideExpress: 460 },
+    "1-piece-solid-board": { stdDirect: 195, stdExpress: 195, wideDirect: 205, wideExpress: 205 },
+    "2-piece-full-board": { stdDirect: 225, stdExpress: 225, wideDirect: 235, wideExpress: 235 },
+    "3-piece-travel-board": { stdDirect: 240, stdExpress: 240, wideDirect: 250, wideExpress: 250 },
+    "2-piece-folding-board": { stdDirect: 240, stdExpress: 240, wideDirect: 250, wideExpress: 250 },
   },
   UAH: {
-    "3-piece-travel-board": { stdDirect: 10900, stdExpress: 10900, wideDirect: 11700, wideExpress: 11700 },
-    "2-piece-folding-board": { stdDirect: 9950, stdExpress: 9950, wideDirect: 10750, wideExpress: 10750 },
+    "1-piece-solid-board": { stdDirect: 9550, stdExpress: 9550, wideDirect: 10000, wideExpress: 10000 },
+    "2-piece-full-board": { stdDirect: 11100, stdExpress: 11100, wideDirect: 11550, wideExpress: 11550 },
+    "3-piece-travel-board": { stdDirect: 11750, stdExpress: 11750, wideDirect: 12200, wideExpress: 12200 },
+    "2-piece-folding-board": { stdDirect: 11750, stdExpress: 11750, wideDirect: 12200, wideExpress: 12200 },
   },
 };
 

@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { MessageCircle, MessageSquare, Calculator, ShoppingBag } from "lucide-react";
-import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { MessageSquare, Calculator, ShoppingBag } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocalizedHref } from "@/lib/url";
-import { SITE_CONFIG } from "@/lib/site-config";
 import { PRODUCTS } from "@/data/products";
 import { formatKlarnaBiWeekly, formatUSD } from "@/lib/physics";
 import { sendGTMEvent } from "@/lib/gtm";
 import { MOBILE_DOCK_EXTRA } from "@/i18n/locales/chrome";
+import { MessengerContactMenu } from "@/components/ui/MessengerContactMenu";
 
 export function StickyMobileDock({ lang }: { lang: Locale }) {
   const m = getDictionary(lang).mobileDock;
@@ -31,7 +30,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
         </span>
         <span className="shrink-0 font-semibold text-slate-500">{mx.trialExpress}</span>
       </div>
-      <div className="grid grid-cols-5 gap-1 px-1.5 pt-1.5">
+      <div className="grid grid-cols-4 gap-1.5 px-2 pt-1.5">
         <button
           type="button"
           onClick={() => {
@@ -62,27 +61,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
           <span className="max-w-full truncate">{m.order}</span>
         </Link>
 
-        <a
-          href={SITE_CONFIG.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-location="mobile_dock"
-          className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-[#16A34A] px-1 py-1.5 text-[10px] font-bold text-white shadow transition active:scale-[0.98] sm:text-[11px]"
-        >
-          <MessageCircle className="h-4 w-4 shrink-0 text-white" />
-          <span className="max-w-full truncate">WhatsApp</span>
-        </a>
-
-        <a
-          href={SITE_CONFIG.telegramHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-location="mobile_dock_telegram"
-          className="flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-[#229ED9] px-1 py-1.5 text-[10px] font-bold text-white shadow transition hover:bg-[#1b8cc2] active:scale-[0.98] sm:text-[11px]"
-        >
-          <TelegramIcon className="h-4 w-4 shrink-0 text-white" />
-          <span className="max-w-full truncate">Telegram</span>
-        </a>
+        <MessengerContactMenu lang={lang} variant="mobile-dock" />
       </div>
     </nav>
   );

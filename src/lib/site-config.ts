@@ -1,5 +1,9 @@
 import { IS_EUROPE, IS_UKRAINE, REGION_CONFIG } from "@/lib/region-config";
 
+const IS_EU_OR_UA = IS_EUROPE || IS_UKRAINE;
+const EU_UA_PHONE_DISPLAY = "+380 98 900 92 93";
+const EU_UA_PHONE_RAW = "380989009293";
+
 export const SITE_CONFIG = {
   brandName: "Evminov Spine Systems",
   shortName: REGION_CONFIG.shortName,
@@ -9,15 +13,24 @@ export const SITE_CONFIG = {
   currency: REGION_CONFIG.currency,
   foundingYear: 1996,
   yearsHeritage: 30,
-  phoneDisplay: "+1 (747) 306-0140",
-  phoneHref: "tel:+17473060140",
-  whatsappNumber: "17473060140",
-  whatsappHref:
-    "https://wa.me/17473060140?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
-  telegramHandle: "@evminovusa",
-  telegramHref: "https://t.me/evminovusa",
-  telegramPrefillHref:
-    "https://t.me/evminovusa?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
+  phoneDisplay: IS_EU_OR_UA ? EU_UA_PHONE_DISPLAY : "+1 (747) 306-0140",
+  phoneHref: IS_EU_OR_UA ? `tel:+${EU_UA_PHONE_RAW}` : "tel:+17473060140",
+  whatsappNumber: IS_EU_OR_UA ? EU_UA_PHONE_RAW : "17473060140",
+  whatsappHref: IS_UKRAINE
+    ? `https://wa.me/${EU_UA_PHONE_RAW}?text=${encodeURIComponent("Вітаю! Хочу проконсультуватися щодо Профілактора Євмінова.")}`
+    : IS_EUROPE
+    ? `https://wa.me/${EU_UA_PHONE_RAW}?text=${encodeURIComponent("Hello Evminov Europe! I have a question about the Evminov Board.")}`
+    : "https://wa.me/17473060140?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
+  telegramHandle: IS_EU_OR_UA ? EU_UA_PHONE_DISPLAY : "@evminovusa",
+  telegramHref: IS_EU_OR_UA
+    ? `https://t.me/+${EU_UA_PHONE_RAW}`
+    : "https://t.me/evminovusa",
+  telegramPrefillHref: IS_EU_OR_UA
+    ? `https://t.me/+${EU_UA_PHONE_RAW}`
+    : "https://t.me/evminovusa?text=Hello%20Evminov%20Spine%20Systems!%20I%20have%20a%20question%20about%20the%20Evminov%20Board.",
+  viberHref: IS_UKRAINE
+    ? `viber://chat?number=%2B${EU_UA_PHONE_RAW}`
+    : (null as string | null),
   supportEmail: REGION_CONFIG.supportEmail,
   ordersEmail: REGION_CONFIG.ordersEmail,
   address: {

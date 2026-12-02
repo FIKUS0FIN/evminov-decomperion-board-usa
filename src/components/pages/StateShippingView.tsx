@@ -479,10 +479,10 @@ export function StateShippingView({
                 <p className="mt-3 text-sm font-black text-slate-950">
                   {IS_UKRAINE ? (
                     <span className="text-teal-800">
-                      {formatUSD(p.directPriceUsd, DEFAULT_SITE_LOCALE)} Нова Пошта (1–3 дні)
+                      {formatUSD(p.directPriceUsd, DEFAULT_SITE_LOCALE)} (3–5 роб. днів)
                     </span>
                   ) : IS_EUROPE ? (
-                    <span className="text-teal-800">{formatUSD(p.directPriceUsd)} EU Direct (5–12d)</span>
+                    <span className="text-teal-800">{formatUSD(p.directPriceUsd)} EU Direct (1–2 wks)</span>
                   ) : (
                     <>
                       {formatUSD(p.directPriceUsd)} Direct •{" "}

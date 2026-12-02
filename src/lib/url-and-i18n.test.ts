@@ -120,6 +120,20 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(getCrossRegionStoreUrl("/shipping/california/", "en", "UA")).toBe(
       "https://evminovsboard.kyiv.ua/shipping/"
     );
+    expect(getCrossRegionStoreUrl("/products/1-piece-solid-board/", "uk", "US")).toBe(
+      "https://evminovusa.com/uk/products/"
+    );
+    expect(getCrossRegionStoreUrl("/products/1-piece-solid-board/", "de", "EU")).toBe(
+      "https://evminov.shop/de/products/1-piece-solid-board/"
+    );
+
+    const euUaAlts = getHreflangAlternates("/products/1-piece-solid-board/", ["uk", "ru"]);
+    expect(Object.keys(euUaAlts)).toHaveLength(16);
+    expect(euUaAlts["en-GB"]).toBe("https://evminov.shop/products/1-piece-solid-board/");
+    expect(euUaAlts["de-DE"]).toBe("https://evminov.shop/de/products/1-piece-solid-board/");
+    expect(euUaAlts["uk-UA"]).toBe("https://evminovsboard.kyiv.ua/products/1-piece-solid-board/");
+    expect(euUaAlts["ru-UA"]).toBe("https://evminovsboard.kyiv.ua/ru/products/1-piece-solid-board/");
+    expect(euUaAlts["x-default"]).toBe("https://evminov.shop/products/1-piece-solid-board/");
   });
 
   it("builds deep-linked pre-filled order URLs", () => {

@@ -246,7 +246,7 @@ const VIDEO_SPOTLIGHT_COPY: Record<Locale, VideoSpotlightCopy> = {
     cardPoints: [
       "100% głową w górę i spokojnie — bezpieczne 15 min dziennie w domu",
       "Kompaktowe modele 3-częściowe (230–245 cm) i 2-częściowe",
-      "1 Rok Gwarancji • Polska/UE Direct w 5–12 dni ($0 dopłaty)",
+      "1 Rok Gwarancji • Polska/UE Direct w 1–2 tygodnie ($0 dopłaty)",
     ],
     ctaConfigure: "Porównaj Modele i Ceny",
     ctaWhatsApp: "Zapytaj na WhatsApp",
@@ -288,7 +288,7 @@ const VIDEO_SPOTLIGHT_COPY: Record<Locale, VideoSpotlightCopy> = {
     cardPoints: [
       "100% hoofd omhoog & rustig — veilig 15 min/dag thuis",
       "Compacte 3-delige (230–245 cm) & 2-delige opvouwbare modellen",
-      "1 Jaar Fabrieksgarantie • NL/BE/EU Direct in 5–12 werkdagen ($0 toeslag)",
+      "1 Jaar Fabrieksgarantie • NL/BE/EU Direct in 1–2 weken ($0 toeslag)",
     ],
     ctaConfigure: "Modellen & Prijzen Vergelijken",
     ctaWhatsApp: "Vraag via WhatsApp",

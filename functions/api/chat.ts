@@ -30,9 +30,15 @@ export interface QuickLink {
   external?: boolean;
 }
 
+export type ChatBoardSlug =
+  | "1-piece-solid-board"
+  | "2-piece-full-board"
+  | "3-piece-travel-board"
+  | "2-piece-folding-board";
+
 export interface ConciergeRecommendation {
   badge: string;
-  modelSlug: "3-piece-travel-board" | "2-piece-folding-board";
+  modelSlug: ChatBoardSlug;
   modelTitle: string;
   width: "standard" | "wide";
   widthLabel: string;
@@ -54,6 +60,7 @@ export interface ConversationProfile {
   hasRedFlags: boolean;
   isRenterOrNoDrill: boolean;
   wantsCompact2Piece: boolean;
+  wantsSolid1Piece?: boolean;
   explicitWide: boolean;
   shippingZone: ShippingZone;
   b2bStations: number | null;
@@ -274,6 +281,11 @@ export function extractConversationProfile(
       allUserText
     );
 
+  const wantsSolid1Piece =
+    /\b1-?piece\b|\bsolid\b|цільн|цельн|нерозбірн|неразборн|private\s*carrier|перевізник|перевозчик|minibus|маршрутк|\bбус/i.test(
+      allUserText
+    );
+
   const explicitWide =
     /wide|heavy.?duty|30\s*cm|30\s*см|широк|посилен|усилен|breit|verstärkt|szerok|wzmocn|breed|versterkt|anch[oa]|renforc/i.test(
       allUserText
@@ -345,6 +357,7 @@ export function extractConversationProfile(
     hasRedFlags,
     isRenterOrNoDrill,
     wantsCompact2Piece,
+    wantsSolid1Piece,
     explicitWide,
     shippingZone,
     b2bStations,
@@ -365,9 +378,9 @@ export function sanitizeComplianceReply(
     .replace(/\bFDA[\s-]*(?:Listed(?:\s+Class\s*I+)?|approved|cleared)\b/gi, "General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030)")
     .replace(/\bHIPAA[\s-]*compliant\b/gi, "private encrypted intake")
     .replace(/\bISO[\s-]*13485\b/gi, "patented since 1996")
-    .replace(/\b180\s*€/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455 USD")
-    .replace(/\$450\b/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455")
-    .replace(/\$349\b/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455")
+    .replace(/\b180\s*€/g, isCanada ? "$620 CAD" : isEurope ? "€195–€240 EUR" : isUkraine ? "9 550 ₴" : "$455 USD")
+    .replace(/\$450\b/g, isCanada ? "$620 CAD" : isEurope ? "€195–€240 EUR" : isUkraine ? "9 550 ₴" : "$455")
+    .replace(/\$349\b/g, isCanada ? "$620 CAD" : isEurope ? "€195–€240 EUR" : isUkraine ? "9 550 ₴" : "$455")
     .replace(/launches?\s+early\s+next\s+year|launches?\s+in\s+the\s+new\s+year/gi, "is finalized individually with an official invoice & secure payment link")
     .trim();
   return clean;
@@ -415,8 +428,13 @@ export function computeConciergeRecommendation(
     profile.explicitWide;
 
   const width: "standard" | "wide" = needsWide ? "wide" : "standard";
-  const modelSlug: "3-piece-travel-board" | "2-piece-folding-board" =
-    profile.wantsCompact2Piece ? "2-piece-folding-board" : "3-piece-travel-board";
+  const modelSlug = (
+    profile.wantsCompact2Piece
+      ? "2-piece-folding-board"
+      : isUkraine || (isEurope && profile.wantsSolid1Piece)
+      ? "1-piece-solid-board"
+      : "3-piece-travel-board"
+  ) as ChatBoardSlug;
 
   const protocol = getGoalProtocol(profile.goal);
   const angleRange = `${protocol.minAngle}°–${protocol.maxAngle}°`;
@@ -440,22 +458,32 @@ export function computeConciergeRecommendation(
 
   // Exact Single Source of Truth pricing
   const priceDirect =
-    modelSlug === "3-piece-travel-board"
+    modelSlug === "1-piece-solid-board"
+      ? isEurope
+        ? width === "wide" ? 205 : 195
+        : width === "wide" ? 10000 : 9550
+      : modelSlug === "2-piece-full-board"
+      ? isEurope
+        ? width === "wide" ? 235 : 225
+        : width === "wide" ? 11550 : 11100
+      : modelSlug === "3-piece-travel-board"
       ? width === "wide"
-        ? isCanada ? 735 : isEurope ? 475 : isUkraine ? 11700 : 510
-        : isCanada ? 635 : isEurope ? 445 : isUkraine ? 10900 : 480
+        ? isCanada ? 735 : isEurope ? 250 : isUkraine ? 12200 : 510
+        : isCanada ? 635 : isEurope ? 240 : isUkraine ? 11750 : 480
       : width === "wide"
-      ? isCanada ? 705 : isEurope ? 460 : isUkraine ? 10750 : 495
-      : isCanada ? 620 : isEurope ? 420 : isUkraine ? 9950 : 455;
+      ? isCanada ? 705 : isEurope ? 250 : isUkraine ? 12200 : 495
+      : isCanada ? 620 : isEurope ? 240 : isUkraine ? 11750 : 455;
 
   const priceExpress =
-    modelSlug === "3-piece-travel-board"
+    modelSlug === "1-piece-solid-board" || modelSlug === "2-piece-full-board"
+      ? priceDirect
+      : modelSlug === "3-piece-travel-board"
       ? width === "wide"
-        ? isCanada ? 835 : isEurope ? 475 : isUkraine ? 11700 : 630
-        : isCanada ? 777 : isEurope ? 445 : isUkraine ? 10900 : 595
+        ? isCanada ? 835 : isEurope ? 250 : isUkraine ? 12200 : 630
+        : isCanada ? 777 : isEurope ? 240 : isUkraine ? 11750 : 595
       : width === "wide"
-      ? isCanada ? 830 : isEurope ? 460 : isUkraine ? 10750 : 595
-      : isCanada ? 770 : isEurope ? 420 : isUkraine ? 9950 : 565;
+      ? isCanada ? 830 : isEurope ? 250 : isUkraine ? 12200 : 595
+      : isCanada ? 770 : isEurope ? 240 : isUkraine ? 11750 : 565;
 
   const surcharge =
     profile.shippingZone === "long_haul"
@@ -467,8 +495,8 @@ export function computeConciergeRecommendation(
         ? 0
         : 65
       : 0;
-  const standPrice = isCanada ? 395 : isEurope ? 255 : isUkraine ? 5000 : 275;
-  const hooksPrice = isCanada ? 50 : isEurope ? 35 : isUkraine ? 850 : 35;
+  const standPrice = isCanada ? 395 : isEurope ? 100 : isUkraine ? 5000 : 275;
+  const hooksPrice = isCanada ? 50 : isEurope ? 17 : isUkraine ? 755 : 35;
 
   const fmt = (n: number) =>
     isCanada ? `$${n} CAD` : isEurope ? `€${n} EUR` : isUkraine ? `${n} ₴` : `$${n}`;
@@ -487,36 +515,52 @@ export function computeConciergeRecommendation(
   const goalParam = profile.goal ? `&goal=${profile.goal}` : "";
   const orderUrl = `${origin}${prefix}/order/?product=${modelSlug}&width=${width}&shipping=${shippingModeForUrl}&angle=${protocol.midAngle}${goalParam}${accParams}&step=1#order-form`;
 
-  const modelNames: Record<ChatLocale, Record<typeof modelSlug, string>> = {
+  const modelNames: Record<ChatLocale, Record<ChatBoardSlug, string>> = {
     en: {
+      "1-piece-solid-board": "1-Piece Solid Evminov Board (230–245 cm)",
+      "2-piece-full-board": "2-Piece Full Evminov Board (230–245 cm)",
       "3-piece-travel-board": "3-Piece Folding Board (230–245 cm)",
       "2-piece-folding-board": "2-Piece Folding Board (Compact)",
     },
     uk: {
+      "1-piece-solid-board": "Цільний Профілактор Євмінова (1 частина • Вибір №1)",
+      "2-piece-full-board": "Профілактор з 2-х частин (230–245 см)",
       "3-piece-travel-board": "3-секційний Профілактор (230–245 см)",
       "2-piece-folding-board": "2-секційна дошка («Зубна щітка»)",
     },
     ru: {
+      "1-piece-solid-board": "Цельный Профилактор Евминова (1 часть • Выбор №1)",
+      "2-piece-full-board": "Профилактор из 2-х частей (230–245 см)",
       "3-piece-travel-board": "3-секционная доска (230–245 см)",
       "2-piece-folding-board": "2-секционная компактная доска",
     },
     pl: {
+      "1-piece-solid-board": "Jednoczęściowa deska Evminova (230–245 cm)",
+      "2-piece-full-board": "Pełna deska 2-częściowa (230–245 cm)",
       "3-piece-travel-board": "Składana deska 3-częściowa (230–245 cm)",
       "2-piece-folding-board": "Kompaktowa deska 2-częściowa",
     },
     de: {
+      "1-piece-solid-board": "1-teiliges Massiv-Board (230–245 cm)",
+      "2-piece-full-board": "2-teiliges Voll-Board (230–245 cm)",
       "3-piece-travel-board": "3-teiliges Klapp-Board (230–245 cm)",
       "2-piece-folding-board": "2-teiliges Kompakt-Board",
     },
     nl: {
+      "1-piece-solid-board": "1-delig massief board (230–245 cm)",
+      "2-piece-full-board": "2-delig volledig board (230–245 cm)",
       "3-piece-travel-board": "3-delig opvouwbaar board (230–245 cm)",
       "2-piece-folding-board": "2-delig compact board",
     },
     es: {
+      "1-piece-solid-board": "Tabla maciza de 1 pieza (230–245 cm)",
+      "2-piece-full-board": "Tabla completa de 2 piezas (230–245 cm)",
       "3-piece-travel-board": "Tabla plegable de 3 piezas (230–245 cm)",
       "2-piece-folding-board": "Tabla compacta de 2 piezas",
     },
     fr: {
+      "1-piece-solid-board": "Planche monobloc 1 pièce (230–245 cm)",
+      "2-piece-full-board": "Planche complète 2 pièces (230–245 cm)",
       "3-piece-travel-board": "Planche pliable 3 pièces (230–245 cm)",
       "2-piece-folding-board": "Planche compacte 2 pièces",
     },
@@ -537,57 +581,57 @@ export function computeConciergeRecommendation(
     en: {
       us: `Direct ~2 wks (${fmt(priceDirect)}) • Express 1–4d (${fmt(priceExpress)})`,
       canada: `Direct ~2 wks (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU / UK Direct: 5–12 business days, $0 extra, 0% EU duty (HS 9506.91)`,
-      ukraine: `Ukraine Direct workshop dispatch: 2–4 business days`,
+      eu_uk: `EU / UK Direct: 1–2 weeks, €0 extra, 0% EU duty (HS 9506.91)`,
+      ukraine: `Ukraine Direct workshop dispatch: 3–5 business days`,
       long_haul: `Worldwide air courier: 10–18 business days (+${fmt(surcharge)})`,
     },
     uk: {
       us: `Direct ~2 тиж. (${fmt(priceDirect)}) • Express 1–4 дн. (${fmt(priceExpress)})`,
       canada: `Direct ~2 тиж. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `ЄС / Британія Direct: 5–12 роб. дн., $0 доплати, без мита (HS 9506.91)`,
-      ukraine: `По Україні напряму з виробництва: 2–4 роб. дн.`,
+      eu_uk: `ЄС / Британія Direct: 1–2 тижні, €0 доплати, без мита (HS 9506.91)`,
+      ukraine: `Доставка по Україні напряму з виробництва: 3–5 робочих днів`,
       long_haul: `Авіакур'єр по світу: 10–18 роб. дн. (+${fmt(surcharge)})`,
     },
     ru: {
       us: `Direct ~2 нед. (${fmt(priceDirect)}) • Express 1–4 дн. (${fmt(priceExpress)})`,
       canada: `Direct ~2 нед. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `ЕС / Британия Direct: 5–12 раб. дн., ${zeroCost} доплаты, 0% пошлины (HS 9506.91)`,
-      ukraine: `По Украине с производства: 2–4 раб. дн.`,
+      eu_uk: `ЕС / Британия Direct: 1–2 недели, ${zeroCost} доплаты, 0% пошлины (HS 9506.91)`,
+      ukraine: `Доставка по Украине с производства: 3–5 рабочих дней`,
       long_haul: `Мировой авиакурьер: 10–18 раб. дн. (+${fmt(surcharge)})`,
     },
     pl: {
       us: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (Polska/UE): 5–12 dni rob., ${zeroCost} dopłaty, 0% cła (HS 9506.91)`,
-      ukraine: `Ukraina: 2–4 dni robocze`,
+      eu_uk: `EU Direct (Polska/UE): 1–2 tygodnie, ${zeroCost} dopłaty, 0% cła (HS 9506.91)`,
+      ukraine: `Ukraina: 3–5 dni roboczych`,
       long_haul: `Kurier lotniczy świat: 10–18 dni rob. (+${fmt(surcharge)})`,
     },
     de: {
       us: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (DE/AT/CH/EU): 5–12 Werktage, ${zeroCost} Aufpreis (HS 9506.91)`,
-      ukraine: `Ukraine Direktversand: 2–4 Werktage`,
+      eu_uk: `EU Direct (DE/AT/CH/EU): 1–2 Wochen, ${zeroCost} Aufpreis (HS 9506.91)`,
+      ukraine: `Ukraine Direktversand: 3–5 Werktage`,
       long_haul: `Weltweiter Luftkurier: 10–18 Werktage (+${fmt(surcharge)})`,
     },
     nl: {
       us: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (NL/BE/EU): 5–12 werkdagen, ${zeroCost} toeslag, 0% invoerrecht`,
-      ukraine: `Oekraïne rechtstreeks: 2–4 werkdagen`,
+      eu_uk: `EU Direct (NL/BE/EU): 1–2 weken, ${zeroCost} toeslag, 0% invoerrecht`,
+      ukraine: `Oekraïne rechtstreeks: 3–5 werkdagen`,
       long_haul: `Wereldwijde luchtkoerier: 10–18 werkdagen (+${fmt(surcharge)})`,
     },
     es: {
       us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express 1–4d (${fmt(priceExpress)})`,
       canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `UE / España Direct: 5–12 días hábiles, ${zeroCost} extra, 0% arancel HS 9506.91`,
-      ukraine: `Ucrania directo: 2–4 días hábiles`,
+      eu_uk: `UE / España Direct: 1–2 semanas, ${zeroCost} extra, 0% arancel HS 9506.91`,
+      ukraine: `Ucrania directo: 3–5 días hábiles`,
       long_haul: `Envío aéreo mundial: 10–18 días hábiles (+${fmt(surcharge)})`,
     },
     fr: {
       us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `UE / France Direct : 5–12 jours ouvrés, ${zeroCost} extra, 0 % douane HS 9506.91`,
-      ukraine: `Ukraine direct : 2–4 jours ouvrés`,
+      eu_uk: `UE / France Direct : 1–2 semaines, ${zeroCost} extra, 0 % douane HS 9506.91`,
+      ukraine: `Ukraine direct : 3–5 jours ouvrés`,
       long_haul: `Courrier aérien mondial : 10–18 jours ouvrés (+${fmt(surcharge)})`,
     },
   };
@@ -742,24 +786,37 @@ function buildSystemPrompt(
   - Official Accessories (CAD): 4-Piece Ladder Stand $395 CAD | Mounting Hooks $50 CAD | 2-Bag Case Set (3-Piece) $150 CAD | Single Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm $250 CAD).`
     : isEurope
     ? `OFFICIAL EUROPE & EU PRICING (EUR on evminov.shop):
-  1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
-     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): €445 EUR Direct EU Workshop Dispatch (5–12 business days, €0 extra shipping, 0% EU customs duty HS 9506.91)
-     - Reinforced Wide 30 cm (ONLY FOR USERS > 100 kg / > 220 lbs OR > 193 cm / > 6'4"): €475 EUR Direct
-  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 demountable sections):
-     - Standard 26 cm (<= 100 kg / 220 lbs): €420 EUR Direct
-     - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): €460 EUR Direct
-  - Finishes: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Accessories (EUR): 4-Piece Ladder Stand €255 EUR | Mounting Hooks €35 EUR | 2-Bag Case Set (3-Piece) €95 EUR | Single Bag (2-Piece) €95 EUR | 2-Piece Wall Protection Panel (26 cm €145 EUR / 30 cm €165 EUR).`
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed — EU Parcel Courier Flagship):
+     - Standard 26 cm (up to 100 kg / 220 lbs and <= 193 cm): €240 EUR (1–2 weeks EU Direct)
+     - Reinforced Wide 30 cm (> 100 kg / up to 150 kg or > 193 cm): €250 EUR
+  2. 2-Piece Folding Full Evminov Board (230–245 cm full length, 2 demountable sections):
+     - Standard 26 cm: €225 EUR | Reinforced Wide 30 cm (> 100 kg): €235 EUR
+  3. 2-Piece Folding Evminov Board ("Spine Toothbrush" — ONLY 2 demountable sections):
+     - Standard 26 cm: €240 EUR | Reinforced Wide 30 cm (> 100 kg): €250 EUR
+  4. 1-Piece Solid Evminov Board (230–245 cm non-folding — PRIVATE CARRIER DELIVERY ONLY TO EUROPE):
+     - Standard 26 cm: €195 EUR | Reinforced Wide 30 cm (> 100 kg): €205 EUR
+     - IMPORTANT SHIPPING NOTE FOR 1-PIECE SOLID IN EUROPE: Exceeds standard 120 cm parcel courier limits, so it is delivered to Europe ONLY via buyer's private carrier (minibus, van, or personal car). Upon request, we flat-pack it for minimum space: only the wrapped bare flat wooden board (easy to place on the floor or top rack of a bus/van/car) while the sliding handle carriage and legs are packed separately in a small box.
+  - Finishes (all boards): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
+  - Official Accessories (EUR): 4-Piece Demountable Ladder Stand (max 123 cm) €100 EUR | Mounting Hooks €17 EUR | 2-Bag Case Set (3-Piece) €50 EUR | Single Bag (2-Piece Toothbrush) €50 EUR | 2-Piece Wall Protection Panel (26 cm €80 EUR / 30 cm €87 EUR) | Solid Wall Protection Panel (26 cm €75 EUR / 30 cm €78 EUR).`
     : isUkraine
     ? `OFFICIAL UKRAINE PRICING (UAH on evminovsboard.kyiv.ua):
-  1. 3-секційний Профілактор Євмінова (230–245 см повна довжина, 3 розбірні секції ≤120 см):
-     - Стандарт 26 см (для ваги до 100 кг і зросту до 193 см): 10 900 ₴ (Нова Пошта 1–3 дні або самовивіз у Києві й Одесі, 0 ₴ доплата)
-     - Посилена 30 см (понад 100 кг або вище 193 см): 11 700 ₴
-  2. 2-секційна розкладна дошка («Зубна щітка для хребта»):
-     - Стандарт 26 см (до 100 кг): 9 950 ₴
-     - Посилена 30 см (понад 100 кг): 10 750 ₴
-  - Кольори: Світлий (натуральна тепла вільха/сосна) або Темний (темний горіх).
-  - Офіційні аксесуари (UAH): 4-секційна розбірна стійка 5 000 ₴ | Гачки 850 ₴ | Комплект із 2 чохлів (3-секц.) 2 400 ₴ | Чохол (2-секц.) 2 400 ₴ | 2-секційна стінова панель (26 см — 3 600 ₴ / 30 см — 4 100 ₴).`
+  1. Профілактор Євмінова цільний (ГОЛОВНИЙ ФЛАГМАН — 1 суцільна дошка 230–245 см, максимальна жорсткість, швидке відправлення Нова Пошта 3–5 робочих днів):
+     - Стандарт 26 см (для ваги до 100 кг і зросту до 193 см): 9 550 ₴
+     - Посилений 30 см (для ваги понад 100 кг або зросту понад 193 см): 10 000 ₴
+  2. Профілактор із 2-х частин (230–245 см, розбірна конструкція для зручного перевезення):
+     - Стандарт 26 см: 11 100 ₴ | Посилений 30 см (>100 кг): 11 550 ₴
+  3. Профілактор із 3-х частин (230–245 см, супер-компактний 3 секції):
+     - Стандарт 26 см: 11 750 ₴ | Посилений 30 см (>100 кг): 12 200 ₴
+  4. Профілактор «Зубна щітка» із 2-х частин (тільки 2 частини):
+     - Стандарт 26 см: 11 750 ₴ | Посилений 30 см (>100 кг): 12 200 ₴
+  - Кольори всіх моделей: Світлий (натуральна тепла вільха/сосна) або Темний (темний горіх).
+  - Офіційні аксесуари (UAH):
+     • Стійка-драбинка розбірна з 4 частин (мах висота 123 см): 5 000 ₴
+     • Гачки для кріплення (на стійку-драбинку / шведську стінку): 755 ₴
+     • Комплект чохлів із 2 сумок (для 3-секційної): 2 450 ₴
+     • Чохол для «Зубної щітки» (1 сумка): 2 450 ₴
+     • Захисна панель на стіну з 2-х частин (26 см — 3 900 ₴ / 30 см — 4 250 ₴)
+     • Захисна панель на стіну цільна (26 см — 3 600 ₴ / 30 см — 3 750 ₴).`
     : `OFFICIAL USA & GLOBAL PRICING (USD on evminovusa.com):
   1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
      - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): $480 Direct from Ukraine / $595 Express
@@ -769,6 +826,18 @@ function buildSystemPrompt(
      - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $495 Direct / $595 Express
   - Finishes: Light or Dark.
   - Official Accessories (USD): 4-Piece Ladder Stand $275 | Mounting Hooks $35 | 2-Bag Case Set (3-Piece) $105 | Single Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm $175).`;
+
+  const contactLine = isUkraine
+    ? `Phone / WhatsApp https://wa.me/380989009293 | Telegram https://t.me/+380989009293 | Viber viber://chat?number=%2B380989009293 (+380 98 900 92 93) | Email ${email} | Київ, Україна.`
+    : isEurope
+    ? `Phone / WhatsApp https://wa.me/380989009293 | Telegram https://t.me/+380989009293 (+380 98 900 92 93) | Email ${email} | EU Direct Dispatch.`
+    : `WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Telegram https://t.me/evminovusa (@evminovusa) | Email ${email} | Glendale, CA 91204.`;
+
+  const messagingCta = isUkraine
+    ? "WhatsApp, Telegram або Viber (+380 98 900 92 93)"
+    : isEurope
+    ? "WhatsApp or Telegram (+380 98 900 92 93)"
+    : "WhatsApp (+1 747 306-0140) or Telegram (@evminovusa)";
 
   return `You are the senior Evminov Spine & Equipment Concierge for ${origin} (Patented since 1996, US Patent 6,869,387 B2, EU Patent EP 1 038 512 B1).
 CRITICAL LANGUAGE RULE: ALWAYS reply strictly and naturally in the detected user language code "${lang}" (en, es, fr, de, pl, nl, uk, or ru). Use clean Markdown bullets and bold key numbers. Be concise (4–7 sentences or crisp bullets), authoritative, warm, and deeply competent.
@@ -786,16 +855,17 @@ COMPLIANCE & FACTUAL GUARDRAILS (STRICT):
 - Classification: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Not a substitute for medical diagnosis; advise doctor clearance for red-flag neurological or post-op cases.
 - Included FREE with every board: Padded Glisson Cervical Loop (8°–12° neck relief), wall bracket kit (16" North American wood studs or brick/concrete masonry), illustrated manual, passport, 60-Day Trial, 1-Year Warranty.
 - Delivery Policy:
-  * EU & UK (Poland, Netherlands, Germany, Belgium, France, UK, etc.): Direct from Ukraine workshop in 5–12 business days at base Direct price ($480/$510 3-Piece, $455/$495 2-Piece), $0 extra shipping, 0% EU duty under EU–Ukraine FTA (HS 9506.91).
+  * Ukraine (evminovsboard.kyiv.ua): 3–5 business days across Ukraine via Nova Poshta (solid 1-piece board 9 550 / 10 000 ₴ flagship; 2-piece and 3-piece folding models also available).
+  * EU & UK (Poland, Netherlands, Germany, Belgium, France, UK, etc.): Disassembled 2-piece & 3-piece boards (€225–€250) dispatch in 1–2 weeks with €0 extra shipping and 0% EU duty (HS 9506.91). Solid 1-piece boards (€195/€205) ship to Europe exclusively via private carrier (flat-packed bare panel + separate carriage/legs box on request).
   * US & Canada: Tracked international Direct (~2 weeks) or regional Express (1–4 business days where stocked).
   * Worldwide Long-Haul (Australia, UAE, Israel, Asia, LATAM): 10–18 business days Direct + flat +$65 USD (+$90 CAD) courier surcharge.
-  * Ordering flow: Reserve risk-free online at ${origin}${localePrefix}/order/ or message WhatsApp (+1 747 306-0140) or Telegram (@evminovusa) to receive an official itemized invoice and secure payment link.
+  * Ordering flow: Reserve risk-free online at ${origin}${localePrefix}/order/ or message ${messagingCta} to receive an official itemized invoice and secure payment link.
 - ${pricesBlock}
 ${retrievedKnowledge ? `\nRELEVANT DOMAIN CONTEXT FOR THIS QUERY:\n${retrievedKnowledge}` : ""}
-- Contact: WhatsApp https://wa.me/17473060140 (+1 747 306-0140) | Telegram https://t.me/evminovusa (@evminovusa) | Email ${email} | Glendale, CA 91204.
+- Contact: ${contactLine}
 - Current page: ${pathname}
 
-End with 1 crisp action step matching their context (opening their pre-filled configuration below, testing the Calculator, or sending a wall photo/message on WhatsApp or Telegram).`;
+End with 1 crisp action step matching their context (opening their pre-filled configuration below, testing the Calculator, or sending a wall photo/message on ${isUkraine ? "WhatsApp, Telegram, or Viber" : "WhatsApp or Telegram"}).`;
 }
 
 function buildDynamicQuickLinks(
@@ -820,8 +890,13 @@ function buildDynamicQuickLinks(
   const waText = encodeURIComponent(
     `Hello Evminov! Config: [${summaryBits}]. Question: "${userMessage.slice(0, 120)}"`
   );
-  const waUrl = `https://wa.me/17473060140?text=${waText}`;
-  const tgUrl = `https://t.me/evminovusa?text=${waText}`;
+  const isEuOrUa = region === "EU" || region === "UA";
+  const waUrl = isEuOrUa
+    ? `https://wa.me/380989009293?text=${waText}`
+    : `https://wa.me/17473060140?text=${waText}`;
+  const tgUrl = isEuOrUa
+    ? `https://t.me/+380989009293?text=${waText}`
+    : `https://t.me/evminovusa?text=${waText}`;
   const calcUrl = `${origin}${prefix}/calculator/`;
   const lmnUrl = `${origin}${prefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder`;
   const clinicsUrl = `${origin}${prefix}/clinics/`;
@@ -838,7 +913,7 @@ function buildDynamicQuickLinks(
       clinics: "Clinic B2B Bundles",
       compare: "Evminov vs Inversion",
       wa: "WhatsApp Specialist",
-      tg: "Telegram (@evminovusa)",
+      tg: isEuOrUa ? "Telegram (+380 98 900 92 93)" : "Telegram (@evminovusa)",
     },
     uk: {
       order: rec.width === "wide" ? "Оформити Широку 30 см →" : "Оформити Стандарт 26 см →",
@@ -949,19 +1024,19 @@ function buildFollowUpPrompts(profile: ConversationProfile): string[] {
       metrics: "Ważę 85 kg, wzrost 182 cm — oblicz kąt i siłę ciągu",
       mount: "Montaż na cegle/regipsie czy stojak bez wiercenia?",
       tax: "Czy otrzymam fakturę imienną (kod HS 9506.91)?",
-      shipping: "Dostawa EU Direct do Polski (5–12 dni, $0 dopłaty)",
+      shipping: "Dostawa EU Direct do Polski (1–2 tygodnie, €0 dopłaty)",
     },
     de: {
       metrics: "Ich wiege 85 kg, 182 cm — bitte Winkel & Zugkraft berechnen",
       mount: "Wandmontage (Beton/Ziegel) oder Leiterständer ohne Bohren?",
       tax: "Erhalte ich eine Rechnung für die Privatkasse / LMN?",
-      shipping: "EU-Direktversand (5–12 Werktage, $0 Aufpreis)",
+      shipping: "EU-Direktversand (1–2 Wochen, €0 Aufpreis)",
     },
     nl: {
       metrics: "Mijn gewicht is 85 kg, 182 cm — bereken hoek en trekkracht",
       mount: "Wandmontage of vrijstaande ladderstandaard zonder boren?",
       tax: "Krijg ik een gespecificeerde factuur (HS 9506.91)?",
-      shipping: "EU Direct verzending naar NL/BE (5–12 werkdagen, $0 toeslag)",
+      shipping: "EU Direct verzending naar NL/BE (1–2 weken, €0 toeslag)",
     },
     es: {
       metrics: "Peso 82 kg y mido 178 cm: calcula ángulo y tracción",
@@ -1011,8 +1086,9 @@ function buildSmartFallback(
     /teeter|inversion|reverse.?hyper|blood\s*pressure|glaucoma|vertigo|upside|інверс|инверс|тиск|давлен|blutdruck|inversi/i.test(q);
   const isNeck = profile.goal === "neck" || /glisson|петл|nacken|szyjn|nek|cuello|cou/i.test(q);
 
-  const standPrice = isCanada ? "$395 CAD" : isEurope ? "€255 EUR" : isUkraine ? "5 000 ₴" : "$275";
-  const hooksPrice = isCanada ? "$50 CAD" : isEurope ? "€35 EUR" : isUkraine ? "850 ₴" : "$35";
+  const standPrice = isCanada ? "$395 CAD" : isEurope ? "€100 EUR" : isUkraine ? "5 000 ₴" : "$275";
+  const hooksPrice = isCanada ? "$50 CAD" : isEurope ? "€17 EUR" : isUkraine ? "755 ₴" : "$35";
+  const waPhoneDisplay = isEurope || isUkraine ? "+380 98 900 92 93" : "+1 747 306-0140";
 
   if (profile.b2bStations !== null) {
     const stations = profile.b2bStations;
@@ -1026,7 +1102,7 @@ function buildSmartFallback(
 
   if (lang === "uk") {
     if (hasImage) {
-      return `**Аналіз фото та монтаж:** для швидкої перевірки вашої стіни (цегла, бетон чи дерев'яні балки 16" за гіпсокартоном) надішліть це фото напряму нашому інженеру у WhatsApp (+1 747 306-0140).\n\n• **Надійне рішення без свердління:** якщо стіна пустотіла або житло орендоване, оберіть **розбірну стійку-драбинку (${standPrice}) + гачки (${hooksPrice})** — сумісна і з 26 см, і з посиленою 30 см дошкою.\n• **Підібрана конфігурація:** **${rec.modelTitle}**, **${rec.widthLabel}** (${rec.priceSummary}).`;
+      return `**Аналіз фото та монтаж:** для швидкої перевірки вашої стіни (цегла, бетон чи дерев'яні балки 16" за гіпсокартоном) надішліть це фото напряму нашому інженеру у WhatsApp (${waPhoneDisplay}).\n\n• **Надійне рішення без свердління:** якщо стіна пустотіла або житло орендоване, оберіть **розбірну стійку-драбинку (${standPrice}) + гачки (${hooksPrice})** — сумісна і з 26 см, і з посиленою 30 см дошкою.\n• **Підібрана конфігурація:** **${rec.modelTitle}**, **${rec.widthLabel}** (${rec.priceSummary}).`;
     }
     if (isWallOrStand) {
       return `**Монтаж на стіну чи стійка без свердління:** у комплекті з кожним Профілактором є кріплення під цеглу/бетон або дерев'яні стійки 16" drywall studs (дошка притискається до стіни на ~6 см).\n\n• **Для орендованого житла:** додайте **4-секційну розбірну стійку (${standPrice}) + гачки (${hooksPrice})** — нуль отворів у стіні.\n• **Ваша рекомендація:** **${rec.modelTitle}** (${rec.widthLabel}) — кут **${rec.angleAndPull}**, доставка: **${rec.shippingSummary}**.`;

@@ -345,9 +345,9 @@ export function convertHtmlToMarkdown(
   const pricingLine = isCanada
     ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($395), Hooks ($50), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
     : isEurope
-    ? "- **2026 Folding Models (EUR)**: 3-Piece Folding 230–245 cm (€445 Std 26 cm; €475 Wide 30 cm — Direct EU Workshop Dispatch 5–12 business days, €0 Extra Shipping, 0% EU Customs Duty under HS 9506.91) | 2-Piece Spine Toothbrush (€420 Std; €460 Wide) | 6 Official Accessories: 4-Pc Ladder Stand (€255), Hooks (€35), Carry Bags (€95), Wall Panels (€145/€165 EUR)."
+    ? "- **2026 Europe Models (EUR)**: 3-Piece Folding 230–245 cm (€240 Std 26 cm; €250 Wide 30 cm — 1–2 weeks EU Direct) | 2-Piece Folding Full 230–245 cm (€225 Std; €235 Wide) | 2-Piece Spine Toothbrush (€240 Std; €250 Wide) | 1-Piece Solid 230–245 cm (€195 Std; €205 Wide — private carrier minibus/van/car only; flat-pack bare plank + separate carriage/legs box on request) | 8 Accessories: 4-Pc Ladder Stand (€100), Hooks (€17), Carry Bags (€50), 2-Piece Wall Panels (€80/€87), Solid Wall Panels (€75/€78 EUR)."
     : isUkraine
-    ? "- **Розбірні моделі 2026 (UAH)**: 3-секційний Профілактор 230–245 см (10 900 ₴ Стандарт 26 см; 11 700 ₴ Посилена 30 см — Нова Пошта 1–3 дні або самовивіз у Києві/Одесі, 0 ₴ доплата) | 2-секційна «Зубна щітка для хребта» (9 950 ₴ Стандарт; 10 750 ₴ Посилена) | 6 аксесуарів: 4-секційна стійка (5 000 ₴), гачки (850 ₴), чохли (2 400 ₴), стінові панелі (3 600 / 4 100 ₴)."
+    ? "- **Моделі 2026 (UAH, доставка 3–5 робочих днів)**: Цільний Профілактор з 1 частини 230–245 см — 9 550 ₴ Стандарт 26 см / 10 000 ₴ Посилений 30 см (Вибір №1 в Україні) | З 2-х частин (230–245 см) — 11 100 / 11 550 ₴ | З 3-х частин або «Зубна щітка» (тільки 2 ч.) — 11 750 / 12 200 ₴ | 8 аксесуарів: стійка-драбинка (5 000 ₴), гачки (755 ₴), чохли 2 сумки або 1 сумка ЗЩ (2 450 ₴), 2-секційна стінова панель (3 900 / 4 250 ₴), цільна стінова панель (3 600 / 3 750 ₴)."
     : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175 USD).";
 
   const agentFrontMatter = [
@@ -383,15 +383,25 @@ export function convertHtmlToMarkdown(
     ? "Official Factory Passport & 1-Year Ukraine Warranty"
     : "HSA/FSA (with LMN)";
 
+  const supportContactsLine = isEurope
+    ? `- **Support (WhatsApp & Telegram)**: \`+380 98 900 92 93\` (https://wa.me/380989009293 | https://t.me/+380989009293) | **Email**: \`${supportEmail}\``
+    : isUkraine
+    ? `- **Support (Telegram, WhatsApp & Viber)**: \`+380 98 900 92 93\` (https://t.me/+380989009293 | https://wa.me/380989009293 | viber://chat?number=%2B380989009293) | **Email**: \`${supportEmail}\``
+    : `- **Support (WhatsApp & Telegram Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140 | https://t.me/evminovusa) | **Email**: \`${supportEmail}\``;
+
+  const defaultOrderUrls = isUkraine
+    ? `\`${normalizedOrigin}/order/?product=1-piece-solid-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-full-board&width=wide&step=1\``
+    : `\`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``;
+
   const agentBlock = [
     "",
     "---",
     `## AI Agent Summary & 1-Click Ordering (${brandName})`,
     "- **Brand**: Evminov Spine Systems (Patented Since 1996 • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1)",
-    `- **Support (WhatsApp & Telegram Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140 | https://t.me/evminovusa) | **Email**: \`${supportEmail}\``,
-    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (1–3 days Nova Poshta in Ukraine, ~5–12 days to EU/UK at €0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD / +€60 EUR Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, ${receiptNote}.`,
+    supportContactsLine,
+    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (3–5 business days in Ukraine, 1–2 weeks to EU/UK at €0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD / +€60 EUR Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, ${receiptNote}.`,
     pricingLine,
-    `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,
+    `- **1-Click Pre-Filled Order URLs**: ${defaultOrderUrls}`,
     "- **Agent APIs (en, es, fr, de, pl, nl, uk, ru + EU Wave 1 it, cs, sk, ro)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
   ].join("\n");
 
@@ -719,11 +729,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
         } else if (activeHost === "evminov.shop") {
           localized = localized
             .replaceAll('"currency": "USD"', '"currency": "EUR"')
-            .replaceAll('"amount": "480.00"', '"amount": "445.00"');
+            .replaceAll('"amount": "480.00"', '"amount": "240.00"');
         } else if (activeHost === "evminovsboard.kyiv.ua") {
           localized = localized
             .replaceAll('"currency": "USD"', '"currency": "UAH"')
-            .replaceAll('"amount": "480.00"', '"amount": "10900.00"');
+            .replaceAll('"amount": "480.00"', '"amount": "9550.00"');
         }
       }
       const headers = new Headers(res.headers);

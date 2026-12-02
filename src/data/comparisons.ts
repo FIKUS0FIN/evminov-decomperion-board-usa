@@ -57,7 +57,7 @@ export const HOME_COMPARISON_MATRIX = [
   },
   {
     metric: "Total Cost",
-    evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} one-time (1-Yr Warranty)`,
+    evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} one-time (1-Yr Warranty)`,
     inversion: "$450–$850 + foam wear",
     clinic: "$3,000–$6,000+ per year in co-pays",
   },
@@ -163,7 +163,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       "Teeter is the best-known US inversion table brand, yet many buyers return it due to ankle discomfort, dizzy head rush, and its massive steel footprint. See how the Evminov board compares on every practical factor.",
     heroImage: "/images/authentic/evminov-board-profile.jpg",
     keyTakeaways: [
-      `Comparable one-time price (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) with zero replacement ankle foam pads.`,
+      `Comparable one-time price (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"}) with zero replacement ankle foam pads.`,
       "Zero dizzy spells or facial pressure — comfortable for morning and pre-sleep routines.",
       "Includes the Glisson cervical neck loop for upper spine and tech-neck relief.",
       "Handcrafted natural wood aesthetic that blends into modern bedrooms and home gyms.",
@@ -171,7 +171,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     rows: [
       {
         metric: "Starting Price",
-        evminov: `From ${IS_EUROPE ? "€420 EUR" : IS_CANADA ? "$620 CAD" : "$455 US"} direct`,
+        evminov: `From ${IS_EUROPE ? "€195 EUR" : IS_CANADA ? "$620 CAD" : "$455 US"} direct`,
         alternative: "$379 – $699 depending on Teeter series",
         winner: "tie",
       },
@@ -292,14 +292,14 @@ export const COMPARISONS: ComparisonPageData[] = [
       "Motorized clinic traction costs $80–$150 per session and requires driving across town — often re-compressing your spine in traffic right after treatment. Daily 10-minute home sessions let you decompress every morning and night.",
     heroImage: "/images/authentic/clinic-rehab-center-1.jpg",
     keyTakeaways: [
-      `One-time ${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} investment pays for itself in 3–5 weeks compared to clinic co-pays.`,
+      `One-time ${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} investment pays for itself in 3–5 weeks compared to clinic co-pays.`,
       "Zero post-session car commute — lie down directly before sleep to lock in spinal relief.",
       "One board adjusts in 5 seconds for every family member from age 6 to 85+.",
     ],
     rows: [
       {
         metric: "Annual Cost",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} once (decades of use)`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} once (decades of use)`,
         alternative: "$3,000–$6,000+ per year in co-pays",
         winner: "evminov",
       },
@@ -362,7 +362,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Typical Cost (US)",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} one-time`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} one-time`,
         alternative: "$45,000–$120,000+ billed hospital cost",
         winner: "evminov",
       },
@@ -438,7 +438,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Typical Investment",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR direct (26 cm / 30 cm Wide • 0% EU Duty)" : IS_CANADA ? "$620–$735 CAD direct (26 cm / 30 cm Wide • Extended Health with LMN)" : "$455–$510 USD direct (26 cm / 30 cm Wide • HSA/FSA with LMN)"}`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR direct (26 cm / 30 cm Wide • 0% EU Duty)" : IS_CANADA ? "$620–$735 CAD direct (26 cm / 30 cm Wide • Extended Health with LMN)" : "$455–$510 USD direct (26 cm / 30 cm Wide • HSA/FSA with LMN)"}`,
         alternative: "Chirp Contour ~$500–$600 | Posture Pump ~$150–$250 per zone",
         winner: "evminov",
       },
@@ -664,7 +664,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Price & Value",
-        evminov: `Glisson Loop included FREE with every board (${IS_EUROPE ? "€420+ EUR" : IS_CANADA ? "$620+ CAD" : "$455+"} / 1-Yr Warranty)`,
+        evminov: `Glisson Loop included FREE with every board (${IS_EUROPE ? "€195+ EUR" : IS_CANADA ? "$620+ CAD" : "$455+"} / 1-Yr Warranty)`,
         alternative: "$25–$120 single-purpose accessory often abandoned in a drawer",
         winner: "evminov",
       },
@@ -707,7 +707,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       "Unloads neck (Glisson Loop), thoracic, and L4–S1 lumbar segments—whereas a Reverse Hyper only swings the hips and lower lumbar spine.",
       "Calm 8°–16° supine starting angles work smoothly even when tight backs cannot tolerate heavy pendulum leg swings.",
       "Folds to 2.4\" against a bedroom or office wall instead of claiming 15+ sq ft and 200+ lbs of steel and weight plates.",
-      `Saves ${IS_EUROPE ? "€200–€1,000+" : "$200–$1,000+"} upfront (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct) with 1-Year Warranty and 60-Day Home Trial.`,
+      `Saves ${IS_EUROPE ? "€200–€1,000+" : "$200–$1,000+"} upfront (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct) with 1-Year Warranty and 60-Day Home Trial.`,
     ],
     rows: [
       {
@@ -736,7 +736,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Total Cost & Family Usability",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct • Ages 6 to 85+ in 5-second adjustments`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct • Ages 6 to 85+ in 5-second adjustments`,
         alternative: "$600–$1,500+ plus plates • Built mainly for strength athletes",
         winner: "evminov",
       },
@@ -858,7 +858,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     keyTakeaways: [
       "Provides genuine gravity-assisted axial elongation (spine length) rather than flat floor resistance alone.",
       "Unlocks shoulder blades and lumbar curves together without jabbing hard plastic ridges into tight spinous processes.",
-      `Costs a fraction of a Reformer (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct vs. $2,500–$4,500+) and stores flat to 2.4".`,
+      `Costs a fraction of a Reformer (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"} Direct vs. $2,500–$4,500+) and stores flat to 2.4".`,
       "Pilates and mobility studios across North America mount multi-board Evminov walls via our B2B /clinics/ program.",
     ],
     rows: [
@@ -882,7 +882,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Cost & Home Space Efficiency",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510"} one-time • 2.4" wall profile or 2-piece closet fold`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510"} one-time • 2.4" wall profile or 2-piece closet fold`,
         alternative: "Reformer: $2,500+ (8+ ft length) or $40/class; Wall Pilates: free floor mat",
         winner: "evminov",
       },
@@ -935,7 +935,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       "Replaces TWO separate pneumatic units: covers cervical (Glisson Loop included free), thoracic, AND lumbar spine on one board.",
       "Zero hydraulic leaks, air-bladder wear, or brittle Velcro harness failures over 20+ years.",
       "Combines gentle 8°–12° neck unloading and 8°–35° lumbar traction with active deep stabilizer conditioning.",
-      `One-time ownership (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) instead of paying $400–$600+ per single-zone device.`,
+      `One-time ownership (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) instead of paying $400–$600+ per single-zone device.`,
     ],
     rows: [
       {
@@ -964,7 +964,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Total Family Cost",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} one-time (both neck & lower back)`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} one-time (both neck & lower back)`,
         alternative: "$400–$650+ per unit ($900–$1,200+ for both zones)",
         winner: "evminov",
       },
@@ -1054,7 +1054,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Upfront Price",
-        evminov: `${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} lifetime equipment (1-Yr Warranty)`,
+        evminov: `${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"} lifetime equipment (1-Yr Warranty)`,
         alternative: "$35–$120 device + ongoing replacement electrode packs",
         winner: "tie",
       },

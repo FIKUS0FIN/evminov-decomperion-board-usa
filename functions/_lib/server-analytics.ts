@@ -201,8 +201,8 @@ export function extractAttributionFromNotes(
 
 const DEFAULT_GA4_MEASUREMENT_ID_US = "G-9SCC22BSS9";
 const DEFAULT_GA4_MEASUREMENT_ID_CA = "G-C5BKFLJSWK";
-const DEFAULT_GA4_MEASUREMENT_ID_EU = "";
-const DEFAULT_GA4_MEASUREMENT_ID_UA = "";
+const DEFAULT_GA4_MEASUREMENT_ID_EU = "G-YW103J2P86";
+const DEFAULT_GA4_MEASUREMENT_ID_UA = "G-83DKDDNTTK";
 
 export async function sendGa4MeasurementEvent(
   input: ServerConversionInput

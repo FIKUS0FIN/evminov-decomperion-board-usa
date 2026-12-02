@@ -16,19 +16,19 @@ const TOOLS = [
   {
     name: "get_contact_and_shipping_info",
     description:
-      "Get verified Evminov Spine Systems (USA, Canada, Europe & Worldwide) contact details, WhatsApp support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, EU 5-12 day Direct dispatch (€0 / $0 extra, HS 9506.91 duty-free origin), and Worldwide +$65 USD (+$90 CAD / +€60 EUR) air courier timelines.",
+      "Get verified Evminov Spine Systems (USA, Canada, Europe, Ukraine & Worldwide) contact details, WhatsApp/Telegram/Viber support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, EU 1–2 week Direct dispatch (€0 / $0 extra, HS 9506.91 duty-free origin), UA 3–5 business day dispatch, and Worldwide +$65 USD (+$90 CAD / +€60 EUR) air courier timelines.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "list_evminov_boards",
     description:
-      "List the official demountable Evminov folding boards (3-Piece 230-245 cm & 2-Piece Spine Toothbrush) with exact Standard 26 cm & Reinforced Wide 30 cm regional pricing (USD on US / CAD on Canada / EUR on Europe evminov.shop / UAH on Ukraine evminovsboard.kyiv.ua), finishes, and URLs.",
+      "List the official Evminov decompression boards (3-Piece 230-245 cm, 2-Piece Full 230-245 cm, 2-Piece Spine Toothbrush & 1-Piece Solid 230-245 cm) with exact Standard 26 cm & Reinforced Wide 30 cm regional pricing (USD on US / CAD on Canada / EUR on Europe evminov.shop / UAH on Ukraine evminovsboard.kyiv.ua), finishes, and URLs.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "list_official_accessories",
     description:
-      "List all 6 official Evminov factory accessories (4-Piece Demountable Ladder Stand max 123 cm, Mounting Hooks, 2-Bag & Single Carry Cases, and 26 cm / 30 cm Wall Protection Panels) with prices and compatibility.",
+      "List all official Evminov factory accessories (4-Piece Demountable Ladder Stand max 123 cm, Mounting Hooks, 2-Bag & Single Carry Cases, and 2-Piece / Solid 26 cm & 30 cm Wall Protection Panels) with prices and compatibility.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -90,8 +90,8 @@ const TOOLS = [
       properties: {
         productSlug: {
           type: "string",
-          enum: ["3-piece-travel-board", "2-piece-folding-board"],
-          description: "Folding Evminov board model",
+          enum: ["1-piece-solid-board", "2-piece-full-board", "3-piece-travel-board", "2-piece-folding-board"],
+          description: "Evminov board model (all 4 models in Europe EUR & Ukraine UAH — note 1-piece-solid-board in EU is private carrier only with flat-pack option; 3-piece & 2-piece globally)",
         },
         width: {
           type: "string",
@@ -106,12 +106,12 @@ const TOOLS = [
         shipping: {
           type: "string",
           enum: ["direct", "express"],
-          description: "direct (~5-12 days EU / ~2 weeks US & CA) or express (local North America hub)",
+          description: "direct (3–5 business days UA / 1–2 weeks EU / ~2 weeks US & CA) or express (local North America hub)",
         },
         accessoryIds: {
           type: "array",
           items: { type: "string" },
-          description: "Optional official accessory slugs: ladder-stand-4pc, mounting-hooks, carry-case-2bag-3pc, carry-case-1bag-2pc, wall-panel-standard-2pc, wall-panel-wide-2pc",
+          description: "Optional official accessory slugs: ladder-stand-4pc, mounting-hooks, carry-case-2bag-3pc, carry-case-1bag-2pc, wall-panel-standard-2pc, wall-panel-wide-2pc, wall-panel-solid-standard, wall-panel-solid-wide",
         },
         lang: {
           type: "string",
@@ -147,7 +147,9 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
           internationalCourier:
             "Approximately 2 weeks via tracked international parcel carriers across all 50 US states and all Canadian provinces (demountable 2-piece & 3-piece panels <=120 cm)",
           europeDirect:
-            "5–12 business days Direct from Ukraine workshop across EU (27), UK, Switzerland & Norway via Nova Post Europe, DHL & DPD at Direct base price ($0 extra shipping; 0% EU customs duty on HS 9506.91 under EU–Ukraine FTA)",
+            "1–2 weeks Direct from Ukraine workshop across EU (27), UK, Switzerland & Norway via Nova Post Europe, DHL & DPD at Direct base price (€0 / $0 extra shipping; 0% EU customs duty on HS 9506.91 under EU–Ukraine FTA)",
+          ukraineDelivery:
+            "3–5 business days across Ukraine (flagship 1-Piece Solid board from 9 550 ₴ + folding options) via Nova Poshta or Kyiv/Odesa pickup",
           worldwideAirCourier:
             "10–18 business days Worldwide (Australia, New Zealand, UAE, Israel, Asia, LATAM) at Direct base price + flat $65 USD ($90 CAD) air freight surcharge",
           upcomingLocalExpress:
@@ -167,7 +169,7 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
         currency: cfg.currency,
         items: products,
         accessoriesCount: accessories.length,
-        note: "Both models come in Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine), with free Glisson Cervical Loop & 1-Year Warranty.",
+        note: "All models come in Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine), with free Glisson Cervical Loop & 1-Year Warranty. On Europe (evminov.shop), 1-piece solid boards (€195/€205) ship strictly via private carrier (flat-pack disassembly available on request).",
       };
 
     case "list_official_accessories":
@@ -200,7 +202,11 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
 
       const recommendedWidth: "standard" | "wide" =
         weight > 220 || height > 76 ? "wide" : "standard";
-      const slug = compact2Piece ? "2-piece-folding-board" : "3-piece-travel-board";
+      const slug = compact2Piece
+        ? "2-piece-folding-board"
+        : cfg.isUkraine
+        ? "1-piece-solid-board"
+        : "3-piece-travel-board";
       const product = products.find((p) => p.slug === slug) || products[0];
 
       const directPrice =
@@ -265,8 +271,13 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
 
     case "create_evminov_checkout_session": {
       const slug =
-        args.productSlug === "2-piece-folding-board"
-          ? "2-piece-folding-board"
+        args.productSlug === "1-piece-solid-board" ||
+        args.productSlug === "2-piece-full-board" ||
+        args.productSlug === "2-piece-folding-board" ||
+        args.productSlug === "3-piece-travel-board"
+          ? args.productSlug
+          : cfg.isUkraine
+          ? "1-piece-solid-board"
           : "3-piece-travel-board";
       const width: "standard" | "wide" = args.width === "wide" ? "wide" : "standard";
       const finish: "light" | "dark" = args.finish === "dark" ? "dark" : "light";

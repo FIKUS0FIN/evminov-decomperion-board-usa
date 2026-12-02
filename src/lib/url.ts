@@ -132,8 +132,15 @@ export function getCrossRegionStoreUrl(
   const isRegionalShippingDetail = /^\/(?:[a-z]{2}\/)?shipping\/[^/]+\/$/.test(
     localHref
   );
+  const isEuUaOnlyProduct =
+    (targetRegion === "US" || targetRegion === "CA") &&
+    /^\/(?:[a-z]{2}\/)?products\/(?:1-piece-solid-board|2-piece-full-board)\/$/.test(
+      localHref
+    );
   const mappedHref = isRegionalShippingDetail
     ? getRegionLocalizedPath("/shipping/", effectiveLang, targetRegion)
+    : isEuUaOnlyProduct
+    ? getRegionLocalizedPath("/products/", effectiveLang, targetRegion)
     : localHref;
   const targetOrigin =
     targetRegion === "UA"
@@ -164,6 +171,31 @@ export function getHreflangAlternates(
 
   const languages: Record<string, string> = {};
   const enHref = getRegionLocalizedPath(path, "en", "US").split(/[?#]/)[0];
+
+  if (/^\/products\/(?:1-piece-solid-board|2-piece-full-board)\/$/.test(enHref)) {
+    const slugMatch = enHref.match(/^\/products\/([^/]+)\/$/);
+    const slug = slugMatch?.[1] || "1-piece-solid-board";
+    const uaUkHref = getRegionLocalizedPath(path, "uk", "UA").split(/[?#]/)[0];
+    const uaRuHref = getRegionLocalizedPath(path, "ru", "UA").split(/[?#]/)[0];
+    return {
+      "en-GB": `${EU_ORIGIN}/products/${slug}/`,
+      "en-IE": `${EU_ORIGIN}/products/${slug}/`,
+      "es-ES": `${EU_ORIGIN}/es/products/${slug}/`,
+      "fr-FR": `${EU_ORIGIN}/fr/products/${slug}/`,
+      "fr-BE": `${EU_ORIGIN}/fr/products/${slug}/`,
+      "de-DE": `${EU_ORIGIN}/de/products/${slug}/`,
+      "de-AT": `${EU_ORIGIN}/de/products/${slug}/`,
+      "de-CH": `${EU_ORIGIN}/de/products/${slug}/`,
+      "pl-PL": `${EU_ORIGIN}/pl/products/${slug}/`,
+      "nl-NL": `${EU_ORIGIN}/nl/products/${slug}/`,
+      "nl-BE": `${EU_ORIGIN}/nl/products/${slug}/`,
+      "uk-UA": `${UA_ORIGIN}${uaUkHref}`,
+      "uk-PL": `${EU_ORIGIN}/uk/products/${slug}/`,
+      "ru-UA": `${UA_ORIGIN}${uaRuHref}`,
+      ru: `${EU_ORIGIN}/ru/products/${slug}/`,
+      "x-default": `${EU_ORIGIN}/products/${slug}/`,
+    };
+  }
 
   for (const loc of availableLocales) {
     const locHref = getRegionLocalizedPath(path, loc, "US").split(/[?#]/)[0];

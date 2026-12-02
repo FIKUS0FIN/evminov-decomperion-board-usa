@@ -332,7 +332,7 @@ export const GUIDES: GuideItem[] = [
     faqs: [
       {
         q: "Can renters use the Evminov board without drilling apartment walls?",
-        a: `Yes! Pair any board with our Demountable Free-Standing Ladder Stand (${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275"}), which requires zero wall holes and occupies less than 3.5 sq ft.`,
+        a: `Yes! Pair any board with our Demountable Free-Standing Ladder Stand (${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275"}), which requires zero wall holes and occupies less than 3.5 sq ft.`,
       },
     ],
   },
@@ -414,7 +414,7 @@ export const GUIDES: GuideItem[] = [
         bullets: [
           "3-Piece Folding Evminov Board (230–245 cm): Full clinical length in 3 compact sections — Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), Light or Dark finish.",
           "2-Piece Folding Evminov Board ('Spine Toothbrush' — 2 sections only): Ultra-compact home model in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
-          `Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, ${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275"}), Stand/Swedish Wall Hooks (${IS_EUROPE ? "€35" : IS_CANADA ? "$50 CAD" : "$35"}), 2-Bag Case Set (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105"}), Single Case Bag (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105"}), and 2-Piece Wall Protection Panels (Standard 26 cm ${IS_EUROPE ? "€145" : IS_CANADA ? "$220 CAD" : "$155"} / Wide 30 cm ${IS_EUROPE ? "€165" : IS_CANADA ? "$250 CAD" : "$175"}).`,
+          `Official Factory Accessories: 4-Piece Demountable Ladder Stand (max 123 cm, ${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275"}), Stand/Swedish Wall Hooks (${IS_EUROPE ? "€17" : IS_CANADA ? "$50 CAD" : "$35"}), 2-Bag Case Set (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105"}), Single Case Bag (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105"}), and 2-Piece Wall Protection Panels (Standard 26 cm ${IS_EUROPE ? "€80" : IS_CANADA ? "$220 CAD" : "$155"} / Wide 30 cm ${IS_EUROPE ? "€87" : IS_CANADA ? "$250 CAD" : "$175"}).`,
         ],
       },
       {
@@ -422,7 +422,7 @@ export const GUIDES: GuideItem[] = [
         heading: "2. Installing on Standard US 16\" Drywall Wood Studs (Or No-Drill Stand)",
         paragraphs: [
           "American homes frame drywall over vertical wooden studs spaced 16 inches on center. Mounting takes ~15 minutes: locate a single solid stud using a stud finder, drill two pilot holes at your height mark, and fasten the included heavy-duty bracket with two lag bolts. The board hangs securely by its braided cable and folds flat to 2.4\" when unused.",
-          `Renting an apartment? Add the Demountable Free-Standing Ladder Stand (${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275"}) — zero wall holes, zero deposit risk, 3-minute tool-free setup.`,
+          `Renting an apartment? Add the Demountable Free-Standing Ladder Stand (${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275"}) — zero wall holes, zero deposit risk, 3-minute tool-free setup.`,
         ],
       },
       {
@@ -525,7 +525,7 @@ export const GUIDES: GuideItem[] = [
         ],
         bullets: [
           "Estimated pre-tax tax savings: ~25%–35% depending on your federal & state tax bracket.",
-          `3-Piece Evminov Board (${IS_EUROPE ? "€445 EUR EU Direct" : IS_CANADA ? "$635 CAD direct" : "$480 USD direct"}) drops to roughly ~${IS_EUROPE ? "€312 EUR" : IS_CANADA ? "$445 CAD" : "$336"} net effective cost after ~30% ${IS_EUROPE ? "private insurance / wellness allowance" : IS_CANADA ? "Extended Health / CRA" : "HSA/FSA"} savings.`,
+          `3-Piece Evminov Board (${IS_EUROPE ? "€240 EUR EU Direct" : IS_CANADA ? "$635 CAD direct" : "$480 USD direct"}) drops to roughly ~${IS_EUROPE ? "€168 EUR" : IS_CANADA ? "$445 CAD" : "$336"} net effective cost after ~30% ${IS_EUROPE ? "private insurance / wellness allowance" : IS_CANADA ? "Extended Health / CRA" : "HSA/FSA"} savings.`,
           "Every order includes an itemized wellness equipment receipt from Evminov Spine Systems immediately upon confirmation.",
         ],
       },
@@ -611,11 +611,11 @@ export const GUIDES: GuideItem[] = [
         bullets: [
           "1. 3-Piece Folding Evminov Board (230–245 cm full length): Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).",
           "2. 2-Piece Folding Evminov Board ('Spine Toothbrush' — 2 sections only): Compact home model in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
-          `3. 4-Piece Demountable Ladder Stand (max height 123 cm, ${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275"}): Freestanding no-drill stand compatible with both 26 cm Standard and 30 cm Reinforced Wide Evminov Boards.`,
-          `4. Evminov Board Mounting Hooks (${IS_EUROPE ? "€35" : IS_CANADA ? "$50 CAD" : "$35"}): Heavy-duty steel hooks for attaching your board to the 4-Piece Ladder Stand or any Swedish Wall.`,
-          `5. 2-Bag Protective Carry Case Set (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105"}): Dual-bag storage & transport set tailored for the 3-Piece Evminov Board.`,
-          `6. Single Protective Carry Case Bag (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105"}): One fitted carry bag tailored for the 2-Piece 'Spine Toothbrush' Board.`,
-          `7. 2-Piece Wall Protection Panels: Protective wall backing for Standard 26 cm (${IS_EUROPE ? "€145" : IS_CANADA ? "$220 CAD" : "$155"}) and Reinforced Wide 30 cm (${IS_EUROPE ? "€165" : IS_CANADA ? "$250 CAD" : "$175"}) Evminov Boards.`,
+          `3. 4-Piece Demountable Ladder Stand (max height 123 cm, ${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275"}): Freestanding no-drill stand compatible with both 26 cm Standard and 30 cm Reinforced Wide Evminov Boards.`,
+          `4. Evminov Board Mounting Hooks (${IS_EUROPE ? "€17" : IS_CANADA ? "$50 CAD" : "$35"}): Heavy-duty steel hooks for attaching your board to the 4-Piece Ladder Stand or any Swedish Wall.`,
+          `5. 2-Bag Protective Carry Case Set (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105"}): Dual-bag storage & transport set tailored for the 3-Piece Evminov Board.`,
+          `6. Single Protective Carry Case Bag (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105"}): One fitted carry bag tailored for the 2-Piece 'Spine Toothbrush' Board.`,
+          `7. 2-Piece Wall Protection Panels: Protective wall backing for Standard 26 cm (${IS_EUROPE ? "€80" : IS_CANADA ? "$220 CAD" : "$155"}) and Reinforced Wide 30 cm (${IS_EUROPE ? "€87" : IS_CANADA ? "$250 CAD" : "$175"}) Evminov Boards.`,
         ],
       },
       {
@@ -1240,7 +1240,7 @@ export const GUIDES: GuideItem[] = [
     title: "DRX9000 & Clinic Spinal Decompression Cost vs. Home Evminov Board (2026 USA & Canada Breakdown)",
     metaTitle: "Spinal Decompression Cost (DRX9000 vs. Home Evminov) 2026",
     metaDescription:
-      `Compare $2,500–$5,000+ clinic spinal decompression packages (DRX9000) vs. owning a patented Evminov Board (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) with ${IS_EUROPE ? "itemized EUR invoice" : IS_CANADA ? "Extended Health" : "HSA/FSA"} itemized receipt.`,
+      `Compare $2,500–$5,000+ clinic spinal decompression packages (DRX9000) vs. owning a patented Evminov Board (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$735 CAD" : "$455–$510 USD"}) with ${IS_EUROPE ? "itemized EUR invoice" : IS_CANADA ? "Extended Health" : "HSA/FSA"} itemized receipt.`,
     category: "Buyer's Guide",
     datePublished: "2026-11-28",
     dateModified: "2026-11-28",
@@ -1271,7 +1271,7 @@ export const GUIDES: GuideItem[] = [
         id: "home-ownership-math",
         heading: "2. One-Time Home Ownership + Year-Round Family Use",
         paragraphs: [
-          `Owning an original folding Evminov Board costs a one-time ${IS_EUROPE ? "€420–€475 EUR EU Direct" : IS_CANADA ? "$620–$735 CAD Direct" : "$455–$510 USD Direct"} with 1-Year Manufacturer Warranty and 60-Day Home Trial — less than the cost of 3 to 5 clinic appointments.`,
+          `Owning an original folding Evminov Board costs a one-time ${IS_EUROPE ? "€195–€250 EUR EU Direct" : IS_CANADA ? "$620–$735 CAD Direct" : "$455–$510 USD Direct"} with 1-Year Manufacturer Warranty and 60-Day Home Trial — less than the cost of 3 to 5 clinic appointments.`,
           "Better yet, you can decompress every single evening right before bed (no car ride afterward!) and combine gentle 8°–25° unloading with active stabilizer micro-movements for every member of your household. US buyers with an HSA/FSA and doctor Letter of Medical Necessity (LMN) often save another ~25%–35% pre-tax.",
         ],
       },
@@ -1282,7 +1282,7 @@ export const GUIDES: GuideItem[] = [
     faqs: [
       {
         q: "What is the average spinal decompression therapy cost vs. buying a home board?",
-        a: `In-clinic DRX9000 or motorized spinal decompression therapy packages typically cost $2,400–$5,000+ ($75–$200 per visit across 20–30 visits). An original folding Evminov Board is a one-time ${IS_EUROPE ? "€420–€475 EUR EU Direct" : IS_CANADA ? "$620–$735 CAD Direct ($770–$835 CAD Express)" : "$455–$510 USD Direct ($565–$630 USD Express)"} for daily family use.`,
+        a: `In-clinic DRX9000 or motorized spinal decompression therapy packages typically cost $2,400–$5,000+ ($75–$200 per visit across 20–30 visits). An original folding Evminov Board is a one-time ${IS_EUROPE ? "€195–€250 EUR EU Direct" : IS_CANADA ? "$620–$735 CAD Direct ($770–$835 CAD Express)" : "$455–$510 USD Direct ($565–$630 USD Express)"} for daily family use.`,
       },
       {
         q: "Does an Evminov Board replace emergency clinic care?",
@@ -1669,7 +1669,7 @@ export const GUIDES: GuideItem[] = [
         id: "exact-dimensions-and-weight",
         heading: "1. Exact Dimensions, Widths & Heavy-Duty 330 lb Capacity",
         paragraphs: [
-          `All regional lineups (${IS_EUROPE ? "€420–€475 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) use precision-jointed <=120 cm panels that assemble rigidly in minutes for affordable courier delivery:`,
+          `All regional lineups (${IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630 USD"}) use precision-jointed <=120 cm panels that assemble rigidly in minutes for affordable courier delivery:`,
         ],
         bullets: [
           "3-Piece Folding Travel Board (230–245 cm assembled, ONLY 3-piece panels): Best for tall adults (up to 6'9\" / 206 cm) and full leg-slide range; packs into the 2-Bag Case Set ($105 USD / $150 CAD).",
@@ -1712,11 +1712,11 @@ export const GUIDES: GuideItem[] = [
       },
       {
         q: "Can renters use the Evminov Board without drilling into apartment walls?",
-        a: `Yes — pair any 2-Piece or 3-Piece board with our freestanding 4-Piece Ladder Stand (${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275 USD"}) for instant multi-angle setup with zero wall drilling.`,
+        a: `Yes — pair any 2-Piece or 3-Piece board with our freestanding 4-Piece Ladder Stand (${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275 USD"}) for instant multi-angle setup with zero wall drilling.`,
       },
       {
         q: "Are replacement carriage pins, sleeves, or carrying bags available?",
-        a: `Yes — Mounting Hooks (${IS_EUROPE ? "€35" : IS_CANADA ? "$50 CAD" : "$35 USD"}), 2-Bag / Single Carry Cases (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105 USD"}), and Wall Protection Panels (${IS_EUROPE ? "€145–€165" : IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}) ship with US, Canada, and Europe orders.`,
+        a: `Yes — Mounting Hooks (${IS_EUROPE ? "€17" : IS_CANADA ? "$50 CAD" : "$35 USD"}), 2-Bag / Single Carry Cases (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105 USD"}), and Wall Protection Panels (${IS_EUROPE ? "€75–€87" : IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}) ship with US, Canada, and Europe orders.`,
       },
     ],
   },
@@ -1859,7 +1859,7 @@ export const GUIDES: GuideItem[] = [
       },
       {
         q: "Can I purchase replacement hooks, cases, or wall panels separately?",
-        a: `Yes — Mounting Hooks (${IS_EUROPE ? "€35" : IS_CANADA ? "$50 CAD" : "$35 USD"}), Travel Cases (${IS_EUROPE ? "€95" : IS_CANADA ? "$150 CAD" : "$105 USD"}), Wall Protection Panels (${IS_EUROPE ? "€145–€165" : IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}), and Ladder Stands (${IS_EUROPE ? "€255" : IS_CANADA ? "$395 CAD" : "$275 USD"}) are available on our order page.`,
+        a: `Yes — Mounting Hooks (${IS_EUROPE ? "€17" : IS_CANADA ? "$50 CAD" : "$35 USD"}), Travel Cases (${IS_EUROPE ? "€50" : IS_CANADA ? "$150 CAD" : "$105 USD"}), Wall Protection Panels (${IS_EUROPE ? "€75–€87" : IS_CANADA ? "$220–$250 CAD" : "$155–$175 USD"}), and Ladder Stands (${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275 USD"}) are available on our order page.`,
       },
       {
         q: "Where is the official US support hub located?",

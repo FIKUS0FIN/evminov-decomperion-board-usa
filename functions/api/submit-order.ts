@@ -37,6 +37,8 @@ const VALID_SUBMIT_MODES = new Set([
 ]);
 
 const VALID_ORDER_PRODUCTS = new Set([
+  "1-piece-solid-board",
+  "2-piece-full-board",
   "3-piece-travel-board",
   "2-piece-folding-board",
 ]);
@@ -600,8 +602,19 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       const calcPrice = Number(
         calcRaw.priceUsd ||
           totalUsd ||
-          (isUkraineOrigin ? 9950 : isEuropeOrigin ? 420 : isCanadaOrigin ? 620 : 455)
+          (isUkraineOrigin ? 9550 : isEuropeOrigin ? 195 : isCanadaOrigin ? 620 : 455)
       );
+      const contactPhoneDisplay =
+        isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "+1 (747) 306-0140";
+      const contactWaUrl =
+        isEuropeOrigin || isUkraineOrigin ? "https://wa.me/380989009293" : "https://wa.me/17473060140";
+      const contactTgUrl =
+        isEuropeOrigin || isUkraineOrigin ? "https://t.me/+380989009293" : "https://t.me/evminovusa";
+      const contactTgLabel =
+        isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "@evminovusa";
+      const contactViberUrl = isUkraineOrigin
+        ? "viber://chat?number=%2B380989009293"
+        : null;
       const calcOrderPath = String(calcRaw.prefilledOrderPath || `${localePrefix}/order/?product=${encodeURIComponent(product)}&angle=${calcAngle}&goal=${calcGoal}&step=1#order-form`);
       const calcOrderUrl = calcOrderPath.startsWith("http") ? calcOrderPath : `${siteOrigin}${calcOrderPath}`;
       const calcReopenUrl = `${siteOrigin}${localePrefix}/calculator/?goal=${encodeURIComponent(String(calcRaw.goal || "hernia"))}&weight=${calcWeightLbs}&angle=${calcAngle}`;
@@ -632,7 +645,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             recSpecs: "Світлий (вільха) або Темний (горіх) • Петля Гліссона у подарунок • Гарантія 1 рік",
             fromLabel: "Від",
             ctaOrder: "Замовити Цю Конфігурацію →",
-            ctaWhatsApp: "Написати у WhatsApp (+1 747 306-0140)",
+            ctaWhatsApp: `Написати у WhatsApp (${contactPhoneDisplay})`,
             ctaCalc: "Змінити параметри в калькуляторі",
             starterTitle: "Ваш м’який старт: план на перші 14 днів",
             step1Title: `Дні 1–3 • Адаптація (${gentleStartAngle}°)`,
@@ -678,7 +691,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             recSpecs: "Светлый (ольха) или Тёмный (орех) • Петля Глиссона в подарок • Гарантия 1 год",
             fromLabel: "От",
             ctaOrder: "Заказать Эту Конфигурацию →",
-            ctaWhatsApp: "Написать в WhatsApp (+1 747 306-0140)",
+            ctaWhatsApp: `Написать в WhatsApp (${contactPhoneDisplay})`,
             ctaCalc: "Изменить параметры в калькуляторе",
             starterTitle: "Ваш мягкий старт: план на первые 14 дней",
             step1Title: `Дни 1–3 • Адаптация (${gentleStartAngle}°)`,
@@ -724,7 +737,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             recSpecs: "Hell (Erle) oder Dunkel (Walnuss) • Gratis Glisson-Schlaufe • 1 Jahr Garantie",
             fromLabel: "Ab",
             ctaOrder: "Dieses Setup Konfigurieren →",
-            ctaWhatsApp: "Per WhatsApp fragen (+1 747 306-0140)",
+            ctaWhatsApp: `Per WhatsApp fragen (${contactPhoneDisplay})`,
             ctaCalc: "Rechner erneut öffnen",
             starterTitle: "Ihr sanfter 14-Tage-Startplan",
             step1Title: `Tage 1–3 • Eingewöhnung (${gentleStartAngle}°)`,
@@ -770,7 +783,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             recSpecs: "Claro (Aliso) u Oscuro (Nogal) • Lazo Glisson gratis • Garantía de 1 Año",
             fromLabel: "Desde",
             ctaOrder: "Configurar Esta Tabla Ahora →",
-            ctaWhatsApp: "Consultar por WhatsApp (+1 747 306-0140)",
+            ctaWhatsApp: `Consultar por WhatsApp (${contactPhoneDisplay})`,
             ctaCalc: "Reabrir Mi Calculadora",
             starterTitle: "Tu Inicio Suave: Plan de 14 Días",
             step1Title: `Días 1–3 • Adaptación (${gentleStartAngle}°)`,
@@ -816,7 +829,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             recSpecs: "Clair (Aulne) ou Foncé (Noyer) • Sangle Glisson offerte • Garantie 1 An",
             fromLabel: "Dès",
             ctaOrder: "Configurer Cette Planche →",
-            ctaWhatsApp: "Écrire sur WhatsApp (+1 747 306-0140)",
+            ctaWhatsApp: `Écrire sur WhatsApp (${contactPhoneDisplay})`,
             ctaCalc: "Rouvrir Mon Calculateur",
             starterTitle: "Votre Démarrage Doux : Plan 14 Jours",
             step1Title: `Jours 1–3 • Adaptation (${gentleStartAngle}°)`,
@@ -861,7 +874,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
           recSpecs: "Light (Warm Amber Alder) or Dark (Walnut Pine) • Free Glisson Loop • 1-Yr Warranty",
           fromLabel: "From",
           ctaOrder: "Order This Exact Setup →",
-          ctaWhatsApp: "Chat on WhatsApp (+1 747 306-0140)",
+          ctaWhatsApp: `Chat on WhatsApp (${contactPhoneDisplay})`,
           ctaCalc: "Adjust My Calculator",
           starterTitle: "Your Gentle 14-Day Starter Routine",
           step1Title: `Days 1–3 • Calm Acclimation (${gentleStartAngle}°)`,
@@ -1025,7 +1038,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
                           <p style="margin:12px 0 16px;font-size:22px;line-height:1.2;font-weight:900;color:#047857;">
                             ${protocolEmailCopy.fromLabel} ${fmtOrderTotal(calcPrice)}
                             <span style="display:block;margin-top:3px;font-size:12px;font-weight:600;color:#475569;">
-                              1-Year Warranty • ${isCanadaOrigin ? "Extended Health / HSA Eligible (with Rx)" : isEuropeOrigin ? "0% EU Duty (HS 9506.91) • €0 Extra Shipping" : isUkraineOrigin ? "Офіційний паспорт виробу та гарантія" : "HSA/FSA Eligible (with LMN)"} • ${isUkraineOrigin ? "1–3 дні Новою Поштою або самовивіз (Київ / Одеса)" : isEuropeOrigin ? "5–12 Business Days EU Dispatch" : "~2 Weeks Delivery"}
+                              1-Year Warranty • ${isCanadaOrigin ? "Extended Health / HSA Eligible (with Rx)" : isEuropeOrigin ? "0% EU Duty (HS 9506.91) • €0 Extra Shipping" : isUkraineOrigin ? "Офіційний паспорт виробу та гарантія" : "HSA/FSA Eligible (with LMN)"} • ${isUkraineOrigin ? "3–5 робочих днів по Україні або самовивіз (Київ / Одеса)" : isEuropeOrigin ? "1–2 Weeks EU Dispatch" : "~2 Weeks Delivery"}
                             </span>
                           </p>
                         </td>
@@ -1040,18 +1053,29 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
                       </tr>
                       <tr>
                         <td style="padding-bottom:10px;">
-                          <a href="https://wa.me/17473060140?text=Hello%20Evminov!%20My%20calculator%20angle%20is%20${calcAngle}%C2%B0%20(${calcWeightLbs}%20lbs)%20and%20I%20want%20help%20choosing%20my%20folding%20board." style="display:block;background-color:#16a34a;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
+                          <a href="${contactWaUrl}?text=Hello%20Evminov!%20My%20calculator%20angle%20is%20${calcAngle}%C2%B0%20(${calcWeightLbs}%20lbs)%20and%20I%20want%20help%20choosing%20my%20Evminov%20board." style="display:block;background-color:#16a34a;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
                             💬 ${protocolEmailCopy.ctaWhatsApp}
                           </a>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-bottom:10px;">
-                          <a href="https://t.me/evminovusa?text=Hello%20Evminov!%20My%20calculator%20angle%20is%20${calcAngle}%C2%B0%20(${calcWeightLbs}%20lbs)%20and%20I%20want%20help%20choosing%20my%20folding%20board." style="display:block;background-color:#229ed9;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
-                            ✈️ Telegram (@evminovusa)
+                          <a href="${contactTgUrl}" style="display:block;background-color:#229ed9;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
+                            ✈️ Telegram (${contactTgLabel})
                           </a>
                         </td>
                       </tr>
+                      ${
+                        contactViberUrl
+                          ? `<tr>
+                        <td style="padding-bottom:10px;">
+                          <a href="${contactViberUrl}" style="display:block;background-color:#7360f2;color:#ffffff;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 18px;border-radius:12px;">
+                            📞 Viber (${contactPhoneDisplay})
+                          </a>
+                        </td>
+                      </tr>`
+                          : ""
+                      }
                       <tr>
                         <td>
                           <a href="${calcReopenUrl}" style="display:block;background-color:#f8fafc;color:#0f172a;text-align:center;text-decoration:none;font-weight:700;font-size:13px;padding:11px 16px;border-radius:12px;border:1px solid #cbd5e1;">
@@ -1156,8 +1180,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
 
               <!-- Footer -->
               <div style="border-top:1px solid #e2e8f0;padding-top:16px;font-size:11px;line-height:1.6;color:#64748b;">
-                <p style="margin:0;"><strong style="color:#0f172a;">${emailCfg.brandHeader}</strong> • ${isCanadaOrigin ? "Nationwide Canadian Delivery" : isEuropeOrigin ? "European Workshop Dispatch (EU, UK & Europe)" : isUkraineOrigin ? "Доставка Новою Поштою по Україні та самовивіз у Києві й Одесі" : "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA"}</p>
-                <p style="margin:4px 0 0;">WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • Email: <a href="mailto:${emailCfg.supportEmail}" style="color:#0f766e;text-decoration:none;">${emailCfg.supportEmail}</a></p>
+                <p style="margin:0;"><strong style="color:#0f172a;">${emailCfg.brandHeader}</strong> • ${isCanadaOrigin ? "Nationwide Canadian Delivery" : isEuropeOrigin ? "European Workshop Dispatch (1–2 Weeks)" : isUkraineOrigin ? "Доставка по Україні 3–5 робочих днів та самовивіз у Києві й Одесі" : "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA"}</p>
+                <p style="margin:4px 0 0;">WhatsApp: <a href="${contactWaUrl}" style="color:#059669;font-weight:700;text-decoration:none;">${contactPhoneDisplay}</a> • Telegram: <a href="${contactTgUrl}" style="color:#0284c7;font-weight:700;text-decoration:none;">${contactTgLabel}</a>${contactViberUrl ? ` • Viber: <a href="${contactViberUrl}" style="color:#7360f2;font-weight:700;text-decoration:none;">${contactPhoneDisplay}</a>` : ""} • Email: <a href="mailto:${emailCfg.supportEmail}" style="color:#0f766e;text-decoration:none;">${emailCfg.supportEmail}</a></p>
                 <p style="margin:8px 0 0;font-size:10px;color:#94a3b8;">General Wellness &amp; Spine Conditioning Equipment (HTS 9506.91.0030). Not intended to diagnose, treat, cure, or prevent any disease. HSA/FSA pre-tax reimbursement requires a Letter of Medical Necessity (LMN) from your healthcare provider and plan approval.</p>
               </div>
             </td>
@@ -1195,7 +1219,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             <p>Thank you for contacting Evminov Spine Systems. Our team has received your request with the following details:</p>
             ${detailsRowsHtml}
             <p>Track your order status anytime in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>. We will follow up within 1 business day with shipping confirmation and your itemized invoice${includeHsaDoc ? (isCanadaOrigin ? " (Extended Health / HSA ready)" : isEuropeOrigin ? " (HS 9506.91 VAT / Private Insurance ready)" : isUkraineOrigin ? " (Паспорт і гарантійний талон в комплекті)" : " (HSA/FSA ready)") : ""}.</p>
-            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • ${emailCfg.supportEmail}</p>
+            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="${isEuropeOrigin || isUkraineOrigin ? "https://wa.me/380989009293" : "https://wa.me/17473060140"}" style="color:#059669;font-weight:700;text-decoration:none;">${isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "+1 (747) 306-0140"}</a> • Telegram: <a href="${isEuropeOrigin || isUkraineOrigin ? "https://t.me/+380989009293" : "https://t.me/evminovusa"}" style="color:#0284c7;font-weight:700;text-decoration:none;">${isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "@evminovusa"}</a>${isUkraineOrigin ? ` • Viber: <a href="viber://chat?number=%2B380989009293" style="color:#7360f2;font-weight:700;text-decoration:none;">+380 98 900 92 93</a>` : ""} • ${emailCfg.supportEmail}</p>
           </div>
         </div>
       `;

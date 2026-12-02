@@ -23,6 +23,7 @@ import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { ViberIcon } from "@/components/ui/ViberIcon";
 import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
 
 interface QuickLink {
@@ -95,7 +96,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Stop voice recording",
     micListening: "Listening… tap mic to stop",
     liveBadge: "AI Concierge",
-    offlineReply: `Our live specialist is ready on WhatsApp at https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa or ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Our live specialist is ready on WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) or ${SITE_CONFIG.supportEmail}.`,
   },
   es: {
     starters: [
@@ -117,7 +118,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Detener grabación",
     micListening: "Escuchando… pulsa para detener",
     liveBadge: "Asistente IA",
-    offlineReply: `Nuestro especialista atiende en WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa o ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Nuestro especialista atiende en WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) o ${SITE_CONFIG.supportEmail}.`,
   },
   fr: {
     starters: [
@@ -139,7 +140,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Arrêter la dictée",
     micListening: "Écoute… cliquez pour arrêter",
     liveBadge: "Concierge IA",
-    offlineReply: `Notre spécialiste est disponible sur WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa ou ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Notre spécialiste est disponible sur WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) ou ${SITE_CONFIG.supportEmail}.`,
   },
   de: {
     starters: [
@@ -161,14 +162,14 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Aufnahme beenden",
     micListening: "Aufnahme läuft… tippen zum Stoppen",
     liveBadge: "KI-Berater",
-    offlineReply: `Unser Berater hilft Ihnen direkt per WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa oder ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Unser Berater hilft Ihnen direkt per WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) oder ${SITE_CONFIG.supportEmail}.`,
   },
   pl: {
     starters: [
       "Jaki model i szerokość (26 vs 30 cm) wybrać?",
       "Czy bezpieczne przy dysku L4–L5 lub nadciśnieniu?",
       "Montaż ścienny vs Stojak bez wiercenia",
-      "Ceny i dostawa do Polski / UE (5–12 dni)",
+      "Ceny i dostawa do Polski / UE (1–2 tyg.)",
     ],
     thinking: "Dobieram szerokość, kąt i wysyłkę…",
     photoReady: "Zdjęcie ściany dodane",
@@ -183,14 +184,14 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Zatrzymaj nagrywanie",
     micListening: "Nagrywam… kliknij, aby zakończyć",
     liveBadge: "Asystent AI",
-    offlineReply: `Nasz specjalista odpowiada bezpośrednio na WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa lub ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Nasz specjalista odpowiada bezpośrednio na WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) lub ${SITE_CONFIG.supportEmail}.`,
   },
   nl: {
     starters: [
       "Welk board & breedte (26 vs 30 cm) past bij mij?",
       "Veilig bij L4–L5 hernia of hoge bloeddruk?",
       "Wandmontage vs Standaard zonder boren",
-      "Prijzen & levering naar Nederland / België (5–12d)",
+      "Prijzen & levering naar Nederland / België (1–2 wk)",
     ],
     thinking: "Breedte, hoek & verzending berekenen…",
     photoReady: "Muurfoto bijgevoegd",
@@ -205,7 +206,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Opname stoppen",
     micListening: "Luisteren… tik om te stoppen",
     liveBadge: "AI-Conciërge",
-    offlineReply: `Onze specialist is bereikbaar via WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa of ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Onze specialist is bereikbaar via WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}) / Telegram (${SITE_CONFIG.telegramHref}) of ${SITE_CONFIG.supportEmail}.`,
   },
   uk: {
     starters: [
@@ -227,7 +228,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Зупинити запис голосу",
     micListening: "Запис голосу… натисніть для зупинки",
     liveBadge: "AI-Консьєрж",
-    offlineReply: `Наш спеціаліст на зв'язку у WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa або ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Наш спеціаліст на зв'язку у WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}), Telegram (${SITE_CONFIG.telegramHref})${SITE_CONFIG.viberHref ? `, Viber (${SITE_CONFIG.viberHref})` : ""} або ${SITE_CONFIG.supportEmail}.`,
   },
   ru: {
     starters: [
@@ -249,7 +250,7 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
     micStopAria: "Остановить запись",
     micListening: "Идет запись… нажмите для остановки",
     liveBadge: "AI-Консьерж",
-    offlineReply: `Наш специалист на связи в WhatsApp https://wa.me/17473060140 (${SITE_CONFIG.phoneDisplay}) / Telegram https://t.me/evminovusa или ${SITE_CONFIG.supportEmail}.`,
+    offlineReply: `Наш специалист на связи в WhatsApp (${SITE_CONFIG.whatsappHref}, ${SITE_CONFIG.phoneDisplay}), Telegram (${SITE_CONFIG.telegramHref})${SITE_CONFIG.viberHref ? `, Viber (${SITE_CONFIG.viberHref})` : ""} или ${SITE_CONFIG.supportEmail}.`,
   },
 };
 
@@ -937,6 +938,18 @@ export function AIChatWidget({ lang }: { lang: Locale }) {
                   <TelegramIcon className="h-3 w-3" />
                   <span>Telegram</span>
                 </a>
+                {SITE_CONFIG.viberHref && (
+                  <a
+                    href={SITE_CONFIG.viberHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location="ai_chat_footer_viber"
+                    className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-extrabold text-violet-700 hover:underline"
+                  >
+                    <ViberIcon className="h-3 w-3" />
+                    <span>Viber</span>
+                  </a>
+                )}
               </div>
             </div>
           </form>

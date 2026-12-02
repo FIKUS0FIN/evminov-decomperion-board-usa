@@ -75,7 +75,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Reinforced Wide 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Include 4-Piece Demountable Ladder Stand (+€255)"
+      ? "Include 4-Piece Demountable Ladder Stand (+€100)"
       : IS_CANADA
       ? "Include 4-Piece Demountable Ladder Stand (+$395 CAD)"
       : "Include 4-Piece Demountable Ladder Stand (+$275)",
@@ -157,7 +157,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Estándar 26 cm (≤100 kg)",
     wideWidth: "Reforzada 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Incluir Soporte-Escalera 4 Piezas (+255 €)"
+      ? "Incluir Soporte-Escalera 4 Piezas (+100 €)"
       : IS_CANADA
       ? "Incluir Soporte-Escalera 4 Piezas (+$395 CAD)"
       : "Incluir Soporte-Escalera 4 Piezas (+$275)",
@@ -232,7 +232,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Renforcée 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Ajouter le Support-Échelle 4 Pièces (+255 €)"
+      ? "Ajouter le Support-Échelle 4 Pièces (+100 €)"
       : IS_CANADA
       ? "Ajouter le Support-Échelle 4 Pièces (+395 $ CAD)"
       : "Ajouter le Support-Échelle 4 Pièces (+$275)",
@@ -307,7 +307,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Verstärkt 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Mit 4-teiligem Leiterständer (+255 €)"
+      ? "Mit 4-teiligem Leiterständer (+100 €)"
       : IS_CANADA
       ? "Mit 4-teiligem Leiterständer (+$395 CAD)"
       : "Mit 4-teiligem Leiterständer (+$275)",
@@ -386,7 +386,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Wzmocniona 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Dodaj 4-częściowy stojak drabinkowy (+255 €)"
+      ? "Dodaj 4-częściowy stojak drabinkowy (+100 €)"
       : IS_CANADA
       ? "Dodaj 4-częściowy stojak drabinkowy (+$395 CAD)"
       : "Dodaj 4-częściowy stojak drabinkowy (+$275)",
@@ -468,7 +468,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     stdWidth: "Standaard 26 cm (≤100 kg)",
     wideWidth: "Versterkt Breed 30 cm (>100 kg)",
     standToggle: IS_EUROPE
-      ? "Inclusief 4-delige demontabele ladderstandaard (+€255)"
+      ? "Inclusief 4-delige demontabele ladderstandaard (+€100)"
       : IS_CANADA
       ? "Inclusief 4-delige demontabele ladderstandaard (+$395 CAD)"
       : "Inclusief 4-delige demontabele ladderstandaard (+$275)",
@@ -552,7 +552,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     standToggle: IS_UKRAINE
       ? "Додати розбірну стійку-драбинку (+5 000 ₴)"
       : IS_EUROPE
-      ? "Додати розбірну стійку-драбинку (+255 €)"
+      ? "Додати розбірну стійку-драбинку (+100 €)"
       : IS_CANADA
       ? "Додати розбірну стійку-драбинку (+395 CAD)"
       : "Додати розбірну стійку-драбинку (+275)",
@@ -636,7 +636,7 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     standToggle: IS_UKRAINE
       ? "Добавить разборную стойку-лесенку (+5 000 ₴)"
       : IS_EUROPE
-      ? "Добавить разборную стойку-лесенку (+255 €)"
+      ? "Добавить разборную стойку-лесенку (+100 €)"
       : IS_CANADA
       ? "Добавить разборную стойку-лесенку (+395 CAD)"
       : "Добавить разборную стойку-лесенку (+275)",

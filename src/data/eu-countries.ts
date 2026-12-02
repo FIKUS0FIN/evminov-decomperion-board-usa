@@ -14,17 +14,17 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "DE",
     name: "Germany",
     region: "Western Europe",
-    expressDays: "6–10 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DHL Paket / DPD / Nova Post Europe",
     majorCities: ["Berlin", "Munich", "Hamburg", "Frankfurt", "Cologne"],
     housingNote:
-      "Includes heavy-duty wall bracket & masonry anchors for German Altbau brick, concrete, or timber-stud walls; optional 4-Piece Ladder Stand (€255) requires zero drilling for rental flats.",
+      "Includes heavy-duty wall bracket & masonry anchors for German Altbau brick, concrete, or timber-stud walls; optional 4-Piece Ladder Stand (€100) requires zero drilling for rental flats.",
   },
   {
     code: "PL",
     name: "Poland",
     region: "Central Europe",
-    expressDays: "5–9 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "Nova Post Poland / DHL / DPD",
     majorCities: ["Warsaw", "Kraków", "Wrocław", "Gdańsk", "Poznań"],
     housingNote:
@@ -34,7 +34,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "NL",
     name: "Netherlands",
     region: "Western Europe",
-    expressDays: "6–10 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DHL Parcel / DPD / PostNL",
     majorCities: ["Amsterdam", "Rotterdam", "Utrecht", "The Hague", "Eindhoven"],
     housingNote:
@@ -44,17 +44,17 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "FR",
     name: "France",
     region: "Western Europe",
-    expressDays: "6–11 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD France / Chronopost / DHL",
     majorCities: ["Paris", "Lyon", "Marseille", "Toulouse", "Bordeaux"],
     housingNote:
-      "Full French onboarding manual included. Fits Haussmann apartments and modern residences cleanly; add the 4-Piece Demountable Stand (€255) for drill-free rental setups.",
+      "Full French onboarding manual included. Fits Haussmann apartments and modern residences cleanly; add the 4-Piece Demountable Stand (€100) for drill-free rental setups.",
   },
   {
     code: "ES",
     name: "Spain",
     region: "Southern Europe",
-    expressDays: "7–12 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DHL Express / DPD / SEUR",
     majorCities: ["Madrid", "Barcelona", "Valencia", "Seville", "Málaga"],
     housingNote:
@@ -64,7 +64,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "IT",
     name: "Italy",
     region: "Southern Europe",
-    expressDays: "7–12 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DHL / BRT (DPD Group)",
     majorCities: ["Milan", "Rome", "Turin", "Bologna", "Florence"],
     housingNote:
@@ -74,17 +74,17 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "GB",
     name: "United Kingdom",
     region: "Northern Europe & UK",
-    expressDays: "7–12 business days direct",
+    expressDays: "1–2 weeks direct",
     carrier: "DHL / DPD UK / Nova Post UK",
     majorCities: ["London", "Manchester", "Birmingham", "Edinburgh", "Bristol"],
     housingNote:
-      "Compact <=120 cm panels fit Victorian terraces and modern flats smoothly; mount into brick/masonry or choose the freestanding 4-Piece Stand (€255) for rented homes.",
+      "Compact <=120 cm panels fit Victorian terraces and modern flats smoothly; mount into brick/masonry or choose the freestanding 4-Piece Stand (€100) for rented homes.",
   },
   {
     code: "BE",
     name: "Belgium",
     region: "Western Europe",
-    expressDays: "6–10 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD Belgium / DHL / bpost",
     majorCities: ["Brussels", "Antwerp", "Ghent", "Bruges", "Liège"],
     housingNote:
@@ -94,7 +94,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "AT",
     name: "Austria",
     region: "Central Europe",
-    expressDays: "5–10 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD Austria / DHL / Österreichische Post",
     majorCities: ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck"],
     housingNote:
@@ -104,7 +104,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "CZ",
     name: "Czechia",
     region: "Central Europe",
-    expressDays: "5–9 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "Nova Post CZ / DPD / PPL",
     majorCities: ["Prague", "Brno", "Ostrava", "Plzeň"],
     housingNote:
@@ -114,7 +114,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "SK",
     name: "Slovakia",
     region: "Central Europe",
-    expressDays: "5–9 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "Nova Post SK / DPD / Slovak Parcel",
     majorCities: ["Bratislava", "Košice", "Prešov", "Žilina"],
     housingNote:
@@ -124,7 +124,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "CH",
     name: "Switzerland",
     region: "Central Europe",
-    expressDays: "7–12 business days direct",
+    expressDays: "1–2 weeks direct",
     carrier: "DHL / DPD Switzerland / Swiss Post",
     majorCities: ["Zürich", "Geneva", "Basel", "Bern", "Lausanne"],
     housingNote:
@@ -134,7 +134,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "IE",
     name: "Ireland",
     region: "Northern Europe & UK",
-    expressDays: "7–12 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD Ireland / DHL",
     majorCities: ["Dublin", "Cork", "Galway", "Limerick"],
     housingNote:
@@ -144,7 +144,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "PT",
     name: "Portugal",
     region: "Southern Europe",
-    expressDays: "7–12 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD Portugal / DHL",
     majorCities: ["Lisbon", "Porto", "Braga", "Faro"],
     housingNote:
@@ -154,27 +154,27 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "SE",
     name: "Sweden",
     region: "Northern Europe & UK",
-    expressDays: "7–12 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DHL / PostNord / DPD",
     majorCities: ["Stockholm", "Gothenburg", "Malmö", "Uppsala"],
     housingNote:
-      "Compatible with standard Nordic ribbstol (Swedish wall bars) when paired with optional Mounting Hooks (€35) or our 4-Piece Ladder Stand (€255).",
+      "Compatible with standard Nordic ribbstol (Swedish wall bars) when paired with optional Mounting Hooks (€17) or our 4-Piece Ladder Stand (€100).",
   },
   {
     code: "RO",
     name: "Romania",
     region: "Eastern Europe",
-    expressDays: "4–8 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "Nova Post RO / Fan Courier / DPD",
     majorCities: ["Bucharest", "Cluj-Napoca", "Timișoara", "Iași"],
     housingNote:
-      "Neighboring EU corridor dispatch with 0% customs duty (HS 9506.91); included concrete/brick anchors fit Romanian apartment walls, or choose the drill-free 4-Piece Stand (€255).",
+      "Neighboring EU corridor dispatch with 0% customs duty (HS 9506.91); included concrete/brick anchors fit Romanian apartment walls, or choose the drill-free 4-Piece Stand (€100).",
   },
   {
     code: "HU",
     name: "Hungary",
     region: "Central Europe",
-    expressDays: "4–8 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "Nova Post HU / DPD / GLS Hungary",
     majorCities: ["Budapest", "Debrecen", "Szeged", "Miskolc"],
     housingNote:
@@ -184,17 +184,17 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     code: "NO",
     name: "Norway",
     region: "Northern Europe & UK",
-    expressDays: "7–12 business days direct",
+    expressDays: "1–2 weeks direct",
     carrier: "DHL Express / PostNord / Bring",
     majorCities: ["Oslo", "Bergen", "Trondheim", "Stavanger"],
     housingNote:
-      "Full HS 9506.91 customs invoice included for Norwegian Toll clearance; pairs seamlessly with Scandinavian ribbevegg (Swedish wall bars) via Mounting Hooks (€35).",
+      "Full HS 9506.91 customs invoice included for Norwegian Toll clearance; pairs seamlessly with Scandinavian ribbevegg (Swedish wall bars) via Mounting Hooks (€17).",
   },
   {
     code: "DK",
     name: "Denmark",
     region: "Northern Europe & UK",
-    expressDays: "6–10 business days direct (0% EU duty)",
+    expressDays: "1–2 weeks direct (0% EU duty)",
     carrier: "DPD / DHL / PostNord Denmark",
     majorCities: ["Copenhagen", "Aarhus", "Odense", "Aalborg"],
     housingNote:

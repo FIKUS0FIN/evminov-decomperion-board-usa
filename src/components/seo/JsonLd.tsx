@@ -198,7 +198,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
               "Вертебральне розвантаження хребта під нахилом",
               "Петля Гліссона",
               "Кріплення до цегляних і бетонних стін та підлогові стійки",
-              "Пряма доставка Новою Поштою по Україні (1–3 дні)",
+              "Пряма доставка по Україні (3–5 робочих днів)",
             ]
           : IS_EUROPE
           ? [
@@ -431,8 +431,8 @@ function buildOfferShippingDetails(mode: "direct" | "express") {
       },
       transitTime: {
         "@type": "QuantitativeValue",
-        minValue: 5,
-        maxValue: 12,
+        minValue: 7,
+        maxValue: 14,
         unitCode: "DAY",
       },
     },
@@ -487,8 +487,8 @@ function buildOfferShippingDetails(mode: "direct" | "express") {
       },
       transitTime: {
         "@type": "QuantitativeValue",
-        minValue: 1,
-        maxValue: 3,
+        minValue: 3,
+        maxValue: 5,
         unitCode: "DAY",
       },
     },
@@ -708,9 +708,9 @@ export function ProductJsonLd({
           "@type": "Offer",
           name: `${widthTag} ${finishTag} — ${
             IS_UKRAINE
-              ? "Пряма доставка Новою Поштою по Україні (UAH, 1–3 дні)"
+              ? "Пряма доставка по Україні (UAH, 3–5 робочих днів)"
               : IS_EUROPE
-              ? "EU Direct Workshop Delivery (EUR, 5–12 Business Days)"
+              ? "EU Direct Workshop Delivery (EUR, 1–2 Weeks)"
               : IS_CANADA
               ? "Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
               : "Direct Workshop Delivery (US USD, ~2 Weeks)"

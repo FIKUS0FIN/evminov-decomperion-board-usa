@@ -46,7 +46,7 @@ function buildFeedShippingXml(
   if (IS_UKRAINE) {
     return `      <g:shipping>
         <g:country>UA</g:country>
-        <g:service>Nova Poshta Ukraine Courier (1-3 Business Days)</g:service>
+        <g:service>Ukraine Delivery (3-5 Business Days)</g:service>
         <g:price>0.00 ${currency}</g:price>
       </g:shipping>`;
   }
@@ -54,7 +54,7 @@ function buildFeedShippingXml(
     return EU_MERCHANT_COUNTRIES.map(
       (countryCode) => `      <g:shipping>
         <g:country>${countryCode}</g:country>
-        <g:service>EU Direct Workshop Courier (5-12 Business Days)</g:service>
+        <g:service>EU Direct Workshop Courier (1-2 Weeks)</g:service>
         <g:price>0.00 ${currency}</g:price>
       </g:shipping>`
     ).join("\n");
@@ -130,9 +130,9 @@ export async function GET(): Promise<Response> {
         ? "itemized Extended Health / HSA receipt"
         : "itemized HSA/FSA receipt";
       const deliveryNote = IS_UKRAINE
-        ? "1-3 business days Nova Poshta delivery across Ukraine."
+        ? "3-5 business days delivery across Ukraine."
         : IS_EUROPE
-        ? "5-12 business days tracked EU Direct delivery."
+        ? "1-2 weeks tracked EU Direct delivery."
         : "~2-week tracked international delivery.";
       const customLabel = IS_UKRAINE
         ? "UA-Direct-Factory-Warranty"
@@ -199,9 +199,9 @@ ${buildFeedShippingXml(currency, 0, false)}
 
   const itemsXml = [...boardItemsXml, ...accessoryItemsXml].join("\n");
   const channelDesc = IS_UKRAINE
-    ? "Офіційні розбірні 3- та 2-секційні Профілактори Євмінова (26 см Стандарт і 30 см Посилений) та 6 заводських аксесуарів із доставкою Новою Поштою по Україні за 1–3 дні і гарантією 1 рік."
+    ? "Офіційний цільний (1 частина, від 9 550 ₴) та розбірні (2 і 3 частини) Профілактори Євмінова (26 см Стандарт і 30 см Посилений) та 8 заводських аксесуарів із доставкою по Україні за 3–5 робочих днів і гарантією 1 рік."
     : IS_EUROPE
-    ? "Official demountable 3-piece and 2-piece Evminov Spine Decompression Boards (26 cm Standard &amp; 30 cm Reinforced Wide) and 6 factory accessories delivered across Europe &amp; UK in 5-12 business days with 0% EU customs duty and a 1-Year Warranty."
+    ? "Official demountable 3-piece and 2-piece Evminov Spine Decompression Boards (26 cm Standard &amp; 30 cm Reinforced Wide) and 6 factory accessories delivered across Europe &amp; UK in 1-2 weeks with 0% EU customs duty and a 1-Year Warranty."
     : "Official demountable 3-piece and 2-piece Evminov Spine Decompression Boards (26 cm Standard &amp; 30 cm Reinforced Wide) and 6 factory accessories delivered across the USA and Canada in ~2 weeks with a 1-Year Warranty.";
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

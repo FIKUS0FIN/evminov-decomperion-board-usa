@@ -471,7 +471,7 @@ function getArchitectureAndClimate(
   }
   if (region === "EU") {
     return {
-      arch: `${state.housingNote} European residences in ${state.majorCities.slice(0, 2).join(" & ")} commonly feature solid brick, concrete, or reinforced block walls—the included heavy-duty steel bracket mounts securely with masonry anchors, or renters can choose the zero-drill 4-Piece Demountable Ladder Stand (€255).`,
+      arch: `${state.housingNote} European residences in ${state.majorCities.slice(0, 2).join(" & ")} commonly feature solid brick, concrete, or reinforced block walls—the included heavy-duty steel bracket mounts securely with masonry anchors, or renters can choose the zero-drill 4-Piece Demountable Ladder Stand (€100).`,
       climate:
         "European indoor climate care: kiln-stabilized Carpathian pine and select Ukrainian alder are sealed with multi-coat water-based lacquer to preserve smooth mu = 0.08 carriage glide across winter radiator heating and coastal humidity.",
     };

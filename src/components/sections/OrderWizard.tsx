@@ -22,9 +22,11 @@ import { useAuth } from "@/components/auth/useAuth";
 import { FactoryPassportAuthenticityCard } from "@/components/sections/FactoryPassportAuthenticityCard";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { ViberIcon } from "@/components/ui/ViberIcon";
 import { getLocalizedHref } from "@/lib/url";
 import {
   ACCESSORIES_SECTION_COPY,
+  EU_PRIVATE_CARRIER_CALLOUT,
   formatWeightLimit,
   getLocalizedFinish,
   getLocalizedProduct,
@@ -342,8 +344,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
 
   const defaultDestination = getDefaultDestinationForLocale(lang, SITE_REGION);
-  const defaultProduct =
-    PRODUCTS.find((item) => item.slug === "3-piece-travel-board") || PRODUCTS[0];
+  const defaultProduct = IS_UKRAINE
+    ? PRODUCTS[0]
+    : PRODUCTS.find((item) => item.slug === "3-piece-travel-board") || PRODUCTS[0];
 
   const [step, setStep] = useState<1 | 2>(1);
   const [productSlug, setProductSlug] = useState(defaultProduct.slug);
@@ -646,7 +649,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     PRODUCTS.find((p) => p.slug === productSlug) || PRODUCTS[0];
   const localizedSelected = getLocalizedProduct(selectedProduct, lang);
 
-  // Show only add-ons that match the selected board (3-piece vs 2-piece) and width (26 cm vs 30 cm)
+  // Show only add-ons that match the selected board and width (26 cm vs 30 cm)
   const compatibleAccessories = OFFICIAL_ACCESSORIES.filter((acc) => {
     if (
       acc.compatibleWith !== "all" &&
@@ -654,10 +657,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     ) {
       return false;
     }
-    if (acc.id === "wall-panel-standard-2pc" && boardWidth !== "standard") {
+    if (
+      (acc.id === "wall-panel-standard-2pc" || acc.id === "wall-panel-solid-standard") &&
+      boardWidth !== "standard"
+    ) {
       return false;
     }
-    if (acc.id === "wall-panel-wide-2pc" && boardWidth !== "wide") {
+    if (
+      (acc.id === "wall-panel-wide-2pc" || acc.id === "wall-panel-solid-wide") &&
+      boardWidth !== "wide"
+    ) {
       return false;
     }
     return true;
@@ -690,6 +699,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         if (id === "wall-panel-wide-2pc" && boardWidth === "standard") {
           changed = true;
           return "wall-panel-standard-2pc";
+        }
+        if (id === "wall-panel-solid-standard" && boardWidth === "wide") {
+          changed = true;
+          return "wall-panel-solid-wide";
+        }
+        if (id === "wall-panel-solid-wide" && boardWidth === "standard") {
+          changed = true;
+          return "wall-panel-solid-standard";
         }
         return id;
       });
@@ -775,9 +792,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
       >
         {IS_UKRAINE && (
-          <optgroup label="Міста та області України (Нова Пошта • 1–3 дні)">
+          <optgroup label="Міста та області України (Нова Пошта • 3–5 робочих днів)">
             <option value="Київ та Київська область (Нова Пошта)">
-              Київ та Київська область — 1 день (самовивіз або Нова Пошта)
+              Київ та Київська область — 3–5 робочих днів (або самовивіз)
             </option>
             {UA_CITIES.map((ua) => (
               <option key={ua.code} value={`${ua.name} (${ua.code})`}>
@@ -846,7 +863,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       return (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs leading-relaxed text-emerald-950">
           <p className="font-bold">
-            Пряма доставка Новою Поштою по Україні (1–3 дні) • 0 ₴ доплата за доставку
+            Доставка по Україні (3–5 робочих днів) • Ціна напряму від виробника
           </p>
           <p className="mt-1 text-emerald-900">
             Також доступний самовивіз у Києві та Одесі. У комплекті — настінне кріплення, петля Гліссона, паспорт і гарантія виробника.
@@ -1255,13 +1272,22 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                           {formatWeightLimit(p.weightLimitLbs, lang)}
                         </p>
                         <p className="mt-2 text-xs font-extrabold text-teal-800 sm:text-sm">
-                          {formatUSD(p.directPriceUsd, lang)} {ow.directShort} •{" "}
-                          {formatUSD(p.expressPriceUsd, lang)} {ow.caExpressShort}
+                          {IS_EUROPE || IS_UKRAINE
+                            ? `${formatUSD(p.directPriceUsd, lang)} ${ow.directShort}`
+                            : `${formatUSD(p.directPriceUsd, lang)} ${ow.directShort} • ${formatUSD(p.expressPriceUsd, lang)} ${ow.caExpressShort}`}
                         </p>
                       </button>
                     );
                   })}
                 </div>
+                {IS_EUROPE && productSlug === "1-piece-solid-board" && (
+                  <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
+                    <p className="font-extrabold">{EU_PRIVATE_CARRIER_CALLOUT[lang].title}</p>
+                    <p className="mt-1 leading-relaxed text-amber-900">
+                      {EU_PRIVATE_CARRIER_CALLOUT[lang].body}
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* 2. Width & Finish */}
@@ -1946,13 +1972,13 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   : f.continueStep2}
               </span>
             </button>
-            <div className="grid grid-cols-2 gap-2">
+            <div className={`grid gap-2 ${SITE_CONFIG.viberHref ? "grid-cols-3" : "grid-cols-2"}`}>
               <a
                 href={SITE_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-location="order_summary"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 <span>WhatsApp</span>
@@ -1962,11 +1988,23 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-location="order_summary_telegram"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1b8cc2]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1b8cc2]"
               >
                 <TelegramIcon className="h-4 w-4 shrink-0" />
                 <span>Telegram</span>
               </a>
+              {SITE_CONFIG.viberHref && (
+                <a
+                  href={SITE_CONFIG.viberHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location="order_summary_viber"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#7360F2] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#5f4be3]"
+                >
+                  <ViberIcon className="h-4 w-4 shrink-0" />
+                  <span>Viber</span>
+                </a>
+              )}
             </div>
             <a
               href={`mailto:${SITE_CONFIG.ordersEmail}`}

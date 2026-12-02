@@ -28,6 +28,7 @@ import { sendEcommerceEvent } from "@/lib/gtm";
 import {
   ACCESSORIES_SECTION_COPY,
   CATALOG_SECTION_COPY,
+  EU_PRIVATE_CARRIER_CALLOUT,
   getLocalizedFinish,
   getLocalizedProduct,
 } from "@/i18n/locales/catalog";
@@ -291,6 +292,15 @@ export function ProductCard({
           ))}
         </ul>
 
+        {IS_EUROPE && product.slug === "1-piece-solid-board" && (
+          <div className="mt-4 rounded-xl border border-amber-300/80 bg-amber-50/90 p-3 text-xs text-amber-950">
+            <p className="font-extrabold">{EU_PRIVATE_CARRIER_CALLOUT[lang].title}</p>
+            <p className="mt-1 leading-relaxed text-amber-900">
+              {EU_PRIVATE_CARRIER_CALLOUT[lang].body}
+            </p>
+          </div>
+        )}
+
         <div className="mt-auto pt-5">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
             <div className="flex items-baseline justify-between gap-2">
@@ -453,35 +463,83 @@ export function ProductCatalogSection({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleHsaSavings}
-          aria-pressed={applyHsaSavings}
-          className={`inline-flex cursor-pointer items-center gap-2 self-start rounded-2xl border px-4 py-2.5 text-xs font-bold transition md:self-auto ${
-            applyHsaSavings
-              ? "border-emerald-600 bg-emerald-50 text-emerald-900"
-              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
-          }`}
-        >
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <span>
-            {applyHsaSavings
-              ? dict.nav.hsaToggleActive
-              : dict.nav.hsaToggleLabel}
-          </span>
-        </button>
+        {!IS_EUROPE && !IS_UKRAINE && (
+          <button
+            type="button"
+            onClick={toggleHsaSavings}
+            aria-pressed={applyHsaSavings}
+            className={`inline-flex cursor-pointer items-center gap-2 self-start rounded-2xl border px-4 py-2.5 text-xs font-bold transition md:self-auto ${
+              applyHsaSavings
+                ? "border-emerald-600 bg-emerald-50 text-emerald-900"
+                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+            }`}
+          >
+            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+            <span>
+              {applyHsaSavings
+                ? dict.nav.hsaToggleActive
+                : dict.nav.hsaToggleLabel}
+            </span>
+          </button>
+        )}
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
-        {PRODUCTS.map((product) => (
-          <ProductCard
-            key={product.slug}
-            product={product}
-            lang={lang}
-            headingLevel={SubHeadingTag}
-          />
-        ))}
-      </div>
+      {IS_UKRAINE && PRODUCTS.length > 2 ? (
+        <div className="mt-10 space-y-10">
+          <div className="mx-auto max-w-3xl rounded-3xl border-2 border-emerald-500/40 bg-gradient-to-b from-emerald-50/60 to-white p-4 shadow-md sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-emerald-950 px-4 py-2.5 text-xs font-bold text-emerald-200">
+              <span>
+                {lang === "ru"
+                  ? "Выбор №1 в Украине • Цельная панель из 1 части (самая выгодная цена и доставка)"
+                  : lang === "uk"
+                  ? "Вибір №1 в Україні • Цільна панель з 1 частини (найнижча ціна та доставка)"
+                  : "#1 Choice in Ukraine • 1-Piece Solid Evminov Board (Best Value)"}
+              </span>
+              <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-black text-white">
+                9 550 ₴ / 10 000 ₴
+              </span>
+            </div>
+            <ProductCard
+              product={PRODUCTS[0]}
+              lang={lang}
+              headingLevel={SubHeadingTag}
+            />
+          </div>
+
+          <div>
+            <div className="mb-5 text-center">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                {lang === "ru"
+                  ? "Разборные и компактные модели — если нужна перевозка"
+                  : lang === "uk"
+                  ? "Розбірні та компактні моделі — якщо потрібне транспортування"
+                  : "Demountable & Compact Models"}
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+              {PRODUCTS.slice(1).map((product) => (
+                <ProductCard
+                  key={product.slug}
+                  product={product}
+                  lang={lang}
+                  headingLevel={SubHeadingTag}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
+          {PRODUCTS.map((product) => (
+            <ProductCard
+              key={product.slug}
+              product={product}
+              lang={lang}
+              headingLevel={SubHeadingTag}
+            />
+          ))}
+        </div>
+      )}
 
       {/* International Courier Delivery (~2 Weeks) & 1-Year Warranty Strip */}
       <div className="mx-auto mt-6 flex max-w-5xl items-center justify-center gap-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-center text-xs font-bold text-teal-950 sm:text-sm">
@@ -489,7 +547,7 @@ export function ProductCatalogSection({
         <span>{acc.shippingBanner}</span>
       </div>
 
-      {/* Official US & Canada Accessories Lineup (6 Items) */}
+      {/* Official Accessories Lineup */}
       <div className="mt-14">
         <div className="max-w-3xl">
           <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
@@ -504,8 +562,10 @@ export function ProductCatalogSection({
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {OFFICIAL_ACCESSORIES.map((item) => {
             const targetProduct =
-              item.compatibleWith === "2-piece-folding-board"
-                ? "2-piece-folding-board"
+              item.compatibleWith !== "all"
+                ? item.compatibleWith
+                : IS_UKRAINE
+                ? "1-piece-solid-board"
                 : "3-piece-travel-board";
             const orderHref = `${getLocalizedHref("/order/", lang)}?product=${targetProduct}&addon=${item.id}&step=1#order-form`;
             return (

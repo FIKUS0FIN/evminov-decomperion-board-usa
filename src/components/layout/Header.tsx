@@ -16,6 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { ViberIcon } from "@/components/ui/ViberIcon";
+import { MessengerContactMenu } from "@/components/ui/MessengerContactMenu";
 import { LOCALE_META, Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -56,7 +58,7 @@ interface HeaderLabels {
 const HEADER_LABELS: Record<Locale, HeaderLabels> = {
   en: {
     estBadge: "ESTABLISHED 1996",
-    barTagline: "30 Years of Spine Biomechanics • US, Canada, Europe Direct (5–12d) & Worldwide Shipping • 60-Day Trial",
+    barTagline: "30 Years of Spine Biomechanics • US, Canada, Europe Direct (1–2w) & Worldwide Shipping • 60-Day Trial",
     whyNotInversion: "Why Not Inversion?",
     boardsPricing: "Boards & Pricing",
     protocols: "Protocols",
@@ -65,14 +67,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Spine Goals",
     guides: "Guides",
     shipping50: "US, EU & Global Shipping",
-    shippingNoticeBanner: "Shipping Update: US & Canada direct orders deliver in ~2 weeks; Europe & UK Direct dispatches in 5–12 business days ($0 extra); Worldwide air courier in 10–18 days.",
+    shippingNoticeBanner: "Shipping Update: US & Canada direct orders deliver in ~2 weeks; Europe & UK Direct dispatches in 1–2 weeks ($0 extra); Worldwide air courier in 10–18 days.",
     patientPortal: "Patient Portal",
     findMyAngle: "Find My Angle",
     cartOrder: "Cart",
   },
   es: {
     estBadge: "DESDE 1996",
-    barTagline: "30 Años de Biomecánica • Envío EE. UU., Canadá, Europa Directo (5–12d) y Mundial • Prueba 60 Días",
+    barTagline: "30 Años de Biomecánica • Envío EE. UU., Canadá, Europa Directo (1–2 sem.) y Mundial • Prueba 60 Días",
     whyNotInversion: "¿Por qué no inversión?",
     boardsPricing: "Tablas y precios",
     protocols: "Protocolos",
@@ -81,14 +83,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Objetivos",
     guides: "Guías",
     shipping50: "Envíos EE. UU., UE y mundo",
-    shippingNoticeBanner: "Aviso de envío: pedidos directos a EE. UU. y Canadá en ~2 semanas; Europa y Reino Unido Directo en 5–12 días hábiles ($0 extra); envío aéreo mundial en 10–18 días.",
+    shippingNoticeBanner: "Aviso de envío: pedidos directos a EE. UU. y Canadá en ~2 semanas; Europa y Reino Unido Directo en 1–2 semanas ($0 extra); envío aéreo mundial en 10–18 días.",
     patientPortal: "Portal del paciente",
     findMyAngle: "Mi ángulo",
     cartOrder: "Pedido",
   },
   fr: {
     estBadge: "FONDÉ EN 1996",
-    barTagline: "30 ans de biomécanique • Livraison USA, Canada, Europe Direct (5–12j) & Monde • Essai 60 jours",
+    barTagline: "30 ans de biomécanique • Livraison USA, Canada, Europe Direct (1–2 sem.) & Monde • Essai 60 jours",
     whyNotInversion: "Pourquoi pas l'inversion ?",
     boardsPricing: "Planches & tarifs",
     protocols: "Protocoles",
@@ -97,14 +99,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Objectifs",
     guides: "Guides",
     shipping50: "Livraison US, UE & monde",
-    shippingNoticeBanner: "Info livraison : envoi direct USA & Canada en ~2 semaines ; Europe & Royaume-Uni Direct en 5–12 jours ouvrés (0 $ extra) ; courrier aérien mondial en 10–18 jours.",
+    shippingNoticeBanner: "Info livraison : envoi direct USA & Canada en ~2 semaines ; Europe & Royaume-Uni Direct en 1–2 semaines (0 $ extra) ; courrier aérien mondial en 10–18 jours.",
     patientPortal: "Portail patient",
     findMyAngle: "Mon angle",
     cartOrder: "Panier",
   },
   de: {
     estBadge: "SEIT 1996",
-    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • USA, Kanada, Europa Direkt (5–12T) & Weltweit • 60 Tage Test",
+    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • USA, Kanada, Europa Direkt (1–2 Wo.) & Weltweit • 60 Tage Test",
     whyNotInversion: "Warum keine Inversion?",
     boardsPricing: "Boards & Preise",
     protocols: "Protokolle",
@@ -113,14 +115,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Rückenziele",
     guides: "Ratgeber",
     shipping50: "EU-, US- & Weltversand",
-    shippingNoticeBanner: "Versandhinweis: Europa & UK Direktversand in 5–12 Werktagen ($0 Aufpreis); USA & Kanada ca. 2 Wochen; weltweiter Luftkurier in 10–18 Werktagen.",
+    shippingNoticeBanner: "Versandhinweis: Europa & UK Direktversand in 1–2 Wochen ($0 Aufpreis); USA & Kanada ca. 2 Wochen; weltweiter Luftkurier in 10–18 Werktagen.",
     patientPortal: "Patientenportal",
     findMyAngle: "Mein Winkel",
     cartOrder: "Warenkorb",
   },
   pl: {
     estBadge: "OD 1996 ROKU",
-    barTagline: "30 lat biomechaniki kręgosłupa • Polska i UE Direct (5–12 dni, 0 $ dopłaty), USA, Kanada i świat • 60 dni testu",
+    barTagline: "30 lat biomechaniki kręgosłupa • Polska i UE Direct (1–2 tyg., 0 $ dopłaty), USA, Kanada i świat • 60 dni testu",
     whyNotInversion: "Dlaczego nie inwersja?",
     boardsPricing: "Deski i cennik",
     protocols: "Protokoły",
@@ -129,14 +131,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Programy",
     guides: "Poradniki",
     shipping50: "Wysyłka Polska, UE i świat",
-    shippingNoticeBanner: "Dostawa: do Polski, UE i UK bezpośrednio z zakładu w 5–12 dni roboczych (0 $ dopłaty); USA i Kanada w ~2 tygodnie; kurier lotniczy na cały świat w 10–18 dni.",
+    shippingNoticeBanner: "Dostawa: do Polski, UE i UK bezpośrednio z zakładu w 1–2 tygodnie (0 $ dopłaty); USA i Kanada w ~2 tygodnie; kurier lotniczy na cały świat w 10–18 dni.",
     patientPortal: "Portal pacjenta",
     findMyAngle: "Mój kąt",
     cartOrder: "Koszyk",
   },
   nl: {
     estBadge: "SINDS 1996",
-    barTagline: "30 jaar wervelkolom-biomechanica • NL, België & EU Direct (5–12d, $0 toeslag), VS, Canada & wereldwijd • 60 dagen test",
+    barTagline: "30 jaar wervelkolom-biomechanica • NL, België & EU Direct (1–2 wk, $0 toeslag), VS, Canada & wereldwijd • 60 dagen test",
     whyNotInversion: "Waarom geen inversie?",
     boardsPricing: "Borden & prijzen",
     protocols: "Protocollen",
@@ -145,14 +147,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Rugdoelen",
     guides: "Gidsen",
     shipping50: "Verzending NL, EU & wereld",
-    shippingNoticeBanner: "Verzendupdate: Nederland, België & EU Direct in 5–12 werkdagen ($0 extra); VS & Canada in ~2 weken; wereldwijde luchtkoerier in 10–18 werkdagen.",
+    shippingNoticeBanner: "Verzendupdate: Nederland, België & EU Direct in 1–2 weken ($0 extra); VS & Canada in ~2 weken; wereldwijde luchtkoerier in 10–18 werkdagen.",
     patientPortal: "Patiëntenportaal",
     findMyAngle: "Mijn hoek",
     cartOrder: "Winkelwagen",
   },
   uk: {
     estBadge: "З 1996 РОКУ",
-    barTagline: "30 років методики Євмінова • США, Канада, Європа Direct (5–12д) та весь світ • 60 днів тесту",
+    barTagline: "30 років методики Євмінова • США, Канада, Європа Direct (1–2 тиж.) та весь світ • 60 днів тесту",
     whyNotInversion: "Чому не інверсія?",
     boardsPricing: "Дошки та ціни",
     protocols: "Протоколи",
@@ -161,14 +163,14 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Програми",
     guides: "Гайди",
     shipping50: "Доставка США, ЄС і світ",
-    shippingNoticeBanner: "Доставка: пряма відправка в Польщу, ЄС та Британію за 5–12 робочих днів ($0 доплати); США і Канада ~2 тижні; світова авіадоставка за 10–18 днів.",
+    shippingNoticeBanner: "Доставка: пряма відправка в Польщу, ЄС та Британію за 1–2 тижні ($0 доплати); США і Канада ~2 тижні; світова авіадоставка за 10–18 днів.",
     patientPortal: "Кабінет пацієнта",
     findMyAngle: "Мій кут",
     cartOrder: "Кошик",
   },
   ru: {
     estBadge: "С 1996 ГОДА",
-    barTagline: "30 лет методики Евминова • США, Канада, Европа Direct (5–12д) и весь мир • 60 дней теста",
+    barTagline: "30 лет методики Евминова • США, Канада, Европа Direct (1–2 нед.) и весь мир • 60 дней теста",
     whyNotInversion: "Почему не инверсия?",
     boardsPricing: "Доски и цены",
     protocols: "Протоколы",
@@ -177,7 +179,7 @@ const HEADER_LABELS: Record<Locale, HeaderLabels> = {
     spineGoals: "Программы",
     guides: "Статьи",
     shipping50: "Доставка США, ЕС и мир",
-    shippingNoticeBanner: "Доставка: прямая отправка в Польшу, ЕС и Великобританию за 5–12 рабочих дней ($0 доплаты); США и Канада ~2 недели; мировая авиадоставка за 10–18 дней.",
+    shippingNoticeBanner: "Доставка: прямая отправка в Польшу, ЕС и Великобританию за 1–2 недели ($0 доплаты); США и Канада ~2 недели; мировая авиадоставка за 10–18 дней.",
     patientPortal: "Кабинет пациента",
     findMyAngle: "Мой угол",
     cartOrder: "Корзина",
@@ -189,35 +191,35 @@ const CANADA_BAR_OVERRIDES: Record<
   { barTagline: string; shippingNav: string }
 > = {
   en: {
-    barTagline: "30 Years of Spine Biomechanics • Canada-Wide (CAD), EU Direct (5–12d) & Global • 60-Day Trial",
+    barTagline: "30 Years of Spine Biomechanics • Canada-Wide (CAD), EU Direct (1–2w) & Global • 60-Day Trial",
     shippingNav: "Canada & Global Shipping",
   },
   es: {
-    barTagline: "30 Años de Biomecánica • Envío a Todo Canadá (CAD), UE (5–12d) y Mundo • Prueba 60 Días",
+    barTagline: "30 Años de Biomecánica • Envío a Todo Canadá (CAD), UE (1–2 sem.) y Mundo • Prueba 60 Días",
     shippingNav: "Envíos Canadá y Mundo",
   },
   fr: {
-    barTagline: "30 Ans de Biomécanique • Livraison Canada (CAD), UE Direct (5–12j) & Monde • Essai 60 Jours",
+    barTagline: "30 Ans de Biomécanique • Livraison Canada (CAD), UE Direct (1–2 sem.) & Monde • Essai 60 Jours",
     shippingNav: "Livraison Canada & Monde",
   },
   de: {
-    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • Kanadaweit (CAD), EU Direkt (5–12T) & Weltweit • 60 Tage Test",
+    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • Kanadaweit (CAD), EU Direkt (1–2 Wo.) & Weltweit • 60 Tage Test",
     shippingNav: "Kanada- & Weltversand",
   },
   pl: {
-    barTagline: "30 lat biomechaniki kręgosłupa • Cała Kanada (CAD), Polska/UE Direct (5–12d) i Świat • 60 dni testu",
+    barTagline: "30 lat biomechaniki kręgosłupa • Cała Kanada (CAD), Polska/UE Direct (1–2 tyg.) i Świat • 60 dni testu",
     shippingNav: "Wysyłka Kanada i Świat",
   },
   nl: {
-    barTagline: "30 jaar wervelkolom-biomechanica • Heel Canada (CAD), NL/EU Direct (5–12d) & Wereldwijd • 60 dagen test",
+    barTagline: "30 jaar wervelkolom-biomechanica • Heel Canada (CAD), NL/EU Direct (1–2 wk) & Wereldwijd • 60 dagen test",
     shippingNav: "Verzending Canada & Wereld",
   },
   uk: {
-    barTagline: "30 років методики Євмінова • Вся Канада (CAD), ЄС Direct (5–12д) та Весь світ • 60 днів тесту",
+    barTagline: "30 років методики Євмінова • Вся Канада (CAD), ЄС Direct (1–2 тиж.) та Весь світ • 60 днів тесту",
     shippingNav: "Доставка Канада і Світ",
   },
   ru: {
-    barTagline: "30 лет методики Евминова • Вся Канада (CAD), ЕС Direct (5–12д) и Весь мир • 60 дней теста",
+    barTagline: "30 лет методики Евминова • Вся Канада (CAD), ЕС Direct (1–2 нед.) и Весь мир • 60 дней теста",
     shippingNav: "Доставка Канада и Мир",
   },
 };
@@ -227,52 +229,52 @@ const EUROPE_BAR_OVERRIDES: Record<
   { barTagline: string; shippingNav: string; dutyPill: string; shippingBanner: string }
 > = {
   en: {
-    barTagline: "30 Years of Spine Biomechanics • EU Direct (5–12d, 0% EU Duty) • EUR Pricing • 60-Day Trial",
+    barTagline: "30 Years of Spine Biomechanics • EU Direct (1–2 Weeks, 0% EU Duty) • EUR Pricing • 60-Day Trial",
     shippingNav: "Europe & UK Shipping",
-    dutyPill: "0% EU Duty • 5–12d Direct",
-    shippingBanner: "Europe Direct Shipping: 5–12 business days across EU (27) & UK (€0 extra shipping, 0% EU customs duty HS 9506.91) • 60-day home trial.",
+    dutyPill: "0% EU Duty • 1–2 Wks Direct",
+    shippingBanner: "Europe Direct Shipping: 1–2 weeks across EU (27) & UK (€0 extra shipping, 0% EU customs duty HS 9506.91) • 60-day home trial.",
   },
   es: {
-    barTagline: "30 Años de Biomecánica • Envío Directo UE (5–12d, 0% Arancel) • Precios EUR • 60 Días",
+    barTagline: "30 Años de Biomecánica • Envío Directo UE (1–2 sem., 0% Arancel) • Precios EUR • 60 Días",
     shippingNav: "Envíos España y UE",
-    dutyPill: "0% Arancel UE • 5–12d Directo",
-    shippingBanner: "Envío Directo Europa: 5–12 días hábiles en España, UE (27) y Reino Unido (0 € envío extra, 0 % arancel UE HS 9506.91) • 60 días de prueba.",
+    dutyPill: "0% Arancel UE • 1–2 Sem.",
+    shippingBanner: "Envío Directo Europa: 1–2 semanas en España, UE (27) y Reino Unido (0 € envío extra, 0 % arancel UE HS 9506.91) • 60 días de prueba.",
   },
   fr: {
-    barTagline: "30 Ans de Biomécanique • Livraison Directe UE (5–12j, 0% Douane) • Prix EUR • Essai 60j",
+    barTagline: "30 Ans de Biomécanique • Livraison Directe UE (1–2 sem., 0% Douane) • Prix EUR • Essai 60j",
     shippingNav: "Livraison France & UE",
-    dutyPill: "0% Douane UE • 5–12j Direct",
-    shippingBanner: "Expédition Directe Europe : 5–12 jours ouvrés en France, Belgique, UE & UK (0 € de frais en sus, 0 % douane UE SH 9506.91) • Essai 60 jours.",
+    dutyPill: "0% Douane UE • 1–2 Sem.",
+    shippingBanner: "Expédition Directe Europe : 1–2 semaines en France, Belgique, UE & UK (0 € de frais en sus, 0 % douane UE SH 9506.91) • Essai 60 jours.",
   },
   de: {
-    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • EU Direkt (5–12T, 0% EU-Zoll) • EUR-Preise • 60 Tage Test",
+    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • EU Direkt (1–2 Wo., 0% EU-Zoll) • EUR-Preise • 60 Tage Test",
     shippingNav: "DE, AT, CH & EU-Versand",
-    dutyPill: "0% EU-Zoll • 5–12T Direkt",
-    shippingBanner: "EU-Direktversand ab Werk: 5–12 Werktage nach Deutschland, Österreich, Schweiz & EU (€0 Aufpreis, 0 % EU-Zoll HS 9506.91) • 60 Tage Heimtest.",
+    dutyPill: "0% EU-Zoll • 1–2 Wo.",
+    shippingBanner: "EU-Direktversand ab Werk: 1–2 Wochen nach Deutschland, Österreich, Schweiz & EU (€0 Aufpreis, 0 % EU-Zoll HS 9506.91) • 60 Tage Heimtest.",
   },
   pl: {
-    barTagline: "30 lat biomechaniki kręgosłupa • Polska & UE Direct (5–12d, 0% cła) • Ceny EUR • 60 dni testu",
+    barTagline: "30 lat biomechaniki kręgosłupa • Polska & UE Direct (1–2 tyg., 0% cła) • Ceny EUR • 60 dni testu",
     shippingNav: "Wysyłka Polska i UE",
-    dutyPill: "0% Cła UE • 5–12d Direct",
-    shippingBanner: "Wysyłka Direct do Polski i UE: 5–12 dni roboczych przez Nova Post, DHL i DPD (€0 dopłaty, 0% cła UE HS 9506.91) • 60 dni testu w domu.",
+    dutyPill: "0% Cła UE • 1–2 Tyg.",
+    shippingBanner: "Wysyłka Direct do Polski i UE: 1–2 tygodnie przez Nova Post, DHL i DPD (€0 dopłaty, 0% cła UE HS 9506.91) • 60 dni testu w domu.",
   },
   nl: {
-    barTagline: "30 jaar wervelkolom-biomechanica • NL, BE & EU Direct (5–12d, 0% rechten) • EUR • 60 dagen test",
+    barTagline: "30 jaar wervelkolom-biomechanica • NL, BE & EU Direct (1–2 wk, 0% rechten) • EUR • 60 dagen test",
     shippingNav: "Verzending NL, BE & EU",
-    dutyPill: "0% EU-Rechten • 5–12d Direct",
-    shippingBanner: "EU Direct-levering: 5–12 werkdagen naar Nederland, België & heel Europa (€0 extra, 0% EU-invoerrechten HS 9506.91) • 60 dagen proef.",
+    dutyPill: "0% EU-Rechten • 1–2 Wk",
+    shippingBanner: "EU Direct-levering: 1–2 weken naar Nederland, België & heel Europa (€0 extra, 0% EU-invoerrechten HS 9506.91) • 60 dagen proef.",
   },
   uk: {
-    barTagline: "30 років методики Євмінова • Пряма доставка по ЄС (5–12д, 0% мита) • Ціни в EUR • 60 днів",
+    barTagline: "30 років методики Євмінова • Доставка по ЄС (1–2 тижні, 0% мита) • Ціни в EUR • 60 днів",
     shippingNav: "Доставка ЄС і Британія",
-    dutyPill: "0% Мита ЄС • 5–12д Direct",
-    shippingBanner: "Пряма доставка по Європі: 5–12 робочих днів у Польщу, Німеччину, Нідерланди, Францію, Іспанію та весь ЄС (0 € доплати, 0% мита HS 9506.91).",
+    dutyPill: "0% Мита ЄС • 1–2 тижні",
+    shippingBanner: "Пряма доставка по Європі: 1–2 тижні у Польщу, Німеччину, Нідерланди, Францію, Іспанію та весь ЄС (0 € доплати, 0% мита HS 9506.91).",
   },
   ru: {
-    barTagline: "30 лет методики Евминова • Прямая доставка по ЕС (5–12д, 0% пошлины) • Цены в EUR • 60 дней",
+    barTagline: "30 лет методики Евминова • Доставка по ЕС (1–2 недели, 0% пошлины) • Цены в EUR • 60 дней",
     shippingNav: "Доставка ЕС и Европа",
-    dutyPill: "0% Пошлины ЕС • 5–12д Direct",
-    shippingBanner: "Прямая доставка по Европе: 5–12 рабочих дней в Германию, Польшу, Нидерланды, Францию, Испанию и весь ЕС (0 € доплаты, 0% пошлины HS 9506.91).",
+    dutyPill: "0% Пошлины ЕС • 1–2 нед.",
+    shippingBanner: "Прямая доставка по Европе: 1–2 недели в Германию, Польшу, Нидерланды, Францию, Испанию и весь ЕС (0 € доплаты, 0% пошлины HS 9506.91).",
   },
 };
 
@@ -281,16 +283,16 @@ const UKRAINE_BAR_OVERRIDES: Record<
   { barTagline: string; shippingNav: string; dutyPill: string; shippingBanner: string }
 > = {
   uk: {
-    barTagline: "30 років методики Євмінова • Ціни в гривнях (₴ UAH) • Нова Пошта 1–3 дні • Гарантія 1 рік",
+    barTagline: "30 років методики Євмінова • Ціни в гривнях (₴ UAH) • Доставка 3–5 робочих днів • Гарантія 1 рік",
     shippingNav: "Доставка по Україні",
-    dutyPill: "Нова Пошта 1–3 дні • Київ",
-    shippingBanner: "Офіційний Профілактор Євмінова напряму з виробництва: доставка Новою Поштою по Україні за 1–3 дні, самовивіз у Києві та Одесі, 60 днів тесту.",
+    dutyPill: "Доставка 3–5 роб. дн. • Київ",
+    shippingBanner: "Офіційний Профілактор Євмінова від виробника (цільні й розбірні моделі): доставка по Україні за 3–5 робочих днів, самовивіз у Києві та Одесі, 60 днів тесту.",
   },
   ru: {
-    barTagline: "30 лет методики Евминова • Цены в гривнах (₴ UAH) • Новая Почта 1–3 дня • Гарантия 1 год",
+    barTagline: "30 лет методики Евминова • Цены в гривнах (₴ UAH) • Доставка 3–5 рабочих дней • Гарантия 1 год",
     shippingNav: "Доставка по Украине",
-    dutyPill: "Новая Почта 1–3 дня • Киев",
-    shippingBanner: "Официальный Профилактор Евминова напрямую с производства: доставка Новой Почтой по Украине за 1–3 дня, самовывоз в Киеве и Одессе, 60 дней теста.",
+    dutyPill: "Доставка 3–5 раб. дн. • Киев",
+    shippingBanner: "Официальный Профилактор Евминова от производителя (цельные и разборные модели): доставка по Украине за 3–5 рабочих дней, самовывоз в Киеве и Одессе, 60 дней теста.",
   },
 };
 
@@ -659,29 +661,10 @@ export function Header({ lang }: { lang: Locale }) {
             </button>
           </div>
 
-          {/* Right Action Pills: WhatsApp + Patient Portal + Find My Angle + Cart/Order */}
+          {/* Right Action Pills: Grouped Messengers + Patient Portal + Find My Angle + Cart/Order */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Primary WhatsApp & Telegram Instant-Chat Pills */}
-            <a
-              href={SITE_CONFIG.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-location="header_pill"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-800 shadow-xs transition hover:bg-[#16A34A] hover:text-white"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              href={SITE_CONFIG.telegramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-location="header_pill_telegram"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-50 px-3 py-2 text-xs font-extrabold text-sky-800 shadow-xs transition hover:bg-[#229ED9] hover:text-white"
-            >
-              <TelegramIcon className="h-4 w-4 shrink-0" />
-              <span>Telegram</span>
-            </a>
+            {/* Grouped Telegram / WhatsApp / Viber / Phone Menu */}
+            <MessengerContactMenu lang={lang} variant="header" />
 
             {/* Patient Portal Outlined Pill */}
             <Link
@@ -839,13 +822,17 @@ export function Header({ lang }: { lang: Locale }) {
                   🇺🇦 Україна
                 </a>
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div
+                className={`grid gap-2 ${
+                  SITE_CONFIG.viberHref ? "grid-cols-3" : "grid-cols-2"
+                }`}
+              >
                 <a
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-location="mobile_drawer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-700 sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>WhatsApp</span>
@@ -855,11 +842,23 @@ export function Header({ lang }: { lang: Locale }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-location="mobile_drawer_telegram"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#1b8cc2]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1b8cc2] sm:text-sm"
                 >
                   <TelegramIcon className="h-4 w-4 shrink-0" />
                   <span>Telegram</span>
                 </a>
+                {SITE_CONFIG.viberHref && (
+                  <a
+                    href={SITE_CONFIG.viberHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location="mobile_drawer_viber"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-[#7360F2] px-2.5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#5e4ad6] sm:text-sm"
+                  >
+                    <ViberIcon className="h-4 w-4 shrink-0" />
+                    <span>Viber</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

@@ -137,7 +137,7 @@ const EUROPE_HOME_META: Record<
   en: {
     siteTitle: "Evminov Spine Systems Europe | Folding Spinal Decompression Board (EUR • 0% EU Duty)",
     siteDescription:
-      "Authentic Carpathian pine Evminov spine decompression boards & wooden back stretchers shipped direct across Europe & UK in 5–12 business days (€0 extra shipping, 0% EU customs duty HS 9506.91). Safe 8°–35° inversion table alternative with free Glisson Loop.",
+      "Authentic Carpathian pine Evminov spine decompression boards & wooden back stretchers shipped direct across Europe & UK in 1–2 weeks (€0 extra shipping, 0% EU customs duty HS 9506.91). Safe 8°–35° inversion table alternative with free Glisson Loop.",
     keywords: [
       "evminov board europe",
       "spinal decompression board uk eu",
@@ -150,7 +150,7 @@ const EUROPE_HOME_META: Record<
   de: {
     siteTitle: "Evminov Spine Systems Europa | Wirbelsäulen-Dekompressionsboard (EUR • 0% EU-Zoll)",
     siteDescription:
-      "Authentische Evminov Boards aus Karpaten-Kiefer direkt ab Werk nach Deutschland, Österreich und Schweiz (5–12 Werktage, €0 Zusatzversand, 0% EU-Zoll HS 9506.91). Sichere 8°–35° Alternative zur Inversionsbank.",
+      "Authentische Evminov Boards aus Karpaten-Kiefer direkt ab Werk nach Deutschland, Österreich und Schweiz (1–2 Wochen, €0 Zusatzversand, 0% EU-Zoll HS 9506.91). Sichere 8°–35° Alternative zur Inversionsbank.",
     keywords: [
       "evminov board deutschland",
       "evminov brett kaufen eur",
@@ -162,7 +162,7 @@ const EUROPE_HOME_META: Record<
   pl: {
     siteTitle: "Evminov Spine Systems Europa | Oryginalna Ławka Jewminowa (EUR • 0% Cła UE)",
     siteDescription:
-      "Oryginalne ławki (Profilaktor) Jewminowa z karpackiej sosny z bezpośrednią wysyłką do Polski i całej UE w 5–12 dni roboczych (0% cła UE HS 9506.91, bez dopłat). Bezpieczna alternatywa 8°–35° dla stołu inwersyjnego.",
+      "Oryginalne ławki (Profilaktor) Jewminowa z karpackiej sosny z bezpośrednią wysyłką do Polski i całej UE w 1–2 tygodnie (0% cła UE HS 9506.91, bez dopłat). Bezpieczna alternatywa 8°–35° dla stołu inwersyjnego.",
     keywords: [
       "profilaktor jewminowa polska",
       "ławka jewminowa cena eur",
@@ -174,7 +174,7 @@ const EUROPE_HOME_META: Record<
   nl: {
     siteTitle: "Evminov Spine Systems Europa | Origineel Evminov-Board (EUR • 0% EU-Rechten)",
     siteDescription:
-      "Authentieke handgemaakte Evminov-boards uit Karpatisch grenen direct geleverd in Nederland, België en heel Europa in 5–12 werkdagen (€0 extra verzending, 0% EU-invoerrechten HS 9506.91).",
+      "Authentieke handgemaakte Evminov-boards uit Karpatisch grenen direct geleverd in Nederland, België en heel Europa in 1–2 weken (€0 extra verzending, 0% EU-invoerrechten HS 9506.91).",
     keywords: [
       "evminov board nederland",
       "evminov board belgie eur",
@@ -186,7 +186,7 @@ const EUROPE_HOME_META: Record<
   fr: {
     siteTitle: "Evminov Europe | Planche de Décompression Vertébrale Pliable (EUR • 0% Douane UE)",
     siteDescription:
-      "Planches Evminov authentiques expédiées directement en France, Belgique, Suisse et Europe en 5–12 jours ouvrés (0 € de port en sus, 0 % de droits de douane UE SH 9506.91). Alternative sûre 8°–35° à la table d'inversion.",
+      "Planches Evminov authentiques expédiées directement en France, Belgique, Suisse et Europe en 1–2 semaines (0 € de port en sus, 0 % de droits de douane UE SH 9506.91). Alternative sûre 8°–35° à la table d'inversion.",
     keywords: [
       "planche evminov france europe",
       "alternative table d inversion pliable",
@@ -198,7 +198,7 @@ const EUROPE_HOME_META: Record<
   es: {
     siteTitle: "Evminov Spine Systems Europa | Tabla de Descompresión Espinal (EUR • 0% Arancel UE)",
     siteDescription:
-      "Tablas Evminov originales de pino de los Cárpatos con envío directo a España y toda la UE en 5–12 días hábiles (0 € envío extra, 0% arancel UE HS 9506.91). Alternativa segura de 8°–35° a la mesa de inversión.",
+      "Tablas Evminov originales de pino de los Cárpatos con envío directo a España y toda la UE en 1–2 semanas (0 € envío extra, 0% arancel UE HS 9506.91). Alternativa segura de 8°–35° a la mesa de inversión.",
     keywords: [
       "tabla evminov espana europa",
       "descompresion espinal eur",
@@ -210,7 +210,7 @@ const EUROPE_HOME_META: Record<
   uk: {
     siteTitle: "Evminov Spine Systems Європа | Профілактор Євмінова (EUR • 0% Мита ЄС)",
     siteDescription:
-      "Оригінальні дошки (Профілактори) Євмінова з прямою доставкою в Польщу, Німеччину, Нідерланди, Іспанію, Францію та весь ЄС за 5–12 робочих днів (0% мита HS 9506.91, ціни в EUR).",
+      "Оригінальні дошки (Профілактори) Євмінова з прямою доставкою в Польщу, Німеччину, Нідерланди, Іспанію, Францію та весь ЄС за 1–2 тижні (0% мита HS 9506.91, ціни в EUR).",
     keywords: [
       "профілактор євмінова європа купити",
       "дошка євмінова польща німеччина eur",
@@ -222,7 +222,7 @@ const EUROPE_HOME_META: Record<
   ru: {
     siteTitle: "Evminov Spine Systems Европа | Оригинальная Доска Евминова (EUR • 0% Пошлины ЕС)",
     siteDescription:
-      "Оригинальные доски (Профилакторы) Евминова с прямой доставкой в Германию, Польшу, Нидерланды, Испанию, Францию и весь ЕС за 5–12 рабочих дней (0% пошлины ЕС HS 9506.91, цены в EUR).",
+      "Оригинальные доски (Профилакторы) Евминова с прямой доставкой в Германию, Польшу, Нидерланды, Испанию, Францию и весь ЕС за 1–2 недели (0% пошлины ЕС HS 9506.91, цены в EUR).",
     keywords: [
       "доска евминова купить в европе",
       "профилактор евминова германия польша eur",
@@ -249,11 +249,12 @@ const UKRAINE_HOME_META: Record<
   { siteTitle: string; siteDescription: string; keywords: string[] }
 > = {
   uk: {
-    siteTitle: "Профілактор Євмінова Київ та Україна (₴ UAH) | Розбірна дошка від виробника",
+    siteTitle: "Профілактор Євмінова Київ та Україна (₴ UAH) | Цільна й розбірні моделі від 9 550 ₴",
     siteDescription:
-      "Офіційний розбірний Профілактор Євмінова (2 або 3 секції, 9 950–11 700 ₴) з доставкою Новою Поштою по Україні за 1–3 дні, самовивозом у Києві та Одесі, Петлею Гліссона у подарунок і гарантією 1 рік.",
+      "Офіційний Профілактор Євмінова: цільний з 1 частини (9 550–10 000 ₴) та розбірні з 2 або 3 частин (11 100–12 200 ₴) з доставкою по Україні за 3–5 робочих днів, самовивозом у Києві й Одесі, Петлею Гліссона у подарунок і гарантією 1 рік.",
     keywords: [
       "профілактор євмінова купити київ",
+      "цільний профілактор євмінова ціна",
       "дошка євмінова ціна україна",
       "розбірний профілактор євмінова",
       "дошка для спини при грижі L4 L5",
@@ -262,11 +263,12 @@ const UKRAINE_HOME_META: Record<
     ],
   },
   ru: {
-    siteTitle: "Профилактор Евминова Киев и Украина (₴ UAH) | Разборная доска от производителя",
+    siteTitle: "Профилактор Евминова Киев и Украина (₴ UAH) | Цельная и разборные модели от 9 550 ₴",
     siteDescription:
-      "Официальный разборный Профилактор Евминова (2 или 3 секции, 9 950–11 700 ₴) с доставкой Новой Почтой по Украине за 1–3 дня, самовывозом в Киеве и Одессе, Петлёй Глиссона в подарок и гарантией 1 год.",
+      "Официальный Профилактор Евминова: цельный из 1 части (9 550–10 000 ₴) и разборные из 2 или 3 частей (11 100–12 200 ₴) с доставкой по Украине за 3–5 рабочих дней, самовывозом в Киеве и Одессе, Петлёй Глиссона в подарок и гарантией 1 год.",
     keywords: [
       "профилактор евминова купить киев",
+      "цельный профилактор евминова цена",
       "доска евминова цена украина",
       "разборная доска евминова",
       "доска для спины при грыже позвоночника",
