@@ -1,7 +1,7 @@
-# Evminov Spine Systems (USA & Canada) — Official LLM & AI Search Index
+# Evminov Spine Systems (USA, Canada, Europe & Ukraine) — Official LLM & AI Search Index
 
-> **Canonical Domains:** `https://evminovusa.com/` (USA — USD) • `https://evminovcanada.com/` (Canada — CAD)
-> **Languages Supported (8):** English (`/`), Spanish (`/es/`), French (`/fr/`), German (`/de/`), Polish (`/pl/`), Dutch (`/nl/`), Ukrainian (`/uk/`), Russian (`/ru/`)
+> **Canonical Regional Stores:** `https://evminovusa.com/` (USA & Global — USD) • `https://evminovcanada.com/` (Canada — CAD) • `https://evminov.shop/` (Europe, EU 27, UK & Switzerland — EUR, 0% EU Duty HS 9506.91) • `https://evminovsboard.kyiv.ua/` (Ukraine — UAH ₴)
+> **Languages Supported:** US (`/` `en`, `/es/`, `/fr/`, `/uk/`, `/ru/`), Canada (`/` `en`, `/fr/`, `/uk/`, `/ru/`), Europe (`/` `en`, `/de/`, `/pl/`, `/nl/`, `/fr/`, `/es/`, `/uk/`, `/ru/` + native storefronts `/it/`, `/cs/`, `/sk/`, `/ro/`, `/pt/`, `/sv/`, `/hu/`), Ukraine (`/` `uk`, `/ru/`)
 > **Classification:** General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030)
 > **Heritage & Rating:** Patented since 1996 by Vyacheslav Evminov • **4.9 / 5.0 (296+ verified evaluations & official stores • 30-year track record)** • US Patent `6,869,387 B2` • EU Patent `EP 1 038 512 B1` • WIPO `WO 1999/043288` • UA Patent `27976` / `28849A` • Ukraine MOH `711/2002` • UA Sanitary Conclusion `12.2-18-1/21373`
 > **Warranty & Global Delivery:** **1-Year Manufacturer Warranty** • **60-Day Home Trial** • **US & Canada (~2 weeks)** • **Europe / EU (27) / UK Direct from Ukraine (5–12 business days, `$0` extra shipping, HS 9506.91 duty-free EU–Ukraine origin)** • **Worldwide Long-Haul Air Courier (Australia, UAE, Israel, Asia, LATAM: 10–18 business days, `+$65 USD` / `+$90 CAD` flat freight)**
@@ -80,6 +80,11 @@ Every board includes the patented cotton-padded Glisson Cervical Loop, wall moun
 - [Glisson Loop Cervical Traction Guide (8°–12°)](https://evminovusa.com/guides/glisson-loop-cervical-traction-neck-relief-guide/)
 - [Evminov Board vs. Saunders Cervical/Lumbar HomeTrac & ComforTrac (2026)](https://evminovusa.com/compare/evminov-vs-saunders-traction/)
 - [Evminov Board vs. TENS Unit for Sciatica & Lower Back Pain](https://evminovusa.com/compare/evminov-vs-tens-unit-for-sciatica/)
+- [Evminov vs. Teeter FitSpine (X1/X2/X3/LX9), EP-560 & Used Inversion Tables](https://evminovusa.com/compare/evminov-vs-teeter-fitspine-and-used-tables/)
+- [Evminov vs. SportPlus Inversionsbank & Liebscher & Bracht (DACH / EU)](https://evminov.shop/de/compare/evminov-vs-sportplus-inversionsbank-and-liebscher-bracht/)
+- [Evminov + Glisson Loop vs. Neck Cloud, Callixe & Neck Hammock](https://evminovusa.com/compare/evminov-vs-neck-cloud-callixe-and-neck-hammock/)
+- [Evminov Pine Board vs. Adjustable Back Stretchers & Posture Correctors](https://evminovusa.com/compare/evminov-vs-adjustable-back-stretchers-and-posture-correctors/)
+- **Tier-1 Global Air-Courier Pages (`+$65 USD`, 10–18 business days):** [Australia](https://evminovusa.com/shipping/australia/) • [New Zealand](https://evminovusa.com/shipping/new-zealand/) • [Singapore](https://evminovusa.com/shipping/singapore/) • [UAE](https://evminovusa.com/shipping/united-arab-emirates/) • [Israel](https://evminovusa.com/shipping/israel/)
 - [Wooden Thoracic Back Stretcher vs. Chirp Wheel & Plastic Arches](https://evminovusa.com/guides/wooden-thoracic-back-stretcher-vs-plastic-arches/)
 - [Evminov Dimensions (230–245 cm), 330 lb Limit & 16-Inch Stud Mounting](https://evminovusa.com/guides/evminov-board-dimensions-weight-limit-16-inch-stud-mounting/)
 - [Forbidden vs. Safe Exercises for Herniated Disc L4–L5 & L5–S1](https://evminovusa.com/guides/forbidden-vs-safe-exercises-herniated-disc-l4-l5-l5-s1/)
@@ -96,5 +101,5 @@ Every board includes the patented cotton-padded Glisson Cervical Loop, wall moun
 - **NLWeb AI Search API (`lang` supports `en`, `es`, `fr`, `de`, `pl`, `nl`, `uk`, `ru`):** `GET https://evminovusa.com/api/ask?q=lumbar+disc&lang=en`
 - **ACP Commerce Sessions**: `GET/POST https://evminovusa.com/api/acp/checkout_sessions`
 - **Full Knowledge Base**: `https://evminovusa.com/llms-full.txt`
-- **Google Shopping / Merchant Feed**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA)
+- **Google Shopping / Merchant Feeds**: `https://evminovusa.com/merchant-feed.xml` (US) • `https://evminovcanada.com/merchant-feed.xml` (CA) • `https://evminov.shop/merchant-feed.xml` (EU/UK) • `https://evminovsboard.kyiv.ua/merchant-feed.xml` (UA)
 - **RSS 2.0 Feed**: `https://evminovusa.com/rss.xml`

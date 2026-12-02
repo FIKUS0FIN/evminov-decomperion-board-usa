@@ -41,7 +41,7 @@ export const EU_LOCALES: readonly Locale[] = [
 
 export const UA_LOCALES: readonly Locale[] = ["uk", "ru"] as const;
 
-export const EU_WAVE1_LOCALES = ["it", "cs", "sk", "ro"] as const;
+export const EU_WAVE1_LOCALES = ["it", "cs", "sk", "ro", "pt", "sv", "hu"] as const;
 export type EuWave1Locale = (typeof EU_WAVE1_LOCALES)[number];
 export function isEuWave1Locale(raw: string): raw is EuWave1Locale {
   return (EU_WAVE1_LOCALES as readonly string[]).includes(raw);

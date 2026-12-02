@@ -23,6 +23,7 @@ import { COMPARISONS } from "@/data/comparisons";
 import { CONDITIONS } from "@/data/conditions";
 import { GUIDES } from "@/data/guides";
 import { US_STATES } from "@/data/us-states";
+import { GLOBAL_TIER1_DESTINATIONS } from "@/data/global-shipping";
 import { CA_PROVINCES } from "@/data/ca-provinces";
 import { EU_COUNTRIES } from "@/data/eu-countries";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
@@ -372,6 +373,36 @@ export function ShippingHubView({ lang }: { lang: Locale }) {
           </Link>
         ))}
       </div>
+
+      {!IS_UKRAINE && !IS_EUROPE && !IS_CANADA && (
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-black text-slate-950">
+            Tier-1 International Air Courier Destinations (+$65 USD Flat Air Freight)
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Direct ≤120 cm tracked air parcel delivery in 10–18 business days with free Glisson Cervical Loop & itemized HS 9506.91.0030 invoice.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {GLOBAL_TIER1_DESTINATIONS.map((dest) => (
+              <Link
+                key={dest.code}
+                href={`/shipping/${dest.slug}/`}
+                className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3.5 shadow-sm transition hover:border-teal-600"
+              >
+                <p className="text-sm font-bold text-slate-950">
+                  {dest.name} ({dest.code})
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-teal-800">
+                  {dest.expressDays}
+                </p>
+                <p className="mt-0.5 text-[11px] text-slate-600">
+                  {dest.carrier}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

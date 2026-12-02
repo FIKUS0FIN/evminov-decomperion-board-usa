@@ -163,7 +163,11 @@ export function GoogleTagManager() {
         document.head.appendChild(c);
       }
 
-      if (cfToken && !document.getElementById("evminov-cf-analytics")) {
+      if (
+        cfToken &&
+        !document.getElementById("evminov-cf-analytics") &&
+        !document.querySelector('script[src*="cloudflareinsights.com/beacon.min.js"]')
+      ) {
         const cf = document.createElement("script");
         cf.id = "evminov-cf-analytics";
         cf.defer = true;

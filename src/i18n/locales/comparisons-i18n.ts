@@ -3,6 +3,7 @@ import { Locale } from "@/i18n/types";
 import { IS_CANADA } from "@/lib/region-config";
 import { TRENDS_2026_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/trends-2026-comparisons-i18n";
 import { KEYWORD_CAPTURE_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/keyword-capture-comparisons-i18n";
+import { TRENDS_V2_COMPARISONS_TRANSLATIONS } from "@/i18n/locales/trends-v2-comparisons-i18n";
 
 export type ComparisonItem = ComparisonPageData;
 
@@ -2954,6 +2955,7 @@ const COMPARISONS_TRANSLATIONS: Record<
   },
   ...TRENDS_2026_COMPARISONS_TRANSLATIONS,
   ...KEYWORD_CAPTURE_COMPARISONS_TRANSLATIONS,
+  ...TRENDS_V2_COMPARISONS_TRANSLATIONS,
 };
 
 export function getLocalizedComparison(

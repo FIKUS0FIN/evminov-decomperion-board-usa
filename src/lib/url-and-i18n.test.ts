@@ -79,12 +79,15 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(alts["x-default"]).toBe("https://evminovusa.com/products/standard-pine-board/");
 
     const homeAlts = getHreflangAlternates("/");
-    expect(Object.keys(homeAlts)).toHaveLength(30);
+    expect(Object.keys(homeAlts)).toHaveLength(33);
     expect(homeAlts["it-IT"]).toBe("https://evminov.shop/it/");
     expect(homeAlts["it-CH"]).toBe("https://evminov.shop/it/");
     expect(homeAlts["cs-CZ"]).toBe("https://evminov.shop/cs/");
     expect(homeAlts["sk-SK"]).toBe("https://evminov.shop/sk/");
     expect(homeAlts["ro-RO"]).toBe("https://evminov.shop/ro/");
+    expect(homeAlts["pt-PT"]).toBe("https://evminov.shop/pt/");
+    expect(homeAlts["sv-SE"]).toBe("https://evminov.shop/sv/");
+    expect(homeAlts["hu-HU"]).toBe("https://evminov.shop/hu/");
 
     expect(getRegionalHreflang("uk", "CA")).toBe("uk-CA");
     expect(getRegionalHreflang("uk", "UA")).toBe("uk-UA");
@@ -159,11 +162,11 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     }
   });
 
-  it("has all 50 US states, 12 conditions, 14 comparisons, 30 guides, 16 Google Maps reviews, 4 verified Odesa branches, and 2 verified products without legacy bugs", () => {
+  it("has all 50 US states, 12 conditions, 18 comparisons, 30 guides, 16 Google Maps reviews, 4 verified Odesa branches, and 2 verified products without legacy bugs", () => {
     expect(US_STATES).toHaveLength(50);
     expect(PRODUCTS).toHaveLength(2);
     expect(CONDITIONS).toHaveLength(12);
-    expect(COMPARISONS).toHaveLength(14);
+    expect(COMPARISONS).toHaveLength(18);
     expect(GUIDES).toHaveLength(30);
     expect(VERIFIED_REVIEWS).toHaveLength(16);
     expect(GLOBAL_BRAND_RATING.ratingValue).toBe("4.9");

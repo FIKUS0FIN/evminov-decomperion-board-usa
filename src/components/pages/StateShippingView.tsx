@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Home, MapPin, Receipt, ShieldCheck, Star, Truck } from "lucide-react";
 import { UsStateShippingData, US_STATES } from "@/data/us-states";
+import {
+  GLOBAL_TIER1_DESTINATIONS,
+  GlobalShippingData,
+} from "@/data/global-shipping";
 import { CaProvinceShippingData, CA_PROVINCES } from "@/data/ca-provinces";
 import { EuCountryShippingData, EU_COUNTRIES } from "@/data/eu-countries";
 import { UaCityShippingData, UA_CITIES } from "@/data/ua-cities";
@@ -26,10 +30,12 @@ export function StateShippingView({
 }: {
   state:
     | UsStateShippingData
+    | GlobalShippingData
     | CaProvinceShippingData
     | EuCountryShippingData
     | UaCityShippingData;
 }) {
+  const isGlobalAir = state.region === "Global Air Courier";
   const standPriceLabel = formatUSD(STAND_PRICE);
   const intel = getStateRegionalIntelligence(state, SITE_REGION);
   const matchedReviews = getMatchedReviewsForState(intel.recommendedReviewIds);
@@ -68,6 +74,25 @@ export function StateShippingView({
         },
         {
           q: `Why does the <=120 cm folding format simplify delivery to ${state.name}?`,
+          a: intel.corridorSummary,
+        },
+      ]
+    : isGlobalAir
+    ? [
+        {
+          q: `How fast does an Evminov Spine Board fly to ${state.name}?`,
+          a: `Orders to ${state.name} (${state.majorCities.join(", ")}) fly via tracked ${state.carrier} in ${state.expressDays}. Prior to payment or dispatch, our coordinator confirms your exact airwaybill and delivery timeline.`,
+        },
+        {
+          q: `What customs code and invoice documents come with ${state.name} deliveries?`,
+          a: `${intel.taxRateLabel}: ${intel.taxAndBenefitsSummary}`,
+        },
+        {
+          q: `How does wall mounting work in ${state.name} homes and apartments?`,
+          a: `${intel.architectureSummary} ${intel.climateTimberNote} Every folding Evminov Board includes a heavy-duty bracket with timber & masonry anchors plus the free Glisson Cervical Loop; renters can add the zero-drill 4-Piece Demountable Ladder Stand (+${standPriceLabel}).`,
+        },
+        {
+          q: `Why does <=120 cm sectional packaging matter for ${state.name}?`,
           a: intel.corridorSummary,
         },
       ]
@@ -112,9 +137,11 @@ export function StateShippingView({
     : IS_CANADA
     ? CA_PROVINCES
     : US_STATES;
-  const siblingStates = allLocations.filter(
-    (s) => s.region === state.region && s.slug !== state.slug
-  );
+  const siblingStates = isGlobalAir
+    ? GLOBAL_TIER1_DESTINATIONS.filter((s) => s.slug !== state.slug)
+    : allLocations.filter(
+        (s) => s.region === state.region && s.slug !== state.slug
+      );
   const shippingHubLabel = IS_UKRAINE
     ? "Доставка по Україні"
     : IS_EUROPE
@@ -177,6 +204,12 @@ export function StateShippingView({
               and every residential address in {state.name} in{" "}
               <strong>{state.expressDays}</strong> via {state.carrier} (€0 extra shipping).
             </>
+          ) : isGlobalAir ? (
+            <>
+              Tracked international air-courier dispatch to{" "}
+              <strong>{state.majorCities.join(", ")}</strong> and residential addresses across{" "}
+              {state.name} in <strong>{state.expressDays}</strong> via {state.carrier}.
+            </>
           ) : (
             <>
               Direct tracked courier shipping to <strong>{state.majorCities.join(", ")}</strong> and every
@@ -192,13 +225,17 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <Truck className="h-6 w-6 text-teal-700" />
             <h2 className="mt-3 font-display text-lg font-extrabold text-slate-950">
-              {IS_UKRAINE || IS_EUROPE ? `${state.expressDays}` : "~2 Weeks Direct Tracked Dispatch"}
+              {IS_UKRAINE || IS_EUROPE || isGlobalAir
+                ? `${state.expressDays}`
+                : "~2 Weeks Direct Tracked Dispatch"}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               {IS_UKRAINE
                 ? `Застрахована доставка у ${state.name} через ${state.carrier} напряму від виробника • 0 ₴ доплата.`
                 : IS_EUROPE
                 ? `Insured EUR courier via ${state.carrier} across ${state.name} • Direct from Ukraine workshop with €0 extra shipping.`
+                : isGlobalAir
+                ? `Tracked international air parcel via ${state.carrier} across ${state.name} (+$65 USD flat air courier surcharge).`
                 : IS_CANADA
                 ? `Insured CAD air courier via ${state.carrier} across ${state.name} • Local express (${state.expressDays}) resumes in the New Year.`
                 : `Insured courier via ${state.carrier} across ${state.name} • Local warehouse express (${state.expressDays}) resumes in the New Year.`}
@@ -211,6 +248,8 @@ export function StateShippingView({
                 ? "Офіційна гарантія та паспорт"
                 : IS_EUROPE
                 ? "0% EU Duty & Named Invoice"
+                : isGlobalAir
+                ? "Customs Ready & 1-Yr Warranty"
                 : IS_CANADA
                 ? "Extended Health & HSA Ready"
                 : "HSA / FSA Pre-Tax Eligible"}
@@ -220,6 +259,8 @@ export function StateShippingView({
                 ? `Кожен Профілактор поставляється у ${state.name} з паспортом, гарантією та методичним посібником.`
                 : IS_EUROPE
                 ? `Itemized EUR invoice (HS 9506.91) emailed to ${state.name} buyers for private supplemental insurance or employer wellness budgets.`
+                : isGlobalAir
+                ? `Itemized USD commercial invoice (HS 9506.91.0030) + Glisson Cervical Loop + 60-day home trial included for ${state.name} buyers.`
                 : IS_CANADA
                 ? `Itemized CAD wellness equipment receipt emailed to ${state.name} buyers for benefits or CRA claims.`
                 : `Itemized USD receipt & printable LMN checklist for ${state.name} buyers (~25%–35% pre-tax savings with provider LMN).`}
@@ -254,6 +295,8 @@ export function StateShippingView({
                   ? `${state.expressDays} через ${state.carrier} у ${state.majorCities.join(", ")} та всі населені пункти регіону ${state.name}`
                   : IS_EUROPE
                   ? `${state.expressDays} via ${state.carrier} to ${state.majorCities.join(", ")} & all ${state.name} postal codes`
+                  : isGlobalAir
+                  ? `${state.expressDays} via ${state.carrier} to ${state.majorCities.join(", ")} & across ${state.name}`
                   : `~2 weeks tracked courier delivery to ${state.majorCities.join(", ")} & all ${state.name} postal codes`,
               },
               {
@@ -261,11 +304,15 @@ export function StateShippingView({
                   ? "Відправка та пакування"
                   : IS_EUROPE
                   ? "Customs & Origin"
+                  : isGlobalAir
+                  ? "Packaging & Air Freight"
                   : "Post-New-Year Express Window",
                 value: IS_UKRAINE
                   ? "Пряма відправка з виробництва в Україні (розбірні секції ≤120 см) • 0 ₴ доплата"
                   : IS_EUROPE
                   ? "0% EU customs duty on HS 9506.91 (EU–Ukraine FTA) • €0 extra shipping"
+                  : isGlobalAir
+                  ? "Compact <=120 cm sectional boxes • +$65 USD flat international air courier surcharge"
                   : `${state.expressDays} via ${state.carrier}`,
               },
               {
@@ -273,6 +320,8 @@ export function StateShippingView({
                   ? "Оплата та податки"
                   : IS_EUROPE
                   ? "Customs / VAT Profile"
+                  : isGlobalAir
+                  ? "Customs & HS Classification"
                   : IS_CANADA
                   ? "Provincial Tax Profile"
                   : "State Tax Baseline",
@@ -283,11 +332,15 @@ export function StateShippingView({
                   ? "Документи та гарантія"
                   : IS_EUROPE
                   ? "Invoice & Wellness Budgets"
+                  : isGlobalAir
+                  ? "Documentation & Warranty"
                   : "Pre-Tax Reimbursement",
                 value: IS_UKRAINE
                   ? "Офіційний паспорт виробу, методика та гарантія виробника в комплекті"
                   : IS_EUROPE
                   ? "Itemized EUR invoice on name for private supplemental insurance or employer wellness allowance"
+                  : isGlobalAir
+                  ? "Itemized USD commercial invoice (HS 9506.91.0030), free Glisson Loop, 60-day trial & 1-Yr warranty"
                   : IS_CANADA
                   ? "Canadian Extended Health Benefits / HSA / CRA Line 33099 itemized CAD receipt"
                   : "HSA / FSA pre-tax eligible (~25%–35% savings) with healthcare provider LMN",
@@ -296,7 +349,7 @@ export function StateShippingView({
                 label: IS_UKRAINE ? "Доступна ширина" : "Available Widths",
                 value: IS_UKRAINE
                   ? "Стандарт 26 см (до 100 кг) та Посилена 30 см (>100 кг / до 150 кг)"
-                  : IS_EUROPE
+                  : IS_EUROPE || isGlobalAir
                   ? "Standard 26 cm (≤100 kg) & Reinforced Wide 30 cm (>100 kg / up to 150 kg)"
                   : "Standard 26 cm (≤100 kg / 220 lbs) & Reinforced Wide 30 cm (>100 kg / up to 330 lbs)",
               },
@@ -541,6 +594,8 @@ export function StateShippingView({
               ? `Інші міста регіону (${state.region}), куди доставляємо Новою Поштою`
               : IS_EUROPE
               ? `Other ${state.region} Destinations We Ship To`
+              : isGlobalAir
+              ? "Other Tier-1 International Air-Courier Destinations"
               : IS_CANADA
               ? "Other Canadian Provinces & Territories We Ship To"
               : `Nearby ${state.region} States We Ship To`}

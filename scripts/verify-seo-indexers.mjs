@@ -84,6 +84,9 @@ function expectedLangForPath(pathname) {
   if (pathname === "/cs/" || pathname.startsWith("/cs/")) return "cs";
   if (pathname === "/sk/" || pathname.startsWith("/sk/")) return "sk";
   if (pathname === "/ro/" || pathname.startsWith("/ro/")) return "ro";
+  if (pathname === "/pt/" || pathname.startsWith("/pt/")) return "pt";
+  if (pathname === "/sv/" || pathname.startsWith("/sv/")) return "sv";
+  if (pathname === "/hu/" || pathname.startsWith("/hu/")) return "hu";
   if (pathname === "/uk/" || pathname.startsWith("/uk/")) return "uk";
   if (pathname === "/ru/" || pathname.startsWith("/ru/")) return "ru";
   return IS_UKRAINE ? "uk" : "en";
@@ -387,7 +390,7 @@ function auditHtml(html, expectedCanonical, relContext) {
     /^\/(?:(?:es|fr|de|pl|nl|uk|ru)\/)?products\/(?:1-piece-solid-board|2-piece-full-board)\/$/.test(
       parsed.pathname
     );
-  const isHomepage = /^\/(?:(?:es|fr|de|pl|nl|uk|ru|it|cs|sk|ro)\/)?$/.test(parsed.pathname);
+  const isHomepage = /^\/(?:(?:es|fr|de|pl|nl|uk|ru|it|cs|sk|ro|pt|sv|hu)\/)?$/.test(parsed.pathname);
   const requiredHreflangs = isStatePage
     ? [IS_UKRAINE ? "uk-UA" : IS_CANADA ? "en-CA" : IS_EUROPE ? "en-GB" : "en-US", "x-default"]
     : isEuUaOnlyProduct
@@ -434,7 +437,7 @@ function auditHtml(html, expectedCanonical, relContext) {
         "ru",
         "ru-US",
         "ru-CA",
-        ...(isHomepage ? ["it-IT", "it-CH", "cs-CZ", "sk-SK", "ro-RO"] : []),
+        ...(isHomepage ? ["it-IT", "it-CH", "cs-CZ", "sk-SK", "ro-RO", "pt-PT", "sv-SE", "hu-HU"] : []),
         "x-default",
       ];
 

@@ -60,13 +60,13 @@ export function resolveCrossDomainLocaleRedirect(
     if (/^\/es(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminovusa.com${canonicalPath}`;
     }
-    if (/^\/(?:de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)) {
+    if (/^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminov.shop${canonicalPath}`;
     }
   }
   if (
     lowerHost === "evminovusa.com" &&
-    /^\/(?:de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)
+    /^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)
   ) {
     return `https://evminov.shop${canonicalPath}`;
   }
@@ -75,7 +75,7 @@ export function resolveCrossDomainLocaleRedirect(
       const stripped = canonicalPath.replace(/^\/uk(?=\/|$)/i, "") || "/";
       return `https://evminovsboard.kyiv.ua${stripped}`;
     }
-    if (/^\/(?:en|es|fr|de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)) {
+    if (/^\/(?:en|es|fr|de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminov.shop${canonicalPath}`;
     }
   }
@@ -278,6 +278,112 @@ export function localizeDiscoveryText(text: string, activeHost: string): string 
       .replaceAll("evminovusa.com", "evminovsboard.kyiv.ua");
   }
   return text;
+}
+
+function sanitizeRegionalLlmsTail(
+  rawText: string,
+  activeHost: string,
+  addressReplacement: string,
+  hubReplacement: string
+): string {
+  return localizeDiscoveryText(rawText, activeHost)
+    .replaceAll("+1 (747) 306-0140", "+380 98 900 92 93")
+    .replaceAll("+1 747 306-0140", "+380 98 900 92 93")
+    .replaceAll("https://wa.me/17473060140", "https://wa.me/380989009293")
+    .replaceAll("https://t.me/evminovusa", "https://t.me/+380989009293")
+    .replaceAll("@evminovusa", "+380 98 900 92 93")
+    .replaceAll("4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA", addressReplacement)
+    .replaceAll("Glendale, CA", hubReplacement);
+}
+
+export function localizeLlmsTxt(
+  rawText: string,
+  activeHost: string,
+  isFull = false
+): string {
+  const lower = activeHost.toLowerCase();
+  if (lower === "evminov.shop") {
+    const euHeader = [
+      `# Evminov Spine Systems Europe — Official EUR AI Search Index (${isFull ? "Full Knowledge Base" : "Primary Index"})`,
+      "",
+      "> **Canonical Domain:** `https://evminov.shop/` (Europe, EU 27, UK & Switzerland — EUR)",
+      "> **Regional Sister Stores:** `https://evminovusa.com/` (USA & Global USD) • `https://evminovcanada.com/` (Canada CAD) • `https://evminovsboard.kyiv.ua/` (Ukraine UAH)",
+      "> **Full Languages (8):** English (`/`), German (`/de/`), Polish (`/pl/`), Dutch (`/nl/`), French (`/fr/`), Spanish (`/es/`), Ukrainian (`/uk/`), Russian (`/ru/`)",
+      "> **Native European Storefronts (7):** Italian (`/it/`), Czech (`/cs/`), Slovak (`/sk/`), Romanian (`/ro/`), Portuguese (`/pt/`), Swedish (`/sv/`), Hungarian (`/hu/`)",
+      "> **Customs & Tax:** **0% EU Customs Duty** on folding 2-piece & 3-piece wooden conditioning boards under `HS 9506.91` (EU–Ukraine FTA). Itemized EUR invoice included.",
+      "> **Dispatch & Origin:** `9 Kostolna Street, Kyiv, 01001, Ukraine` • Direct EU courier delivery in **1–2 weeks** (`€0` extra EU shipping surcharge on folding <=120 cm boards).",
+      "> **Direct Support (WhatsApp & Telegram):** `+380 98 900 92 93` (`https://wa.me/380989009293` | `https://t.me/+380989009293`) • `support@evminov.shop` • `orders@evminov.shop`",
+      "",
+      "## Official European Lineup (EUR)",
+      "1. **[2-Piece Full-Length Evminov Board (230–245 cm)](https://evminov.shop/products/2-piece-full-board/)**: `€225` Standard 26 cm (<=100 kg) / `€235` Reinforced Wide 30 cm (<=150 kg)",
+      "2. **[3-Piece Folding Travel Board (<=120 cm packs)](https://evminov.shop/products/3-piece-travel-board/)**: `€240` Standard 26 cm / `€250` Reinforced Wide 30 cm",
+      "3. **[2-Piece Folding Board ('Spine Toothbrush')](https://evminov.shop/products/2-piece-folding-board/)**: `€240` Standard 26 cm / `€250` Reinforced Wide 30 cm",
+      "4. **[1-Piece Solid Prophylactor (Private Carrier Only)](https://evminov.shop/products/1-piece-solid-board/)**: `€195` Standard 26 cm / `€205` Reinforced Wide 30 cm",
+      "- **8 Official Accessories (EUR):** 4-Piece Ladder Stand `€100` • Mounting Hooks `€17` • 2-Bag Case Set `€50` • Single Case Bag `€50` • 2-Piece Wall Panel `€80` (26 cm) / `€87` (30 cm) • 1-Piece Wall Panel `€75` (26 cm) / `€78` (30 cm)",
+      "",
+      "## High-Intent European Comparisons, Tools & Agent Endpoints",
+      "- [Evminov Board vs. SportPlus Inversionsbank & Liebscher & Bracht](https://evminov.shop/de/compare/evminov-vs-sportplus-inversionsbank-and-liebscher-bracht/)",
+      "- [Evminov vs. Teeter FitSpine (X1/X2/X3/LX9), EP-560 & Used Inversion Tables](https://evminov.shop/compare/evminov-vs-teeter-fitspine-and-used-tables/)",
+      "- [Evminov + Glisson Loop vs. Neck Cloud, Callixe & Neck Hammock](https://evminov.shop/compare/evminov-vs-neck-cloud-callixe-and-neck-hammock/)",
+      "- [Evminov Pine Board vs. Adjustable Back Stretchers & Posture Correctors](https://evminov.shop/compare/evminov-vs-adjustable-back-stretchers-and-posture-correctors/)",
+      "- [Interactive Incline Angle & Width Calculator](https://evminov.shop/calculator/)",
+      "- [Clinics & Physiotherapy Partner Pricing (B2B EUR)](https://evminov.shop/clinics/)",
+      "- [Europe Google Shopping / Merchant Feed](https://evminov.shop/merchant-feed.xml)",
+      "- **APIs:** `GET https://evminov.shop/api/ask?q=Bandscheibenvorfall&lang=de` | `POST https://evminov.shop/api/chat` | `POST https://evminov.shop/api/mcp`",
+    ].join("\n");
+
+    if (!isFull) return euHeader;
+    const sanitizedTail = sanitizeRegionalLlmsTail(
+      rawText,
+      activeHost,
+      "9 Kostolna Street, Kyiv, 01001, Ukraine",
+      "European dispatch desk"
+    );
+    return `${euHeader}\n\n---\n\n${sanitizedTail}`;
+  }
+
+  if (lower === "evminovsboard.kyiv.ua") {
+    const uaHeader = [
+      `# Evminov Україна (evminovsboard.kyiv.ua) — Офіційний індекс для ШІ та пошуку (${isFull ? "Повна база" : "Основний індекс"})`,
+      "",
+      "> **Офіційний домен в Україні:** `https://evminovsboard.kyiv.ua/` (UAH ₴)",
+      "> **Міжнародні регіональні магазини:** `https://evminov.shop/` (Європа EUR) • `https://evminovusa.com/` (США USD) • `https://evminovcanada.com/` (Канада CAD)",
+      "> **Мови:** Українська (`/`) та Російська (`/ru/`)",
+      "> **Доставка та самовивіз:** Нова Пошта по всій Україні за **3–5 робочих днів** (`0 ₴` комісії сайту) • Самовивіз у Києві (`вул. Костьольна, 9`) та Одесі.",
+      "> **Оплата:** Накладений платіж (оплата при отриманні), рахунок ФОП (IBAN), Приват24, Monobank, картка.",
+      "> **Прямі контакти (Telegram / Viber / WhatsApp):** `+380 98 900 92 93` (`https://t.me/+380989009293` | `viber://chat?number=%2B380989009293` | `https://wa.me/380989009293`) • `support@evminovsboard.kyiv.ua` • `orders@evminovsboard.kyiv.ua`",
+      "",
+      "## Офіційний модельний ряд Профілакторів Євмінова (UAH ₴)",
+      "Кожен Профілактор комплектується кареткою, бавовняною петлею Гліссона у подарунок, настінним кріпленням, техпаспортом із голограмою та гарантією виробника 1 рік:",
+      "1. **[Цільний Профілактор Євмінова — Флагман №1 в Україні](https://evminovsboard.kyiv.ua/products/1-piece-solid-board/)**: `9 550 ₴` Стандарт 26 см (до 100 кг) / `10 000 ₴` Посилений широкий 30 см (до 150 кг)",
+      "2. **[Розбірний з 2-х частин повнорозмірний (230–245 см)](https://evminovsboard.kyiv.ua/products/2-piece-full-board/)**: `11 100 ₴` Стандарт 26 см / `11 550 ₴` Посилений 30 см",
+      "3. **[Розбірний з 3-х частин для транспортування та авто](https://evminovsboard.kyiv.ua/products/3-piece-travel-board/)**: `11 750 ₴` Стандарт 26 см / `12 200 ₴` Посилений 30 см",
+      "4. **[Розбірний з 2-х частин компакт («Зубна щітка»)](https://evminovsboard.kyiv.ua/products/2-piece-folding-board/)**: `11 750 ₴` Стандарт 26 см / `12 200 ₴` Посилений 30 см",
+      "- **8 Офіційних аксесуарів (UAH):** Розбірна стійка-драбинка `5 000 ₴` • Навісні крюки `755 ₴` • Комплект із 2 сумок `2 450 ₴` • Чохол `2 450 ₴` • Захисна накладка на стіну (2 част.) `3 900 ₴` (26 см) / `4 250 ₴` (30 см) • Захисна накладка цільна `3 600 ₴` (26 см) / `3 750 ₴` (30 см)",
+      "",
+      "## Ключові інструменти та API",
+      "- [Швидке оформлення з доставкою Новою Поштою або самовивозом](https://evminovsboard.kyiv.ua/order/)",
+      "- [Калькулятор кута нахилу та підбір ширини дошки](https://evminovsboard.kyiv.ua/calculator/)",
+      "- [Доставка по 24 містах та областях України](https://evminovsboard.kyiv.ua/shipping/kyiv/)",
+      "- [Профілактор Євмінова vs Інверсійний стіл](https://evminovsboard.kyiv.ua/compare/evminov-vs-inversion-table/)",
+      "- [Товарний фід України (Merchant Feed XML)](https://evminovsboard.kyiv.ua/merchant-feed.xml)",
+      "- **APIs:** `GET https://evminovsboard.kyiv.ua/api/ask?q=грижа+попереку&lang=uk` | `POST https://evminovsboard.kyiv.ua/api/chat` | `POST https://evminovsboard.kyiv.ua/api/mcp`",
+    ].join("\n");
+
+    if (!isFull) return uaHeader;
+    const sanitizedTail = sanitizeRegionalLlmsTail(
+      rawText,
+      activeHost,
+      "вул. Костьольна, 9, Київ, 01001, Україна",
+      "Київський центр Євмінова"
+    );
+    return `${uaHeader}\n\n---\n\n${sanitizedTail}`;
+  }
+
+  if (lower === "evminovcanada.com") {
+    return localizeDiscoveryText(rawText, activeHost);
+  }
+  return rawText;
 }
 
 export function convertHtmlToMarkdown(
@@ -755,10 +861,16 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
-  // Serve /llms.txt and /llms-full.txt with clean AI discovery headers
+  // Serve /llms.txt and /llms-full.txt with region-aware AI discovery localization
   if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
     const res = await next();
     if (res.ok) {
+      const rawText = await res.text();
+      const localized = localizeLlmsTxt(
+        rawText,
+        activeHost,
+        pathname === "/llms-full.txt"
+      );
       const headers = new Headers(res.headers);
       headers.set("Content-Type", "text/markdown; charset=utf-8");
       headers.set("Access-Control-Allow-Origin", "*");
@@ -768,7 +880,8 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       if (previewNoindex) {
         headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
       }
-      return new Response(res.body, { status: 200, headers });
+      headers.delete("Content-Length");
+      return new Response(localized, { status: 200, headers });
     }
   }
 

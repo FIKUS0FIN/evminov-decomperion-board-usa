@@ -19,6 +19,7 @@ import { CONDITIONS } from "@/data/conditions";
 import { GUIDES } from "@/data/guides";
 import { PATENTS } from "@/data/heritage";
 import { US_STATES } from "@/data/us-states";
+import { GLOBAL_TIER1_DESTINATIONS } from "@/data/global-shipping";
 import { CA_PROVINCES } from "@/data/ca-provinces";
 import { EU_COUNTRIES } from "@/data/eu-countries";
 import { UA_CITIES } from "@/data/ua-cities";
@@ -193,14 +194,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Programmatic Regional Shipping Pages (50 US States, 13 CA Provinces, 19 EU Countries, 24 UA Cities)
+  // Programmatic Regional Shipping Pages (50 US States + 5 Global Tier-1 Air Courier, 13 CA Provinces, 19 EU Countries, 24 UA Cities)
   const regionalLocations = IS_UKRAINE
     ? UA_CITIES
     : IS_EUROPE
     ? EU_COUNTRIES
     : IS_CANADA
     ? CA_PROVINCES
-    : US_STATES;
+    : [...US_STATES, ...GLOBAL_TIER1_DESTINATIONS];
   for (const locItem of regionalLocations) {
     const url = getCanonicalUrl(`/shipping/${locItem.slug}/`, DEFAULT_SITE_LOCALE);
     entries.push({

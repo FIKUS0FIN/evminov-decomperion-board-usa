@@ -561,12 +561,15 @@ export function Header({ lang }: { lang: Locale }) {
               })}
               {IS_EUROPE &&
                 EU_WAVE1_LOCALES.map((wLoc) => {
-                  const waveLabel = { it: "IT", cs: "CS", sk: "SK", ro: "RO" } as const;
+                  const waveLabel = { it: "IT", cs: "CS", sk: "SK", ro: "RO", pt: "PT", sv: "SV", hu: "HU" } as const;
                   const waveHreflang = {
                     it: "it-IT",
                     cs: "cs-CZ",
                     sk: "sk-SK",
                     ro: "ro-RO",
+                    pt: "pt-PT",
+                    sv: "sv-SE",
+                    hu: "hu-HU",
                   } as const;
                   return (
                     <a

@@ -1,4 +1,4 @@
-import { IS_CANADA, IS_EUROPE } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface ComparisonRow {
   metric: string;
@@ -1095,6 +1095,326 @@ export const COMPARISONS: ComparisonPageData[] = [
       {
         q: "Which Evminov model is best for tall users or sciatica routines?",
         a: "The 3-Piece Folding Travel Board (230–245 cm) offers maximum legroom for heel slides and supine sciatica routines, while the 2-Piece Folding Board fits tighter closets and apartments.",
+      },
+    ],
+    recommendedProductSlug: "2-piece-folding-board",
+  },
+  {
+    slug: "evminov-vs-teeter-fitspine-and-used-tables",
+    shortTitle: "Evminov vs. Teeter FitSpine, EP-560 & Used",
+    title: "Evminov Board vs. Teeter FitSpine (X1/X2/X3/LX9), EP-560, Mini & Used Inversion Tables",
+    metaTitle: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 & Used Tables",
+    metaDescription:
+      "Compare Evminov Spine Boards (head-up 8°–35°, 150 kg heavy-duty option, 1-Yr warranty) vs. Teeter FitSpine X1/X2/X3/LX9, EP-560, mini & used inversion tables.",
+    competitorName: "Teeter FitSpine / EP-560 / Used Tables",
+    eyebrow: "High-Intent Comparison • FitSpine X1–LX9 & Mini Inversion Alternative",
+    summary:
+      "Shoppers comparing Teeter FitSpine X1, X2, X3, LX9, EP-560, mini inversion tables, or risky used Craigslist/Marketplace frames want lasting spinal comfort without ceiling-high ankle clamping or bulky steel frames. The patented Evminov Board folds flat to 6 cm against the wall and offers a 30 cm Heavy-Duty build rated up to 150 kg (330 lbs) with a fresh 1-year warranty.",
+    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    keyTakeaways: [
+      "Replaces both mini inversion tables and full Teeter FitSpine X1/X2/X3/LX9 / EP-560 A-frames with one 6 cm wall-folding timber plane.",
+      "Available in a Reinforced Wide 30 cm (330 lb / 150 kg) heavy-duty specification for lifters and broad builds without worn ankle foam.",
+      "Eliminates secondhand safety risks (fatigued pivot pins, cracked ankle ratchets, voided warranties) with a fresh 60-day home trial and 1-year warranty.",
+      "Includes the free Glisson Cervical Traction Loop — something Teeter FitSpine and EP-560 inversion frames do not provide.",
+    ],
+    rows: [
+      {
+        metric: "Traction Angle & Blood Flow",
+        evminov: "Head stays above torso (8°–35°) — zero cranial rush",
+        alternative: "Ankle-hung inversion (60°–90°) spikes head & eye pressure",
+        winner: "evminov",
+      },
+      {
+        metric: "Heavy-Duty Capacity",
+        evminov: "Standard 26 cm (≤100 kg) & Wide 30 cm (≤150 kg / 330 lbs)",
+        alternative: "Standard A-frames require bulky upgrades for 300+ lbs",
+        winner: "evminov",
+      },
+      {
+        metric: "Floor Space & Folding",
+        evminov: "Folds flat to 2.4\" (6 cm) on wall; <=120 cm travel panels",
+        alternative: "Heavy 65–75 lb steel A-frame (even mini models eat floor area)",
+        winner: "evminov",
+      },
+      {
+        metric: "New Warranty vs. Used Risk",
+        evminov: `${IS_UKRAINE ? "Від 9 550 ₴" : IS_EUROPE ? "€195–€250 EUR" : IS_CANADA ? "$620–$835 CAD" : "$455–$630"} brand new with 60-day trial + 1-Yr warranty`,
+        alternative: "$349–$699 new or $200–$300 used with zero warranty",
+        winner: "evminov",
+      },
+      {
+        metric: "Cervical Neck Conditioning",
+        evminov: "Free cotton Glisson Cervical Loop included in box",
+        alternative: "Zero cervical traction attachment",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Why Buyers Looking for a Mini or Used Teeter Table Pivot to Evminov",
+        body: "Search interest for mini inversion tables and used Teeter FitSpine models comes from two frustrations: traditional FitSpine X1/X3/LX9 and EP-560 frames cost hundreds of dollars, occupy huge living-room space, and often end up unused when ankle locks pinch or inversion causes dizziness. Buying a used steel table carries worn bushings and zero warranty, while mini frames still tip you past horizontal. An Evminov Board gives you brand-new Carpathian pine durability, folds flat to 2.4 inches against any wall, and stays comfortably upright.",
+      },
+      {
+        heading: "Heavy-Duty 330 lb (150 kg) Stability Without Ankle Straps",
+        body: "Larger athletes and broad-shouldered users frequently outgrow narrow steel frames. Our Reinforced Wide 30 cm model pairs a dual-pin alloy sliding carriage with laminated Carpathian timber engineered up to 150 kg (330 lbs). Instead of suspending your entire weight through knee and ankle joints, your torso glides smoothly along the flexing wood while your deep core stabilizes.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How does an Evminov Board compare to Teeter FitSpine X1, X3, LX9, or EP-560?",
+        a: "Instead of tipping upside down at 60°–90° by your ankles, Evminov uses calibrated 8°–35° head-up angles on flexing Carpathian pine, includes a free Glisson Cervical Loop, and folds flat to 2.4 inches against the wall.",
+      },
+      {
+        q: "Is it better to buy a used Teeter inversion table or a new Evminov Board?",
+        a: "Used inversion tables carry worn ankle ratchets, dried foam, missing safety pins, and zero warranty. A new Evminov Board includes a 1-year structural warranty, 60-day home trial, and itemized wellness invoice.",
+      },
+      {
+        q: "Do you offer a heavy-duty option comparable to 300+ lb frames?",
+        a: "Yes — the Reinforced Wide 30 cm Evminov Board is built for users over 100 kg (up to 150 kg / 330 lbs) and heights up to 206 cm (6'9\").",
+      },
+      {
+        q: "Can Evminov replace a mini inversion table in an apartment or condo?",
+        a: "Yes. Both 2-piece and 3-piece folding boards pack under 120 cm and mount cleanly to one wall stud, brick/concrete wall, or the optional zero-drill 4-Piece Ladder Stand.",
+      },
+    ],
+    recommendedProductSlug: "3-piece-travel-board",
+  },
+  {
+    slug: "evminov-vs-sportplus-inversionsbank-and-liebscher-bracht",
+    shortTitle: "Evminov vs. SportPlus Inversionsbank & L&B",
+    title: "Evminov Board vs. SportPlus Inversionsbank, Streckbank & Liebscher & Bracht",
+    metaTitle: "Evminov vs. SportPlus Inversionsbank & Liebscher & Bracht (EU)",
+    metaDescription:
+      "Compare the upright Evminov Spine Board (€195–€250 EUR, 0% EU duty) against SportPlus Inversionsbank / Schwerkrafttrainer and Liebscher & Bracht routines.",
+    competitorName: "SportPlus Inversionsbank / Schwerkrafttrainer",
+    eyebrow: "Europe & DACH Guide • Inversionsbank Test & Übungen Alternative",
+    summary:
+      "In Germany, Austria, and Switzerland, buyers researching SportPlus Inversionsbank, klappbare Schwerkrafttrainer, and Liebscher & Bracht Bandscheibenvorfall Übungen often discover that hanging upside down triggers head pressure while rigid floor rolls lack axial unloading. The Evminov Board combines gentle 8°–35° Carpathian pine decompression with active deep-core conditioning — delivered in EUR with 0% EU customs duty.",
+    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    keyTakeaways: [
+      "Head stays upright above the heart (8°–35°) — safe for DACH adults over 50 who cannot tolerate kopfüber Inversionsbänke.",
+      "Resonant multi-layer Carpathian pine flexes subtly under bodyweight instead of clamping ankles on a cold steel SportPlus Streckbank.",
+      "Complements targeted stretching routines (such as Liebscher & Bracht Engpassdehnungen) by adding unloaded traction and active paraspinal strengthening.",
+      "Transparent European EUR pricing (€195–€250) with 0% EU customs duty (HS 9506.91) and 1–2 week delivery to Germany, Austria & Switzerland.",
+    ],
+    rows: [
+      {
+        metric: "Angle & Kopfdruck",
+        evminov: "8°–35° Kopf oben (kein Blutstau im Kopf)",
+        alternative: "Kopfüber bis 90° — hoher Druck in Kopf & Augen",
+        winner: "evminov",
+      },
+      {
+        metric: "Material & Federung",
+        evminov: "Elastisches Karpaten-Schichtholz + Gleitschlitten",
+        alternative: "Gepolsterter Stahlrahmen mit Knöchelfixierung",
+        winner: "evminov",
+      },
+      {
+        metric: "Muskelaufbau (Core)",
+        evminov: "Aktive Stabilisierung + Entlastung kombiniert",
+        alternative: "Rein passives Aushängen ohne Tiefenmuskulatur",
+        winner: "evminov",
+      },
+      {
+        metric: "Nacken-Erweiterung",
+        evminov: "Glisson-Schlinge kostenlos im Set enthalten",
+        alternative: "Keine HWS-Traktionsschlinge vorhanden",
+        winner: "evminov",
+      },
+      {
+        metric: "Platzbedarf & EU-Zoll",
+        evminov: "6 cm flach an Wand; 0 % EU-Zoll auf Faltboards (HS 9506.91)",
+        alternative: "Sperriges Stahlgestell im Wohnzimmer",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "SportPlus Schwerkrafttrainer vs. Evminov: Passiv kopfüber vs. Aktiv im Sitzen/Liegen",
+        body: "Klappbare Inversionsbänke wie die SportPlus Inversionsbank wirken auf dem Papier kompakt, bleiben im Alltag aber schwere Stahlrahmen und zwingen die Füße in straffe Fußhalterungen. Sobald das Blut bei 45°–90° Kopftieflage in den Kopf schießt, brechen viele Anwender nach wenigen Tagen ab. Beim Evminov Board regulieren Sie den Zug feinfühlig zwischen 8° und 35° und aktivieren die tiefe Rückenmuskulatur durch ruhige Mikrobewegungen.",
+      },
+      {
+        heading: "Bandscheibenvorfall Übungen & Alltags-Routine im DACH-Raum",
+        body: "Dehnprogramme ohne axiale Entlastung erreichen verkürzte Hüftbeuger und tiefe Faszien oft nur teilweise. Auf der schrägen Holzfläche des Evminov Boards entlasten 8–12 Minuten bei 12°–16° die Lendenwirbelsäule L4–L5 / L5–S1 spürbar — direkt zu Hause in Berlin, Wien oder Zürich, inklusive Glisson-Schlinge für den Nacken.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Ist das Evminov Board besser verträglich als eine SportPlus Inversionsbank?",
+        a: "Ja — besonders für Menschen mit Bluthochdruck, Schwindel oder empfindlichen Sprunggelenken, da der Kopf immer höher als die Füße bleibt und kein Zug an den Knöcheln entsteht.",
+      },
+      {
+        q: "Kann ich das Board mit Bandscheibenvorfall-Übungen wie Liebscher & Bracht kombinieren?",
+        a: "Ja. Als allgemeines Wellness- und Konditionierungsgerät (HS 9506.91) ergänzt das ruhige 8°–15°-Entlasten Dehnroutinen ideal, sobald akute medizinische Warnzeichen ärztlich abgeklärt sind.",
+      },
+      {
+        q: "Fallen beim Versand nach Deutschland, Österreich oder in die Schweiz EU-Zölle an?",
+        a: "Für 2- und 3-teilige Faltboards gilt unter HS 9506.91 im EU–Ukraine-Abkommen 0 % EU-Zoll bei €0 EU-Versandzuschlag (1–2 Wochen Lieferzeit).",
+      },
+      {
+        q: "Wie wird das Board in europäischen Mietwohnungen befestigt?",
+        a: "Mit dem mitgelieferten Wandanker in Beton/Mauerwerk (~15 Min.) oder komplett bohrfrei mit dem zerlegbaren 4-teiligen Leiterständer (+€100).",
+      },
+    ],
+    recommendedProductSlug: "3-piece-travel-board",
+  },
+  {
+    slug: "evminov-vs-neck-cloud-callixe-and-neck-hammock",
+    shortTitle: "Evminov + Glisson vs. Neck Cloud, Callixe & Hammock",
+    title: "Evminov Glisson Loop vs. Neck Cloud, Callixe & Neck Hammock: Safer Cervical Traction",
+    metaTitle: "Evminov Glisson Loop vs. Neck Cloud, Callixe & Neck Hammock",
+    metaDescription:
+      "Compare Evminov's included cotton Glisson Cervical Loop (8°–12° calibrated incline) vs. Neck Cloud, Callixe & Neck Hammock for neck tension & tech-neck comfort.",
+    competitorName: "Neck Cloud / Callixe / Neck Hammock",
+    eyebrow: "Cervical Traction Comparison • Free Glisson Loop Included",
+    summary:
+      "Foam cervical pillows (Neck Cloud, Callixe) and door-hung elastic Neck Hammocks offer quick passive neck stretching, yet lack calibrated angle control and upper-thoracic extension. Every Evminov Spine Board includes the cotton-padded Glisson Cervical Loop at zero extra cost, letting you unload C4–C7 and thoracic C7 'tech-neck' tension smoothly at 8°–12° along flexing Carpathian pine.",
+    heroImage: "/images/products/glisson-loop-studio.jpg",
+    keyTakeaways: [
+      "Included FREE with every Evminov Board — no separate $60–$180 neck gadget purchase required.",
+      "Controlled 8°–12° timber incline scales gravitational cervical pull smoothly instead of fixed foam wedges or swinging doorway bungees.",
+      "Unloads the neck AND thoracic spine simultaneously to address tech-neck, forward-head posture, and mid-back stiffness together.",
+      "Soft breathable cotton cradling avoids painful jaw/TMJ compression or airway discomfort.",
+    ],
+    rows: [
+      {
+        metric: "Traction Dose Control",
+        evminov: "Precise 8°–12° inclined graduation",
+        alternative: "Fixed foam curve or unpredictable elastic stretch",
+        winner: "evminov",
+      },
+      {
+        metric: "Upper-Back & Thoracic Alignment",
+        evminov: "Full-spine 230–245 cm support aligns C7–T6 together",
+        alternative: "Isolates head/neck only while mid-back stays slouched",
+        winner: "evminov",
+      },
+      {
+        metric: "Jaw & Comfort Profile",
+        evminov: "Cushioned cotton Glisson Loop spreads pressure gently",
+        alternative: "Door harnesses or firm ridges can press on base of skull",
+        winner: "evminov",
+      },
+      {
+        metric: "Long-Term Durability",
+        evminov: "Carpathian pine frame (1-Yr Warranty) + cotton harness",
+        alternative: "EVA foam flattens; bungee cords lose tension",
+        winner: "evminov",
+      },
+      {
+        metric: "Included Cost",
+        evminov: "Glisson Loop FREE with any Evminov Board",
+        alternative: "$49–$189 extra per neck-only gadget",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Why Cervical Pillows & Hammocks Plateau for Tech-Neck & Upper Back Tightness",
+        body: "Search trends for Callixe, Neck Cloud, Eazy Comfort pillows, and door-mounted Neck Hammocks reflect widespread desk-worker neck discomfort. While resting over a molded foam block for 5 minutes feels soothing, it cannot generate adjustable axial traction or align your thoracic spine underneath. Hanging an elastic hammock off a bedroom doorknob adds erratic bounce and offers no lumbar or postural training.",
+      },
+      {
+        heading: "Clinical Safety Guidance & When to Seek Clearance First",
+        body: "Evminov Boards are General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — not a medical treatment. Anyone experiencing arm weakness, progressive numbness, suspected cervical radiculopathy, recent whiplash, vascular insufficiency, or spinal instability should obtain a physician or physical therapist clearance before beginning gentle 8°–10° Glisson Loop sessions.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the Glisson Cervical Loop really included free with the Evminov Board?",
+        a: "Yes. Every US, Canada, Europe, and Ukraine Evminov Board order includes the cotton-padded Glisson Loop in the box at zero extra charge.",
+      },
+      {
+        q: "What angle is recommended for gentle neck decompression?",
+        a: "Most users start at a very mild 8°–12° incline for 3–8 minutes once cleared for wellness exercise, keeping shoulders relaxed and breathing steadily.",
+      },
+      {
+        q: "Does it help upper-back 'neck hump' posture better than a Neck Cloud pillow?",
+        a: "Supporting the entire torso from head to pelvis on an elastic inclined board encourages thoracic extension alongside gentle cervical unloading.",
+      },
+      {
+        q: "Can I use the 2-Piece Folding Board for home neck traction in an apartment?",
+        a: "Yes. Our compact 2-Piece Folding Board fits tighter bedrooms and pairs cleanly with either wall mounting or the zero-drill 4-Piece Ladder Stand.",
+      },
+    ],
+    recommendedProductSlug: "2-piece-folding-board",
+  },
+  {
+    slug: "evminov-vs-adjustable-back-stretchers-and-posture-correctors",
+    shortTitle: "Evminov vs. Back Stretchers & Posture Correctors",
+    title: "Evminov Spine Board vs. Adjustable Back Stretchers & Posture Corrector Braces",
+    metaTitle: "Evminov Board vs. Adjustable Back Stretchers & Posture Correctors",
+    metaDescription:
+      "Compare over 2M searches for adjustable plastic back stretchers & posture correctors against full-length Evminov Carpathian pine spine decompression.",
+    competitorName: "Adjustable Back Stretchers & Posture Correctors",
+    eyebrow: "Mega-Category Guide • Back Stretcher Board Alternative",
+    summary:
+      "Adjustable plastic lumbar arches and elastic shoulder posture straps are popular entry-level gadgets, yet passive lumbar hyper-extension can irritate facet joints while braces let postural muscles weaken. The Evminov Spine Board provides gentle axial traction at 8°–35° along flexing Carpathian pine while training deep multifidus stabilizers to hold healthy posture naturally.",
+    heroImage: "/images/products/board-studio-woodgrain.jpg",
+    keyTakeaways: [
+      "Delivers true axial lengthening along the spine instead of pinching lumbar facet joints backward over a rigid plastic bridge.",
+      "Strengthens the deep postural muscles so you hold taller alignment naturally — without dependency on shoulder straps.",
+      "Adjustable 8°–35° angle progression scales from calm senior decompression (8°–12°) to athletic mobility (25°–32°).",
+      "Serves every adult and child (ages 6+) at home on one 1-year warranted wooden board.",
+    ],
+    rows: [
+      {
+        metric: "Biomechanical Action",
+        evminov: "Axial spinal unloading + active stabilizer training",
+        alternative: "Local lumbar hyper-extension arch or passive shoulder strap",
+        winner: "evminov",
+      },
+      {
+        metric: "Sensitivity Safety (Stenosis / Facet)",
+        evminov: "Bent-knee supine neutral positioning avoids painful arching",
+        alternative: "Rigid arches press directly on sensitive lower vertebrae",
+        winner: "evminov",
+      },
+      {
+        metric: "Muscle Activation",
+        evminov: "Builds deep paraspinal endurance in 10 min/day",
+        alternative: "Passive brace reliance can weaken upper-back muscles",
+        winner: "evminov",
+      },
+      {
+        metric: "Whole-Body Versatility",
+        evminov: "Covers cervical (Glisson Loop), thoracic & L4–S1 lumbar",
+        alternative: "Fixed single lumbar curve or upper-shoulder pull only",
+        winner: "evminov",
+      },
+      {
+        metric: "Build Longevity",
+        evminov: "Resonant laminated Carpathian pine (up to 150 kg)",
+        alternative: "Plastic bridge tabs often snap or slip on floors",
+        winner: "evminov",
+      },
+    ],
+    deepDiveSections: [
+      {
+        heading: "Why Plastic Back Stretchers & Posture Straps Only Offer Temporary Relief",
+        body: "Millions of office workers try $25–$60 adjustable lumbar arches or clavicle posture straps hoping to undo 8 hours of sitting. While an arch gives a momentary chest-opening stretch, it pushes the lumbar spine into sharp localized extension — uncomfortable for disc sensitivity or facet stiffness — and posture straps pull shoulders back passively without teaching muscles to hold upright.",
+      },
+      {
+        heading: "10-Minute Daily Conditioning That Replaces Cluttered Back Gadgets",
+        body: "Lying supine on a lightly inclined 12°–18° Carpathian pine Evminov Board lets gravity apply balanced 15%–30% axial unloading without hyper-extending sensitive joints. Paired with slow breathing and light leg glides, one compact folding board covers lower-back relief, thoracic opening, and free Glisson neck care for the entire household.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can an Evminov Board replace an adjustable lumbar back stretcher?",
+        a: "Yes. Instead of localized hyper-extension over hard plastic ribs, Evminov unloads the spine axially across a smooth, flexing timber surface with zero floor slipping.",
+      },
+      {
+        q: "Is an inclined board better for posture than wearing a shoulder corrector brace?",
+        a: "Passive braces remind you temporarily but do not strengthen postural stabilizers. Daily 10-minute Evminov movements actively condition the deep back and core corset.",
+      },
+      {
+        q: "What if bending backward on a back stretcher hurts my lower back?",
+        a: "Keeping your knees softly bent at a calm 8°–14° angle on the Evminov Board eliminates painful hyper-extension while still relieving downward disc load.",
+      },
+      {
+        q: "Which Evminov model fits best if I want compact closet storage?",
+        a: "Our 2-Piece Folding Board ('Spine Toothbrush') packs fast into hallway closets or slides flat behind a door on the included wall bracket.",
       },
     ],
     recommendedProductSlug: "2-piece-folding-board",

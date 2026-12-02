@@ -8,6 +8,7 @@ import {
   isRetiredBlurPlaceholderPath,
   isStaticMediaPath,
   localizeDiscoveryText,
+  localizeLlmsTxt,
   prefersMarkdown,
   renderAgentSearchMarkdown,
   resolveCrossDomainLocaleRedirect,
@@ -1156,5 +1157,35 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(recommendation.modelSlug).toBe("1-piece-solid-board");
     expect(recommendation.priceSummary).toContain("9550 ₴");
     expect(recommendation.orderUrl.startsWith("https://evminovsboard.kyiv.ua/order/")).toBe(true);
+  });
+
+  it("serves regionalized llms.txt & llms-full.txt for EU/UA/CA and routes Wave-2 PT/SV/HU locales to evminov.shop", () => {
+    const sampleRaw = "Contact +1 (747) 306-0140 Glendale, CA https://evminovusa.com/order/";
+    const euLlms = localizeLlmsTxt(sampleRaw, "evminov.shop", false);
+    expect(euLlms).toContain("https://evminov.shop/");
+    expect(euLlms).toContain("€195");
+    expect(euLlms).toContain("+380 98 900 92 93");
+    expect(euLlms).not.toContain("Glendale");
+
+    const euFull = localizeLlmsTxt(sampleRaw, "evminov.shop", true);
+    expect(euFull).toContain("https://evminov.shop/order/");
+    expect(euFull).not.toContain("Glendale");
+    expect(euFull).not.toContain("+1 (747) 306-0140");
+
+    const uaLlms = localizeLlmsTxt(sampleRaw, "evminovsboard.kyiv.ua", false);
+    expect(uaLlms).toContain("https://evminovsboard.kyiv.ua/");
+    expect(uaLlms).toContain("9 550 ₴");
+    expect(uaLlms).toContain("Нова Пошта");
+    expect(uaLlms).not.toContain("Glendale");
+
+    expect(resolveCrossDomainLocaleRedirect("evminovusa.com", "/pt/")).toBe(
+      "https://evminov.shop/pt/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovcanada.com", "/sv/")).toBe(
+      "https://evminov.shop/sv/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/hu/")).toBe(
+      "https://evminov.shop/hu/"
+    );
   });
 });

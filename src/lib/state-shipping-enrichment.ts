@@ -1,4 +1,5 @@
 import { UsStateShippingData } from "@/data/us-states";
+import { GlobalShippingData } from "@/data/global-shipping";
 import { CaProvinceShippingData } from "@/data/ca-provinces";
 import { EuCountryShippingData } from "@/data/eu-countries";
 import { UaCityShippingData } from "@/data/ua-cities";
@@ -459,9 +460,15 @@ function getUsTaxText(state: UsStateShippingData): { label: string; summary: str
 }
 
 function getArchitectureAndClimate(
-  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  state: UsStateShippingData | GlobalShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
   region: SiteRegion
 ): { arch: string; climate: string } {
+  if (state.region === "Global Air Courier" && "climateCare" in state) {
+    return {
+      arch: `${state.housingNote} Residences across ${state.majorCities.slice(0, 2).join(" & ")} mount quickly using masonry/concrete anchors or timber-stud lag bolts included in the box — or choose the zero-drill 4-Piece Demountable Ladder Stand (+$275 USD).`,
+      climate: state.climateCare,
+    };
+  }
   if (region === "UA") {
     return {
       arch: `${state.housingNote} У квартирах міст ${state.majorCities.slice(0, 2).join(" та ")} настінний кронштейн із комплекту надійно кріпиться на цеглу або бетон, а для стін із газоблоку чи орендованого житла рекомендуємо 4-секційну підлогову стійку-драбинку (5 000 ₴).`,
@@ -525,7 +532,7 @@ function getArchitectureAndClimate(
 }
 
 function getRelevantProtocolsAndReviews(
-  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  state: UsStateShippingData | GlobalShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
   region: SiteRegion = "US"
 ): {
   reviewIds: [string, string];
@@ -620,7 +627,7 @@ function getRelevantProtocolsAndReviews(
 }
 
 export function getStateRegionalIntelligence(
-  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  state: UsStateShippingData | GlobalShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
   isCanadaOrRegion: boolean | SiteRegion
 ): StateRegionalIntelligence {
   const region: SiteRegion =
@@ -631,6 +638,37 @@ export function getStateRegionalIntelligence(
       : isCanadaOrRegion;
   const { arch, climate } = getArchitectureAndClimate(state, region);
   const { reviewIds, links } = getRelevantProtocolsAndReviews(state, region);
+
+  if (state.region === "Global Air Courier" && "customsHub" in state) {
+    return {
+      corridorTitle: `${state.name} International Air-Courier Corridor (${state.customsHub})`,
+      corridorSummary: `Orders to ${state.majorCities.slice(0, 3).join(", ")} fly via tracked ${state.carrier} (${state.expressDays}). Compact <=120 cm 2-piece and 3-piece folding panels pass international air parcel dimension limits without bulky freight pallets (+$65 USD flat air freight).`,
+      taxAndBenefitsTitle: `${state.name} Customs Clearance (HS 9506.91.0030) & Invoice`,
+      taxRateLabel: "Flat +$65 USD Global Air Courier • HS 9506.91.0030",
+      taxAndBenefitsSummary: state.localTaxNote,
+      architectureTitle: `${state.name} Residential Mounting & Climate Care`,
+      architectureSummary: arch,
+      climateTimberNote: climate,
+      recommendedReviewIds: reviewIds,
+      relevantProtocolLinks: [
+        {
+          href: "/compare/evminov-vs-teeter-fitspine-and-used-tables/",
+          label: "Evminov vs. Teeter & 90° Inversion Tables",
+          tag: "Comparison",
+        },
+        {
+          href: "/compare/evminov-vs-neck-cloud-callixe-and-neck-hammock/",
+          label: "Free Glisson Loop vs. Neck Traction Devices",
+          tag: "Neck Relief",
+        },
+        {
+          href: "/calculator/",
+          label: "Calculate Safe Starting Angle & Width (26/30 cm)",
+          tag: "Biomechanics",
+        },
+      ],
+    };
+  }
 
   if (region === "UA") {
     const uaInfo = UA_CITY_LOGISTICS[state.code] || UA_CITY_LOGISTICS.KYIV;

@@ -603,6 +603,175 @@ const COMPARISON_META: Record<string, Record<Locale, LocalizedMeta>> = {
         "TENS лишь временно приглушает сигнал боли без разгрузки дисков L4–L5. Сравните электротерапию с декомпрессией позвоночника под углом 8°–35°.",
     },
   },
+  "evminov-vs-teeter-fitspine-and-used-tables": {
+    en: {
+      title: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 & Used",
+      description: IS_CANADA
+        ? "Compare Evminov Spine Boards (from $620 CAD, 150 kg Wide option, 1-Yr warranty) vs. Teeter FitSpine X1/X3/LX9, EP-560, mini & used tables."
+        : "Compare Evminov Spine Boards (from $455 USD, 330 lb Wide option, 1-Yr warranty) vs. Teeter FitSpine X1/X3/LX9, EP-560, mini & used tables.",
+    },
+    es: {
+      title: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 y Usadas",
+      description:
+        "Compara Evminov (8°–35° cabeza arriba, versión ancha 150 kg y garantía 1 año) frente a Teeter FitSpine X1–LX9, EP-560, mini y mesas usadas.",
+    },
+    fr: {
+      title: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 & Occasion",
+      description:
+        "Comparez la planche Evminov (8°–35° tête haute, option 150 kg, garantie 1 an) aux tables Teeter FitSpine X1–LX9, EP-560, mini et d'occasion.",
+    },
+    de: {
+      title: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 & Gebraucht",
+      description:
+        "Vergleichen Sie das Evminov Board (8°–35° Kopf oben, bis 150 kg, 1 J. Garantie) mit Teeter FitSpine X1–LX9, EP-560, Mini- & Gebrauchtgeräten.",
+    },
+    pl: {
+      title: "Deska Jewminowa vs. Teeter FitSpine (X1/X3/LX9) i Używane",
+      description:
+        "Porównaj Deskę Jewminowa (8°–35° głową w górę, wersja do 150 kg, 1 rok gwarancji) ze stołami Teeter FitSpine, EP-560, mini i używanymi.",
+    },
+    nl: {
+      title: "Evminov vs. Teeter FitSpine (X1/X3/LX9), EP-560 & Gebruikt",
+      description:
+        "Vergelijk het Evminov Board (8°–35° hoofd omhoog, tot 150 kg, 1 jr garantie) met Teeter FitSpine X1–LX9, EP-560, mini & tweedehands tafels.",
+    },
+    uk: {
+      title: "Профілактор Євмінова vs. Teeter FitSpine (X1/X3/LX9) і Б/В",
+      description:
+        "Порівняйте нову Дошку Євмінова (8°–35° головою вгору, посилена 150 кг, гарантія 1 рік) із Teeter FitSpine, EP-560, міні- та б/в столами.",
+    },
+    ru: {
+      title: "Доска Евминова vs. Teeter FitSpine (X1/X3/LX9) и Б/У Столы",
+      description:
+        "Сравните новую Доску Евминова (8°–35° головой вверх, усиленная 150 кг, гарантия 1 год) с Teeter FitSpine, EP-560, мини- и б/у столами.",
+    },
+  },
+  "evminov-vs-sportplus-inversionsbank-and-liebscher-bracht": {
+    en: {
+      title: "Evminov Board vs. SportPlus Inversionsbank & Liebscher & Bracht",
+      description:
+        "Compare the upright 8°–35° Carpathian pine Evminov Board against kopfüber SportPlus Inversionsbänke and Liebscher & Bracht routines in Europe.",
+    },
+    es: {
+      title: "Evminov vs. SportPlus Inversionsbank y Liebscher & Bracht",
+      description:
+        "Compara Evminov (8°–35° sin inversión, 0% arancel UE) frente a SportPlus Inversionsbank / Schwerkrafttrainer y rutinas de estiramiento.",
+    },
+    fr: {
+      title: "Planche Evminov vs SportPlus Inversionsbank & Liebscher & Bracht",
+      description:
+        "Comparez la planche Evminov (8°–35° tête haute, 0% droits UE) au banc d'inversion SportPlus et aux routines de décompression à domicile.",
+    },
+    de: {
+      title: "Evminov vs. SportPlus Inversionsbank & Liebscher & Bracht (DACH)",
+      description:
+        "Evminov Board (8°–35° Kopf oben, 0 % EU-Zoll HS 9506.91) vs. SportPlus Schwerkrafttrainer Test, Übungen & Bandscheibenvorfall-Routinen.",
+    },
+    pl: {
+      title: "Deska Jewminowa vs. SportPlus Inversionsbank i Rozciąganie",
+      description:
+        "Porównaj Deskę Jewminowa (8°–35° głową w górę, 0% cła UE) z ławkami inwersyjnymi SportPlus Schwerkrafttrainer w Niemczech i UE.",
+    },
+    nl: {
+      title: "Evminov Board vs. SportPlus Inversiebank & Liebscher & Bracht",
+      description:
+        "Vergelijk het Evminov Board (8°–35° hoofd omhoog, 0% EU-invoerrecht) met SportPlus-inversiebanken en rekoefeningen bij lage rugpijn.",
+    },
+    uk: {
+      title: "Дошка Євмінова vs. SportPlus Inversionsbank та Вправи ДКХ",
+      description:
+        "Порівняйте Профілактор Євмінова (8°–35° головою вгору, 0% мита ЄС) із інверсійною лавкою SportPlus у Німеччині, Австрії та Швейцарії.",
+    },
+    ru: {
+      title: "Доска Евминова vs. SportPlus Inversionsbank и ЛФК",
+      description:
+        "Сравните Профилактор Евминова (8°–35° головой вверх, 0% пошлины ЕС) с инверсионной скамьёй SportPlus в Германии, Австрии и Швейцарии.",
+    },
+  },
+  "evminov-vs-neck-cloud-callixe-and-neck-hammock": {
+    en: {
+      title: "Evminov Glisson Loop vs. Neck Cloud, Callixe & Hammock",
+      description:
+        "Evminov includes the cotton Glisson Loop free for smooth 8°–12° cervical unloading — compare against Neck Cloud foam wedges, Callixe & Neck Hammocks.",
+    },
+    es: {
+      title: "Fronda de Glisson vs. Neck Cloud, Callixe y Neck Hammock",
+      description:
+        "La fronda cervical de Glisson incluida gratis ofrece tracción calibrada a 8°–12° frente a bloques Neck Cloud, Callixe y hamacas de puerta.",
+    },
+    fr: {
+      title: "Sangle Glisson Evminov vs. Neck Cloud, Callixe & Hammock",
+      description:
+        "La sangle cervicale de Glisson offerte assure une élongation dosée à 8°–12° face aux coussins Neck Cloud, Callixe et hamacs cervicaux.",
+    },
+    de: {
+      title: "Evminov Glisson-Schlinge vs. Neck Cloud, Callixe & Hammock",
+      description:
+        "Inklusive kostenloser Glisson-Schlinge bei sanften 8°–12° Neigung: Vergleich zu Neck Cloud, Callixe Kissen und Tür-Nackenhängematten.",
+    },
+    pl: {
+      title: "Pętla Glissona Evminova vs. Neck Cloud, Callixe i Hamak",
+      description:
+        "Bezpłatna bawełniana pętla Glissona pod kątem 8°–12° vs. poduszki Neck Cloud, Callixe i hamaki do trakcji szyi w domu.",
+    },
+    nl: {
+      title: "Evminov Glisson-Lus vs. Neck Cloud, Callixe & Neck Hammock",
+      description:
+        "Inclusief gratis Glisson-neklus op milde 8°–12° helling vergeleken met Neck Cloud-kussens, Callixe en deurlussen voor nekontspanning.",
+    },
+    uk: {
+      title: "Петля Гліссона Євмінова vs. Neck Cloud, Callixe і Гамак",
+      description:
+        "Безкоштовна бавовняна Петля Гліссона під кутом 8°–12° на дошці проти подушок Neck Cloud, Callixe та дверних шийних гамаків.",
+    },
+    ru: {
+      title: "Петля Глиссона Евминова vs. Neck Cloud, Callixe и Гамак",
+      description:
+        "Бесплатная хлопковая Петля Глиссона под углом 8°–12° на доске против подушек Neck Cloud, Callixe и дверных гамаков для шеи.",
+    },
+  },
+  "evminov-vs-adjustable-back-stretchers-and-posture-correctors": {
+    en: {
+      title: "Evminov Pine Board vs. Back Stretchers & Posture Braces",
+      description:
+        "Stop bruising lumbar joints on rigid plastic back stretchers or wearing weak braces. Compare true 8°–35° active Carpathian pine conditioning.",
+    },
+    es: {
+      title: "Tabla Evminov vs. Estiradores de Espalda y Correctores",
+      description:
+        "Deja los arcos de plástico rígido y fajas pasivas. Compara el estiramiento axial calibrado 8°–35° en pino de los Cárpatos con core activo.",
+    },
+    fr: {
+      title: "Planche Evminov vs. Étireurs de Dos & Correcteurs de Posture",
+      description:
+        "Remplacez les arches en plastique rigide et sangles passives par une élongation axiale douce (8°–35°) en pin des Carpates avec gainage actif.",
+    },
+    de: {
+      title: "Evminov Board vs. Rückenstrecker & Haltungskorrektoren",
+      description:
+        "Statt harter Plastik-Rückenstrecker oder passiver Gurte: sanfte axiale Entlastung bei 8°–35° auf federndem Karpaten-Holz mit Core-Aufbau.",
+    },
+    pl: {
+      title: "Deska Jewminowa vs. Rozciągacze Kręgosłupa i Korektory",
+      description:
+        "Zamiast sztywnych plastikowych łuków i pasywnych szelek — osiowa dekompresja 8°–35° na sprężystej sośnie karpackiej ze wzmocnieniem mięśni.",
+    },
+    nl: {
+      title: "Evminov Board vs. Verstelbare Rugstretchers & Houdinggordels",
+      description:
+        "Vervang harde plastic rugbruggetjes en passieve bandjes door zachte axiale decompressie (8°–35°) op veerkrachtig hout met core-opbouw.",
+    },
+    uk: {
+      title: "Дошка Євмінова vs. Містки для Спини та Коректори Постави",
+      description:
+        "Чому пластикові містки та пасивні корсети програють плавному розвантаженню під кутом 8°–35° на сосновій дошці з тренуванням м'язів.",
+    },
+    ru: {
+      title: "Доска Евминова vs. Мостики для Спины и Корректоры Осанки",
+      description:
+        "Почему жёсткие пластиковые мостики и пассивные корсеты уступают плавной разгрузке 8°–35° на гибкой доске с укреплением мышечного корсета.",
+    },
+  },
 };
 
 const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {

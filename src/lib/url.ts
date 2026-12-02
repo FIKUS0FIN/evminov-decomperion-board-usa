@@ -13,7 +13,7 @@ import {
   US_ORIGIN,
 } from "@/lib/region-config";
 
-const ALL_ROUTE_PREFIXES = [...LOCALES, "it", "cs", "sk", "ro"] as const;
+const ALL_ROUTE_PREFIXES = [...LOCALES, "it", "cs", "sk", "ro", "pt", "sv", "hu"] as const;
 
 /**
  * Normalizes a route path so it always starts and ends with a trailing slash
@@ -242,6 +242,9 @@ export function getHreflangAlternates(
     languages["cs-CZ"] = `${EU_ORIGIN}/cs/`;
     languages["sk-SK"] = `${EU_ORIGIN}/sk/`;
     languages["ro-RO"] = `${EU_ORIGIN}/ro/`;
+    languages["pt-PT"] = `${EU_ORIGIN}/pt/`;
+    languages["sv-SE"] = `${EU_ORIGIN}/sv/`;
+    languages["hu-HU"] = `${EU_ORIGIN}/hu/`;
   }
 
   languages["x-default"] = `${US_ORIGIN}${enHref}`;

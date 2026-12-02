@@ -238,44 +238,44 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
     <aside
       role="region"
       aria-label={copy.dismissAria}
-      className="border-b border-emerald-500/25 bg-[#061224] px-3 py-2 text-xs text-slate-100"
+      className="fixed bottom-20 left-3 right-3 z-50 rounded-2xl border border-emerald-500/35 bg-[#061224]/95 px-4 py-3 text-xs text-slate-100 shadow-2xl backdrop-blur-md sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md"
     >
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2.5">
-        <div className="flex min-w-0 flex-1 items-center gap-2">
-          <Globe2
-            className="h-4 w-4 shrink-0 text-emerald-400"
-            aria-hidden="true"
-          />
-          <p className="text-[11.5px] leading-snug text-slate-200 sm:text-xs">
-            {message}
-          </p>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={targetHref}
-            hrefLang={getRegionalHreflang(lang, suggestedRegion)}
-            data-track-location="geo_suggestion_banner"
-            onClick={() =>
-              sendGTMEvent("geo_banner_switch", {
-                target_region: suggestedRegion,
-                locale: lang,
-              })
-            }
-            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-[11.5px] font-extrabold text-slate-950 transition hover:bg-emerald-400"
-          >
-            <span>{ctaLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </a>
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-start gap-2">
+            <Globe2
+              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+              aria-hidden="true"
+            />
+            <p className="text-[11.5px] leading-snug text-slate-200 sm:text-xs">
+              {message}
+            </p>
+          </div>
           <button
             type="button"
             onClick={handleDismiss}
             aria-label={copy.dismissAria}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-slate-300 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 text-slate-300 transition hover:bg-white/10 hover:text-white"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
+
+        <a
+          href={targetHref}
+          hrefLang={getRegionalHreflang(lang, suggestedRegion)}
+          data-track-location="geo_suggestion_banner"
+          onClick={() =>
+            sendGTMEvent("geo_banner_switch", {
+              target_region: suggestedRegion,
+              locale: lang,
+            })
+          }
+          className="inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-[11.5px] font-extrabold text-slate-950 transition hover:bg-emerald-400"
+        >
+          <span>{ctaLabel}</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </a>
       </div>
     </aside>
   );
