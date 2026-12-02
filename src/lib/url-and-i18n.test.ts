@@ -37,29 +37,30 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(getLocalizedHref("/es/guides/", "en")).toBe("/guides/");
   });
 
-  it("builds exact canonical URLs and full 8-language hreflang maps", () => {
+  it("builds exact canonical URLs and full reciprocal 19-tag hreflang maps", () => {
     expect(getCanonicalUrl("/", "en")).toBe("https://evminovusa.com/");
     expect(getCanonicalUrl("/order/", "uk")).toBe("https://evminovusa.com/uk/order/");
     expect(getCanonicalUrl("/products/", "pl")).toBe("https://evminovusa.com/pl/products/");
     expect(getCanonicalUrl("/shipping/", "nl")).toBe("https://evminovusa.com/nl/shipping/");
 
     const alts = getHreflangAlternates("/products/standard-pine-board/");
+    expect(Object.keys(alts)).toHaveLength(19);
     expect(alts["en-US"]).toBe("https://evminovusa.com/products/standard-pine-board/");
     expect(alts["en-CA"]).toBe("https://evminovcanada.com/products/standard-pine-board/");
     expect(alts["es-US"]).toBe("https://evminovusa.com/es/products/standard-pine-board/");
-    expect(alts["es-CA"]).toBe("https://evminovcanada.com/es/products/standard-pine-board/");
+    expect(alts["es-CA"]).toBeUndefined();
     expect(alts["fr-CA"]).toBe("https://evminovcanada.com/fr/products/standard-pine-board/");
     expect(alts["fr-US"]).toBe("https://evminovusa.com/fr/products/standard-pine-board/");
     expect(alts["de-DE"]).toBe("https://evminovusa.com/de/products/standard-pine-board/");
     expect(alts["de-US"]).toBe("https://evminovusa.com/de/products/standard-pine-board/");
-    expect(alts["de-CA"]).toBe("https://evminovcanada.com/de/products/standard-pine-board/");
+    expect(alts["de-CA"]).toBeUndefined();
     expect(alts["pl-PL"]).toBe("https://evminovusa.com/pl/products/standard-pine-board/");
     expect(alts["pl-US"]).toBe("https://evminovusa.com/pl/products/standard-pine-board/");
-    expect(alts["pl-CA"]).toBe("https://evminovcanada.com/pl/products/standard-pine-board/");
+    expect(alts["pl-CA"]).toBeUndefined();
     expect(alts["nl-NL"]).toBe("https://evminovusa.com/nl/products/standard-pine-board/");
     expect(alts["nl-BE"]).toBe("https://evminovusa.com/nl/products/standard-pine-board/");
     expect(alts["nl-US"]).toBe("https://evminovusa.com/nl/products/standard-pine-board/");
-    expect(alts["nl-CA"]).toBe("https://evminovcanada.com/nl/products/standard-pine-board/");
+    expect(alts["nl-CA"]).toBeUndefined();
     expect(alts["uk-UA"]).toBe("https://evminovusa.com/uk/products/standard-pine-board/");
     expect(alts["uk-US"]).toBe("https://evminovusa.com/uk/products/standard-pine-board/");
     expect(alts["uk-CA"]).toBe("https://evminovcanada.com/uk/products/standard-pine-board/");
@@ -69,12 +70,19 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(alts["x-default"]).toBe("https://evminovusa.com/products/standard-pine-board/");
 
     expect(getRegionalHreflang("uk", "CA")).toBe("uk-CA");
+    expect(getRegionalHreflang("de", "CA")).toBe("en-CA");
     expect(getRegionalHreflang("uk", "US")).toBe("uk-US");
     expect(getRegionalHreflang("de", "US")).toBe("de-DE");
     expect(getRegionalHreflang("pl", "US")).toBe("pl-PL");
     expect(getRegionalHreflang("nl", "US")).toBe("nl-NL");
     expect(getCrossRegionStoreUrl("/uk/guides/", "uk", "CA")).toBe(
       "https://evminovcanada.com/uk/guides/"
+    );
+    expect(getCrossRegionStoreUrl("/fr/products/3-piece-travel-board/", "fr", "CA")).toBe(
+      "https://evminovcanada.com/fr/products/3-piece-travel-board/"
+    );
+    expect(getCrossRegionStoreUrl("/de/products/3-piece-travel-board/", "de", "CA")).toBe(
+      "https://evminovcanada.com/products/3-piece-travel-board/"
     );
     expect(getCrossRegionStoreUrl("/shipping/california/", "en", "CA")).toBe(
       "https://evminovcanada.com/shipping/"

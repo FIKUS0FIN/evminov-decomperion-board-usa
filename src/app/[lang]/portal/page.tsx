@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { IS_CANADA } from "@/lib/region-config";
 import { PatientPortalDashboard } from "@/components/sections/PatientPortalDashboard";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
+  return ACTIVE_NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
 }
 
 const PORTAL_META: Record<Locale, { title: string; description: string }> = {

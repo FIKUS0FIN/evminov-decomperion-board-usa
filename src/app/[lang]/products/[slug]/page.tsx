@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import { getAllProductSlugs, getProductBySlug } from "@/data/products";
 import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import { IS_CANADA } from "@/lib/region-config";
@@ -10,7 +11,7 @@ import { ProductDetailView } from "@/components/pages/ProductDetailView";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+  return ACTIVE_NON_DEFAULT_LOCALES.flatMap((lang) =>
     getAllProductSlugs().map((slug) => ({ lang, slug }))
   );
 }

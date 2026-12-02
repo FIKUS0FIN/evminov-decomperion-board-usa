@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import { getVideoWatchUi } from "@/data/videos";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { VideosHubPage } from "@/components/pages/VideosHubPage";
@@ -7,7 +8,7 @@ import { VideosHubPage } from "@/components/pages/VideosHubPage";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
+  return ACTIVE_NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({

@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "@/lib/site-config";
-import { CA_ORIGIN, IS_CANADA, toRegionalPrice, US_ORIGIN } from "@/lib/region-config";
+import { ACTIVE_LOCALES, CA_ORIGIN, IS_CANADA, toRegionalPrice, US_ORIGIN } from "@/lib/region-config";
 import {
   getProductPrice,
   OFFICIAL_ACCESSORIES,
@@ -22,7 +22,7 @@ import {
   getVideoWatchUi,
   type VideoSlug,
 } from "@/data/videos";
-import { Locale, LOCALE_META } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import {
@@ -230,16 +230,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
         "@id": siteId,
         url: `${origin}/`,
         name: SITE_CONFIG.brandName,
-        inLanguage: [
-          LOCALE_META.en.hreflang,
-          LOCALE_META.es.hreflang,
-          LOCALE_META.fr.hreflang,
-          LOCALE_META.de.hreflang,
-          LOCALE_META.pl.hreflang,
-          LOCALE_META.nl.hreflang,
-          LOCALE_META.uk.hreflang,
-          LOCALE_META.ru.hreflang,
-        ],
+        inLanguage: ACTIVE_LOCALES.map((loc) => getRegionalHreflang(loc)),
         publisher: { "@id": orgId },
         potentialAction: {
           "@type": "SearchAction",

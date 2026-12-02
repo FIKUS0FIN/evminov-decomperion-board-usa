@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
-import { LOCALES, type Locale } from "@/i18n/types";
+import { type Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
+import { ACTIVE_LOCALES, IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 import { getLocalizedVideo, OFFICIAL_VIDEOS, type VideoSlug } from "@/data/videos";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
@@ -154,7 +154,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const route of multilingualRoutes) {
     const languages = getHreflangAlternates(route.path);
 
-    for (const loc of LOCALES) {
+    for (const loc of ACTIVE_LOCALES) {
       entries.push({
         url: getCanonicalUrl(route.path, loc),
         lastModified: route.lastModified || now,

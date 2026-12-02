@@ -6,14 +6,18 @@
     "dev": "next dev --webpack",
     "dev:turbo": "next dev",
     "build": "next build --webpack && next-image-export-optimizer",
+    "build:ca": "NEXT_PUBLIC_SITE_REGION=CA next build --webpack && next-image-export-optimizer",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit && tsc --noEmit -p functions/tsconfig.json",
     "test": "vitest run --exclude \"**/*.spec.ts\"",
     "test:e2e": "npx playwright test",
     "verify:seo": "node scripts/verify-seo-indexers.mjs",
+    "verify:seo:ca": "NEXT_PUBLIC_SITE_REGION=CA node scripts/verify-seo-indexers.mjs",
     "verify:live": "node scripts/verify-seo-indexers.mjs --live https://evminovusa.com",
-    "indexnow": "node scripts/submit-indexnow.mjs"
+    "verify:live:ca": "NEXT_PUBLIC_SITE_REGION=CA node scripts/verify-seo-indexers.mjs --live https://evminovcanada.com",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "indexnow:ca": "node scripts/submit-indexnow.mjs --host evminovcanada.com --live"
   },
   "dependencies": {
     "clsx": "^2.1.1",

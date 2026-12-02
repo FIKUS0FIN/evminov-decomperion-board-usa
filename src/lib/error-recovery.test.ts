@@ -138,7 +138,7 @@ describe("Error recovery & auto-translate guards", () => {
     );
     const source = fs.readFileSync(headerPath, "utf-8");
     const langBlockMatch = source.match(
-      /\{LOCALES\.map\(\(loc\)\s*=>\s*\{[\s\S]*?\}\)\}/
+      /\{(?:ACTIVE_)?LOCALES\.map\(\(loc\)\s*=>\s*\{[\s\S]*?\}\)\}/
     );
     expect(langBlockMatch).not.toBeNull();
     const langBlock = langBlockMatch![0];

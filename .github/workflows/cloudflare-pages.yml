@@ -45,7 +45,7 @@ jobs:
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
         run: npm run build
 
-      - name: Static 6-language SEO, Schema & Compliance gate (US)
+      - name: Static 8-language SEO, Schema & Compliance gate (US)
         env:
           NEXT_PUBLIC_SITE_REGION: US
         run: npm run verify:seo
@@ -71,7 +71,7 @@ jobs:
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
         run: npm run build
 
-      - name: Static 6-language SEO, Schema & Compliance gate (CA)
+      - name: Static 4-language SEO, Schema & Compliance gate (CA)
         env:
           NEXT_PUBLIC_SITE_REGION: CA
         run: npm run verify:seo
@@ -154,7 +154,9 @@ jobs:
           })();
           '
 
-      - name: Notify IndexNow of updated canonical URLs
+      - name: Notify IndexNow of updated canonical URLs (USA & Canada)
         if: success()
-        run: npm run indexnow
+        run: |
+          node scripts/submit-indexnow.mjs --host evminovusa.com --live
+          node scripts/submit-indexnow.mjs --host evminovcanada.com --live
         continue-on-error: true

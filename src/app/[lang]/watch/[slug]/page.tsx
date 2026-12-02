@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import {
   getAllVideoSlugs,
   getLocalizedVideo,
@@ -12,7 +13,7 @@ import { VideoWatchPage } from "@/components/pages/VideoWatchPage";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+  return ACTIVE_NON_DEFAULT_LOCALES.flatMap((lang) =>
     getAllVideoSlugs().map((slug) => ({ lang, slug }))
   );
 }

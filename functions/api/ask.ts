@@ -47,6 +47,7 @@ export interface RegionalEdgeConfig {
 }
 
 export const SUPPORTED_EDGE_LOCALES = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"] as const;
+export const CANADA_EDGE_LOCALES = ["en", "fr", "uk", "ru"] as const;
 
 export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig {
   const lower = (originOrUrl || "").toLowerCase();
@@ -236,7 +237,11 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
   const validLang = (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(normalizedLang)
     ? normalizedLang
     : "en";
-  const localePrefix = validLang === "en" ? "" : `/${validLang}`;
+  const effectiveLang =
+    cfg.isCanada && !(CANADA_EDGE_LOCALES as readonly string[]).includes(validLang)
+      ? "en"
+      : validLang;
+  const localePrefix = effectiveLang === "en" ? "" : `/${effectiveLang}`;
 
   const q = rawQuery.toLowerCase();
   const extractedWeightLbs = extractWeightLbsFromQuery(q);
@@ -400,7 +405,7 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
 
   return {
     query: rawQuery,
-    lang: validLang,
+    lang: effectiveLang,
     region: cfg.region,
     currency: cfg.currency,
     topic,

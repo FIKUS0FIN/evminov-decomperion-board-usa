@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { CA_ORIGIN, REGION_CONFIG, US_ORIGIN } from "@/lib/region-config";
+import { CA_ORIGIN, isCanadaLocale, REGION_CONFIG, US_ORIGIN } from "@/lib/region-config";
 
 /**
  * Normalizes a route path so it always starts and ends with a trailing slash
@@ -68,7 +68,7 @@ export function getRegionalHreflang(
   region: "US" | "CA" = REGION_CONFIG.region
 ): string {
   if (region === "CA") {
-    return `${lang}-CA`;
+    return isCanadaLocale(lang) ? `${lang}-CA` : "en-CA";
   }
   if (lang === "de") return "de-DE";
   if (lang === "pl") return "pl-PL";
@@ -81,10 +81,12 @@ export function getCrossRegionStoreUrl(
   lang: Locale,
   targetRegion: "US" | "CA"
 ): string {
-  const localHref = getLocalizedHref(pathname || "/", lang).split(/[?#]/)[0];
+  const effectiveLang: Locale =
+    targetRegion === "CA" && !isCanadaLocale(lang) ? "en" : lang;
+  const localHref = getLocalizedHref(pathname || "/", effectiveLang).split(/[?#]/)[0];
   const isRegionalShippingDetail = /^\/(?:[a-z]{2}\/)?shipping\/[^/]+\/$/.test(localHref);
   const mappedHref = isRegionalShippingDetail
-    ? getLocalizedHref("/shipping/", lang)
+    ? getLocalizedHref("/shipping/", effectiveLang)
     : localHref;
   const targetOrigin = targetRegion === "CA" ? CA_ORIGIN : US_ORIGIN;
   return `${targetOrigin}${mappedHref}`;
@@ -92,7 +94,7 @@ export function getCrossRegionStoreUrl(
 
 /**
  * Generates Next.js `alternates.languages` map with full reciprocal cross-domain
- * US (evminovusa.com) + Canada (evminovcanada.com) hreflang parity across all locales.
+ * US (evminovusa.com) + Canada (evminovcanada.com) hreflang parity across all active locales.
  */
 export function getHreflangAlternates(
   path: string,
@@ -116,23 +118,19 @@ export function getHreflangAlternates(
       languages["en-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "es") {
       languages["es-US"] = `${US_ORIGIN}${locHref}`;
-      languages["es-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "fr") {
       languages["fr-CA"] = `${CA_ORIGIN}${locHref}`;
       languages["fr-US"] = `${US_ORIGIN}${locHref}`;
     } else if (loc === "de") {
       languages["de-DE"] = `${US_ORIGIN}${locHref}`;
       languages["de-US"] = `${US_ORIGIN}${locHref}`;
-      languages["de-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "pl") {
       languages["pl-PL"] = `${US_ORIGIN}${locHref}`;
       languages["pl-US"] = `${US_ORIGIN}${locHref}`;
-      languages["pl-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "nl") {
       languages["nl-NL"] = `${US_ORIGIN}${locHref}`;
       languages["nl-BE"] = `${US_ORIGIN}${locHref}`;
       languages["nl-US"] = `${US_ORIGIN}${locHref}`;
-      languages["nl-CA"] = `${CA_ORIGIN}${locHref}`;
     } else if (loc === "uk") {
       languages["uk-UA"] = `${US_ORIGIN}${locHref}`;
       languages["uk-US"] = `${US_ORIGIN}${locHref}`;

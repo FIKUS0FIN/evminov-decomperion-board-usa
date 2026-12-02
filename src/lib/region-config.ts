@@ -1,9 +1,37 @@
+import type { Locale } from "@/i18n/types";
+
 export type SiteRegion = "US" | "CA";
 
 export const SITE_REGION: SiteRegion =
   process.env.NEXT_PUBLIC_SITE_REGION?.toUpperCase() === "CA" ? "CA" : "US";
 
 export const IS_CANADA = SITE_REGION === "CA";
+
+export const US_LOCALES: readonly Locale[] = [
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pl",
+  "nl",
+  "uk",
+  "ru",
+] as const;
+
+export const CA_LOCALES: readonly Locale[] = ["en", "fr", "uk", "ru"] as const;
+
+export const ACTIVE_LOCALES: readonly Locale[] = IS_CANADA
+  ? CA_LOCALES
+  : US_LOCALES;
+
+export const ACTIVE_NON_DEFAULT_LOCALES: readonly Exclude<Locale, "en">[] =
+  ACTIVE_LOCALES.filter(
+    (l): l is Exclude<Locale, "en"> => l !== "en"
+  );
+
+export function isCanadaLocale(lang: string): lang is "en" | "fr" | "uk" | "ru" {
+  return lang === "en" || lang === "fr" || lang === "uk" || lang === "ru";
+}
 
 export const US_ORIGIN = "https://evminovusa.com";
 export const CA_ORIGIN = "https://evminovcanada.com";

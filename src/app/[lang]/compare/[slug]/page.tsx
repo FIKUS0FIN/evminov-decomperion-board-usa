@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Locale, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import { getAllComparisonSlugs, getComparisonBySlug } from "@/data/comparisons";
 import { getLocalizedComparisonMeta } from "@/i18n/content-meta";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -9,7 +10,7 @@ import { ComparisonDetailView } from "@/components/pages/ComparisonDetailView";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+  return ACTIVE_NON_DEFAULT_LOCALES.flatMap((lang) =>
     getAllComparisonSlugs().map((slug) => ({ lang, slug }))
   );
 }

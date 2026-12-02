@@ -32,6 +32,7 @@ import { MountingAndCraftsmanshipSection } from "@/components/sections/MountingA
 import { PatentsLightboxSection } from "@/components/sections/PatentsLightboxSection";
 import { ExerciseGallerySection } from "@/components/sections/ExerciseGallerySection";
 import { InteractiveUsDeliverySection } from "@/components/sections/InteractiveUsDeliverySection";
+import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 import { OwnerScenariosAndReviewsSection } from "@/components/sections/OwnerScenariosAndReviewsSection";
 import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
 import { YearEndLeadMagnetSection } from "@/components/sections/YearEndLeadMagnetSection";
@@ -409,7 +410,16 @@ export function HomePageContent({ lang }: { lang: Locale }) {
         subtitle={s.patentsSubtitle}
       />
 
-      {/* 15. 50-STATE US SHIPPING ESTIMATOR */}
+      {/* 14B. REGIONAL COMMERCE, BENEFITS & MOUNTING BRIEF (US vs CANADA) */}
+      <div className="mx-auto max-w-7xl px-4 pb-8">
+        <RegionalMarketBrief
+          silo="product"
+          slug="3-piece-travel-board"
+          lang={lang}
+        />
+      </div>
+
+      {/* 15. 50-STATE US / 13-PROVINCE CA SHIPPING ESTIMATOR */}
       <InteractiveUsDeliverySection
         lang={lang}
         title={s.shippingTitle}

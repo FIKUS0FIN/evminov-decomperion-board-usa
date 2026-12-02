@@ -376,19 +376,15 @@ function auditHtml(html, expectedCanonical, relContext) {
         "en-US",
         "en-CA",
         "es-US",
-        "es-CA",
         "fr-CA",
         "fr-US",
         "de-DE",
         "de-US",
-        "de-CA",
         "pl-PL",
         "pl-US",
-        "pl-CA",
         "nl-NL",
         "nl-BE",
         "nl-US",
-        "nl-CA",
         "uk-UA",
         "uk-US",
         "uk-CA",
@@ -594,6 +590,32 @@ async function runStaticAudit() {
 
   if (urls.length < 180) {
     recordError("Sitemap", `Expected at least 180 canonical URLs in out/sitemap.xml, found ${urls.length}`);
+  }
+
+  if (IS_CANADA) {
+    for (const url of urls) {
+      const p = new URL(url).pathname;
+      if (/^\/(?:es|de|pl|nl)(?:\/|$)/.test(p)) {
+        recordError("CanadaLocales", `Canada sitemap must not emit retired locale route: ${url}`);
+      }
+    }
+  }
+
+  const merchantFeedPath = path.join(OUT_DIR, "merchant-feed.xml");
+  if (fs.existsSync(merchantFeedPath)) {
+    const feedXml = fs.readFileSync(merchantFeedPath, "utf8");
+    const expectedCountry = IS_CANADA ? "CA" : "US";
+    const oppositeCountry = IS_CANADA ? "US" : "CA";
+    const expectedCurrency = IS_CANADA ? "CAD" : "USD";
+    if (!feedXml.includes(`<g:country>${expectedCountry}</g:country>`)) {
+      recordError("MerchantFeed", `out/merchant-feed.xml missing <g:country>${expectedCountry}</g:country>`);
+    }
+    if (feedXml.includes(`<g:country>${oppositeCountry}</g:country>`)) {
+      recordError("MerchantFeed", `out/merchant-feed.xml must not contain <g:country>${oppositeCountry}</g:country>`);
+    }
+    if (!feedXml.includes(` ${expectedCurrency}</g:price>`)) {
+      recordError("MerchantFeed", `out/merchant-feed.xml missing ${expectedCurrency} pricing`);
+    }
   }
 
   const seenTitles = new Map();

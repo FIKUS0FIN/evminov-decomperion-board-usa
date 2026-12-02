@@ -10,6 +10,7 @@ import {
   localizeDiscoveryText,
   prefersMarkdown,
   renderAgentSearchMarkdown,
+  resolveCrossDomainLocaleRedirect,
   resolveRedirectHost,
   shouldNoindexHost,
 } from "../../functions/_middleware";
@@ -121,6 +122,19 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(isPreviewHost("evminov-decompression-board-usa.pages.dev")).toBe(true);
     expect(shouldNoindexHost("evminov-decompression-board-ca.pages.dev")).toBe(true);
     expect(shouldNoindexHost("evminovusa.com")).toBe(false);
+
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovcanada.com", "/de/products/")
+    ).toBe("https://evminovusa.com/de/products/");
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovcanada.com", "/es/")
+    ).toBe("https://evminovusa.com/es/");
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovcanada.com", "/fr/products/")
+    ).toBeNull();
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovusa.com", "/de/products/")
+    ).toBeNull();
   });
 
   it("detects Markdown-for-Agents Accept preference accurately", () => {
@@ -209,16 +223,29 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(renter.recommendedAccessory).toContain("Ladder Stand");
     expect(renter.orderUrl).toContain("/es/order/");
 
-    const piriformisDe = queryEvminovKnowledge(
+    const piriformisDeCa = queryEvminovKnowledge(
       "piriformis syndrome vs sciatica self test",
       "de",
       "https://evminovcanada.com"
     );
-    expect(piriformisDe.currency).toBe("CAD");
-    expect(piriformisDe.guideUrl).toBe(
-      "https://evminovcanada.com/de/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
+    expect(piriformisDeCa.currency).toBe("CAD");
+    expect(piriformisDeCa.lang).toBe("en");
+    expect(piriformisDeCa.guideUrl).toBe(
+      "https://evminovcanada.com/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
     );
-    expect(piriformisDe.orderUrl).toContain("https://evminovcanada.com/de/order/");
+    expect(piriformisDeCa.orderUrl).toContain("https://evminovcanada.com/order/");
+
+    const piriformisDeUs = queryEvminovKnowledge(
+      "piriformis syndrome vs sciatica self test",
+      "de",
+      "https://evminovusa.com"
+    );
+    expect(piriformisDeUs.currency).toBe("USD");
+    expect(piriformisDeUs.lang).toBe("de");
+    expect(piriformisDeUs.guideUrl).toBe(
+      "https://evminovusa.com/de/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
+    );
+    expect(piriformisDeUs.orderUrl).toContain("https://evminovusa.com/de/order/");
 
     const neckHumpUk = queryEvminovKnowledge(
       "neck hump forward head posture",
@@ -327,13 +354,21 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(shipPl.guideUrl).toBe("https://evminovusa.com/pl/shipping/");
     expect(shipPl.orderUrl).toContain("https://evminovusa.com/pl/order/");
 
-    const shipNl = queryEvminovKnowledge(
+    const shipNlCa = queryEvminovKnowledge(
       "verzending nederland europe delivery",
       "nl",
       "https://evminovcanada.com"
     );
-    expect(shipNl.lang).toBe("nl");
-    expect(shipNl.guideUrl).toBe("https://evminovcanada.com/nl/shipping/");
+    expect(shipNlCa.lang).toBe("en");
+    expect(shipNlCa.guideUrl).toBe("https://evminovcanada.com/shipping/");
+
+    const shipNlUs = queryEvminovKnowledge(
+      "verzending nederland europe delivery",
+      "nl",
+      "https://evminovusa.com"
+    );
+    expect(shipNlUs.lang).toBe("nl");
+    expect(shipNlUs.guideUrl).toBe("https://evminovusa.com/nl/shipping/");
   });
 
   it("classifies North America, Europe Direct ($0), and Worldwide Air Courier (+$65 USD) shipping zones", async () => {

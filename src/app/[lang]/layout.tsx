@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { NON_DEFAULT_LOCALES, Locale } from "@/i18n/types";
+import { Locale } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import {
   getSharedMetadata,
   sharedViewport,
@@ -11,11 +12,11 @@ export const dynamicParams = false;
 export const viewport = sharedViewport;
 
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
+  return ACTIVE_NON_DEFAULT_LOCALES.map((lang) => ({ lang }));
 }
 
 function asNonDefaultLocale(raw: string): Exclude<Locale, "en"> | null {
-  return (NON_DEFAULT_LOCALES as readonly string[]).includes(raw)
+  return (ACTIVE_NON_DEFAULT_LOCALES as readonly string[]).includes(raw)
     ? (raw as Exclude<Locale, "en">)
     : null;
 }

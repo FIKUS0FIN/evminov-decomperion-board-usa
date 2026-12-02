@@ -9,6 +9,7 @@ import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 import { CONSENT_KEY } from "@/lib/consent";
 import { HsaSavingsProvider } from "@/context/HsaSavingsContext";
 import { Header } from "@/components/layout/Header";
+import { RegionSuggestionBanner } from "@/components/layout/RegionSuggestionBanner";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { StickyMobileDock } from "@/components/layout/StickyMobileDock";
@@ -381,6 +382,7 @@ gtag('set', 'url_passthrough', true);
         <ConsentBanner lang={lang} />
         <HsaSavingsProvider>
           <div className="flex min-h-screen flex-col">
+            <RegionSuggestionBanner lang={lang} />
             <Header lang={lang} />
             <main
               id="main-content"

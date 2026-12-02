@@ -49,6 +49,19 @@ export function resolveRedirectHost(rawHostname: string): {
   }
   return { host: lower, forceHttpsRedirect: false };
 }
+
+export function resolveCrossDomainLocaleRedirect(
+  hostname: string,
+  canonicalPath: string
+): string | null {
+  if (
+    hostname.toLowerCase() === "evminovcanada.com" &&
+    /^\/(?:es|de|pl|nl)(?:\/|$)/i.test(canonicalPath)
+  ) {
+    return `https://evminovusa.com${canonicalPath}`;
+  }
+  return null;
+}
 const TRUSTED_ORIGINS = new Set([
   "https://evminovusa.com",
   "https://www.evminovusa.com",
@@ -520,6 +533,23 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     url.search = "";
     url.hash = "";
     needsRedirect = true;
+  }
+
+  const crossDomainTarget = resolveCrossDomainLocaleRedirect(
+    url.hostname,
+    url.pathname
+  );
+  if (crossDomainTarget) {
+    const targetUrl = new URL(crossDomainTarget);
+    targetUrl.search = url.search;
+    targetUrl.hash = url.hash;
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: targetUrl.toString(),
+        "Cache-Control": "public, max-age=31536000",
+      },
+    });
   }
 
   if (needsRedirect) {

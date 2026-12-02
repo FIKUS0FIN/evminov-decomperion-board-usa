@@ -16,14 +16,14 @@ import {
   X,
 } from "lucide-react";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
-import { LOCALES, LOCALE_META, Locale } from "@/i18n/types";
+import { LOCALE_META, Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
   getCrossRegionStoreUrl,
   getLocalizedHref,
   getRegionalHreflang,
 } from "@/lib/url";
-import { IS_CANADA } from "@/lib/region-config";
+import { ACTIVE_LOCALES, IS_CANADA } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
@@ -392,7 +392,7 @@ export function Header({ lang }: { lang: Locale }) {
               </span>
             </button>
 
-            {/* 8-Language Switcher (horizontally scrollable safety on tiny screens) */}
+            {/* Active Language Switcher (horizontally scrollable safety on tiny screens) */}
             <nav
               aria-label={hx.langSwitcherAria}
               className="no-scrollbar flex min-w-0 items-center gap-0.5 overflow-x-auto"
@@ -401,7 +401,7 @@ export function Header({ lang }: { lang: Locale }) {
                 className="mr-1 hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block"
                 aria-hidden="true"
               />
-              {LOCALES.map((loc) => {
+              {ACTIVE_LOCALES.map((loc) => {
                 const active = loc === lang;
                 return (
                   <a
