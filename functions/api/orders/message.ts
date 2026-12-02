@@ -111,7 +111,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     await sendTelegramAdminAlert(
       env,
       [
-        `💬 Нове повідомлення клієнта (${emailCfg.isCanada ? "CA" : "US"})`,
+        `💬 Нове повідомлення клієнта (${emailCfg.region})`,
         `Замовлення: ${String(order.order_ref || "")}`,
         `Від: ${authorName} (${user.email})`,
         `Товар: ${String(order.product_name || "")}`,

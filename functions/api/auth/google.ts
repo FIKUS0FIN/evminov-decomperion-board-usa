@@ -1,4 +1,5 @@
 import { AuthEnv, jsonResponse, sanitizeReturnTo } from "../../_lib/auth";
+import { inferLocaleFromPath, normalizeEmailLocale } from "../../_lib/email-i18n";
 
 export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => {
   if (!env.DB || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
@@ -13,7 +14,12 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
 
   const reqUrl = new URL(request.url);
   const returnTo = sanitizeReturnTo(reqUrl.searchParams.get("returnTo"));
-  const state = crypto.randomUUID().replace(/-/g, "");
+  const rawLocale = reqUrl.searchParams.get("locale");
+  const isUkraineHost = reqUrl.hostname.toLowerCase().includes("kyiv.ua");
+  const locale = rawLocale
+    ? normalizeEmailLocale(rawLocale, isUkraineHost)
+    : inferLocaleFromPath(returnTo, reqUrl.hostname);
+  const state = `${crypto.randomUUID().replace(/-/g, "")}_${locale}`;
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 
   await env.DB.prepare(

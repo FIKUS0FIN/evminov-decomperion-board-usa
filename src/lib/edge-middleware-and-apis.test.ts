@@ -33,6 +33,14 @@ import {
   sanitizeComplianceReply,
   type ChatResponsePayload,
 } from "../../functions/api/chat";
+import {
+  getLocalizedOrderSubject,
+  getLocalizedStatusLabel,
+  getOrderEmailCopy,
+  inferLocaleFromPath,
+  normalizeEmailLocale,
+  type EmailLocale,
+} from "../../functions/_lib/email-i18n";
 
 describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
   it("canonicalizes legacy /en/, localized retired slugs, /blog/, /backbrush and missing slashes in 1 hop", () => {
@@ -1297,5 +1305,85 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/hu/")).toBe(
       "https://evminov.shop/hu/"
     );
+  });
+
+  it("localizes transactional email subjects, statuses & cabinet preferred language across all 8 locales", async () => {
+    const locales: EmailLocale[] = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"];
+    for (const loc of locales) {
+      expect(normalizeEmailLocale(loc.toUpperCase())).toBe(loc);
+      const subj = getLocalizedOrderSubject("order_reservation", "EV-12345678", loc);
+      const status = getLocalizedStatusLabel("confirmed", loc);
+      const copy = getOrderEmailCopy(loc, { isCanada: false, isEurope: true, isUkraine: false });
+      expect(subj).toContain("EV-12345678");
+      expect(status.length).toBeGreaterThan(4);
+      expect(copy.hello.length).toBeGreaterThan(1);
+    }
+
+    expect(normalizeEmailLocale("unknown", true)).toBe("uk");
+    expect(normalizeEmailLocale("unknown", false)).toBe("en");
+    expect(inferLocaleFromPath("/uk/portal/", "evminov.shop")).toBe("uk");
+    expect(inferLocaleFromPath("/de/order/", "evminov.shop")).toBe("de");
+    expect(inferLocaleFromPath("/portal/", "evminovsboard.kyiv.ua")).toBe("uk");
+
+    const resendBodies: Array<{ to: string[]; subject: string; html: string }> = [];
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input) === "https://api.resend.com/emails" && init?.body) {
+        resendBodies.push(JSON.parse(String(init.body)));
+      }
+      return new Response(JSON.stringify({ id: "re_mock" }), { status: 200 });
+    });
+
+    const ukUserDb = {
+      prepare(sql: string) {
+        return {
+          bind() {
+            return {
+              async first() {
+                if (sql.includes("COUNT(*) as cnt")) return { cnt: 0 };
+                if (sql.includes("SELECT locale FROM users")) return { locale: "uk" };
+                return null;
+              },
+              async all() {
+                return { results: [] };
+              },
+              async run() {
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+
+    const ukOrderRes = await submitOrderPost({
+      request: new Request("https://evminov.shop/api/submit-order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://evminov.shop",
+        },
+        body: JSON.stringify({
+          mode: "order_reservation",
+          name: "Олена Коваль",
+          email: "olena@example.eu",
+          product: "3-piece-travel-board",
+          productName: "3-Piece Folding Evminov Board (Standard 26 cm / up to 100 kg)",
+          totalUsd: 240,
+          lang: "en",
+          dwellMs: 3200,
+        }),
+      }),
+      env: { DB: ukUserDb, RESEND_API_KEY_EU: "re_test_eu" },
+    } as unknown as Parameters<typeof submitOrderPost>[0]);
+
+    expect(ukOrderRes.status).toBe(200);
+    const customerMail = resendBodies.find((m) => m.to.includes("olena@example.eu"));
+    expect(customerMail).toBeDefined();
+    expect(customerMail?.subject).toContain("Замовлення Evminov прийнято");
+    expect(customerMail?.html).toContain("Вітаємо Олена Коваль");
+    expect(customerMail?.html).toContain("https://evminov.shop/uk/portal/");
+    expect(customerMail?.html).not.toContain("Hello Олена");
+
+    fetchSpy.mockRestore();
   });
 });

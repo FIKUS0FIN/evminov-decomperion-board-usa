@@ -123,7 +123,7 @@ export function AuthCard({
       {googleOAuthEnabled && (
         <div className="mt-5">
           <a
-            href={`/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`}
+            href={`/api/auth/google?returnTo=${encodeURIComponent(returnTo)}&locale=${encodeURIComponent(lang)}`}
             onClick={() =>
               sendGTMEvent("auth_google_click", {
                 auth_context: context,

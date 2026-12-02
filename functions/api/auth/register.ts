@@ -8,6 +8,7 @@ import {
   mapUserRow,
   normalizeEmail,
 } from "../../_lib/auth";
+import { normalizeEmailLocale } from "../../_lib/email-i18n";
 
 export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
   if (!env.DB) {
@@ -20,7 +21,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const password = String(body.password || "");
     const name = String(body.name || "").trim().slice(0, 120);
     const phone = String(body.phone || "").trim().slice(0, 40);
-    const locale = String(body.locale || "en").slice(0, 10);
+    const isUkraineHost = new URL(request.url).hostname.toLowerCase().includes("kyiv.ua");
+    const locale = normalizeEmailLocale(body.locale, isUkraineHost);
 
     if (!isValidEmail(email)) {
       return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400);

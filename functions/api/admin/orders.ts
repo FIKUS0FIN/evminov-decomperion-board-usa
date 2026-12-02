@@ -6,6 +6,16 @@ import {
   normalizeEmail,
   sendTelegramAdminAlert,
 } from "../../_lib/auth";
+import {
+  formatRegionalTotal,
+  getEmailLocalePrefix,
+  getLocalizedOrderSubject,
+  getLocalizedStatusLabel,
+  getOrderEmailCopy,
+  getRegionalSupportContacts,
+  normalizeEmailLocale,
+  resolveUserPreferredEmailLocale,
+} from "../../_lib/email-i18n";
 import { escapeHtml } from "../submit-order";
 
 const VALID_STATUSES = new Set([
@@ -151,11 +161,17 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       return jsonResponse({ ok: false, error: "Valid customer email is required." }, 400);
     }
 
+    const emailCfg = getRegionalEmailConfig(request, env);
     const existingUser = await env.DB.prepare(
-      "SELECT id FROM users WHERE lower(email) = ? LIMIT 1"
+      "SELECT id, locale FROM users WHERE lower(email) = ? LIMIT 1"
     )
       .bind(customerEmail)
-      .first<{ id: string }>();
+      .first<{ id: string; locale?: string | null }>();
+    const effectiveLang = normalizeEmailLocale(
+      body.locale || existingUser?.locale,
+      emailCfg.isUkraine
+    );
+    const localePrefix = getEmailLocalePrefix(effectiveLang, emailCfg.isUkraine);
 
     const orderId = crypto.randomUUID();
     const orderRef = `EV-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
@@ -169,7 +185,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         include_stand, include_hsa_doc, total_usd,
         state_or_country, address, customer_notes, admin_notes, locale,
         created_at, updated_at
-      ) VALUES (?, ?, ?, 'order_reservation', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'en', ?, ?)`
+      ) VALUES (?, ?, ?, 'order_reservation', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         orderId,
@@ -190,6 +206,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         address,
         customerNotes,
         adminNotes,
+        effectiveLang,
         nowIso,
         nowIso
       )
@@ -209,26 +226,30 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       )
       .run();
 
-    const emailCfg = getRegionalEmailConfig(request, env);
     let emailSent = false;
     if (notifyCustomer && emailCfg.apiKey) {
+      const orderCopy = getOrderEmailCopy(effectiveLang, emailCfg);
+      const localizedStatus = getLocalizedStatusLabel(status, effectiveLang);
+      const localizedSubject = getLocalizedOrderSubject("order_reservation", orderRef, effectiveLang);
+      const formattedTotal = formatRegionalTotal(totalUsd, emailCfg);
+      const portalUrl = `${emailCfg.siteOrigin}${localePrefix}/portal/`;
       const threadId = `<order-${orderRef.toLowerCase()}@${emailCfg.threadDomain}>`;
       const htmlBody = `
-        <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+        <div lang="${effectiveLang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
           <div style="background:#0b1f3a;color:#fff;padding:24px;">
             <h1 style="margin:0;font-size:20px;">${emailCfg.brandHeader}</h1>
-            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">Reference: ${orderRef}</p>
+            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">${orderCopy.reference}: ${orderRef}</p>
           </div>
           <div style="padding:24px;color:#1e293b;font-size:14px;line-height:1.6;">
-            <p>Hello ${escapeHtml(customerName || "Valued Customer")},</p>
-            <p>Your Evminov Spine Med order <strong>${orderRef}</strong> has been registered by our operator:</p>
+            <p>${orderCopy.hello} ${escapeHtml(customerName || orderCopy.valuedCustomer)},</p>
+            <p>${orderCopy.manualRegisteredIntro(escapeHtml(orderRef))}</p>
             <ul>
-              <li><strong>Model:</strong> ${escapeHtml(productName)} (${escapeHtml(finish)})</li>
-              <li><strong>Status:</strong> ${escapeHtml(STATUS_LABELS[status] || status)}</li>
-              ${totalUsd > 0 ? `<li><strong>Total:</strong> $${totalUsd} ${emailCfg.isCanada ? "CAD" : "USD"}</li>` : ""}
-              <li><strong>Destination:</strong> ${escapeHtml(`${stateOrCountry} ${address}`.trim())}</li>
+              <li><strong>${orderCopy.model}:</strong> ${escapeHtml(productName)} (${escapeHtml(finish)})</li>
+              <li><strong>${orderCopy.statusLabel}:</strong> ${escapeHtml(localizedStatus)}</li>
+              ${totalUsd > 0 ? `<li><strong>${orderCopy.totalLabel}:</strong> ${escapeHtml(formattedTotal)}</li>` : ""}
+              <li><strong>${orderCopy.destinationLabel}:</strong> ${escapeHtml(`${stateOrCountry} ${address}`.trim())}</li>
             </ul>
-            <p>Track your order live in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>.</p>
+            <p>${orderCopy.portalTrackPrefix}<a href="${portalUrl}" style="color:#0f766e;font-weight:bold;">${orderCopy.portalLinkText}</a>.</p>
           </div>
         </div>
       `;
@@ -242,8 +263,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
           from: emailCfg.fromOrders,
           to: [customerEmail],
           cc: [emailCfg.ordersEmail],
-          reply_to: emailCfg.ordersEmail,
-          subject: `Evminov Reservation Confirmed — ${orderRef}`,
+          reply_to: emailCfg.replyTo || emailCfg.ordersEmail,
+          subject: localizedSubject,
           headers: { References: threadId },
           html: htmlBody,
         }),
@@ -254,13 +275,14 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     await sendTelegramAdminAlert(
       env,
       [
-        `🆕 Нове ручне замовлення (${emailCfg.isCanada ? "CA" : "US"}) — ${orderRef}`,
+        `🆕 Нове ручне замовлення (${emailCfg.region}) — ${orderRef}`,
         `Оператор: ${user.name || user.email}`,
         `Клієнт: ${customerName || "—"} (${customerEmail})${customerPhone ? ` • ${customerPhone}` : ""}`,
         `Товар: ${productName} (${finish})`,
-        totalUsd > 0 ? `Сума: $${totalUsd} ${emailCfg.isCanada ? "CAD" : "USD"}` : "",
+        totalUsd > 0 ? `Сума: ${formatRegionalTotal(totalUsd, emailCfg)}` : "",
         `Статус: ${STATUS_LABELS[status] || status}`,
         `Адреса: ${`${stateOrCountry} ${address}`.trim() || "—"}`,
+        `Мова: ${effectiveLang}`,
         `Адмінка: ${emailCfg.siteOrigin}/admin/`,
       ]
         .filter(Boolean)
@@ -425,12 +447,22 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     const emailCfg = getRegionalEmailConfig(request, env);
     let emailSent = false;
     const customerEmail = String(existing.customer_email || "");
+    const effectiveLang = await resolveUserPreferredEmailLocale(env.DB, {
+      userId: (existing.user_id as string | null) || null,
+      email: customerEmail,
+      fallbackLang: existing.locale,
+      isUkraine: emailCfg.isUkraine,
+    });
     if (notifyCustomer && emailCfg.apiKey && customerEmail) {
       const orderRef = String(existing.order_ref || "");
       const mode = String(existing.mode || "order_reservation");
-      const customerName = escapeHtml(nextName || "Valued Customer");
+      const orderCopy = getOrderEmailCopy(effectiveLang, emailCfg);
+      const localePrefix = getEmailLocalePrefix(effectiveLang, emailCfg.isUkraine);
+      const portalUrl = `${emailCfg.siteOrigin}${localePrefix}/portal/`;
+      const contacts = getRegionalSupportContacts(emailCfg);
+      const customerName = escapeHtml(nextName || orderCopy.valuedCustomer);
       const productName = escapeHtml(String(existing.product_name || "Evminov Board"));
-      const statusLabel = escapeHtml(STATUS_LABELS[nextStatus] || nextStatus);
+      const statusLabel = escapeHtml(getLocalizedStatusLabel(nextStatus, effectiveLang));
       const safeTracking = escapeHtml(trackingNumber);
       const safeCustomerMessage = escapeHtml(customerMessage)
         .replace(
@@ -439,38 +471,33 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
         )
         .replace(/\n/g, "<br/>");
 
-      const originalSubject =
-        mode === "protocol_lead"
-          ? `Your Evminov Custom Spine Angle Plan (${orderRef})`
-          : mode === "warranty_registration"
-          ? `Evminov 1-Year Structural Warranty Registered (${orderRef})`
-          : `Evminov Reservation Confirmed — ${orderRef}`;
+      const originalSubject = getLocalizedOrderSubject(mode, orderRef, effectiveLang);
       const threadId = `<order-${orderRef.toLowerCase()}@${emailCfg.threadDomain}>`;
 
       const htmlBody = `
-        <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+        <div lang="${effectiveLang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
           <div style="background:#0b1f3a;color:#fff;padding:24px;">
             <h1 style="margin:0;font-size:20px;">${emailCfg.brandHeader}</h1>
-            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">Order Update • ${escapeHtml(orderRef)}</p>
+            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">${orderCopy.orderUpdateTag} • ${escapeHtml(orderRef)}</p>
           </div>
           <div style="padding:24px;color:#1e293b;font-size:14px;line-height:1.6;">
-            <p>Hello ${customerName},</p>
-            <p>Your order <strong>${escapeHtml(orderRef)}</strong> (${productName}) has been updated:</p>
+            <p>${orderCopy.hello} ${customerName},</p>
+            <p>${orderCopy.statusUpdatedIntro(escapeHtml(orderRef), productName)}</p>
             <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 16px;margin:16px 0;">
-              <div style="font-size:12px;text-transform:uppercase;color:#15803d;font-weight:700;">Current Status</div>
+              <div style="font-size:12px;text-transform:uppercase;color:#15803d;font-weight:700;">${orderCopy.currentStatus}</div>
               <div style="font-size:18px;font-weight:800;color:#0f172a;margin-top:4px;">${statusLabel}</div>
-              ${safeTracking ? `<div style="margin-top:8px;font-size:13px;color:#334155;"><strong>Tracking Number:</strong> ${safeTracking}</div>` : ""}
+              ${safeTracking ? `<div style="margin-top:8px;font-size:13px;color:#334155;"><strong>${orderCopy.trackingNumber}</strong> ${safeTracking}</div>` : ""}
             </div>
             ${
               safeCustomerMessage
                 ? `<div style="background:#f8fafc;border-left:4px solid #0f766e;border-radius:6px;padding:14px 16px;margin:16px 0;">
-                    <div style="font-size:12px;text-transform:uppercase;color:#0f766e;font-weight:700;margin-bottom:6px;">Message from Evminov Spine Med Operator</div>
+                    <div style="font-size:12px;text-transform:uppercase;color:#0f766e;font-weight:700;margin-bottom:6px;">${orderCopy.operatorMessageHeader}</div>
                     <div style="font-size:14px;color:#0f172a;line-height:1.65;word-break:break-word;">${safeCustomerMessage}</div>
                   </div>`
                 : ""
             }
-            <p>Need faster help? Message our operator directly on <a href="https://wa.me/17473060140" style="color:#059669;font-weight:bold;">WhatsApp (+1 747 306-0140)</a> or <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:bold;">Telegram (@evminovusa)</a>, track your live timeline in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>, or simply reply to this email.</p>
-            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: +1 (747) 306-0140 • Telegram: @evminovusa • ${emailCfg.supportEmail}</p>
+            <p>${orderCopy.helpPrefix}<a href="${contacts.waUrl}" style="color:#059669;font-weight:bold;">WhatsApp (${contacts.phoneDisplay})</a> / <a href="${contacts.tgUrl}" style="color:#0284c7;font-weight:bold;">Telegram (${contacts.tgLabel})</a>${contacts.viberUrl ? ` / <a href="${contacts.viberUrl}" style="color:#7360f2;font-weight:bold;">Viber</a>` : ""}${orderCopy.helpOrPortal}<a href="${portalUrl}" style="color:#0f766e;font-weight:bold;">${orderCopy.portalLinkText}</a>${orderCopy.helpOrReply}</p>
+            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: ${contacts.phoneDisplay} • Telegram: ${contacts.tgLabel} • ${emailCfg.supportEmail}</p>
           </div>
         </div>
       `;
@@ -485,7 +512,7 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
           from: emailCfg.fromOrders,
           to: [customerEmail],
           cc: [emailCfg.ordersEmail],
-          reply_to: emailCfg.ordersEmail,
+          reply_to: emailCfg.replyTo || emailCfg.ordersEmail,
           subject: `Re: ${originalSubject}`,
           headers: {
             "In-Reply-To": threadId,
@@ -501,13 +528,14 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     await sendTelegramAdminAlert(
       env,
       [
-        `🔄 Оновлення замовлення (${emailCfg.isCanada ? "CA" : "US"}) — ${orderRefLog}`,
+        `🔄 Оновлення замовлення (${emailCfg.region}) — ${orderRefLog}`,
         `Оператор: ${user.name || user.email}`,
         `Клієнт: ${nextName || "—"} (${customerEmail})${nextPhone ? ` • ${nextPhone}` : ""}`,
         `Товар: ${String(existing.product_name || "Evminov Board")}`,
         `Статус: ${STATUS_LABELS[prevStatus] || prevStatus} → ${STATUS_LABELS[nextStatus] || nextStatus}`,
         trackingNumber ? `Трекінг: ${trackingNumber}` : "",
-        nextTotal > 0 ? `Сума: $${nextTotal} ${emailCfg.isCanada ? "CAD" : "USD"}` : "",
+        nextTotal > 0 ? `Сума: ${formatRegionalTotal(nextTotal, emailCfg)}` : "",
+        `Мова: ${effectiveLang}`,
         customerMessage ? `Повідомлення клієнту: ${customerMessage.slice(0, 500)}` : "",
         `Email клієнту: ${emailSent ? "надіслано ✅" : notifyCustomer ? "помилка відправки ⚠️" : "не надсилався"}`,
         `Адмінка: ${emailCfg.siteOrigin}/admin/`,

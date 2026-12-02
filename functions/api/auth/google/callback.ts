@@ -5,6 +5,7 @@ import {
   normalizeEmail,
   sanitizeReturnTo,
 } from "../../../_lib/auth";
+import { inferLocaleFromPath, normalizeEmailLocale } from "../../../_lib/email-i18n";
 
 export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => {
   const reqUrl = new URL(request.url);
@@ -94,9 +95,13 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
         .run();
     } else {
       userId = crypto.randomUUID();
+      const stateLocaleMatch = state.match(/_([a-z]{2})$/i);
+      const regLocale = stateLocaleMatch
+        ? normalizeEmailLocale(stateLocaleMatch[1], reqUrl.hostname.toLowerCase().includes("kyiv.ua"))
+        : inferLocaleFromPath(stateRow.return_to, reqUrl.hostname);
       await env.DB.prepare(
         `INSERT INTO users (id, email, name, google_id, avatar_url, role, locale, created_at, last_login_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'en', ?, ?)`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
         .bind(
           userId,
@@ -105,6 +110,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
           googleId,
           profile.picture || null,
           role,
+          regLocale,
           nowIso,
           nowIso
         )

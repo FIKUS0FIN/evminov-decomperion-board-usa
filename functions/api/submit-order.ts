@@ -7,6 +7,15 @@ import {
   sha256Hex,
 } from "../_lib/auth";
 import { dispatchServerConversion } from "../_lib/server-analytics";
+import {
+  formatRegionalTotal,
+  getEmailLocalePrefix,
+  getLocalizedOrderSubject,
+  getOrderEmailCopy,
+  getProtocolLeadPlNlCopy,
+  normalizeEmailLocale,
+  resolveUserPreferredEmailLocale,
+} from "../_lib/email-i18n";
 
 const PRODUCTION_SUBMIT_ORIGINS = new Set([
   "https://evminovusa.com",
@@ -293,7 +302,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const stateOrCountry = String(payload.stateOrCountry || payload.state || "US").slice(0, 80);
     const address = String(payload.address || "").trim().slice(0, 220);
     const notes = String(payload.notes || "").trim().slice(0, 5000);
-    const lang = String(payload.lang || "en").slice(0, 10);
+    const rawSubmittedLang = String(payload.lang || "en").slice(0, 10);
 
     if (mode === "order_reservation" && !name) {
       return new Response(
@@ -389,6 +398,14 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const orderId = crypto.randomUUID();
     const orderRef = `EV-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
     const nowIso = new Date().toISOString();
+    const lang = sessionUser?.locale
+      ? normalizeEmailLocale(sessionUser.locale, isUkraineOrigin)
+      : await resolveUserPreferredEmailLocale(env.DB, {
+          userId: sessionUser?.id,
+          email,
+          fallbackLang: rawSubmittedLang,
+          isUkraine: isUkraineOrigin,
+        });
     const orderCurrency: "USD" | "CAD" | "EUR" | "UAH" = isCanadaOrigin
       ? "CAD"
       : isEuropeOrigin
@@ -403,22 +420,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       : isUkraineOrigin
       ? "uah"
       : "usd";
-    const currencySym = isEuropeOrigin ? "€" : isUkraineOrigin ? "₴" : "$";
     const fmtOrderTotal = (amt: number) =>
-      isUkraineOrigin ? `${amt} ₴` : `${currencySym}${amt} ${orderCurrency}`;
-    const localePrefix = isUkraineOrigin
-      ? lang === "ru"
-        ? "/ru"
-        : ""
-      : lang === "es" ||
-        lang === "fr" ||
-        lang === "de" ||
-        lang === "pl" ||
-        lang === "nl" ||
-        lang === "uk" ||
-        lang === "ru"
-      ? `/${lang}`
-      : "";
+      formatRegionalTotal(amt, {
+        isCanada: isCanadaOrigin,
+        isEurope: isEuropeOrigin,
+        isUkraine: isUkraineOrigin,
+      });
+    const localePrefix = getEmailLocalePrefix(lang, isUkraineOrigin);
 
     // Persist orders, warranty registrations, and calculator plan leads in Cloudflare D1
     if (env.DB) {
@@ -862,6 +870,15 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             shippingNote: "Livraison internationale suivie en environ 2 semaines. Garantie fabricant officielle de 1 an.",
           };
         }
+        if (lang === "pl" || lang === "nl") {
+          return getProtocolLeadPlNlCopy(lang, {
+            calcAngle,
+            calcPull,
+            calcDuration,
+            gentleStartAngle,
+            contactPhoneDisplay,
+          });
+        }
         return {
           subject: `Your Custom Evminov Spine Plan (${calcAngle}°) + Setup Guide`,
           preheader: `Your safe ${calcAngle}° head-up angle, ${calcPull} lb pull & best-fit folding Evminov Board + official 4-min demo.`,
@@ -911,9 +928,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       const subjectBase =
         mode === "protocol_lead"
           ? protocolEmailCopy.subject
-          : mode === "warranty_registration"
-          ? `Evminov 1-Year Structural Warranty Registered (${orderRef})`
-          : `Evminov Reservation Confirmed — ${orderRef}`;
+          : getLocalizedOrderSubject(mode, orderRef, lang, calcAngle);
 
       // Dark-Mode-Safe Luxury Brochure HTML (Zero linear-gradient behind text; explicit solid surfaces for Gmail iOS/Android & Apple Mail)
       const protocolCustomerHtml = `<!DOCTYPE html>
@@ -1198,6 +1213,29 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
 </body>
 </html>`;
 
+      const orderCopy = getOrderEmailCopy(lang, {
+        isCanada: isCanadaOrigin,
+        isEurope: isEuropeOrigin,
+        isUkraine: isUkraineOrigin,
+      });
+      const safeLocalizedPhone = escapeHtml(phone || orderCopy.notProvided);
+      const safeLocalizedState = escapeHtml(stateOrCountry || orderCopy.notProvided);
+      const safeLocalizedAddress = escapeHtml(address || orderCopy.notProvided);
+      const customerDetailsRowsHtml = `
+        <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;">
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;width:38%;"><strong>${orderCopy.fullName}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeName}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.email}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeEmail}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.phone}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeLocalizedPhone}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.stateOrCountry}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeLocalizedState}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.shippingAddress}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeLocalizedAddress}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.model}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeProduct} (${safeFinish})</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.fulfillment}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeShipping}${includeStand ? ` ${orderCopy.standAddon}` : ""}</td></tr>
+          <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.receiptDocLabel}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${includeHsaDoc ? orderCopy.yesItemized : orderCopy.noLabel}</td></tr>
+          ${totalUsd > 0 ? `<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.estimatedTotal}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f766e;font-weight:700;">${fmtOrderTotal(totalUsd)}</td></tr>` : ""}
+          ${safeCustomerNotes ? `<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>${orderCopy.customerNotes}</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeCustomerNotes}</td></tr>` : ""}
+        </table>
+      `;
+
       const detailsRowsHtml = `
         <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;">
           <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;width:38%;"><strong>Full Name</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeName}</td></tr>
@@ -1213,18 +1251,24 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         </table>
       `;
 
+      const customerGreeting = escapeHtml(name || orderCopy.valuedCustomer);
+      const customerIntro =
+        mode === "warranty_registration"
+          ? orderCopy.warrantyIntro
+          : orderCopy.orderIntro;
+      const portalUrl = `${emailCfg.siteOrigin}${localePrefix}/portal/`;
       const customerHtml = `
-        <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+        <div lang="${safeLang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
           <div style="background:#0b1f3a;color:#fff;padding:24px;">
             <h1 style="margin:0;font-size:20px;">${emailCfg.brandHeader}</h1>
-            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">Reference: ${orderRef}</p>
+            <p style="margin:6px 0 0;font-size:12px;color:#34d399;">${orderCopy.reference}: ${orderRef}</p>
           </div>
           <div style="padding:24px;color:#1e293b;font-size:14px;line-height:1.6;">
-            <p>Hello ${safeName},</p>
-            <p>Thank you for contacting Evminov Spine Systems. Our team has received your request with the following details:</p>
-            ${detailsRowsHtml}
-            <p>Track your order status anytime in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>. We will follow up within 1 business day with shipping confirmation and your itemized invoice${includeHsaDoc ? (isCanadaOrigin ? " (Extended Health / HSA ready)" : isEuropeOrigin ? " (HS 9506.91 VAT / Private Insurance ready)" : isUkraineOrigin ? " (Паспорт і гарантійний талон в комплекті)" : " (HSA/FSA ready)") : ""}.</p>
-            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="${isEuropeOrigin || isUkraineOrigin ? "https://wa.me/380989009293" : "https://wa.me/17473060140"}" style="color:#059669;font-weight:700;text-decoration:none;">${isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "+1 (747) 306-0140"}</a> • Telegram: <a href="${isEuropeOrigin || isUkraineOrigin ? "https://t.me/+380989009293" : "https://t.me/evminovusa"}" style="color:#0284c7;font-weight:700;text-decoration:none;">${isEuropeOrigin || isUkraineOrigin ? "+380 98 900 92 93" : "@evminovusa"}</a>${isUkraineOrigin ? ` • Viber: <a href="viber://chat?number=%2B380989009293" style="color:#7360f2;font-weight:700;text-decoration:none;">+380 98 900 92 93</a>` : ""} • ${emailCfg.supportEmail}</p>
+            <p>${orderCopy.hello} ${customerGreeting},</p>
+            <p>${customerIntro}</p>
+            ${customerDetailsRowsHtml}
+            <p>${orderCopy.portalTrackPrefix}<a href="${portalUrl}" style="color:#0f766e;font-weight:bold;">${orderCopy.portalLinkText}</a>${orderCopy.portalFollowUp}${includeHsaDoc ? orderCopy.receiptReadyNote : ""}.</p>
+            <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="${contactWaUrl}" style="color:#059669;font-weight:700;text-decoration:none;">${contactPhoneDisplay}</a> • Telegram: <a href="${contactTgUrl}" style="color:#0284c7;font-weight:700;text-decoration:none;">${contactTgLabel}</a>${contactViberUrl ? ` • Viber: <a href="${contactViberUrl}" style="color:#7360f2;font-weight:700;text-decoration:none;">${contactPhoneDisplay}</a>` : ""} • ${emailCfg.supportEmail}</p>
           </div>
         </div>
       `;

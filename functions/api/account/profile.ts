@@ -6,6 +6,7 @@ import {
   mapUserRow,
   verifyPassword,
 } from "../../_lib/auth";
+import { normalizeEmailLocale } from "../../_lib/email-i18n";
 
 export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => {
   const user = await getSessionUser(request, env);
@@ -25,7 +26,8 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     const body = (await request.json()) as Record<string, unknown>;
     const name = String(body.name ?? user.name).trim().slice(0, 120);
     const phone = String(body.phone ?? user.phone).trim().slice(0, 40);
-    const locale = String(body.locale ?? user.locale).trim().slice(0, 10);
+    const isUkraineHost = new URL(request.url).hostname.toLowerCase().includes("kyiv.ua");
+    const locale = normalizeEmailLocale(body.locale ?? user.locale, isUkraineHost);
     const shippingState = String(body.shippingState ?? user.shippingState).trim().slice(0, 80);
     const shippingCity = String(body.shippingCity ?? user.shippingCity).trim().slice(0, 100);
     const shippingAddress = String(body.shippingAddress ?? user.shippingAddress).trim().slice(0, 220);
