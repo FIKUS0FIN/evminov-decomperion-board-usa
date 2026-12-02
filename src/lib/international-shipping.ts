@@ -1,9 +1,16 @@
 import { Locale } from "@/i18n/types";
-import { REGION_CONFIG, toRegionalPrice } from "@/lib/region-config";
+import {
+  IS_EUROPE,
+  IS_UKRAINE,
+  REGION_CONFIG,
+  type SiteRegion,
+  toRegionalPrice,
+} from "@/lib/region-config";
 
 export type ShippingDestinationZone =
   | "north_america"
   | "europe"
+  | "ukraine"
   | "worldwide_long_haul";
 
 export interface DestinationCountryOption {
@@ -60,6 +67,13 @@ export function classifyDestinationZone(stateOrCountry: string): ShippingDestina
 
   const lower = clean.toLowerCase();
   if (
+    /(нова пошта|україн|украин|область|київ|киев|одес|львів|львов|дніпр|днепр|харків|харьков|запоріж|запорож|вінниц|винниц|полтав|черніг|черниг|черкас|житомир|суми|сумськ|рівне|ровн|івано-франків|ивано-франков|тернопіл|тернопол|луцьк|луцк|ужгород|чернівц|черновц|хмельниц|кропивниц|миколаїв|николаев|кривий ріг|кривой рог|біла церква|белая церковь|кременчук)/i.test(
+      clean
+    )
+  ) {
+    return "ukraine";
+  }
+  if (
     /\b(australia|new zealand|uae|emirates|dubai|israel|japan|korea|singapore|mexico|brazil|latam|worldwide|asia|other international|long-haul)\b/.test(
       lower
     )
@@ -82,11 +96,36 @@ export function getLongHaulSurcharge(stateOrCountry: string): number {
     : 0;
 }
 
-export function getDefaultDestinationForLocale(lang: Locale, isCanada: boolean): string {
+export function getDefaultDestinationForLocale(
+  lang: Locale,
+  isCanadaOrRegion: boolean | SiteRegion
+): string {
+  const region: SiteRegion =
+    typeof isCanadaOrRegion === "boolean"
+      ? isCanadaOrRegion
+        ? "CA"
+        : "US"
+      : isCanadaOrRegion;
+
+  if (region === "UA") {
+    return "Київ та Київська область (Нова Пошта)";
+  }
+
+  if (region === "EU") {
+    if (lang === "de") return "Germany (EU)";
+    if (lang === "pl") return "Poland (EU)";
+    if (lang === "nl") return "Netherlands (EU)";
+    if (lang === "fr") return "France (EU)";
+    if (lang === "es") return "Spain (EU)";
+    if (lang === "uk") return "Poland (EU)";
+    if (lang === "ru") return "Germany (EU)";
+    return "Germany (EU)";
+  }
+
   if (lang === "pl") return "Poland (EU)";
   if (lang === "nl") return "Netherlands (EU)";
   if (lang === "de") return "Germany (EU)";
-  if (isCanada) return "Ontario (ON)";
+  if (region === "CA") return "Ontario (ON)";
   return "California (CA)";
 }
 
@@ -107,7 +146,11 @@ export interface IntlShippingCopy {
   worldwideCardDesc: string;
 }
 
-const SURCHARGE_STR = `$${getLongHaulAirSurchargeAmount()} ${REGION_CONFIG.currency}`;
+const SURCHARGE_STR = IS_UKRAINE
+  ? "0 ₴"
+  : IS_EUROPE
+  ? `€${getLongHaulAirSurchargeAmount()}`
+  : `$${getLongHaulAirSurchargeAmount()} ${REGION_CONFIG.currency}`;
 
 export const INTL_SHIPPING_COPY: Record<Locale, IntlShippingCopy> = {
   en: {

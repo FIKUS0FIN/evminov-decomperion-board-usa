@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllComparisonSlugs, getComparisonBySlug } from "@/data/comparisons";
 import { getLocalizedComparisonMeta } from "@/i18n/content-meta";
+import { DEFAULT_SITE_LOCALE } from "@/lib/region-config";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { ComparisonDetailView } from "@/components/pages/ComparisonDetailView";
 
@@ -19,13 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const comparison = getComparisonBySlug(slug);
   if (!comparison) return {};
-  const meta = getLocalizedComparisonMeta(comparison.slug, "en", {
+  const meta = getLocalizedComparisonMeta(comparison.slug, DEFAULT_SITE_LOCALE, {
     title: comparison.metaTitle,
     description: comparison.metaDescription,
   });
   return buildPageMetadata({
     path: `/compare/${comparison.slug}/`,
-    lang: "en",
+    lang: DEFAULT_SITE_LOCALE,
     title: meta.title,
     description: meta.description,
     image: comparison.heroImage,
@@ -40,5 +41,5 @@ export default async function ComparisonDetailPage({
   const { slug } = await params;
   const comparison = getComparisonBySlug(slug);
   if (!comparison) notFound();
-  return <ComparisonDetailView comparison={comparison} lang="en" />;
+  return <ComparisonDetailView comparison={comparison} lang={DEFAULT_SITE_LOCALE} />;
 }

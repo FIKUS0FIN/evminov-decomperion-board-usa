@@ -233,6 +233,61 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
     expect(String(fetchMock.mock.calls[2][0])).toContain(
       "measurement_id=G-C5BKFLJSWK"
     );
+
+    // EU sends EUR / site_region=EU when GA4_MEASUREMENT_ID_EU is set, and skips safely when unset
+    const euSkipped = await sendGa4MeasurementEvent({
+      request: req,
+      env: { GA4_API_SECRET: "secret_shared" },
+      isCanada: false,
+      isEurope: true,
+      siteOrigin: "https://evminov.shop",
+      orderRef: "EV-EU777",
+      mode: "order_reservation",
+      productSlug: "3-piece-travel-board",
+      productName: "3-Piece Travel Board",
+      totalUsd: 445,
+      currency: "EUR",
+      email: "private@example.com",
+      phone: "",
+      name: "Anna",
+      notes: "",
+      locale: "de",
+      shipping: "direct",
+      stateOrCountry: "Germany (DE)",
+    });
+    expect(euSkipped).toEqual({ sent: false, skipped: true });
+
+    const euSent = await sendGa4MeasurementEvent({
+      request: req,
+      env: {
+        GA4_MEASUREMENT_ID_EU: "G-EU123456",
+        GA4_API_SECRET_EU: "secret_eu",
+      },
+      isCanada: false,
+      isEurope: true,
+      siteOrigin: "https://evminov.shop",
+      orderRef: "EV-EU778",
+      mode: "order_reservation",
+      productSlug: "3-piece-travel-board",
+      productName: "3-Piece Travel Board",
+      totalUsd: 445,
+      currency: "EUR",
+      email: "private@example.com",
+      phone: "",
+      name: "Anna",
+      notes: "",
+      locale: "de",
+      shipping: "direct",
+      stateOrCountry: "Germany (DE)",
+    });
+    expect(euSent).toEqual({ sent: true, status: 204 });
+    expect(String(fetchMock.mock.calls[3][0])).toContain("measurement_id=G-EU123456");
+    const euBody = JSON.parse(String(fetchMock.mock.calls[3][1]?.body || "{}"));
+    expect(euBody.events[0].params).toMatchObject({
+      currency: "EUR",
+      value: 445,
+      site_region: "EU",
+    });
   });
 
   it("sends Meta CAPI events with SHA-256 hashed PII and event_id deduplication", async () => {

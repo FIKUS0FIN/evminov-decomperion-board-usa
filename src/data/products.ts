@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface ProductGalleryImage {
   url: string;
@@ -65,11 +65,11 @@ export type OfficialAccessoryId =
   | "wall-panel-standard-2pc"
   | "wall-panel-wide-2pc";
 
-export const STAND_PRICE = IS_CANADA ? 395 : 275;
-export const HOOKS_PRICE = IS_CANADA ? 50 : 35;
-export const CARRY_CASE_PRICE = IS_CANADA ? 150 : 105;
-export const WALL_PANEL_STD_PRICE = IS_CANADA ? 220 : 155;
-export const WALL_PANEL_WIDE_PRICE = IS_CANADA ? 250 : 175;
+export const STAND_PRICE = IS_UKRAINE ? 5000 : IS_EUROPE ? 255 : IS_CANADA ? 395 : 275;
+export const HOOKS_PRICE = IS_UKRAINE ? 850 : IS_EUROPE ? 35 : IS_CANADA ? 50 : 35;
+export const CARRY_CASE_PRICE = IS_UKRAINE ? 2400 : IS_EUROPE ? 95 : IS_CANADA ? 150 : 105;
+export const WALL_PANEL_STD_PRICE = IS_UKRAINE ? 3600 : IS_EUROPE ? 145 : IS_CANADA ? 220 : 155;
+export const WALL_PANEL_WIDE_PRICE = IS_UKRAINE ? 4100 : IS_EUROPE ? 165 : IS_CANADA ? 250 : 175;
 
 export interface OfficialAccessory {
   id: OfficialAccessoryId;
@@ -77,6 +77,8 @@ export interface OfficialAccessory {
   priceUsd: number;
   priceUsdBase: number;
   priceCad: number;
+  priceEur: number;
+  priceUah: number;
   image: string;
   compatibleWith: "all" | "3-piece-travel-board" | "2-piece-folding-board";
   tag: Record<Locale, string>;
@@ -92,6 +94,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: STAND_PRICE,
     priceUsdBase: 275,
     priceCad: 395,
+    priceEur: 255,
+    priceUah: 5000,
     image: "/images/authentic/evminov-board-profile.jpg",
     compatibleWith: "all",
     tag: {
@@ -141,6 +145,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: HOOKS_PRICE,
     priceUsdBase: 35,
     priceCad: 50,
+    priceEur: 35,
+    priceUah: 850,
     image: "/images/products/board-wall-mount-hardware.jpg",
     compatibleWith: "all",
     tag: {
@@ -190,6 +196,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: CARRY_CASE_PRICE,
     priceUsdBase: 105,
     priceCad: 150,
+    priceEur: 95,
+    priceUah: 2400,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -239,6 +247,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: CARRY_CASE_PRICE,
     priceUsdBase: 105,
     priceCad: 150,
+    priceEur: 95,
+    priceUah: 2400,
     image: "/images/products/board-natural-pine-finish.jpg",
     compatibleWith: "2-piece-folding-board",
     tag: {
@@ -288,6 +298,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: WALL_PANEL_STD_PRICE,
     priceUsdBase: 155,
     priceCad: 220,
+    priceEur: 145,
+    priceUah: 3600,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -337,6 +349,8 @@ export const OFFICIAL_ACCESSORIES: OfficialAccessory[] = [
     priceUsd: WALL_PANEL_WIDE_PRICE,
     priceUsdBase: 175,
     priceCad: 250,
+    priceEur: 165,
+    priceUah: 4100,
     image: "/images/products/board-studio-woodgrain.jpg",
     compatibleWith: "3-piece-travel-board",
     tag: {
@@ -389,7 +403,11 @@ export const PRODUCTS: ProductItem[] = [
     sku: "EV-FOLD-3P-245",
     category: "board",
     boardType: "folding-3",
-    name: "3-Piece Folding Evminov Board (230–245 cm • US & Canada Flagship)",
+    name: IS_UKRAINE
+      ? "Профілактор Євмінова розбірний з 3-х частин (230–245 см)"
+      : IS_EUROPE
+      ? "3-Piece Folding Evminov Board (230–245 cm • EU Direct)"
+      : "3-Piece Folding Evminov Board (230–245 cm • US & Canada Flagship)",
     localizedNames: {
       en: "3-Piece Folding Evminov Board (230–245 cm)",
       es: "Tabla Evminov Plegable de 3 Piezas (230–245 cm)",
@@ -400,36 +418,66 @@ export const PRODUCTS: ProductItem[] = [
       uk: "Профілактор Євмінова з 3-х частин (230–245 см)",
       ru: "Профилактор Евминова из 3-х частей (230–245 см)",
     },
-    badge: "US & Canada Flagship • 3-Piece (230–245 cm) • 26 cm / 30 cm",
-    subtitle:
-      "Full-length 230–245 cm (90.5\"–96.5\") home spinal decompression device engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — a head-up inversion table alternative.",
-    keyFeature:
-      "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 330 lbs), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set.",
-    directPriceUsd: IS_CANADA ? 635 : 480,
-    expressPriceUsd: IS_CANADA ? 777 : 595,
-    wideDirectPriceUsd: IS_CANADA ? 735 : 510,
-    wideExpressPriceUsd: IS_CANADA ? 835 : 630,
-    wideSurchargeUsd: IS_CANADA ? 100 : 30,
+    badge: IS_UKRAINE
+      ? "Україна • 3 секції (230–245 см) • 26 см / 30 см"
+      : IS_EUROPE
+      ? "EU Direct • 3-Piece (230–245 cm) • 26 cm / 30 cm"
+      : "US & Canada Flagship • 3-Piece (230–245 cm) • 26 cm / 30 cm",
+    subtitle: IS_UKRAINE
+      ? "Повнорозмірний 3-секційний Профілактор Євмінова (230–245 см) напряму з виробництва: швидка доставка Новою Поштою по Україні (1–3 дні) або самовивіз у Києві та Одесі. Стандарт 26 см (до 100 кг) або Посилений широкий 30 см (до 150 кг), світла вільха або темний горіх."
+      : IS_EUROPE
+      ? "Full-length 230–245 cm home spinal decompression device engineered in 3 demountable sections for direct European courier delivery (5–12 business days, €0 extra shipping, 0% EU customs duty under HS 9506.91). Choose Standard 26 cm (up to 100 kg) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 150 kg) in Light or Dark finish — a head-up inversion table alternative."
+      : "Full-length 230–245 cm (90.5\"–96.5\") home spinal decompression device engineered exclusively in 3 demountable sections for US & Canada international courier delivery (~2 weeks). Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Reinforced Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish — a head-up inversion table alternative.",
+    keyFeature: IS_UKRAINE
+      ? "Повна довжина 230–245 см, 3 секції до 120 см для зручної доставки Новою Поштою. Стандарт 26 см (10 900 ₴) або Посилена 30 см (11 700 ₴). Опційно: стійка-драбинка та сумки-чохли."
+      : IS_EUROPE
+      ? "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 150 kg), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set."
+      : "Full 230–245 cm 3-piece home spinal decompression board with precision steel couplers. Choose Standard 26 cm or Heavy-Duty Wide 30 cm (up to 330 lbs), Light or Dark finish. Optional 4-Piece Ladder Stand & 2-Bag Case Set.",
+    directPriceUsd: IS_UKRAINE ? 10900 : IS_EUROPE ? 445 : IS_CANADA ? 635 : 480,
+    expressPriceUsd: IS_UKRAINE ? 10900 : IS_EUROPE ? 445 : IS_CANADA ? 777 : 595,
+    wideDirectPriceUsd: IS_UKRAINE ? 11700 : IS_EUROPE ? 475 : IS_CANADA ? 735 : 510,
+    wideExpressPriceUsd: IS_UKRAINE ? 11700 : IS_EUROPE ? 475 : IS_CANADA ? 835 : 630,
+    wideSurchargeUsd: IS_UKRAINE ? 800 : IS_EUROPE ? 30 : IS_CANADA ? 100 : 30,
     standIncluded: false,
     standOptional: true,
     standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
-    heightLimitLabel: "Board 230–245 cm (Users up to 6'4\" / Wide 6'9\")",
+    heightLimitLabel: IS_UKRAINE
+      ? "Довжина 230–245 см (Зріст до 193 см / Широка до 205 см)"
+      : IS_EUROPE
+      ? "Board 230–245 cm (Users up to 193 cm / Wide 205 cm)"
+      : "Board 230–245 cm (Users up to 6'4\" / Wide 6'9\")",
     boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
     material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with dual steel couplers",
     construction: "3-Piece Demountable Panel Only (230–245 cm) • 26 cm or 30 cm Width",
-    mobility: "International Courier Ready (~2 weeks US & Canada) • 6 Official Accessories",
+    mobility: IS_UKRAINE
+      ? "Нова Пошта по Україні (1–3 дні) • Київ та Одеса самовивіз • 6 аксесуарів"
+      : IS_EUROPE
+      ? "EU Direct Courier (5–12 business days • 0% EU Duty HS 9506.91) • 6 Official Accessories"
+      : "International Courier Ready (~2 weeks US & Canada) • 6 Official Accessories",
     inclineRange: "8° to 90°",
     foldedDepth: "3 demountable sections (under 120 cm packed for international parcel transit)",
     includes: [
-      IS_CANADA
+      IS_UKRAINE
+        ? "Ширина на вибір: Стандарт 26 см (10 900 ₴, до 100 кг) або Посилена широка 30 см (11 700 ₴, до 150 кг)"
+        : IS_EUROPE
+        ? "Width choice: Standard 26 cm (€445 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€475 EU Direct, up to 150 kg)"
+        : IS_CANADA
         ? "Width choice: Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) or Reinforced Wide 30 cm ($735 Direct / $835 Express CAD, for >100 kg)"
         : "Width choice: Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) or Reinforced Wide 30 cm ($510 Direct / $630 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
-      "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
+      IS_UKRAINE
+        ? "Петля Гліссона у подарунок, набір кріплення на стіну (цегла/бетон), методичка вправ та техпаспорт із голограмою"
+        : IS_EUROPE
+        ? "Patented Glisson Cervical Loop, brick/concrete/wood wall mounting kit, illustrated manual & official product passport"
+        : "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
       "Compatible with 4-Piece Ladder Stand (max 123 cm), Mounting Hooks, 2-Bag Case Set & 2-Piece Wall Protection Panels",
-      "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
+      IS_UKRAINE
+        ? "Доставка Новою Поштою 1–3 дні по Україні • 60 днів тесту та гарантія 1 рік від виробника"
+        : IS_EUROPE
+        ? "5–12 business days EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
+        : "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
     ],
     finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
     image: "/images/authentic/hero-full-device-traction.jpg",
@@ -444,18 +492,26 @@ export const PRODUCTS: ProductItem[] = [
     popular: true,
     faqs: [
       {
-        q: "Why does the full-length Evminov Board ship to the US & Canada in 3 pieces?",
-        a: "International parcel couriers enforce a 120 cm maximum package length. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm (90.5\"–96.5\") clinical training length while packing safely under 120 cm for ~2-week courier delivery across the US and Canada.",
+        q: IS_EUROPE
+          ? "Why does the full-length Evminov Board ship across Europe in 3 demountable sections?"
+          : "Why does the full-length Evminov Board ship to the US & Canada in 3 pieces?",
+        a: IS_EUROPE
+          ? "European parcel couriers (Nova Post Europe, DHL, DPD) enforce a 120 cm parcel limit. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm clinical training length while packing safely under 120 cm for 5–12 business day EU Direct delivery with €0 extra shipping."
+          : "International parcel couriers enforce a 120 cm maximum package length. Our 3-Piece Demountable Evminov Board delivers the full 230–245 cm (90.5\"–96.5\") clinical training length while packing safely under 120 cm for ~2-week courier delivery across the US and Canada.",
       },
       {
         q: "Should I choose Standard 26 cm or Reinforced Wide 30 cm?",
-        a: IS_CANADA
+        a: IS_EUROPE
+          ? "Choose Standard 26 cm (€445 EU Direct) if you weigh up to 100 kg. Choose Reinforced Wide 30 cm (€475 EU Direct) if you weigh over 100 kg (rated up to 150 kg) or prefer extra shoulder width. Both widths come in Light or Dark finish and fit our 4-Piece Demountable Ladder Stand (€255)."
+          : IS_CANADA
           ? "Choose Standard 26 cm ($635 Direct from Ukraine / $777 Express CAD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($735 Direct / $835 Express CAD) if you weigh over 100 kg (up to 150 kg / 330 lbs). Both widths are available in Light and Dark finishes."
           : "Choose Standard 26 cm ($480 Direct from Ukraine / $595 Express USD) if you weigh up to 100 kg (220 lbs). Choose Reinforced Wide 30 cm ($510 Direct / $630 Express USD) if you weigh over 100 kg (rated up to 150 kg / 330 lbs) or prefer extra shoulder width. Both widths are available in Light and Dark finishes and fit our 4-Piece Demountable Ladder Stand.",
       },
       {
         q: "Why choose the 3-Piece Evminov Board as a home spinal decompression device instead of an inversion table?",
-        a: IS_CANADA
+        a: IS_EUROPE
+          ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 150 kg in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, mounts easily to European brick/concrete walls, and pairs with the optional 4-Piece Ladder Stand (€255) or 2-Bag Case Set (€95)."
+          : IS_CANADA
           ? "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression board (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($395 CAD) or 2-Bag Case Set ($150 CAD)."
           : "Unlike bulky 90° inversion tables, this heavy-duty home spinal decompression device (up to 330 lbs in Wide 30 cm) keeps your head elevated at 8°–35° with zero ankle clamps, includes a Glisson Cervical Loop, and pairs with the optional 4-Piece Ladder Stand ($275 USD) or 2-Bag Case Set ($105 USD).",
       },
@@ -483,31 +539,51 @@ export const PRODUCTS: ProductItem[] = [
       "Compact portable lumbar traction device built exclusively in 2 demountable sections for fast apartment or closet storage — an ideal foldable, mini inversion table alternative without upside-down inversion. Choose Standard 26 cm (up to 100 kg / 220 lbs) or Heavy-Duty Wide 30 cm (>100 kg / up to 330 lbs) in Light or Dark finish.",
     keyFeature:
       "Portable 2-section foldable lumbar traction & decompression board (26 cm or Heavy-Duty 30 cm up to 330 lbs), Light or Dark finish. Optional Single Carry Bag & 4-Piece Ladder Stand.",
-    directPriceUsd: IS_CANADA ? 620 : 455,
-    expressPriceUsd: IS_CANADA ? 770 : 565,
-    wideDirectPriceUsd: IS_CANADA ? 705 : 495,
-    wideExpressPriceUsd: IS_CANADA ? 830 : 595,
-    wideSurchargeUsd: IS_CANADA ? 85 : 40,
+    directPriceUsd: IS_UKRAINE ? 9950 : IS_EUROPE ? 420 : IS_CANADA ? 620 : 455,
+    expressPriceUsd: IS_UKRAINE ? 9950 : IS_EUROPE ? 420 : IS_CANADA ? 770 : 565,
+    wideDirectPriceUsd: IS_UKRAINE ? 10750 : IS_EUROPE ? 460 : IS_CANADA ? 705 : 495,
+    wideExpressPriceUsd: IS_UKRAINE ? 10750 : IS_EUROPE ? 460 : IS_CANADA ? 830 : 595,
+    wideSurchargeUsd: IS_UKRAINE ? 800 : IS_EUROPE ? 40 : IS_CANADA ? 85 : 40,
     standIncluded: false,
     standOptional: true,
     standAddUsd: STAND_PRICE,
     weightLimitLbs: 220,
     wideWeightLimitLbs: 330,
-    heightLimitLabel: "Compact 2-Piece (Users up to 6'4\" / Wide 6'9\")",
+    heightLimitLabel: IS_UKRAINE
+      ? "Компактна 2-секційна (Зріст до 193 см / Широка до 205 см)"
+      : IS_EUROPE
+      ? "Compact 2-Piece (Users up to 193 cm / Wide 205 cm)"
+      : "Compact 2-Piece (Users up to 6'4\" / Wide 6'9\")",
     boardWeightLabel: "Width: 26 cm Standard / 30 cm Reinforced",
     material: "Resonant Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine) with steel coupler",
     construction: "2-Piece Demountable Panel (2 Sections Only) • 26 cm or 30 cm Width",
-    mobility: "Compact Home Storage • International Courier (~2 weeks US & Canada)",
+    mobility: IS_UKRAINE
+      ? "Зберігання у шафі • Нова Пошта по Україні 1–3 дні"
+      : IS_EUROPE
+      ? "Compact Home Storage • EU Direct Courier (5–12 business days, €0 extra)"
+      : "Compact Home Storage • International Courier (~2 weeks US & Canada)",
     inclineRange: "8° to 90°",
     foldedDepth: "2 compact demountable halves (fits closets, under bed, or single carry bag)",
     includes: [
-      IS_CANADA
+      IS_UKRAINE
+        ? "Ширина на вибір: Стандарт 26 см (9 950 ₴, до 100 кг) або Посилена широка 30 см (10 750 ₴, до 150 кг)"
+        : IS_EUROPE
+        ? "Width choice: Standard 26 cm (€420 EU Direct, up to 100 kg) or Reinforced Wide 30 cm (€460 EU Direct, up to 150 kg)"
+        : IS_CANADA
         ? "Width choice: Standard 26 cm ($620 Direct from Ukraine / $770 Express CAD) or Reinforced Wide 30 cm ($705 Direct / $830 Express CAD, for >100 kg)"
         : "Width choice: Standard 26 cm ($455 Direct from Ukraine / $565 Express USD) or Reinforced Wide 30 cm ($495 Direct / $595 Express USD, for >100 kg / up to 330 lbs)",
       "Finish choice: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine)",
-      "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
-      `Compatible with Single Carry Case Bag ($${CARRY_CASE_PRICE}), 4-Piece Ladder Stand (max 123 cm, $${STAND_PRICE}), and Mounting Hooks ($${HOOKS_PRICE})`,
-      "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
+      IS_UKRAINE
+        ? "Петля Гліссона у подарунок, набір кріплення на стіну, методичка та техпаспорт із голограмою"
+        : IS_EUROPE
+        ? "Patented Glisson Cervical Loop, brick/concrete/wood wall mounting kit, illustrated manual & official product passport"
+        : "Patented Glisson Cervical Loop, wall mounting hardware, illustrated manual & official product passport",
+      `Compatible with Single Carry Case Bag (${IS_UKRAINE ? `${CARRY_CASE_PRICE} ₴` : IS_EUROPE ? `€${CARRY_CASE_PRICE}` : `$${CARRY_CASE_PRICE}`}), 4-Piece Ladder Stand (max 123 cm, ${IS_UKRAINE ? `${STAND_PRICE} ₴` : IS_EUROPE ? `€${STAND_PRICE}` : `$${STAND_PRICE}`}), and Mounting Hooks (${IS_UKRAINE ? `${HOOKS_PRICE} ₴` : IS_EUROPE ? `€${HOOKS_PRICE}` : `$${HOOKS_PRICE}`})`,
+      IS_UKRAINE
+        ? "Доставка Новою Поштою 1–3 дні по Україні • 60 днів тесту та гарантія 1 рік"
+        : IS_EUROPE
+        ? "5–12 business days EU Direct via Nova Post Europe, DHL & DPD • 60-Day Home Trial & 1-Year Warranty"
+        : "~2 weeks delivery via international carriers • 60-Day Home Trial & 1-Year Warranty",
     ],
     finishes: ["Natural Warm Amber Alder", "Dark Walnut Pine"],
     image: "/images/authentic/evminov-board-profile.jpg",
@@ -526,12 +602,18 @@ export const PRODUCTS: ProductItem[] = [
         a: "It is Evminov's compact daily spine-hygiene model built exclusively in 2 demountable sections. It offers the same choice of Standard 26 cm (up to 100 kg) or Reinforced Wide 30 cm (>100 kg) width in Light or Dark wood finish, with a dedicated optional Single Carry Bag.",
       },
       {
-        q: "How long does shipping take to the US and Canada?",
-        a: "All demountable 2-piece and 3-piece Evminov Boards ship via tracked international couriers and typically arrive in approximately 2 weeks across the United States and Canada.",
+        q: IS_EUROPE
+          ? "How long does delivery take across Europe and is there customs duty?"
+          : "How long does shipping take to the US and Canada?",
+        a: IS_EUROPE
+          ? "EU Direct orders dispatch from our Ukrainian workshop via Nova Post Europe, DHL, or DPD in 5–12 business days with €0 extra shipping and 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement."
+          : "All demountable 2-piece and 3-piece Evminov Boards ship via tracked international couriers and typically arrive in approximately 2 weeks across the United States and Canada.",
       },
       {
         q: "Is the 2-Piece model a good portable lumbar traction device or mini inversion table alternative?",
-        a: IS_CANADA
+        a: IS_EUROPE
+          ? "Yes — it packs into 2 compact sections that store neatly inside an apartment wardrobe or the optional Single Carry Bag (€95), takes up minimal floor space, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
+          : IS_CANADA
           ? "Yes — it packs into 2 compact sections that store inside a closet or the optional Single Carry Bag ($150 CAD), weighs far less than bulky mini inversion tables, and delivers 8°–35° lumbar and cervical decompression without hanging upside down."
           : "Yes — it packs into 2 compact sections that fit inside an apartment closet or the optional Single Carry Bag ($105 USD), takes up minimal space compared to mini inversion tables, and provides 8°–35° lumbar and cervical traction without hanging upside down.",
       },

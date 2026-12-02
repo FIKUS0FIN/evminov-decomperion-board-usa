@@ -23,7 +23,14 @@ import {
   getLocalizedHref,
   getRegionalHreflang,
 } from "@/lib/url";
-import { ACTIVE_LOCALES, IS_CANADA } from "@/lib/region-config";
+import {
+  ACTIVE_LOCALES,
+  EU_WAVE1_LOCALES,
+  IS_CANADA,
+  IS_EUROPE,
+  IS_UKRAINE,
+  type SiteRegion,
+} from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
@@ -215,22 +222,136 @@ const CANADA_BAR_OVERRIDES: Record<
   },
 };
 
+const EUROPE_BAR_OVERRIDES: Record<
+  Locale,
+  { barTagline: string; shippingNav: string; dutyPill: string; shippingBanner: string }
+> = {
+  en: {
+    barTagline: "30 Years of Spine Biomechanics • EU Direct (5–12d, 0% EU Duty) • EUR Pricing • 60-Day Trial",
+    shippingNav: "Europe & UK Shipping",
+    dutyPill: "0% EU Duty • 5–12d Direct",
+    shippingBanner: "Europe Direct Shipping: 5–12 business days across EU (27) & UK (€0 extra shipping, 0% EU customs duty HS 9506.91) • 60-day home trial.",
+  },
+  es: {
+    barTagline: "30 Años de Biomecánica • Envío Directo UE (5–12d, 0% Arancel) • Precios EUR • 60 Días",
+    shippingNav: "Envíos España y UE",
+    dutyPill: "0% Arancel UE • 5–12d Directo",
+    shippingBanner: "Envío Directo Europa: 5–12 días hábiles en España, UE (27) y Reino Unido (0 € envío extra, 0 % arancel UE HS 9506.91) • 60 días de prueba.",
+  },
+  fr: {
+    barTagline: "30 Ans de Biomécanique • Livraison Directe UE (5–12j, 0% Douane) • Prix EUR • Essai 60j",
+    shippingNav: "Livraison France & UE",
+    dutyPill: "0% Douane UE • 5–12j Direct",
+    shippingBanner: "Expédition Directe Europe : 5–12 jours ouvrés en France, Belgique, UE & UK (0 € de frais en sus, 0 % douane UE SH 9506.91) • Essai 60 jours.",
+  },
+  de: {
+    barTagline: "30 Jahre Wirbelsäulen-Biomechanik • EU Direkt (5–12T, 0% EU-Zoll) • EUR-Preise • 60 Tage Test",
+    shippingNav: "DE, AT, CH & EU-Versand",
+    dutyPill: "0% EU-Zoll • 5–12T Direkt",
+    shippingBanner: "EU-Direktversand ab Werk: 5–12 Werktage nach Deutschland, Österreich, Schweiz & EU (€0 Aufpreis, 0 % EU-Zoll HS 9506.91) • 60 Tage Heimtest.",
+  },
+  pl: {
+    barTagline: "30 lat biomechaniki kręgosłupa • Polska & UE Direct (5–12d, 0% cła) • Ceny EUR • 60 dni testu",
+    shippingNav: "Wysyłka Polska i UE",
+    dutyPill: "0% Cła UE • 5–12d Direct",
+    shippingBanner: "Wysyłka Direct do Polski i UE: 5–12 dni roboczych przez Nova Post, DHL i DPD (€0 dopłaty, 0% cła UE HS 9506.91) • 60 dni testu w domu.",
+  },
+  nl: {
+    barTagline: "30 jaar wervelkolom-biomechanica • NL, BE & EU Direct (5–12d, 0% rechten) • EUR • 60 dagen test",
+    shippingNav: "Verzending NL, BE & EU",
+    dutyPill: "0% EU-Rechten • 5–12d Direct",
+    shippingBanner: "EU Direct-levering: 5–12 werkdagen naar Nederland, België & heel Europa (€0 extra, 0% EU-invoerrechten HS 9506.91) • 60 dagen proef.",
+  },
+  uk: {
+    barTagline: "30 років методики Євмінова • Пряма доставка по ЄС (5–12д, 0% мита) • Ціни в EUR • 60 днів",
+    shippingNav: "Доставка ЄС і Британія",
+    dutyPill: "0% Мита ЄС • 5–12д Direct",
+    shippingBanner: "Пряма доставка по Європі: 5–12 робочих днів у Польщу, Німеччину, Нідерланди, Францію, Іспанію та весь ЄС (0 € доплати, 0% мита HS 9506.91).",
+  },
+  ru: {
+    barTagline: "30 лет методики Евминова • Прямая доставка по ЕС (5–12д, 0% пошлины) • Цены в EUR • 60 дней",
+    shippingNav: "Доставка ЕС и Европа",
+    dutyPill: "0% Пошлины ЕС • 5–12д Direct",
+    shippingBanner: "Прямая доставка по Европе: 5–12 рабочих дней в Германию, Польшу, Нидерланды, Францию, Испанию и весь ЕС (0 € доплаты, 0% пошлины HS 9506.91).",
+  },
+};
+
+const UKRAINE_BAR_OVERRIDES: Record<
+  "uk" | "ru",
+  { barTagline: string; shippingNav: string; dutyPill: string; shippingBanner: string }
+> = {
+  uk: {
+    barTagline: "30 років методики Євмінова • Ціни в гривнях (₴ UAH) • Нова Пошта 1–3 дні • Гарантія 1 рік",
+    shippingNav: "Доставка по Україні",
+    dutyPill: "Нова Пошта 1–3 дні • Київ",
+    shippingBanner: "Офіційний Профілактор Євмінова напряму з виробництва: доставка Новою Поштою по Україні за 1–3 дні, самовивіз у Києві та Одесі, 60 днів тесту.",
+  },
+  ru: {
+    barTagline: "30 лет методики Евминова • Цены в гривнах (₴ UAH) • Новая Почта 1–3 дня • Гарантия 1 год",
+    shippingNav: "Доставка по Украине",
+    dutyPill: "Новая Почта 1–3 дня • Киев",
+    shippingBanner: "Официальный Профилактор Евминова напрямую с производства: доставка Новой Почтой по Украине за 1–3 дня, самовывоз в Киеве и Одессе, 60 дней теста.",
+  },
+};
+
 export function Header({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const hl = HEADER_LABELS[lang];
+  const uaOverride = IS_UKRAINE ? UKRAINE_BAR_OVERRIDES[lang === "ru" ? "ru" : "uk"] : null;
+  const euOverride = IS_EUROPE ? EUROPE_BAR_OVERRIDES[lang] : null;
   const caOverride = IS_CANADA ? CANADA_BAR_OVERRIDES[lang] : null;
-  const barTagline = caOverride ? caOverride.barTagline : hl.barTagline;
-  const shippingNavLabel = caOverride ? caOverride.shippingNav : hl.shipping50;
+  const barTagline = uaOverride
+    ? uaOverride.barTagline
+    : euOverride
+    ? euOverride.barTagline
+    : caOverride
+    ? caOverride.barTagline
+    : hl.barTagline;
+  const shippingNavLabel = uaOverride
+    ? uaOverride.shippingNav
+    : euOverride
+    ? euOverride.shippingNav
+    : caOverride
+    ? caOverride.shippingNav
+    : hl.shipping50;
+  const shippingBannerText = uaOverride
+    ? uaOverride.shippingBanner
+    : euOverride
+    ? euOverride.shippingBanner
+    : hl.shippingNoticeBanner;
   const hx = HEADER_EXTRA[lang];
   const pathname = usePathname() || "/";
   const safePathname =
     pathname.startsWith("/_not-found") || pathname.startsWith("/404")
       ? "/"
       : pathname;
-  const sisterRegion = IS_CANADA ? "US" : "CA";
-  const sisterStoreHref = getCrossRegionStoreUrl(safePathname, lang, sisterRegion);
   const usStoreHref = getCrossRegionStoreUrl(safePathname, lang, "US");
   const caStoreHref = getCrossRegionStoreUrl(safePathname, lang, "CA");
+  const euStoreHref = getCrossRegionStoreUrl(safePathname, lang, "EU");
+  const uaStoreHref = getCrossRegionStoreUrl(safePathname, lang, "UA");
+  const sisterLinks: Array<{ region: SiteRegion; href: string; label: string }> = IS_UKRAINE
+    ? [
+        { region: "EU", href: euStoreHref, label: "🇪🇺 EU (EUR)" },
+        { region: "US", href: usStoreHref, label: "🇺🇸 USA (USD)" },
+        { region: "CA", href: caStoreHref, label: "🇨🇦 CA (CAD)" },
+      ]
+    : IS_EUROPE
+    ? [
+        { region: "UA", href: uaStoreHref, label: "🇺🇦 UA (₴)" },
+        { region: "US", href: usStoreHref, label: "🇺🇸 USA (USD)" },
+        { region: "CA", href: caStoreHref, label: "🇨🇦 CA (CAD)" },
+      ]
+    : IS_CANADA
+    ? [
+        { region: "US", href: usStoreHref, label: "🇺🇸 USA (USD)" },
+        { region: "EU", href: euStoreHref, label: "🇪🇺 EU (EUR)" },
+        { region: "UA", href: uaStoreHref, label: "🇺🇦 UA (₴)" },
+      ]
+    : [
+        { region: "CA", href: caStoreHref, label: "🇨🇦 CA (CAD)" },
+        { region: "EU", href: euStoreHref, label: "🇪🇺 EU (EUR)" },
+        { region: "UA", href: uaStoreHref, label: "🇺🇦 UA (₴)" },
+      ];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -356,41 +477,56 @@ export function Header({ lang }: { lang: Locale }) {
             </span>
           </div>
 
-          <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-3">
-            {/* Compact Sister North American Store Pill */}
-            <a
-              href={sisterStoreHref}
-              hrefLang={getRegionalHreflang(lang, sisterRegion)}
-              data-track-location="header_store_switch"
-              className="hidden sm:inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-slate-200 transition hover:border-emerald-400/50 hover:bg-white/10 hover:text-white"
-            >
-              <span>{IS_CANADA ? "🇺🇸 USA (USD)" : "🇨🇦 Canada (CAD)"}</span>
-            </a>
+          <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-2.5">
+            {/* Compact Sister Regional Store Pills */}
+            <div className="hidden sm:flex shrink-0 items-center gap-1.5">
+              {sisterLinks.map((s) => (
+                <a
+                  key={s.region}
+                  href={s.href}
+                  hrefLang={getRegionalHreflang(lang, s.region)}
+                  data-track-location="header_store_switch"
+                  className="inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-slate-200 transition hover:border-emerald-400/50 hover:bg-white/10 hover:text-white"
+                >
+                  <span>{s.label}</span>
+                </a>
+              ))}
+            </div>
 
-            {/* Compact HSA/FSA ~30% Toggle Pill */}
-            <button
-              type="button"
-              onClick={toggleHsaSavings}
-              aria-pressed={applyHsaSavings}
-              className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">
-                {applyHsaSavings ? hx.hsaOnShort : dict.nav.hsaToggleLabel}
-              </span>
-              <span className="sm:hidden">{hx.hsaMobileShort}</span>
-              <span
-                className={`inline-block h-3.5 w-6 rounded-full p-0.5 transition-colors ${
-                  applyHsaSavings ? "bg-emerald-400" : "bg-slate-600"
-                }`}
+            {(IS_EUROPE && euOverride) || (IS_UKRAINE && uaOverride) ? (
+              <Link
+                href={getLocalizedHref("/shipping/", lang)}
+                className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
               >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                <span>{(uaOverride || euOverride)!.dutyPill}</span>
+              </Link>
+            ) : (
+              /* Compact HSA/FSA ~30% Toggle Pill */
+              <button
+                type="button"
+                onClick={toggleHsaSavings}
+                aria-pressed={applyHsaSavings}
+                className="inline-flex min-h-[30px] shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden sm:inline">
+                  {applyHsaSavings ? hx.hsaOnShort : dict.nav.hsaToggleLabel}
+                </span>
+                <span className="sm:hidden">{hx.hsaMobileShort}</span>
                 <span
-                  className={`block h-2.5 w-2.5 rounded-full bg-white transition-transform ${
-                    applyHsaSavings ? "translate-x-2.5" : "translate-x-0"
+                  className={`inline-block h-3.5 w-6 rounded-full p-0.5 transition-colors ${
+                    applyHsaSavings ? "bg-emerald-400" : "bg-slate-600"
                   }`}
-                />
-              </span>
-            </button>
+                >
+                  <span
+                    className={`block h-2.5 w-2.5 rounded-full bg-white transition-transform ${
+                      applyHsaSavings ? "translate-x-2.5" : "translate-x-0"
+                    }`}
+                  />
+                </span>
+              </button>
+            )}
 
             {/* Active Language Switcher (horizontally scrollable safety on tiny screens) */}
             <nav
@@ -421,6 +557,29 @@ export function Header({ lang }: { lang: Locale }) {
                   </a>
                 );
               })}
+              {IS_EUROPE &&
+                EU_WAVE1_LOCALES.map((wLoc) => {
+                  const waveLabel = { it: "IT", cs: "CS", sk: "SK", ro: "RO" } as const;
+                  const waveHreflang = {
+                    it: "it-IT",
+                    cs: "cs-CZ",
+                    sk: "sk-SK",
+                    ro: "ro-RO",
+                  } as const;
+                  return (
+                    <a
+                      key={wLoc}
+                      href={`/${wLoc}/`}
+                      hrefLang={waveHreflang[wLoc]}
+                      data-track-event="language_switch"
+                      data-track-locale={wLoc}
+                      data-track-location="header_lang"
+                      className="shrink-0 rounded px-1.5 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-white/10 hover:text-white"
+                    >
+                      {waveLabel[wLoc]}
+                    </a>
+                  );
+                })}
             </nav>
           </div>
         </div>
@@ -626,32 +785,58 @@ export function Header({ lang }: { lang: Locale }) {
             </nav>
 
             <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 <a
                   href={usStoreHref}
                   hrefLang={getRegionalHreflang(lang, "US")}
-                  aria-current={!IS_CANADA ? "true" : undefined}
+                  aria-current={!IS_CANADA && !IS_EUROPE && !IS_UKRAINE ? "true" : undefined}
                   data-track-location="header_store_switch"
-                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-xs font-extrabold transition ${
-                    !IS_CANADA
+                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-2 text-[11px] font-extrabold transition ${
+                    !IS_CANADA && !IS_EUROPE && !IS_UKRAINE
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900"
                       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   }`}
                 >
-                  🇺🇸 USA (USD)
+                  🇺🇸 USA
                 </a>
                 <a
                   href={caStoreHref}
                   hrefLang={getRegionalHreflang(lang, "CA")}
                   aria-current={IS_CANADA ? "true" : undefined}
                   data-track-location="header_store_switch"
-                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-xs font-extrabold transition ${
+                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-2 text-[11px] font-extrabold transition ${
                     IS_CANADA
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900"
                       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   }`}
                 >
-                  🇨🇦 Canada (CAD)
+                  🇨🇦 Canada
+                </a>
+                <a
+                  href={euStoreHref}
+                  hrefLang={getRegionalHreflang(lang, "EU")}
+                  aria-current={IS_EUROPE ? "true" : undefined}
+                  data-track-location="header_store_switch"
+                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-2 text-[11px] font-extrabold transition ${
+                    IS_EUROPE
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  🇪🇺 Europe
+                </a>
+                <a
+                  href={uaStoreHref}
+                  hrefLang={getRegionalHreflang(lang, "UA")}
+                  aria-current={IS_UKRAINE ? "true" : undefined}
+                  data-track-location="header_store_switch"
+                  className={`flex min-h-[44px] items-center justify-center rounded-xl border px-2 text-[11px] font-extrabold transition ${
+                    IS_UKRAINE
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  🇺🇦 Україна
                 </a>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -688,7 +873,7 @@ export function Header({ lang }: { lang: Locale }) {
       >
         <div className="mx-auto flex min-h-[38px] max-w-[1400px] items-start justify-center gap-2 px-3 py-1.5 text-left text-[11px] font-semibold leading-snug sm:min-h-[36px] sm:items-center sm:px-4 sm:py-2 sm:text-center sm:text-xs">
           <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700 sm:mt-0" aria-hidden="true" />
-          <span>{hl.shippingNoticeBanner}</span>
+          <span>{shippingBannerText}</span>
         </div>
       </div>
     </>

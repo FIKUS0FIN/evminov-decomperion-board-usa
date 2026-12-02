@@ -1,6 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export type ConditionGoal =
   | "hernia"
@@ -47,6 +47,19 @@ function formatThousands(intVal: number, separator: string): string {
 export function formatUSD(amount: number, lang: Locale = "en"): string {
   const rounded = Math.round(amount);
 
+  if (IS_UKRAINE) {
+    return `${formatThousands(rounded, " ")} ₴`;
+  }
+
+  if (IS_EUROPE) {
+    if (lang === "en" || lang === "nl") {
+      const euDigits = formatThousands(rounded, lang === "nl" ? "." : ",");
+      return `€${euDigits}`;
+    }
+    const sep = lang === "de" ? "." : " ";
+    return `${formatThousands(rounded, sep)} €`;
+  }
+
   if (lang === "fr") {
     const frDigits = formatThousands(rounded, " ");
     return IS_CANADA ? `${frDigits} $ CAD` : `${frDigits} $ US`;
@@ -62,6 +75,20 @@ export function formatKlarnaBiWeekly(amount: number, lang: Locale = "en"): strin
   const fixed = installment.toFixed(2);
   const [wholeStr, frac] = fixed.split(".");
   const wholeNum = Number(wholeStr);
+
+  if (IS_UKRAINE) {
+    return `${formatThousands(Math.round(installment), " ")} ₴`;
+  }
+
+  if (IS_EUROPE) {
+    const decSep = lang === "en" ? "." : ",";
+    if (lang === "en" || lang === "nl") {
+      const whole = formatThousands(wholeNum, lang === "nl" ? "." : ",");
+      return `€${whole}${decSep}${frac}`;
+    }
+    const sep = lang === "de" ? "." : " ";
+    return `${formatThousands(wholeNum, sep)}${decSep}${frac} €`;
+  }
 
   if (lang === "fr") {
     const frWhole = formatThousands(wholeNum, " ");

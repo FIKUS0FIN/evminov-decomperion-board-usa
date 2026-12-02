@@ -1,40 +1,90 @@
 import type { Locale } from "@/i18n/types";
 
-export type SiteRegion = "US" | "CA";
+export type SiteRegion = "US" | "CA" | "EU" | "UA";
 
+const rawRegion = process.env.NEXT_PUBLIC_SITE_REGION?.trim().toUpperCase();
 export const SITE_REGION: SiteRegion =
-  process.env.NEXT_PUBLIC_SITE_REGION?.toUpperCase() === "CA" ? "CA" : "US";
+  rawRegion === "CA"
+    ? "CA"
+    : rawRegion === "EU"
+    ? "EU"
+    : rawRegion === "UA"
+    ? "UA"
+    : "US";
 
 export const IS_CANADA = SITE_REGION === "CA";
+export const IS_EUROPE = SITE_REGION === "EU";
+export const IS_UKRAINE = SITE_REGION === "UA";
+
+export const DEFAULT_SITE_LOCALE: Locale = IS_UKRAINE ? "uk" : "en";
 
 export const US_LOCALES: readonly Locale[] = [
   "en",
   "es",
   "fr",
-  "de",
-  "pl",
-  "nl",
   "uk",
   "ru",
 ] as const;
 
 export const CA_LOCALES: readonly Locale[] = ["en", "fr", "uk", "ru"] as const;
 
-export const ACTIVE_LOCALES: readonly Locale[] = IS_CANADA
+export const EU_LOCALES: readonly Locale[] = [
+  "en",
+  "de",
+  "pl",
+  "nl",
+  "fr",
+  "es",
+  "uk",
+  "ru",
+] as const;
+
+export const UA_LOCALES: readonly Locale[] = ["uk", "ru"] as const;
+
+export const EU_WAVE1_LOCALES = ["it", "cs", "sk", "ro"] as const;
+export type EuWave1Locale = (typeof EU_WAVE1_LOCALES)[number];
+export function isEuWave1Locale(raw: string): raw is EuWave1Locale {
+  return (EU_WAVE1_LOCALES as readonly string[]).includes(raw);
+}
+
+export const ACTIVE_LOCALES: readonly Locale[] = IS_EUROPE
+  ? EU_LOCALES
+  : IS_CANADA
   ? CA_LOCALES
+  : IS_UKRAINE
+  ? UA_LOCALES
   : US_LOCALES;
 
-export const ACTIVE_NON_DEFAULT_LOCALES: readonly Exclude<Locale, "en">[] =
-  ACTIVE_LOCALES.filter(
-    (l): l is Exclude<Locale, "en"> => l !== "en"
+export const ACTIVE_NON_DEFAULT_LOCALES: readonly Locale[] = ACTIVE_LOCALES.filter(
+  (l) => l !== DEFAULT_SITE_LOCALE
+);
+
+export function isUsLocale(lang: string): lang is "en" | "es" | "fr" | "uk" | "ru" {
+  return (
+    lang === "en" ||
+    lang === "es" ||
+    lang === "fr" ||
+    lang === "uk" ||
+    lang === "ru"
   );
+}
 
 export function isCanadaLocale(lang: string): lang is "en" | "fr" | "uk" | "ru" {
   return lang === "en" || lang === "fr" || lang === "uk" || lang === "ru";
 }
 
+export function isEuropeLocale(lang: string): lang is Locale {
+  return (EU_LOCALES as readonly string[]).includes(lang);
+}
+
+export function isUkraineLocale(lang: string): lang is "uk" | "ru" {
+  return lang === "uk" || lang === "ru";
+}
+
 export const US_ORIGIN = "https://evminovusa.com";
 export const CA_ORIGIN = "https://evminovcanada.com";
+export const EU_ORIGIN = "https://evminov.shop";
+export const UA_ORIGIN = "https://evminovsboard.kyiv.ua";
 
 export interface RegionConfig {
   region: SiteRegion;
@@ -42,17 +92,51 @@ export interface RegionConfig {
   hostname: string;
   shortName: string;
   legalName: string;
-  currency: "USD" | "CAD";
+  currency: "USD" | "CAD" | "EUR" | "UAH";
   currencyLocale: string;
-  countryCode: "US" | "CA";
+  countryCode: "US" | "CA" | "EU" | "UA";
   countryName: string;
-  defaultHreflang: "en-US" | "en-CA";
+  defaultHreflang: "en-US" | "en-CA" | "en-GB" | "uk-UA";
   supportEmail: string;
   ordersEmail: string;
   hsaFsaNote: string;
 }
 
-export const REGION_CONFIG: RegionConfig = IS_CANADA
+export const REGION_CONFIG: RegionConfig = IS_EUROPE
+  ? {
+      region: "EU",
+      origin: EU_ORIGIN,
+      hostname: "evminov.shop",
+      shortName: "Evminov Europe",
+      legalName: "Evminov Spine Systems Europe",
+      currency: "EUR",
+      currencyLocale: "en-IE",
+      countryCode: "EU",
+      countryName: "Europe",
+      defaultHreflang: "en-GB",
+      supportEmail: "support@evminov.shop",
+      ordersEmail: "orders@evminov.shop",
+      hsaFsaNote:
+        "European Union orders ship directly from our Ukrainian workshop (5–12 business days, €0 extra shipping) with 0% EU customs duty on HS 9506.91 under the EU–Ukraine Free Trade Agreement. Every order includes an itemized EUR invoice for private supplemental insurance or employer wellness budgets, backed by a 60-day home trial and 1-year warranty.",
+    }
+  : IS_UKRAINE
+  ? {
+      region: "UA",
+      origin: UA_ORIGIN,
+      hostname: "evminovsboard.kyiv.ua",
+      shortName: "Evminov Україна",
+      legalName: "Evminov Spine Systems Україна",
+      currency: "UAH",
+      currencyLocale: "uk-UA",
+      countryCode: "UA",
+      countryName: "Україна",
+      defaultHreflang: "uk-UA",
+      supportEmail: "support@evminovsboard.kyiv.ua",
+      ordersEmail: "orders@evminovsboard.kyiv.ua",
+      hsaFsaNote:
+        "Офіційний розбірний Профілактор Євмінова напряму з виробництва: швидка доставка Новою Поштою по всій Україні (1–3 дні), самовивіз та встановлення у Києві та Одесі, 60 днів домашнього тесту, офіційний техпаспорт із голограмою та гарантія 1 рік від виробника.",
+    }
+  : IS_CANADA
   ? {
       region: "CA",
       origin: CA_ORIGIN,
@@ -87,8 +171,8 @@ export const REGION_CONFIG: RegionConfig = IS_CANADA
     };
 
 /**
- * Exact approved retail CAD price mapping for the Canadian store.
- * Falls back to ~1.40x rounded to nearest $5 CAD for any custom amounts.
+ * Exact approved retail CAD & EUR price mappings for Canadian & European stores.
+ * Falls back to ~1.40x (CAD) or ~0.92x (EUR) rounded to nearest 5 for any custom amounts.
  */
 const USD_TO_CAD_EXACT: Record<number, number> = {
   65: 90,
@@ -106,7 +190,48 @@ const USD_TO_CAD_EXACT: Record<number, number> = {
   175: 250,
 };
 
+const USD_TO_EUR_EXACT: Record<number, number> = {
+  65: 60,
+  455: 420,
+  565: 420,
+  480: 445,
+  595: 445,
+  495: 460,
+  510: 475,
+  630: 475,
+  275: 255,
+  35: 35,
+  105: 95,
+  155: 145,
+  175: 165,
+};
+
+const USD_TO_UAH_EXACT: Record<number, number> = {
+  65: 0,
+  455: 9950,
+  480: 10900,
+  495: 10750,
+  510: 11700,
+  275: 5000,
+  35: 850,
+  105: 2400,
+  155: 3600,
+  175: 4100,
+};
+
 export function toRegionalPrice(usdAmount: number): number {
+  if (IS_UKRAINE) {
+    if (USD_TO_UAH_EXACT[usdAmount] !== undefined) {
+      return USD_TO_UAH_EXACT[usdAmount];
+    }
+    return Math.round((usdAmount * 22) / 50) * 50;
+  }
+  if (IS_EUROPE) {
+    if (USD_TO_EUR_EXACT[usdAmount] !== undefined) {
+      return USD_TO_EUR_EXACT[usdAmount];
+    }
+    return Math.round((usdAmount * 0.92) / 5) * 5;
+  }
   if (!IS_CANADA) return usdAmount;
   if (USD_TO_CAD_EXACT[usdAmount] !== undefined) {
     return USD_TO_CAD_EXACT[usdAmount];

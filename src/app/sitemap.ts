@@ -1,7 +1,16 @@
 import { MetadataRoute } from "next";
 import { type Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { ACTIVE_LOCALES, IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
+import {
+  ACTIVE_LOCALES,
+  DEFAULT_SITE_LOCALE,
+  EU_ORIGIN,
+  EU_WAVE1_LOCALES,
+  IS_CANADA,
+  IS_EUROPE,
+  IS_UKRAINE,
+  REGION_CONFIG,
+} from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 import { getLocalizedVideo, OFFICIAL_VIDEOS, type VideoSlug } from "@/data/videos";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
@@ -11,6 +20,8 @@ import { GUIDES } from "@/data/guides";
 import { PATENTS } from "@/data/heritage";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
+import { EU_COUNTRIES } from "@/data/eu-countries";
+import { UA_CITIES } from "@/data/ua-cities";
 
 export const dynamic = "force-static";
 
@@ -159,7 +170,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: getCanonicalUrl(route.path, loc),
         lastModified: route.lastModified || now,
         changeFrequency: route.changeFrequency,
-        priority: loc === "en" ? route.priority : Number((route.priority * 0.95).toFixed(2)),
+        priority: loc === DEFAULT_SITE_LOCALE ? route.priority : Number((route.priority * 0.95).toFixed(2)),
         images: route.images,
         ...(route.videoSlug ? { videos: buildSitemapVideos(origin, loc, route.videoSlug) } : {}),
         alternates: { languages },
@@ -167,10 +178,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Programmatic Regional Shipping Pages (50 US States on US build, 13 Canadian Provinces/Territories on CA build)
-  const regionalLocations = IS_CANADA ? CA_PROVINCES : US_STATES;
+  // Wave 1 Native European Storefronts on evminov.shop (/it/, /cs/, /sk/, /ro/)
+  if (IS_EUROPE) {
+    const homeAlternates = getHreflangAlternates("/");
+    for (const waveLoc of EU_WAVE1_LOCALES) {
+      entries.push({
+        url: `${EU_ORIGIN}/${waveLoc}/`,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.95,
+        images: homeImages,
+        alternates: { languages: homeAlternates },
+      });
+    }
+  }
+
+  // Programmatic Regional Shipping Pages (50 US States, 13 CA Provinces, 19 EU Countries, 24 UA Cities)
+  const regionalLocations = IS_UKRAINE
+    ? UA_CITIES
+    : IS_EUROPE
+    ? EU_COUNTRIES
+    : IS_CANADA
+    ? CA_PROVINCES
+    : US_STATES;
   for (const locItem of regionalLocations) {
-    const url = getCanonicalUrl(`/shipping/${locItem.slug}/`, "en");
+    const url = getCanonicalUrl(`/shipping/${locItem.slug}/`, DEFAULT_SITE_LOCALE);
     entries.push({
       url,
       lastModified: now,

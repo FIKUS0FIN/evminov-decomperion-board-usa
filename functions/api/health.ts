@@ -12,7 +12,7 @@ export const onRequestGet: PagesFunction<HealthEnv> = async ({ request, env }) =
       status: "ok",
       service: "evminov-spine-systems-edge",
       origin: emailCfg.siteOrigin,
-      region: emailCfg.isCanada ? "CA" : "US",
+      region: emailCfg.region,
       aiConfigured: Boolean(env.AI || env.GEMINI_API_KEY?.trim()),
       aiProvider: env.AI
         ? "cloudflare-workers-ai"
@@ -34,6 +34,7 @@ export const onRequestGet: PagesFunction<HealthEnv> = async ({ request, env }) =
         "/api/chat",
         "/api/transcribe",
         "/api/submit-order",
+        "/api/geo",
       ],
       timestamp: new Date().toISOString(),
     }),

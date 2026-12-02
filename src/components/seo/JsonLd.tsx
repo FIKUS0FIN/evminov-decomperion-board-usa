@@ -1,5 +1,15 @@
 import { SITE_CONFIG } from "@/lib/site-config";
-import { ACTIVE_LOCALES, CA_ORIGIN, IS_CANADA, toRegionalPrice, US_ORIGIN } from "@/lib/region-config";
+import {
+  ACTIVE_LOCALES,
+  CA_ORIGIN,
+  EU_ORIGIN,
+  IS_CANADA,
+  IS_EUROPE,
+  IS_UKRAINE,
+  toRegionalPrice,
+  UA_ORIGIN,
+  US_ORIGIN,
+} from "@/lib/region-config";
 import {
   getProductPrice,
   OFFICIAL_ACCESSORIES,
@@ -102,7 +112,29 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
           postalCode: SITE_CONFIG.address.postalCode,
           addressCountry: SITE_CONFIG.address.country,
         },
-        areaServed: IS_CANADA
+        areaServed: IS_UKRAINE
+          ? [{ "@type": "Country", name: "Ukraine" }]
+          : IS_EUROPE
+          ? [
+              { "@type": "Place", name: "European Union" },
+              { "@type": "Country", name: "Germany" },
+              { "@type": "Country", name: "Poland" },
+              { "@type": "Country", name: "Netherlands" },
+              { "@type": "Country", name: "France" },
+              { "@type": "Country", name: "Spain" },
+              { "@type": "Country", name: "Italy" },
+              { "@type": "Country", name: "Belgium" },
+              { "@type": "Country", name: "Austria" },
+              { "@type": "Country", name: "Czechia" },
+              { "@type": "Country", name: "Slovakia" },
+              { "@type": "Country", name: "Romania" },
+              { "@type": "Country", name: "Hungary" },
+              { "@type": "Country", name: "Norway" },
+              { "@type": "Country", name: "Denmark" },
+              { "@type": "Country", name: "United Kingdom" },
+              { "@type": "Country", name: "Switzerland" },
+            ]
+          : IS_CANADA
           ? [{ "@type": "Country", name: "Canada" }]
           : [
               { "@type": "Country", name: "United States" },
@@ -117,7 +149,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
               { "@type": "Country", name: "United Arab Emirates" },
               { "@type": "Country", name: "Israel" },
             ],
-        ...(IS_CANADA
+        ...(IS_CANADA || IS_EUROPE || IS_UKRAINE
           ? {
               parentOrganization: {
                 "@type": "Organization",
@@ -127,13 +159,29 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
               },
             }
           : {
-              subOrganization: {
-                "@type": "OnlineStore",
-                "@id": `${CA_ORIGIN}/#organization`,
-                name: "Evminov Spine Systems Canada",
-                url: `${CA_ORIGIN}/`,
-                areaServed: { "@type": "Country", name: "Canada" },
-              },
+              subOrganization: [
+                {
+                  "@type": "OnlineStore",
+                  "@id": `${CA_ORIGIN}/#organization`,
+                  name: "Evminov Spine Systems Canada",
+                  url: `${CA_ORIGIN}/`,
+                  areaServed: { "@type": "Country", name: "Canada" },
+                },
+                {
+                  "@type": "OnlineStore",
+                  "@id": `${EU_ORIGIN}/#organization`,
+                  name: "Evminov Spine Systems Europe",
+                  url: `${EU_ORIGIN}/`,
+                  areaServed: { "@type": "Place", name: "European Union" },
+                },
+                {
+                  "@type": "OnlineStore",
+                  "@id": `${UA_ORIGIN}/#organization`,
+                  name: "Evminov Spine Systems Ukraine",
+                  url: `${UA_ORIGIN}/`,
+                  areaServed: { "@type": "Country", name: "Ukraine" },
+                },
+              ],
             }),
         sameAs: [
           SITE_CONFIG.youtubeChannelUrl,
@@ -141,8 +189,28 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
           "https://evminov.od.ua/",
           `${US_ORIGIN}/`,
           `${CA_ORIGIN}/`,
+          `${EU_ORIGIN}/`,
+          `${UA_ORIGIN}/`,
         ],
-        knowsAbout: IS_CANADA
+        knowsAbout: IS_UKRAINE
+          ? [
+              "Профілактор Євмінова",
+              "Вертебральне розвантаження хребта під нахилом",
+              "Петля Гліссона",
+              "Кріплення до цегляних і бетонних стін та підлогові стійки",
+              "Пряма доставка Новою Поштою по Україні (1–3 дні)",
+            ]
+          : IS_EUROPE
+          ? [
+              "Inclined Spine Decompression",
+              "Evminov Method",
+              "Inversion Table Alternatives",
+              "Glisson Cervical Traction Loop",
+              "Carpathian Pine Spine Conditioning Boards",
+              "European Brick and Concrete Wall Mounting",
+              "Duty-Free EU-Ukraine HS 9506.91 Workshop Dispatch",
+            ]
+          : IS_CANADA
           ? [
               "Inclined Spine Decompression",
               "Evminov Method",
@@ -184,7 +252,7 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
         ],
         hasMerchantReturnPolicy: buildMerchantReturnPolicy(),
       },
-      ...(!IS_CANADA
+      ...(!IS_CANADA && !IS_EUROPE && !IS_UKRAINE
         ? [
             {
               "@type": "Store",
@@ -247,7 +315,31 @@ export function OrganizationAndWebsiteSchema({ lang }: { lang: Locale }) {
 function buildMerchantReturnPolicy() {
   return {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: IS_CANADA
+    applicableCountry: IS_UKRAINE
+      ? "UA"
+      : IS_EUROPE
+      ? [
+          "DE",
+          "PL",
+          "NL",
+          "BE",
+          "FR",
+          "ES",
+          "IT",
+          "AT",
+          "CZ",
+          "SK",
+          "RO",
+          "HU",
+          "NO",
+          "DK",
+          "IE",
+          "PT",
+          "SE",
+          "GB",
+          "CH",
+        ]
+      : IS_CANADA
       ? "CA"
       : ["US", "PL", "NL", "BE", "DE", "FR", "ES", "IT", "GB"],
     returnPolicyCategory:
@@ -373,6 +465,42 @@ function buildOfferShippingDetails(mode: "direct" | "express") {
       },
     },
   };
+
+  const ukraineDirectShipping = {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0",
+      currency: SITE_CONFIG.currency,
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: "UA",
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: 2,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        maxValue: 3,
+        unitCode: "DAY",
+      },
+    },
+  };
+
+  if (IS_UKRAINE) {
+    return [ukraineDirectShipping];
+  }
+
+  if (IS_EUROPE) {
+    return [europeDirectShipping, worldwideAirShipping];
+  }
 
   return [
     northAmericaDirectShipping,
@@ -578,7 +706,15 @@ export function ProductJsonLd({
       offers: [
         {
           "@type": "Offer",
-          name: `${widthTag} ${finishTag} — ${IS_CANADA ? "Direct Workshop Delivery (Canada CAD, ~2 Weeks)" : "Direct Workshop Delivery (US USD, ~2 Weeks)"}`,
+          name: `${widthTag} ${finishTag} — ${
+            IS_UKRAINE
+              ? "Пряма доставка Новою Поштою по Україні (UAH, 1–3 дні)"
+              : IS_EUROPE
+              ? "EU Direct Workshop Delivery (EUR, 5–12 Business Days)"
+              : IS_CANADA
+              ? "Direct Workshop Delivery (Canada CAD, ~2 Weeks)"
+              : "Direct Workshop Delivery (US USD, ~2 Weeks)"
+          }`,
           price: String(vs.directPrice),
           priceCurrency: SITE_CONFIG.currency,
           availability: "https://schema.org/InStock",
@@ -590,20 +726,24 @@ export function ProductJsonLd({
           hasMerchantReturnPolicy: returnPolicy,
           shippingDetails: directShipping,
         },
-        {
-          "@type": "Offer",
-          name: `${widthTag} ${finishTag} — ${IS_CANADA ? "Canada Express Air Fulfillment (CAD)" : "California Express Fulfillment (USD)"}`,
-          price: String(vs.expressPrice),
-          priceCurrency: SITE_CONFIG.currency,
-          availability: "https://schema.org/InStock",
-          itemCondition: "https://schema.org/NewCondition",
-          validFrom: "2026-01-01T00:00:00Z",
-          priceValidUntil: "2027-12-31",
-          url: `${variantUrl}&shipping=express`,
-          seller: { "@id": `${origin}/#organization` },
-          hasMerchantReturnPolicy: returnPolicy,
-          shippingDetails: expressShipping,
-        },
+        ...(!IS_EUROPE && !IS_UKRAINE
+          ? [
+              {
+                "@type": "Offer",
+                name: `${widthTag} ${finishTag} — ${IS_CANADA ? "Canada Express Air Fulfillment (CAD)" : "California Express Fulfillment (USD)"}`,
+                price: String(vs.expressPrice),
+                priceCurrency: SITE_CONFIG.currency,
+                availability: "https://schema.org/InStock",
+                itemCondition: "https://schema.org/NewCondition",
+                validFrom: "2026-01-01T00:00:00Z",
+                priceValidUntil: "2027-12-31",
+                url: `${variantUrl}&shipping=express`,
+                seller: { "@id": `${origin}/#organization` },
+                hasMerchantReturnPolicy: returnPolicy,
+                shippingDetails: expressShipping,
+              },
+            ]
+          : []),
       ],
     };
   });

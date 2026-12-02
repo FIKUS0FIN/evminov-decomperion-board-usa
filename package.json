@@ -7,6 +7,8 @@
     "dev:turbo": "next dev",
     "build": "next build --webpack && next-image-export-optimizer",
     "build:ca": "NEXT_PUBLIC_SITE_REGION=CA next build --webpack && next-image-export-optimizer",
+    "build:eu": "NEXT_PUBLIC_SITE_REGION=EU next build --webpack && next-image-export-optimizer",
+    "build:ua": "NEXT_PUBLIC_SITE_REGION=UA next build --webpack && next-image-export-optimizer",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit && tsc --noEmit -p functions/tsconfig.json",
@@ -14,10 +16,16 @@
     "test:e2e": "npx playwright test",
     "verify:seo": "node scripts/verify-seo-indexers.mjs",
     "verify:seo:ca": "NEXT_PUBLIC_SITE_REGION=CA node scripts/verify-seo-indexers.mjs",
+    "verify:seo:eu": "NEXT_PUBLIC_SITE_REGION=EU node scripts/verify-seo-indexers.mjs",
+    "verify:seo:ua": "NEXT_PUBLIC_SITE_REGION=UA node scripts/verify-seo-indexers.mjs",
     "verify:live": "node scripts/verify-seo-indexers.mjs --live https://evminovusa.com",
     "verify:live:ca": "NEXT_PUBLIC_SITE_REGION=CA node scripts/verify-seo-indexers.mjs --live https://evminovcanada.com",
+    "verify:live:eu": "NEXT_PUBLIC_SITE_REGION=EU node scripts/verify-seo-indexers.mjs --live https://evminov.shop",
+    "verify:live:ua": "NEXT_PUBLIC_SITE_REGION=UA node scripts/verify-seo-indexers.mjs --live https://evminovsboard.kyiv.ua",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "indexnow:ca": "node scripts/submit-indexnow.mjs --host evminovcanada.com --live"
+    "indexnow:ca": "node scripts/submit-indexnow.mjs --host evminovcanada.com --live",
+    "indexnow:eu": "node scripts/submit-indexnow.mjs --host evminov.shop --live",
+    "indexnow:ua": "node scripts/submit-indexnow.mjs --host evminovsboard.kyiv.ua --live"
   },
   "dependencies": {
     "clsx": "^2.1.1",

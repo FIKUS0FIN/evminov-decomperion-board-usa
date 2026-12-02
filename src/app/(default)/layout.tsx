@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SITE_LOCALE } from "@/lib/region-config";
 import {
   getSharedMetadata,
   sharedViewport,
@@ -8,7 +9,7 @@ import {
 export const viewport = sharedViewport;
 
 export function generateMetadata(): Metadata {
-  return getSharedMetadata("en");
+  return getSharedMetadata(DEFAULT_SITE_LOCALE);
 }
 
 export default function DefaultLocaleLayout({
@@ -16,5 +17,5 @@ export default function DefaultLocaleLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <WebsiteLayout lang="en">{children}</WebsiteLayout>;
+  return <WebsiteLayout lang={DEFAULT_SITE_LOCALE}>{children}</WebsiteLayout>;
 }

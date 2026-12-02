@@ -4,7 +4,7 @@ import { inter, jakarta, onest } from "@/lib/fonts";
 import { Locale, LOCALE_META } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 import { CONSENT_KEY } from "@/lib/consent";
 import { HsaSavingsProvider } from "@/context/HsaSavingsContext";
@@ -130,11 +130,170 @@ const CANADA_HOME_META: Record<
   },
 };
 
+const EUROPE_HOME_META: Record<
+  Locale,
+  { siteTitle: string; siteDescription: string; keywords: string[] }
+> = {
+  en: {
+    siteTitle: "Evminov Spine Systems Europe | Folding Spinal Decompression Board (EUR • 0% EU Duty)",
+    siteDescription:
+      "Authentic Carpathian pine Evminov spine decompression boards & wooden back stretchers shipped direct across Europe & UK in 5–12 business days (€0 extra shipping, 0% EU customs duty HS 9506.91). Safe 8°–35° inversion table alternative with free Glisson Loop.",
+    keywords: [
+      "evminov board europe",
+      "spinal decompression board uk eu",
+      "inversion table alternative europe",
+      "wooden back stretcher eur",
+      "glisson cervical loop traction",
+      "evminov shop eu direct",
+    ],
+  },
+  de: {
+    siteTitle: "Evminov Spine Systems Europa | Wirbelsäulen-Dekompressionsboard (EUR • 0% EU-Zoll)",
+    siteDescription:
+      "Authentische Evminov Boards aus Karpaten-Kiefer direkt ab Werk nach Deutschland, Österreich und Schweiz (5–12 Werktage, €0 Zusatzversand, 0% EU-Zoll HS 9506.91). Sichere 8°–35° Alternative zur Inversionsbank.",
+    keywords: [
+      "evminov board deutschland",
+      "evminov brett kaufen eur",
+      "bandscheibenvorfall l4 l5 uebungen zuhause",
+      "isg blockade loesen vs ischias",
+      "alternative inversionsbank deutschland",
+    ],
+  },
+  pl: {
+    siteTitle: "Evminov Spine Systems Europa | Oryginalna Ławka Jewminowa (EUR • 0% Cła UE)",
+    siteDescription:
+      "Oryginalne ławki (Profilaktor) Jewminowa z karpackiej sosny z bezpośrednią wysyłką do Polski i całej UE w 5–12 dni roboczych (0% cła UE HS 9506.91, bez dopłat). Bezpieczna alternatywa 8°–35° dla stołu inwersyjnego.",
+    keywords: [
+      "profilaktor jewminowa polska",
+      "ławka jewminowa cena eur",
+      "dyskopatia l4 l5 ćwiczenia w domu",
+      "rwa kulszowa odciążenie kręgosłupa",
+      "alternatywa stołu inwersyjnego",
+    ],
+  },
+  nl: {
+    siteTitle: "Evminov Spine Systems Europa | Origineel Evminov-Board (EUR • 0% EU-Rechten)",
+    siteDescription:
+      "Authentieke handgemaakte Evminov-boards uit Karpatisch grenen direct geleverd in Nederland, België en heel Europa in 5–12 werkdagen (€0 extra verzending, 0% EU-invoerrechten HS 9506.91).",
+    keywords: [
+      "evminov board nederland",
+      "evminov board belgie eur",
+      "hernia l4 l5 oefeningen thuis",
+      "si gewricht vs ischias",
+      "alternatief inversietafel",
+    ],
+  },
+  fr: {
+    siteTitle: "Evminov Europe | Planche de Décompression Vertébrale Pliable (EUR • 0% Douane UE)",
+    siteDescription:
+      "Planches Evminov authentiques expédiées directement en France, Belgique, Suisse et Europe en 5–12 jours ouvrés (0 € de port en sus, 0 % de droits de douane UE SH 9506.91). Alternative sûre 8°–35° à la table d'inversion.",
+    keywords: [
+      "planche evminov france europe",
+      "alternative table d inversion pliable",
+      "hernie discale exercices maison",
+      "nerf sciatique etirement doux",
+      "decompression vertebrale eur",
+    ],
+  },
+  es: {
+    siteTitle: "Evminov Spine Systems Europa | Tabla de Descompresión Espinal (EUR • 0% Arancel UE)",
+    siteDescription:
+      "Tablas Evminov originales de pino de los Cárpatos con envío directo a España y toda la UE en 5–12 días hábiles (0 € envío extra, 0% arancel UE HS 9506.91). Alternativa segura de 8°–35° a la mesa de inversión.",
+    keywords: [
+      "tabla evminov espana europa",
+      "descompresion espinal eur",
+      "hernia discal L4 L5 ejercicios",
+      "nervio ciatico inflamado casa",
+      "alternativa mesa de inversion espana",
+    ],
+  },
+  uk: {
+    siteTitle: "Evminov Spine Systems Європа | Профілактор Євмінова (EUR • 0% Мита ЄС)",
+    siteDescription:
+      "Оригінальні дошки (Профілактори) Євмінова з прямою доставкою в Польщу, Німеччину, Нідерланди, Іспанію, Францію та весь ЄС за 5–12 робочих днів (0% мита HS 9506.91, ціни в EUR).",
+    keywords: [
+      "профілактор євмінова європа купити",
+      "дошка євмінова польща німеччина eur",
+      "остеохондроз протрузія вправи вдома",
+      "защемлення сідничного нерва",
+      "альтернатива інверсійному столу",
+    ],
+  },
+  ru: {
+    siteTitle: "Evminov Spine Systems Европа | Оригинальная Доска Евминова (EUR • 0% Пошлины ЕС)",
+    siteDescription:
+      "Оригинальные доски (Профилакторы) Евминова с прямой доставкой в Германию, Польшу, Нидерланды, Испанию, Францию и весь ЕС за 5–12 рабочих дней (0% пошлины ЕС HS 9506.91, цены в EUR).",
+    keywords: [
+      "доска евминова купить в европе",
+      "профилактор евминова германия польша eur",
+      "остеохондроз протрузия дисков упражнения",
+      "защемление седалищного нерва",
+      "декомпрессия позвоночника европа",
+    ],
+  },
+};
+
+const EU_OG_LOCALE_HOME: Record<Locale, string> = {
+  en: "en_GB",
+  de: "de_DE",
+  pl: "pl_PL",
+  nl: "nl_NL",
+  fr: "fr_FR",
+  es: "es_ES",
+  uk: "uk_UA",
+  ru: "ru_RU",
+};
+
+const UKRAINE_HOME_META: Record<
+  "uk" | "ru",
+  { siteTitle: string; siteDescription: string; keywords: string[] }
+> = {
+  uk: {
+    siteTitle: "Профілактор Євмінова Київ та Україна (₴ UAH) | Розбірна дошка від виробника",
+    siteDescription:
+      "Офіційний розбірний Профілактор Євмінова (2 або 3 секції, 9 950–11 700 ₴) з доставкою Новою Поштою по Україні за 1–3 дні, самовивозом у Києві та Одесі, Петлею Гліссона у подарунок і гарантією 1 рік.",
+    keywords: [
+      "профілактор євмінова купити київ",
+      "дошка євмінова ціна україна",
+      "розбірний профілактор євмінова",
+      "дошка для спини при грижі L4 L5",
+      "петля гліссона купити",
+      "стійка для профілактора євмінова",
+    ],
+  },
+  ru: {
+    siteTitle: "Профилактор Евминова Киев и Украина (₴ UAH) | Разборная доска от производителя",
+    siteDescription:
+      "Официальный разборный Профилактор Евминова (2 или 3 секции, 9 950–11 700 ₴) с доставкой Новой Почтой по Украине за 1–3 дня, самовывозом в Киеве и Одессе, Петлёй Глиссона в подарок и гарантией 1 год.",
+    keywords: [
+      "профилактор евминова купить киев",
+      "доска евминова цена украина",
+      "разборная доска евминова",
+      "доска для спины при грыже позвоночника",
+      "петля глиссона в комплекте",
+    ],
+  },
+};
+
 export function getSharedMetadata(lang: Locale): Metadata {
   const dict = getDictionary(lang);
-  const activeMeta = IS_CANADA ? CANADA_HOME_META[lang] : dict.meta;
+  const activeMeta = IS_UKRAINE
+    ? UKRAINE_HOME_META[lang === "ru" ? "ru" : "uk"]
+    : IS_EUROPE
+    ? EUROPE_HOME_META[lang]
+    : IS_CANADA
+    ? CANADA_HOME_META[lang]
+    : dict.meta;
   const canonical = getCanonicalUrl("/", lang);
-  const ogLocale = IS_CANADA ? `${lang}_CA` : LOCALE_META[lang].ogLocale;
+  const ogLocale = IS_UKRAINE
+    ? lang === "ru"
+      ? "ru_UA"
+      : "uk_UA"
+    : IS_EUROPE
+    ? EU_OG_LOCALE_HOME[lang]
+    : IS_CANADA
+    ? `${lang}_CA`
+    : LOCALE_META[lang].ogLocale;
   const googleVerify = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined;
   const bingVerify = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || undefined;
 
@@ -142,7 +301,13 @@ export function getSharedMetadata(lang: Locale): Metadata {
     metadataBase: new URL(SITE_CONFIG.canonicalOrigin),
     title: {
       default: activeMeta.siteTitle,
-      template: IS_CANADA ? "%s | Evminov Canada" : "%s | Evminov USA",
+      template: IS_UKRAINE
+        ? "%s | Evminov Україна"
+        : IS_EUROPE
+        ? "%s | Evminov Europe"
+        : IS_CANADA
+        ? "%s | Evminov Canada"
+        : "%s | Evminov USA",
     },
     description: activeMeta.siteDescription,
     keywords: activeMeta.keywords,

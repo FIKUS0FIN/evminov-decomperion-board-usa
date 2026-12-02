@@ -13,6 +13,10 @@ const PRODUCTION_SUBMIT_ORIGINS = new Set([
   "https://www.evminovusa.com",
   "https://evminovcanada.com",
   "https://www.evminovcanada.com",
+  "https://evminov.shop",
+  "https://www.evminov.shop",
+  "https://evminovsboard.kyiv.ua",
+  "https://www.evminovsboard.kyiv.ua",
 ]);
 
 const PRODUCTION_TURNSTILE_HOSTS = new Set([
@@ -20,6 +24,10 @@ const PRODUCTION_TURNSTILE_HOSTS = new Set([
   "www.evminovusa.com",
   "evminovcanada.com",
   "www.evminovcanada.com",
+  "evminov.shop",
+  "www.evminov.shop",
+  "evminovsboard.kyiv.ua",
+  "www.evminovsboard.kyiv.ua",
 ]);
 
 const VALID_SUBMIT_MODES = new Set([
@@ -318,7 +326,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
           { status: 400, headers: { "Content-Type": "application/json" } }
         );
       }
-      if (!Number.isFinite(totalUsd) || totalUsd < 400 || totalUsd > 15000) {
+      if (!Number.isFinite(totalUsd) || totalUsd < 400 || totalUsd > 50000) {
         return new Response(
           JSON.stringify({ ok: false, error: "Valid order total is required." }),
           { status: 400, headers: { "Content-Type": "application/json" } }
@@ -373,18 +381,39 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const emailCfg = getRegionalEmailConfig(request, env);
     const siteOrigin = emailCfg.siteOrigin;
     const isCanadaOrigin = emailCfg.isCanada;
-    const orderCurrency = isCanadaOrigin ? "CAD" : "USD";
-    const stripeCurrency = isCanadaOrigin ? "cad" : "usd";
-    const localePrefix =
-      lang === "es" ||
-      lang === "fr" ||
-      lang === "de" ||
-      lang === "pl" ||
-      lang === "nl" ||
-      lang === "uk" ||
-      lang === "ru"
-        ? `/${lang}`
-        : "";
+    const isEuropeOrigin = emailCfg.isEurope;
+    const isUkraineOrigin = emailCfg.isUkraine;
+    const regionTag = emailCfg.region;
+    const orderCurrency: "USD" | "CAD" | "EUR" | "UAH" = isCanadaOrigin
+      ? "CAD"
+      : isEuropeOrigin
+      ? "EUR"
+      : isUkraineOrigin
+      ? "UAH"
+      : "USD";
+    const stripeCurrency = isCanadaOrigin
+      ? "cad"
+      : isEuropeOrigin
+      ? "eur"
+      : isUkraineOrigin
+      ? "uah"
+      : "usd";
+    const currencySym = isEuropeOrigin ? "€" : isUkraineOrigin ? "₴" : "$";
+    const fmtOrderTotal = (amt: number) =>
+      isUkraineOrigin ? `${amt} ₴` : `${currencySym}${amt} ${orderCurrency}`;
+    const localePrefix = isUkraineOrigin
+      ? lang === "ru"
+        ? "/ru"
+        : ""
+      : lang === "es" ||
+        lang === "fr" ||
+        lang === "de" ||
+        lang === "pl" ||
+        lang === "nl" ||
+        lang === "uk" ||
+        lang === "ru"
+      ? `/${lang}`
+      : "";
 
     // Persist orders, warranty registrations, and calculator plan leads in Cloudflare D1
     if (env.DB) {
@@ -495,13 +524,13 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     if (env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()) {
       const tgText = [
         mode === "protocol_lead"
-          ? `📐 Новий лід з калькулятора (${isCanadaOrigin ? "CA" : "US"}) — ${orderRef}`
+          ? `📐 Новий лід з калькулятора (${regionTag}) — ${orderRef}`
           : mode === "warranty_registration"
-          ? `🛡️ Нова реєстрація гарантії 1 рік (${isCanadaOrigin ? "CA" : "US"}) — ${orderRef}`
-          : `🌲 Нове замовлення (${isCanadaOrigin ? "CA" : "US"}) — ${orderRef}`,
+          ? `🛡️ Нова реєстрація гарантії 1 рік (${regionTag}) — ${orderRef}`
+          : `🌲 Нове замовлення (${regionTag}) — ${orderRef}`,
         `Товар: ${productName} (${finish})`,
         `Доставка: ${shipping}${includeStand ? " + Стійка" : ""}`,
-        totalUsd > 0 ? `Орієнтовна сума: $${totalUsd} ${orderCurrency}` : "",
+        totalUsd > 0 ? `Орієнтовна сума: ${fmtOrderTotal(totalUsd)}` : "",
         `HSA/FSA чек: ${includeHsaDoc ? "Так" : "Ні"}`,
         `Ім'я: ${name || "—"}`,
         `Email: ${email}`,
@@ -568,7 +597,11 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         : lang === "ru"
         ? "Стандартная ширина 26 см (до 100 кг)"
         : "Standard Width 26 cm (up to 100 kg / 220 lbs)";
-      const calcPrice = Number(calcRaw.priceUsd || totalUsd || 455);
+      const calcPrice = Number(
+        calcRaw.priceUsd ||
+          totalUsd ||
+          (isUkraineOrigin ? 9950 : isEuropeOrigin ? 420 : isCanadaOrigin ? 620 : 455)
+      );
       const calcOrderPath = String(calcRaw.prefilledOrderPath || `${localePrefix}/order/?product=${encodeURIComponent(product)}&angle=${calcAngle}&goal=${calcGoal}&step=1#order-form`);
       const calcOrderUrl = calcOrderPath.startsWith("http") ? calcOrderPath : `${siteOrigin}${calcOrderPath}`;
       const calcReopenUrl = `${siteOrigin}${localePrefix}/calculator/?goal=${encodeURIComponent(String(calcRaw.goal || "hernia"))}&weight=${calcWeightLbs}&angle=${calcAngle}`;
@@ -990,9 +1023,9 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
                             ${protocolEmailCopy.recSpecs}
                           </p>
                           <p style="margin:12px 0 16px;font-size:22px;line-height:1.2;font-weight:900;color:#047857;">
-                            ${protocolEmailCopy.fromLabel} $${calcPrice} ${orderCurrency}
+                            ${protocolEmailCopy.fromLabel} ${fmtOrderTotal(calcPrice)}
                             <span style="display:block;margin-top:3px;font-size:12px;font-weight:600;color:#475569;">
-                              1-Year Warranty • ${isCanadaOrigin ? "Extended Health / HSA Eligible (with Rx)" : "HSA/FSA Eligible (with LMN)"} • ~2 Weeks Delivery
+                              1-Year Warranty • ${isCanadaOrigin ? "Extended Health / HSA Eligible (with Rx)" : isEuropeOrigin ? "0% EU Duty (HS 9506.91) • €0 Extra Shipping" : isUkraineOrigin ? "Офіційний паспорт виробу та гарантія" : "HSA/FSA Eligible (with LMN)"} • ${isUkraineOrigin ? "1–3 дні Новою Поштою або самовивіз (Київ / Одеса)" : isEuropeOrigin ? "5–12 Business Days EU Dispatch" : "~2 Weeks Delivery"}
                             </span>
                           </p>
                         </td>
@@ -1123,7 +1156,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
 
               <!-- Footer -->
               <div style="border-top:1px solid #e2e8f0;padding-top:16px;font-size:11px;line-height:1.6;color:#64748b;">
-                <p style="margin:0;"><strong style="color:#0f172a;">${emailCfg.brandHeader}</strong> • ${isCanadaOrigin ? "Nationwide Canadian Delivery" : "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA"}</p>
+                <p style="margin:0;"><strong style="color:#0f172a;">${emailCfg.brandHeader}</strong> • ${isCanadaOrigin ? "Nationwide Canadian Delivery" : isEuropeOrigin ? "European Workshop Dispatch (EU, UK & Europe)" : isUkraineOrigin ? "Доставка Новою Поштою по Україні та самовивіз у Києві й Одесі" : "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA"}</p>
                 <p style="margin:4px 0 0;">WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • Email: <a href="mailto:${emailCfg.supportEmail}" style="color:#0f766e;text-decoration:none;">${emailCfg.supportEmail}</a></p>
                 <p style="margin:8px 0 0;font-size:10px;color:#94a3b8;">General Wellness &amp; Spine Conditioning Equipment (HTS 9506.91.0030). Not intended to diagnose, treat, cure, or prevent any disease. HSA/FSA pre-tax reimbursement requires a Letter of Medical Necessity (LMN) from your healthcare provider and plan approval.</p>
               </div>
@@ -1146,7 +1179,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
           <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>Model</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeProduct} (${safeFinish})</td></tr>
           <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>Fulfillment</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeShipping}${includeStand ? " + Free-Standing Stand" : ""}</td></tr>
           <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>HSA/FSA Receipt</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${includeHsaDoc ? "Yes (Itemized)" : "No"}</td></tr>
-          ${totalUsd > 0 ? `<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>Estimated Total</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f766e;font-weight:700;">$${totalUsd} ${orderCurrency}</td></tr>` : ""}
+          ${totalUsd > 0 ? `<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>Estimated Total</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f766e;font-weight:700;">${fmtOrderTotal(totalUsd)}</td></tr>` : ""}
           ${safeCustomerNotes ? `<tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#64748b;"><strong>Customer Notes</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeCustomerNotes}</td></tr>` : ""}
         </table>
       `;
@@ -1161,7 +1194,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             <p>Hello ${safeName},</p>
             <p>Thank you for contacting Evminov Spine Systems. Our team has received your request with the following details:</p>
             ${detailsRowsHtml}
-            <p>Track your order status anytime in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>. We will follow up within 1 business day with shipping confirmation and your itemized invoice${includeHsaDoc ? (isCanadaOrigin ? " (Extended Health / HSA ready)" : " (HSA/FSA ready)") : ""}.</p>
+            <p>Track your order status anytime in your <a href="${emailCfg.siteOrigin}/portal/" style="color:#0f766e;font-weight:bold;">Patient Portal</a>. We will follow up within 1 business day with shipping confirmation and your itemized invoice${includeHsaDoc ? (isCanadaOrigin ? " (Extended Health / HSA ready)" : isEuropeOrigin ? " (HS 9506.91 VAT / Private Insurance ready)" : isUkraineOrigin ? " (Паспорт і гарантійний талон в комплекті)" : " (HSA/FSA ready)") : ""}.</p>
             <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: <a href="https://wa.me/17473060140" style="color:#059669;font-weight:700;text-decoration:none;">+1 (747) 306-0140</a> • Telegram: <a href="https://t.me/evminovusa" style="color:#0284c7;font-weight:700;text-decoration:none;">@evminovusa</a> • ${emailCfg.supportEmail}</p>
           </div>
         </div>
@@ -1199,7 +1232,10 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             from: emailCfg.fromOrders,
             to: [email],
             ...(mode === "protocol_lead" ? {} : { cc: [emailCfg.ordersEmail] }),
-            reply_to: mode === "protocol_lead" ? emailCfg.supportEmail : emailCfg.ordersEmail,
+            reply_to:
+              mode === "protocol_lead"
+                ? emailCfg.supportEmail
+                : emailCfg.replyTo || emailCfg.ordersEmail,
             subject: subjectBase,
             headers: {
               References: threadId,
@@ -1222,8 +1258,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
             reply_to: email,
             subject:
               mode === "protocol_lead"
-                ? `[Calculator Lead ${isCanadaOrigin ? "CA" : "US"}] ${calcAngle}° / ${calcModel} — ${email}`
-                : `[Admin ${isCanadaOrigin ? "CA" : "US"}] ${subjectBase} — ${name || email}`,
+                ? `[Calculator Lead ${regionTag}] ${calcAngle}° / ${calcModel} — ${email}`
+                : `[Admin ${regionTag}] ${subjectBase} — ${name || email}`,
             html: adminHtml,
           }),
         })
@@ -1236,6 +1272,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
         request,
         env,
         isCanada: isCanadaOrigin,
+        isEurope: isEuropeOrigin,
+        isUkraine: isUkraineOrigin,
         siteOrigin,
         orderRef,
         mode,

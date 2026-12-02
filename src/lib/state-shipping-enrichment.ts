@@ -1,5 +1,8 @@
 import { UsStateShippingData } from "@/data/us-states";
 import { CaProvinceShippingData } from "@/data/ca-provinces";
+import { EuCountryShippingData } from "@/data/eu-countries";
+import { UaCityShippingData } from "@/data/ua-cities";
+import type { SiteRegion } from "@/lib/region-config";
 import { VERIFIED_REVIEWS, VerifiedReviewItem } from "@/data/reviews";
 
 export interface StateRegionalIntelligence {
@@ -149,9 +152,273 @@ const CA_PROVINCIAL_TAX: Record<string, { label: string; detail: string; customs
   },
 };
 
-const TECH_HUB_STATES = new Set(["CA", "WA", "NY", "MA", "TX", "NC", "VA", "MD", "IL", "CO", "ON", "BC", "QC"]);
-const FREIGHT_CORRIDOR_STATES = new Set(["IL", "OH", "IN", "PA", "TX", "GA", "TN", "MO", "NE", "KS", "IA", "WI", "AB", "MB", "SK"]);
-const WARM_OR_COASTAL_STATES = new Set(["FL", "LA", "SC", "HI", "AZ", "NV", "NS", "NB", "NL", "PE"]);
+const EU_COUNTRY_TAX: Record<string, { label: string; detail: string; customsHub: string }> = {
+  DE: {
+    label: "0% EU Customs Duty (HS 9506.91) • 19% German Import VAT",
+    detail:
+      "German buyers receive 0% EU customs duty under the EU–Ukraine FTA plus an itemized EUR invoice suitable for private Zusatzversicherung / PKV or employer Betriebliches Gesundheitsbudget review.",
+    customsHub: "Frankfurt / Berlin DHL & Nova Post Hub",
+  },
+  PL: {
+    label: "0% EU Customs Duty (HS 9506.91) • 23% Polish VAT",
+    detail:
+      "Polish orders enter via direct Ukraine–Poland corridor with 0% customs duty and an itemized EUR invoice (faktura imienna) for private health packages or employer wellness allowances.",
+    customsHub: "Warsaw / Rzeszów Nova Post & DPD Hub",
+  },
+  NL: {
+    label: "0% EU Customs Duty (HS 9506.91) • 21% Dutch BTW",
+    detail:
+      "Netherlands residents receive an itemized EUR invoice on name (factuur op naam) suitable for employer vitaliteitsbudget / Arbo ergonomics or supplementary insurance review.",
+    customsHub: "Rotterdam / Utrecht DHL & DPD Gateway",
+  },
+  FR: {
+    label: "0% EU Customs Duty (HS 9506.91) • 20% French TVA",
+    detail:
+      "French orders clear customs at 0% EU duty under HS 9506.91 and include a detailed EUR invoice usable for mutuelle wellness stipends or CSE employer reimbursements.",
+    customsHub: "Paris / Lyon Chronopost & DPD Gateway",
+  },
+  ES: {
+    label: "0% EU Customs Duty (HS 9506.91) • 21% Spanish IVA",
+    detail:
+      "Spanish households enjoy €0 extra EU shipping, 0% customs duty under HS 9506.91, and a full EUR invoice for private health insurance or corporate wellness reimbursement.",
+    customsHub: "Madrid / Barcelona DHL & SEUR Hub",
+  },
+  IT: {
+    label: "0% EU Customs Duty (HS 9506.91) • 22% Italian IVA",
+    detail:
+      "Italian buyers receive 0% EU customs duty under the EU–Ukraine agreement, tracked EUR pricing, and itemized paperwork ready for private health funds or welfare aziendale.",
+    customsHub: "Milan / Bologna DHL & BRT Hub",
+  },
+  GB: {
+    label: "HS 9506.91 Conditioning Equipment • 20% UK VAT",
+    detail:
+      "UK orders ship tracked in <=120 cm cartons with full HS 9506.91 commercial documentation and itemized EUR invoice for private health cash plans or employer desk-wellness budgets.",
+    customsHub: "London / Midlands DHL & Nova Post UK Hub",
+  },
+  BE: {
+    label: "0% EU Customs Duty (HS 9506.91) • 21% Belgian BTW/TVA",
+    detail:
+      "Belgian buyers get bilingual FR/NL support, 0% EU customs duty, and an itemized EUR invoice suitable for supplementary health funds or employer ergonomics budgets.",
+    customsHub: "Brussels / Antwerp DPD & DHL Hub",
+  },
+  AT: {
+    label: "0% EU Customs Duty (HS 9506.91) • 20% Austrian USt",
+    detail:
+      "Austrian orders arrive duty-free under EU–Ukraine HS 9506.91 rules with German onboarding guides and an itemized EUR receipt for Zusatzversicherung or SVS wellness programs.",
+    customsHub: "Vienna / Linz DPD & DHL Gateway",
+  },
+  CZ: {
+    label: "0% EU Customs Duty (HS 9506.91) • 21% Czech DPH",
+    detail:
+      "Czech customers benefit from rapid Central European delivery, 0% EU customs duty, and an itemized EUR invoice usable for employer benefit/FKSP wellness programs.",
+    customsHub: "Prague / Brno Nova Post & DPD Hub",
+  },
+  SK: {
+    label: "0% EU Customs Duty (HS 9506.91) • 23% Slovak DPH",
+    detail:
+      "Slovak orders travel along the direct Ukraine–Slovakia corridor at 0% EU customs duty with full itemized EUR documentation.",
+    customsHub: "Bratislava / Košice Nova Post & DPD Hub",
+  },
+  CH: {
+    label: "HS 9506.91 Conditioning Equipment • 8.1% Swiss MWST",
+    detail:
+      "Swiss buyers benefit from low 8.1% MWST import VAT, complete HS 9506.91 customs paperwork, and an itemized EUR receipt for Zusatzversicherung / Gesundheitsförderung review.",
+    customsHub: "Zürich / Basel DHL & Swiss Post Gateway",
+  },
+  IE: {
+    label: "0% EU Customs Duty (HS 9506.91) • 23% Irish VAT",
+    detail:
+      "Irish buyers receive 0% EU customs duty inside the EU single market plus an itemized EUR invoice for Vhi/Laya/Irish Life wellness allowances or employer ergonomics.",
+    customsHub: "Dublin DPD & DHL Gateway",
+  },
+  PT: {
+    label: "0% EU Customs Duty (HS 9506.91) • 23% Portuguese IVA",
+    detail:
+      "Portuguese residents receive tracked EU courier delivery at €0 extra shipping, 0% EU customs duty under HS 9506.91, and a 60-day home trial.",
+    customsHub: "Lisbon / Porto DPD & DHL Gateway",
+  },
+  SE: {
+    label: "0% EU Customs Duty (HS 9506.91) • 25% Swedish Moms",
+    detail:
+      "Swedish buyers can pair the itemized EUR invoice with employer friskvårdsbidrag (wellness allowance) review where applicable, plus 0% EU customs duty under HS 9506.91.",
+    customsHub: "Stockholm / Malmö DHL & PostNord Hub",
+  },
+  RO: {
+    label: "0% EU Customs Duty (HS 9506.91) • 19% Romanian TVA",
+    detail:
+      "Romanian buyers receive fast neighboring-corridor dispatch from Ukraine at 0% EU customs duty under HS 9506.91 plus an itemized EUR commercial invoice.",
+    customsHub: "Bucharest / Cluj-Napoca Nova Post & Fan Courier Hub",
+  },
+  HU: {
+    label: "0% EU Customs Duty (HS 9506.91) • 27% Hungarian ÁFA",
+    detail:
+      "Hungarian orders arrive via neighboring EU freight corridor under HS 9506.91 with 0% EU customs duty, €0 extra shipping, and itemized EUR documentation.",
+    customsHub: "Budapest / Debrecen Nova Post & GLS Hub",
+  },
+  NO: {
+    label: "HS 9506.91 Conditioning Equipment • 25% Norwegian MVA",
+    detail:
+      "Norwegian buyers receive full HS 9506.91 commercial invoice paperwork for VOEC / Norwegian Toll clearance and an itemized EUR invoice for employer wellness programs.",
+    customsHub: "Oslo / Bergen DHL & Bring Gateway",
+  },
+  DK: {
+    label: "0% EU Customs Duty (HS 9506.91) • 25% Danish Moms",
+    detail:
+      "Danish customers enjoy 0% EU customs duty under HS 9506.91, €0 extra shipping fee, and compact <=120 cm residential parcel delivery across Denmark.",
+    customsHub: "Copenhagen / Aarhus DPD & PostNord Hub",
+  },
+};
+
+const UA_CITY_LOGISTICS: Record<string, { badge: string; detail: string; hub: string }> = {
+  KYIV: {
+    badge: "Офіційна ціна в гривнях (₴ UAH) • Самовивіз у Києві",
+    detail:
+      "У Києві доступний самовивіз, кур'єрська доставка по місту за 1 день та консультація щодо встановлення Профілактора на цеглу чи бетон (9 950 ₴ — 2-секційна, 10 900 ₴ — 3-секційна).",
+    hub: "Київ • Головний пункт видачі",
+  },
+  ODESA: {
+    badge: "4 філії Центру Євмінова в Одесі • Офіційна гарантія",
+    detail:
+      "Мешканці Одеси та Чорноморська можуть скористатися супроводом чотирьох філій Центру Євмінова (Приморський, Таїрова, Черемушки, Котовського) або отримати замовлення Новою Поштою.",
+    hub: "Одеса • 4 одеські філії та Нова Пошта",
+  },
+  LVIV: {
+    badge: "Нова Пошта 1–2 дні • Компактна тара до 120 см",
+    detail:
+      "У Львові та області розбірна конструкція до 120 см без проблем проходить у вузькі під'їзди та ліфти; у комплекті йде Петля Гліссона, паспорт і гарантія 1 рік.",
+    hub: "Львів • Вантажні відділення НП",
+  },
+  DNIPRO: {
+    badge: "Пряме замовлення з виробництва • 100% захист від підробок",
+    detail:
+      "Для Дніпра, Кам'янського й Павлограда доступна оплата при отриманні на Новій Пошті або безготівковий розрахунок із наданням офіційного чека та техпаспорта.",
+    hub: "Дніпро • Логістичний хаб НП",
+  },
+  KHARKIV: {
+    badge: "Швидка відправка • 60 днів домашнього тесту",
+    detail:
+      "Харків та область отримують повну комплектацію: дошка 26 см або 30 см, каретка, настінне кріплення, Петля Гліссона у подарунок та підтримка у WhatsApp/Telegram.",
+    hub: "Харків • Нова Пошта",
+  },
+  ZAPORIZHZHIA: {
+    badge: "Доставка 2–3 дні • Опція підлогової стійки",
+    detail:
+      "У Запоріжжі клієнти часто обирають 3-секційний Профілактор разом із 4-секційною стійкою-драбинкою (5 000 ₴), щоб не свердлити стіни у квартирі.",
+    hub: "Запоріжжя • Нова Пошта",
+  },
+  VINNYTSIA: {
+    badge: "Офіційна ціна в ₴ • Санаторно-домашній формат",
+    detail:
+      "Доставка у Вінницю та Хмільник займає 1–2 дні: зручно продовжувати лікувальну фізкультуру вдома за методикою Євмінова під кутом 8°–35°.",
+    hub: "Вінниця • Нова Пошта",
+  },
+  POLTAVA: {
+    badge: "1–2 дні по області • Гарантійний талон 1 рік",
+    detail:
+      "Для Полтави, Миргорода й Лубен доступні 3- та 2-секційні моделі у світлій вільсі або темному горісі зі стандартною (26 см) і посиленою (30 см) панеллю.",
+    hub: "Полтава • Нова Пошта",
+  },
+  CHERNIHIV: {
+    badge: "Швидкий маршрут із Києва • Нова Пошта 1–2 дні",
+    detail:
+      "Замовлення до Чернігова, Ніжина й Прилук проходять перевірку комплектації перед відправкою та страхуються на повну вартість.",
+    hub: "Чернігів • Київський коридор",
+  },
+  CHERKASY: {
+    badge: "Вибір ширини 26 см або 30 см • Доставка 1–2 дні",
+    detail:
+      "У Черкаси, Умань та Смілу замовлення прибуває на обране відділення Нової Пошти; за потреби додаємо сумки-чохли (2 400 ₴) та гачки (850 ₴).",
+    hub: "Черкаси • Нова Пошта",
+  },
+  ZHYTOMYR: {
+    badge: "1 день по трасі Київ–Чоп • Повна комплектація",
+    detail:
+      "Житомир, Бердичів та Коростень отримують посилки за 1–2 робочі дні без переплати за негабарит завдяки секціям довжиною менше 120 см.",
+    hub: "Житомир • Нова Пошта",
+  },
+  SUMY: {
+    badge: "Надійне пакування • Огляд у відділенні",
+    detail:
+      "У Суми, Конотоп та Шостку доставляємо у багатошаровому захисному картоні: перед оплатою ви можете оглянути деревину та наявність Петлі Гліссона.",
+    hub: "Суми • Нова Пошта",
+  },
+  RIVNE: {
+    badge: "Техпаспорт із голограмою • 0% посередників",
+    detail:
+      "Мешканці Рівного, Вараша та Дубна замовляють оригінальний Профілактор напряму з гарантією виробника 12 місяців і детальною інструкцією вправ.",
+    hub: "Рівне • Нова Пошта",
+  },
+  IVANO_FRANKIVSK: {
+    badge: "Карпатська деревина • Стійкість до вологості",
+    detail:
+      "Для Івано-Франківська, Калуша та Коломиї важлива якість багатошарового лаку: панелі не деформуються та забезпечують плавний хід каретки.",
+    hub: "Івано-Франківськ • Нова Пошта",
+  },
+  TERNOPIL: {
+    badge: "Компактна доставка до 120 см • Нова Пошта",
+    detail:
+      "До Тернополя, Чорткова та Кременця Профілактор їде як стандартне поштове місце до 120 см — без дорогої палетної доставки.",
+    hub: "Тернопіль • Нова Пошта",
+  },
+  LUTSK: {
+    badge: "Квартира або приватний будинок • Монтаж за 15 хв",
+    detail:
+      "У Луцьк та Ковель поставляємо настінний комплект або розбірну стійку-драбинку для тих, хто орендує житло чи має стіни з гіпсокартону.",
+    hub: "Луцьк • Нова Пошта",
+  },
+  UZHHOROD: {
+    badge: "Доставка по Закарпаттю за 2 дні • Повна гарантія",
+    detail:
+      "Ужгород та Мукачево отримують як домашні моделі (2-секційна «Зубна щітка» від 9 950 ₴), так і повнорозмірну 3-секційну дошку для клінік та сімей.",
+    hub: "Ужгород • Нова Пошта",
+  },
+  CHERNIVTSI: {
+    badge: "Ідеально для квартир • Складається до 6 см від стіни",
+    detail:
+      "У Чернівцях обидві моделі зберігаються компактно (2-секційна ховається у шафу, 3-секційна складається вертикально під стіну).",
+    hub: "Чернівці • Нова Пошта",
+  },
+  KHMELNYTSKYI: {
+    badge: "Офіційний прайс без прихованих доплат • 60 днів тест",
+    detail:
+      "Хмельницький та Кам'янець-Подільський замовляють з фіксованою ціною, повним набором вправ при грижах L4–L5 / L5–S1 і підтримкою інженера.",
+    hub: "Хмельницький • Нова Пошта",
+  },
+  KROPYVNYTSKYI: {
+    badge: "Щоденні відправлення • Стандарт 26 см / Широка 30 см",
+    detail:
+      "Для Кропивницького та Олександрії доступна посилена панель 30 см (11 700 ₴) для користувачів понад 100 кг або широких плечей до 150 кг навантаження.",
+    hub: "Кропивницький • Нова Пошта",
+  },
+  MYKOLAIV: {
+    badge: "Швидкий південний маршрут • 1–2 дні до відділення",
+    detail:
+      "Мешканці Миколаєва та Первомайська отримують посилку за 1–2 дні з можливістю відеоконсультації з налаштування кута нахилу та Петлі Гліссона.",
+    hub: "Миколаїв • Нова Пошта",
+  },
+  KRYVYI_RIH: {
+    badge: "Усі 6 аксесуарів в наявності • Захисна панель на стіну",
+    detail:
+      "До Кривого Рогу часто замовляють Профілактор разом із двосекційною захисною панеллю на стіну (3 600 ₴ / 4 100 ₴), щоб зберегти шпалери та фарбу.",
+    hub: "Кривий Ріг • Нова Пошта",
+  },
+  BILA_TSERKVA: {
+    badge: "Експрес-маршрут за 1 день • Біла Церква та Київщина",
+    detail:
+      "Для Білої Церкви, Фастова й Василькова доставка займає мінімальний час (1 доба Новою Поштою або самовивіз у Києві).",
+    hub: "Біла Церква • Київщина",
+  },
+  KREMENCHUK: {
+    badge: "Повне страхування • 1 рік офіційної гарантії",
+    detail:
+      "Кременчук та Горішні Плавні отримують розбірну дошку з двома сталевими стяжками, перевірену перед відправкою та застраховану на 100% вартості.",
+    hub: "Кременчук • Нова Пошта",
+  },
+};
+
+const TECH_HUB_STATES = new Set(["CA", "WA", "NY", "MA", "TX", "NC", "VA", "MD", "IL", "CO", "ON", "BC", "QC", "DE", "NL", "GB", "IE", "SE", "CH", "NO", "DK", "KYIV", "LVIV"]);
+const FREIGHT_CORRIDOR_STATES = new Set(["IL", "OH", "IN", "PA", "TX", "GA", "TN", "MO", "NE", "KS", "IA", "WI", "AB", "MB", "SK", "PL", "CZ", "AT", "BE", "RO", "HU", "DNIPRO", "KHARKIV", "ZAPORIZHZHIA", "VINNYTSIA", "POLTAVA", "KRYVYI_RIH"]);
+const WARM_OR_COASTAL_STATES = new Set(["FL", "LA", "SC", "HI", "AZ", "NV", "NS", "NB", "NL", "PE", "ES", "IT", "PT", "FR", "ODESA", "MYKOLAIV", "CHERNIVTSI", "UZHHOROD"]);
 
 function getUsCorridorText(state: UsStateShippingData): string {
   switch (state.region) {
@@ -192,10 +459,24 @@ function getUsTaxText(state: UsStateShippingData): { label: string; summary: str
 }
 
 function getArchitectureAndClimate(
-  state: UsStateShippingData | CaProvinceShippingData,
-  isCanada: boolean
+  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  region: SiteRegion
 ): { arch: string; climate: string } {
-  if (isCanada) {
+  if (region === "UA") {
+    return {
+      arch: `${state.housingNote} У квартирах міст ${state.majorCities.slice(0, 2).join(" та ")} настінний кронштейн із комплекту надійно кріпиться на цеглу або бетон, а для стін із газоблоку чи орендованого житла рекомендуємо 4-секційну підлогову стійку-драбинку (5 000 ₴).`,
+      climate:
+        "Догляд за деревом в Україні: багатошаровий клеєний брус з карпатської сосни або вільхи покритий сертифікованим водним лаком, що зберігає гладкий хід каретки (mu = 0.08) у зимовий опалювальний сезон.",
+    };
+  }
+  if (region === "EU") {
+    return {
+      arch: `${state.housingNote} European residences in ${state.majorCities.slice(0, 2).join(" & ")} commonly feature solid brick, concrete, or reinforced block walls—the included heavy-duty steel bracket mounts securely with masonry anchors, or renters can choose the zero-drill 4-Piece Demountable Ladder Stand (€255).`,
+      climate:
+        "European indoor climate care: kiln-stabilized Carpathian pine and select Ukrainian alder are sealed with multi-coat water-based lacquer to preserve smooth mu = 0.08 carriage glide across winter radiator heating and coastal humidity.",
+    };
+  }
+  if (region === "CA") {
     if (state.code === "ON" || state.code === "QC" || state.code === "BC") {
       return {
         arch: `${state.housingNote} High-rise condos in ${state.majorCities[0]} often use metal steel-stud partitions rather than 16" wood studs—if your interior wall uses steel framing, pair your board with the freestanding 4-Piece Demountable Ladder Stand (max 123 cm, 350 lb rating) for zero drywall stress.`,
@@ -244,7 +525,8 @@ function getArchitectureAndClimate(
 }
 
 function getRelevantProtocolsAndReviews(
-  state: UsStateShippingData | CaProvinceShippingData
+  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  region: SiteRegion = "US"
 ): {
   reviewIds: [string, string];
   links: Array<{ href: string; label: string; tag: string }>;
@@ -319,9 +601,9 @@ function getRelevantProtocolsAndReviews(
     reviewIds: ["gmap-tairova-viktoriia-pieganova", "gmap-kotovskoho-oleksandr-boiko"],
     links: [
       {
-        href: "/guides/hsa-fsa-spinal-decompression-lmn-guide/",
-        label: "HSA / FSA & LMN Reimbursement Checklist",
-        tag: "Pre-Tax Guide",
+        href: region === "EU" ? "/guides/best-home-spinal-decompression-devices-2026-guide/" : "/guides/hsa-fsa-spinal-decompression-lmn-guide/",
+        label: region === "EU" ? "2026 Home Spinal Decompression Buyer's Guide" : "HSA / FSA & LMN Reimbursement Checklist",
+        tag: region === "EU" ? "Buyer's Guide" : "Pre-Tax Guide",
       },
       {
         href: "/guides/buy-evminov-board-usa-canada-shipping-guide/",
@@ -338,13 +620,51 @@ function getRelevantProtocolsAndReviews(
 }
 
 export function getStateRegionalIntelligence(
-  state: UsStateShippingData | CaProvinceShippingData,
-  isCanada: boolean
+  state: UsStateShippingData | CaProvinceShippingData | EuCountryShippingData | UaCityShippingData,
+  isCanadaOrRegion: boolean | SiteRegion
 ): StateRegionalIntelligence {
-  const { arch, climate } = getArchitectureAndClimate(state, isCanada);
-  const { reviewIds, links } = getRelevantProtocolsAndReviews(state);
+  const region: SiteRegion =
+    typeof isCanadaOrRegion === "boolean"
+      ? isCanadaOrRegion
+        ? "CA"
+        : "US"
+      : isCanadaOrRegion;
+  const { arch, climate } = getArchitectureAndClimate(state, region);
+  const { reviewIds, links } = getRelevantProtocolsAndReviews(state, region);
 
-  if (isCanada) {
+  if (region === "UA") {
+    const uaInfo = UA_CITY_LOGISTICS[state.code] || UA_CITY_LOGISTICS.KYIV;
+    return {
+      corridorTitle: `Доставка у ${state.name} (${uaInfo.hub})`,
+      corridorSummary: `Відправка у міста ${state.majorCities.slice(0, 3).join(", ")} здійснюється через ${state.carrier} (${state.expressDays}). Компактне розбірне пакування до 120 см прибуває на стандартне відділення Нової Пошти без переплат за негабаритний вантаж.`,
+      taxAndBenefitsTitle: `${state.name}: ціна в гривнях (₴ UAH), оплата та гарантія`,
+      taxRateLabel: uaInfo.badge,
+      taxAndBenefitsSummary: uaInfo.detail,
+      architectureTitle: `Кріплення на стіну чи стійка без свердління (${state.name})`,
+      architectureSummary: arch,
+      climateTimberNote: climate,
+      recommendedReviewIds: reviewIds,
+      relevantProtocolLinks: links,
+    };
+  }
+
+  if (region === "EU") {
+    const euTax = EU_COUNTRY_TAX[state.code] || EU_COUNTRY_TAX.DE;
+    return {
+      corridorTitle: `${state.name} EU Direct Courier Corridor (${euTax.customsHub})`,
+      corridorSummary: `Orders to ${state.majorCities.slice(0, 3).join(", ")} dispatch directly from our Ukrainian workshop via ${state.carrier} (${state.expressDays}, €0 extra shipping). Compact <=120 cm demountable sections arrive at your doorstep without freight pallet surcharges.`,
+      taxAndBenefitsTitle: `${state.name} Customs Duty, VAT & Private Insurance Invoice`,
+      taxRateLabel: euTax.label,
+      taxAndBenefitsSummary: euTax.detail,
+      architectureTitle: `${state.name} Brick, Concrete & Timber Mounting`,
+      architectureSummary: arch,
+      climateTimberNote: climate,
+      recommendedReviewIds: reviewIds,
+      relevantProtocolLinks: links,
+    };
+  }
+
+  if (region === "CA") {
     const caTax = CA_PROVINCIAL_TAX[state.code] || CA_PROVINCIAL_TAX.ON;
     return {
       corridorTitle: `${state.name} Customs & Courier Routing (${caTax.customsHub})`,

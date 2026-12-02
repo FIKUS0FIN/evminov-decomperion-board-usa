@@ -25,7 +25,7 @@ import {
   getLocalizedHref,
   getRegionalHreflang,
 } from "@/lib/url";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { PRODUCTS } from "@/data/products";
 import { openCookieSettings } from "@/lib/consent";
@@ -45,47 +45,63 @@ const OPERATOR_LINE: Record<Locale, string> = {
 
 const REGION_SWITCHER_COPY: Record<
   Locale,
-  { label: string; usStore: string; caStore: string }
+  { label: string; usStore: string; caStore: string; euStore: string; uaStore: string }
 > = {
   en: {
-    label: "Official North America Stores:",
+    label: "Official Regional Stores:",
     usStore: "🇺🇸 United States • evminovusa.com (USD)",
     caStore: "🇨🇦 Canada • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Europe & UK • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Ukraine • evminovsboard.kyiv.ua (₴ UAH)",
   },
   es: {
-    label: "Tiendas oficiales de Norteamérica:",
+    label: "Tiendas oficiales regionales:",
     usStore: "🇺🇸 EE. UU. • evminovusa.com (USD)",
     caStore: "🇨🇦 Canadá • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Europa y España • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Ucrania • evminovsboard.kyiv.ua (₴ UAH)",
   },
   fr: {
-    label: "Boutiques officielles Amérique du Nord :",
+    label: "Boutiques officielles régionales :",
     usStore: "🇺🇸 États-Unis • evminovusa.com (USD)",
     caStore: "🇨🇦 Canada • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Europe & France • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Ukraine • evminovsboard.kyiv.ua (₴ UAH)",
   },
   de: {
-    label: "Offizielle Nordamerika-Shops:",
+    label: "Offizielle Regional-Shops:",
     usStore: "🇺🇸 USA • evminovusa.com (USD)",
     caStore: "🇨🇦 Kanada • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Europa & DE/AT/CH • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Ukraine • evminovsboard.kyiv.ua (₴ UAH)",
   },
   pl: {
-    label: "Oficjalne sklepy (USA, Kanada, UE i Świat):",
-    usStore: "🇺🇸 USA & Global / UE • evminovusa.com (USD)",
+    label: "Oficjalne sklepy regionalne:",
+    usStore: "🇺🇸 USA • evminovusa.com (USD)",
     caStore: "🇨🇦 Kanada • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Polska i Europa • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Ukraina • evminovsboard.kyiv.ua (₴ UAH)",
   },
   nl: {
-    label: "Officiële winkels (VS, Canada, EU & Wereldwijd):",
-    usStore: "🇺🇸 VS & EU / Wereldwijd • evminovusa.com (USD)",
+    label: "Officiële regionale winkels:",
+    usStore: "🇺🇸 VS • evminovusa.com (USD)",
     caStore: "🇨🇦 Canada • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Nederland & Europa • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Oekraïne • evminovsboard.kyiv.ua (₴ UAH)",
   },
   uk: {
-    label: "Офіційні магазини Північної Америки:",
+    label: "Офіційні регіональні магазини:",
     usStore: "🇺🇸 США • evminovusa.com (USD)",
     caStore: "🇨🇦 Канада • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Європа та ЄС • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Україна • evminovsboard.kyiv.ua (₴ UAH)",
   },
   ru: {
-    label: "Официальные магазины Северной Америки:",
+    label: "Официальные региональные магазины:",
     usStore: "🇺🇸 США • evminovusa.com (USD)",
     caStore: "🇨🇦 Канада • evminovcanada.com (CAD)",
+    euStore: "🇪🇺 Европа и ЕС • evminov.shop (EUR)",
+    uaStore: "🇺🇦 Украина • evminovsboard.kyiv.ua (₴ UAH)",
   },
 };
 
@@ -101,6 +117,8 @@ export function Footer({ lang }: { lang: Locale }) {
   const rs = REGION_SWITCHER_COPY[lang];
   const usHref = getCrossRegionStoreUrl(safePathname, lang, "US");
   const caHref = getCrossRegionStoreUrl(safePathname, lang, "CA");
+  const euHref = getCrossRegionStoreUrl(safePathname, lang, "EU");
+  const uaHref = getCrossRegionStoreUrl(safePathname, lang, "UA");
 
   const trustCardStyles = [
     { href: getLocalizedHref("/centers/", lang), icon: ShieldCheck, iconBg: "bg-emerald-500/15 text-emerald-400", tagColor: "text-emerald-400" },
@@ -129,13 +147,15 @@ export function Footer({ lang }: { lang: Locale }) {
               {f.tagline}
             </p>
             <div className="mt-4 space-y-1.5 text-xs leading-relaxed text-slate-400">
-              <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span>
-                  <strong className="text-slate-200">{fc.usHubLabel}</strong>{" "}
-                  {SITE_CONFIG.address.full}
-                </span>
-              </p>
+              {!IS_EUROPE && !IS_UKRAINE && (
+                <p className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <span>
+                    <strong className="text-slate-200">{fc.usHubLabel}</strong>{" "}
+                    {SITE_CONFIG.address.full}
+                  </span>
+                </p>
+              )}
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
                 <span>
@@ -575,7 +595,13 @@ export function Footer({ lang }: { lang: Locale }) {
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
             <span>{fc.acceptedLabel}</span>
             {[
-              IS_CANADA ? "Extended Health / CRA" : "HSA / FSA",
+              IS_UKRAINE
+                ? "Нова Пошта 1–3 дні"
+                : IS_EUROPE
+                ? "0% EU Duty (HS 9506.91)"
+                : IS_CANADA
+                ? "Extended Health / CRA"
+                : "HSA / FSA",
               "Visa",
               "Mastercard",
               "AMEX",
@@ -594,17 +620,17 @@ export function Footer({ lang }: { lang: Locale }) {
           </div>
         </div>
 
-        {/* Official North America Cross-Store Switcher (USA ↔ Canada Authority & Region Routing) */}
+        {/* Official Regional Cross-Store Switcher (USA ↔ Canada ↔ Europe ↔ Ukraine) */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs">
           <span className="font-bold text-slate-300">{rs.label}</span>
           <div className="flex flex-wrap items-center gap-2">
             <a
               href={usHref}
               hrefLang={getRegionalHreflang(lang, "US")}
-              aria-current={!IS_CANADA ? "true" : undefined}
+              aria-current={!IS_CANADA && !IS_EUROPE && !IS_UKRAINE ? "true" : undefined}
               data-track-location="footer_store_switch"
               className={`inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 font-bold transition ${
-                !IS_CANADA
+                !IS_CANADA && !IS_EUROPE && !IS_UKRAINE
                   ? "border border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
                   : "border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white"
               }`}
@@ -624,6 +650,32 @@ export function Footer({ lang }: { lang: Locale }) {
             >
               {rs.caStore}
             </a>
+            <a
+              href={euHref}
+              hrefLang={getRegionalHreflang(lang, "EU")}
+              aria-current={IS_EUROPE ? "true" : undefined}
+              data-track-location="footer_store_switch"
+              className={`inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 font-bold transition ${
+                IS_EUROPE
+                  ? "border border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
+                  : "border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white"
+              }`}
+            >
+              {rs.euStore}
+            </a>
+            <a
+              href={uaHref}
+              hrefLang={getRegionalHreflang(lang, "UA")}
+              aria-current={IS_UKRAINE ? "true" : undefined}
+              data-track-location="footer_store_switch"
+              className={`inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 font-bold transition ${
+                IS_UKRAINE
+                  ? "border border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
+                  : "border border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white"
+              }`}
+            >
+              {rs.uaStore}
+            </a>
           </div>
         </div>
 
@@ -636,7 +688,9 @@ export function Footer({ lang }: { lang: Locale }) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
           <p>
             © {SITE_CONFIG.foundingYear}–2026 {SITE_CONFIG.brandName}. {f.rights}{" "}
-            <span className="block text-slate-500 sm:inline sm:ml-2">{OPERATOR_LINE[lang]}</span>{" "}
+            {!IS_EUROPE && !IS_UKRAINE && (
+              <span className="block text-slate-500 sm:inline sm:ml-2">{OPERATOR_LINE[lang]}</span>
+            )}{" "}
             <span className="text-slate-500">{fc.architectureCredit}</span>
           </p>
 

@@ -1,4 +1,4 @@
-import { REGION_CONFIG } from "@/lib/region-config";
+import { IS_EUROPE, IS_UKRAINE, REGION_CONFIG } from "@/lib/region-config";
 
 export const SITE_CONFIG = {
   brandName: "Evminov Spine Systems",
@@ -28,7 +28,11 @@ export const SITE_CONFIG = {
     country: "US",
     full: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
   },
-  hours: "Monday – Friday, 9:00 AM – 6:00 PM PST",
+  hours: IS_UKRAINE
+    ? "Пн–Сб 9:00–19:00 EET (Київ)"
+    : IS_EUROPE
+    ? "Monday – Friday, 9:00 – 18:00 CET"
+    : "Monday – Friday, 9:00 AM – 6:00 PM PST",
   youtubeChannelUrl: "https://www.youtube.com/channel/UCwsC2K28uWYijzAKnZljzsw",
   youtubeHandle: "@evminoviusa",
   videos: {
@@ -42,7 +46,9 @@ export const SITE_CONFIG = {
     },
     wallMounting: {
       id: "fP-biAHusGs",
-      title: "Evminov Board 16-Inch US Wood Stud Wall Mounting & Setup Guide",
+      title: IS_EUROPE
+        ? "Evminov Board Brick, Concrete & Wood Stud Wall Mounting Guide"
+        : "Evminov Board 16-Inch US Wood Stud Wall Mounting & Setup Guide",
       duration: "PT3M40S",
       durationSeconds: 220,
       uploadDate: "2025-09-01T12:00:00+00:00",
@@ -64,6 +70,8 @@ export const SITE_CONFIG = {
     "https://evminov.od.ua/",
     "https://evminovusa.com/",
     "https://evminovcanada.com/",
+    "https://evminov.shop/",
+    "https://evminovsboard.kyiv.ua/",
   ],
   indexNowKey: "e7f4b29c1a8345d0b6e9c2f1a8d7304b",
 } as const;

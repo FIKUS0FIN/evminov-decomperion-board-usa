@@ -22,7 +22,7 @@ import {
 } from "@/lib/physics";
 import { buildPrefilledOrderUrl, getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { sendEcommerceEvent, sendGTMEvent } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
@@ -64,7 +64,9 @@ const PDP_CRO_EXTRA: Record<
   }
 > = {
   en: {
-    lmnHelperLink: IS_CANADA
+    lmnHelperLink: IS_EUROPE
+      ? "Need an itemized EUR invoice or doctor's note template? Open helper →"
+      : IS_CANADA
       ? "Claiming via Extended Health / HSA? Build & print a free doctor's note template →"
       : "Using HSA/FSA before Dec 31? Build & print a free LMN template for your doctor →",
     videoHeading: "Official Technique & Wall Mounting Walkthroughs",
@@ -106,7 +108,9 @@ const PDP_CRO_EXTRA: Record<
     ],
   },
   es: {
-    lmnHelperLink: IS_CANADA
+    lmnHelperLink: IS_EUROPE
+      ? "¿Necesitas factura en EUR o justificante médico? Abre la plantilla →"
+      : IS_CANADA
       ? "¿Usas seguro de salud en Canadá? Prepara gratis tu plantilla médica →"
       : "¿Usas HSA/FSA o factura detallada? Crea tu plantilla LMN gratis →",
     videoHeading: "Videos oficiales de uso e instalación en pared",
@@ -230,7 +234,9 @@ const PDP_CRO_EXTRA: Record<
     ],
   },
   pl: {
-    lmnHelperLink: IS_CANADA
+    lmnHelperLink: IS_EUROPE
+      ? "Potrzebujesz faktury imiennej EUR lub wzoru zaświadczenia? Otwórz generator →"
+      : IS_CANADA
       ? "Korzystasz z Extended Health w Kanadzie? Utwórz szablon zaświadczenia →"
       : "Potrzebujesz faktury imiennej (UE) lub szablonu LMN (HSA/FSA)? Utwórz wzór →",
     videoHeading: "Oficjalne filmy z techniką ćwiczeń i montażem",
@@ -314,7 +320,9 @@ const PDP_CRO_EXTRA: Record<
     ],
   },
   uk: {
-    lmnHelperLink: IS_CANADA
+    lmnHelperLink: IS_EUROPE
+      ? "Потрібен іменний інвойс EUR чи шаблон довідки? Сформуйте безкоштовно →"
+      : IS_CANADA
       ? "Подаєте на канадську страховку? Сформуйте та роздрукуйте шаблон довідки →"
       : "Потрібен іменний інвойс або шаблон LMN для HSA/FSA? Створіть довідку →",
     videoHeading: "Офіційні відео техніки занять і монтажу на стіну",
@@ -356,7 +364,9 @@ const PDP_CRO_EXTRA: Record<
     ],
   },
   ru: {
-    lmnHelperLink: IS_CANADA
+    lmnHelperLink: IS_EUROPE
+      ? "Нужен именной инвойс EUR или шаблон справки? Подготовьте бесплатно →"
+      : IS_CANADA
       ? "Подаёте на канадскую страховку? Подготовьте шаблон справки для врача →"
       : "Нужен именной инвойс или шаблон LMN для HSA/FSA? Создайте справку →",
     videoHeading: "Официальные видео техники занятий и монтажа на стену",
@@ -415,7 +425,9 @@ export function ProductDetailView({
   const [activeImg, setActiveImg] = useState(product.galleryImages[0]?.url || product.image);
   const [selectedFinish, setSelectedFinish] = useState(product.finishes[0]);
   const [boardWidth, setBoardWidth] = useState<"standard" | "wide">("standard");
-  const [shipping, setShipping] = useState<"express" | "direct">("express");
+  const [shipping, setShipping] = useState<"express" | "direct">(
+    IS_EUROPE || IS_UKRAINE ? "direct" : "express"
+  );
 
   const activePrice = getProductPrice(product, boardWidth, shipping);
   const ratingStats =
@@ -558,43 +570,47 @@ export function ProductDetailView({
                     {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice, lang)} {pd.klarnaAprSuffix}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={toggleHsaSavings}
-                  className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-bold ${
-                    applyHsaSavings
-                      ? "border-emerald-600 bg-emerald-100 text-emerald-900"
-                      : "border-slate-300 bg-white text-slate-700"
-                  }`}
-                >
-                  {applyHsaSavings ? pd.hsaAppliedBtn : pd.hsaApplyBtn}
-                </button>
+                {!IS_EUROPE && !IS_UKRAINE && (
+                  <button
+                    type="button"
+                    onClick={toggleHsaSavings}
+                    className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-bold ${
+                      applyHsaSavings
+                        ? "border-emerald-600 bg-emerald-100 text-emerald-900"
+                        : "border-slate-300 bg-white text-slate-700"
+                    }`}
+                  >
+                    {applyHsaSavings ? pd.hsaAppliedBtn : pd.hsaApplyBtn}
+                  </button>
+                )}
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShipping("express");
-                    sendGTMEvent("select_item_variant", {
-                      product_slug: product.slug,
-                      variant_type: "shipping",
-                      variant_value: "express",
-                      price: getProductPrice(product, boardWidth, "express"),
-                      locale: lang,
-                    });
-                  }}
-                  className={`min-h-[56px] rounded-xl border p-3 text-left text-xs transition ${
-                    shipping === "express"
-                      ? "border-teal-700 bg-white font-bold text-slate-950 shadow-sm"
-                      : "border-slate-200 text-slate-600"
-                  }`}
-                >
-                  <span className="block">{ui.usExpressLabel}</span>
-                  <span className="mt-0.5 block text-sm font-black text-teal-800">
-                    {formatUSD(getProductPrice(product, boardWidth, "express"), lang)}
-                  </span>
-                </button>
+              <div className={`mt-4 grid grid-cols-1 gap-2 ${IS_EUROPE || IS_UKRAINE ? "" : "min-[380px]:grid-cols-2"}`}>
+                {!IS_EUROPE && !IS_UKRAINE && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShipping("express");
+                      sendGTMEvent("select_item_variant", {
+                        product_slug: product.slug,
+                        variant_type: "shipping",
+                        variant_value: "express",
+                        price: getProductPrice(product, boardWidth, "express"),
+                        locale: lang,
+                      });
+                    }}
+                    className={`min-h-[56px] rounded-xl border p-3 text-left text-xs transition ${
+                      shipping === "express"
+                        ? "border-teal-700 bg-white font-bold text-slate-950 shadow-sm"
+                        : "border-slate-200 text-slate-600"
+                    }`}
+                  >
+                    <span className="block">{ui.usExpressLabel}</span>
+                    <span className="mt-0.5 block text-sm font-black text-teal-800">
+                      {formatUSD(getProductPrice(product, boardWidth, "express"), lang)}
+                    </span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -625,7 +641,7 @@ export function ProductDetailView({
                   data-track-location="pdp_lmn_helper"
                   className="inline-flex items-center text-xs font-bold text-teal-800 hover:underline"
                 >
-                  {cro.lmnHelperLink}
+                  {!IS_UKRAINE && cro.lmnHelperLink}
                 </Link>
               </div>
             </div>

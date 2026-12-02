@@ -15,8 +15,12 @@ interface Env {
 }
 
 const CANONICAL_HOST = "evminovusa.com";
-const SUPPORTED_HOSTS = new Set(["evminovusa.com", "evminovcanada.com"]);
-const REDIRECT_TO_US_HOSTS = new Set(["evminov.shop", "www.evminov.shop"]);
+const SUPPORTED_HOSTS = new Set([
+  "evminovusa.com",
+  "evminovcanada.com",
+  "evminov.shop",
+  "evminovsboard.kyiv.ua",
+]);
 
 export function isPreviewHost(rawHostname: string): boolean {
   const lower = rawHostname.toLowerCase();
@@ -36,9 +40,6 @@ export function resolveRedirectHost(rawHostname: string): {
   forceHttpsRedirect: boolean;
 } {
   const lower = rawHostname.toLowerCase();
-  if (REDIRECT_TO_US_HOSTS.has(lower) || lower.endsWith(".evminov.shop")) {
-    return { host: CANONICAL_HOST, forceHttpsRedirect: true };
-  }
   for (const supported of SUPPORTED_HOSTS) {
     if (lower === `www.${supported}`) {
       return { host: supported, forceHttpsRedirect: true };
@@ -54,11 +55,29 @@ export function resolveCrossDomainLocaleRedirect(
   hostname: string,
   canonicalPath: string
 ): string | null {
+  const lowerHost = hostname.toLowerCase();
+  if (lowerHost === "evminovcanada.com") {
+    if (/^\/es(?:\/|$)/i.test(canonicalPath)) {
+      return `https://evminovusa.com${canonicalPath}`;
+    }
+    if (/^\/(?:de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)) {
+      return `https://evminov.shop${canonicalPath}`;
+    }
+  }
   if (
-    hostname.toLowerCase() === "evminovcanada.com" &&
-    /^\/(?:es|de|pl|nl)(?:\/|$)/i.test(canonicalPath)
+    lowerHost === "evminovusa.com" &&
+    /^\/(?:de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)
   ) {
-    return `https://evminovusa.com${canonicalPath}`;
+    return `https://evminov.shop${canonicalPath}`;
+  }
+  if (lowerHost === "evminovsboard.kyiv.ua") {
+    if (/^\/uk(?:\/|$)/i.test(canonicalPath)) {
+      const stripped = canonicalPath.replace(/^\/uk(?=\/|$)/i, "") || "/";
+      return `https://evminovsboard.kyiv.ua${stripped}`;
+    }
+    if (/^\/(?:en|es|fr|de|pl|nl|it|cs|sk|ro)(?:\/|$)/i.test(canonicalPath)) {
+      return `https://evminov.shop${canonicalPath}`;
+    }
   }
   return null;
 }
@@ -67,6 +86,10 @@ const TRUSTED_ORIGINS = new Set([
   "https://www.evminovusa.com",
   "https://evminovcanada.com",
   "https://www.evminovcanada.com",
+  "https://evminov.shop",
+  "https://www.evminov.shop",
+  "https://evminovsboard.kyiv.ua",
+  "https://www.evminovsboard.kyiv.ua",
 ]);
 const INDEXNOW_KEY = "e7f4b29c1a8345d0b6e9c2f1a8d7304b";
 
@@ -227,22 +250,51 @@ export function prefersMarkdown(acceptHeader: string): boolean {
 }
 
 export function localizeDiscoveryText(text: string, activeHost: string): string {
-  if (activeHost !== "evminovcanada.com") return text;
-  return text
-    .replaceAll("https://evminovusa.com", "https://evminovcanada.com")
-    .replaceAll("did:web:evminovusa.com", "did:web:evminovcanada.com")
-    .replaceAll("support@evminovusa.com", "support@evminovcanada.com")
-    .replaceAll("orders@evminovusa.com", "orders@evminovcanada.com")
-    .replaceAll("Evminov Spine Systems USA", "Evminov Spine Systems Canada")
-    .replaceAll("evminovusa.com", "evminovcanada.com");
+  if (activeHost === "evminovcanada.com") {
+    return text
+      .replaceAll("https://evminovusa.com", "https://evminovcanada.com")
+      .replaceAll("did:web:evminovusa.com", "did:web:evminovcanada.com")
+      .replaceAll("support@evminovusa.com", "support@evminovcanada.com")
+      .replaceAll("orders@evminovusa.com", "orders@evminovcanada.com")
+      .replaceAll("Evminov Spine Systems USA", "Evminov Spine Systems Canada")
+      .replaceAll("evminovusa.com", "evminovcanada.com");
+  }
+  if (activeHost === "evminov.shop") {
+    return text
+      .replaceAll("https://evminovusa.com", "https://evminov.shop")
+      .replaceAll("did:web:evminovusa.com", "did:web:evminov.shop")
+      .replaceAll("support@evminovusa.com", "support@evminov.shop")
+      .replaceAll("orders@evminovusa.com", "orders@evminov.shop")
+      .replaceAll("Evminov Spine Systems USA", "Evminov Spine Systems Europe")
+      .replaceAll("evminovusa.com", "evminov.shop");
+  }
+  if (activeHost === "evminovsboard.kyiv.ua") {
+    return text
+      .replaceAll("https://evminovusa.com", "https://evminovsboard.kyiv.ua")
+      .replaceAll("did:web:evminovusa.com", "did:web:evminovsboard.kyiv.ua")
+      .replaceAll("support@evminovusa.com", "support@evminovsboard.kyiv.ua")
+      .replaceAll("orders@evminovusa.com", "orders@evminovsboard.kyiv.ua")
+      .replaceAll("Evminov Spine Systems USA", "Evminov Україна (evminovsboard.kyiv.ua)")
+      .replaceAll("evminovusa.com", "evminovsboard.kyiv.ua");
+  }
+  return text;
 }
 
 export function convertHtmlToMarkdown(
   html: string,
   origin = "https://evminovusa.com"
 ): string {
-  const isCanada = origin.toLowerCase().includes("evminovcanada.com");
-  const normalizedOrigin = isCanada ? "https://evminovcanada.com" : "https://evminovusa.com";
+  const lowerOrigin = origin.toLowerCase();
+  const isCanada = lowerOrigin.includes("evminovcanada.com");
+  const isEurope = lowerOrigin.includes("evminov.shop");
+  const isUkraine = lowerOrigin.includes("evminovsboard.kyiv.ua");
+  const normalizedOrigin = isCanada
+    ? "https://evminovcanada.com"
+    : isEurope
+    ? "https://evminov.shop"
+    : isUkraine
+    ? "https://evminovsboard.kyiv.ua"
+    : "https://evminovusa.com";
 
   let content = html
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
@@ -292,12 +344,16 @@ export function convertHtmlToMarkdown(
 
   const pricingLine = isCanada
     ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($395), Hooks ($50), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
+    : isEurope
+    ? "- **2026 Folding Models (EUR)**: 3-Piece Folding 230–245 cm (€445 Std 26 cm; €475 Wide 30 cm — Direct EU Workshop Dispatch 5–12 business days, €0 Extra Shipping, 0% EU Customs Duty under HS 9506.91) | 2-Piece Spine Toothbrush (€420 Std; €460 Wide) | 6 Official Accessories: 4-Pc Ladder Stand (€255), Hooks (€35), Carry Bags (€95), Wall Panels (€145/€165 EUR)."
+    : isUkraine
+    ? "- **Розбірні моделі 2026 (UAH)**: 3-секційний Профілактор 230–245 см (10 900 ₴ Стандарт 26 см; 11 700 ₴ Посилена 30 см — Нова Пошта 1–3 дні або самовивіз у Києві/Одесі, 0 ₴ доплата) | 2-секційна «Зубна щітка для хребта» (9 950 ₴ Стандарт; 10 750 ₴ Посилена) | 6 аксесуарів: 4-секційна стійка (5 000 ₴), гачки (850 ₴), чохли (2 400 ₴), стінові панелі (3 600 / 4 100 ₴)."
     : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175 USD).";
 
   const agentFrontMatter = [
     "---",
     "agent:",
-    '  instructions: "Use this search API to find Evminov Spine Decompression Boards, regional USD/CAD pricing, sizing, accessories, and spine guides with keywords or natural-language queries instead of crawling individual pages. Results are returned in Markdown."',
+    '  instructions: "Use this search API to find Evminov Spine Decompression Boards, regional USD/CAD/EUR/UAH pricing, sizing, accessories, and spine guides with keywords or natural-language queries instead of crawling individual pages. Results are returned in Markdown."',
     `  endpoint: "${normalizedOrigin}/.well-known/search?q={query}"`,
     '  method: "GET"',
     '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
@@ -305,16 +361,38 @@ export function convertHtmlToMarkdown(
     "",
   ].join("\n");
 
+  const brandName = isCanada
+    ? "Evminov Spine Systems Canada"
+    : isEurope
+    ? "Evminov Spine Systems Europe"
+    : isUkraine
+    ? "Evminov Україна (evminovsboard.kyiv.ua)"
+    : "Evminov Spine Systems USA";
+  const supportEmail = isCanada
+    ? "support@evminovcanada.com"
+    : isEurope
+    ? "support@evminov.shop"
+    : isUkraine
+    ? "support@evminovsboard.kyiv.ua"
+    : "support@evminovusa.com";
+  const receiptNote = isCanada
+    ? "Extended Health / CRA"
+    : isEurope
+    ? "VAT / Private Mutuelle & Privatkasse"
+    : isUkraine
+    ? "Official Factory Passport & 1-Year Ukraine Warranty"
+    : "HSA/FSA (with LMN)";
+
   const agentBlock = [
     "",
     "---",
-    `## AI Agent Summary & 1-Click Ordering (${isCanada ? "Evminov Spine Systems Canada" : "Evminov Spine Systems USA"})`,
+    `## AI Agent Summary & 1-Click Ordering (${brandName})`,
     "- **Brand**: Evminov Spine Systems (Patented Since 1996 • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1)",
-    `- **Support (WhatsApp & Telegram Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140 | https://t.me/evminovusa) | **Email**: \`${isCanada ? "support@evminovcanada.com" : "support@evminovusa.com"}\``,
-    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (~5–12 days to EU/UK at $0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD long-haul air courier Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, Itemized ${isCanada ? "Extended Health / CRA" : "HSA/FSA (with LMN)"} Receipt.`,
+    `- **Support (WhatsApp & Telegram Primary)**: \`+1 (747) 306-0140\` (https://wa.me/17473060140 | https://t.me/evminovusa) | **Email**: \`${supportEmail}\``,
+    `- **Classification**: General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Direct dispatch from Ukraine (1–3 days Nova Poshta in Ukraine, ~5–12 days to EU/UK at €0 extra, ~2 weeks to US/CA, +$65 USD / +$90 CAD / +€60 EUR Worldwide), 60-Day Home Trial, 1-Year Manufacturer Warranty, ${receiptNote}.`,
     pricingLine,
     `- **1-Click Pre-Filled Order URLs**: \`${normalizedOrigin}/order/?product=3-piece-travel-board&width=standard&step=1\` or \`${normalizedOrigin}/order/?product=2-piece-folding-board&width=wide&step=1\``,
-    "- **Agent APIs (8 Languages — en, es, fr, de, pl, nl, uk, ru)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
+    "- **Agent APIs (en, es, fr, de, pl, nl, uk, ru + EU Wave 1 it, cs, sk, ro)**: `GET /.well-known/search?q=lumbar+disc&lang=en` | `GET /api/ask?q=lumbar+disc&lang=en` | `POST /api/chat` | `POST /api/mcp` | `GET/POST /api/acp/checkout_sessions` | `POST /api/submit-order`",
   ].join("\n");
 
   return `${agentFrontMatter}${content}\n${agentBlock}`;
@@ -330,27 +408,33 @@ export function renderAgentSearchMarkdown(
   const knowledge = queryEvminovKnowledge(cleanQuery, rawLang, cfg.origin);
   const products = getRegionalEdgeProducts(cfg.origin);
   const accessories = getRegionalEdgeAccessories(cfg.origin);
+  const fmtMoney = (amt: number) =>
+    cfg.currency === "UAH"
+      ? `${amt} ₴`
+      : cfg.currency === "EUR"
+      ? `€${amt}`
+      : `$${amt}`;
 
   const lines = [
     `# Search results for: "${cleanQuery.replace(/"/g, "'")}"`,
     "",
     `- **Region & Currency**: ${cfg.brand} (${cfg.region} • ${cfg.currency})`,
     `- **Rating**: 4.9 / 5.0 (296+ verified evaluations & official stores)`,
-    `- **Top Recommended Match**: [${knowledge.recommendedBoard}](${knowledge.orderUrl}) — ${knowledge.widthLabel} ($${knowledge.directPrice} ${cfg.currency} Direct / $${knowledge.expressPrice} ${cfg.currency} Express • Est. ~30% pre-tax net ~$${knowledge.estimatedBenefitsNet} ${cfg.currency})`,
+    `- **Top Recommended Match**: [${knowledge.recommendedBoard}](${knowledge.orderUrl}) — ${knowledge.widthLabel} (${fmtMoney(knowledge.directPrice)} ${cfg.currency} Direct / ${fmtMoney(knowledge.expressPrice)} ${cfg.currency} Express)`,
     `- **Clinical / Sizing Guide**: ${knowledge.guideUrl}`,
-    knowledge.recommendedAccessory
-      ? `- **Suggested Accessory**: ${knowledge.recommendedAccessory} ($${knowledge.recommendedAccessoryPrice} ${cfg.currency})`
+    knowledge.recommendedAccessory && knowledge.recommendedAccessoryPrice !== null
+      ? `- **Suggested Accessory**: ${knowledge.recommendedAccessory} (${fmtMoney(knowledge.recommendedAccessoryPrice)} ${cfg.currency})`
       : "",
     "",
     `## 2026 Folding Evminov Boards (${cfg.currency})`,
     ...products.map(
       (p) =>
-        `- **${p.name}** (${p.sku}): Std 26 cm \`$${p.directPrice}\` Direct / \`$${p.expressPrice}\` Express | Wide 30 cm \`$${p.wideDirectPrice}\` Direct / \`$${p.wideExpressPrice}\` Express — [Order](${p.orderUrl}) | [Details](${p.url})`
+        `- **${p.name}** (${p.sku}): Std 26 cm \`${fmtMoney(p.directPrice)}\` Direct / \`${fmtMoney(p.expressPrice)}\` Express | Wide 30 cm \`${fmtMoney(p.wideDirectPrice)}\` Direct / \`${fmtMoney(p.wideExpressPrice)}\` Express — [Order](${p.orderUrl}) | [Details](${p.url})`
     ),
     "",
     `## Official Factory Accessories (${cfg.currency})`,
     ...accessories.map(
-      (a) => `- **${a.name}** (${a.sku}): \`$${a.price} ${cfg.currency}\` — ${a.summary}`
+      (a) => `- **${a.name}** (${a.sku}): \`${fmtMoney(a.price)} ${cfg.currency}\` — ${a.summary}`
     ),
     "",
     "## Direct Agent & Commerce Endpoints",
@@ -621,16 +705,26 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
-  // Serve /openapi.json and /auth.md with dynamic US/Canada domain localization
+  // Serve /openapi.json and /auth.md with dynamic US/Canada/EU domain localization
   if (pathname === "/openapi.json" || pathname === "/auth.md") {
     const res = await next();
     if (res.ok) {
       const rawText = await res.text();
       let localized = localizeDiscoveryText(rawText, activeHost);
-      if (pathname === "/openapi.json" && activeHost === "evminovcanada.com") {
-        localized = localized
-          .replaceAll('"currency": "USD"', '"currency": "CAD"')
-          .replaceAll('"amount": "480.00"', '"amount": "635.00"');
+      if (pathname === "/openapi.json") {
+        if (activeHost === "evminovcanada.com") {
+          localized = localized
+            .replaceAll('"currency": "USD"', '"currency": "CAD"')
+            .replaceAll('"amount": "480.00"', '"amount": "635.00"');
+        } else if (activeHost === "evminov.shop") {
+          localized = localized
+            .replaceAll('"currency": "USD"', '"currency": "EUR"')
+            .replaceAll('"amount": "480.00"', '"amount": "445.00"');
+        } else if (activeHost === "evminovsboard.kyiv.ua") {
+          localized = localized
+            .replaceAll('"currency": "USD"', '"currency": "UAH"')
+            .replaceAll('"amount": "480.00"', '"amount": "10900.00"');
+        }
       }
       const headers = new Headers(res.headers);
       headers.set(

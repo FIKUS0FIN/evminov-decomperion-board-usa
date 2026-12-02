@@ -34,7 +34,7 @@ import {
   OfficialAccessoryId,
   PRODUCTS,
 } from "@/data/products";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 interface AdminUserRow {
@@ -210,7 +210,7 @@ function getWhatsAppUrl(phone: string): string | null {
 }
 
 const REGIONAL_BOARD_PRICING: Record<
-  "USD" | "CAD",
+  "USD" | "CAD" | "EUR" | "UAH",
   Record<string, { stdDirect: number; stdExpress: number; wideDirect: number; wideExpress: number }>
 > = {
   USD: {
@@ -221,6 +221,14 @@ const REGIONAL_BOARD_PRICING: Record<
     "3-piece-travel-board": { stdDirect: 635, stdExpress: 777, wideDirect: 735, wideExpress: 835 },
     "2-piece-folding-board": { stdDirect: 620, stdExpress: 770, wideDirect: 705, wideExpress: 830 },
   },
+  EUR: {
+    "3-piece-travel-board": { stdDirect: 445, stdExpress: 445, wideDirect: 475, wideExpress: 475 },
+    "2-piece-folding-board": { stdDirect: 420, stdExpress: 420, wideDirect: 460, wideExpress: 460 },
+  },
+  UAH: {
+    "3-piece-travel-board": { stdDirect: 10900, stdExpress: 10900, wideDirect: 11700, wideExpress: 11700 },
+    "2-piece-folding-board": { stdDirect: 9950, stdExpress: 9950, wideDirect: 10750, wideExpress: 10750 },
+  },
 };
 
 function computeBundlePricing(
@@ -228,7 +236,7 @@ function computeBundlePricing(
   width: "standard" | "wide",
   shipping: "express" | "direct",
   accessories: OfficialAccessoryId[],
-  currency: "USD" | "CAD" = SITE_CONFIG.currency
+  currency: "USD" | "CAD" | "EUR" | "UAH" = SITE_CONFIG.currency
 ): { total: number; productLabel: string; notesLabel: string } {
   const prod = PRODUCTS.find((p) => p.slug === productSlug) || PRODUCTS[0];
   const tier = REGIONAL_BOARD_PRICING[currency][prod.slug];
@@ -243,7 +251,14 @@ function computeBundlePricing(
     : getProductPrice(prod, width, shipping);
   const accItems = OFFICIAL_ACCESSORIES.filter((a) => accessories.includes(a.id));
   const getAccPrice = (a: (typeof OFFICIAL_ACCESSORIES)[number]) =>
-    currency === "CAD" ? a.priceCad : a.priceUsdBase;
+    currency === "UAH"
+      ? a.priceUah
+      : currency === "CAD"
+      ? a.priceCad
+      : currency === "EUR"
+      ? a.priceEur
+      : a.priceUsdBase;
+  const curSym = currency === "UAH" ? "₴" : currency === "EUR" ? "€" : "$";
   const accTotal = accItems.reduce((sum, a) => sum + getAccPrice(a), 0);
   const widthLabel = width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm";
   return {
@@ -251,7 +266,7 @@ function computeBundlePricing(
     productLabel: `${prod.name} (${widthLabel})`,
     notesLabel:
       accItems.length > 0
-        ? `Accessories (${currency}): ${accItems.map((a) => `${a.name.en} ($${getAccPrice(a)})`).join(", ")}`
+        ? `Accessories (${currency}): ${accItems.map((a) => `${a.name.en} (${curSym}${getAccPrice(a)})`).join(", ")}`
         : "",
   };
 }
@@ -296,7 +311,7 @@ export function AdminDashboard() {
   const [editFinish, setEditFinish] = useState("Light Natural Pine");
   const [editShippingMethod, setEditShippingMethod] = useState<"express" | "direct">("express");
   const [editAccessories, setEditAccessories] = useState<OfficialAccessoryId[]>([]);
-  const [editCurrency, setEditCurrency] = useState<"USD" | "CAD">(SITE_CONFIG.currency);
+  const [editCurrency, setEditCurrency] = useState<"USD" | "CAD" | "EUR" | "UAH">(SITE_CONFIG.currency);
   const [editCustomerNotes, setEditCustomerNotes] = useState("");
   const [notifyCustomer, setNotifyCustomer] = useState(true);
   const [savingOrder, setSavingOrder] = useState(false);
@@ -317,8 +332,16 @@ export function AdminDashboard() {
   const [mFinish, setMFinish] = useState("Light Natural Pine");
   const [mShipping, setMShipping] = useState<"express" | "direct">("express");
   const [mAccessories, setMAccessories] = useState<OfficialAccessoryId[]>([]);
-  const [mCurrency, setMCurrency] = useState<"USD" | "CAD">(SITE_CONFIG.currency);
-  const [mState, setMState] = useState(IS_CANADA ? "Ontario (ON)" : "California (CA)");
+  const [mCurrency, setMCurrency] = useState<"USD" | "CAD" | "EUR" | "UAH">(SITE_CONFIG.currency);
+  const [mState, setMState] = useState(
+    IS_UKRAINE
+      ? "Київ та Київська область (Нова Пошта)"
+      : IS_EUROPE
+      ? "Germany (EU)"
+      : IS_CANADA
+      ? "Ontario (ON)"
+      : "California (CA)"
+  );
   const [mAddress, setMAddress] = useState("");
   const [mNotes, setMNotes] = useState("");
   const [mTotal, setMTotal] = useState(String(PRODUCTS[0].expressPriceUsd));
@@ -486,7 +509,16 @@ export function AdminDashboard() {
     setMName(prefill?.name || "");
     setMEmail(prefill?.email || "");
     setMPhone(prefill?.phone || "");
-    setMState(prefill?.state || (IS_CANADA ? "Ontario (ON)" : "California (CA)"));
+    setMState(
+      prefill?.state ||
+        (IS_UKRAINE
+          ? "Київ та Київська область (Нова Пошта)"
+          : IS_EUROPE
+          ? "Germany (EU)"
+          : IS_CANADA
+          ? "Ontario (ON)"
+          : "California (CA)")
+    );
     setMAddress(prefill?.address || "");
     setMProduct(slug);
     setMWidth(width);
@@ -869,7 +901,15 @@ export function AdminDashboard() {
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
               <ShieldCheck className="h-4 w-4" />
               <span>
-                Evminov Operations CRM ({IS_CANADA ? "Canada CAD" : "USA USD"})
+                Evminov Operations CRM (
+                  {IS_UKRAINE
+                    ? "Ukraine UAH"
+                    : IS_EUROPE
+                    ? "Europe EUR"
+                    : IS_CANADA
+                    ? "Canada CAD"
+                    : "USA USD"}
+                )
               </span>
             </div>
             <h1 className="mt-1 font-display text-2xl font-black">
@@ -1533,11 +1573,13 @@ export function AdminDashboard() {
                         <select
                           aria-label="Валюта прайсу"
                           value={editCurrency}
-                          onChange={(e) => setEditCurrency(e.target.value as "USD" | "CAD")}
+                          onChange={(e) => setEditCurrency(e.target.value as "USD" | "CAD" | "EUR" | "UAH")}
                           className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-800"
                         >
                           <option value="USD">USD</option>
                           <option value="CAD">CAD</option>
+                          <option value="EUR">EUR</option>
+                          <option value="UAH">UAH</option>
                         </select>
                         <button
                           type="button"
@@ -2214,7 +2256,7 @@ export function AdminDashboard() {
                     aria-label="Валюта нового замовлення"
                     value={mCurrency}
                     onChange={(e) => {
-                      const nextCur = e.target.value as "USD" | "CAD";
+                      const nextCur = e.target.value as "USD" | "CAD" | "EUR" | "UAH";
                       setMCurrency(nextCur);
                       setMTotal(
                         String(
@@ -2227,6 +2269,8 @@ export function AdminDashboard() {
                   >
                     <option value="USD">USD</option>
                     <option value="CAD">CAD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="UAH">UAH</option>
                   </select>
                   <input
                     type="number"

@@ -45,7 +45,7 @@ jobs:
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
         run: npm run build
 
-      - name: Static 8-language SEO, Schema & Compliance gate (US)
+      - name: Static 5-language SEO, Schema & Compliance gate (US)
         env:
           NEXT_PUBLIC_SITE_REGION: US
         run: npm run verify:seo
@@ -85,13 +85,67 @@ jobs:
           command: pages deploy out --project-name=evminov-decompression-board-ca --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Purge Cloudflare Edge Cache (evminovusa.com & evminovcanada.com)
+      - name: Build static Next.js 16 export & WebP optimization (EU — evminov.shop)
+        env:
+          NEXT_PUBLIC_SITE_REGION: EU
+          NEXT_PUBLIC_GTM_ID: ${{ secrets.NEXT_PUBLIC_GTM_ID_EU }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGbvj2189a-AMUrL' }}
+          NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID_EU || secrets.NEXT_PUBLIC_CLARITY_ID }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ secrets.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU: ${{ secrets.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION_EU || secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION_EU || secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
+        run: npm run build
+
+      - name: Static 8-language SEO, Schema & Compliance gate (EU)
+        env:
+          NEXT_PUBLIC_SITE_REGION: EU
+        run: npm run verify:seo
+
+      - name: Deploy Europe to Cloudflare Pages (evminov.shop)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=evminov-decompression-board-eu --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build static Next.js 16 export & WebP optimization (UA — evminovsboard.kyiv.ua)
+        env:
+          NEXT_PUBLIC_SITE_REGION: UA
+          NEXT_PUBLIC_GTM_ID: ${{ secrets.NEXT_PUBLIC_GTM_ID_UA }}
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGbvj2189a-AMUrL' }}
+          NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID_UA || secrets.NEXT_PUBLIC_CLARITY_ID }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ secrets.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_UA }}
+          NEXT_PUBLIC_CF_ANALYTICS_TOKEN_UA: ${{ secrets.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_UA }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION_UA || secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION_UA || secrets.NEXT_PUBLIC_BING_SITE_VERIFICATION }}
+        run: npm run build
+
+      - name: Static 2-language SEO, Schema & Compliance gate (UA)
+        env:
+          NEXT_PUBLIC_SITE_REGION: UA
+        run: npm run verify:seo
+
+      - name: Deploy Ukraine to Cloudflare Pages (evminovsboard.kyiv.ua)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=evminov-decompression-board-ua --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Purge Cloudflare Edge Cache (US, CA, EU & UA)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID_US: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           CLOUDFLARE_ZONE_ID_CA: ${{ secrets.CLOUDFLARE_ZONE_ID_CA }}
+          CLOUDFLARE_ZONE_ID_EU: ${{ secrets.CLOUDFLARE_ZONE_ID_EU }}
+          CLOUDFLARE_ZONE_ID_UA: ${{ secrets.CLOUDFLARE_ZONE_ID_UA }}
         run: |
           node -e '
           (async () => {
@@ -107,6 +161,8 @@ jobs:
             const targets = [
               { domain: "evminovusa.com", zoneId: process.env.CLOUDFLARE_ZONE_ID_US },
               { domain: "evminovcanada.com", zoneId: process.env.CLOUDFLARE_ZONE_ID_CA },
+              { domain: "evminov.shop", zoneId: process.env.CLOUDFLARE_ZONE_ID_EU },
+              { domain: "evminovsboard.kyiv.ua", zoneId: process.env.CLOUDFLARE_ZONE_ID_UA },
             ];
             for (const target of targets) {
               let zoneId = (target.zoneId || "").trim();
@@ -154,9 +210,11 @@ jobs:
           })();
           '
 
-      - name: Notify IndexNow of updated canonical URLs (USA & Canada)
+      - name: Notify IndexNow of updated canonical URLs (USA, Canada, Europe & Ukraine)
         if: success()
         run: |
           node scripts/submit-indexnow.mjs --host evminovusa.com --live
           node scripts/submit-indexnow.mjs --host evminovcanada.com --live
+          node scripts/submit-indexnow.mjs --host evminov.shop --live
+          node scripts/submit-indexnow.mjs --host evminovsboard.kyiv.ua --live
         continue-on-error: true

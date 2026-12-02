@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import type { GuideItem } from "@/data/guides";
 import type { ComparisonPageData } from "@/data/comparisons";
 
@@ -32,12 +32,50 @@ const BENEFITS_TOKEN: Record<Locale, string> = {
   ru: "Extended Health / CRA",
 };
 
+const EU_BENEFITS_TOKEN: Record<Locale, string> = {
+  en: "Itemized EUR Invoice / Private Insurance",
+  es: "Factura EUR / Seguro Privado",
+  fr: "Facture EUR / Mutuelle",
+  de: "EUR-Rechnung / Zusatzversicherung",
+  pl: "Faktura Imienna EUR / Benefity",
+  nl: "Factuur op Naam EUR / Vitaliteitsbudget",
+  uk: "Іменний інвойс EUR / Страховка ЄС",
+  ru: "Именной инвойс EUR / Страховка ЕС",
+};
+
 /**
- * Rewrites residual US-specific strings when rendering inside the Canadian build (`IS_CANADA === true`)
- * while preserving authentic US terms on `evminovusa.com`.
+ * Rewrites residual US-specific strings when rendering inside the European (`IS_EUROPE`)
+ * or Canadian (`IS_CANADA`) build while preserving authentic US terms on `evminovusa.com`.
  */
 export function regionalizeBodyText(text: string, lang: Locale): string {
-  if (!IS_CANADA || !text) return text;
+  if (!text) return text;
+  if (IS_UKRAINE) {
+    return text
+      .replace(/evminovusa\.com/gi, "evminovsboard.kyiv.ua")
+      .replace(/support@evminovusa\.com/gi, "support@evminovsboard.kyiv.ua")
+      .replace(/orders@evminovusa\.com/gi, "orders@evminovsboard.kyiv.ua")
+      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "9 950–11 700 ₴")
+      .replace(/\$455–\$510\s*USD/gi, "9 950–11 700 ₴")
+      .replace(/\$455–\$630\s*(?:USD)?/gi, "9 950–11 700 ₴")
+      .replace(/\+\$275\b/g, "+5 000 ₴")
+      .replace(/\(\$275(?:\s*USD)?\)/gi, "(5 000 ₴)")
+      .replace(/\(275\s*\$\)/g, "(5 000 ₴)");
+  }
+
+  if (IS_EUROPE) {
+    return text
+      .replace(/evminovusa\.com/gi, "evminov.shop")
+      .replace(/support@evminovusa\.com/gi, "support@evminov.shop")
+      .replace(/orders@evminovusa\.com/gi, "orders@evminov.shop")
+      .replace(/\$455–\$510\s*USD\s*\(\$620–\$735\s*CAD\)/gi, "€420–€475 EUR")
+      .replace(/\$455–\$510\s*USD/gi, "€420–€475 EUR")
+      .replace(/\$455–\$630\s*(?:USD)?/gi, "€420–€475 EUR")
+      .replace(/\+\$275\b/g, "+€255")
+      .replace(/\(\$275(?:\s*USD)?\)/gi, "(€255)")
+      .replace(/\(275\s*\$\)/g, "(255 €)")
+      .replace(/\bHSA\s*\/\s*FSA\b/gi, EU_BENEFITS_TOKEN[lang]);
+  }
+  if (!IS_CANADA) return text;
   return text
     .replace(/support@evminovusa\.com/gi, "support@evminovcanada.com")
     .replace(/orders@evminovusa\.com/gi, "orders@evminovcanada.com")
@@ -117,6 +155,257 @@ export function getRegionalMarketBrief(opts: {
 }): RegionalMarketBriefData {
   const { lang, slug } = opts;
   const zoneFocus = getZoneFocusTag(slug, lang);
+
+  if (IS_UKRAINE) {
+    const uaBrief: Record<"uk" | "ru", RegionalMarketBriefData> = {
+      uk: {
+        badge: "🇺🇦 Україна • Офіційні ціни в гривнях (₴ UAH) та Нова Пошта 1–3 дні",
+        heading: "Замовлення по Україні напряму з виробництва (Київ, Одеса та Нова Пошта)",
+        intro:
+          "На evminovsboard.kyiv.ua діють прямі ціни в гривнях: 2-секційна («Зубна щітка») — 9 950 ₴ (Стандарт 26 см) / 10 750 ₴ (Широка 30 см); 3-секційна (230–245 см) — 10 900 ₴ / 11 700 ₴. Відправка Новою Поштою в усі міста України за 1–3 дні або самовивіз у Києві та 4 філіях в Одесі.",
+        bullets: [
+          "Офіційна комплектація: Петля Гліссона у подарунок, настінне кріплення (цегла/бетон), техпаспорт із голограмою, 60 днів домашнього тесту та 1 рік гарантії.",
+          "Без свердління для орендованих квартир і газоблоку: Доступна розбірна підлогова стійка-драбинка (5 000 ₴), гачки (850 ₴), захисна панель на стіну (3 600 / 4 100 ₴) та сумки-чохли (2 400 ₴).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Обрати свою модель",
+        shippingCtaLabel: "Терміни доставки Новою Поштою",
+        regionalFaqs: [
+          {
+            q: "Скільки коштує доставка Новою Поштою та яка максимальна довжина посилки?",
+            a: "Завдяки розбірній конструкції кожна секція коротша за 120 см — посилка приїжджає на стандартне відділення Нової Пошти за 1–3 дні без доплати за негабаритний вантаж.",
+          },
+          {
+            q: "Як встановити Профілактор у Києві чи Україні без свердління стіни?",
+            a: "Додайте розбірну 4-секційну підлогову стійку-драбинку (5 000 ₴, висота до 123 см) + гачки (850 ₴) — нуль отворів у стіні.",
+          },
+        ],
+        provenanceLine:
+          "Методика Євмінова (З 1996 року • 30 років) • Патент України 27976 • Патент ЄС EP 1 038 512 B1 • Офіційний техпаспорт • 60 днів тесту й 1 рік гарантії",
+      },
+      ru: {
+        badge: "🇺🇦 Украина • Официальные цены в гривнах (₴ UAH) и Новая Почта 1–3 дня",
+        heading: "Заказ по Украине напрямую с производства (Киев, Одесса и Новая Почта)",
+        intro:
+          "На evminovsboard.kyiv.ua действуют прямые цены в гривнах: 2-секционная («Зубная щётка») — 9 950 ₴ (Стандарт 26 см) / 10 750 ₴ (Широкая 30 см); 3-секционная (230–245 см) — 10 900 ₴ / 11 700 ₴. Отправка Новой Почтой по всей Украине за 1–3 дня или самовывоз в Киеве и 4 филиалах в Одессе.",
+        bullets: [
+          "Официальная комплектация: Петля Глиссона в подарок, настенный крепёж (кирпич/бетон), техпаспорт с голограммой, 60 дней теста дома и 1 год гарантии.",
+          "Без сверления для съёмных квартир и газоблока: Доступна разборная напольная стойка-лесенка (5 000 ₴), крючки (850 ₴), защитная панель на стену (3 600 / 4 100 ₴) и чехлы-сумки (2 400 ₴).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Подобрать модель",
+        shippingCtaLabel: "Сроки доставки Новой Почтой",
+        regionalFaqs: [
+          {
+            q: "Какая длина упаковки и на какое отделение Новой Почты приходит заказ?",
+            a: "Каждая разборная секция короче 120 см — посылка приходит на обычное отделение Новой Почты за 1–3 дня без доплаты за негабаритный груз.",
+          },
+          {
+            q: "Как установить Профилактор без сверления стены?",
+            a: "Выберите разборную 4-секционную стойку-лесенку (5 000 ₴, до 123 см) и крючки (850 ₴) — ни одного отверстия в стене.",
+          },
+        ],
+        provenanceLine:
+          "Методика Евминова (С 1996 года • 30 лет) • Патент Украины 27976 • Патент ЕС EP 1 038 512 B1 • Официальный техпаспорт • 60 дней теста и 1 год гарантии",
+      },
+    };
+    return uaBrief[lang === "ru" ? "ru" : "uk"];
+  }
+
+  if (IS_EUROPE) {
+    const euCopy: Record<Locale, Omit<RegionalMarketBriefData, "provenanceLine">> = {
+      en: {
+        badge: "🇪🇺 Europe & UK Direct • EUR Pricing • 0% EU Customs Duty",
+        heading: "European Workshop Direct Delivery, EUR Pricing & Brick/Concrete Setup",
+        intro:
+          "Ordered on evminov.shop in euros (€420 2-Piece / €445 3-Piece Standard; €460–€475 Reinforced Wide), every board dispatches directly from our Ukrainian workshop to the EU & UK in 5–12 business days via Nova Post Europe, DHL, and DPD (€0 extra shipping) with 0% EU customs duty on HS 9506.91.",
+        bullets: [
+          "Named EUR Invoice & EU Consumer Rights: Every order includes an itemized EUR commercial invoice (HS 9506.91) for private supplemental insurance or employer wellness budgets, plus our 60-day home trial and 1-year warranty.",
+          "Built for European Brick, Concrete & Rental Flats: Includes a heavy-duty steel wall bracket (>180 kg) with masonry anchors, or choose the zero-drill 4-Piece Demountable Ladder Stand (€255) to keep rental walls untouched.",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Open Invoice & Doctor Note Helper",
+        shippingCtaLabel: "Check EU & UK Delivery Times",
+        regionalFaqs: [
+          {
+            q: "Are there any EU customs duties or extra shipping fees on evminov.shop?",
+            a: "Orders to all 27 EU member states qualify for 0% EU customs duty on wooden spine conditioning equipment (HS 9506.91) under the EU–Ukraine Free Trade Agreement, with €0 extra shipping and 5–12 business day delivery.",
+          },
+          {
+            q: "How do European apartment renters mount the Evminov Board?",
+            a: "Use the included masonry anchors on solid brick or concrete walls, or add our freestanding 4-Piece Demountable Ladder Stand (€255) for zero wall drilling.",
+          },
+        ],
+      },
+      de: {
+        badge: "🇩🇪🇦🇹🇨🇭 Europa-Direktversand: EUR-Preise & 0% EU-Zoll",
+        heading: "Bestellung in EUR, EU-Direktlieferung (5–12 Werktage) & Wandmontage",
+        intro:
+          "Auf evminov.shop bestellen Sie direkt in Euro (€420 2-teilig / €445 3-teilig Standard; €460–€475 Wide) mit Direktversand ab Werk per DHL/DPD/Nova Post Europe in 5–12 Werktagen (€0 Zusatzversand, 0 % EU-Zoll auf HS 9506.91 dank EU-Ukraine-Abkommen).",
+        bullets: [
+          "Rechnung auf Namen & 60 Tage Heimtest: Sie erhalten eine aufgeschlüsselte EUR-Rechnung (HS 9506.91) zur Vorlage bei Zusatzversicherung (PKV) oder Arbeitgeber-Gesundheitsbudget sowie 60 Tage Rückgaberecht.",
+          "Ideal für Altbau, Beton, Ziegel & Mietwohnungen: Massive Stahlhalterung (>180 kg) mit Schwerlastdübeln inklusive — oder bohrungsfreier 4-teiliger Leiterständer (€255) für Mietwohnungen.",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Erstattungs-Vorlage & Beleg öffnen",
+        shippingCtaLabel: "Lieferzeiten in DE, AT, CH & EU prüfen",
+        regionalFaqs: [
+          {
+            q: "Fallen beim Versand nach Deutschland oder Österreich EU-Zölle an?",
+            a: "Nein — Holz-Trainingsgeräte unter HS 9506.91 genießen 0 % EU-Zoll gemäß EU-Ukraine-Freihandelsabkommen; der Direktversand dauert 5–12 Werktage ohne Versandaufpreis.",
+          },
+          {
+            q: "Wie montiert man das Board in deutschen Mietwohnungen ohne Bohren?",
+            a: "Mit unserem freistehenden 4-teiligen Leiterständer (€255, max. 123 cm) steht das System stabil am Boden — ganz ohne Wandbohrungen.",
+          },
+        ],
+      },
+      pl: {
+        badge: "🇵🇱🇪🇺 Polska i UE Direct: Ceny w EUR i 0% Cła UE (HS 9506.91)",
+        heading: "Bezpośrednia wysyłka do Polski i UE (5–12 dni) oraz faktura imienna",
+        intro:
+          "Na evminov.shop zamawiasz w euro (€420 2-częściowa / €445 3-częściowa Standard; €460–€475 Szeroka 30 cm) z bezpośrednią wysyłką z Ukrainy w 5–12 dni roboczych przez Nova Post, DPD i DHL (€0 dopłaty i 0% cła UE dla HS 9506.91).",
+        bullets: [
+          "Faktura imienna EUR i 60 dni testu: Każde zamówienie zawiera szczegółową fakturę imienną (HS 9506.91) do prywatnych pakietów medycznych lub benefitów pracowniczych oraz 60-dniowy test w domu.",
+          "Montaż w cegle, betonie lub bez wiercenia: W zestawie uchwyt stalowy (>180 kg) z kołkami rozporowymi do muru oraz opcjonalny wolnostojący stojak 4-częściowy (€255) do mieszkań wynajmowanych.",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Otwórz generator zaświadczenia",
+        shippingCtaLabel: "Sprawdź dostawę do Polski i UE",
+        regionalFaqs: [
+          {
+            q: "Czy przy wysyłce z Ukrainy do Polski doliczane jest cło?",
+            a: "Nie — drewniany sprzęt kondycyjny (kod HS 9506.91) jest zwolniony z cła UE (0% stawka) w ramach umowy o wolnym handlu UE–Ukraina, a wysyłka przez Nova Post/DPD trwa 5–9 dni roboczych do Polski.",
+          },
+          {
+            q: "Jak zamontować ławkę Jewminowa w wynajmowanym mieszkaniu?",
+            a: "Wybierz 4-częściowy wolnostojący stojak drabinkowy (€255), który nie wymaga żadnego wiercenia w ścianach.",
+          },
+        ],
+      },
+      nl: {
+        badge: "🇳🇱🇧🇪 EU Direct: EUR-Prijzen, 0% EU-Invoerrechten & 5–12 Werkdagen",
+        heading: "Directe levering in Nederland, België & EU in EUR",
+        intro:
+          "Op evminov.shop bestelt u in euro's (€420 2-delig / €445 3-delig Standaard; €460–€475 Versterkt Breed) met rechtstreekse verzending via DHL, DPD en Nova Post Europe in 5–12 werkdagen (€0 toeslag, 0% EU-invoerrechten HS 9506.91).",
+        bullets: [
+          "Factuur op naam & 60 dagen thuisproef: U ontvangt een gespecificeerde EUR-factuur (HS 9506.91) voor een vitaliteitsbudget, Arbo-regeling of aanvullende polis, met 60 dagen proeftijd.",
+          "Baksteen, beton of boorvrije standaard: Inclusief stalen muurbeugel (>180 kg) voor stenen en betonnen muren, of kies de vrijstaande 4-delige standaard (€255) zonder boren.",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Open factuur- & aanvraaghelper",
+        shippingCtaLabel: "Bekijk levertijden NL, BE & EU",
+        regionalFaqs: [
+          {
+            q: "Gelden er EU-invoerrechten bij bestelling op evminov.shop?",
+            a: "Nee — onder het EU–Oekraïne-handelsverdrag geldt 0% invoerrecht voor houten trainingsapparatuur (HS 9506.91), met €0 extra verzendkosten en levering binnen 6–10 werkdagen in Nederland en België.",
+          },
+          {
+            q: "Hoe plaats ik het Evminov-bord zonder in de muur te boren?",
+            a: "Voeg onze 4-delige vrijstaande ladderstandaard (€255) toe — ideaal voor huurwoningen en smalle trappenhuizen.",
+          },
+        ],
+      },
+      fr: {
+        badge: "🇫🇷🇧🇪🇪🇺 Expédition Directe Europe : Prix EUR & 0 % Droits de Douane UE",
+        heading: "Livraison Directe Europe (5–12 Jours), Facture EUR & Fixation Murale",
+        intro:
+          "Sur evminov.shop, commandez directement en euros (420 € 2 pièces / 445 € 3 pièces Standard ; 460–475 € Large 30 cm) avec livraison suivie en France, Belgique et UE en 5–12 jours ouvrés (0 € de supplément, 0 % droits de douane UE SH 9506.91).",
+        bullets: [
+          "Facture Nominative EUR & Essai 60 Jours : Chaque commande inclut une facture détaillée en EUR (SH 9506.91) compatible mutuelle ou budget bien-être CSE, plus 60 jours d'essai à domicile.",
+          "Murs en brique, béton ou location sans perçage : Ferrure acier (>180 kg) et chevilles maçonnerie incluses, ou optez pour le Support-Échelle 4 Pièces autoportant (255 €).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Préparer mon justificatif mutuelle",
+        shippingCtaLabel: "Délais de livraison France & UE",
+        regionalFaqs: [
+          {
+            q: "Y a-t-il des droits de douane vers la France ou la Belgique ?",
+            a: "Non : les équipements en bois classés SH 9506.91 bénéficient de 0 % de droits de douane dans l'UE au titre de l'accord UE–Ukraine, avec expédition suivie en 6–11 jours ouvrés.",
+          },
+          {
+            q: "Comment installer la planche sans percer en appartement locatif ?",
+            a: "Ajoutez notre Support-Échelle 4 Pièces autoportant (255 €, max 123 cm), qui se pose au sol sans aucun perçage mural.",
+          },
+        ],
+      },
+      es: {
+        badge: "🇪🇸🇪🇺 Envío Directo Europa: Precios en EUR y 0 % Arancel UE",
+        heading: "Envío Directo a España y Europa (5–12 Días) con Factura en EUR",
+        intro:
+          "En evminov.shop compras en euros (420 € 2 piezas / 445 € 3 piezas Estándar; 460–475 € Reforzada 30 cm) con envío directo desde Ucrania a España y la UE en 5–12 días hábiles (0 € envío extra, 0 % arancel UE HS 9506.91).",
+        bullets: [
+          "Factura Nominal EUR y Prueba de 60 Días: Incluye factura detallada en EUR (HS 9506.91) útil para seguros privados o programas de bienestar laboral, además de 60 días de prueba en casa.",
+          "Apto para ladrillo, hormigón o alquiler sin taladrar: Incluye soporte metálico (>180 kg) con tacos de pared o añade el Soporte-Escalera de 4 Piezas independiente (255 €).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Crear justificante médico",
+        shippingCtaLabel: "Ver envíos en España y UE",
+        regionalFaqs: [
+          {
+            q: "¿Se pagan aranceles aduaneros en España o la Unión Europea?",
+            a: "No: el equipamiento de madera HS 9506.91 tiene 0 % de arancel en la UE bajo el acuerdo UE–Ucrania y llega en 7–12 días hábiles sin coste extra de envío.",
+          },
+          {
+            q: "¿Puedo instalarla sin hacer agujeros en un piso de alquiler?",
+            a: "Sí: con nuestro Soporte-Escalera desmontable de 4 piezas (255 €) no necesitas taladrar paredes.",
+          },
+        ],
+      },
+      uk: {
+        badge: "🇪🇺 Для Покупців у Європі: Ціни в EUR, 0% Мита ЄС та Доставка 5–12 Днів",
+        heading: "Пряма Доставка з України по ЄС, Великій Британії та Іменний Інвойс EUR",
+        intro:
+          "На evminov.shop усі ціни вказано в євро (420 € 2-секційна / 445 € 3-секційна Стандарт; 460–475 € Широка 30 см). Пряма доставка в Польщу, Німеччину, Нідерланди, Іспанію, Францію, Британію та весь ЄС через Nova Post Europe, DHL і DPD займає 5–12 робочих днів без доплат та з 0% мита ЄС (код HS 9506.91).",
+        bullets: [
+          "Офіційний іменний інвойс EUR та 60 днів тесту: Надаємо деталізований рахунок у євро для приватного страхування чи роботодавця, 60 днів домашнього тесту та 1 рік гарантії.",
+          "Цегла, бетон або орендоване житло без свердління: У комплекті сталеве кріплення (>180 кг) під цеглу й бетон, а для орендованих квартир у ЄС доступна розбірна підлогова стійка (255 €).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Створити шаблон для страховки",
+        shippingCtaLabel: "Терміни доставки по країнах Європи",
+        regionalFaqs: [
+          {
+            q: "Чи потрібно платити ввізне мито в Польщі, Німеччині чи інших країнах ЄС?",
+            a: "Ні — дерев’яне обладнання за кодом HS 9506.91 має ставку 0% ввізного мита в ЄС згідно з угодою про вільну торгівлю між Україною та ЄС. Доставка займає 5–12 робочих днів без доплат.",
+          },
+          {
+            q: "Як встановити Профілактор в орендованій квартирі в Європі без свердління стін?",
+            a: "Додайте розбірну підлогову стійку-драбинку з 4 частин (255 €, висота 123 см) — вона не потребує жодного отвору в стіні.",
+          },
+        ],
+      },
+      ru: {
+        badge: "🇪🇺 Для Покупателей в Европе: Цены в EUR, 0% Пошлины ЕС и Доставка 5–12 Дней",
+        heading: "Прямая Доставка по ЕС и Великобритании в EUR + Именной Инвойс",
+        intro:
+          "На evminov.shop все цены указаны в евро (420 € 2-секционная / 445 € 3-секционная Стандарт; 460–475 € Широкая 30 см). Прямая доставка в Германию, Польшу, Нидерланды, Францию, Испанию, Великобританию и весь ЕС через Nova Post Europe, DHL и DPD занимает 5–12 рабочих дней без доплат и с 0% таможенной пошлины ЕС (код HS 9506.91).",
+        bullets: [
+          "Именной инвойс EUR и 60 дней теста: Вы получаете детализированный счёт в евро для частного страхования или работодателя, 60 дней теста дома и 1 год гарантии.",
+          "Кирпич, бетон или съёмная квартира без сверления: В комплекте стальной кронштейн (>180 кг) для бетона/кирпича, а для арендованных квартир доступна напольная стойка-лесенка (255 €).",
+          zoneFocus,
+        ],
+        benefitsCtaLabel: "Создать шаблон для страховки",
+        shippingCtaLabel: "Сроки доставки по странам Европы",
+        regionalFaqs: [
+          {
+            q: "Есть ли таможенная пошлина в Германии, Польше и странах ЕС?",
+            a: "Нет — деревянное оборудование по коду HS 9506.91 ввозится в ЕС по ставке 0% пошлины в рамках соглашения о свободной торговле ЕС–Украина. Доставка занимает 5–12 рабочих дней.",
+          },
+          {
+            q: "Как установить Доску Евминова в съёмной квартире в Европе без сверления?",
+            a: "Добавьте разборную напольную стойку из 4 частей (255 €, до 123 см) — она устанавливается без сверления стен.",
+          },
+        ],
+      },
+    };
+
+    const localized = euCopy[lang];
+    return {
+      ...localized,
+      provenanceLine: EU_PROVENANCE_LINE[lang],
+    };
+  }
 
   if (IS_CANADA) {
     const copy: Record<Locale, Omit<RegionalMarketBriefData, "provenanceLine">> = {
@@ -507,6 +796,17 @@ export function getRegionalMarketBrief(opts: {
     provenanceLine: US_PROVENANCE_LINE[lang],
   };
 }
+
+const EU_PROVENANCE_LINE: Record<Locale, string> = {
+  en: "Evminov Methodology (Since 1996 • 30 Years) • EU Patent EP 1 038 512 B1 • US Patent 6,869,387 B2 • 0% EU Customs Duty (HS 9506.91) • 60-Day Home Trial & 1-Year Warranty",
+  es: "Metodología Evminov (Desde 1996 • 30 años) • Patente UE EP 1 038 512 B1 • Patente US 6,869,387 B2 • 0 % Arancel UE (HS 9506.91) • 60 días de prueba y 1 año de garantía",
+  fr: "Méthode Evminov (Depuis 1996 • 30 ans) • Brevet UE EP 1 038 512 B1 • Brevet US 6,869,387 B2 • 0 % Douane UE (SH 9506.91) • Essai 60 jours & Garantie 1 an",
+  de: "Evminov-Methodik (Seit 1996 • 30 Jahre) • EU-Patent EP 1 038 512 B1 • US-Patent 6,869,387 B2 • 0 % EU-Zoll (HS 9506.91) • 60 Tage Test & 1 Jahr Garantie",
+  pl: "Metoda Jewminowa (Od 1996 r. • 30 lat) • Patent UE EP 1 038 512 B1 • Patent USA 6,869,387 B2 • 0% Cła UE (HS 9506.91) • 60 dni testu i 1 rok gwarancji",
+  nl: "Evminov-methode (Sinds 1996 • 30 jaar) • EU-patent EP 1 038 512 B1 • VS-patent 6,869,387 B2 • 0% EU-rechten (HS 9506.91) • 60 dagen proef & 1 jaar garantie",
+  uk: "Методика Євмінова (З 1996 року • 30 років) • Патент ЄС EP 1 038 512 B1 • Патент США 6,869,387 B2 • 0% мита ЄС (HS 9506.91) • 60 днів тесту й 1 рік гарантії",
+  ru: "Методика Евминова (С 1996 года • 30 лет) • Патент ЕС EP 1 038 512 B1 • Патент США 6,869,387 B2 • 0% пошлины ЕС (HS 9506.91) • 60 дней теста и 1 год гарантии",
+};
 
 const CA_PROVENANCE_LINE: Record<Locale, string> = {
   en: "Evminov Methodology (Since 1996 • 30 Years) • US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • General Wellness Equipment (HS 9506.91.0030) • 1-Year Warranty & 60-Day Home Trial",

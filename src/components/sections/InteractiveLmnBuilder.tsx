@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, Copy, FileText, Printer, ShieldCheck } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getProductPrice, PRODUCTS, STAND_PRICE } from "@/data/products";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { buildPrefilledOrderUrl } from "@/lib/url";
 import { sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
@@ -57,10 +57,14 @@ interface LmnLocaleCopy {
 
 const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
   en: {
-    badge: IS_CANADA
+    badge: IS_EUROPE
+      ? "Europe Itemized EUR Invoice & Doctor's Note Helper"
+      : IS_CANADA
       ? "Canada Extended Health / HSA / CRA Template Builder"
       : "Free Interactive HSA / FSA LMN Builder (~25%–35% Tax Savings)",
-    heading: IS_CANADA
+    heading: IS_EUROPE
+      ? "Build & Print Your Doctor's Note / EUR Equipment Summary"
+      : IS_CANADA
       ? "Build & Print Your Doctor's Note / Prescription Checklist (CAD)"
       : "Build & Print Your HSA/FSA Letter of Medical Necessity (LMN) Checklist",
     subheading:
@@ -70,7 +74,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Panel Width & Optional No-Drill Stand",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Reinforced Wide 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Include 4-Piece Demountable Ladder Stand (+€255)"
+      : IS_CANADA
       ? "Include 4-Piece Demountable Ladder Stand (+$395 CAD)"
       : "Include 4-Piece Demountable Ladder Stand (+$275)",
     patientLabel: "Patient Name (Optional — stays in browser only)",
@@ -114,7 +120,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
           "Post-training axial recovery (15°–30°) after squats, deadlifts, and impact running without ankle-clamp joint distraction.",
       },
     },
-    letterHeading: IS_CANADA
+    letterHeading: IS_EUROPE
+      ? "WELLNESS EQUIPMENT RECOMMENDATION & ITEMIZED EUR SUMMARY (HS 9506.91)"
+      : IS_CANADA
       ? "LETTER OF MEDICAL NECESSITY / WELLNESS EQUIPMENT PRESCRIPTION CHECKLIST"
       : "LETTER OF MEDICAL NECESSITY (LMN) — HSA / FSA REIMBURSEMENT TEMPLATE",
     letterDateLabel: "Date",
@@ -130,7 +138,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     letterProtocolValue:
       "10–15 minutes daily at gentle 8°–25° head-up incline using included Glisson Loop and wall bracket or optional 4-Piece Ladder Stand.",
     letterQuoteLabel: "Estimated Itemized Quote",
-    letterBody: IS_CANADA
+    letterBody: IS_EUROPE
+      ? "To Private Insurer / Employer Wellness Coordinator: I recommend the above inclined spine conditioning equipment as part of this patient's ongoing home musculoskeletal care and posture management program."
+      : IS_CANADA
       ? "To Plan Administrator / CRA Review: I recommend the above inclined spine conditioning equipment as part of this patient's ongoing home musculoskeletal care and posture management program."
       : "To HSA / FSA Plan Administrator: I am recommending the above inclined spine conditioning equipment to support this patient's structured home spinal unloading and functional posture conditioning program.",
     letterSignatureLine:
@@ -146,7 +156,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ancho del Panel y Soporte Opcional",
     stdWidth: "Estándar 26 cm (≤100 kg)",
     wideWidth: "Reforzada 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Incluir Soporte-Escalera 4 Piezas (+255 €)"
+      : IS_CANADA
       ? "Incluir Soporte-Escalera 4 Piezas (+$395 CAD)"
       : "Incluir Soporte-Escalera 4 Piezas (+$275)",
     patientLabel: "Nombre del Paciente (Opcional — solo local)",
@@ -219,7 +231,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Largeur & Support Autoportant",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Renforcée 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Ajouter le Support-Échelle 4 Pièces (+255 €)"
+      : IS_CANADA
       ? "Ajouter le Support-Échelle 4 Pièces (+395 $ CAD)"
       : "Ajouter le Support-Échelle 4 Pièces (+$275)",
     patientLabel: "Nom du Patient (Optionnel — local)",
@@ -292,7 +306,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Breite & optionaler Ständer",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Verstärkt 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Mit 4-teiligem Leiterständer (+255 €)"
+      : IS_CANADA
       ? "Mit 4-teiligem Leiterständer (+$395 CAD)"
       : "Mit 4-teiligem Leiterständer (+$275)",
     patientLabel: "Patientenname (optional — nur lokal)",
@@ -369,7 +385,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Szerokość panelu i opcjonalny stojak",
     stdWidth: "Standard 26 cm (≤100 kg)",
     wideWidth: "Wzmocniona 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Dodaj 4-częściowy stojak drabinkowy (+255 €)"
+      : IS_CANADA
       ? "Dodaj 4-częściowy stojak drabinkowy (+$395 CAD)"
       : "Dodaj 4-częściowy stojak drabinkowy (+$275)",
     patientLabel: "Imię i nazwisko pacjenta (opcjonalnie — tylko lokalnie)",
@@ -449,7 +467,9 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Paneelbreedte & optionele standaard",
     stdWidth: "Standaard 26 cm (≤100 kg)",
     wideWidth: "Versterkt Breed 30 cm (>100 kg)",
-    standToggle: IS_CANADA
+    standToggle: IS_EUROPE
+      ? "Inclusief 4-delige demontabele ladderstandaard (+€255)"
+      : IS_CANADA
       ? "Inclusief 4-delige demontabele ladderstandaard (+$395 CAD)"
       : "Inclusief 4-delige demontabele ladderstandaard (+$275)",
     patientLabel: "Naam patiënt (optioneel — blijft alleen lokaal)",
@@ -529,7 +549,11 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ширина панелі та стійка-драбинка",
     stdWidth: "Стандартна 26 см (до 100 кг)",
     wideWidth: "Посилена 30 см (понад 100 кг)",
-    standToggle: IS_CANADA
+    standToggle: IS_UKRAINE
+      ? "Додати розбірну стійку-драбинку (+5 000 ₴)"
+      : IS_EUROPE
+      ? "Додати розбірну стійку-драбинку (+255 €)"
+      : IS_CANADA
       ? "Додати розбірну стійку-драбинку (+395 CAD)"
       : "Додати розбірну стійку-драбинку (+275)",
     patientLabel: "ПІБ пацієнта (необов’язково — зберігається лише у вас)",
@@ -609,7 +633,11 @@ const LMN_COPY: Record<Locale, LmnLocaleCopy> = {
     widthLabel: "3. Ширина панели и стойка-лесенка",
     stdWidth: "Стандартная 26 см (до 100 кг)",
     wideWidth: "Усиленная 30 см (свыше 100 кг)",
-    standToggle: IS_CANADA
+    standToggle: IS_UKRAINE
+      ? "Добавить разборную стойку-лесенку (+5 000 ₴)"
+      : IS_EUROPE
+      ? "Добавить разборную стойку-лесенку (+255 €)"
+      : IS_CANADA
       ? "Добавить разборную стойку-лесенку (+395 CAD)"
       : "Добавить разборную стойку-лесенку (+275)",
     patientLabel: "ФИО пациента (необязательно — остаётся только у вас)",

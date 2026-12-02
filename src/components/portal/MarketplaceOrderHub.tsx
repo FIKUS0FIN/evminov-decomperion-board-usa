@@ -24,7 +24,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { AUTH_UI_COPY } from "@/i18n/locales/auth";
 import { AuthUser, OrderEvent, OrderRecord } from "@/components/auth/useAuth";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 import { sendGTMEvent } from "@/lib/gtm";
@@ -109,7 +109,11 @@ const HUB_COPY: Record<Locale, HubCopy> = {
     replyPlaceholder: "Write a message to your specialist (address check, questions)...",
     sendReply: "Send",
     sending: "Sending...",
-    printReceipt: IS_CANADA ? "Print CAD / CRA Receipt" : "Print HSA/FSA Receipt",
+    printReceipt: IS_EUROPE
+      ? "Print EUR Invoice"
+      : IS_CANADA
+      ? "Print CAD / CRA Receipt"
+      : "Print HSA/FSA Receipt",
     showDetails: "Chat & Updates",
     hideDetails: "Hide Chat",
     cancelledBanner: "This order was cancelled.",
@@ -757,7 +761,9 @@ export function MarketplaceOrderHub({
   const handlePrintReceipt = (ord: OrderRecord) => {
     const w = window.open("", "_blank", "width=760,height=840");
     if (!w) return;
-    const benefitNote = IS_CANADA
+    const benefitNote = IS_EUROPE
+      ? "European Union & UK Invoice: itemized EUR commercial invoice (HS 9506.91, 0% EU customs duty under the EU-Ukraine FTA) suitable for private supplemental insurance or employer wellness budgets."
+      : IS_CANADA
       ? "Canadian Extended Health / CRA Line 33099: submit this itemized CAD wellness receipt (HS 9506.91.0030) alongside a written practitioner prescription where applicable."
       : "US HSA / FSA Reimbursement: submit this itemized wellness receipt (HTS 9506.91.0030) alongside a Letter of Medical Necessity (LMN) from your healthcare provider.";
     w.document.write(`
@@ -777,7 +783,7 @@ export function MarketplaceOrderHub({
         <tr><td><strong>Fulfillment</strong></td><td>${ord.shipping_method}</td></tr>
         <tr><td><strong>Status</strong></td><td>${authCopy.statuses[ord.status] || ord.status}</td></tr>
         ${ord.tracking_number ? `<tr><td><strong>Tracking</strong></td><td>${ord.tracking_number}</td></tr>` : ""}
-        <tr><td><strong>Total (${SITE_CONFIG.currency})</strong></td><td><strong>$${ord.total_usd} ${SITE_CONFIG.currency}</strong></td></tr>
+        <tr><td><strong>Total (${SITE_CONFIG.currency})</strong></td><td><strong>${IS_EUROPE ? `€${ord.total_usd}` : `$${ord.total_usd}`} ${SITE_CONFIG.currency}</strong></td></tr>
       </table>
       <p style="font-size:11px;color:#64748b;margin-top:24px;">${SITE_CONFIG.legalName} • WhatsApp: ${SITE_CONFIG.phoneDisplay} • ${SITE_CONFIG.supportEmail} • 1-Year Manufacturer Warranty<br/>
       ${benefitNote}</p>
@@ -1253,7 +1259,7 @@ export function MarketplaceOrderHub({
                       onChange={(e) => setPrefLocale(e.target.value)}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950"
                     >
-                      <option value="en">{IS_CANADA ? "English (CA)" : "English (US)"}</option>
+                      <option value="en">{IS_EUROPE ? "English (EU/UK)" : IS_CANADA ? "English (CA)" : "English (US)"}</option>
                       <option value="es">Español</option>
                       <option value="fr">Français</option>
                       <option value="de">Deutsch</option>
@@ -1281,7 +1287,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingState}
                       onChange={(e) => setShippingState(e.target.value)}
-                      placeholder={IS_CANADA ? "Ontario / Quebec / BC" : "California (CA) / Texas"}
+                      placeholder={IS_EUROPE ? "Germany / Poland / Netherlands" : IS_CANADA ? "Ontario / Quebec / BC" : "California (CA) / Texas"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>
@@ -1293,7 +1299,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingCity}
                       onChange={(e) => setShippingCity(e.target.value)}
-                      placeholder={IS_CANADA ? "Toronto / Montreal" : "Los Angeles / Chicago"}
+                      placeholder={IS_EUROPE ? "Berlin / Warsaw / Amsterdam" : IS_CANADA ? "Toronto / Montreal" : "Los Angeles / Chicago"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>
@@ -1320,7 +1326,7 @@ export function MarketplaceOrderHub({
                       type="text"
                       value={shippingZip}
                       onChange={(e) => setShippingZip(e.target.value)}
-                      placeholder={IS_CANADA ? "M5V 2T6" : "91204"}
+                      placeholder={IS_EUROPE ? "10115 / 00-001" : IS_CANADA ? "M5V 2T6" : "91204"}
                       className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-950"
                     />
                   </div>

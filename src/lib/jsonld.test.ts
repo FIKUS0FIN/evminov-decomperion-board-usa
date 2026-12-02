@@ -15,7 +15,8 @@ import {
 } from "@/components/seo/JsonLd";
 import { OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { getAllVideoSlugs, getVideoBySlug } from "@/data/videos";
-import { LOCALES, NON_DEFAULT_LOCALES } from "@/i18n/types";
+import { LOCALES } from "@/i18n/types";
+import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 
 const ISO_8601_DATETIME_TZ_RE =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
@@ -187,9 +188,9 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
     }
   });
 
-  it("localizes ProductJsonLd description and inLanguage for all non-English locales", () => {
+  it("localizes ProductJsonLd description and inLanguage for all non-English active locales", () => {
     for (const product of PRODUCTS) {
-      for (const lang of NON_DEFAULT_LOCALES) {
+      for (const lang of ACTIVE_NON_DEFAULT_LOCALES) {
         const schema = extractJsonLd(
           createElement(ProductJsonLd, { product, lang })
         );

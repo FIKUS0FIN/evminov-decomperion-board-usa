@@ -13,15 +13,41 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zk40l7z943";
 export const CF_ANALYTICS_TOKEN_US = "98efbc9e09aa4777b3b2406b1bf00c77";
 export const CF_ANALYTICS_TOKEN_CA = "6159e1358fd9402e8d5bc996210b22e3";
+export const CF_ANALYTICS_TOKEN_EU = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU || "";
+export const CF_ANALYTICS_TOKEN_UA = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_UA || "";
 export const CF_ANALYTICS_TOKEN =
   process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ||
-  (REGION_CONFIG.region === "CA" ? CF_ANALYTICS_TOKEN_CA : CF_ANALYTICS_TOKEN_US);
+  (REGION_CONFIG.region === "EU"
+    ? CF_ANALYTICS_TOKEN_EU
+    : REGION_CONFIG.region === "UA"
+    ? CF_ANALYTICS_TOKEN_UA
+    : REGION_CONFIG.region === "CA"
+    ? CF_ANALYTICS_TOKEN_CA
+    : CF_ANALYTICS_TOKEN_US);
 
 export function resolveCloudflareAnalyticsToken(hostname?: string): string {
   const rawHost =
     hostname ?? (typeof window !== "undefined" ? window.location.hostname : "");
   const lower = rawHost.trim().toLowerCase();
   if (!lower) return "";
+
+  if (
+    lower === "evminovsboard.kyiv.ua" ||
+    lower === "www.evminovsboard.kyiv.ua" ||
+    lower === "evminov-decompression-board-ua.pages.dev" ||
+    lower.endsWith(".evminov-decompression-board-ua.pages.dev")
+  ) {
+    return process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_UA || CF_ANALYTICS_TOKEN_UA;
+  }
+
+  if (
+    lower === "evminov.shop" ||
+    lower === "www.evminov.shop" ||
+    lower === "evminov-decompression-board-eu.pages.dev" ||
+    lower.endsWith(".evminov-decompression-board-eu.pages.dev")
+  ) {
+    return process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU || CF_ANALYTICS_TOKEN_EU;
+  }
 
   if (
     lower === "evminovcanada.com" ||
@@ -211,7 +237,9 @@ export function captureAttributionFromUrl(): AttributionSnapshot | null {
         const refUrl = new URL(document.referrer);
         if (
           !refUrl.hostname.includes("evminovusa.com") &&
-          !refUrl.hostname.includes("evminovcanada.com")
+          !refUrl.hostname.includes("evminovcanada.com") &&
+          !refUrl.hostname.includes("evminov.shop") &&
+          !refUrl.hostname.includes("evminovsboard.kyiv.ua")
         ) {
           updated.referrer = refUrl.hostname.slice(0, 120);
         }

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   captureAttributionFromUrl,
   CF_ANALYTICS_TOKEN_CA,
+  CF_ANALYTICS_TOKEN_EU,
   CF_ANALYTICS_TOKEN_US,
   classifyTrafficChannel,
   getAttributionPayload,
@@ -285,6 +286,8 @@ describe("Lead-Generation & Funnel Analytics Engine", () => {
     expect(resolveCloudflareAnalyticsToken("www.evminovusa.com")).toBe(CF_ANALYTICS_TOKEN_US);
     expect(resolveCloudflareAnalyticsToken("evminovcanada.com")).toBe(CF_ANALYTICS_TOKEN_CA);
     expect(resolveCloudflareAnalyticsToken("www.evminovcanada.com")).toBe(CF_ANALYTICS_TOKEN_CA);
+    expect(resolveCloudflareAnalyticsToken("evminov.shop")).toBe(CF_ANALYTICS_TOKEN_EU);
+    expect(resolveCloudflareAnalyticsToken("www.evminov.shop")).toBe(CF_ANALYTICS_TOKEN_EU);
     expect(resolveCloudflareAnalyticsToken("localhost")).toBe("");
     expect(resolveCloudflareAnalyticsToken("127.0.0.1")).toBe("");
   });

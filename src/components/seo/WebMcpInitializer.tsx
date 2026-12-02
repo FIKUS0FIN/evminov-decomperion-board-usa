@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { SITE_REGION } from "@/lib/region-config";
 import {
   calculateHsaPrice,
   calculateTractionPhysics,
@@ -65,7 +65,7 @@ export function WebMcpInitializer() {
           const directPrice = getProductPrice(product, rec.width, "direct");
           const expressPrice = getProductPrice(product, rec.width, "express");
           return {
-            region: IS_CANADA ? "CA" : "US",
+            region: SITE_REGION,
             currency: SITE_CONFIG.currency,
             recommendedModel: product.name,
             slug: product.slug,
@@ -87,7 +87,7 @@ export function WebMcpInitializer() {
           "List the official 2026 demountable Evminov folding boards (3-Piece 230-245 cm & 2-Piece Spine Toothbrush) in Standard 26 cm & Wide 30 cm widths plus all 6 official factory accessories with live regional pricing.",
         inputSchema: { type: "object", properties: {} },
         execute: () => ({
-          region: IS_CANADA ? "CA" : "US",
+          region: SITE_REGION,
           currency: SITE_CONFIG.currency,
           boards: PRODUCTS.map((p) => ({
             slug: p.slug,

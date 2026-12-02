@@ -2,7 +2,15 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Home, MapPin, Receipt, ShieldCheck, Star, Truck } from "lucide-react";
 import { UsStateShippingData, US_STATES } from "@/data/us-states";
 import { CaProvinceShippingData, CA_PROVINCES } from "@/data/ca-provinces";
-import { IS_CANADA } from "@/lib/region-config";
+import { EuCountryShippingData, EU_COUNTRIES } from "@/data/eu-countries";
+import { UaCityShippingData, UA_CITIES } from "@/data/ua-cities";
+import {
+  DEFAULT_SITE_LOCALE,
+  IS_CANADA,
+  IS_EUROPE,
+  IS_UKRAINE,
+  SITE_REGION,
+} from "@/lib/region-config";
 import { PRODUCTS, STAND_PRICE } from "@/data/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { buildPrefilledOrderUrl, getCanonicalUrl } from "@/lib/url";
@@ -16,12 +24,54 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 export function StateShippingView({
   state,
 }: {
-  state: UsStateShippingData | CaProvinceShippingData;
+  state:
+    | UsStateShippingData
+    | CaProvinceShippingData
+    | EuCountryShippingData
+    | UaCityShippingData;
 }) {
   const standPriceLabel = formatUSD(STAND_PRICE);
-  const intel = getStateRegionalIntelligence(state, IS_CANADA);
+  const intel = getStateRegionalIntelligence(state, SITE_REGION);
   const matchedReviews = getMatchedReviewsForState(intel.recommendedReviewIds);
-  const stateFaqs = IS_CANADA
+  const stateFaqs = IS_UKRAINE
+    ? [
+        {
+          q: `Як швидко доставляється Профілактор Євмінова у місто ${state.name}?`,
+          a: `Замовлення у ${state.name} (${state.majorCities.join(", ")}) відправляються безпосередньо з виробництва в Україні через ${state.carrier} і прибувають за ${state.expressDays} з повною страховкою та 0 ₴ додаткової комісії.`,
+        },
+        {
+          q: `Які умови оплати, гарантії та документів діють у регіоні ${state.name}?`,
+          a: `${intel.taxRateLabel}: ${intel.taxAndBenefitsSummary}`,
+        },
+        {
+          q: `Як встановлюється дошка Євмінова у квартирах і будинках (${state.name})?`,
+          a: `${intel.architectureSummary} ${intel.climateTimberNote} Кожна 2- та 3-секційна розкладна дошка Євмінова комплектується сталевим настінним кріпленням (до 180 кг) та петлею Гліссона; для орендованих квартир без свердління стін доступна розбірна стійка на 4 частини (до 123 см, +${standPriceLabel}).`,
+        },
+        {
+          q: `Чому розкладний формат до 120 см зручніший для доставки у ${state.name}?`,
+          a: intel.corridorSummary,
+        },
+      ]
+    : IS_EUROPE
+    ? [
+        {
+          q: `How fast does an Evminov Spine Board ship to ${state.name}?`,
+          a: `Orders to ${state.name} (${state.majorCities.join(", ")}) dispatch directly from our Ukrainian workshop via ${state.carrier} and arrive in ${state.expressDays} with full tracking, transit insurance, and €0 extra shipping cost.`,
+        },
+        {
+          q: `What customs duty & invoice rules apply in ${state.name}?`,
+          a: `${intel.taxRateLabel}: ${intel.taxAndBenefitsSummary}`,
+        },
+        {
+          q: `How is the Evminov Board mounted in ${state.name} brick or concrete walls?`,
+          a: `${intel.architectureSummary} ${intel.climateTimberNote} Every 2-Piece and 3-Piece Folding Evminov Board includes a heavy-duty steel wall bracket (>180 kg) and Glisson Cervical Loop; renters who prefer zero wall drilling can add the optional 4-Piece Demountable Ladder Stand (max 123 cm, +${standPriceLabel}).`,
+        },
+        {
+          q: `Why does the <=120 cm folding format simplify delivery to ${state.name}?`,
+          a: intel.corridorSummary,
+        },
+      ]
+    : IS_CANADA
     ? [
         {
           q: `How fast does an Evminov Spine Board ship to ${state.name}, Canada?`,
@@ -55,20 +105,32 @@ export function StateShippingView({
         },
       ];
 
-  const allLocations = IS_CANADA ? CA_PROVINCES : US_STATES;
+  const allLocations = IS_UKRAINE
+    ? UA_CITIES
+    : IS_EUROPE
+    ? EU_COUNTRIES
+    : IS_CANADA
+    ? CA_PROVINCES
+    : US_STATES;
   const siblingStates = allLocations.filter(
     (s) => s.region === state.region && s.slug !== state.slug
   );
-  const shippingHubLabel = IS_CANADA ? "Canada Shipping" : "US & Canada Shipping";
+  const shippingHubLabel = IS_UKRAINE
+    ? "Доставка по Україні"
+    : IS_EUROPE
+    ? "Europe Shipping"
+    : IS_CANADA
+    ? "Canada Shipping"
+    : "US & Canada Shipping";
 
   return (
     <>
       <FaqJsonLd faqs={stateFaqs} />
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: getCanonicalUrl("/", "en") },
-          { name: shippingHubLabel, url: getCanonicalUrl("/shipping/", "en") },
-          { name: state.name, url: getCanonicalUrl(`/shipping/${state.slug}/`, "en") },
+          { name: IS_UKRAINE ? "Головна" : "Home", url: getCanonicalUrl("/", DEFAULT_SITE_LOCALE) },
+          { name: shippingHubLabel, url: getCanonicalUrl("/shipping/", DEFAULT_SITE_LOCALE) },
+          { name: state.name, url: getCanonicalUrl(`/shipping/${state.slug}/`, DEFAULT_SITE_LOCALE) },
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 py-12">
@@ -95,14 +157,31 @@ export function StateShippingView({
         </span>
 
         <h1 className="mt-3 font-display text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-          Evminov Spine Decompression Board Delivery in {state.name}
-          {IS_CANADA ? ", Canada (CAD)" : ""}
+          {IS_UKRAINE
+            ? `Профілактор Євмінова з доставкою у ${state.name} (UAH)`
+            : `Evminov Spine Decompression Board Delivery in ${state.name}${IS_EUROPE ? " (EUR • EU Direct)" : IS_CANADA ? ", Canada (CAD)" : ""}`}
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
-          Direct tracked courier shipping to <strong>{state.majorCities.join(", ")}</strong> and every
-          residential address in {state.name} in <strong>~2 weeks</strong> via {state.carrier}, with
-          faster local express fulfillment (<strong>{state.expressDays}</strong>) resuming in the New
-          Year.
+          {IS_UKRAINE ? (
+            <>
+              Пряма відправка з виробництва у <strong>{state.majorCities.join(", ")}</strong> та по
+              всій області через {state.carrier} за <strong>{state.expressDays}</strong> (0 ₴ доплата
+              за доставку).
+            </>
+          ) : IS_EUROPE ? (
+            <>
+              Direct workshop courier shipping to <strong>{state.majorCities.join(", ")}</strong>{" "}
+              and every residential address in {state.name} in{" "}
+              <strong>{state.expressDays}</strong> via {state.carrier} (€0 extra shipping).
+            </>
+          ) : (
+            <>
+              Direct tracked courier shipping to <strong>{state.majorCities.join(", ")}</strong> and every
+              residential address in {state.name} in <strong>~2 weeks</strong> via {state.carrier}, with
+              faster local express fulfillment (<strong>{state.expressDays}</strong>) resuming in the New
+              Year.
+            </>
+          )}
         </p>
 
         {/* Key Logistics Cards */}
@@ -110,10 +189,14 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <Truck className="h-6 w-6 text-teal-700" />
             <h2 className="mt-3 font-display text-lg font-extrabold text-slate-950">
-              ~2 Weeks Direct Tracked Dispatch
+              {IS_UKRAINE || IS_EUROPE ? `${state.expressDays}` : "~2 Weeks Direct Tracked Dispatch"}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              {IS_CANADA
+              {IS_UKRAINE
+                ? `Застрахована доставка у ${state.name} через ${state.carrier} напряму від виробника • 0 ₴ доплата.`
+                : IS_EUROPE
+                ? `Insured EUR courier via ${state.carrier} across ${state.name} • Direct from Ukraine workshop with €0 extra shipping.`
+                : IS_CANADA
                 ? `Insured CAD air courier via ${state.carrier} across ${state.name} • Local express (${state.expressDays}) resumes in the New Year.`
                 : `Insured courier via ${state.carrier} across ${state.name} • Local warehouse express (${state.expressDays}) resumes in the New Year.`}
             </p>
@@ -121,10 +204,20 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <ShieldCheck className="h-6 w-6 text-emerald-600" />
             <h2 className="mt-3 font-display text-lg font-extrabold text-slate-950">
-              {IS_CANADA ? "Extended Health & HSA Ready" : "HSA / FSA Pre-Tax Eligible"}
+              {IS_UKRAINE
+                ? "Офіційна гарантія та паспорт"
+                : IS_EUROPE
+                ? "0% EU Duty & Named Invoice"
+                : IS_CANADA
+                ? "Extended Health & HSA Ready"
+                : "HSA / FSA Pre-Tax Eligible"}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              {IS_CANADA
+              {IS_UKRAINE
+                ? `Кожен Профілактор поставляється у ${state.name} з паспортом, гарантією та методичним посібником.`
+                : IS_EUROPE
+                ? `Itemized EUR invoice (HS 9506.91) emailed to ${state.name} buyers for private supplemental insurance or employer wellness budgets.`
+                : IS_CANADA
                 ? `Itemized CAD wellness equipment receipt emailed to ${state.name} buyers for benefits or CRA claims.`
                 : `Itemized USD receipt & printable LMN checklist for ${state.name} buyers (~25%–35% pre-tax savings with provider LMN).`}
             </p>
@@ -132,7 +225,7 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <CheckCircle2 className="h-6 w-6 text-amber-600" />
             <h2 className="mt-3 font-display text-lg font-extrabold text-slate-950">
-              Home &amp; Apartment Ready
+              {IS_UKRAINE ? "Готово для квартири й дому" : "Home & Apartment Ready"}
             </h2>
             <p className="mt-1 text-sm text-slate-600">{state.housingNote}</p>
           </div>
@@ -145,37 +238,72 @@ export function StateShippingView({
         >
           <div className="border-b border-slate-200 bg-slate-50 px-5 py-3">
             <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-slate-900">
-              {state.name} Delivery, Reimbursement &amp; Setup Quick Summary
+              {IS_UKRAINE
+                ? `${state.name}: коротка довідка щодо доставки, оплати та монтажу`
+                : `${state.name} Delivery, Reimbursement & Setup Quick Summary`}
             </h2>
           </div>
           <dl className="divide-y divide-slate-100 text-sm">
             {[
               {
-                label: "Current Dispatch Window",
-                value: `~2 weeks tracked courier delivery to ${state.majorCities.join(", ")} & all ${state.name} postal codes`,
+                label: IS_UKRAINE ? "Термін доставки" : "Current Dispatch Window",
+                value: IS_UKRAINE
+                  ? `${state.expressDays} через ${state.carrier} у ${state.majorCities.join(", ")} та всі населені пункти регіону ${state.name}`
+                  : IS_EUROPE
+                  ? `${state.expressDays} via ${state.carrier} to ${state.majorCities.join(", ")} & all ${state.name} postal codes`
+                  : `~2 weeks tracked courier delivery to ${state.majorCities.join(", ")} & all ${state.name} postal codes`,
               },
               {
-                label: "Post-New-Year Express Window",
-                value: `${state.expressDays} via ${state.carrier}`,
+                label: IS_UKRAINE
+                  ? "Відправка та пакування"
+                  : IS_EUROPE
+                  ? "Customs & Origin"
+                  : "Post-New-Year Express Window",
+                value: IS_UKRAINE
+                  ? "Пряма відправка з виробництва в Україні (розбірні секції ≤120 см) • 0 ₴ доплата"
+                  : IS_EUROPE
+                  ? "0% EU customs duty on HS 9506.91 (EU–Ukraine FTA) • €0 extra shipping"
+                  : `${state.expressDays} via ${state.carrier}`,
               },
               {
-                label: IS_CANADA ? "Provincial Tax Profile" : "State Tax Baseline",
+                label: IS_UKRAINE
+                  ? "Оплата та податки"
+                  : IS_EUROPE
+                  ? "Customs / VAT Profile"
+                  : IS_CANADA
+                  ? "Provincial Tax Profile"
+                  : "State Tax Baseline",
                 value: intel.taxRateLabel,
               },
               {
-                label: "Pre-Tax Reimbursement",
-                value: IS_CANADA
+                label: IS_UKRAINE
+                  ? "Документи та гарантія"
+                  : IS_EUROPE
+                  ? "Invoice & Wellness Budgets"
+                  : "Pre-Tax Reimbursement",
+                value: IS_UKRAINE
+                  ? "Офіційний паспорт виробу, методика та гарантія виробника в комплекті"
+                  : IS_EUROPE
+                  ? "Itemized EUR invoice on name for private supplemental insurance or employer wellness allowance"
+                  : IS_CANADA
                   ? "Canadian Extended Health Benefits / HSA / CRA Line 33099 itemized CAD receipt"
                   : "HSA / FSA pre-tax eligible (~25%–35% savings) with healthcare provider LMN",
               },
               {
-                label: "Available Widths",
-                value:
-                  "Standard 26 cm (≤100 kg / 220 lbs) & Reinforced Wide 30 cm (>100 kg / up to 330 lbs)",
+                label: IS_UKRAINE ? "Доступна ширина" : "Available Widths",
+                value: IS_UKRAINE
+                  ? "Стандарт 26 см (до 100 кг) та Посилена 30 см (>100 кг / до 150 кг)"
+                  : IS_EUROPE
+                  ? "Standard 26 cm (≤100 kg) & Reinforced Wide 30 cm (>100 kg / up to 150 kg)"
+                  : "Standard 26 cm (≤100 kg / 220 lbs) & Reinforced Wide 30 cm (>100 kg / up to 330 lbs)",
               },
               {
-                label: "Home Mounting Options",
-                value: `Free 16" wood-stud wall bracket included • Optional 4-Piece No-Drill Ladder Stand (+${standPriceLabel})`,
+                label: IS_UKRAINE ? "Варіанти монтажу" : "Home Mounting Options",
+                value: IS_UKRAINE
+                  ? `Настінне кріплення в комплекті • Додаткова розбірна стійка на 4 частини (+${standPriceLabel})`
+                  : IS_EUROPE
+                  ? `Free brick/concrete/wood wall bracket included • Optional 4-Piece No-Drill Ladder Stand (+${standPriceLabel})`
+                  : `Free 16" wood-stud wall bracket included • Optional 4-Piece No-Drill Ladder Stand (+${standPriceLabel})`,
               },
             ].map((row) => (
               <div
@@ -238,14 +366,18 @@ export function StateShippingView({
         <section className="mt-10 grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-display text-2xl font-black text-slate-950">
-              Verified Evminov Center Reviews for {state.region} Households
+              {IS_UKRAINE
+                ? `Перевірені відгуки про Центр Євмінова (${state.region})`
+                : `Verified Evminov Center Reviews for ${state.region} Households`}
             </h2>
             <p className="text-xs text-slate-600">
-              Unmodified 5★ Google Maps client evaluations from official Evminov methodology centers matched to common {state.region} routines.
+              {IS_UKRAINE
+                ? `Оригінальні 5★ відгуки клієнтів з Google Maps із офіційних центрів методики Євмінова.`
+                : `Unmodified 5★ Google Maps client evaluations from official Evminov methodology centers matched to common ${state.region} routines.`}
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {matchedReviews.map((rev) => {
-                const c = rev.copy.en;
+                const c = IS_UKRAINE ? rev.copy.uk : rev.copy.en;
                 return (
                   <div
                     key={rev.id}
@@ -271,7 +403,11 @@ export function StateShippingView({
                       </p>
                       <div className="mt-1 flex items-center justify-between gap-2 text-[10px]">
                         <span className="text-slate-400">
-                          {c.isTranslated ? "Translated from Google Maps review" : "Original Google Maps review"}
+                          {IS_UKRAINE
+                            ? "Відгук з Google Maps"
+                            : c.isTranslated
+                            ? "Translated from Google Maps review"
+                            : "Original Google Maps review"}
                         </span>
                         <a
                           href={rev.sourceUrl}
@@ -279,7 +415,7 @@ export function StateShippingView({
                           rel="noopener noreferrer"
                           className="font-bold text-teal-700 hover:underline"
                         >
-                          Verify on Google Maps ↗
+                          {IS_UKRAINE ? "Перевірити в Google Maps ↗" : "Verify on Google Maps ↗"}
                         </a>
                       </div>
                     </div>
@@ -291,10 +427,14 @@ export function StateShippingView({
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
             <h2 className="font-display text-lg font-black text-slate-950">
-              Recommended Protocols for {state.name} Buyers
+              {IS_UKRAINE
+                ? `Рекомендовані протоколи для покупців (${state.name})`
+                : `Recommended Protocols for ${state.name} Buyers`}
             </h2>
             <p className="mt-1 text-xs text-slate-600">
-              Explore head-up decompression setups tailored to households in {state.majorCities.slice(0, 3).join(", ")}.
+              {IS_UKRAINE
+                ? `Налаштування розвантаження хребта головою вгору для мешканців: ${state.majorCities.slice(0, 3).join(", ")}.`
+                : `Explore head-up decompression setups tailored to households in ${state.majorCities.slice(0, 3).join(", ")}.`}
             </p>
             <div className="mt-4 space-y-2.5">
               {intel.relevantProtocolLinks.map((lnk) => (
@@ -319,7 +459,9 @@ export function StateShippingView({
         {/* Popular Models for State */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-black text-slate-950">
-            Available Evminov Models Shipping to {state.name}
+            {IS_UKRAINE
+              ? `Доступні моделі Профілактора Євмінова для доставки у ${state.name}`
+              : `Available Evminov Models Shipping to ${state.name}`}
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {PRODUCTS.slice(0, 6).map((p) => (
@@ -335,12 +477,22 @@ export function StateShippingView({
                 </h3>
                 <p className="mt-2 flex-1 text-xs text-slate-600">{p.keyFeature}</p>
                 <p className="mt-3 text-sm font-black text-slate-950">
-                  {formatUSD(p.directPriceUsd)} Direct •{" "}
-                  <span className="text-teal-800">{formatUSD(p.expressPriceUsd)} Express</span>
+                  {IS_UKRAINE ? (
+                    <span className="text-teal-800">
+                      {formatUSD(p.directPriceUsd, DEFAULT_SITE_LOCALE)} Нова Пошта (1–3 дні)
+                    </span>
+                  ) : IS_EUROPE ? (
+                    <span className="text-teal-800">{formatUSD(p.directPriceUsd)} EU Direct (5–12d)</span>
+                  ) : (
+                    <>
+                      {formatUSD(p.directPriceUsd)} Direct •{" "}
+                      <span className="text-teal-800">{formatUSD(p.expressPriceUsd)} Express</span>
+                    </>
+                  )}
                 </p>
                 <Link
                   href={buildPrefilledOrderUrl({
-                    lang: "en",
+                    lang: DEFAULT_SITE_LOCALE,
                     product: p.slug,
                     shipping: "direct",
                     state: `${state.name} (${state.code})`,
@@ -348,7 +500,7 @@ export function StateShippingView({
                   })}
                   className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-teal-700 py-2.5 text-xs font-bold text-white hover:bg-teal-800"
                 >
-                  <span>Order to {state.code}</span>
+                  <span>{IS_UKRAINE ? `Замовити у ${state.name}` : `Order to ${state.code}`}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -359,7 +511,9 @@ export function StateShippingView({
         {/* State FAQs */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-black text-slate-950">
-            {state.name} Shipping &amp; Setup FAQ
+            {IS_UKRAINE
+              ? `${state.name}: часті запитання про доставку та монтаж`
+              : `${state.name} Shipping & Setup FAQ`}
           </h2>
           <div className="mt-4 space-y-3">
             {stateFaqs.map((f) => (
@@ -377,10 +531,14 @@ export function StateShippingView({
           </div>
         </section>
 
-        {/* Regional Sibling States/Provinces Directory */}
+        {/* Regional Sibling States/Provinces/Countries Directory */}
         <section className="mt-12 border-t border-slate-200 pt-8">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            {IS_CANADA
+            {IS_UKRAINE
+              ? `Інші міста регіону (${state.region}), куди доставляємо Новою Поштою`
+              : IS_EUROPE
+              ? `Other ${state.region} Destinations We Ship To`
+              : IS_CANADA
               ? "Other Canadian Provinces & Territories We Ship To"
               : `Nearby ${state.region} States We Ship To`}
           </h2>
@@ -398,12 +556,24 @@ export function StateShippingView({
               href="/shipping/"
               className="rounded-lg bg-slate-950 px-3 py-1.5 text-xs font-bold text-white"
             >
-              {IS_CANADA ? "All 13 Canadian Provinces →" : "All 50 US States →"}
+              {IS_UKRAINE
+                ? "Усі 24 міста України →"
+                : IS_EUROPE
+                ? "All 19 European Destinations →"
+                : IS_CANADA
+                ? "All 13 Canadian Provinces →"
+                : "All 50 US States →"}
             </Link>
           </div>
           <p className="mt-5 text-xs text-slate-500">
-            {IS_CANADA ? "Direct Canada Support:" : "Direct US Support:"} {SITE_CONFIG.phoneDisplay} •{" "}
-            {SITE_CONFIG.supportEmail}
+            {IS_UKRAINE
+              ? "Підтримка в Україні:"
+              : IS_EUROPE
+              ? "Direct Europe Support:"
+              : IS_CANADA
+              ? "Direct Canada Support:"
+              : "Direct US Support:"}{" "}
+            {SITE_CONFIG.phoneDisplay} • {SITE_CONFIG.supportEmail}
           </p>
         </section>
       </div>

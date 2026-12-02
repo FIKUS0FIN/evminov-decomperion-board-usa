@@ -4,16 +4,40 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Truck } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { CA_DELIVERY_COPY, US_DELIVERY_COPY } from "@/i18n/locales/home-part2";
+import {
+  CA_DELIVERY_COPY,
+  EU_DELIVERY_COPY,
+  UA_DELIVERY_COPY,
+  US_DELIVERY_COPY,
+} from "@/i18n/locales/home-part2";
 import { localizeCarrier, localizeTransitDays } from "@/i18n/locales/chrome";
 import { getLocalizedHref } from "@/lib/url";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
-import { IS_CANADA } from "@/lib/region-config";
+import { EU_COUNTRIES } from "@/data/eu-countries";
+import { UA_CITIES } from "@/data/ua-cities";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { sendGTMEvent } from "@/lib/gtm";
 
-const FEATURED_CODES = IS_CANADA
+const FEATURED_CODES = IS_UKRAINE
+  ? [
+      "KYIV",
+      "ODESA",
+      "LVIV",
+      "DNIPRO",
+      "KHARKIV",
+      "ZAPORIZHZHIA",
+      "VINNYTSIA",
+      "POLTAVA",
+      "IVANO_FRANKIVSK",
+      "TERNOPIL",
+      "UZHHOROD",
+      "CHERKASY",
+    ]
+  : IS_EUROPE
+  ? ["DE", "PL", "NL", "FR", "ES", "IT", "GB", "BE", "AT", "CZ", "CH", "RO"]
+  : IS_CANADA
   ? ["ON", "QC", "BC", "AB", "MB", "SK", "NS", "NB"]
   : ["CA", "TX", "FL", "NY", "WA", "IL", "CO", "AZ", "NC", "MA", "VA", "GA"];
 
@@ -26,10 +50,22 @@ export function InteractiveUsDeliverySection({
   title: string;
   subtitle: string;
 }) {
-  const c = IS_CANADA ? CA_DELIVERY_COPY[lang] : US_DELIVERY_COPY[lang];
-  const allLocations = IS_CANADA ? CA_PROVINCES : US_STATES;
+  const c = IS_UKRAINE
+    ? UA_DELIVERY_COPY[lang]
+    : IS_EUROPE
+    ? EU_DELIVERY_COPY[lang]
+    : IS_CANADA
+    ? CA_DELIVERY_COPY[lang]
+    : US_DELIVERY_COPY[lang];
+  const allLocations = IS_UKRAINE
+    ? UA_CITIES
+    : IS_EUROPE
+    ? EU_COUNTRIES
+    : IS_CANADA
+    ? CA_PROVINCES
+    : US_STATES;
   const [selectedSlug, setSelectedSlug] = useState(
-    IS_CANADA ? "ontario" : "california"
+    IS_UKRAINE ? "kyiv" : IS_EUROPE ? "germany" : IS_CANADA ? "ontario" : "california"
   );
   const selected =
     allLocations.find((st) => st.slug === selectedSlug) || allLocations[0];
@@ -121,7 +157,11 @@ export function InteractiveUsDeliverySection({
               <p className="text-xs text-slate-600">
                 {c.dispatchedFrom}{" "}
                 <strong className="text-slate-900">
-                  {IS_CANADA
+                  {IS_UKRAINE
+                    ? "Нова Пошта (відправка з виробництва в Україні)"
+                    : IS_EUROPE
+                    ? "Nova Post Europe / DHL / DPD (HS 9506.91)"
+                    : IS_CANADA
                     ? "UPS / Canada Post (HS 9506.91)"
                     : `${SITE_CONFIG.address.city}, CA`}
                 </strong>

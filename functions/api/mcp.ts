@@ -16,13 +16,13 @@ const TOOLS = [
   {
     name: "get_contact_and_shipping_info",
     description:
-      "Get verified Evminov Spine Systems (USA, Canada, Europe & Worldwide) contact details, WhatsApp support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, EU 5-12 day Direct dispatch ($0 extra, HS 9506.91 duty-free origin), and Worldwide +$65 USD (+$90 CAD) air courier timelines.",
+      "Get verified Evminov Spine Systems (USA, Canada, Europe & Worldwide) contact details, WhatsApp support, patents, 1-year warranty, 60-day trial, HSA/FSA & Canadian Benefits notes, EU 5-12 day Direct dispatch (€0 / $0 extra, HS 9506.91 duty-free origin), and Worldwide +$65 USD (+$90 CAD / +€60 EUR) air courier timelines.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "list_evminov_boards",
     description:
-      "List the official North American demountable Evminov folding boards (3-Piece 230-245 cm & 2-Piece Spine Toothbrush) with exact Standard 26 cm & Reinforced Wide 30 cm regional pricing (USD on US / CAD on Canada), finishes, and URLs.",
+      "List the official demountable Evminov folding boards (3-Piece 230-245 cm & 2-Piece Spine Toothbrush) with exact Standard 26 cm & Reinforced Wide 30 cm regional pricing (USD on US / CAD on Canada / EUR on Europe evminov.shop / UAH on Ukraine evminovsboard.kyiv.ua), finishes, and URLs.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -84,7 +84,7 @@ const TOOLS = [
   {
     name: "create_evminov_checkout_session",
     description:
-      "Create a structured ACP checkout quote and pre-filled 1-click order session URL for a 2-Piece or 3-Piece Evminov Spine Decompression Board (Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish, Direct or Express) plus optional official accessories in USD (US) or CAD (Canada).",
+      "Create a structured ACP checkout quote and pre-filled 1-click order session URL for a 2-Piece or 3-Piece Evminov Spine Decompression Board (Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish, Direct or Express) plus optional official accessories in USD (US), CAD (Canada), or EUR (Europe).",
     inputSchema: {
       type: "object",
       properties: {
@@ -183,11 +183,14 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
       const height = Math.max(48, Math.min(84, Number(args.heightInches || 70)));
       const angle = Math.max(8, Math.min(35, Number(args.angleDegrees || 15)));
       const compact2Piece = Boolean(args.needsCompact2Piece);
-      const rawLang = String(args.lang || "en").toLowerCase().slice(0, 2);
-      const localePrefix =
-        rawLang !== "en" && (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(rawLang)
-          ? `/${rawLang}`
-          : "";
+      const rawLang = String(args.lang || (cfg.isUkraine ? "uk" : "en")).toLowerCase().slice(0, 2);
+      const localePrefix = cfg.isUkraine
+        ? rawLang === "ru"
+          ? "/ru"
+          : ""
+        : rawLang !== "en" && (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(rawLang)
+        ? `/${rawLang}`
+        : "";
 
       const rad = (angle * Math.PI) / 180;
       const netTractionLbs = Math.max(
@@ -268,11 +271,14 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
       const width: "standard" | "wide" = args.width === "wide" ? "wide" : "standard";
       const finish: "light" | "dark" = args.finish === "dark" ? "dark" : "light";
       const shipping: "direct" | "express" = args.shipping === "express" ? "express" : "direct";
-      const rawLang = String(args.lang || "en").toLowerCase().slice(0, 2);
-      const localePrefix =
-        rawLang !== "en" && (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(rawLang)
-          ? `/${rawLang}`
-          : "";
+      const rawLang = String(args.lang || (cfg.isUkraine ? "uk" : "en")).toLowerCase().slice(0, 2);
+      const localePrefix = cfg.isUkraine
+        ? rawLang === "ru"
+          ? "/ru"
+          : ""
+        : rawLang !== "en" && (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(rawLang)
+        ? `/${rawLang}`
+        : "";
 
       const board = products.find((p) => p.slug === slug) || products[0];
       const boardPrice =

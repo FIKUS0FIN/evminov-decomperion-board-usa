@@ -331,11 +331,17 @@ export function GoogleTagManager() {
             const targetUrl = new URL(href);
             const isEvminovSister =
               targetUrl.hostname.includes("evminovusa.com") ||
-              targetUrl.hostname.includes("evminovcanada.com");
+              targetUrl.hostname.includes("evminovcanada.com") ||
+              targetUrl.hostname.includes("evminov.shop") ||
+              targetUrl.hostname.includes("evminovsboard.kyiv.ua");
             if (isEvminovSister && targetUrl.hostname !== window.location.hostname) {
               sendGTMEvent("store_region_switch", {
                 target_store: targetUrl.hostname.includes("evminovcanada.com")
                   ? "CA"
+                  : targetUrl.hostname.includes("evminov.shop")
+                  ? "EU"
+                  : targetUrl.hostname.includes("evminovsboard.kyiv.ua")
+                  ? "UA"
                   : "US",
                 location: trackLocation,
                 click_location: currentPath,
@@ -414,7 +420,8 @@ export function GoogleTagManager() {
         } else if (
           href.startsWith("http") &&
           !href.includes("evminovusa.com") &&
-          !href.includes("evminovcanada.com")
+          !href.includes("evminovcanada.com") &&
+          !href.includes("evminov.shop")
         ) {
           sendGTMEvent("click_external", {
             external_url: href,

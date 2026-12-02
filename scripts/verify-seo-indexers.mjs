@@ -8,13 +8,22 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-const IS_CANADA = process.env.NEXT_PUBLIC_SITE_REGION?.toUpperCase() === "CA";
+const SITE_REGION = process.env.NEXT_PUBLIC_SITE_REGION?.toUpperCase();
+const IS_CANADA = SITE_REGION === "CA";
+const IS_EUROPE = SITE_REGION === "EU";
+const IS_UKRAINE = SITE_REGION === "UA";
 const CANONICAL_ORIGIN = IS_CANADA
   ? "https://evminovcanada.com"
+  : IS_EUROPE
+  ? "https://evminov.shop"
+  : IS_UKRAINE
+  ? "https://evminovsboard.kyiv.ua"
   : "https://evminovusa.com";
 const ALLOWED_HREFLANG_ORIGINS = [
   "https://evminovusa.com",
   "https://evminovcanada.com",
+  "https://evminov.shop",
+  "https://evminovsboard.kyiv.ua",
 ];
 const OUT_DIR = path.resolve(process.cwd(), "out");
 const INDEXNOW_KEY = "e7f4b29c1a8345d0b6e9c2f1a8d7304b";
@@ -71,9 +80,13 @@ function expectedLangForPath(pathname) {
   if (pathname === "/de/" || pathname.startsWith("/de/")) return "de";
   if (pathname === "/pl/" || pathname.startsWith("/pl/")) return "pl";
   if (pathname === "/nl/" || pathname.startsWith("/nl/")) return "nl";
+  if (pathname === "/it/" || pathname.startsWith("/it/")) return "it";
+  if (pathname === "/cs/" || pathname.startsWith("/cs/")) return "cs";
+  if (pathname === "/sk/" || pathname.startsWith("/sk/")) return "sk";
+  if (pathname === "/ro/" || pathname.startsWith("/ro/")) return "ro";
   if (pathname === "/uk/" || pathname.startsWith("/uk/")) return "uk";
   if (pathname === "/ru/" || pathname.startsWith("/ru/")) return "ru";
-  return "en";
+  return IS_UKRAINE ? "uk" : "en";
 }
 
 const ISO_8601_DATE_OR_DATETIME_RE =
@@ -370,27 +383,35 @@ function auditHtml(html, expectedCanonical, relContext) {
 
   // 5. Reciprocal & self-referencing hreflang checks
   const isStatePage = /^\/shipping\/[^/]+\/$/.test(parsed.pathname);
+  const isHomepage = /^\/(?:(?:es|fr|de|pl|nl|uk|ru|it|cs|sk|ro)\/)?$/.test(parsed.pathname);
   const requiredHreflangs = isStatePage
-    ? [IS_CANADA ? "en-CA" : "en-US", "x-default"]
+    ? [IS_UKRAINE ? "uk-UA" : IS_CANADA ? "en-CA" : IS_EUROPE ? "en-GB" : "en-US", "x-default"]
     : [
         "en-US",
         "en-CA",
+        "en-GB",
+        "en-IE",
         "es-US",
+        "es-ES",
         "fr-CA",
         "fr-US",
+        "fr-FR",
+        "fr-BE",
         "de-DE",
-        "de-US",
+        "de-AT",
+        "de-CH",
         "pl-PL",
-        "pl-US",
         "nl-NL",
         "nl-BE",
-        "nl-US",
         "uk-UA",
+        "uk-PL",
         "uk-US",
         "uk-CA",
+        "ru-UA",
         "ru",
         "ru-US",
         "ru-CA",
+        ...(isHomepage ? ["it-IT", "it-CH", "cs-CZ", "sk-SK", "ro-RO"] : []),
         "x-default",
       ];
 
@@ -588,15 +609,30 @@ async function runStaticAudit() {
   }
   const urls = extractLocsFromSitemapXml(xml);
 
-  if (urls.length < 180) {
-    recordError("Sitemap", `Expected at least 180 canonical URLs in out/sitemap.xml, found ${urls.length}`);
+  const minSitemapUrls = IS_UKRAINE ? 150 : 180;
+  if (urls.length < minSitemapUrls) {
+    recordError("Sitemap", `Expected at least ${minSitemapUrls} canonical URLs in out/sitemap.xml, found ${urls.length}`);
   }
 
-  if (IS_CANADA) {
+  if (IS_UKRAINE) {
     for (const url of urls) {
       const p = new URL(url).pathname;
-      if (/^\/(?:es|de|pl|nl)(?:\/|$)/.test(p)) {
+      if (/^\/(?:en|es|fr|de|pl|nl|uk|it|cs|sk|ro)(?:\/|$)/.test(p)) {
+        recordError("UkraineLocales", `Ukraine sitemap must not emit foreign or /uk/ route: ${url}`);
+      }
+    }
+  } else if (IS_CANADA) {
+    for (const url of urls) {
+      const p = new URL(url).pathname;
+      if (/^\/(?:es|de|pl|nl|it|cs|sk|ro)(?:\/|$)/.test(p)) {
         recordError("CanadaLocales", `Canada sitemap must not emit retired locale route: ${url}`);
+      }
+    }
+  } else if (!IS_EUROPE) {
+    for (const url of urls) {
+      const p = new URL(url).pathname;
+      if (/^\/(?:de|pl|nl|it|cs|sk|ro)(?:\/|$)/.test(p)) {
+        recordError("UsLocales", `US sitemap must not emit EU-only locale route: ${url}`);
       }
     }
   }
@@ -604,14 +640,22 @@ async function runStaticAudit() {
   const merchantFeedPath = path.join(OUT_DIR, "merchant-feed.xml");
   if (fs.existsSync(merchantFeedPath)) {
     const feedXml = fs.readFileSync(merchantFeedPath, "utf8");
-    const expectedCountry = IS_CANADA ? "CA" : "US";
-    const oppositeCountry = IS_CANADA ? "US" : "CA";
-    const expectedCurrency = IS_CANADA ? "CAD" : "USD";
+    const expectedCountry = IS_UKRAINE ? "UA" : IS_CANADA ? "CA" : IS_EUROPE ? "DE" : "US";
+    const forbiddenCountries = IS_UKRAINE
+      ? ["US", "CA", "DE"]
+      : IS_CANADA
+      ? ["US", "DE"]
+      : IS_EUROPE
+      ? ["US", "CA"]
+      : ["CA", "DE"];
+    const expectedCurrency = IS_UKRAINE ? "UAH" : IS_CANADA ? "CAD" : IS_EUROPE ? "EUR" : "USD";
     if (!feedXml.includes(`<g:country>${expectedCountry}</g:country>`)) {
       recordError("MerchantFeed", `out/merchant-feed.xml missing <g:country>${expectedCountry}</g:country>`);
     }
-    if (feedXml.includes(`<g:country>${oppositeCountry}</g:country>`)) {
-      recordError("MerchantFeed", `out/merchant-feed.xml must not contain <g:country>${oppositeCountry}</g:country>`);
+    for (const forbidden of forbiddenCountries) {
+      if (feedXml.includes(`<g:country>${forbidden}</g:country>`)) {
+        recordError("MerchantFeed", `out/merchant-feed.xml must not contain <g:country>${forbidden}</g:country>`);
+      }
     }
     if (!feedXml.includes(` ${expectedCurrency}</g:price>`)) {
       recordError("MerchantFeed", `out/merchant-feed.xml missing ${expectedCurrency} pricing`);

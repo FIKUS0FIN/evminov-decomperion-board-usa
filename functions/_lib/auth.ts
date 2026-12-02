@@ -5,13 +5,19 @@ export interface AuthEnv {
   ADMIN_EMAILS?: string;
   RESEND_API_KEY?: string;
   RESEND_API_KEY_CA?: string;
+  RESEND_API_KEY_EU?: string;
+  RESEND_API_KEY_UA?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   STRIPE_SECRET_KEY?: string;
   GA4_MEASUREMENT_ID?: string;
   GA4_MEASUREMENT_ID_CA?: string;
+  GA4_MEASUREMENT_ID_EU?: string;
+  GA4_MEASUREMENT_ID_UA?: string;
   GA4_API_SECRET?: string;
   GA4_API_SECRET_CA?: string;
+  GA4_API_SECRET_EU?: string;
+  GA4_API_SECRET_UA?: string;
   META_PIXEL_ID?: string;
   META_CAPI_ACCESS_TOKEN?: string;
   META_TEST_EVENT_CODE?: string;
@@ -21,12 +27,16 @@ export interface AuthEnv {
 
 export interface RegionalEmailConfig {
   isCanada: boolean;
+  isEurope: boolean;
+  isUkraine: boolean;
+  region: "US" | "CA" | "EU" | "UA";
   apiKey: string | undefined;
   siteOrigin: string;
   ordersEmail: string;
   supportEmail: string;
   fromOrders: string;
   fromPortal: string;
+  replyTo?: string;
   brandHeader: string;
   threadDomain: string;
 }
@@ -37,9 +47,15 @@ export function getRegionalEmailConfig(
 ): RegionalEmailConfig {
   const host = new URL(request.url).hostname.toLowerCase();
   const isCanada = host === "evminovcanada.com" || host.endsWith(".evminovcanada.com");
+  const isEurope = host === "evminov.shop" || host.endsWith(".evminov.shop");
+  const isUkraine =
+    host === "evminovsboard.kyiv.ua" || host.endsWith(".evminovsboard.kyiv.ua");
   if (isCanada) {
     return {
       isCanada: true,
+      isEurope: false,
+      isUkraine: false,
+      region: "CA",
       apiKey: env.RESEND_API_KEY_CA || env.RESEND_API_KEY,
       siteOrigin: "https://evminovcanada.com",
       ordersEmail: "orders@evminovcanada.com",
@@ -50,8 +66,55 @@ export function getRegionalEmailConfig(
       threadDomain: "evminovcanada.com",
     };
   }
+  if (isEurope) {
+    const hasEuResendKey = Boolean(String(env.RESEND_API_KEY_EU || "").trim());
+    return {
+      isCanada: false,
+      isEurope: true,
+      isUkraine: false,
+      region: "EU",
+      apiKey: hasEuResendKey ? env.RESEND_API_KEY_EU : env.RESEND_API_KEY,
+      siteOrigin: "https://evminov.shop",
+      ordersEmail: "orders@evminov.shop",
+      supportEmail: "support@evminov.shop",
+      fromOrders: hasEuResendKey
+        ? "Evminov Spine Systems Europe <orders@evminov.shop>"
+        : "Evminov Spine Systems Europe <orders@evminovusa.com>",
+      fromPortal: hasEuResendKey
+        ? "Evminov Europe Patient Portal <orders@evminov.shop>"
+        : "Evminov Europe Patient Portal <orders@evminovusa.com>",
+      replyTo: "support@evminov.shop",
+      brandHeader: "EVMINOV SPINE SYSTEMS EUROPE",
+      threadDomain: "evminov.shop",
+    };
+  }
+  if (isUkraine) {
+    const hasUaResendKey = Boolean(String(env.RESEND_API_KEY_UA || "").trim());
+    return {
+      isCanada: false,
+      isEurope: false,
+      isUkraine: true,
+      region: "UA",
+      apiKey: hasUaResendKey ? env.RESEND_API_KEY_UA : env.RESEND_API_KEY,
+      siteOrigin: "https://evminovsboard.kyiv.ua",
+      ordersEmail: "orders@evminovsboard.kyiv.ua",
+      supportEmail: "support@evminovsboard.kyiv.ua",
+      fromOrders: hasUaResendKey
+        ? "Evminov Україна <orders@evminovsboard.kyiv.ua>"
+        : "Evminov Україна <orders@evminovusa.com>",
+      fromPortal: hasUaResendKey
+        ? "Кабінет клієнта Evminov Україна <orders@evminovsboard.kyiv.ua>"
+        : "Кабінет клієнта Evminov Україна <orders@evminovusa.com>",
+      replyTo: "support@evminovsboard.kyiv.ua",
+      brandHeader: "EVMINOV SPINE SYSTEMS UKRAINE",
+      threadDomain: "evminovsboard.kyiv.ua",
+    };
+  }
   return {
     isCanada: false,
+    isEurope: false,
+    isUkraine: false,
+    region: "US",
     apiKey: env.RESEND_API_KEY,
     siteOrigin: "https://evminovusa.com",
     ordersEmail: "orders@evminovusa.com",

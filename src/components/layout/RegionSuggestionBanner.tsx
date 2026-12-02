@@ -4,18 +4,29 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Globe2, X } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE, type SiteRegion } from "@/lib/region-config";
 import { getCrossRegionStoreUrl, getRegionalHreflang } from "@/lib/url";
 import { sendGTMEvent } from "@/lib/gtm";
 
 const GEO_BANNER_DISMISSED_KEY = "evminov_geo_banner_dismissed";
 const BOT_UA_RE = /bot|crawl|spider|googlebot|bingbot|slurp|duckduckbot/i;
 
+const EUROPEAN_COUNTRY_CODES = new Set([
+  "DE", "PL", "NL", "FR", "ES", "IT", "GB", "UK", "BE", "AT",
+  "CZ", "SK", "CH", "IE", "PT", "SE", "DK", "FI", "NO",
+  "RO", "HU", "BG", "HR", "SI", "LT", "LV", "EE", "GR", "LU",
+  "MT", "CY",
+]);
+
 interface BannerCopy {
   toCanadaText: string;
   toCanadaCta: string;
   toUsaText: string;
   toUsaCta: string;
+  toEuropeText: string;
+  toEuropeCta: string;
+  toUkraineText: string;
+  toUkraineCta: string;
   dismissAria: string;
 }
 
@@ -27,6 +38,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Shopping from the United States? Switch to our US store for USD pricing, Glendale CA support & HSA/FSA LMN reimbursement tools.",
     toUsaCta: "🇺🇸 Switch to evminovusa.com (USD)",
+    toEuropeText:
+      "Shopping from Europe or the UK? Switch to our European store for EUR pricing, 5–12 day EU Direct delivery & 0% EU customs duty (HS 9506.91).",
+    toEuropeCta: "🇪🇺 Switch to evminov.shop (EUR)",
+    toUkraineText:
+      "Shopping from Ukraine? Switch to our Ukrainian store for UAH pricing, Nova Poshta 1–3 day delivery & Kyiv/Odesa support.",
+    toUkraineCta: "🇺🇦 Switch to evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Dismiss store region suggestion",
   },
   es: {
@@ -36,6 +53,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "¿Compras desde Estados Unidos? Cambia a nuestra tienda de EE. UU. para ver precios en USD, soporte en Glendale CA y herramientas HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Ir a evminovusa.com (USD)",
+    toEuropeText:
+      "¿Compras desde España o Europa? Cambia a nuestra tienda europea para ver precios en EUR, envío directo en 5–12 días y 0% arancel UE.",
+    toEuropeCta: "🇪🇺 Ir a evminov.shop (EUR)",
+    toUkraineText:
+      "¿Compras desde Ucrania? Cambia a nuestra tienda ucraniana con precios en UAH (₴) y entrega por Nova Poshta en 1–3 días.",
+    toUkraineCta: "🇺🇦 Ir a evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Cerrar sugerencia de tienda regional",
   },
   fr: {
@@ -45,6 +68,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Vous commandez depuis les États-Unis ? Passez à notre boutique US : prix en USD, support à Glendale CA et outils de remboursement HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Aller sur evminovusa.com (USD)",
+    toEuropeText:
+      "Vous commandez depuis l'Europe ? Passez à notre boutique européenne : prix en EUR, livraison directe 5–12 jours et 0 % de droits de douane UE.",
+    toEuropeCta: "🇪🇺 Aller sur evminov.shop (EUR)",
+    toUkraineText:
+      "Vous commandez depuis l'Ukraine ? Passez à notre boutique ukrainienne en UAH (₴) avec livraison Nova Poshta sous 1–3 jours.",
+    toUkraineCta: "🇺🇦 Aller sur evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Fermer la suggestion de boutique régionale",
   },
   de: {
@@ -54,6 +83,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Sie bestellen aus den USA? Wechseln Sie in unseren US-Shop für USD-Preise, Support aus Glendale CA & HSA/FSA-LMN-Belege.",
     toUsaCta: "🇺🇸 Zu evminovusa.com (USD)",
+    toEuropeText:
+      "Sie bestellen aus Deutschland, Österreich, der Schweiz oder der EU? Wechseln Sie zu unserem Europa-Shop mit EUR-Preisen, 5–12 Tagen Direktversand & 0 % EU-Zoll.",
+    toEuropeCta: "🇪🇺 Zu evminov.shop (EUR)",
+    toUkraineText:
+      "Sie bestellen aus der Ukraine? Wechseln Sie in unseren Ukraine-Shop mit UAH-Preisen (₴) & Nova Poshta 1–3 Tagen Versand.",
+    toUkraineCta: "🇺🇦 Zu evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Regionale Shop-Empfehlung schließen",
   },
   pl: {
@@ -63,6 +98,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Zamawiasz z USA? Przejdź do sklepu w USA po ceny w USD, wsparcie z Glendale CA oraz dokumenty HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Przejdź na evminovusa.com (USD)",
+    toEuropeText:
+      "Zamawiasz z Polski lub UE? Przejdź do sklepu europejskiego: ceny w EUR, bezpośrednia wysyłka w 5–12 dni roboczych i 0% cła UE (HS 9506.91).",
+    toEuropeCta: "🇪🇺 Przejdź na evminov.shop (EUR)",
+    toUkraineText:
+      "Zamawiasz z Ukrainy? Przejdź do sklepu ukraińskiego z cenami w UAH (₴) i dostawą Nova Poshta w 1–3 dni.",
+    toUkraineCta: "🇺🇦 Przejdź na evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Zamknij sugestię sklepu regionalnego",
   },
   nl: {
@@ -72,6 +113,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Bestelt u vanuit de VS? Schakel over naar onze Amerikaanse winkel voor USD-prijzen, Glendale CA-support & HSA/FSA LMN-formulieren.",
     toUsaCta: "🇺🇸 Ga naar evminovusa.com (USD)",
+    toEuropeText:
+      "Bestelt u vanuit Nederland, België of Europa? Schakel naar onze Europese winkel: EUR-prijzen, 5–12 werkdagen EU Direct & 0% EU-invoerrechten.",
+    toEuropeCta: "🇪🇺 Ga naar evminov.shop (EUR)",
+    toUkraineText:
+      "Bestelt u vanuit Oekraïne? Schakel naar onze Oekraïense winkel voor UAH-prijzen (₴) en Nova Poshta-levering binnen 1–3 dagen.",
+    toUkraineCta: "🇺🇦 Ga naar evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Suggestie voor regionale winkel sluiten",
   },
   uk: {
@@ -81,6 +128,12 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Замовляєте зі США? Перейдіть до американського магазину: ціни в USD, підтримка в Glendale CA та інструменти для HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Перейти на evminovusa.com (USD)",
+    toEuropeText:
+      "Замовляєте з Європи? Перейдіть до європейського магазину: ціни в EUR, пряма доставка за 5–12 робочих днів і 0% мита ЄС.",
+    toEuropeCta: "🇪🇺 Перейти на evminov.shop (EUR)",
+    toUkraineText:
+      "Замовляєте з України? Перейдіть на український сайт: прямі ціни в гривнях (₴ UAH), Нова Пошта 1–3 дні та самовивіз у Києві й Одесі.",
+    toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Закрити підказку регіонального магазину",
   },
   ru: {
@@ -90,13 +143,19 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUsaText:
       "Заказываете из США? Переключитесь на американский магазин: цены в USD, поддержка в Glendale CA и документы для HSA/FSA LMN.",
     toUsaCta: "🇺🇸 Перейти на evminovusa.com (USD)",
+    toEuropeText:
+      "Заказываете из Европы? Переключитесь на европейский магазин: цены в EUR, прямая доставка за 5–12 рабочих дней и 0% пошлины ЕС.",
+    toEuropeCta: "🇪🇺 Перейти на evminov.shop (EUR)",
+    toUkraineText:
+      "Заказываете из Украины? Переключитесь на украинский сайт: прямые цены в гривнах (₴ UAH), Новая Почта 1–3 дня и самовывоз в Киеве и Одессе.",
+    toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
     dismissAria: "Закрыть подсказку регионального магазина",
   },
 };
 
 export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
   const pathname = usePathname() || "/";
-  const [suggestedRegion, setSuggestedRegion] = useState<"CA" | "US" | null>(null);
+  const [suggestedRegion, setSuggestedRegion] = useState<SiteRegion | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -124,7 +183,11 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
         const country = data.country.toUpperCase();
         if (!IS_CANADA && country === "CA") {
           setSuggestedRegion("CA");
-        } else if (IS_CANADA && country === "US") {
+        } else if (!IS_UKRAINE && country === "UA") {
+          setSuggestedRegion("UA");
+        } else if (!IS_EUROPE && EUROPEAN_COUNTRY_CODES.has(country)) {
+          setSuggestedRegion("EU");
+        } else if ((IS_CANADA || IS_EUROPE || IS_UKRAINE) && country === "US") {
           setSuggestedRegion("US");
         }
       })
@@ -142,9 +205,21 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
   const copy = BANNER_COPY[lang];
   const targetHref = getCrossRegionStoreUrl(pathname, lang, suggestedRegion);
   const message =
-    suggestedRegion === "CA" ? copy.toCanadaText : copy.toUsaText;
+    suggestedRegion === "CA"
+      ? copy.toCanadaText
+      : suggestedRegion === "EU"
+      ? copy.toEuropeText
+      : suggestedRegion === "UA"
+      ? copy.toUkraineText
+      : copy.toUsaText;
   const ctaLabel =
-    suggestedRegion === "CA" ? copy.toCanadaCta : copy.toUsaCta;
+    suggestedRegion === "CA"
+      ? copy.toCanadaCta
+      : suggestedRegion === "EU"
+      ? copy.toEuropeCta
+      : suggestedRegion === "UA"
+      ? copy.toUkraineCta
+      : copy.toUsaCta;
 
   const handleDismiss = () => {
     setSuggestedRegion(null);

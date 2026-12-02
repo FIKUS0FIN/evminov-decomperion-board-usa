@@ -4,13 +4,15 @@ export interface ServerConversionInput {
   request: Request;
   env: AuthEnv;
   isCanada: boolean;
+  isEurope?: boolean;
+  isUkraine?: boolean;
   siteOrigin: string;
   orderRef: string;
   mode: string;
   productSlug: string;
   productName: string;
   totalUsd: number;
-  currency: "USD" | "CAD";
+  currency: "USD" | "CAD" | "EUR" | "UAH";
   email: string;
   phone: string;
   name: string;
@@ -199,17 +201,27 @@ export function extractAttributionFromNotes(
 
 const DEFAULT_GA4_MEASUREMENT_ID_US = "G-9SCC22BSS9";
 const DEFAULT_GA4_MEASUREMENT_ID_CA = "G-C5BKFLJSWK";
+const DEFAULT_GA4_MEASUREMENT_ID_EU = "";
+const DEFAULT_GA4_MEASUREMENT_ID_UA = "";
 
 export async function sendGa4MeasurementEvent(
   input: ServerConversionInput
 ): Promise<{ sent: boolean; skipped?: boolean; status?: number }> {
   const measurementId = String(
-    (input.isCanada
+    (input.isUkraine
+      ? input.env.GA4_MEASUREMENT_ID_UA || DEFAULT_GA4_MEASUREMENT_ID_UA
+      : input.isEurope
+      ? input.env.GA4_MEASUREMENT_ID_EU || DEFAULT_GA4_MEASUREMENT_ID_EU
+      : input.isCanada
       ? input.env.GA4_MEASUREMENT_ID_CA || DEFAULT_GA4_MEASUREMENT_ID_CA
       : input.env.GA4_MEASUREMENT_ID || DEFAULT_GA4_MEASUREMENT_ID_US) || ""
   ).trim();
   const apiSecret = String(
-    (input.isCanada
+    (input.isUkraine
+      ? input.env.GA4_API_SECRET_UA || input.env.GA4_API_SECRET
+      : input.isEurope
+      ? input.env.GA4_API_SECRET_EU || input.env.GA4_API_SECRET
+      : input.isCanada
       ? input.env.GA4_API_SECRET_CA || input.env.GA4_API_SECRET
       : input.env.GA4_API_SECRET) || ""
   ).trim();
@@ -233,7 +245,7 @@ export async function sendGa4MeasurementEvent(
     lead_channel: classification.leadChannel,
     product_slug: input.productSlug,
     shipping_mode: input.shipping,
-    site_region: input.isCanada ? "CA" : "US",
+    site_region: input.isUkraine ? "UA" : input.isEurope ? "EU" : input.isCanada ? "CA" : "US",
     locale: input.locale,
     tracking_source: "server_mp",
     engagement_time_msec: 1,
@@ -332,7 +344,7 @@ export async function sendMetaCapiEvent(
       content_ids: [input.productSlug],
       content_type: "product",
       lead_channel: classification.leadChannel,
-      site_region: input.isCanada ? "CA" : "US",
+      site_region: input.isUkraine ? "UA" : input.isEurope ? "EU" : input.isCanada ? "CA" : "US",
     },
   };
 

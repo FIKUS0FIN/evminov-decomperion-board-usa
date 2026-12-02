@@ -1,10 +1,52 @@
 import type { Metadata } from "next";
 import { LOCALES, LOCALE_META, Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 
+const EU_OG_LOCALE: Record<Locale, string> = {
+  en: "en_GB",
+  de: "de_DE",
+  pl: "pl_PL",
+  nl: "nl_NL",
+  fr: "fr_FR",
+  es: "es_ES",
+  uk: "uk_UA",
+  ru: "ru_RU",
+};
+
+const UA_OG_LOCALE: Record<Locale, string> = {
+  en: "uk_UA",
+  es: "uk_UA",
+  fr: "uk_UA",
+  de: "uk_UA",
+  pl: "uk_UA",
+  nl: "uk_UA",
+  uk: "uk_UA",
+  ru: "ru_UA",
+};
+
 function regionalizeMetaText(raw: string): string {
+  if (IS_UKRAINE) {
+    return raw
+      .replace(/\b50 US states\b/gi, "всі області України")
+      .replace(/\bUS & Canada\b/gi, "Україна")
+      .replace(/\bGlendale CA\b/gi, "Київ та Україна")
+      .replace(/\bEvminov USA\b/gi, "Evminov Україна");
+  }
+  if (IS_EUROPE) {
+    return raw
+      .replace(/\b50 US states\b/gi, "EU & UK")
+      .replace(/\bUS & Canada\b/gi, "Europe & UK")
+      .replace(/Glendale CA express or direct delivery/gi, "EU Direct 5–12 day workshop delivery")
+      .replace(/\bGlendale CA\b/gi, "EU Direct")
+      .replace(/\bDirect US delivery\b/gi, "EU Direct delivery")
+      .replace(/\bUS delivery\b/gi, "EU delivery")
+      .replace(/\bLetter of Medical Necessity\s*\(LMN\)/gi, "itemized EUR invoice")
+      .replace(/\bHSA\/FSA\b/g, "EUR Invoice / 0% EU Duty")
+      .replace(/\bLMN\b/g, "EUR Invoice")
+      .replace(/\bEvminov USA\b/gi, "Evminov Europe");
+  }
   if (!IS_CANADA) return raw;
   return raw
     .replace(/\b50 US states\b/gi, "13 Canadian provinces")
@@ -24,6 +66,8 @@ function cleanPageTitle(rawTitle: string): string {
     .replace(/\s*\|\s*Evminov Board\s*$/i, "")
     .replace(/\s*\|\s*Evminov USA\s*$/i, "")
     .replace(/\s*\|\s*Evminov Canada\s*$/i, "")
+    .replace(/\s*\|\s*Evminov Europe\s*$/i, "")
+    .replace(/\s*\|\s*Evminov Україна\s*$/i, "")
     .replace(/\s*\|\s*Evminov\s*$/i, "")
     .trim();
 }
@@ -49,7 +93,11 @@ export function buildPageMetadata(options: {
   const canonical = getCanonicalUrl(options.path, options.lang);
   const title = cleanPageTitle(regionalizeMetaText(options.title));
   const description = cleanMetaDescription(regionalizeMetaText(options.description));
-  const ogLocale = IS_CANADA
+  const ogLocale = IS_UKRAINE
+    ? UA_OG_LOCALE[options.lang]
+    : IS_EUROPE
+    ? EU_OG_LOCALE[options.lang]
+    : IS_CANADA
     ? `${options.lang}_CA`
     : LOCALE_META[options.lang].ogLocale;
   const ogImage = options.image

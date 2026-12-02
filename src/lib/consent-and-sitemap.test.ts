@@ -6,6 +6,8 @@ import { GET as getMerchantFeed } from "@/app/merchant-feed.xml/route";
 import { getProductPrice, OFFICIAL_ACCESSORIES, PRODUCTS } from "@/data/products";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
+import { EU_COUNTRIES } from "@/data/eu-countries";
+import { UA_CITIES } from "@/data/ua-cities";
 import { getStateRegionalIntelligence } from "@/lib/state-shipping-enrichment";
 
 describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed", () => {
@@ -31,14 +33,15 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
 
     const nonWatchUrls = [
       "https://evminovusa.com/",
+      "https://evminovusa.com/es/",
       "https://evminovusa.com/fr/",
-      "https://evminovusa.com/pl/",
+      "https://evminovusa.com/uk/",
       "https://evminovusa.com/ru/",
       "https://evminovusa.com/centers/",
       "https://evminovusa.com/ru/centers/",
       "https://evminovusa.com/products/2-piece-folding-board/",
-      "https://evminovusa.com/pl/products/3-piece-travel-board/",
-      "https://evminovusa.com/nl/products/2-piece-folding-board/",
+      "https://evminovusa.com/es/products/3-piece-travel-board/",
+      "https://evminovusa.com/fr/products/2-piece-folding-board/",
       "https://evminovusa.com/watch/",
       "https://evminovusa.com/ru/watch/",
     ];
@@ -46,6 +49,11 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
       const entry = entries.find((e) => e.url === targetUrl);
       expect(entry).toBeDefined();
       expect(entry?.videos).toBeUndefined();
+    }
+
+    // EU-only locales (de, pl, nl) are consolidated on evminov.shop and excluded from US sitemap
+    for (const entry of entries) {
+      expect(new URL(entry.url).pathname).not.toMatch(/^\/(?:de|pl|nl)(?:\/|$)/);
     }
 
     const expectedWatchPages: Array<{ url: string; videoId: string }> = [
@@ -66,7 +74,7 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
         videoId: "fP-biAHusGs",
       },
       {
-        url: "https://evminovusa.com/pl/watch/wall-mounting-setup-guide/",
+        url: "https://evminovusa.com/es/watch/wall-mounting-setup-guide/",
         videoId: "fP-biAHusGs",
       },
       {
@@ -145,5 +153,23 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
       caSummaries.add(intel.taxAndBenefitsSummary);
     }
     expect(caSummaries.size).toBe(13);
+
+    const euSummaries = new Set<string>();
+    for (const c of EU_COUNTRIES) {
+      const intel = getStateRegionalIntelligence(c, "EU");
+      expect(intel.corridorSummary.length).toBeGreaterThan(80);
+      expect(intel.taxAndBenefitsSummary.length).toBeGreaterThan(80);
+      euSummaries.add(intel.taxAndBenefitsSummary);
+    }
+    expect(euSummaries.size).toBe(19);
+
+    const uaSummaries = new Set<string>();
+    for (const u of UA_CITIES) {
+      const intel = getStateRegionalIntelligence(u, "UA");
+      expect(intel.corridorSummary.length).toBeGreaterThan(80);
+      expect(intel.taxAndBenefitsSummary.length).toBeGreaterThan(80);
+      uaSummaries.add(intel.taxAndBenefitsSummary);
+    }
+    expect(uaSummaries.size).toBe(24);
   });
 });

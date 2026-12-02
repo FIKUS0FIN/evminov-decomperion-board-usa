@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck, Award, FileCheck2 } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { getLocalizedHref } from "@/lib/url";
 
 interface ReviewBarCopy {
@@ -26,7 +26,11 @@ const REVIEW_BAR_COPY: Record<Locale, ReviewBarCopy> = {
     patentsLabel: "Patents",
     patentsValue: "US 6,869,387 B2 • EU EP 1 038 512 B1",
     classificationLabel: "Classification",
-    classificationValue: IS_CANADA
+    classificationValue: IS_UKRAINE
+      ? "Official Evminov Spine Conditioning Equipment (Made in Ukraine) — Non-surgical head-up unloading; consult your clinician for acute symptoms."
+      : IS_EUROPE
+      ? "General Wellness & Spine Conditioning Equipment (HS 9506.91 — 0% EU Duty) — Non-surgical head-up unloading; consult your clinician for acute symptoms."
+      : IS_CANADA
       ? "General Wellness & Spine Conditioning Equipment (HS 9506.91.0030) — Non-surgical head-up unloading; not a medical diagnosis."
       : "General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030) — Non-surgical head-up unloading; consult your clinician for acute symptoms.",
     updatedLabel: "Last Reviewed",

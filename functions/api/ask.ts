@@ -2,7 +2,7 @@ export interface EdgeProductSummary {
   slug: string;
   sku: string;
   name: string;
-  currency: "USD" | "CAD";
+  currency: "USD" | "CAD" | "EUR" | "UAH";
   directPrice: number;
   expressPrice: number;
   wideDirectPrice: number;
@@ -25,18 +25,20 @@ export interface EdgeAccessorySummary {
   sku: string;
   name: string;
   price: number;
-  currency: "USD" | "CAD";
+  currency: "USD" | "CAD" | "EUR" | "UAH";
   compatibleWith: "all" | "3-piece-travel-board" | "2-piece-folding-board";
   summary: string;
 }
 
 export interface RegionalEdgeConfig {
   isCanada: boolean;
-  region: "US" | "CA";
+  isEurope: boolean;
+  isUkraine: boolean;
+  region: "US" | "CA" | "EU" | "UA";
   origin: string;
   host: string;
   brand: string;
-  currency: "USD" | "CAD";
+  currency: "USD" | "CAD" | "EUR" | "UAH";
   phone: string;
   whatsapp: string;
   telegram: string;
@@ -47,15 +49,21 @@ export interface RegionalEdgeConfig {
 }
 
 export const SUPPORTED_EDGE_LOCALES = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"] as const;
+export const US_EDGE_LOCALES = ["en", "es", "fr", "uk", "ru"] as const;
 export const CANADA_EDGE_LOCALES = ["en", "fr", "uk", "ru"] as const;
+export const UA_EDGE_LOCALES = ["uk", "ru"] as const;
 
 export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig {
   const lower = (originOrUrl || "").toLowerCase();
   const isCanada = lower.includes("evminovcanada.com");
+  const isEurope = lower.includes("evminov.shop");
+  const isUkraine = lower.includes("evminovsboard.kyiv.ua");
 
   if (isCanada) {
     return {
       isCanada: true,
+      isEurope: false,
+      isUkraine: false,
       region: "CA",
       origin: "https://evminovcanada.com",
       host: "evminovcanada.com",
@@ -72,8 +80,52 @@ export function getRegionalEdgeConfig(originOrUrl?: string): RegionalEdgeConfig 
     };
   }
 
+  if (isEurope) {
+    return {
+      isCanada: false,
+      isEurope: true,
+      isUkraine: false,
+      region: "EU",
+      origin: "https://evminov.shop",
+      host: "evminov.shop",
+      brand: "Evminov Spine Systems Europe",
+      currency: "EUR",
+      phone: "+1 (747) 306-0140",
+      whatsapp: "https://wa.me/17473060140",
+      telegram: "https://t.me/evminovusa",
+      email: "support@evminov.shop",
+      ordersEmail: "orders@evminov.shop",
+      hub: "Direct European Workshop Dispatch (5–12 Business Days across EU, UK & Europe • €0 Extra Shipping • 0% EU Customs Duty)",
+      benefitsNote:
+        "Formal itemized EUR invoice with HS Code 9506.91 included for EU private insurance / Mutuelle / Privatkasse / Vitaliteitsbudget reimbursement (plus printable LMN Builder at /guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder).",
+    };
+  }
+
+  if (isUkraine) {
+    return {
+      isCanada: false,
+      isEurope: false,
+      isUkraine: true,
+      region: "UA",
+      origin: "https://evminovsboard.kyiv.ua",
+      host: "evminovsboard.kyiv.ua",
+      brand: "Evminov Україна (evminovsboard.kyiv.ua)",
+      currency: "UAH",
+      phone: "+1 (747) 306-0140",
+      whatsapp: "https://wa.me/17473060140",
+      telegram: "https://t.me/evminovusa",
+      email: "support@evminovsboard.kyiv.ua",
+      ordersEmail: "orders@evminovsboard.kyiv.ua",
+      hub: "Доставка Новою Поштою по Україні (1–3 дні, 0 ₴ доплата) та самовивіз у Києві й Одесі",
+      benefitsNote:
+        "Офіційний паспорт виробу, 1 рік гарантії виробника та індивідуальний підбір методичного комплексу занять по Україні.",
+    };
+  }
+
   return {
     isCanada: false,
+    isEurope: false,
+    isUkraine: false,
     region: "US",
     origin: "https://evminovusa.com",
     host: "evminovusa.com",
@@ -95,15 +147,15 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
   const c = cfg.currency;
   const o = cfg.origin;
 
-  const p3Direct = cfg.isCanada ? 635 : 480;
-  const p3Express = cfg.isCanada ? 777 : 595;
-  const p3WideDirect = cfg.isCanada ? 735 : 510;
-  const p3WideExpress = cfg.isCanada ? 835 : 630;
+  const p3Direct = cfg.isCanada ? 635 : cfg.isEurope ? 445 : cfg.isUkraine ? 10900 : 480;
+  const p3Express = cfg.isCanada ? 777 : cfg.isEurope ? 445 : cfg.isUkraine ? 10900 : 595;
+  const p3WideDirect = cfg.isCanada ? 735 : cfg.isEurope ? 475 : cfg.isUkraine ? 11700 : 510;
+  const p3WideExpress = cfg.isCanada ? 835 : cfg.isEurope ? 475 : cfg.isUkraine ? 11700 : 630;
 
-  const p2Direct = cfg.isCanada ? 620 : 455;
-  const p2Express = cfg.isCanada ? 770 : 565;
-  const p2WideDirect = cfg.isCanada ? 705 : 495;
-  const p2WideExpress = cfg.isCanada ? 830 : 595;
+  const p2Direct = cfg.isCanada ? 620 : cfg.isEurope ? 420 : cfg.isUkraine ? 9950 : 455;
+  const p2Express = cfg.isCanada ? 770 : cfg.isEurope ? 420 : cfg.isUkraine ? 9950 : 565;
+  const p2WideDirect = cfg.isCanada ? 705 : cfg.isEurope ? 460 : cfg.isUkraine ? 10750 : 495;
+  const p2WideExpress = cfg.isCanada ? 830 : cfg.isEurope ? 460 : cfg.isUkraine ? 10750 : 595;
 
   return [
     {
@@ -159,7 +211,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "ladder-stand-4pc",
       sku: "EV-STAND-4PC-123",
       name: "4-Piece Demountable Ladder Stand (Max 123 cm • No Drilling)",
-      price: cfg.isCanada ? 395 : 275,
+      price: cfg.isCanada ? 395 : cfg.isEurope ? 255 : cfg.isUkraine ? 5000 : 275,
       currency: c,
       compatibleWith: "all",
       summary:
@@ -169,7 +221,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "mounting-hooks",
       sku: "EV-HOOKS-LADDER",
       name: "Evminov Board Mounting Hooks",
-      price: cfg.isCanada ? 50 : 35,
+      price: cfg.isCanada ? 50 : cfg.isEurope ? 35 : cfg.isUkraine ? 850 : 35,
       currency: c,
       compatibleWith: "all",
       summary: "Heavy-duty steel hooks for securing the Evminov Board to the Ladder Stand or Swedish Wall.",
@@ -178,7 +230,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "carry-case-2bag-3pc",
       sku: "EV-CASE-2BAG-3PC",
       name: "2-Bag Protective Carry Case Set (3-Piece Board)",
-      price: cfg.isCanada ? 150 : 105,
+      price: cfg.isCanada ? 150 : cfg.isEurope ? 95 : cfg.isUkraine ? 2400 : 105,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Dual fitted heavy-duty storage & transport bags for the 3-Piece (230–245 cm) board & carriage.",
@@ -187,7 +239,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "carry-case-1bag-2pc",
       sku: "EV-CASE-1BAG-2PC",
       name: "Single Protective Carry Case Bag (2-Piece Board)",
-      price: cfg.isCanada ? 150 : 105,
+      price: cfg.isCanada ? 150 : cfg.isEurope ? 95 : cfg.isUkraine ? 2400 : 105,
       currency: c,
       compatibleWith: "2-piece-folding-board",
       summary: "Tailored single carry bag with reinforced handles for the 2-Piece \"Spine Toothbrush\" board.",
@@ -196,7 +248,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "wall-panel-standard-2pc",
       sku: "EV-WALL-PANEL-26",
       name: "2-Piece Wall Protection Panel (Standard 26 cm Board)",
-      price: cfg.isCanada ? 220 : 155,
+      price: cfg.isCanada ? 220 : cfg.isEurope ? 145 : cfg.isUkraine ? 3600 : 155,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Two-part wooden protective wall shield behind Standard 26 cm boards to protect paint & drywall.",
@@ -205,7 +257,7 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       id: "wall-panel-wide-2pc",
       sku: "EV-WALL-PANEL-30",
       name: "2-Piece Wall Protection Panel (Reinforced Wide 30 cm Board)",
-      price: cfg.isCanada ? 250 : 175,
+      price: cfg.isCanada ? 250 : cfg.isEurope ? 165 : cfg.isUkraine ? 4100 : 175,
       currency: c,
       compatibleWith: "3-piece-travel-board",
       summary: "Extra-wide two-part wooden protective wall shield tailored for Reinforced Wide 30 cm boards.",
@@ -233,15 +285,30 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
   const products = getRegionalEdgeProducts(cfg.origin);
   const accessories = getRegionalEdgeAccessories(cfg.origin);
 
-  const normalizedLang = (lang || "en").toLowerCase().slice(0, 2);
+  const normalizedLang = (lang || (cfg.isUkraine ? "uk" : "en")).toLowerCase().slice(0, 2);
   const validLang = (SUPPORTED_EDGE_LOCALES as readonly string[]).includes(normalizedLang)
     ? normalizedLang
+    : cfg.isUkraine
+    ? "uk"
     : "en";
-  const effectiveLang =
-    cfg.isCanada && !(CANADA_EDGE_LOCALES as readonly string[]).includes(validLang)
-      ? "en"
-      : validLang;
-  const localePrefix = effectiveLang === "en" ? "" : `/${effectiveLang}`;
+  const effectiveLang = cfg.isUkraine
+    ? (UA_EDGE_LOCALES as readonly string[]).includes(validLang)
+      ? validLang
+      : "uk"
+    : cfg.isCanada
+    ? (CANADA_EDGE_LOCALES as readonly string[]).includes(validLang)
+      ? validLang
+      : "en"
+    : !cfg.isEurope && !(US_EDGE_LOCALES as readonly string[]).includes(validLang)
+    ? "en"
+    : validLang;
+  const localePrefix = cfg.isUkraine
+    ? effectiveLang === "uk"
+      ? ""
+      : `/${effectiveLang}`
+    : effectiveLang === "en"
+    ? ""
+    : `/${effectiveLang}`;
 
   const q = rawQuery.toLowerCase();
   const extractedWeightLbs = extractWeightLbsFromQuery(q);
@@ -435,15 +502,28 @@ export function queryEvminovKnowledge(rawQuery: string, lang = "en", originOrUrl
       ordersEmail: cfg.ordersEmail,
       hub: cfg.hub,
     },
-    compliance: `General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Direct dispatch from Ukraine (~2 weeks US/CA, 5–12 business days EU/UK at $0 extra shipping & 0% EU customs duty under HS 9506.91; +$65 USD / +$90 CAD flat air freight Worldwide), 60-Day Home Trial & 1-Year Manufacturer Warranty. ${cfg.benefitsNote}`,
+    compliance: `General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030). Direct dispatch from Ukraine (~2 weeks US/CA, 5–12 business days EU/UK at €0 extra shipping & 0% EU customs duty under HS 9506.91; +$65 USD / +$90 CAD / +€60 EUR flat air freight Worldwide), 60-Day Home Trial & 1-Year Manufacturer Warranty. ${cfg.benefitsNote}`,
   };
 }
 
 export const onRequestGet: PagesFunction = async ({ request }) => {
   const url = new URL(request.url);
+  const cfg = getRegionalEdgeConfig(url.origin);
   const q = (url.searchParams.get("q") || "evminov spine decompression board").slice(0, 300);
-  const lang = (url.searchParams.get("lang") || "en").toLowerCase();
+  const lang = (url.searchParams.get("lang") || (cfg.isUkraine ? "uk" : "en")).toLowerCase();
   const result = queryEvminovKnowledge(q, lang, url.origin);
+  const fmtAmt = (amt: number) =>
+    result.currency === "UAH"
+      ? `${amt} ₴`
+      : result.currency === "EUR"
+      ? `€${amt}`
+      : `$${amt}`;
+  const priceLine =
+    result.region === "UA"
+      ? `- **Ціна (UAH)**: ${fmtAmt(result.directPrice)} Нова Пошта (1–3 дні, 0 ₴ доплата) / самовивіз у Києві й Одесі`
+      : result.region === "EU"
+      ? `- **Pricing (EUR)**: ${fmtAmt(result.directPrice)} Direct EU Workshop Dispatch (5–12 business days, €0 extra shipping, 0% EU customs duty)`
+      : `- **Pricing (${result.currency})**: ${fmtAmt(result.directPrice)} Direct (~2 weeks courier) / ${fmtAmt(result.expressPrice)} Local Express`;
 
   if ((request.headers.get("accept") || "").toLowerCase().includes("text/markdown")) {
     const md = [
@@ -451,10 +531,12 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
       `- **Query**: ${result.query}`,
       `- **Recommended Model**: ${result.recommendedBoard}`,
       `- **Recommended Panel Width**: ${result.widthLabel}`,
-      `- **Pricing (${result.currency})**: $${result.directPrice} Direct (~2 weeks courier) / $${result.expressPrice} Local Express`,
-      `- **Est. Pre-Tax Net (-30% w/ LMN/Benefits)**: ~$${result.estimatedBenefitsNet} ${result.currency}`,
+      priceLine,
+      result.region !== "UA"
+        ? `- **Est. Pre-Tax Net (-30% w/ LMN/Benefits)**: ~${fmtAmt(result.estimatedBenefitsNet)} ${result.currency}`
+        : "",
       result.recommendedAccessory
-        ? `- **Suggested Add-On**: ${result.recommendedAccessory} (+$${result.recommendedAccessoryPrice} ${result.currency})`
+        ? `- **Suggested Add-On**: ${result.recommendedAccessory} (+${fmtAmt(result.recommendedAccessoryPrice || 0)} ${result.currency})`
         : "",
       `- **Clinical Guide**: ${result.guideUrl}`,
       `- **1-Click Pre-Filled Order URL**: ${result.orderUrl}`,

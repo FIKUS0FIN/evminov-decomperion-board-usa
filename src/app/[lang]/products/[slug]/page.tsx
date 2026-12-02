@@ -4,7 +4,7 @@ import { Locale } from "@/i18n/types";
 import { ACTIVE_NON_DEFAULT_LOCALES } from "@/lib/region-config";
 import { getAllProductSlugs, getProductBySlug } from "@/data/products";
 import { getLocalizedProduct } from "@/i18n/locales/catalog";
-import { IS_CANADA } from "@/lib/region-config";
+import { formatUSD } from "@/lib/physics";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { ProductDetailView } from "@/components/pages/ProductDetailView";
 
@@ -28,7 +28,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: `/products/${product.slug}/`,
     lang,
-    title: `${lp.name} — $${product.directPriceUsd}${IS_CANADA ? " CAD" : ""}`,
+    title: `${lp.name} — ${formatUSD(product.directPriceUsd, lang)}`,
     description: lp.subtitle,
     image: product.image,
     productPriceUsd: product.directPriceUsd,

@@ -14,6 +14,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { OFFICIAL_ACCESSORIES, PRODUCTS, ProductItem } from "@/data/products";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { PRODUCT_RATING_SUMMARY } from "@/data/reviews";
 import {
   calculateHsaPrice,
@@ -305,10 +306,12 @@ export function ProductCard({
                 )}
               </span>
             </div>
-            <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
-              <span>{ui.usExpressLabel}</span>
-              <strong className="text-teal-800">{formatUSD(expressShown, lang)}</strong>
-            </div>
+            {!IS_EUROPE && !IS_UKRAINE && (
+              <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
+                <span>{ui.usExpressLabel}</span>
+                <strong className="text-teal-800">{formatUSD(expressShown, lang)}</strong>
+              </div>
+            )}
             <div className="mt-1.5 flex items-center justify-between border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-600">
               <span>{WIDE_30_LABEL[lang]}</span>
               <strong className="text-slate-900">
@@ -317,13 +320,17 @@ export function ProductCard({
                     ? calculateHsaPrice(product.wideDirectPriceUsd)
                     : product.wideDirectPriceUsd,
                   lang
-                )}{" "}
-                /{" "}
-                {formatUSD(
-                  applyHsaSavings
-                    ? calculateHsaPrice(product.wideExpressPriceUsd)
-                    : product.wideExpressPriceUsd,
-                  lang
+                )}
+                {!IS_EUROPE && !IS_UKRAINE && (
+                  <>
+                    {" / "}
+                    {formatUSD(
+                      applyHsaSavings
+                        ? calculateHsaPrice(product.wideExpressPriceUsd)
+                        : product.wideExpressPriceUsd,
+                      lang
+                    )}
+                  </>
                 )}
               </strong>
             </div>
@@ -626,9 +633,13 @@ export function ProductCatalogSection({
                     <td className="p-3.5 text-slate-600">{lp.boardWeightLabel}</td>
                     <td className="p-3.5 text-slate-600">{lp.mobility}</td>
                     <td className="p-3.5 font-black text-teal-800 whitespace-nowrap">
-                      {formatUSD(applyHsaSavings ? calculateHsaPrice(p.directPriceUsd) : p.directPriceUsd)}
-                      {" / "}
-                      {formatUSD(applyHsaSavings ? calculateHsaPrice(p.expressPriceUsd) : p.expressPriceUsd)}
+                      {formatUSD(applyHsaSavings ? calculateHsaPrice(p.directPriceUsd) : p.directPriceUsd, lang)}
+                      {!IS_EUROPE && !IS_UKRAINE && (
+                        <>
+                          {" / "}
+                          {formatUSD(applyHsaSavings ? calculateHsaPrice(p.expressPriceUsd) : p.expressPriceUsd, lang)}
+                        </>
+                      )}
                     </td>
                   </tr>
                 );

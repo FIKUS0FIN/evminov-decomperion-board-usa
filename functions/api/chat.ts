@@ -101,14 +101,14 @@ function detectLocale(requestedLang: string | undefined, message: string): ChatL
     return "pl";
   }
   if (
-    /\b(hallo|goedendag|rugklachten|wervelkolom|verzending|bezorging|prijs|nederland|belgië|amsterdam|alstublieft|dank je)\b/i.test(
+    /\b(goedendag|rugklachten|wervelkolom|verzending|bezorging|prijs|nederland|belgië|amsterdam|alstublieft|dank je|ik heb)\b/i.test(
       txt
     )
   ) {
     return "nl";
   }
   if (
-    /[äöüßÄÖÜ]|\b(und|oder|rücken|bandscheibe|gewicht|brett|preis|berlin|münchen|wien|zürich)\b/i.test(
+    /[äöüßÄÖÜ]|\b(und|oder|rücken|bandscheibe|bandscheibenvorfall|gewicht|brett|preis|versand|berlin|münchen|wien|zürich|guten tag)\b/i.test(
       txt
     )
   ) {
@@ -123,7 +123,10 @@ function detectLocale(requestedLang: string | undefined, message: string): ChatL
   return normalizeLocale(requestedLang);
 }
 
-export function getLocalePrefix(lang: ChatLocale): string {
+export function getLocalePrefix(lang: ChatLocale, region?: EdgeRegion): string {
+  if (region === "UA") {
+    return lang === "ru" ? "/ru" : "";
+  }
   return lang === "en" ? "" : `/${lang}`;
 }
 
@@ -223,12 +226,20 @@ function detectGoal(text: string): SpineGoal | null {
   return null;
 }
 
+export type EdgeRegion = "US" | "CA" | "EU" | "UA";
+
+function resolveChatRegion(regionOrIsCanada: boolean | EdgeRegion = false): EdgeRegion {
+  if (typeof regionOrIsCanada === "string") return regionOrIsCanada;
+  return regionOrIsCanada ? "CA" : "US";
+}
+
 export function extractConversationProfile(
   history: Array<{ role: string; content: string }>,
   latestMessage: string,
   requestedLang?: string,
-  defaultIsCanada = false
+  defaultRegionOrIsCanada: boolean | EdgeRegion = false
 ): ConversationProfile {
+  const defaultRegion = resolveChatRegion(defaultRegionOrIsCanada);
   const userTurns = history
     .filter((m) => m.role === "user" && typeof m.content === "string")
     .map((m) => m.content);
@@ -268,7 +279,14 @@ export function extractConversationProfile(
       allUserText
     );
 
-  let shippingZone: ShippingZone = defaultIsCanada ? "canada" : "us";
+  let shippingZone: ShippingZone =
+    defaultRegion === "CA"
+      ? "canada"
+      : defaultRegion === "EU"
+      ? "eu_uk"
+      : defaultRegion === "UA"
+      ? "ukraine"
+      : "us";
   if (
     /\b(poland|polska|warsaw|warszawa|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|germany|deutschland|berlin|munich|münchen|hamburg|netherlands|nederland|holland|amsterdam|rotterdam|utrecht|belgium|belgië|brussels|france|paris|lyon|spain|españa|madrid|barcelona|italy|italia|rome|milan|austria|vienna|wien|sweden|stockholm|czech|prague|uk|united\s*kingdom|london|britain|ireland|dublin|switzerland|zürich|norway|oslo|europe|eu|ue)\b/i.test(
       allUserText
@@ -333,16 +351,23 @@ export function extractConversationProfile(
   };
 }
 
-export function sanitizeComplianceReply(text: string, isCanada: boolean): string {
+export function sanitizeComplianceReply(
+  text: string,
+  regionOrIsCanada: boolean | EdgeRegion = false
+): string {
+  const region = resolveChatRegion(regionOrIsCanada);
+  const isCanada = region === "CA";
+  const isEurope = region === "EU";
+  const isUkraine = region === "UA";
   const replacementBoard = isCanada ? "Evminov Board" : "Evminov Spine Decompression Board";
   let clean = text
     .replace(/\bBack\s*Brush\b/gi, replacementBoard)
     .replace(/\bFDA[\s-]*(?:Listed(?:\s+Class\s*I+)?|approved|cleared)\b/gi, "General Wellness & Spine Conditioning Equipment (HTS 9506.91.0030)")
     .replace(/\bHIPAA[\s-]*compliant\b/gi, "private encrypted intake")
     .replace(/\bISO[\s-]*13485\b/gi, "patented since 1996")
-    .replace(/\b180\s*€/g, isCanada ? "$620 CAD" : "$455 USD")
-    .replace(/\$450\b/g, isCanada ? "$620 CAD" : "$455")
-    .replace(/\$349\b/g, isCanada ? "$620 CAD" : "$455")
+    .replace(/\b180\s*€/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455 USD")
+    .replace(/\$450\b/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455")
+    .replace(/\$349\b/g, isCanada ? "$620 CAD" : isEurope ? "€420 EUR" : isUkraine ? "9 950 ₴" : "$455")
     .replace(/launches?\s+early\s+next\s+year|launches?\s+in\s+the\s+new\s+year/gi, "is finalized individually with an official invoice & secure payment link")
     .trim();
   return clean;
@@ -373,11 +398,15 @@ function getGoalProtocol(goal: SpineGoal | null): {
 
 export function computeConciergeRecommendation(
   profile: ConversationProfile,
-  isCanada: boolean,
+  regionOrIsCanada: boolean | EdgeRegion,
   origin: string
 ): { recommendation: ConciergeRecommendation; safetyAlert?: string } {
+  const region = resolveChatRegion(regionOrIsCanada);
+  const isCanada = region === "CA";
+  const isEurope = region === "EU";
+  const isUkraine = region === "UA";
   const { lang } = profile;
-  const prefix = getLocalePrefix(lang);
+  const prefix = getLocalePrefix(lang, region);
 
   const needsWide =
     (profile.weightKg !== null && profile.weightKg > 100) ||
@@ -413,27 +442,37 @@ export function computeConciergeRecommendation(
   const priceDirect =
     modelSlug === "3-piece-travel-board"
       ? width === "wide"
-        ? isCanada ? 735 : 510
-        : isCanada ? 635 : 480
+        ? isCanada ? 735 : isEurope ? 475 : isUkraine ? 11700 : 510
+        : isCanada ? 635 : isEurope ? 445 : isUkraine ? 10900 : 480
       : width === "wide"
-      ? isCanada ? 705 : 495
-      : isCanada ? 620 : 455;
+      ? isCanada ? 705 : isEurope ? 460 : isUkraine ? 10750 : 495
+      : isCanada ? 620 : isEurope ? 420 : isUkraine ? 9950 : 455;
 
   const priceExpress =
     modelSlug === "3-piece-travel-board"
       ? width === "wide"
-        ? isCanada ? 835 : 630
-        : isCanada ? 777 : 595
+        ? isCanada ? 835 : isEurope ? 475 : isUkraine ? 11700 : 630
+        : isCanada ? 777 : isEurope ? 445 : isUkraine ? 10900 : 595
       : width === "wide"
-      ? isCanada ? 830 : 595
-      : isCanada ? 770 : 565;
+      ? isCanada ? 830 : isEurope ? 460 : isUkraine ? 10750 : 595
+      : isCanada ? 770 : isEurope ? 420 : isUkraine ? 9950 : 565;
 
-  const surcharge = profile.shippingZone === "long_haul" ? (isCanada ? 90 : 65) : 0;
-  const standPrice = isCanada ? 395 : 275;
-  const hooksPrice = isCanada ? 50 : 35;
+  const surcharge =
+    profile.shippingZone === "long_haul"
+      ? isCanada
+        ? 90
+        : isEurope
+        ? 60
+        : isUkraine
+        ? 0
+        : 65
+      : 0;
+  const standPrice = isCanada ? 395 : isEurope ? 255 : isUkraine ? 5000 : 275;
+  const hooksPrice = isCanada ? 50 : isEurope ? 35 : isUkraine ? 850 : 35;
 
   const fmt = (n: number) =>
-    isCanada ? `$${n} CAD` : `$${n}`;
+    isCanada ? `$${n} CAD` : isEurope ? `€${n} EUR` : isUkraine ? `${n} ₴` : `$${n}`;
+  const zeroCost = isEurope ? "€0" : isUkraine ? "0 ₴" : "$0";
 
   const shippingModeForUrl =
     profile.shippingZone === "eu_uk" ||
@@ -512,42 +551,42 @@ export function computeConciergeRecommendation(
     ru: {
       us: `Direct ~2 нед. (${fmt(priceDirect)}) • Express 1–4 дн. (${fmt(priceExpress)})`,
       canada: `Direct ~2 нед. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `ЕС / Британия Direct: 5–12 раб. дн., $0 доплаты, 0% пошлины (HS 9506.91)`,
+      eu_uk: `ЕС / Британия Direct: 5–12 раб. дн., ${zeroCost} доплаты, 0% пошлины (HS 9506.91)`,
       ukraine: `По Украине с производства: 2–4 раб. дн.`,
       long_haul: `Мировой авиакурьер: 10–18 раб. дн. (+${fmt(surcharge)})`,
     },
     pl: {
       us: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 tyg. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (Polska/UE): 5–12 dni rob., $0 dopłaty, 0% cła (HS 9506.91)`,
+      eu_uk: `EU Direct (Polska/UE): 5–12 dni rob., ${zeroCost} dopłaty, 0% cła (HS 9506.91)`,
       ukraine: `Ukraina: 2–4 dni robocze`,
       long_haul: `Kurier lotniczy świat: 10–18 dni rob. (+${fmt(surcharge)})`,
     },
     de: {
       us: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 Wo. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (DE/AT/CH/EU): 5–12 Werktage, $0 Aufpreis (HS 9506.91)`,
+      eu_uk: `EU Direct (DE/AT/CH/EU): 5–12 Werktage, ${zeroCost} Aufpreis (HS 9506.91)`,
       ukraine: `Ukraine Direktversand: 2–4 Werktage`,
       long_haul: `Weltweiter Luftkurier: 10–18 Werktage (+${fmt(surcharge)})`,
     },
     nl: {
       us: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 wk (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `EU Direct (NL/BE/EU): 5–12 werkdagen, $0 toeslag, 0% invoerrecht`,
+      eu_uk: `EU Direct (NL/BE/EU): 5–12 werkdagen, ${zeroCost} toeslag, 0% invoerrecht`,
       ukraine: `Oekraïne rechtstreeks: 2–4 werkdagen`,
       long_haul: `Wereldwijde luchtkoerier: 10–18 werkdagen (+${fmt(surcharge)})`,
     },
     es: {
       us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express 1–4d (${fmt(priceExpress)})`,
       canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `UE / España Direct: 5–12 días hábiles, $0 extra, 0% arancel HS 9506.91`,
+      eu_uk: `UE / España Direct: 5–12 días hábiles, ${zeroCost} extra, 0% arancel HS 9506.91`,
       ukraine: `Ucrania directo: 2–4 días hábiles`,
       long_haul: `Envío aéreo mundial: 10–18 días hábiles (+${fmt(surcharge)})`,
     },
     fr: {
       us: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
       canada: `Direct ~2 sem. (${fmt(priceDirect)}) • Express (${fmt(priceExpress)})`,
-      eu_uk: `UE / France Direct : 5–12 jours ouvrés, 0 $ extra, 0 % douane HS 9506.91`,
+      eu_uk: `UE / France Direct : 5–12 jours ouvrés, ${zeroCost} extra, 0 % douane HS 9506.91`,
       ukraine: `Ukraine direct : 2–4 jours ouvrés`,
       long_haul: `Courrier aérien mondial : 10–18 jours ouvrés (+${fmt(surcharge)})`,
     },
@@ -577,10 +616,10 @@ export function computeConciergeRecommendation(
 
   const priceSummary = profile.isRenterOrNoDrill
     ? `${fmt(priceDirect + surcharge)} + ${fmt(standPrice + hooksPrice)} (${lang === "uk" ? "стійка + гачки" : lang === "ru" ? "стойка + крючки" : lang === "pl" ? "stojak + haki" : "Stand + Hooks"})`
-    : profile.shippingZone === "eu_uk"
-    ? `${fmt(priceDirect)}`
     : profile.shippingZone === "long_haul"
     ? `${fmt(priceDirect + surcharge)} (${fmt(priceDirect)} + ${fmt(surcharge)})`
+    : isEurope || isUkraine || profile.shippingZone === "eu_uk" || profile.shippingZone === "ukraine"
+    ? `${fmt(priceDirect)}`
     : `${fmt(priceDirect)} Direct / ${fmt(priceExpress)} Express`;
 
   const redFlagText: Record<ChatLocale, string> = {
@@ -616,12 +655,16 @@ export function computeConciergeRecommendation(
 function retrieveRelevantKnowledge(
   userMessage: string,
   profile: ConversationProfile,
-  isCanada: boolean,
+  regionOrIsCanada: boolean | EdgeRegion,
   origin: string,
   lang: ChatLocale
 ): string {
+  const region = resolveChatRegion(regionOrIsCanada);
+  const isCanada = region === "CA";
+  const isEurope = region === "EU";
+  const isUkraine = region === "UA";
   const q = userMessage.toLowerCase();
-  const prefix = getLocalePrefix(lang);
+  const prefix = getLocalePrefix(lang, region);
   const chunks: string[] = [];
 
   if (profile.goal === "hernia" || profile.goal === "sciatica" || profile.goal === "stenosis") {
@@ -649,6 +692,8 @@ function retrieveRelevantKnowledge(
       `REIMBURSEMENT / INVOICE: Classified as General Wellness Equipment (HTS 9506.91.0030). Itemized invoice included with every order. Free LMN Builder tool at ${origin}${prefix}/guides/hsa-fsa-spinal-decompression-lmn-guide/#lmn-builder. ${
         isCanada
           ? "Canadian buyers can submit itemized CAD invoices with doctor prescription to Extended Health / CRA Medical Expense (Line 33099)."
+          : isEurope
+          ? "EU/European buyers receive a formal itemized EUR invoice with HS Code 9506.91 for private mutuelle / Privatkasse / Vitaliteitsbudget reimbursement."
           : "US buyers often save ~25–35% pre-tax via HSA/FSA with a provider LMN; EU/European buyers receive a formal itemized invoice with HS 9506.91 for private mutuelle/Privatkasse/vitaliteitsbudget."
       }`
     );
@@ -665,16 +710,26 @@ function retrieveRelevantKnowledge(
 }
 
 function buildSystemPrompt(
-  isCanada: boolean,
+  regionOrIsCanada: boolean | EdgeRegion,
   origin: string,
   lang: ChatLocale,
   pathname: string,
   rec: ConciergeRecommendation,
   retrievedKnowledge: string
 ): string {
-  const currency = isCanada ? "CAD" : "USD";
-  const email = isCanada ? "support@evminovcanada.com" : "support@evminovusa.com";
-  const localePrefix = getLocalePrefix(lang);
+  const region = resolveChatRegion(regionOrIsCanada);
+  const isCanada = region === "CA";
+  const isEurope = region === "EU";
+  const isUkraine = region === "UA";
+  const currency = isCanada ? "CAD" : isEurope ? "EUR" : isUkraine ? "UAH" : "USD";
+  const email = isCanada
+    ? "support@evminovcanada.com"
+    : isEurope
+    ? "support@evminov.shop"
+    : isUkraine
+    ? "support@evminovsboard.kyiv.ua"
+    : "support@evminovusa.com";
+  const localePrefix = getLocalePrefix(lang, region);
   const pricesBlock = isCanada
     ? `OFFICIAL CANADA PRICING (CAD on evminovcanada.com):
   1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
@@ -685,6 +740,26 @@ function buildSystemPrompt(
      - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $705 CAD Direct / $830 CAD Express
   - Finishes: Light (Natural Warm Amber) or Dark (Dark Walnut).
   - Official Accessories (CAD): 4-Piece Ladder Stand $395 CAD | Mounting Hooks $50 CAD | 2-Bag Case Set (3-Piece) $150 CAD | Single Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm $250 CAD).`
+    : isEurope
+    ? `OFFICIAL EUROPE & EU PRICING (EUR on evminov.shop):
+  1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
+     - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): €445 EUR Direct EU Workshop Dispatch (5–12 business days, €0 extra shipping, 0% EU customs duty HS 9506.91)
+     - Reinforced Wide 30 cm (ONLY FOR USERS > 100 kg / > 220 lbs OR > 193 cm / > 6'4"): €475 EUR Direct
+  2. 2-Piece Folding Evminov Board ("Spine Toothbrush" — 2 demountable sections):
+     - Standard 26 cm (<= 100 kg / 220 lbs): €420 EUR Direct
+     - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): €460 EUR Direct
+  - Finishes: Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
+  - Official Accessories (EUR): 4-Piece Ladder Stand €255 EUR | Mounting Hooks €35 EUR | 2-Bag Case Set (3-Piece) €95 EUR | Single Bag (2-Piece) €95 EUR | 2-Piece Wall Protection Panel (26 cm €145 EUR / 30 cm €165 EUR).`
+    : isUkraine
+    ? `OFFICIAL UKRAINE PRICING (UAH on evminovsboard.kyiv.ua):
+  1. 3-секційний Профілактор Євмінова (230–245 см повна довжина, 3 розбірні секції ≤120 см):
+     - Стандарт 26 см (для ваги до 100 кг і зросту до 193 см): 10 900 ₴ (Нова Пошта 1–3 дні або самовивіз у Києві й Одесі, 0 ₴ доплата)
+     - Посилена 30 см (понад 100 кг або вище 193 см): 11 700 ₴
+  2. 2-секційна розкладна дошка («Зубна щітка для хребта»):
+     - Стандарт 26 см (до 100 кг): 9 950 ₴
+     - Посилена 30 см (понад 100 кг): 10 750 ₴
+  - Кольори: Світлий (натуральна тепла вільха/сосна) або Темний (темний горіх).
+  - Офіційні аксесуари (UAH): 4-секційна розбірна стійка 5 000 ₴ | Гачки 850 ₴ | Комплект із 2 чохлів (3-секц.) 2 400 ₴ | Чохол (2-секц.) 2 400 ₴ | 2-секційна стінова панель (26 см — 3 600 ₴ / 30 см — 4 100 ₴).`
     : `OFFICIAL USA & GLOBAL PRICING (USD on evminovusa.com):
   1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed):
      - Standard 26 cm (FOR ALL USERS UP TO 100 kg / 220 lbs and <= 193 cm / 6'4"): $480 Direct from Ukraine / $595 Express
@@ -727,10 +802,11 @@ function buildDynamicQuickLinks(
   userMessage: string,
   profile: ConversationProfile,
   rec: ConciergeRecommendation,
-  origin: string
+  origin: string,
+  region: EdgeRegion = "US"
 ): QuickLink[] {
   const { lang } = profile;
-  const prefix = getLocalePrefix(lang);
+  const prefix = getLocalePrefix(lang, region);
   const q = userMessage.toLowerCase();
 
   const summaryBits = [
@@ -915,12 +991,16 @@ function buildSmartFallback(
   hasImage: boolean,
   profile: ConversationProfile,
   rec: ConciergeRecommendation,
-  isCanada: boolean,
+  regionOrIsCanada: boolean | EdgeRegion,
   origin: string
 ): string {
+  const region = resolveChatRegion(regionOrIsCanada);
+  const isCanada = region === "CA";
+  const isEurope = region === "EU";
+  const isUkraine = region === "UA";
   const { lang } = profile;
   const q = userMessage.toLowerCase();
-  const currency = isCanada ? "CAD" : "USD";
+  const currency = isCanada ? "CAD" : isEurope ? "EUR" : isUkraine ? "UAH" : "USD";
   const isWallOrStand =
     hasImage ||
     profile.isRenterOrNoDrill ||
@@ -931,16 +1011,17 @@ function buildSmartFallback(
     /teeter|inversion|reverse.?hyper|blood\s*pressure|glaucoma|vertigo|upside|інверс|инверс|тиск|давлен|blutdruck|inversi/i.test(q);
   const isNeck = profile.goal === "neck" || /glisson|петл|nacken|szyjn|nek|cuello|cou/i.test(q);
 
-  const standPrice = isCanada ? "$395 CAD" : "$275";
-  const hooksPrice = isCanada ? "$50 CAD" : "$35";
+  const standPrice = isCanada ? "$395 CAD" : isEurope ? "€255 EUR" : isUkraine ? "5 000 ₴" : "$275";
+  const hooksPrice = isCanada ? "$50 CAD" : isEurope ? "€35 EUR" : isUkraine ? "850 ₴" : "$35";
 
   if (profile.b2bStations !== null) {
     const stations = profile.b2bStations;
     const discount = stations >= 7 ? "15%" : stations >= 4 ? "10%" : stations >= 2 ? "5%" : "0%";
+    const b2bPrefix = getLocalePrefix(lang, region);
     if (lang === "uk") {
-      return `**Партнерська програма для клінік і студій (${stations} шт.):** рекомендуємо **${rec.widthLabel}** (${rec.modelTitle}). Для ${stations} станцій діє партнерська знижка **${discount}**, офіційний інвойс (HS 9506.91) та форма W-9 (США).\n\n• **Без електрики і ТО:** кожна станція розрахована до 150 кг (330 lbs) і займає ~6 см біля стіни.\n• **Оформити квоту:** відкрийте готовий конфігуратор нижче або сторінку клінік (${origin}/uk/clinics/).`;
+      return `**Партнерська програма для клінік і студій (${stations} шт.):** рекомендуємо **${rec.widthLabel}** (${rec.modelTitle}). Для ${stations} станцій діє партнерська знижка **${discount}** та офіційний рахунок.\n\n• **Без електрики і ТО:** кожна станція розрахована до 150 кг (330 lbs) і займає ~6 см біля стіни.\n• **Оформити квоту:** відкрийте готовий конфігуратор нижче або сторінку клінік (${origin}${b2bPrefix}/clinics/).`;
     }
-    return `**B2B Clinic & Studio Fleet (${stations} stations):** We recommend **${rec.widthLabel}** (${rec.modelTitle}), which qualifies for our **${discount} partner discount** with formal commercial invoice & W-9 (${origin}${getLocalePrefix(lang)}/clinics/).`;
+    return `**B2B Clinic & Studio Fleet (${stations} stations):** We recommend **${rec.widthLabel}** (${rec.modelTitle}), which qualifies for our **${discount} partner discount** (${origin}${b2bPrefix}/clinics/).`;
   }
 
   if (lang === "uk") {
@@ -1104,14 +1185,23 @@ async function runGeminiFlash(
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  let isCanada = false;
+  let region: EdgeRegion = "US";
   let origin = "https://evminovusa.com";
   let lang: ChatLocale = "en";
 
   try {
     const reqUrl = new URL(request.url);
-    isCanada = reqUrl.hostname.toLowerCase().includes("evminovcanada");
-    origin = isCanada ? "https://evminovcanada.com" : "https://evminovusa.com";
+    const lowerHost = reqUrl.hostname.toLowerCase();
+    if (lowerHost.includes("evminovcanada")) {
+      region = "CA";
+      origin = "https://evminovcanada.com";
+    } else if (lowerHost.includes("evminov.shop")) {
+      region = "EU";
+      origin = "https://evminov.shop";
+    } else if (lowerHost.includes("evminovsboard.kyiv.ua")) {
+      region = "UA";
+      origin = "https://evminovsboard.kyiv.ua";
+    }
 
     const body = (await request.json()) as {
       message?: string;
@@ -1145,19 +1235,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       historySlice,
       userMessage,
       body.lang,
-      isCanada
+      region
     );
     lang = profile.lang;
 
     const { recommendation, safetyAlert } = computeConciergeRecommendation(
       profile,
-      isCanada,
+      region,
       origin
     );
     const retrievedKnowledge = retrieveRelevantKnowledge(
       userMessage,
       profile,
-      isCanada,
+      region,
       origin,
       lang
     );
@@ -1165,7 +1255,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       userMessage,
       profile,
       recommendation,
-      origin
+      origin,
+      region
     );
     const followUps = buildFollowUpPrompts(profile);
     const fallbackText = buildSmartFallback(
@@ -1173,12 +1264,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       hasImage,
       profile,
       recommendation,
-      isCanada,
+      region,
       origin
     );
 
     const systemPrompt = buildSystemPrompt(
-      isCanada,
+      region,
       origin,
       lang,
       String(body.pathname || "/"),
@@ -1197,7 +1288,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       );
       if (geminiRaw) {
         const payload: ChatResponsePayload = {
-          reply: sanitizeComplianceReply(geminiRaw, isCanada),
+          reply: sanitizeComplianceReply(geminiRaw, region),
           mode: "gemini_flash",
           model: "gemini-2.5-flash",
           lang,
@@ -1257,7 +1348,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
           const rawText = extractAiText(aiRes);
           if (rawText) {
             const payload: ChatResponsePayload = {
-              reply: sanitizeComplianceReply(rawText, isCanada),
+              reply: sanitizeComplianceReply(rawText, region),
               mode: "workers_ai",
               model,
               lang,
@@ -1279,7 +1370,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
     // Tier 3: Deterministic 8-Language Biomechanical Fallback
     const fallbackPayload: ChatResponsePayload = {
-      reply: sanitizeComplianceReply(fallbackText, isCanada),
+      reply: sanitizeComplianceReply(fallbackText, region),
       mode: "biomechanical_engine",
       lang,
       recommendation,
@@ -1293,10 +1384,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     });
   } catch {
     // Zero-500 resiliency guarantee so users always receive actionable links
-    const rescueProfile = extractConversationProfile([], "", lang, isCanada);
+    const rescueProfile = extractConversationProfile([], "", lang, region);
     const { recommendation } = computeConciergeRecommendation(
       rescueProfile,
-      isCanada,
+      region,
       origin
     );
     const rescuePayload: ChatResponsePayload = {

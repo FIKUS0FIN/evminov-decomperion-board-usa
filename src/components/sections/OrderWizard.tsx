@@ -39,7 +39,14 @@ import {
 } from "@/data/products";
 import { US_STATES } from "@/data/us-states";
 import { CA_PROVINCES } from "@/data/ca-provinces";
-import { IS_CANADA, REGION_CONFIG } from "@/lib/region-config";
+import { UA_CITIES } from "@/data/ua-cities";
+import {
+  IS_CANADA,
+  IS_EUROPE,
+  IS_UKRAINE,
+  REGION_CONFIG,
+  SITE_REGION,
+} from "@/lib/region-config";
 import {
   classifyDestinationZone,
   EUROPE_COUNTRY_OPTIONS,
@@ -334,7 +341,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const intl = INTL_SHIPPING_COPY[lang];
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
 
-  const defaultDestination = getDefaultDestinationForLocale(lang, IS_CANADA);
+  const defaultDestination = getDefaultDestinationForLocale(lang, SITE_REGION);
   const defaultProduct =
     PRODUCTS.find((item) => item.slug === "3-piece-travel-board") || PRODUCTS[0];
 
@@ -767,6 +774,27 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         onChange={(e) => handleDestinationChange(e.target.value, true)}
         className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
       >
+        {IS_UKRAINE && (
+          <optgroup label="Міста та області України (Нова Пошта • 1–3 дні)">
+            <option value="Київ та Київська область (Нова Пошта)">
+              Київ та Київська область — 1 день (самовивіз або Нова Пошта)
+            </option>
+            {UA_CITIES.map((ua) => (
+              <option key={ua.code} value={`${ua.name} (${ua.code})`}>
+                {ua.name} ({ua.code}) — {localizeTransitDays(ua.expressDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        {IS_EUROPE && (
+          <optgroup label={intl.euOptgroup}>
+            {EUROPE_COUNTRY_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.value} — {localizeTransitDays(opt.transitDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
         {IS_CANADA && (
           <optgroup label="Canadian Provinces & Territories">
             {CA_PROVINCES.map((pr) => (
@@ -793,13 +821,15 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             ))}
           </optgroup>
         )}
-        <optgroup label={intl.euOptgroup}>
-          {EUROPE_COUNTRY_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.value} — {localizeTransitDays(opt.transitDays, lang)}
-            </option>
-          ))}
-        </optgroup>
+        {!IS_EUROPE && (
+          <optgroup label={intl.euOptgroup}>
+            {EUROPE_COUNTRY_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.value} — {localizeTransitDays(opt.transitDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
         <optgroup label={intl.worldwideOptgroup}>
           {WORLDWIDE_LONG_HAUL_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -812,6 +842,18 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   );
 
   const renderZoneNote = () => {
+    if (destZone === "ukraine") {
+      return (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs leading-relaxed text-emerald-950">
+          <p className="font-bold">
+            Пряма доставка Новою Поштою по Україні (1–3 дні) • 0 ₴ доплата за доставку
+          </p>
+          <p className="mt-1 text-emerald-900">
+            Також доступний самовивіз у Києві та Одесі. У комплекті — настінне кріплення, петля Гліссона, паспорт і гарантія виробника.
+          </p>
+        </div>
+      );
+    }
     if (destZone === "europe") {
       return (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs leading-relaxed text-emerald-950">
@@ -1666,27 +1708,29 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 </div>
 
                 {/* Pre-checked HSA/FSA Itemized Receipt */}
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
-                  <input
-                    type="checkbox"
-                    checked={includeHsaDoc}
-                    onChange={(e) => {
-                      const checked = e.target.checked;
-                      setIncludeHsaDoc(checked);
-                      setClarityTag("has_hsa_interest", checked);
-                      sendGTMEvent("order_option_select", {
-                        option_type: "hsa_receipt",
-                        enabled: checked,
-                        product_slug: selectedProduct.slug,
-                        locale: lang,
-                      });
-                    }}
-                    className="h-4 w-4 shrink-0 accent-emerald-700"
-                  />
-                  <span className="text-xs font-semibold text-emerald-950">
-                    {ow.hsaCheckbox}
-                  </span>
-                </label>
+                {!IS_UKRAINE && (
+                  <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
+                    <input
+                      type="checkbox"
+                      checked={includeHsaDoc}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setIncludeHsaDoc(checked);
+                        setClarityTag("has_hsa_interest", checked);
+                        sendGTMEvent("order_option_select", {
+                          option_type: "hsa_receipt",
+                          enabled: checked,
+                          product_slug: selectedProduct.slug,
+                          locale: lang,
+                        });
+                      }}
+                      className="h-4 w-4 shrink-0 accent-emerald-700"
+                    />
+                    <span className="text-xs font-semibold text-emerald-950">
+                      {ow.hsaCheckbox}
+                    </span>
+                  </label>
+                )}
 
                 {/* Collapsible Delivery Notes & Voice Dictation */}
                 <div>
@@ -1746,10 +1790,16 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
                   <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
                     <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                    <span>{STRIPE_TRUST_COPY[lang].title}</span>
+                    <span>
+                      {IS_UKRAINE
+                        ? "Захищена оплата Stripe (256-bit) та офіційна гарантія в Україні"
+                        : STRIPE_TRUST_COPY[lang].title}
+                    </span>
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
-                    {STRIPE_TRUST_COPY[lang].subtitle}
+                    {IS_UKRAINE
+                      ? "Підтримка карток Visa/Mastercard, Apple Pay, Google Pay та бронювання з підтвердженням менеджером і відправкою Новою Поштою"
+                      : STRIPE_TRUST_COPY[lang].subtitle}
                   </p>
                 </div>
 
@@ -1846,7 +1896,11 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             </li>
             <li className="flex items-start gap-2 text-[11px] text-emerald-300">
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span>{STRIPE_TRUST_COPY[lang].title}</span>
+              <span>
+                {IS_UKRAINE
+                  ? "Захищена оплата Stripe (256-bit) та офіційна гарантія в Україні"
+                  : STRIPE_TRUST_COPY[lang].title}
+              </span>
             </li>
           </ul>
 

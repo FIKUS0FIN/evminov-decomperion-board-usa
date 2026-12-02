@@ -38,7 +38,7 @@ import {
   getLocalizedProduct,
 } from "@/i18n/locales/catalog";
 import { getLocalizedExercises } from "@/i18n/locales/faq-and-exercises";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 import { ConditionGoal, recommendIncline } from "@/lib/physics";
@@ -127,8 +127,14 @@ interface PortalCopy {
 const PORTAL_COPY: Record<Locale, PortalCopy> = {
   en: {
     badge: "ESTABLISHED 1996 • CUSTOMER & PATIENT PORTAL",
-    h1: IS_CANADA ? "Evminov Canada Customer & Patient Portal" : "Evminov Customer & Patient Portal",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Evminov Europe Customer & Patient Portal"
+      : IS_CANADA
+      ? "Evminov Canada Customer & Patient Portal"
+      : "Evminov Customer & Patient Portal",
+    subtitle: IS_EUROPE
+      ? "Track your EU order, chat with our specialist, link EV-... references, time your daily sessions, download itemized EUR invoices (HS 9506.91), and manage your 1-year warranty."
+      : IS_CANADA
       ? "Track your order, chat with our specialist, link EV-... references, time your daily sessions, download Extended Health / CRA Line 33099 receipts, and manage your 1-year warranty."
       : "Track your order, chat with our specialist, link EV-... references, time your daily sessions, download HSA/FSA tax documentation, and manage your 1-year warranty.",
     ordersCountLabel: "Orders",
@@ -136,19 +142,33 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Warranty Ready",
     activeWarrantiesTitle: "Registered Warranties & Eligible Orders",
     activeWarrantiesEmpty: "Register your 1-year structural warranty below using your order reference or serial number.",
-    lmnBuilderCta: IS_CANADA ? "Open CRA / Benefits Guide →" : "Open Interactive LMN Tax Builder →",
+    lmnBuilderCta: IS_EUROPE
+      ? "Open EUR Invoice & Doctor Note Helper →"
+      : IS_CANADA
+      ? "Open CRA / Benefits Guide →"
+      : "Open Interactive LMN Tax Builder →",
     tabs: {
       orders: "Orders & Chat",
       routine: "Training & Timer",
-      documents: IS_CANADA ? "Mounting & CRA Kit" : "Mounting & HSA Kit",
+      documents: IS_EUROPE
+        ? "Mounting & EUR Invoice"
+        : IS_CANADA
+        ? "Mounting & CRA Kit"
+        : "Mounting & HSA Kit",
       warranty: "Warranty & Support",
       profile: "Profile & Address",
     },
   },
   es: {
     badge: "DESDE 1996 • PORTAL DE CLIENTE Y PACIENTE",
-    h1: IS_CANADA ? "Portal Evminov Canadá" : "Portal de Cliente y Paciente Evminov",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Portal Evminov Europa"
+      : IS_CANADA
+      ? "Portal Evminov Canadá"
+      : "Portal de Cliente y Paciente Evminov",
+    subtitle: IS_EUROPE
+      ? "Sigue tu pedido en Europa, chatea con un especialista, vincula tu código EV-..., usa el temporizador diario, descarga tu factura EUR y gestiona tu garantía."
+      : IS_CANADA
       ? "Sigue tu pedido en vivo, chatea con un especialista, vincula tu código EV-..., usa el temporizador diario, imprime recibos Extended Health / CRA y registra tu garantía."
       : "Sigue tu pedido en vivo, chatea con un especialista, vincula tu código EV-..., usa el temporizador diario, imprime documentos HSA/FSA y registra tu garantía.",
     ordersCountLabel: "Pedidos",
@@ -160,15 +180,25 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     tabs: {
       orders: "Pedidos y Chat",
       routine: "Entrenamiento y Timer",
-      documents: IS_CANADA ? "Montaje y Kit CRA" : "Montaje y Kit HSA",
+      documents: IS_EUROPE
+        ? "Montaje y Factura EUR"
+        : IS_CANADA
+        ? "Montaje y Kit CRA"
+        : "Montaje y Kit HSA",
       warranty: "Garantía y Soporte",
       profile: "Perfil y Dirección",
     },
   },
   fr: {
     badge: "FONDÉ EN 1996 • PORTAIL CLIENT & PATIENT",
-    h1: IS_CANADA ? "Portail Client & Patient Evminov Canada" : "Portail Client & Patient Evminov",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Portail Client & Patient Evminov Europe"
+      : IS_CANADA
+      ? "Portail Client & Patient Evminov Canada"
+      : "Portail Client & Patient Evminov",
+    subtitle: IS_EUROPE
+      ? "Suivez vos commandes en Europe, échangez avec notre spécialiste, liez une référence EV-..., chronométrez vos séances, téléchargez vos factures EUR et activez votre garantie 1 an."
+      : IS_CANADA
       ? "Suivez vos commandes, discutez avec votre spécialiste, liez une référence EV-..., chronométrez vos séances, imprimez vos reçus Assurance / ARC et activez votre garantie 1 an."
       : "Suivez vos commandes, discutez avec votre spécialiste, liez une référence EV-..., chronométrez vos séances, imprimez vos justificatifs HSA/FSA et activez votre garantie 1 an.",
     ordersCountLabel: "Commandes",
@@ -176,19 +206,33 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Garantie Prête",
     activeWarrantiesTitle: "Garanties Enregistrées & Commandes Couvertes",
     activeWarrantiesEmpty: "Enregistrez votre garantie structurelle de 1 an ci-dessous avec votre référence.",
-    lmnBuilderCta: IS_CANADA ? "Ouvrir le Guide Assurance / ARC →" : "Ouvrir l'Assistant LMN →",
+    lmnBuilderCta: IS_EUROPE
+      ? "Préparer Facture EUR / Mutuelle →"
+      : IS_CANADA
+      ? "Ouvrir le Guide Assurance / ARC →"
+      : "Ouvrir l'Assistant LMN →",
     tabs: {
       orders: "Commandes & Chat",
       routine: "Séances & Minuteur",
-      documents: IS_CANADA ? "Montage & Kit ARC" : "Montage & Kit HSA",
+      documents: IS_EUROPE
+        ? "Montage & Facture EUR"
+        : IS_CANADA
+        ? "Montage & Kit ARC"
+        : "Montage & Kit HSA",
       warranty: "Garantie & Support",
       profile: "Profil & Adresse",
     },
   },
   de: {
     badge: "GEGRÜNDET 1996 • KUNDEN- & PATIENTENPORTAL",
-    h1: IS_CANADA ? "Evminov Kanada Kunden- & Patientenportal" : "Evminov Kunden- & Patientenportal",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Evminov Europa Kunden- & Patientenportal"
+      : IS_CANADA
+      ? "Evminov Kanada Kunden- & Patientenportal"
+      : "Evminov Kunden- & Patientenportal",
+    subtitle: IS_EUROPE
+      ? "EU-Bestellungen verfolgen, mit Beratern chatten, EV-... verknüpfen, Training timen, EUR-Rechnung drucken und 1-Jahres-Garantie aktivieren."
+      : IS_CANADA
       ? "Bestellungen verfolgen, mit Beratern chatten, EV-... verknüpfen, Training timen, Extended-Health-/CRA-Belege drucken und 1-Jahres-Garantie aktivieren."
       : "Bestellungen verfolgen, mit Beratern chatten, EV-... verknüpfen, Training timen, HSA/FSA-Unterlagen drucken und 1-Jahres-Garantie aktivieren.",
     ordersCountLabel: "Bestellungen",
@@ -200,15 +244,25 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     tabs: {
       orders: "Bestellungen & Chat",
       routine: "Training & Timer",
-      documents: IS_CANADA ? "Montage & CRA-Kit" : "Montage & HSA-Kit",
+      documents: IS_EUROPE
+        ? "Montage & EUR-Rechnung"
+        : IS_CANADA
+        ? "Montage & CRA-Kit"
+        : "Montage & HSA-Kit",
       warranty: "Garantie & Support",
       profile: "Profil & Adresse",
     },
   },
   pl: {
     badge: "OD 1996 ROKU • PORTAL KLIENTA I PACJENTA",
-    h1: IS_CANADA ? "Portal Klienta Evminov Kanada" : "Portal Klienta i Pacjenta Evminov",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Portal Klienta Evminov Europa"
+      : IS_CANADA
+      ? "Portal Klienta Evminov Kanada"
+      : "Portal Klienta i Pacjenta Evminov",
+    subtitle: IS_EUROPE
+      ? "Śledź przesyłkę w Polsce i UE, rozmawiaj ze specjalistą, powiąż kod EV-..., mierz czas sesji, pobieraj faktury imienne EUR i zarządzaj 1-roczną gwarancją."
+      : IS_CANADA
       ? "Śledź zamówienie, pisz ze specjalistą, powiąż kod EV-..., mierz czas sesji, pobieraj rachunki Extended Health / CRA i zarządzaj 1-roczną gwarancją."
       : "Śledź zamówienie, pisz ze specjalistą, powiąż kod EV-..., mierz czas sesji, pobieraj dokumenty HSA/FSA i zarządzaj 1-roczną gwarancją.",
     ordersCountLabel: "Zamówienia",
@@ -216,19 +270,33 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Gwarancja Gotowa",
     activeWarrantiesTitle: "Zarejestrowane Gwarancje i Objęte Zamówienia",
     activeWarrantiesEmpty: "Zarejestruj poniżej 1-roczną gwarancję konstrukcyjną za pomocą numeru zamówienia lub numeru seryjnego.",
-    lmnBuilderCta: IS_CANADA ? "Otwórz Przewodnik CRA / Ubezpieczenie →" : "Otwórz Generator Podatkowy LMN →",
+    lmnBuilderCta: IS_EUROPE
+      ? "Otwórz Generator Faktury / Zaświadczenia →"
+      : IS_CANADA
+      ? "Otwórz Przewodnik CRA / Ubezpieczenie →"
+      : "Otwórz Generator Podatkowy LMN →",
     tabs: {
       orders: "Zamówienia i Czat",
       routine: "Trening i Timer",
-      documents: IS_CANADA ? "Montaż i CRA" : "Montaż i HSA/FSA",
+      documents: IS_EUROPE
+        ? "Montaż i Faktura EUR"
+        : IS_CANADA
+        ? "Montaż i CRA"
+        : "Montaż i HSA/FSA",
       warranty: "Gwarancja i Pomoc",
       profile: "Profil i Adres",
     },
   },
   nl: {
     badge: "SINDS 1996 • KLANTEN- & PATIËNTENPORTAAL",
-    h1: IS_CANADA ? "Evminov Canada Klanten- & Patiëntenportaal" : "Evminov Klanten- & Patiëntenportaal",
-    subtitle: IS_CANADA
+    h1: IS_EUROPE
+      ? "Evminov Europa Klanten- & Patiëntenportaal"
+      : IS_CANADA
+      ? "Evminov Canada Klanten- & Patiëntenportaal"
+      : "Evminov Klanten- & Patiëntenportaal",
+    subtitle: IS_EUROPE
+      ? "Volg uw EU-bestelling, chat met onze specialist, koppel EV-..., time uw sessies, download gespecificeerde EUR-facturen en beheer uw 1-jaar garantie."
+      : IS_CANADA
       ? "Volg uw bestelling, chat met onze specialist, koppel EV-..., time uw dagelijkse sessies, download Extended Health / CRA-bonnen en beheer uw 1-jaar garantie."
       : "Volg uw bestelling, chat met onze specialist, koppel EV-..., time uw dagelijkse sessies, download HSA/FSA-documentatie en beheer uw 1-jaar garantie.",
     ordersCountLabel: "Bestellingen",
@@ -236,19 +304,37 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Garantie Gereed",
     activeWarrantiesTitle: "Geregistreerde Garanties & Gedekte Bestellingen",
     activeWarrantiesEmpty: "Registreer hieronder uw structurele garantie van 1 jaar met uw bestelreferentie of serienummer.",
-    lmnBuilderCta: IS_CANADA ? "Open CRA / Verzekeringsgids →" : "Open Interactieve LMN-Bouwer →",
+    lmnBuilderCta: IS_EUROPE
+      ? "Open EUR-Factuur & Vitaliteitshulp →"
+      : IS_CANADA
+      ? "Open CRA / Verzekeringsgids →"
+      : "Open Interactieve LMN-Bouwer →",
     tabs: {
       orders: "Bestellingen & Chat",
       routine: "Training & Timer",
-      documents: IS_CANADA ? "Montage & CRA-Kit" : "Montage & HSA-Kit",
+      documents: IS_EUROPE
+        ? "Montage & EUR-Factuur"
+        : IS_CANADA
+        ? "Montage & CRA-Kit"
+        : "Montage & HSA-Kit",
       warranty: "Garantie & Support",
       profile: "Profiel & Adres",
     },
   },
   uk: {
     badge: "ЗАСНОВАНО 1996 • КАБІНЕТ КЛІЄНТА ТА ПАЦІЄНТА",
-    h1: IS_CANADA ? "Кабінет Клієнта Evminov Канада" : "Кабінет Клієнта та Пацієнта Євмінова",
-    subtitle: IS_CANADA
+    h1: IS_UKRAINE
+      ? "Кабінет Клієнта Evminov Україна"
+      : IS_EUROPE
+      ? "Кабінет Клієнта Evminov Європа"
+      : IS_CANADA
+      ? "Кабінет Клієнта Evminov Канада"
+      : "Кабінет Клієнта та Пацієнта Євмінова",
+    subtitle: IS_UKRAINE
+      ? "Відстежуйте доставку Новою Поштою, спілкуйтеся з менеджером, прив'язуйте код EV-..., запускайте таймер занять, завантажуйте квитанцію (UAH) та керуйте гарантією."
+      : IS_EUROPE
+      ? "Відстежуйте доставку по ЄС, спілкуйтеся з оператором, прив'язуйте код EV-..., запускайте таймер занять, завантажуйте інвойс EUR та керуйте гарантією."
+      : IS_CANADA
       ? "Відстежуйте замовлення, переписуйтеся з оператором, прив'язуйте код EV-..., запускайте таймер занять, друкуйте чеки Extended Health / CRA та керуйте гарантією."
       : "Відстежуйте замовлення, переписуйтеся з оператором, прив'язуйте код EV-..., запускайте таймер занять, друкуйте пакет HSA/FSA та керуйте гарантією.",
     ordersCountLabel: "Замовлення",
@@ -256,19 +342,41 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Гарантія 1 рік",
     activeWarrantiesTitle: "Зареєстровані гарантії та покриті замовлення",
     activeWarrantiesEmpty: "Активуйте офіційну 1-річну гарантію нижче за номером вашого замовлення або серійним номером.",
-    lmnBuilderCta: IS_CANADA ? "Гід для CRA / страховки →" : "Відкрити конструктор довідки LMN →",
+    lmnBuilderCta: IS_UKRAINE
+      ? "Оформити нове замовлення →"
+      : IS_EUROPE
+      ? "Створити іменний інвойс EUR →"
+      : IS_CANADA
+      ? "Гід для CRA / страховки →"
+      : "Відкрити конструктор довідки LMN →",
     tabs: {
       orders: "Замовлення та Чат",
       routine: "Тренування і Таймер",
-      documents: IS_CANADA ? "Монтаж і CRA" : "Монтаж і HSA/FSA",
+      documents: IS_UKRAINE
+        ? "Монтаж та Гарантія"
+        : IS_EUROPE
+        ? "Монтаж та Інвойс EUR"
+        : IS_CANADA
+        ? "Монтаж і CRA"
+        : "Монтаж і HSA/FSA",
       warranty: "Гарантія та Підтримка",
       profile: "Профіль та Адреса",
     },
   },
   ru: {
     badge: "ОСНОВАНО В 1996 • КАБИНЕТ КЛИЕНТА И ПАЦИЕНТА",
-    h1: IS_CANADA ? "Кабинет Клиента Evminov Канада" : "Кабинет Клиента и Пациента Евминова",
-    subtitle: IS_CANADA
+    h1: IS_UKRAINE
+      ? "Кабинет Клиента Evminov Украина"
+      : IS_EUROPE
+      ? "Кабинет Клиента Evminov Европа"
+      : IS_CANADA
+      ? "Кабинет Клиента Evminov Канада"
+      : "Кабинет Клиента и Пациента Евминова",
+    subtitle: IS_UKRAINE
+      ? "Отслеживайте доставку Новой Почтой, общайтесь со специалистом, привязывайте код EV-..., запускайте таймер тренировок, печатайте квитанцию (UAH) и управляйте гарантией."
+      : IS_EUROPE
+      ? "Отслеживайте доставку по ЕС, общайтесь со специалистом, привязывайте код EV-..., запускайте таймер тренировок, печатайте инвойс EUR и управляйте гарантией."
+      : IS_CANADA
       ? "Отслеживайте заказ, общайтесь с оператором, привязывайте код EV-..., запускайте таймер тренировок, печатайте чеки Extended Health / CRA и управляйте гарантией."
       : "Отслеживайте заказ, общайтесь с оператором, привязывайте код EV-..., запускайте таймер тренировок, печатайте пакет HSA/FSA и управляйте гарантией.",
     ordersCountLabel: "Заказы",
@@ -276,11 +384,23 @@ const PORTAL_COPY: Record<Locale, PortalCopy> = {
     warrantyPendingLabel: "Гарантия 1 год",
     activeWarrantiesTitle: "Зарегистрированные гарантии и покрытые заказы",
     activeWarrantiesEmpty: "Активируйте официальную 1-летнюю гарантию ниже по номеру заказа или серийному номеру.",
-    lmnBuilderCta: IS_CANADA ? "Гид для CRA / страховки →" : "Открыть конструктор справки LMN →",
+    lmnBuilderCta: IS_UKRAINE
+      ? "Оформить новый заказ →"
+      : IS_EUROPE
+      ? "Создать именной инвойс EUR →"
+      : IS_CANADA
+      ? "Гид для CRA / страховки →"
+      : "Открыть конструктор справки LMN →",
     tabs: {
       orders: "Заказы и Чат",
       routine: "Тренировки и Таймер",
-      documents: IS_CANADA ? "Монтаж и CRA" : "Монтаж и HSA/FSA",
+      documents: IS_UKRAINE
+        ? "Монтаж и Гарантия"
+        : IS_EUROPE
+        ? "Монтаж и Инвойс EUR"
+        : IS_CANADA
+        ? "Монтаж и CRA"
+        : "Монтаж и HSA/FSA",
       warranty: "Гарантия и Поддержка",
       profile: "Профиль и Адрес",
     },
@@ -491,7 +611,13 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
     warrantyState ||
     primaryOrder?.state_or_country ||
     user?.shippingState ||
-    (IS_CANADA ? "Ontario, Canada" : "California, USA")
+    (IS_UKRAINE
+      ? "Київ, Україна"
+      : IS_EUROPE
+      ? "Berlin, Germany"
+      : IS_CANADA
+      ? "Ontario, Canada"
+      : "California, USA")
   ).trim();
 
   const handleRegisterWarranty = async (e: React.FormEvent) => {
@@ -1496,7 +1622,15 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
                           type="text"
                           value={effectiveWarrantyState}
                           onChange={(e) => setWarrantyState(e.target.value)}
-                          placeholder={IS_CANADA ? "Ontario, Canada" : "California, USA"}
+                          placeholder={
+                            IS_UKRAINE
+                              ? "Київ, Україна"
+                              : IS_EUROPE
+                              ? "Berlin, Germany"
+                              : IS_CANADA
+                              ? "Ontario, Canada"
+                              : "California, USA"
+                          }
                           className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
                         />
                       </div>

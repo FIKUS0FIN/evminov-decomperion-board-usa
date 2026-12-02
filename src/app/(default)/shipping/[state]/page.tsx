@@ -2,13 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllStateSlugs, getStateBySlug } from "@/data/us-states";
 import { CA_PROVINCES, getCaProvinceBySlug } from "@/data/ca-provinces";
-import { IS_CANADA } from "@/lib/region-config";
+import { EU_COUNTRIES, getEuCountryBySlug } from "@/data/eu-countries";
+import { getUaCityBySlug, UA_CITIES } from "@/data/ua-cities";
+import { DEFAULT_SITE_LOCALE, IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { StateShippingView } from "@/components/pages/StateShippingView";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  if (IS_UKRAINE) {
+    return UA_CITIES.map((c) => ({ state: c.slug }));
+  }
+  if (IS_EUROPE) {
+    return EU_COUNTRIES.map((c) => ({ state: c.slug }));
+  }
   if (IS_CANADA) {
     return CA_PROVINCES.map((p) => ({ state: p.slug }));
   }
@@ -21,23 +29,37 @@ export async function generateMetadata({
   params: Promise<{ state: string }>;
 }): Promise<Metadata> {
   const { state: slug } = await params;
-  const location = IS_CANADA ? getCaProvinceBySlug(slug) : getStateBySlug(slug);
+  const location = IS_UKRAINE
+    ? getUaCityBySlug(slug)
+    : IS_EUROPE
+    ? getEuCountryBySlug(slug)
+    : IS_CANADA
+    ? getCaProvinceBySlug(slug)
+    : getStateBySlug(slug);
   if (!location) return {};
 
-  const title = IS_CANADA
+  const title = IS_UKRAINE
+    ? `Профілактор Євмінова: доставка у ${location.name} (₴ UAH)`
+    : IS_EUROPE
+    ? `Evminov Spine Board Delivery in ${location.name} (EUR • 0% EU Duty)`
+    : IS_CANADA
     ? `Evminov Spine Board Delivery in ${location.name}, Canada (CAD)`
     : `Evminov Spine Board Delivery in ${location.name} (${location.expressDays})`;
 
-  const description = IS_CANADA
+  const description = IS_UKRAINE
+    ? `Офіційна доставка розбірного Профілактора Євмінова у ${location.majorCities.join(", ")} (${location.expressDays}, ${location.carrier}). Ціни від 9 950 ₴, Петля Гліссона у подарунок і гарантія 1 рік.`
+    : IS_EUROPE
+    ? `Direct EUR workshop delivery to ${location.majorCities.join(", ")} and across ${location.name} in ${location.expressDays} via ${location.carrier}. 0% EU customs duty (HS 9506.91), €0 extra shipping & 60-day trial.`
+    : IS_CANADA
     ? `Insured Evminov Board delivery in CAD to ${location.majorCities.join(", ")} and all of ${location.name}, Canada via ${location.carrier}. Itemized receipt for Canadian Extended Health Benefits / HSA.`
     : `Fast insured Evminov board delivery to ${location.majorCities.join(", ")} and all of ${location.name} in ${location.expressDays} via ${location.carrier}. 16" stud kit & HSA/FSA receipt.`;
 
   return buildPageMetadata({
     path: `/shipping/${location.slug}/`,
-    lang: "en",
+    lang: DEFAULT_SITE_LOCALE,
     title,
     description,
-    availableLocales: ["en"],
+    availableLocales: [DEFAULT_SITE_LOCALE],
   });
 }
 
@@ -47,7 +69,13 @@ export default async function StateShippingPage({
   params: Promise<{ state: string }>;
 }) {
   const { state: slug } = await params;
-  const location = IS_CANADA ? getCaProvinceBySlug(slug) : getStateBySlug(slug);
+  const location = IS_UKRAINE
+    ? getUaCityBySlug(slug)
+    : IS_EUROPE
+    ? getEuCountryBySlug(slug)
+    : IS_CANADA
+    ? getCaProvinceBySlug(slug)
+    : getStateBySlug(slug);
   if (!location) notFound();
   return <StateShippingView state={location} />;
 }

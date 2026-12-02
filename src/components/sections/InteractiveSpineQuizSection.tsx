@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getProductPrice, PRODUCTS, STAND_PRICE } from "@/data/products";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { calculateHsaPrice, formatUSD } from "@/lib/physics";
 import { getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -88,7 +88,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "16\" Wall Stud / Solid Wall Mount",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Apartment Renter (No-Drill Ladder Stand +€255)"
+        : IS_CANADA
         ? "Apartment Renter (No-Drill Ladder Stand +$395 CAD)"
         : "Apartment Renter (No-Drill Ladder Stand +$275)",
     },
@@ -137,7 +139,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Montaje en Viga 16\" o Pared Sólida",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Apartamento sin Perforar (Soporte-Escalera +255 €)"
+        : IS_CANADA
         ? "Apartamento sin Perforar (Soporte-Escalera +$395 CAD)"
         : "Apartamento sin Perforar (Soporte-Escalera +$275)",
     },
@@ -186,7 +190,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Fixation Murale Montant 16\" ou Mur Plein",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Locataire Sans Perçage (Support-Échelle +255 €)"
+        : IS_CANADA
         ? "Locataire Sans Perçage (Support-Échelle +395 $ CAD)"
         : "Locataire Sans Perçage (Support-Échelle +275 $)",
     },
@@ -235,7 +241,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "16\"-Wandständer oder Massivwand-Halterung",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Mietwohnung ohne Bohren (Leiterständer +255 €)"
+        : IS_CANADA
         ? "Mietwohnung ohne Bohren (Leiterständer +$395 CAD)"
         : "Mietwohnung ohne Bohren (Leiterständer +$275)",
     },
@@ -284,7 +292,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Uchwyt Ścienny (w zestawie) lub Drabinka",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Wynajem bez wiercenia (Stojak Drabinkowy +255 €)"
+        : IS_CANADA
         ? "Wynajem bez wiercenia (Stojak Drabinkowy +$395 CAD)"
         : "Wynajem bez wiercenia (Stojak Drabinkowy +$275)",
     },
@@ -333,7 +343,9 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Muurbevestiging (hout/steen) of Wandrek",
-      stand: IS_CANADA
+      stand: IS_EUROPE
+        ? "Huurwoning zonder boren (Ladderstandaard +€255)"
+        : IS_CANADA
         ? "Huurwoning zonder boren (Ladderstandaard +$395 CAD)"
         : "Huurwoning zonder boren (Ladderstandaard +$275)",
     },
@@ -382,7 +394,11 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Кріплення на стіну (включено безкоштовно)",
-      stand: IS_CANADA
+      stand: IS_UKRAINE
+        ? "Для орендованого житла без свердління (стійка-драбинка +5 000 ₴)"
+        : IS_EUROPE
+        ? "Для орендованого житла без свердління (стійка-драбинка +255 €)"
+        : IS_CANADA
         ? "Для орендованого житла без свердління (стійка-драбинка +$395 CAD)"
         : "Для орендованого житла без свердління (стійка-драбинка +$275)",
     },
@@ -431,7 +447,11 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
     },
     spaces: {
       stud: "Крепление на стену (в комплекте бесплатно)",
-      stand: IS_CANADA
+      stand: IS_UKRAINE
+        ? "Аренда без сверления (стойка-лесенка +5 000 ₴)"
+        : IS_EUROPE
+        ? "Аренда без сверления (стойка-лесенка +255 €)"
+        : IS_CANADA
         ? "Аренда без сверления (стойка-лесенка +$395 CAD)"
         : "Аренда без сверления (стойка-лесенка +$275)",
     },

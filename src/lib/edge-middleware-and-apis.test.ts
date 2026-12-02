@@ -104,11 +104,11 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(canonicalizePathname("/portal")).toBe("/portal/");
     expect(canonicalizePathname("/shipping/california")).toBe("/shipping/california/");
     expect(resolveRedirectHost("evminov.shop")).toEqual({
-      host: "evminovusa.com",
-      forceHttpsRedirect: true,
+      host: "evminov.shop",
+      forceHttpsRedirect: false,
     });
     expect(resolveRedirectHost("www.evminov.shop")).toEqual({
-      host: "evminovusa.com",
+      host: "evminov.shop",
       forceHttpsRedirect: true,
     });
     expect(resolveRedirectHost("www.evminovcanada.com")).toEqual({
@@ -121,11 +121,13 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     });
     expect(isPreviewHost("evminov-decompression-board-usa.pages.dev")).toBe(true);
     expect(shouldNoindexHost("evminov-decompression-board-ca.pages.dev")).toBe(true);
+    expect(shouldNoindexHost("evminov-decompression-board-eu.pages.dev")).toBe(true);
     expect(shouldNoindexHost("evminovusa.com")).toBe(false);
+    expect(shouldNoindexHost("evminov.shop")).toBe(false);
 
     expect(
       resolveCrossDomainLocaleRedirect("evminovcanada.com", "/de/products/")
-    ).toBe("https://evminovusa.com/de/products/");
+    ).toBe("https://evminov.shop/de/products/");
     expect(
       resolveCrossDomainLocaleRedirect("evminovcanada.com", "/es/")
     ).toBe("https://evminovusa.com/es/");
@@ -134,6 +136,15 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     ).toBeNull();
     expect(
       resolveCrossDomainLocaleRedirect("evminovusa.com", "/de/products/")
+    ).toBe("https://evminov.shop/de/products/");
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovusa.com", "/pl/guides/")
+    ).toBe("https://evminov.shop/pl/guides/");
+    expect(
+      resolveCrossDomainLocaleRedirect("evminovusa.com", "/es/products/")
+    ).toBeNull();
+    expect(
+      resolveCrossDomainLocaleRedirect("evminov.shop", "/de/products/")
     ).toBeNull();
   });
 
@@ -167,6 +178,15 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(mdCa).toContain("support@evminovcanada.com");
     expect(mdCa).toContain("2026 Folding Models (CAD)");
 
+    const mdEu = convertHtmlToMarkdown(
+      `<main><h1>Evminov Europe</h1></main>`,
+      "https://evminov.shop"
+    );
+    expect(mdEu).toContain("endpoint: \"https://evminov.shop/.well-known/search?q={query}\"");
+    expect(mdEu).toContain("https://evminov.shop/order/");
+    expect(mdEu).toContain("support@evminov.shop");
+    expect(mdEu).toContain("2026 Folding Models (EUR)");
+
     const searchUs = renderAgentSearchMarkdown("l4-l5 hernia", "en", "https://evminovusa.com");
     expect(searchUs.startsWith('# Search results for: "l4-l5 hernia"')).toBe(true);
     expect(searchUs).toContain("$480");
@@ -177,15 +197,26 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(searchCa).toContain("CAD");
     expect(searchCa).toContain("$635");
     expect(searchCa).toContain("https://evminovcanada.com/fr/order/");
+
+    const searchEu = renderAgentSearchMarkdown("l4-l5 hernia", "de", "https://evminov.shop");
+    expect(searchEu.startsWith('# Search results for: "l4-l5 hernia"')).toBe(true);
+    expect(searchEu).toContain("EUR");
+    expect(searchEu).toContain("€445");
+    expect(searchEu).toContain("https://evminov.shop/de/order/");
   });
 
-  it("localizes static discovery files (robots.txt, .well-known/*) dynamically for evminovcanada.com", () => {
+  it("localizes static discovery files (robots.txt, .well-known/*) dynamically for evminovcanada.com and evminov.shop", () => {
     const robotsUs =
       "Agentmap: https://evminovusa.com/.well-known/ai-catalog.json\nSitemap: https://evminovusa.com/sitemap.xml";
     const robotsCa = localizeDiscoveryText(robotsUs, "evminovcanada.com");
     expect(robotsCa).toContain("https://evminovcanada.com/.well-known/ai-catalog.json");
     expect(robotsCa).toContain("https://evminovcanada.com/sitemap.xml");
     expect(robotsCa).not.toContain("evminovusa.com");
+
+    const robotsEu = localizeDiscoveryText(robotsUs, "evminov.shop");
+    expect(robotsEu).toContain("https://evminov.shop/.well-known/ai-catalog.json");
+    expect(robotsEu).toContain("https://evminov.shop/sitemap.xml");
+    expect(robotsEu).not.toContain("evminovusa.com");
   });
 
   it("routes NLWeb queries to 2026 folding models, widths, 6 languages, and regional currencies", () => {
@@ -218,6 +249,16 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     const caAccessories = getRegionalEdgeAccessories("https://evminovcanada.com");
     expect(caAccessories.map((a) => a.price)).toEqual([395, 50, 150, 150, 220, 250]);
 
+    const euProducts = getRegionalEdgeProducts("https://evminov.shop");
+    expect(euProducts[0].currency).toBe("EUR");
+    expect(euProducts[0].directPrice).toBe(445);
+    expect(euProducts[0].wideDirectPrice).toBe(475);
+    expect(euProducts[1].directPrice).toBe(420);
+    expect(euProducts[1].wideDirectPrice).toBe(460);
+
+    const euAccessories = getRegionalEdgeAccessories("https://evminov.shop");
+    expect(euAccessories.map((a) => a.price)).toEqual([255, 35, 95, 95, 145, 165]);
+
     const renter = queryEvminovKnowledge("small apartment renter no drill stand", "es");
     expect(renter.recommendedSlug).toBe("2-piece-folding-board");
     expect(renter.recommendedAccessory).toContain("Ladder Stand");
@@ -235,17 +276,29 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     );
     expect(piriformisDeCa.orderUrl).toContain("https://evminovcanada.com/order/");
 
+    // US excludes de/pl/nl (hosted on evminov.shop), so US falls back to /guides/... while EU keeps /de/, /pl/, /nl/
     const piriformisDeUs = queryEvminovKnowledge(
       "piriformis syndrome vs sciatica self test",
       "de",
       "https://evminovusa.com"
     );
     expect(piriformisDeUs.currency).toBe("USD");
-    expect(piriformisDeUs.lang).toBe("de");
+    expect(piriformisDeUs.lang).toBe("en");
     expect(piriformisDeUs.guideUrl).toBe(
-      "https://evminovusa.com/de/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
+      "https://evminovusa.com/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
     );
-    expect(piriformisDeUs.orderUrl).toContain("https://evminovusa.com/de/order/");
+
+    const piriformisDeEu = queryEvminovKnowledge(
+      "piriformis syndrome vs sciatica self test",
+      "de",
+      "https://evminov.shop"
+    );
+    expect(piriformisDeEu.currency).toBe("EUR");
+    expect(piriformisDeEu.lang).toBe("de");
+    expect(piriformisDeEu.guideUrl).toBe(
+      "https://evminov.shop/de/guides/piriformis-syndrome-vs-sciatica-self-test-and-relief-guide/"
+    );
+    expect(piriformisDeEu.orderUrl).toContain("https://evminov.shop/de/order/");
 
     const neckHumpUk = queryEvminovKnowledge(
       "neck hump forward head posture",
@@ -324,11 +377,11 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     const siDe = queryEvminovKnowledge(
       "ISG-Blockade lösen oder Ischias Selbsttest",
       "de",
-      "https://evminovusa.com"
+      "https://evminov.shop"
     );
     expect(siDe.topic).toBe("si_joint_vs_sciatica");
     expect(siDe.guideUrl).toBe(
-      "https://evminovusa.com/de/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/"
+      "https://evminov.shop/de/guides/si-joint-pain-vs-sciatica-self-check-and-unloading/"
     );
 
     const protrusionUk = queryEvminovKnowledge(
@@ -345,14 +398,15 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     );
     expect(psoasFr.topic).toBe("anterior_pelvic_tilt_psoas");
 
-    const shipPl = queryEvminovKnowledge(
+    const shipPlEu = queryEvminovKnowledge(
       "dostawa do Polski europe shipping",
       "pl",
-      "https://evminovusa.com"
+      "https://evminov.shop"
     );
-    expect(shipPl.lang).toBe("pl");
-    expect(shipPl.guideUrl).toBe("https://evminovusa.com/pl/shipping/");
-    expect(shipPl.orderUrl).toContain("https://evminovusa.com/pl/order/");
+    expect(shipPlEu.lang).toBe("pl");
+    expect(shipPlEu.currency).toBe("EUR");
+    expect(shipPlEu.guideUrl).toBe("https://evminov.shop/pl/shipping/");
+    expect(shipPlEu.orderUrl).toContain("https://evminov.shop/pl/order/");
 
     const shipNlCa = queryEvminovKnowledge(
       "verzending nederland europe delivery",
@@ -367,8 +421,17 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       "nl",
       "https://evminovusa.com"
     );
-    expect(shipNlUs.lang).toBe("nl");
-    expect(shipNlUs.guideUrl).toBe("https://evminovusa.com/nl/shipping/");
+    expect(shipNlUs.lang).toBe("en");
+    expect(shipNlUs.guideUrl).toBe("https://evminovusa.com/shipping/");
+
+    const shipNlEu = queryEvminovKnowledge(
+      "verzending nederland europe delivery",
+      "nl",
+      "https://evminov.shop"
+    );
+    expect(shipNlEu.lang).toBe("nl");
+    expect(shipNlEu.currency).toBe("EUR");
+    expect(shipNlEu.guideUrl).toBe("https://evminov.shop/nl/shipping/");
   });
 
   it("classifies North America, Europe Direct ($0), and Worldwide Air Courier (+$65 USD) shipping zones", async () => {
@@ -664,6 +727,24 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(caData.recommendation?.width).toBe("wide");
     expect(caData.recommendation?.priceSummary).toContain("$735 CAD");
     expect(caData.recommendation?.orderUrl).toContain("accessories=ladder-stand-4pc,mounting-hooks");
+
+    // 2b. Europe customer on evminov.shop (EUR direct pricing)
+    const euRes = await chatPost({
+      request: new Request("https://evminov.shop/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Hallo! Bandscheibenvorfall L4-L5, Versand nach Berlin.",
+          lang: "de",
+          pathname: "/de/",
+        }),
+      }),
+      env: {},
+    } as unknown as Parameters<typeof chatPost>[0]);
+    expect(euRes.status).toBe(200);
+    const euData = (await euRes.json()) as ChatResponsePayload;
+    expect(euData.recommendation?.priceSummary).toContain("€445 EUR");
+    expect(euData.recommendation?.orderUrl).toContain("https://evminov.shop/de/order/");
 
     // 3. Red-flag clinical caution triage
     const rfProfile = extractConversationProfile(
@@ -1019,8 +1100,47 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(getHtmlCacheControl("/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/uk/products/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/order/", 200)).toBe("public, max-age=0, must-revalidate");
+    expect(getHtmlCacheControl("/portal/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/uk/portal/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/admin/", 200)).toBe("public, max-age=0, must-revalidate");
     expect(getHtmlCacheControl("/missing/", 404)).toBe("public, max-age=0, must-revalidate");
+  });
+
+  it("handles 4-domain Ukraine (evminovsboard.kyiv.ua) & EU Wave 1 redirects and UAH edge pricing", () => {
+    expect(resolveRedirectHost("www.evminovsboard.kyiv.ua")).toEqual({
+      host: "evminovsboard.kyiv.ua",
+      forceHttpsRedirect: true,
+    });
+    expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/uk/products/")).toBe(
+      "https://evminovsboard.kyiv.ua/products/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/uk/")).toBe(
+      "https://evminovsboard.kyiv.ua/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/it/")).toBe(
+      "https://evminov.shop/it/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovusa.com", "/ro/")).toBe(
+      "https://evminov.shop/ro/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovcanada.com", "/cs/")).toBe(
+      "https://evminov.shop/cs/"
+    );
+
+    const uaKnowledge = queryEvminovKnowledge("грижа L4 L5", "uk", "https://evminovsboard.kyiv.ua");
+    expect(uaKnowledge.region).toBe("UA");
+    expect(uaKnowledge.currency).toBe("UAH");
+    expect(uaKnowledge.directPrice).toBe(10900);
+    expect(uaKnowledge.orderUrl.startsWith("https://evminovsboard.kyiv.ua/order/")).toBe(true);
+    expect(uaKnowledge.orderUrl).not.toContain("/uk/");
+
+    const uaChatProfile = extractConversationProfile([], "Добрий день, вага 80 кг", "uk", "UA");
+    const { recommendation } = computeConciergeRecommendation(
+      uaChatProfile,
+      "UA",
+      "https://evminovsboard.kyiv.ua"
+    );
+    expect(recommendation.priceSummary).toContain("10900 ₴");
+    expect(recommendation.orderUrl.startsWith("https://evminovsboard.kyiv.ua/order/")).toBe(true);
   });
 });
