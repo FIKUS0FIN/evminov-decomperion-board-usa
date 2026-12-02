@@ -85,6 +85,75 @@ jobs:
           command: pages deploy out --project-name=evminov-decompression-board-ca --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Purge Cloudflare Edge Cache (evminovusa.com & evminovcanada.com)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID_US: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ZONE_ID_CA: ${{ secrets.CLOUDFLARE_ZONE_ID_CA }}
+        run: |
+          node -e '
+          (async () => {
+            const token = process.env.CLOUDFLARE_API_TOKEN;
+            if (!token) {
+              console.warn("⚠️ CLOUDFLARE_API_TOKEN is missing; skipping cache purge.");
+              return;
+            }
+            const headers = {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            };
+            const targets = [
+              { domain: "evminovusa.com", zoneId: process.env.CLOUDFLARE_ZONE_ID_US },
+              { domain: "evminovcanada.com", zoneId: process.env.CLOUDFLARE_ZONE_ID_CA },
+            ];
+            for (const target of targets) {
+              let zoneId = (target.zoneId || "").trim();
+              if (!zoneId) {
+                const zRes = await fetch(
+                  `https://api.cloudflare.com/client/v4/zones?name=${encodeURIComponent(target.domain)}`,
+                  { headers }
+                );
+                const zJson = await zRes.json();
+                zoneId = zJson?.result?.[0]?.id || "";
+                if (!zRes.ok || !zJson?.success || !zoneId) {
+                  console.error(
+                    `❌ Failed to resolve Zone ID for ${target.domain}:`,
+                    JSON.stringify(zJson?.errors || zJson)
+                  );
+                  console.error(
+                    "Ensure CLOUDFLARE_API_TOKEN has Zone:Read + Zone:Cache Purge:Purge permissions (or set CLOUDFLARE_ZONE_ID / CLOUDFLARE_ZONE_ID_CA secrets)."
+                  );
+                  process.exitCode = 1;
+                  continue;
+                }
+              }
+              const pRes = await fetch(
+                `https://api.cloudflare.com/client/v4/zones/${zoneId}/purge_cache`,
+                {
+                  method: "POST",
+                  headers,
+                  body: JSON.stringify({ purge_everything: true }),
+                }
+              );
+              const pJson = await pRes.json();
+              if (!pRes.ok || !pJson?.success) {
+                console.error(
+                  `❌ Failed to purge Cloudflare cache for ${target.domain}:`,
+                  JSON.stringify(pJson?.errors || pJson)
+                );
+                console.error(
+                  "Ensure CLOUDFLARE_API_TOKEN has Zone:Cache Purge:Purge permissions."
+                );
+                process.exitCode = 1;
+              } else {
+                console.log(`✅ Purged Cloudflare cache for ${target.domain}`);
+              }
+            }
+          })();
+          '
+
       - name: Notify IndexNow of updated canonical URLs
         if: success()
         run: npm run indexnow
