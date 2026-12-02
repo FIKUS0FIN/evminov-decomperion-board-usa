@@ -16,7 +16,15 @@ export const GTM_ID =
     : REGION_CONFIG.region === "UA"
     ? "GTM-TQ3RZ5L8"
     : "");
-export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zk40l7z943";
+export const CLARITY_ID =
+  process.env.NEXT_PUBLIC_CLARITY_ID ||
+  (REGION_CONFIG.region === "CA"
+    ? "zkpynx0qn8"
+    : REGION_CONFIG.region === "EU"
+    ? "zmrdbm8et5"
+    : REGION_CONFIG.region === "UA"
+    ? "zmrq94uxv3"
+    : "zk40l7z943");
 export const CF_ANALYTICS_TOKEN_US = "98efbc9e09aa4777b3b2406b1bf00c77";
 export const CF_ANALYTICS_TOKEN_CA = "6159e1358fd9402e8d5bc996210b22e3";
 export const CF_ANALYTICS_TOKEN_EU = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU || "";
