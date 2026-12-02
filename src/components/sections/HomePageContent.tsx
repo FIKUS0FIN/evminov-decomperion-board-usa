@@ -9,6 +9,7 @@ import { getLocalizedComparison } from "@/i18n/locales/comparisons-i18n";
 import { getLocalizedCondition } from "@/i18n/locales/conditions-i18n";
 import { getLocalizedGuide } from "@/i18n/locales/guides-i18n";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { getLocalizedHref } from "@/lib/url";
 import { calculateHsaPrice, formatKlarnaBiWeekly, formatUSD } from "@/lib/physics";
 import { COMPARISONS } from "@/data/comparisons";
@@ -194,23 +195,77 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                   {formatUSD(minDirectPrice, lang)}
                 </strong>
               </span>
-              <Link
-                href={getLocalizedHref(
-                  "/guides/hsa-fsa-spinal-decompression-lmn-guide/",
-                  lang
-                )}
-                data-track-location="hero_hsa_guide"
-                className="underline decoration-emerald-400/60 underline-offset-2 hover:text-emerald-200"
-              >
-                {h.hsaSavedNote}:{" "}
-                <strong className="text-emerald-300">
-                  ~{formatUSD(minHsaNet, lang)}
-                </strong>
-              </Link>
-              <span>
-                {h.klarnaNote}{" "}
-                <strong className="text-white">{minInstallment}</strong>
-              </span>
+              {IS_UKRAINE ? (
+                <>
+                  <span className="font-semibold text-emerald-300">
+                    {lang === "ru"
+                      ? "• Петля Глиссона в подарок"
+                      : "• Петля Гліссона у подарунок"}
+                  </span>
+                  <span>
+                    {lang === "ru"
+                      ? "Доставка 3–5 раб. дней • Наложенный платёж / ФОП"
+                      : "Доставка 3–5 роб. днів • Накладений платіж / ФОП"}
+                  </span>
+                </>
+              ) : IS_EUROPE ? (
+                <>
+                  <span className="font-semibold text-emerald-300">
+                    {lang === "de"
+                      ? "• 0 % EU-Zoll (HS 9506.91)"
+                      : lang === "pl"
+                      ? "• 0% Cła UE (HS 9506.91)"
+                      : lang === "fr"
+                      ? "• 0 % Droits UE (SH 9506.91)"
+                      : lang === "es"
+                      ? "• 0% Arancel UE (HS 9506.91)"
+                      : lang === "nl"
+                      ? "• 0% EU-recht (HS 9506.91)"
+                      : lang === "uk"
+                      ? "• 0% Мита ЄС (HS 9506.91)"
+                      : lang === "ru"
+                      ? "• 0% Пошлины ЕС (HS 9506.91)"
+                      : "• 0% EU Duty (HS 9506.91)"}
+                  </span>
+                  <span>
+                    {lang === "de"
+                      ? "Lieferung 1–2 Wochen • EUR-Rechnung"
+                      : lang === "pl"
+                      ? "Dostawa 1–2 tyg. • Faktura EUR"
+                      : lang === "fr"
+                      ? "Livraison 1–2 sem. • Facture EUR"
+                      : lang === "es"
+                      ? "Entrega 1–2 sem. • Factura EUR"
+                      : lang === "nl"
+                      ? "Levering 1–2 wk • EUR-factuur"
+                      : lang === "uk"
+                      ? "Доставка 1–2 тижні • Інвойс EUR"
+                      : lang === "ru"
+                      ? "Доставка 1–2 нед. • Инвойс EUR"
+                      : "Delivery 1–2 weeks • EUR Invoice"}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href={getLocalizedHref(
+                      "/guides/hsa-fsa-spinal-decompression-lmn-guide/",
+                      lang
+                    )}
+                    data-track-location="hero_hsa_guide"
+                    className="underline decoration-emerald-400/60 underline-offset-2 hover:text-emerald-200"
+                  >
+                    {h.hsaSavedNote}:{" "}
+                    <strong className="text-emerald-300">
+                      ~{formatUSD(minHsaNet, lang)}
+                    </strong>
+                  </Link>
+                  <span>
+                    {h.klarnaNote}{" "}
+                    <strong className="text-white">{minInstallment}</strong>
+                  </span>
+                </>
+              )}
             </div>
           </div>
 

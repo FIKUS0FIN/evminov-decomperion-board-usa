@@ -60,7 +60,7 @@ interface QuizCopy {
   wellnessDisclaimer: string;
 }
 
-const QUIZ_COPY: Record<Locale, QuizCopy> = {
+const BASE_QUIZ_COPY: Record<Locale, QuizCopy> = {
   en: {
     badge: "Interactive 60-Second Match",
     title: "Find Your Safe Inclined Angle & Best-Fit Evminov Board",
@@ -475,6 +475,97 @@ const QUIZ_COPY: Record<Locale, QuizCopy> = {
   },
 };
 
+const QUIZ_STUD_WALL_LABEL: Partial<Record<Locale, string>> = {
+  en: "Brick, Concrete or Solid Wall Mount (Included)",
+  es: "Montaje en Ladrillo, Hormigón o Pared Sólida (Incluido)",
+  fr: "Fixation Brique, Béton ou Mur Plein (Incluse)",
+  de: "Ziegel-, Beton- oder Massivwand-Halterung (Inklusive)",
+  pl: "Uchwyt Ścienny Cegła / Beton (W zestawie)",
+  nl: "Muurbevestiging Steen / Beton (Inbegrepen)",
+  uk: "Кріплення на цеглу, бетон або стіну (в комплекті)",
+  ru: "Крепление на кирпич, бетон или стену (в комплекте)",
+};
+
+const QUIZ_UA_EU_EMAIL_PATCH: Partial<
+  Record<Locale, Pick<QuizCopy, "emailHeading" | "emailPlaceholder" | "emailDone">>
+> = {
+  en: {
+    emailHeading: "Send this custom 14-day progression plan to my email:",
+    emailPlaceholder: "Your email for custom 14-day plan",
+    emailDone: "Sent! Check your inbox for your custom 14-day plan.",
+  },
+  es: {
+    emailHeading: "Recibir este plan de 14 días en mi correo:",
+    emailPlaceholder: "Tu email para el plan personalizado",
+    emailDone: "¡Enviado! Revisa tu correo para ver tu plan de 14 días.",
+  },
+  fr: {
+    emailHeading: "Recevoir ce plan progressif de 14 jours par e-mail :",
+    emailPlaceholder: "Votre e-mail pour le plan 14 jours",
+    emailDone: "Envoyé ! Vérifiez votre boîte de réception.",
+  },
+  de: {
+    emailHeading: "Meinen 14-Tage-Übungsplan per E-Mail erhalten:",
+    emailPlaceholder: "Ihre E-Mail für den 14-Tage-Plan",
+    emailDone: "Gesendet! Prüfen Sie Ihr Postfach auf Ihren 14-Tage-Plan.",
+  },
+  pl: {
+    emailHeading: "Wyślij ten 14-dniowy plan ćwiczeń na mój e-mail:",
+    emailPlaceholder: "Twój e-mail na plan 14-dniowy",
+    emailDone: "Wysłano! Sprawdź skrzynkę, aby odebrać plan.",
+  },
+  nl: {
+    emailHeading: "Stuur dit 14-daagse oefenplan naar mijn e-mail:",
+    emailPlaceholder: "Uw e-mail voor het 14-daagse plan",
+    emailDone: "Verzonden! Controleer uw inbox.",
+  },
+  uk: {
+    emailHeading: "Надіслати цей 14-денний план занять на пошту:",
+    emailPlaceholder: "Ваш email для персонального плану",
+    emailDone: "Готово! Перевірте пошту — 14-денний план надіслано.",
+  },
+  ru: {
+    emailHeading: "Отправить этот 14-дневный план занятий на почту:",
+    emailPlaceholder: "Ваш email для персонального плана",
+    emailDone: "Готово! Проверьте почту — 14-дневный план отправлен.",
+  },
+};
+
+const cleanMetricQuizLabel = (s: string) =>
+  IS_EUROPE || IS_UKRAINE
+    ? s
+        .replace(/≤ 220 lbs \/ 100 kg, ≤ 6'4"/g, "≤ 100 kg, ≤ 193 cm")
+        .replace(/≤ 100 kg \/ 220 lbs, /g, "≤ 100 kg, ")
+        .replace(/\/ 220 lbs/g, "")
+        .replace(/> 220 lbs or > 6'4"/g, "> 100 kg or > 193 cm")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+    : s;
+
+const QUIZ_COPY: Record<Locale, QuizCopy> = (
+  Object.keys(BASE_QUIZ_COPY) as Locale[]
+).reduce((acc, loc) => {
+  const base = BASE_QUIZ_COPY[loc];
+  if (!IS_EUROPE && !IS_UKRAINE) {
+    acc[loc] = base;
+    return acc;
+  }
+  const emailPatch = QUIZ_UA_EU_EMAIL_PATCH[loc];
+  acc[loc] = {
+    ...base,
+    ...(emailPatch || {}),
+    bodies: {
+      standard: cleanMetricQuizLabel(base.bodies.standard),
+      wide: cleanMetricQuizLabel(base.bodies.wide),
+    },
+    spaces: {
+      ...base.spaces,
+      stud: QUIZ_STUD_WALL_LABEL[loc] || base.spaces.stud,
+    },
+  };
+  return acc;
+}, {} as Record<Locale, QuizCopy>);
+
 export function InteractiveSpineQuizSection({
   lang,
   compact = false,
@@ -501,10 +592,17 @@ export function InteractiveSpineQuizSection({
   }, []);
 
   const recommendation = useMemo(() => {
-    const slug =
-      goal === "neck" || goal === "family" || space === "stand"
+    const slug = IS_UKRAINE
+      ? space === "stand" || goal === "neck" || goal === "family"
         ? "2-piece-folding-board"
-        : "3-piece-travel-board";
+        : "1-piece-solid-board"
+      : IS_EUROPE
+        ? goal === "neck" || goal === "family" || space === "stand"
+          ? "2-piece-folding-board"
+          : "2-piece-full-board"
+        : goal === "neck" || goal === "family" || space === "stand"
+          ? "2-piece-folding-board"
+          : "3-piece-travel-board";
     const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
     const directPrice = getProductPrice(product, body, "direct");
     const addStandCost = space === "stand" ? STAND_PRICE : 0;
@@ -552,7 +650,11 @@ export function InteractiveSpineQuizSection({
 
     const localizedName = product.localizedNames[lang] || product.name;
     const waText = encodeURIComponent(
-      `Hi Evminov! My 60s Quiz match: Goal=${c.goals[goal].label} | Preference=${c.comforts[comfort]} | Build=${body} | Mount=${space} → ${localizedName} (${angle}). Please confirm availability & HSA/LMN invoice!`
+      IS_UKRAINE
+        ? `Вітаю! Підбір з квізу на сайті: Мета=${c.goals[goal].label} | Комфорт=${c.comforts[comfort]} | Вага=${body} | Кріплення=${space} → ${localizedName} (${angle}). Підкажіть наявність та доставку Новою Поштою!`
+        : IS_EUROPE
+          ? `Hello Evminov Europe! Quiz match: Goal=${c.goals[goal].label} | Preference=${c.comforts[comfort]} | Build=${body} | Mount=${space} → ${localizedName} (${angle}). Please confirm EUR stock & EU delivery!`
+          : `Hi Evminov! My 60s Quiz match: Goal=${c.goals[goal].label} | Preference=${c.comforts[comfort]} | Build=${body} | Mount=${space} → ${localizedName} (${angle}). Please confirm availability & HSA/LMN invoice!`
     );
 
     return {
@@ -846,12 +948,14 @@ export function InteractiveSpineQuizSection({
                   </p>
                 )}
                 <p className="mt-2 text-2xl font-black text-emerald-400">
-                  {formatUSD(recommendation.totalDirect)}
+                  {formatUSD(recommendation.totalDirect, lang)}
                 </p>
-                <p className="text-xs text-slate-300">
-                  {c.hsaNote}:{" "}
-                  <strong className="text-white">~{formatUSD(recommendation.hsaNet)}</strong>
-                </p>
+                {!IS_EUROPE && !IS_UKRAINE && (
+                  <p className="text-xs text-slate-300">
+                    {c.hsaNote}:{" "}
+                    <strong className="text-white">~{formatUSD(recommendation.hsaNet, lang)}</strong>
+                  </p>
+                )}
               </div>
 
               <div className="mt-4 space-y-2.5">

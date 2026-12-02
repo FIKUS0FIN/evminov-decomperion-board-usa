@@ -609,20 +609,32 @@ export function Footer({ lang }: { lang: Locale }) {
 
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
             <span>{fc.acceptedLabel}</span>
-            {[
-              IS_UKRAINE
-                ? "Доставка 3–5 робочих днів"
-                : IS_EUROPE
-                ? "0% EU Duty (HS 9506.91) • 1–2 Weeks"
-                : IS_CANADA
-                ? "Extended Health / CRA"
-                : "HSA / FSA",
-              "Visa",
-              "Mastercard",
-              "AMEX",
-              "Apple Pay",
-              "Klarna 4×",
-            ].map(
+            {(IS_UKRAINE
+              ? [
+                  "Нова Пошта (3–5 роб. днів)",
+                  "Накладений платіж",
+                  "Приват24 / Monobank",
+                  "Рахунок ФОП (IBAN)",
+                  "Visa / Mastercard",
+                ]
+              : IS_EUROPE
+              ? [
+                  "0% EU Duty (HS 9506.91) • 1–2 Weeks",
+                  "EUR Invoice",
+                  "SEPA / Wire",
+                  "Visa",
+                  "Mastercard",
+                  "Apple Pay",
+                ]
+              : [
+                  IS_CANADA ? "Extended Health / CRA" : "HSA / FSA",
+                  "Visa",
+                  "Mastercard",
+                  "AMEX",
+                  "Apple Pay",
+                  "Klarna 4×",
+                ]
+            ).map(
               (badge) => (
                 <span
                   key={badge}

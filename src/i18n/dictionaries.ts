@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface SiteDictionary {
   meta: {
@@ -1973,8 +1973,457 @@ const CA_DICTIONARY_OVERRIDES: Record<
   },
 };
 
+interface RegionalDictionaryPatch {
+  siteTitle: string;
+  shippingNav: string;
+  callUs: string;
+  hsaToggleLabel: string;
+  hsaToggleHint: string;
+  heroBadge: string;
+  heroTrustItems: string[];
+  catalogTitle: string;
+  catalogSubtitle: string;
+  shippingTitle: string;
+  shippingSubtitle: string;
+  faqSubtitle: string;
+  finalCtaSubtitle: string;
+  directPriceLabel: string;
+  orderPageSubtitle: string;
+  orderAddStand: string;
+  orderHsaCheckbox: string;
+  orderStripeNotice: string;
+  orderSuccessBody: string;
+  chatWelcome: string;
+  contactHeading: string;
+}
+
+const EU_DICTIONARY_OVERRIDES: Record<Locale, RegionalDictionaryPatch> = {
+  en: {
+    siteTitle: "Evminov Spine Decompression Board Europe (EUR) | Official EU Store",
+    shippingNav: "Europe Delivery (EUR)",
+    callUs: "Europe Support",
+    hsaToggleLabel: "EUR Invoice Preview",
+    hsaToggleHint: "Preview itemized EUR commercial invoice option (0% EU duty HS 9506.91)",
+    heroBadge: "30-Year Patented Methodology • EUR Pricing (€195–€250) • 0% EU Duty",
+    heroTrustItems: [
+      "Patented elastic Carpathian pine since 1996 (EU Patent EP 1 038 512 B1)",
+      "Free cotton-padded Glisson Cervical Traction Loop included",
+      "60-Day Home Trial + 1-Year Structural Frame Warranty",
+      "Direct EU & UK Courier Delivery in 1–2 Weeks (€0 extra shipping)",
+    ],
+    catalogTitle: "Evminov Spine Decompression Boards — Official European Catalog (EUR)",
+    catalogSubtitle:
+      "Each model arrives complete with sliding alloy carriage, cotton Glisson Cervical Loop, brick/concrete wall anchors, and Factory Passport.",
+    shippingTitle: "Direct EU & UK Delivery in 1–2 Weeks (0% EU Customs Duty)",
+    shippingSubtitle:
+      "Folding 2-piece & 3-piece models dispatch in compact <=120 cm courier cartons (€0 extra shipping, HS 9506.91). 1-piece solid boards ship via private EU carrier.",
+    faqSubtitle:
+      "Everything about brick/concrete & drywall mounting, freestanding rental stand (€100), EUR invoicing, and 0% EU customs duty.",
+    finalCtaSubtitle:
+      "Select your Evminov Board model, calculate your safe starting angle, and confirm your 1–2 week European delivery from our EU desk.",
+    directPriceLabel: "Europe Direct (EUR)",
+    orderPageSubtitle:
+      "Reserve your official Evminov Board in EUR without upfront card risk — we verify stock, confirm your 1–2 week EU courier schedule (or private carrier for 1-piece), and send an itemized EUR invoice.",
+    orderAddStand: "Add 4-Piece Demountable Stand (+€100)",
+    orderHsaCheckbox: "Include itemized EUR Commercial Invoice (HS 9506.91) for private insurance / wellness",
+    orderStripeNotice:
+      "Protected reservation & card/SEPA invoice options with Evminov Europe Desk. Confirmation sent from orders@evminov.shop.",
+    orderSuccessBody:
+      "We emailed your order details and notified our European logistics coordinator. Expect delivery scheduling within 1 business day.",
+    chatWelcome:
+      "Hello! Share your weight (kg), height (cm), and back/neck goal — I will calculate the ideal board width (26 or 30 cm), starting incline angle, and 1–2 week EU delivery in EUR.",
+    contactHeading: "Europe Orders & Support (+380 98 900 92 93)",
+  },
+  es: {
+    siteTitle: "Tabla Evminov Europa (EUR) | Envío Directo UE en 1–2 Semanas",
+    shippingNav: "Envío Europa (EUR)",
+    callUs: "Soporte Europa",
+    hsaToggleLabel: "Factura Detallada EUR",
+    hsaToggleHint: "Ver opción de factura comercial en EUR (0% arancel UE HS 9506.91)",
+    heroBadge: "Método Patentado 1996 • Precios en EUR (€195–€250) • 0% Arancel UE",
+    heroTrustItems: [
+      "Pino elástico de los Cárpatos desde 1996 (Patente UE EP 1 038 512 B1)",
+      "Lazo Cervical de Glisson acolchado incluido gratis",
+      "60 Días de Prueba en Casa + Garantía Estructural de 1 Año",
+      "Envío directo a España y toda la UE en 1–2 semanas (€0 extra)",
+    ],
+    catalogTitle: "Tablas de Descompresión Evminov — Catálogo Europeo (EUR)",
+    catalogSubtitle:
+      "Cada modelo incluye carro deslizante, Lazo Cervical de Glisson gratis, anclajes para ladrillo/hormigón y Pasaporte Oficial.",
+    shippingTitle: "Envío Directo a España, Europa y Reino Unido (1–2 Semanas)",
+    shippingSubtitle:
+      "Los modelos plegables (2 y 3 piezas) viajan en cajas <=120 cm con €0 envío extra y 0% arancel UE (HS 9506.91).",
+    faqSubtitle:
+      "Todo sobre fijación en pared de ladrillo/hormigón, soporte independiente para alquiler (€100), factura EUR y seguridad.",
+    finalCtaSubtitle:
+      "Elige tu modelo Evminov en EUR, calcula tu ángulo inicial y recibe confirmación directa de entrega europea en 1–2 semanas.",
+    directPriceLabel: "Directo Europa (EUR)",
+    orderPageSubtitle:
+      "Sin riesgo previo en tarjeta: reserva tu modelo en EUR y nuestro equipo europeo confirmará envío (1–2 semanas) y factura detallada desde orders@evminov.shop.",
+    orderAddStand: "Añadir Soporte-Escalera 4 Piezas (+€100)",
+    orderHsaCheckbox: "Incluir factura comercial EUR detallada (HS 9506.91) para seguro privado",
+    orderStripeNotice:
+      "Reserva segura con factura EUR y coordinación europea directa desde orders@evminov.shop.",
+    orderSuccessBody:
+      "Hemos enviado los detalles a tu correo y avisado a nuestro equipo europeo de logística. Recibirás confirmación en 1 día hábil.",
+    chatWelcome:
+      "¡Hola! Indica tu peso (kg), estatura (cm) y objetivo (L4–L5, ciática o cervical) para calcular tu ancho (26 o 30 cm), ángulo y envío europeo en EUR.",
+    contactHeading: "Pedidos Europa y Soporte (+380 98 900 92 93)",
+  },
+  fr: {
+    siteTitle: "Planche Evminov Europe (EUR) | Livraison Directe UE en 1–2 Semaines",
+    shippingNav: "Livraison Europe (EUR)",
+    callUs: "Support Europe",
+    hsaToggleLabel: "Facture Détaillée EUR",
+    hsaToggleHint: "Afficher l'option de facture commerciale EUR (0 % douane UE SH 9506.91)",
+    heroBadge: "Méthode Brevetée 1996 • Prix en EUR (195–250 €) • 0 % Droits UE",
+    heroTrustItems: [
+      "Pin des Carpates breveté depuis 1996 (Brevet UE EP 1 038 512 B1)",
+      "Boucle Cervicale Glisson matelassée incluse gratuitement",
+      "Essai à Domicile 60 Jours + Garantie Constructeur 1 An",
+      "Livraison UE & Suisse/Belgique en 1–2 semaines (0 € de frais extra)",
+    ],
+    catalogTitle: "Planches de Décompression Evminov — Catalogue Européen (EUR)",
+    catalogSubtitle:
+      "Chaque planche est livrée complète avec chariot aluminium, Boucle de Glisson gratuite, chevilles béton/brique et Passeport Usine.",
+    shippingTitle: "Livraison Directe France, Belgique, Suisse & UE (1–2 Semaines)",
+    shippingSubtitle:
+      "Les modèles pliables 2 et 3 pièces voyagent en colis <=120 cm (0 € extra, 0 % droits de douane UE SH 9506.91).",
+    faqSubtitle:
+      "Fixation sur mur brique/béton, support autoportant sans perçage (100 €), facture EUR et sécurité vertébrale.",
+    finalCtaSubtitle:
+      "Configurez votre Planche Evminov en EUR, calculez votre angle d'inclinaison et recevez votre suivi européen sous 1–2 semaines.",
+    directPriceLabel: "Direct Europe (EUR)",
+    orderPageSubtitle:
+      "Réservez votre modèle en EUR sans engagement : nous confirmons le stock, la livraison UE (1–2 semaines) et envoyons la facture EUR depuis orders@evminov.shop.",
+    orderAddStand: "Ajouter le Support-Échelle 4 Pièces (+100 €)",
+    orderHsaCheckbox: "Inclure une facture commerciale EUR détaillée (SH 9506.91) pour mutuelle / entreprise",
+    orderStripeNotice:
+      "Réservation sécurisée auprès de notre bureau européen avec confirmation immédiate depuis orders@evminov.shop.",
+    orderSuccessBody:
+      "Nous avons envoyé le récapitulatif par e-mail et prévenu notre coordination logistique Europe. Réponse sous 1 jour ouvré.",
+    chatWelcome:
+      "Bonjour ! Indiquez votre poids (kg), taille (cm) et objectif (L4–L5, sciatique ou nuque) pour calculer largeur (26/30 cm), angle et livraison UE en EUR.",
+    contactHeading: "Commandes Europe & Support (+380 98 900 92 93)",
+  },
+  de: {
+    siteTitle: "Evminov Board Europa (EUR) | Offizieller EU-Shop • 1–2 Wochen Lieferung",
+    shippingNav: "EU-Versand (EUR)",
+    callUs: "Europa-Support",
+    hsaToggleLabel: "EUR-Rechnungsvorschau",
+    hsaToggleHint: "Aufgeschlüsselte EUR-Handelsrechnung anzeigen (0 % EU-Zoll HS 9506.91)",
+    heroBadge: "Patentierte Methode seit 1996 • EUR-Preise (€195–€250) • 0 % EU-Zoll",
+    heroTrustItems: [
+      "Elastische Karpaten-Kiefer seit 1996 (EU-Patent EP 1 038 512 B1)",
+      "Gepolsterte Glisson-Halsschlaufe kostenlos inklusive",
+      "60 Tage Heimtest + 1 Jahr Hersteller-Garantie",
+      "Direktlieferung nach DE, AT, CH & EU in 1–2 Wochen (€0 Aufpreis)",
+    ],
+    catalogTitle: "Evminov Boards — Offizieller Europäischer Katalog (EUR)",
+    catalogSubtitle:
+      "Jedes Modell wird komplett mit Metall-Schlitten, gratis Glisson-Schlaufe, Dübeln für Ziegel/Beton und Werkspass geliefert.",
+    shippingTitle: "Direktlieferung nach Deutschland, Österreich, Schweiz & EU (1–2 Wochen)",
+    shippingSubtitle:
+      "Klappbare 2- & 3-teilige Modelle reisen im <=120-cm-Paket (€0 Aufpreis, 0 % EU-Zoll HS 9506.91). Das 1-teilige Massiv-Board kommt per EU-Privattransport.",
+    faqSubtitle:
+      "Alles zu Beton- & Ziegelwand-Montage, bohrungsfreiem Leiterständer (€100), EUR-Rechnung und Anwendungssicherheit.",
+    finalCtaSubtitle:
+      "Wählen Sie Ihr Evminov Board in EUR, berechnen Sie Ihren Startwinkel und erhalten Sie die Bestätigung für den 1–2-Wochen-EU-Versand.",
+    directPriceLabel: "Europa Direkt (EUR)",
+    orderPageSubtitle:
+      "Unverbindlich in EUR reservieren: Unser Europa-Team prüft die Verfügbarkeit, bestätigt Ihren 1–2-Wochen-Versand und sendet Ihre Rechnung über orders@evminov.shop.",
+    orderAddStand: "4-teiligen Leiterständer ohne Bohren hinzufügen (+€100)",
+    orderHsaCheckbox: "Aufgeschlüsselte EUR-Rechnung (HS 9506.91) für Zusatzversicherung / Arbeitgeber beilegen",
+    orderStripeNotice:
+      "Sichere Reservierung über Evminov Europa mit direkter Bestätigung von orders@evminov.shop.",
+    orderSuccessBody:
+      "Wir haben Ihre Bestelldetails per E-Mail gesendet und unser EU-Logistikteam informiert. Rückmeldung erfolgt innerhalb von 1 Werktag.",
+    chatWelcome:
+      "Hallo! Nennen Sie Gewicht (kg), Größe (cm) und Beschwerden (L4–L5, Ischias, HWS) — ich berechne Breite (26/30 cm), Startwinkel und EU-Lieferung in EUR.",
+    contactHeading: "Europa-Bestellungen & Support (+380 98 900 92 93)",
+  },
+  pl: {
+    siteTitle: "Deska Jewminowa Europa i Polska (EUR) | Dostawa UE w 1–2 Tygodnie",
+    shippingNav: "Dostawa Polska i UE (EUR)",
+    callUs: "Wsparcie Europa",
+    hsaToggleLabel: "Faktura EUR (HS 9506.91)",
+    hsaToggleHint: "Podgląd dokumentacji fakturowej w EUR (0% cła UE dla sprzętu sportowego)",
+    heroBadge: "Opatentowana Metoda od 1996 • Ceny w EUR (€195–€250) • 0% Cła UE",
+    heroTrustItems: [
+      "Sprężysta sosna karpacka od 1996 r. (Patent UE EP 1 038 512 B1)",
+      "Gratis miękka pętla szyjna Glissona w każdym zamówieniu",
+      "60 Dni Testów w Domu + 1 Rok Gwarancji Producenta",
+      "Dostawa do Polski i całej UE w 1–2 tygodnie (€0 dopłaty)",
+    ],
+    catalogTitle: "Oryginalne Deski Jewminowa — Katalog Europejski (EUR)",
+    catalogSubtitle:
+      "Każdy zestaw zawiera wózek aluminiowy, pętlę Glissona gratis, kołki montażowe do cegły/betonu i Paszport Fabryczny.",
+    shippingTitle: "Bezpośrednia Dostawa do Polski i 27 Krajów UE (1–2 Tygodnie)",
+    shippingSubtitle:
+      "Modele składane 2- i 3-częściowe jadą w paczkach <=120 cm (€0 dopłaty, 0% cła UE HS 9506.91). Deska jednoczęściowa — prywatnym przewoźnikiem.",
+    faqSubtitle:
+      "Wszystko o montażu w ścianie murowanej/betonowej, stojaku bez wiercenia (€100), fakturze EUR i bezpiecznych kątach.",
+    finalCtaSubtitle:
+      "Dobierz szerokość (26 lub 30 cm), oblicz swój kąt odciążenia i zamów z bezpośrednią dostawą do Polski i UE w 1–2 tygodnie.",
+    directPriceLabel: "Dostawa UE (EUR)",
+    orderPageSubtitle:
+      "Zarezerwuj wybraną deskę w EUR bez przedpłaty kartą na stronie — potwierdzimy dostępność, dostawę (1–2 tyg.) i wyślemy fakturę z orders@evminov.shop.",
+    orderAddStand: "Dodaj 4-częściowy stojak bez wiercenia (+€100)",
+    orderHsaCheckbox: "Dołącz szczegółową fakturę EUR (HS 9506.91) do rozliczenia / firmy",
+    orderStripeNotice:
+      "Bezpieczna rezerwacja w europejskim biurze Evminov — natychmiastowe potwierdzenie wysyłamy z orders@evminov.shop.",
+    orderSuccessBody:
+      "Wysłaliśmy szczegóły rezerwacji na Twój e-mail i powiadomiliśmy koordynatora logistyki UE. Odpowiedź w ciągu 1 dnia roboczego.",
+    chatWelcome:
+      "Cześć! Podaj wagę (kg), wzrost (cm) oraz cel (L4–L5, rwa kulszowa, szyja), a od razu obliczę szerokość (26 lub 30 cm), kąt i dostawę w EUR.",
+    contactHeading: "Zamówienia Europa i Wsparcie (+380 98 900 92 93)",
+  },
+  nl: {
+    siteTitle: "Evminov Board Europa (EUR) | Directe Levering in NL, BE & EU (1–2 Weken)",
+    shippingNav: "EU-Verzending (EUR)",
+    callUs: "Europa Support",
+    hsaToggleLabel: "EUR Factuur-Optie",
+    hsaToggleHint: "Toon optie voor gespecificeerde EUR-factuur (0% EU-invoerrecht HS 9506.91)",
+    heroBadge: "Gepatenteerde Methode sinds 1996 • EUR-prijzen (€195–€250) • 0% EU-recht",
+    heroTrustItems: [
+      "Elastisch Karpatisch grenen sinds 1996 (EU-octrooi EP 1 038 512 B1)",
+      "Gratis gevoerde Glisson-neklus standaard meegeleverd",
+      "60 Dagen Thuis Proberen + 1 Jaar Fabrieksgarantie",
+      "Directe bezorging in NL, BE & heel de EU in 1–2 weken (€0 extra)",
+    ],
+    catalogTitle: "Originele Evminov Borden — Europees Overzicht (EUR)",
+    catalogSubtitle:
+      "Elke set wordt geleverd met aluminium slede, gratis Glisson-lus, beton-/baksteenpluggen en genummerd fabriekspaspoort.",
+    shippingTitle: "Directe Bezorging in Nederland, België & Heel de EU (1–2 Weken)",
+    shippingSubtitle:
+      "Opvouwbare 2- en 3-delige modellen worden geleverd in dozen <=120 cm (€0 extra, 0% EU-invoerrecht HS 9506.91).",
+    faqSubtitle:
+      "Alles over montage op baksteen/beton, vrijstaande standaard zonder boren (€100), EUR-factuur en veilig gebruik.",
+    finalCtaSubtitle:
+      "Kies uw Evminov Board in EUR, bereken uw veilige hellingshoek en bevestig directe Europese levering binnen 1–2 weken.",
+    directPriceLabel: "Europa Direct (EUR)",
+    orderPageSubtitle:
+      "Reserveer veilig in EUR: ons Europese team bevestigt de voorraad, de 1–2-weekse levering en mailt uw gespecificeerde factuur vanaf orders@evminov.shop.",
+    orderAddStand: "Voeg 4-delige vrijstaande standaard toe (+€100)",
+    orderHsaCheckbox: "Inclusief gespecificeerde EUR-factuur (HS 9506.91) voor vitaliteitsbudget / bedrijf",
+    orderStripeNotice:
+      "Veilige reservering via Evminov Europe met directe bevestiging vanaf orders@evminov.shop.",
+    orderSuccessBody:
+      "We hebben uw gegevens gemaild en onze Europese logistiekcoördinator geïnformeerd. U ontvangt binnen 1 werkdag bericht.",
+    chatWelcome:
+      "Hallo! Deel uw gewicht (kg), lengte (cm) en doel — ik bereken direct de juiste breedte (26 of 30 cm), beginhoek en EU-levering in EUR.",
+    contactHeading: "Europa Bestellingen & Support (+380 98 900 92 93)",
+  },
+  uk: {
+    siteTitle: "Профілактор Євмінова Європа (EUR) | Офіційна Доставка по ЄС 1–2 Тижні",
+    shippingNav: "Доставка по Європі (EUR)",
+    callUs: "Підтримка Європа",
+    hsaToggleLabel: "Іменний інвойс EUR",
+    hsaToggleHint: "Офіційний інвойс у євро (0% мита ЄС за кодом HS 9506.91)",
+    heroBadge: "Запатентована Методика з 1996 • Ціни в EUR (€195–€250) • 0% Мита ЄС",
+    heroTrustItems: [
+      "Пружна карпатська сосна з 1996 року (Патент ЄС EP 1 038 512 B1)",
+      "Безкоштовна бавовняна Петля Гліссона для шиї в комплекті",
+      "60 Днів Тесту Вдома + 1 Рік Гарантії Виробника",
+      "Доставка по Європі та Британії за 1–2 тижні (€0 доплати)",
+    ],
+    catalogTitle: "Профілактори Євмінова — Офіційний Каталог для Європи (EUR)",
+    catalogSubtitle:
+      "Кожен комплект містить каретку, безкоштовну Петлю Гліссона, кріплення на цеглу/бетон та заводський Техпаспорт.",
+    shippingTitle: "Пряма Доставка по Всій Європі та Британії за 1–2 Тижні",
+    shippingSubtitle:
+      "Розбірні моделі (2 та 3 частини) відправляються кур'єром (0% мита ЄС HS 9506.91, €0 доплати). Цільна дошка — приватним перевізником.",
+    faqSubtitle:
+      "Кріплення у цеглу та бетон, підлогова стійка без свердління (€100), іменний інвойс у євро та безпечні кути.",
+    finalCtaSubtitle:
+      "Оберіть модель у євро (€195–€250), розрахуйте кут нахилу та оформіть доставку по Європі за 1–2 тижні.",
+    directPriceLabel: "Європа (EUR)",
+    orderPageSubtitle:
+      "Забронюйте модель у євро без передоплати на сайті — координатор Європи підтвердить доставку (1–2 тижні) та надішле офіційний інвойс з orders@evminov.shop.",
+    orderAddStand: "Додати розбірну підлогову стійку (+€100)",
+    orderHsaCheckbox: "Додати іменний комерційний інвойс EUR (HS 9506.91)",
+    orderStripeNotice:
+      "Швидке бронювання через європейський офіс Evminov. Підтвердження надходить з orders@evminov.shop.",
+    orderSuccessBody:
+      "Деталі заявки надіслано на ваш email, менеджер по Європі зв'яжеться з вами впродовж 1 робочого дня.",
+    chatWelcome:
+      "Вітаю! Напишіть вашу вагу (кг), зріст (см) та мету — я миттєво підкажу ширину (26 чи 30 см), кут і доставку по Європі в EUR.",
+    contactHeading: "Замовлення по Європі (+380 98 900 92 93)",
+  },
+  ru: {
+    siteTitle: "Профилактор Евминова Европа (EUR) | Доставка по ЕС 1–2 Недели",
+    shippingNav: "Доставка по Европе (EUR)",
+    callUs: "Поддержка Европа",
+    hsaToggleLabel: "Именной инвойс EUR",
+    hsaToggleHint: "Официальный счёт в евро (0% пошлины ЕС по коду HS 9506.91)",
+    heroBadge: "Запатентованная Методика с 1996 • Цены в EUR (€195–€250) • 0% Пошлины ЕС",
+    heroTrustItems: [
+      "Упругая карпатская сосна с 1996 года (Патент ЕС EP 1 038 512 B1)",
+      "Бесплатная хлопковая Петля Глиссона для шеи в комплекте",
+      "60 Дней Теста Дома + 1 Год Гарантии Производителя",
+      "Доставка по Европе и Британии за 1–2 недели (€0 доплаты)",
+    ],
+    catalogTitle: "Профилакторы Евминова — Официальный Каталог для Европы (EUR)",
+    catalogSubtitle:
+      "Каждый комплект включает каретку, бесплатную Петлю Глиссона, крепёж для кирпича/бетона и заводской Техпаспорт.",
+    shippingTitle: "Прямая Доставка по Всей Европе и Британии за 1–2 Недели",
+    shippingSubtitle:
+      "Разборные модели (2 и 3 части) доставляются курьером (0% пошлины ЕС HS 9506.91, €0 доплаты). Цельная доска — частным перевозчиком.",
+    faqSubtitle:
+      "Крепление в кирпич и бетон, стойка без сверления (€100), инвойс в евро и безопасные углы наклона.",
+    finalCtaSubtitle:
+      "Выберите модель в евро (€195–€250), рассчитайте угол и оформите доставку по Европе за 1–2 недели.",
+    directPriceLabel: "Европа (EUR)",
+    orderPageSubtitle:
+      "Забронируйте модель в евро без предоплаты на сайте — координатор по Европе подтвердит доставку (1–2 недели) и отправит счёт с orders@evminov.shop.",
+    orderAddStand: "Добавить разборную напольную стойку (+€100)",
+    orderHsaCheckbox: "Включить именной коммерческий инвойс EUR (HS 9506.91)",
+    orderStripeNotice:
+      "Быстрое бронирование через европейский отдел Evminov. Подтверждение приходит с orders@evminov.shop.",
+    orderSuccessBody:
+      "Детали заявки отправлены на ваш email, менеджер по Европе свяжется с вами в течение 1 рабочего дня.",
+    chatWelcome:
+      "Здравствуйте! Напишите ваш вес (кг), рост (см) и задачу — я сразу рассчитаю ширину (26 или 30 см), угол и доставку по Европе в EUR.",
+    contactHeading: "Заказы по Европе (+380 98 900 92 93)",
+  },
+};
+
+const UA_DICTIONARY_OVERRIDES: Record<"uk" | "ru", RegionalDictionaryPatch> = {
+  uk: {
+    siteTitle: "Профілактор Євмінова Україна (UAH) | Купити Оригінал від Виробника",
+    shippingNav: "Доставка по Україні (₴)",
+    callUs: "Підтримка Україна",
+    hsaToggleLabel: "Офіційна комплектація",
+    hsaToggleHint: "Офіційний техпаспорт із голограмою, Петля Гліссона та гарантія 1 рік",
+    heroBadge: "З 1996 року (30 років) • Ціни в Гривнях від 9 550 ₴ • Доставка 3–5 Робочих Днів",
+    heroTrustItems: [
+      "Ціни виробника в ₴: цільний 1-частинний — вибір №1 в Україні (від 9 550 ₴)",
+      "Петля Гліссона для шиї та настінне кріплення в подарунок",
+      "60 Днів Тесту Вдома + Заводський Техпаспорт і Гарантія 1 Рік",
+      "Доставка Новою Поштою за 3–5 робочих днів • Самовивіз Київ / Одеса",
+    ],
+    catalogTitle: "Профілактори Євмінова — Офіційний Прайс по Україні (Гривні ₴)",
+    catalogSubtitle:
+      "Вигідніший вибір в Україні — цільний Профілактор з 1 частини (9 550 / 10 000 ₴), також є розбірні моделі (2 та 3 частини). У комплекті каретка, Петля Гліссона й техпаспорт.",
+    shippingTitle: "Доставка Новою Поштою по Всій Україні (3–5 Робочих Днів)",
+    shippingSubtitle:
+      "Відправка у Київ, Львів, Одесу, Дніпро, Харків та всі області України за 3–5 робочих днів. Накладений платіж, оплата на рахунок ФОП або самовивіз.",
+    faqSubtitle:
+      "Усе про вибір цільної vs розбірної моделі, кріплення на цеглу й бетон, підлогову стійку без свердління (5 000 ₴) та гарантію.",
+    finalCtaSubtitle:
+      "Оберіть свою модель (цільну від 9 550 ₴ або розбірну), перевірте кут нахилу й замовте доставку по Україні за 3–5 робочих днів.",
+    directPriceLabel: "Ціна виробника (UAH)",
+    orderPageSubtitle:
+      "Замовляйте напряму без переплат: оберіть модель (цільна 9 550 ₴ — хіт по Україні), спосіб доставки Новою Поштою або самовивіз і зручну оплату.",
+    orderAddStand: "Додати розбірну підлогову стійку (+5 000 ₴)",
+    orderHsaCheckbox: "Додати офіційний товарний чек і гарантійний талон",
+    orderStripeNotice:
+      "Оплата при отриманні (накладений платіж Новою Поштою), переказ на рахунок ФОП / Приват24 / Monobank або підтвердження з менеджером (orders@evminovsboard.kyiv.ua).",
+    orderSuccessBody:
+      "Ми надіслали підтвердження на вашу пошту та передали заявку на виробництво у Києві. Менеджер зв'яжеться з вами найближчим часом.",
+    chatWelcome:
+      "Вітаю! Напишіть вашу вагу (кг), зріст (см) і мету — я пораджу ширину (26 чи 30 см), поясню різницю між цільною (9 550 ₴) і розбірними моделями та доставку по Україні.",
+    contactHeading: "Замовлення по Україні (+380 98 900 92 93)",
+  },
+  ru: {
+    siteTitle: "Профилактор Евминова Украина (UAH) | Купить Оригинал от Производителя",
+    shippingNav: "Доставка по Украине (₴)",
+    callUs: "Поддержка Украина",
+    hsaToggleLabel: "Официальная комплектация",
+    hsaToggleHint: "Заводской техпаспорт с голограммой, Петля Глиссона и гарантия 1 год",
+    heroBadge: "С 1996 года (30 лет) • Цены в Гривнах от 9 550 ₴ • Доставка 3–5 Рабочих Дней",
+    heroTrustItems: [
+      "Цены производителя в ₴: цельный из 1 части — выбор №1 в Украине (от 9 550 ₴)",
+      "Петля Глиссона для шеи и настенный крепёж в подарок",
+      "60 Дней Теста Дома + Заводской Техпаспорт и Гарантия 1 Год",
+      "Доставка Новой Почтой за 3–5 рабочих дней • Самовывоз Киев / Одесса",
+    ],
+    catalogTitle: "Профилакторы Евминова — Официальный Прайс по Украине (Гривны ₴)",
+    catalogSubtitle:
+      "Самый выгодный выбор в Украине — цельный Профилактор из 1 части (9 550 / 10 000 ₴), также доступны разборные модели (2 и 3 части). В комплекте каретка, Петля Глиссона и техпаспорт.",
+    shippingTitle: "Доставка Новой Почтой по Всей Украине (3–5 Рабочих Дней)",
+    shippingSubtitle:
+      "Отправка в Киев, Львов, Одессу, Днепр, Харьков и все регионы за 3–5 рабочих дней. Наложенный платёж, оплата на счёт ФОП или самовывоз.",
+    faqSubtitle:
+      "Всё о выборе цельной или разборной модели, креплении на кирпич и бетон, напольной стойке без сверления (5 000 ₴) и гарантии.",
+    finalCtaSubtitle:
+      "Выберите модель (цельную от 9 550 ₴ или разборную), проверьте угол наклона и оформите доставку по Украине за 3–5 рабочих дней.",
+    directPriceLabel: "Цена производителя (UAH)",
+    orderPageSubtitle:
+      "Заказывайте напрямую без переплат: выберите модель (цельная 9 550 ₴ — хит в Украине), доставку Новой Почтой или самовывоз и удобный способ оплаты.",
+    orderAddStand: "Добавить разборную напольную стойку (+5 000 ₴)",
+    orderHsaCheckbox: "Включить официальный товарный чек и гарантийный талон",
+    orderStripeNotice:
+      "Наложенный платёж (оплата при получении на Новой Почте), оплата на счёт ФОП / Приват24 / Monobank или подтверждение с менеджером (orders@evminovsboard.kyiv.ua).",
+    orderSuccessBody:
+      "Мы отправили подтверждение на вашу почту и передали заказ на производство в Киеве. Менеджер свяжется с вами в ближайшее время.",
+    chatWelcome:
+      "Здравствуйте! Напишите ваш вес (кг), рост (см) и задачу — я подскажу ширину (26 или 30 см), сравню цельную (9 550 ₴) и разборные модели и сроки доставки по Украине.",
+    contactHeading: "Заказы по Украине (+380 98 900 92 93)",
+  },
+};
+
+function applyRegionalPatch(base: SiteDictionary, ov: RegionalDictionaryPatch): SiteDictionary {
+  return {
+    ...base,
+    meta: {
+      ...base.meta,
+      siteTitle: ov.siteTitle,
+    },
+    nav: {
+      ...base.nav,
+      shipping: ov.shippingNav,
+      callUs: ov.callUs,
+      hsaToggleLabel: ov.hsaToggleLabel,
+      hsaToggleHint: ov.hsaToggleHint,
+    },
+    hero: {
+      ...base.hero,
+      badge: ov.heroBadge,
+      trustItems: ov.heroTrustItems,
+    },
+    sections: {
+      ...base.sections,
+      catalogTitle: ov.catalogTitle,
+      catalogSubtitle: ov.catalogSubtitle,
+      shippingTitle: ov.shippingTitle,
+      shippingSubtitle: ov.shippingSubtitle,
+      faqSubtitle: ov.faqSubtitle,
+      finalCtaSubtitle: ov.finalCtaSubtitle,
+    },
+    productUi: {
+      ...base.productUi,
+      directPriceLabel: ov.directPriceLabel,
+    },
+    orderUi: {
+      ...base.orderUi,
+      pageSubtitle: ov.orderPageSubtitle,
+      addFreeStand: ov.orderAddStand,
+      hsaCheckbox: ov.orderHsaCheckbox,
+      stripeNotice: ov.orderStripeNotice,
+      successBody: ov.orderSuccessBody,
+    },
+    chatUi: {
+      ...base.chatUi,
+      welcome: ov.chatWelcome,
+    },
+    footer: {
+      ...base.footer,
+      contactHeading: ov.contactHeading,
+    },
+  };
+}
+
 export function getDictionary(lang: Locale): SiteDictionary {
   const base = DICTIONARIES[lang] || DICTIONARIES.en;
+  if (IS_UKRAINE) {
+    const ov = UA_DICTIONARY_OVERRIDES[lang === "ru" ? "ru" : "uk"];
+    return applyRegionalPatch(base, ov);
+  }
+  if (IS_EUROPE) {
+    const ov = EU_DICTIONARY_OVERRIDES[lang] || EU_DICTIONARY_OVERRIDES.en;
+    return applyRegionalPatch(base, ov);
+  }
   if (!IS_CANADA) return base;
   const ov = CA_DICTIONARY_OVERRIDES[lang] || CA_DICTIONARY_OVERRIDES.en;
   return {

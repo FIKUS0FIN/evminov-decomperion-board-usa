@@ -220,7 +220,7 @@ export const FAST_ORDER_COPY: Record<Locale, FastOrderCopy> = {
   },
 };
 
-const CONFIG_COPY: Record<
+const BASE_CONFIG_COPY: Record<
   Locale,
   {
     widthHeading: string;
@@ -288,6 +288,30 @@ const CONFIG_COPY: Record<
   },
 };
 
+const toMetricWidthText = (s: string) =>
+  IS_EUROPE || IS_UKRAINE
+    ? s
+        .replace(/\(220 lbs\)/g, "")
+        .replace(/up to 330 lbs \/ 150 kg/g, "up to 150 kg")
+        .replace(/ \/ 330 lbs/g, "")
+        .replace(/Up to 6'4"/g, "Up to 193 cm")
+        .replace(/• 6'9"/g, "• Up to 205 cm")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+    : s;
+
+const CONFIG_COPY: Record<Locale, (typeof BASE_CONFIG_COPY)[Locale]> = (
+  Object.keys(BASE_CONFIG_COPY) as Locale[]
+).reduce((acc, loc) => {
+  const c = BASE_CONFIG_COPY[loc];
+  acc[loc] = {
+    ...c,
+    standardWidthSub: toMetricWidthText(c.standardWidthSub),
+    wideWidthSub: toMetricWidthText(c.wideWidthSub),
+  };
+  return acc;
+}, {} as Record<Locale, (typeof BASE_CONFIG_COPY)[Locale]>);
+
 const ORDER_DRAFT_STORAGE_KEY = "evminov_order_draft_v1";
 
 const STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
@@ -314,12 +338,12 @@ const STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
   pl: {
     title: "Szyfrowana Płatność Stripe 256-bit i Dokumentacja",
     subtitle:
-      "Karta, Apple Pay, Google Pay, Link i Klarna • Oficjalny rachunek Apex Root LLC (HS 9506.91) • 0% cła UE przy wysyłce Direct",
+      "Karta, Apple Pay, Google Pay, Link i Klarna • Oficjalny rachunek Apex Root LLC • HSA/FSA",
   },
   nl: {
     title: "256-Bit Versleutelde Stripe Checkout & Factuur",
     subtitle:
-      "Kaart, Apple Pay, Google Pay, Link & Klarna • Officiële Apex Root LLC factuur (HS 9506.91) • 0% EU-invoerrechten bij Direct-levering",
+      "Kaart, Apple Pay, Google Pay, Link & Klarna • Officiële Apex Root LLC factuur • HSA/FSA",
   },
   uk: {
     title: "Захищена оплата через Stripe (256-bit) та документи для HSA/FSA",
@@ -333,6 +357,116 @@ const STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
   },
 };
 
+const EU_STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> = {
+  en: {
+    title: "0% EU Duty & Itemized EUR Commercial Invoice",
+    subtitle:
+      "Card, SEPA Transfer, Apple Pay & Google Pay • Official EUR Invoice (HS 9506.91) • 0% EU customs duty on folding boards",
+  },
+  es: {
+    title: "0 % Arancel UE y Factura Comercial en EUR",
+    subtitle:
+      "Tarjeta, transferencia SEPA, Apple Pay y Google Pay • Factura oficial en EUR (HS 9506.91) • 0 % arancel UE",
+  },
+  fr: {
+    title: "0 % Droits UE & Facture Officielle en EUR",
+    subtitle:
+      "Carte, virement SEPA, Apple Pay & Google Pay • Facture détaillée EUR (HS 9506.91) • 0 % droits de douane UE",
+  },
+  de: {
+    title: "0 % EU-Zoll & Detaillierte EUR-Rechnung",
+    subtitle:
+      "Karte, SEPA-Überweisung, Apple Pay & Google Pay • Offizielle EUR-Rechnung (HS 9506.91) • 0 % EU-Zoll auf Faltboards",
+  },
+  pl: {
+    title: "0% Cła UE i Faktura Handlowa w EUR",
+    subtitle:
+      "Karta, przelew SEPA, Apple Pay i Google Pay • Oficjalna faktura EUR (HS 9506.91) • 0% cła przy wysyłce do UE",
+  },
+  nl: {
+    title: "0% EU-Invoerrechten & Gedetailleerde EUR-Factuur",
+    subtitle:
+      "Kaart, SEPA-overschrijving, Apple Pay & Google Pay • Officiële EUR-factuur (HS 9506.91) • 0% EU-invoerrechten",
+  },
+  uk: {
+    title: "0% Мита ЄС та Офіційний Інвойс у EUR",
+    subtitle:
+      "Картка, SEPA, Apple Pay та Google Pay • Офіційний інвойс в євро (HS 9506.91) • 0% мита ЄС на розбірні моделі",
+  },
+  ru: {
+    title: "0% Пошлины ЕС и Официальный Инвойс в EUR",
+    subtitle:
+      "Карта, SEPA, Apple Pay и Google Pay • Официальный счёт в евро (HS 9506.91) • 0% пошлины ЕС на разборные модели",
+  },
+};
+
+function getOrderTrustCopy(lang: Locale): { title: string; subtitle: string } {
+  if (IS_UKRAINE) {
+    return lang === "ru"
+      ? {
+          title: "Бронирование без предоплаты и официальная гарантия производителя",
+          subtitle:
+            "Наложенный платёж на Новой Почте, оплата на счёт ФЛП (IBAN), Приват24 / Monobank • Отправка по Украине за 3–5 рабочих дней",
+        }
+      : {
+          title: "Бронювання без передплати та офіційна гарантія виробника",
+          subtitle:
+            "Накладений платіж на Новій Пошті, рахунок ФОП (IBAN), Приват24 / Monobank • Відправка по Україні за 3–5 робочих днів",
+        };
+  }
+  if (IS_EUROPE) {
+    return EU_STRIPE_TRUST_COPY[lang];
+  }
+  return STRIPE_TRUST_COPY[lang];
+}
+
+const UA_CHECKOUT_COPY = {
+  uk: {
+    deliveryHeading: "Спосіб доставки по Україні",
+    deliveryOptions: {
+      np_branch: "Нова Пошта — у відділення або поштомат",
+      np_courier: "Кур'єр Нової Пошти до дверей",
+      pickup_kyiv: "Самовивіз у Києві (Центр Євмінова)",
+      pickup_odesa: "Самовивіз в Одесі",
+    },
+    branchLabel: "Номер відділення / поштомату Нової Пошти (за наявності)",
+    branchPlaceholder: "Наприклад: Відділення №15",
+    paymentHeading: "Бажаний спосіб оплати",
+    paymentOptions: {
+      cod: "Накладений платіж (оплата при отриманні)",
+      iban_fop: "Рахунок ФОП (IBAN) / Приват24 / Monobank",
+      manager: "Уточнити спосіб оплати з менеджером",
+    },
+    optgroupLabel: "Міста та області України (Нова Пошта • 3–5 робочих днів)",
+    kyivOption: "Київ та Київська область — 3–5 робочих днів (або самовивіз)",
+    zoneTitle: "Доставка по Україні (3–5 робочих днів) • Ціна напряму від виробника",
+    zoneBody:
+      "Також доступний самовивіз у Києві та Одесі. У комплекті — настінне кріплення, петля Гліссона, паспорт і гарантія виробника.",
+  },
+  ru: {
+    deliveryHeading: "Способ доставки по Украине",
+    deliveryOptions: {
+      np_branch: "Новая Почта — в отделение или почтомат",
+      np_courier: "Курьер Новой Почты до двери",
+      pickup_kyiv: "Самовывоз в Киеве (Центр Евминова)",
+      pickup_odesa: "Самовывоз в Одессе",
+    },
+    branchLabel: "Номер отделения / почтомата Новой Почты (если знаете)",
+    branchPlaceholder: "Например: Отделение №15",
+    paymentHeading: "Предпочтительный способ оплаты",
+    paymentOptions: {
+      cod: "Наложенный платёж (оплата при получении)",
+      iban_fop: "Счёт ФЛП (IBAN) / Приват24 / Monobank",
+      manager: "Уточнить способ оплаты с менеджером",
+    },
+    optgroupLabel: "Города и области Украины (Новая Почта • 3–5 рабочих дней)",
+    kyivOption: "Киев и Киевская область — 3–5 рабочих дней (или самовывоз)",
+    zoneTitle: "Доставка по Украине (3–5 рабочих дней) • Цена напрямую от производителя",
+    zoneBody:
+      "Также доступен самовывоз в Киеве и Одессе. В комплекте — настенное крепление, петля Глиссона, паспорт и гарантия производителя.",
+  },
+};
+
 export function OrderWizard({ lang }: { lang: Locale }) {
   const t = getDictionary(lang).orderUi;
   const ow = ORDER_WIZARD_COPY[lang];
@@ -341,6 +475,8 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const f = FAST_ORDER_COPY[lang];
   const authCopy = AUTH_UI_COPY[lang];
   const intl = INTL_SHIPPING_COPY[lang];
+  const uaCopy = UA_CHECKOUT_COPY[lang === "ru" ? "ru" : "uk"];
+  const trustCopy = getOrderTrustCopy(lang);
   const { user, setUser, loading: authLoading, googleOAuthEnabled, logout } = useAuth();
 
   const defaultDestination = getDefaultDestinationForLocale(lang, SITE_REGION);
@@ -423,6 +559,13 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   };
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
+  const [uaDeliveryMethod, setUaDeliveryMethod] = useState<
+    "np_branch" | "np_courier" | "pickup_kyiv" | "pickup_odesa"
+  >("np_branch");
+  const [uaNpBranch, setUaNpBranch] = useState("");
+  const [uaPaymentMethod, setUaPaymentMethod] = useState<
+    "cod" | "iban_fop" | "manager"
+  >("cod");
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -792,9 +935,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
       >
         {IS_UKRAINE && (
-          <optgroup label="Міста та області України (Нова Пошта • 3–5 робочих днів)">
+          <optgroup label={uaCopy.optgroupLabel}>
             <option value="Київ та Київська область (Нова Пошта)">
-              Київ та Київська область — 3–5 робочих днів (або самовивіз)
+              {uaCopy.kyivOption}
             </option>
             {UA_CITIES.map((ua) => (
               <option key={ua.code} value={`${ua.name} (${ua.code})`}>
@@ -821,13 +964,15 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             ))}
           </optgroup>
         )}
-        <optgroup label={ow.usStatesOptgroup}>
-          {US_STATES.map((st) => (
-            <option key={st.code} value={`${st.name} (${st.code})`}>
-              {st.name} ({st.code}) — {localizeTransitDays(st.expressDays, lang)}
-            </option>
-          ))}
-        </optgroup>
+        {!IS_UKRAINE && !IS_EUROPE && (
+          <optgroup label={ow.usStatesOptgroup}>
+            {US_STATES.map((st) => (
+              <option key={st.code} value={`${st.name} (${st.code})`}>
+                {st.name} ({st.code}) — {localizeTransitDays(st.expressDays, lang)}
+              </option>
+            ))}
+          </optgroup>
+        )}
         {!IS_CANADA && (
           <optgroup label={ow.intlCanada}>
             <option value="Canada">{ow.intlCanada}</option>
@@ -862,12 +1007,8 @@ export function OrderWizard({ lang }: { lang: Locale }) {
     if (destZone === "ukraine") {
       return (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs leading-relaxed text-emerald-950">
-          <p className="font-bold">
-            Доставка по Україні (3–5 робочих днів) • Ціна напряму від виробника
-          </p>
-          <p className="mt-1 text-emerald-900">
-            Також доступний самовивіз у Києві та Одесі. У комплекті — настінне кріплення, петля Гліссона, паспорт і гарантія виробника.
-          </p>
+          <p className="font-bold">{uaCopy.zoneTitle}</p>
+          <p className="mt-1 text-emerald-900">{uaCopy.zoneBody}</p>
         </div>
       );
     }
@@ -1018,10 +1159,21 @@ export function OrderWizard({ lang }: { lang: Locale }) {
       selectedAccessoryItems.length > 0
         ? `Add-ons: ${selectedAccessoryItems.map((a) => a.name.en).join(", ")}`
         : "";
+    const uaPrefsSummary = IS_UKRAINE
+      ? [
+          `UA Delivery: ${uaCopy.deliveryOptions[uaDeliveryMethod]}${
+            uaDeliveryMethod === "np_branch" && uaNpBranch.trim()
+              ? ` (${uaNpBranch.trim()})`
+              : ""
+          }`,
+          `UA Payment: ${uaCopy.paymentOptions[uaPaymentMethod]}`,
+        ].join(" | ")
+      : "";
     const combinedNotes = [
+      uaPrefsSummary,
       addonsSummary,
       longHaulSurcharge > 0
-        ? `Destination Zone: ${destZone} (+$${longHaulSurcharge} ${REGION_CONFIG.currency} air-freight surcharge)`
+        ? `Destination Zone: ${destZone} (+${formatUSD(longHaulSurcharge, lang)} air-freight surcharge)`
         : "",
       notes.trim(),
       attr ? `Attribution: ${attr}` : "",
@@ -1384,50 +1536,52 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <p className="text-sm font-bold text-slate-900">
                   {t.selectShipping}
                 </p>
-                <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
-                  <label
-                    className={`flex items-start justify-between gap-3 rounded-2xl border p-3.5 transition ${
-                      destZone !== "north_america"
-                        ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-50"
-                        : effectiveShipping === "express"
-                        ? "cursor-pointer border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
-                        : "cursor-pointer border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <input
-                        type="radio"
-                        name="shipping"
-                        disabled={destZone !== "north_america"}
-                        checked={effectiveShipping === "express"}
-                        onChange={() => {
-                          setShipping("express");
-                          setClarityTag("shipping_mode", "express");
-                          sendGTMEvent("order_option_select", {
-                            option_type: "shipping",
-                            shipping_mode: "express",
-                            product_slug: selectedProduct.slug,
-                            locale: lang,
-                          });
-                        }}
-                        className="mt-1 accent-teal-700"
-                      />
-                      <div>
-                        <p className="text-xs font-extrabold text-slate-950 sm:text-sm">
-                          {ow.shippingExpress}
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-slate-600">
-                          {ow.shippingExpressDesc}
-                        </p>
+                <div className={`mt-2.5 grid gap-3 ${IS_UKRAINE || IS_EUROPE ? "grid-cols-1" : "sm:grid-cols-2"}`}>
+                  {!IS_UKRAINE && !IS_EUROPE && (
+                    <label
+                      className={`flex items-start justify-between gap-3 rounded-2xl border p-3.5 transition ${
+                        destZone !== "north_america"
+                          ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-50"
+                          : effectiveShipping === "express"
+                          ? "cursor-pointer border-teal-700 bg-teal-50/70 ring-2 ring-teal-700/20"
+                          : "cursor-pointer border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <input
+                          type="radio"
+                          name="shipping"
+                          disabled={destZone !== "north_america"}
+                          checked={effectiveShipping === "express"}
+                          onChange={() => {
+                            setShipping("express");
+                            setClarityTag("shipping_mode", "express");
+                            sendGTMEvent("order_option_select", {
+                              option_type: "shipping",
+                              shipping_mode: "express",
+                              product_slug: selectedProduct.slug,
+                              locale: lang,
+                            });
+                          }}
+                          className="mt-1 accent-teal-700"
+                        />
+                        <div>
+                          <p className="text-xs font-extrabold text-slate-950 sm:text-sm">
+                            {ow.shippingExpress}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-600">
+                            {ow.shippingExpressDesc}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <span className="shrink-0 text-sm font-black text-slate-950">
-                      {formatUSD(
-                        getProductPrice(selectedProduct, boardWidth, "express"),
-                        lang
-                      )}
-                    </span>
-                  </label>
+                      <span className="shrink-0 text-sm font-black text-slate-950">
+                        {formatUSD(
+                          getProductPrice(selectedProduct, boardWidth, "express"),
+                          lang
+                        )}
+                      </span>
+                    </label>
+                  )}
 
                   <label
                     className={`flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-3.5 transition ${
@@ -1733,6 +1887,90 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   />
                 </div>
 
+                {/* Native UA Delivery & Payment Method */}
+                {IS_UKRAINE && (
+                  <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-900">
+                        {uaCopy.deliveryHeading}
+                      </p>
+                      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                        {(
+                          [
+                            "np_branch",
+                            "np_courier",
+                            "pickup_kyiv",
+                            "pickup_odesa",
+                          ] as const
+                        ).map((key) => (
+                          <label
+                            key={key}
+                            className={`flex cursor-pointer items-start gap-2 rounded-xl border p-2.5 text-xs transition ${
+                              uaDeliveryMethod === key
+                                ? "border-teal-700 bg-teal-50/70 font-bold text-slate-950"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="uaDeliveryMethod"
+                              checked={uaDeliveryMethod === key}
+                              onChange={() => setUaDeliveryMethod(key)}
+                              className="mt-0.5 accent-teal-700"
+                            />
+                            <span>{uaCopy.deliveryOptions[key]}</span>
+                          </label>
+                        ))}
+                      </div>
+                      {uaDeliveryMethod === "np_branch" && (
+                        <div className="mt-2.5">
+                          <label
+                            htmlFor="order-ua-np-branch"
+                            className="block text-[11px] font-bold text-slate-700"
+                          >
+                            {uaCopy.branchLabel}
+                          </label>
+                          <input
+                            id="order-ua-np-branch"
+                            type="text"
+                            value={uaNpBranch}
+                            onChange={(e) => setUaNpBranch(e.target.value)}
+                            placeholder={uaCopy.branchPlaceholder}
+                            className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-900">
+                        {uaCopy.paymentHeading}
+                      </p>
+                      <div className="mt-2 grid gap-2">
+                        {(["cod", "iban_fop", "manager"] as const).map((key) => (
+                          <label
+                            key={key}
+                            className={`flex cursor-pointer items-center gap-2 rounded-xl border p-2.5 text-xs transition ${
+                              uaPaymentMethod === key
+                                ? "border-teal-700 bg-teal-50/70 font-bold text-slate-950"
+                                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="uaPaymentMethod"
+                              checked={uaPaymentMethod === key}
+                              onChange={() => setUaPaymentMethod(key)}
+                              className="accent-teal-700"
+                            />
+                            <span>{uaCopy.paymentOptions[key]}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {/* Pre-checked HSA/FSA Itemized Receipt */}
                 {!IS_UKRAINE && (
                   <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
@@ -1816,16 +2054,10 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-slate-800">
                   <p className="flex items-center gap-1.5 font-extrabold text-emerald-950">
                     <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                    <span>
-                      {IS_UKRAINE
-                        ? "Захищена оплата Stripe (256-bit) та офіційна гарантія в Україні"
-                        : STRIPE_TRUST_COPY[lang].title}
-                    </span>
+                    <span>{trustCopy.title}</span>
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
-                    {IS_UKRAINE
-                      ? "Підтримка карток Visa/Mastercard, Apple Pay, Google Pay та бронювання з підтвердженням менеджером і відправкою Новою Поштою"
-                      : STRIPE_TRUST_COPY[lang].subtitle}
+                    {trustCopy.subtitle}
                   </p>
                 </div>
 
@@ -1901,14 +2133,18 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 {formatUSD(totalUsd, lang)}
               </span>
             </div>
-            <div className="flex items-baseline justify-between text-xs text-emerald-400">
-              <span>{ow.estimatedHsaLabel}</span>
-              <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              {ow.klarnaInstallments.replace(/:+$/, "")}:{" "}
-              {formatKlarnaBiWeekly(totalUsd, lang)}
-            </p>
+            {!IS_UKRAINE && !IS_EUROPE && (
+              <>
+                <div className="flex items-baseline justify-between text-xs text-emerald-400">
+                  <span>{ow.estimatedHsaLabel}</span>
+                  <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  {ow.klarnaInstallments.replace(/:+$/, "")}:{" "}
+                  {formatKlarnaBiWeekly(totalUsd, lang)}
+                </p>
+              </>
+            )}
           </div>
 
           <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-slate-300">
@@ -1922,11 +2158,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
             </li>
             <li className="flex items-start gap-2 text-[11px] text-emerald-300">
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              <span>
-                {IS_UKRAINE
-                  ? "Захищена оплата Stripe (256-bit) та офіційна гарантія в Україні"
-                  : STRIPE_TRUST_COPY[lang].title}
-              </span>
+              <span>{trustCopy.title}</span>
             </li>
           </ul>
 

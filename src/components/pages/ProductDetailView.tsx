@@ -42,7 +42,7 @@ import {
 import { getRegionalMarketBrief } from "@/lib/regional-content";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 
-const PDP_CRO_EXTRA: Record<
+const BASE_PDP_CRO: Record<
   Locale,
   {
     lmnHelperLink: string;
@@ -410,6 +410,32 @@ const PDP_CRO_EXTRA: Record<
   },
 };
 
+const EU_UA_MOUNT_TITLE: Partial<Record<Locale, string>> = {
+  en: "Solid Concrete, Brick & Masonry Wall Mounting Guide",
+  es: "Guía de instalación en pared de ladrillo, hormigón o sólida",
+  fr: "Guide de fixation murale (béton, brique ou mur plein)",
+  de: "Wandmontage-Anleitung (Beton, Mauerwerk & Ziegel)",
+  uk: "Монтаж кріплення на цеглу, бетон або міцну стіну",
+  ru: "Монтаж крепления в бетон, кирпич или капитальную стену",
+};
+
+const PDP_CRO_EXTRA: typeof BASE_PDP_CRO = (Object.keys(BASE_PDP_CRO) as Locale[]).reduce(
+  (acc, loc) => {
+    const base = BASE_PDP_CRO[loc];
+    acc[loc] =
+      IS_EUROPE || IS_UKRAINE
+        ? {
+            ...base,
+            mountTitle: EU_UA_MOUNT_TITLE[loc] || base.mountTitle,
+            stdWidthSub: base.stdWidthSub.replace(/ \(220 lbs\)/g, ""),
+            wideWidthSub: base.wideWidthSub.replace(/\(up to 330 lbs\)/g, "(≤ 150 kg)"),
+          }
+        : base;
+    return acc;
+  },
+  {} as typeof BASE_PDP_CRO
+);
+
 export function ProductDetailView({
   product,
   lang,
@@ -576,9 +602,11 @@ export function ProductDetailView({
                       </span>
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-slate-600">
-                    {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice, lang)} {pd.klarnaAprSuffix}
-                  </p>
+                  {!IS_EUROPE && !IS_UKRAINE && (
+                    <p className="mt-1 text-xs text-slate-600">
+                      {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice, lang)} {pd.klarnaAprSuffix}
+                    </p>
+                  )}
                 </div>
                 {!IS_EUROPE && !IS_UKRAINE && (
                   <button
@@ -645,15 +673,17 @@ export function ProductDetailView({
                   </span>
                 </button>
               </div>
-              <div className="mt-3 border-t border-slate-200 pt-2.5">
-                <Link
-                  href={`${getLocalizedHref("/guides/hsa-fsa-spinal-decompression-lmn-guide/", lang)}#lmn-builder`}
-                  data-track-location="pdp_lmn_helper"
-                  className="inline-flex items-center text-xs font-bold text-teal-800 hover:underline"
-                >
-                  {!IS_UKRAINE && cro.lmnHelperLink}
-                </Link>
-              </div>
+              {!IS_UKRAINE && (
+                <div className="mt-3 border-t border-slate-200 pt-2.5">
+                  <Link
+                    href={`${getLocalizedHref("/guides/hsa-fsa-spinal-decompression-lmn-guide/", lang)}#lmn-builder`}
+                    data-track-location="pdp_lmn_helper"
+                    className="inline-flex items-center text-xs font-bold text-teal-800 hover:underline"
+                  >
+                    {cro.lmnHelperLink}
+                  </Link>
+                </div>
+              )}
             </div>
 
             {/* Width Selector: Standard 26 cm vs Reinforced Wide 30 cm */}

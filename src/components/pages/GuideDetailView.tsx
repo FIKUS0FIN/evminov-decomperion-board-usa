@@ -14,7 +14,7 @@ import { getLocalizedProduct } from "@/i18n/locales/catalog";
 import { buildPrefilledOrderUrl, getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import {
   getRegionalMarketBrief,
   rankRelatedComparisons,
@@ -249,7 +249,60 @@ export function GuideDetailView({
   const brief = getRegionalMarketBrief({ silo: "guide", slug: guide.slug, lang });
   const mergedFaqs = [...guide.faqs, ...brief.regionalFaqs];
   const ui = getSiloUi(lang);
-  const cro = GUIDE_CRO_COPY[lang];
+  const rawCro = GUIDE_CRO_COPY[lang];
+  const cro = IS_UKRAINE
+    ? {
+        ...rawCro,
+        midCardBadge:
+          lang === "ru"
+            ? "Украина (₴ UAH) • Доставка 3–5 раб. дней • Гарантия 1 Год"
+            : "Україна (₴ UAH) • Доставка 3–5 роб. днів • Гарантія 1 Рік",
+        midCardTitle:
+          lang === "ru"
+            ? "Готовы выбрать свой Профилактор Евминова?"
+            : "Готові підібрати свій Профілактор Євмінова?",
+        midCardDesc:
+          lang === "ru"
+            ? "Цельная панель из 1 части (9 550 / 10 000 ₴ — хит в Украине) или разборные 2 и 3 части (11 100–12 200 ₴). Петля Глиссона в подарок и доставка Новой Почтой."
+            : "Цільна модель з 1 частини (9 550 / 10 000 ₴ — вибір №1 в Україні) або розбірні 2 та 3 частини (11 100–12 200 ₴). Петля Гліссона у подарунок та доставка Новою Поштою.",
+      }
+    : IS_EUROPE
+    ? {
+        ...rawCro,
+        midCardBadge:
+          lang === "de"
+            ? "Europa-Shop (EUR) • 1–2 Wochen Versand • 0 % EU-Zoll"
+            : lang === "pl"
+            ? "Sklep Europa (EUR) • Dostawa 1–2 tyg. • 0% Cła UE"
+            : lang === "fr"
+            ? "Boutique Europe (EUR) • Livraison 1–2 Sem. • 0 % Douane UE"
+            : lang === "es"
+            ? "Tienda Europa (EUR) • Entrega 1–2 Sem. • 0% Arancel UE"
+            : lang === "nl"
+            ? "Europa Winkel (EUR) • Levering 1–2 wk • 0% EU-recht"
+            : lang === "uk"
+            ? "Європа (EUR) • Доставка 1–2 тижні • 0% Мита ЄС"
+            : lang === "ru"
+            ? "Европа (EUR) • Доставка 1–2 недели • 0% Пошлины ЕС"
+            : "Europe Store (EUR) • 1–2 Weeks Delivery • 0% EU Duty",
+        midCardDesc:
+          lang === "de"
+            ? "Standard 26 cm oder Verstärkt 30 cm (€195–€250 EUR) in Hell oder Dunkel — inkl. gratis Glisson-Schlaufe & aufgeschlüsselter EUR-Rechnung (HS 9506.91)."
+            : lang === "pl"
+            ? "Standard 26 cm lub Wzmocniona 30 cm (€195–€250 EUR) w wykończeniu Jasnym lub Ciemnym — Pętla Glissona gratis i imienna faktura EUR (HS 9506.91)."
+            : lang === "fr"
+            ? "Standard 26 cm ou Renforcée 30 cm (195–250 € EUR) — Boucle de Glisson offerte et facture commerciale EUR détaillée (SH 9506.91)."
+            : lang === "es"
+            ? "Estándar 26 cm o Reforzada 30 cm (€195–€250 EUR) en acabado Claro u Oscuro — Lazo de Glisson gratis y factura EUR (HS 9506.91)."
+            : lang === "nl"
+            ? "Standaard 26 cm of Versterkt Breed 30 cm (€195–€250 EUR) — gratis Glisson-lus & gespecificeerde EUR-factuur (HS 9506.91)."
+            : lang === "uk"
+            ? "Стандарт 26 см або Посилена 30 см (€195–€250 EUR) — Петля Гліссона у подарунок та іменний інвойс EUR (HS 9506.91)."
+            : lang === "ru"
+            ? "Стандарт 26 см или Усиленная 30 см (€195–€250 EUR) — Петля Глиссона в подарок и именной инвойс EUR (HS 9506.91)."
+            : "Choose Standard 26 cm or Reinforced Wide 30 cm (€195–€250 EUR) in Light or Dark finish — free Glisson Loop & itemized EUR commercial invoice (HS 9506.91) included.",
+      }
+    : rawCro;
   const geo = GEO_TAKEAWAY_COPY[lang];
   const bc = BREADCRUMB_COPY[lang];
   const recProduct = getProductBySlug(guide.recommendedProductSlug);

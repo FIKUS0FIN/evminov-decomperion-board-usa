@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface ClinicsVerticalCard {
   badge: string;
@@ -136,7 +136,7 @@ export interface ClinicsB2bLocaleCopy {
   };
 }
 
-export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
+const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
   en: {
     metaTitle: "For Clinics, PT & Pilates Studios — B2B Spine Decompression",
     metaDescription:
@@ -2119,3 +2119,69 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
     },
   },
 };
+
+function regionalizeClinicsString(str: string, lang: Locale): string {
+  if (IS_EUROPE) {
+    return str
+      .replace(/\+1 \(747\) 306-0140/g, "+380 98 900 92 93")
+      .replace(/\$1,425–\$1,482|\$1 425–\$1 482|\$1\.425–\$1\.482/g, "€712")
+      .replace(/\$455–\$510\s*USD/gi, "€195–€250 EUR")
+      .replace(/\$15,000–\$35,000|\$15 000–\$35 000|\$15\.000–\$35\.000/g, "€14,000–€32,000")
+      .replace(/\$15,000 – \$35,000\+|\$15 000 – \$35 000\+|\$15\.000 – \$35\.000\+/g, "€14,000 – €32,000+")
+      .replace(/\$25,000|\$25 000|\$25\.000/g, "€23,000")
+      .replace(/\$15k–\$35k/gi, "€14k–€32k")
+      .replace(/\$3,5k–\$6,5k|\$3\.5k–\$6\.5k/gi, "€3.2k–€6k")
+      .replace(/\$3,500 – \$6,500|\$3 500 – \$6 500|\$3\.500 – \$6\.500/g, "€3,200 – €6,000")
+      .replace(/\+\$175|175 \$/g, "+€87")
+      .replace(/\+\$310|310 \$/g, "+€117")
+      .replace(/\$275|275 \$|275 долларов|275 доларів/g, "€100")
+      .replace(/\$35\b|35 \$|35 долларов|35 доларів/g, "€17")
+      .replace(/\bW-9\b/g, lang === "de" ? "EUR-Rechnung / USt-IdNr." : lang === "pl" ? "Faktura EUR / VAT UE" : lang === "fr" ? "Facture EUR / TVA UE" : lang === "es" ? "Factura EUR / IVA UE" : lang === "nl" ? "EUR-factuur / EU-btw" : "EUR Commercial Invoice")
+      .replace(/\bHSA\/FSA\b/g, lang === "de" ? "Zusatzversicherung" : lang === "pl" ? "Faktura imienna" : "EUR Invoice")
+      .replace(/North American Operations Desk/g, "European Operations Desk");
+  }
+  if (IS_UKRAINE) {
+    return str
+      .replace(/\+1 \(747\) 306-0140/g, "+380 98 900 92 93")
+      .replace(/\$1,425–\$1,482|\$1 425–\$1 482/g, "28 650–34 770 ₴")
+      .replace(/\$455–\$510\s*USD/gi, "9 550–12 200 ₴")
+      .replace(/\$15,000–\$35,000|\$15 000–\$35 000/g, "600 000–1 400 000 ₴")
+      .replace(/\$25,000|\$25 000/g, "1 000 000 ₴")
+      .replace(/\+\$175/g, "+4 250 ₴")
+      .replace(/\+\$310/g, "+5 755 ₴")
+      .replace(/275 доларів|275 долларов|\$275/g, "5 000 ₴")
+      .replace(/35 доларів|35 долларов|\$35\b/g, "755 ₴")
+      .replace(/по США і Канаді|по США и Канаде/gi, "по Україні")
+      .replace(/США й Канада|США і Канада|США и Канада/gi, "Вся Україна")
+      .replace(/~2 тиж\.|~2 нед\.|~2 недели|приблизно за 2 тижні|примерно за 2 недели/gi, "3–5 робочих днів")
+      .replace(/штат \/ провінцію|штат \/ провинцию|Штат США \/ Провінція Канади|Штат США \/ Провинция Канады/gi, "Місто / Область України")
+      .replace(/Наприклад: Каліфорнія \/ Онтаріо|Например: Калифорния \/ Онтарио/gi, "Наприклад: Київ / Львів / Одеса")
+      .replace(/податкові форми W-9|налоговые формы/gi, "рахунок ФОП / безготівкові документи")
+      .replace(/\bW-9\b/g, "Рахунок ФОП (IBAN)")
+      .replace(/\bHSA\/FSA\b/g, "Офіційний чек");
+  }
+  return str;
+}
+
+function mapStringsDeep<T>(val: T, fn: (s: string) => string): T {
+  if (typeof val === "string") return fn(val) as unknown as T;
+  if (Array.isArray(val)) return val.map((item) => mapStringsDeep(item, fn)) as unknown as T;
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = mapStringsDeep(v, fn);
+    }
+    return out as T;
+  }
+  return val;
+}
+
+export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_CLINICS_B2B_COPY
+    : (Object.fromEntries(
+        (Object.keys(BASE_CLINICS_B2B_COPY) as Locale[]).map((loc) => [
+          loc,
+          mapStringsDeep(BASE_CLINICS_B2B_COPY[loc], (s) => regionalizeClinicsString(s, loc)),
+        ])
+      ) as Record<Locale, ClinicsB2bLocaleCopy>);

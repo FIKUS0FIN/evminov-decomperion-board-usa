@@ -4253,7 +4253,7 @@ export interface OrderWizardCopy {
   calcAngleWord: string;
 }
 
-export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = {
+const BASE_ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = {
   en: {
     pageSubtitle:
       "Zero upfront risk. Reserve your board directly with our Glendale, California team — we confirm stock, exact UPS/FedEx shipping, and send your secure payment invoice or HSA/FSA documentation.",
@@ -4634,6 +4634,135 @@ export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = {
     calcAngleWord: "starthoek",
   },
 };
+
+const EU_ORDER_WIZARD_OVERRIDES: Partial<Record<Locale, Partial<OrderWizardCopy>>> = {
+  en: {
+    pageSubtitle:
+      "Zero upfront risk. Reserve your board directly in EUR with our European logistics team — we confirm stock, insured 1–2 week delivery across the EU (0% EU duty on 2-piece & 3-piece boards), and send your itemized EUR invoice.",
+    shippingDirect: "Direct Workshop to Europe (1–2 weeks • €0 surcharge)",
+    shippingDirectDesc:
+      "Insured road/parcel delivery directly from our workshop to Germany, Poland, Netherlands, Czechia, France, Italy, Spain & EU.",
+    addFreeStand: "Add Demountable Free-Standing Ladder Stand (+€100)",
+    hsaCheckbox: "Include itemized EU VAT / HS 9506.91 equipment invoice (EUR)",
+    stripeNotice: `No upfront payment on submit. Sending this reservation locks your configuration & EUR price immediately — our EU desk emails confirmation and SEPA / card payment instructions from ${SITE_CONFIG.ordersEmail} (or WhatsApp / Telegram ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "We sent your order summary by email and alerted our European dispatch desk. Expect courier verification and your EUR payment link within 1 business day.",
+    trackingLine: "Insured EU Courier Tracking (1–2 Weeks)",
+  },
+  es: {
+    pageSubtitle:
+      "Sin riesgo inicial. Reserva tu tabla en EUR con nuestro equipo europeo — confirmamos stock, envío asegurado de 1–2 semanas en la UE (0% arancel UE) y enviamos tu factura en EUR.",
+    shippingDirect: "Envío Directo de Taller a Europa (1–2 semanas • €0 extra)",
+    shippingDirectDesc:
+      "Entrega asegurada directa de taller a España, Alemania, Francia, Italia, Polonia, Países Bajos y toda la UE.",
+    addFreeStand: "Añadir Soporte Escalera Independiente (+€100)",
+    hsaCheckbox: "Incluir factura detallada en EUR (código HS 9506.91)",
+    stripeNotice: `Sin cargo previo al enviar. Tu reserva fija el precio en EUR al instante — recibirás confirmación e instrucciones SEPA / tarjeta desde ${SITE_CONFIG.ordersEmail} (o WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Enviamos el resumen a tu correo y notificamos a nuestro equipo de envíos en Europa. Recibirás verificación y enlace de pago en EUR en 1 día hábil.",
+    trackingLine: "Rastreo Asegurado UE (1–2 Semanas)",
+  },
+  fr: {
+    pageSubtitle:
+      "Aucun risque au départ. Réservez votre planche en EUR auprès de notre équipe européenne — nous confirmons le stock, la livraison assurée en UE (1–2 semaines, 0% droits UE) et envoyons votre facture en EUR.",
+    shippingDirect: "Livraison Directe Atelier Europe (1–2 semaines • €0)",
+    shippingDirectDesc:
+      "Expédition assurée directe vers la France, Belgique, Allemagne, Pays-Bas, Espagne, Italie et toute l'UE.",
+    addFreeStand: "Ajouter le Support Échelle Autoportant (+€100)",
+    hsaCheckbox: "Inclure une facture détaillée en EUR (code HS 9506.91)",
+    stripeNotice: `Aucun prélèvement à l'envoi. Ce formulaire bloque immédiatement votre configuration et prix en EUR — confirmation et paiement SEPA / carte depuis ${SITE_CONFIG.ordersEmail} (ou WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Nous avons envoyé le récapitulatif par e-mail à notre équipe logistique Europe. Vous recevrez la confirmation et le lien de paiement en EUR sous 1 jour ouvré.",
+    trackingLine: "Suivi Transporteur UE Assuré (1–2 Semaines)",
+  },
+  de: {
+    pageSubtitle:
+      "Kein Risiko im Voraus. Reservieren Sie Ihr Board direkt in EUR über unseren EU-Versand — wir bestätigen Bestand, versicherten 1–2-Wochen-Versand in die EU (0 % EU-Zoll auf Faltboards) und senden Ihre EUR-Rechnung.",
+    shippingDirect: "Direktversand ab Werkstatt nach Europa (1–2 Wochen • €0)",
+    shippingDirectDesc:
+      "Versicherter Direktversand nach Deutschland, Österreich, Polen, Niederlande, Frankreich, Italien & EU.",
+    addFreeStand: "Zerlegbaren Freistehenden Leiterständer hinzufügen (+€100)",
+    hsaCheckbox: "Detaillierte EUR-Rechnung (HS-Code 9506.91) beilegen",
+    stripeNotice: `Keine Vorauszahlung beim Absenden. Sie sichern sich Ihren EUR-Preis sofort — unser EU-Team sendet Ihnen Bestätigung sowie SEPA-/Kartenzahlungsdaten von ${SITE_CONFIG.ordersEmail} (oder WhatsApp / Telegram ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Wir haben eine Bestätigung an Ihre E-Mail gesendet und unser EU-Versandteam informiert. Versanddetails und Zahlungslink folgen innerhalb von 1 Werktag.",
+    trackingLine: "Versichertes EU-Kurier-Tracking (1–2 Wochen)",
+  },
+  pl: {
+    pageSubtitle:
+      "Zero ryzyka z góry. Zarezerwuj deskę w EUR u naszego zespołu europejskiego — potwierdzimy dostępność, ubezpieczoną dostawę 1–2 tygodnie do Polski i całej UE (0% cła UE) oraz wyślemy fakturę EUR.",
+    shippingDirect: "Bezpośrednia wysyłka do Europy (1–2 tygodnie • €0 dopłaty)",
+    shippingDirectDesc:
+      "Ubezpieczona dostawa prosto z warsztatu do Polski, Niemiec, Czech, Słowacji, Holandii i całej UE.",
+    addFreeStand: "Dodaj 4-częściowy wolnostojący stojak drabinkowy (+€100)",
+    hsaCheckbox: "Dołącz szczegółową fakturę w EUR (HS 9506.91)",
+    stripeNotice: `Brak opłaty przy wysłaniu formularza. Rezerwacja od razu blokuje Twoją konfigurację i cenę w EUR — potwierdzenie i płatność SEPA / kartą wyślemy z ${SITE_CONFIG.ordersEmail} (lub WhatsApp / Telegram ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Wysłaliśmy podsumowanie na Twój e-mail i powiadomiliśmy europejski dział wysyłek. Potwierdzenie i link do płatności w EUR otrzymasz w ciągu 1 dnia roboczego.",
+    trackingLine: "Ubezpieczone śledzenie UE (1–2 tygodnie)",
+  },
+  nl: {
+    pageSubtitle:
+      "Geen risico vooraf. Reserveer uw Evminov-board direct in EUR via ons Europese logistieke team — we bevestigen voorraad, verzekerde 1–2 weken EU-levering (0% EU-invoerrecht) en sturen uw EUR-factuur.",
+    shippingDirect: "Directe Werkplaatslevering Europa (1–2 weken • €0)",
+    shippingDirectDesc:
+      "Verzekerde levering naar Nederland, België, Duitsland, Frankrijk, Polen en de hele EU.",
+    addFreeStand: "Voeg vrijstaande 4-delige ladderstandaard toe (+€100)",
+    hsaCheckbox: "Gedetailleerde EUR-factuur meesturen (HS 9506.91)",
+    stripeNotice: `Geen betaling vooraf bij verzenden. Uw reservering legt direct uw EUR-prijs vast — ons EU-team mailt bevestiging en SEPA / kaartbetaallink vanaf ${SITE_CONFIG.ordersEmail} (of WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "We hebben een samenvatting gemaild en ons Europese verzendteam geïnformeerd. U ontvangt binnen 1 werkdag koerierbevestiging en EUR-betaallink.",
+    trackingLine: "Verzekerde EU-koerierstracking (1–2 weken)",
+  },
+  uk: {
+    pageSubtitle:
+      "Без передоплати на сайті. Забронюйте Профілактор у євро (EUR) з доставкою по Європі за 1–2 тижні (€0 доплата за ЄС-доставку на розбірні моделі) — підтвердимо наявність та надішлемо офіційний інвойс.",
+    shippingDirect: "Пряма доставка в Європу (1–2 тижні • €0 доплата)",
+    shippingDirectDesc: "Застрахована доставка напряму в Польщу, Німеччину, Чехію, Францію, Іспанію, Нідерланди та весь ЄС.",
+    addFreeStand: "Додати розбірну стійку-драбинку (+€100)",
+    hsaCheckbox: "Додати деталізований інвойс у євро (HS 9506.91)",
+    stripeNotice: `Без передплати на сайті. Заявка одразу фіксує конфігурацію та ціну в EUR — менеджер зв'яжеться з ${SITE_CONFIG.ordersEmail} або через Telegram / WhatsApp / Viber ${SITE_CONFIG.phoneDisplay}.`,
+    successBody:
+      "Ми надіслали деталі на ваш email і передали замовлення європейському логісту. Очікуйте підтвердження та інвойс у EUR протягом 1 робочого дня.",
+    trackingLine: "Застрахована доставка по ЄС (1–2 тижні)",
+  },
+  ru: {
+    pageSubtitle:
+      "Без предоплаты на сайте. Забронируйте Профилактор в евро (EUR) с доставкой по Европе за 1–2 недели (€0 доплата за доставку в ЕС) — подтвердим наличие и отправим инвойс в EUR.",
+    shippingDirect: "Прямая доставка в Европу (1–2 недели • €0 доплата)",
+    shippingDirectDesc: "Застрахованная доставка в Германию, Польшу, Чехию, Францию, Испанию, Нидерланды и весь ЕС.",
+    addFreeStand: "Добавить разборную стойку-лесенку (+€100)",
+    hsaCheckbox: "Включить детализированный инвойс в EUR (HS 9506.91)",
+    stripeNotice: `Без предоплаты на сайте. Заявка сразу фиксирует конфигурацию и цену в EUR — менеджер свяжется с ${SITE_CONFIG.ordersEmail} или через Telegram / WhatsApp / Viber ${SITE_CONFIG.phoneDisplay}.`,
+    successBody:
+      "Мы отправили детали на ваш email и передали заказ европейскому отделу логистики. Ожидайте подтверждение и счёт в EUR в течение 1 рабочего дня.",
+    trackingLine: "Застрахованная доставка по ЕС (1–2 недели)",
+  },
+};
+
+const UA_ORDER_WIZARD_OVERRIDES: Partial<Record<Locale, Partial<OrderWizardCopy>>> = {
+  uk: {
+    hsaCheckbox: "Додати товарний чек і паспорт з гарантією виробника (UAH)",
+    trackingLine: "Нова Пошта (3–5 робочих днів) або самовивіз Київ / Одеса",
+  },
+  ru: {
+    hsaCheckbox: "Включить товарный чек и паспорт с гарантией производителя (UAH)",
+    trackingLine: "Новая Почта (3–5 рабочих дней) или самовывоз Киев / Одесса",
+  },
+};
+
+export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = (
+  Object.keys(BASE_ORDER_WIZARD_COPY) as Locale[]
+).reduce((acc, loc) => {
+  const base = BASE_ORDER_WIZARD_COPY[loc];
+  const regionalPatch = IS_UKRAINE
+    ? UA_ORDER_WIZARD_OVERRIDES[loc]
+    : IS_EUROPE
+      ? EU_ORDER_WIZARD_OVERRIDES[loc]
+      : undefined;
+  acc[loc] = regionalPatch ? { ...base, ...regionalPatch } : base;
+  return acc;
+}, {} as Record<Locale, OrderWizardCopy>);
 
 export const EU_PRIVATE_CARRIER_CALLOUT: Record<Locale, { title: string; body: string }> = {
   en: {

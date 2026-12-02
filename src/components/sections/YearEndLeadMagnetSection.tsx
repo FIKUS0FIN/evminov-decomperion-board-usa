@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { PRODUCTS } from "@/data/products";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getAttributionSummary, sendGTMEvent, trackLeadEvent } from "@/lib/gtm";
@@ -232,8 +233,258 @@ const LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
   },
 };
 
+const UA_LEAD_MAGNET_COPY: Record<"uk" | "ru", LeadMagnetCopy> = {
+  uk: {
+    badge: "Безкоштовний гайд • Ціна виробника від 9 550 ₴",
+    heading: "Ще вагаєтесь із моделлю? Зафіксуйте ціну та отримайте",
+    headingHighlight: "Гід «Цільний (9 550 ₴) vs Розбірний» + План на 14 Днів",
+    subtitle:
+      "Залиште email — за 30 секунд надішлемо таблицю вибору ширини (26 чи 30 см), порівняння цільного та розбірного Профілактора, схему кріплення на цеглу/бетон або підлогову стійку 5 000 ₴.",
+    perks: [
+      "Чітке порівняння: коли вигідніше взяти цільний 1-частинний (9 550 ₴), а коли розбірний (від 11 100 ₴)",
+      "Таблиця безпечних стартових кутів 8°–35° для грижі L4–L5, сідничного нерва та шийної Петлі Гліссона",
+      "Інструкція монтажу на цеглу/бетон і чеклист для Нової Пошти з оплатою при отриманні або на рахунок ФОП",
+    ],
+    namePlaceholder: "Ваше ім’я",
+    emailPlaceholder: "Email для безкоштовного гайду підбору *",
+    phonePlaceholder: "Телефон / Telegram / Viber (для швидкої підказки)",
+    optLmn: "Надіслати таблицю підбору ширини (26 чи 30 см) і кутів нахилу",
+    optNewYear: "Хочу консультацію: цільна дошка (9 550 ₴) чи розбірна + Нова Пошта",
+    ctaSubmit: "Отримати гайд і зафіксувати ціну →",
+    ctaSending: "Надсилаємо гайд…",
+    ctaWhatsApp: "Написати у WhatsApp",
+    successTitle: "Гід підбору та прайс-фіксація вже на пошті!",
+    successBody:
+      "Перевірте вашу пошту — там вже є таблиця кутів і підбір моделі. Потрібна швидка консультація зараз? Напишіть у Telegram, Viber або WhatsApp (+380 98 900 92 93).",
+    privacyNote: "Без спаму. Доставка по Україні Новою Поштою 3–5 робочих днів або самовивіз у Києві.",
+  },
+  ru: {
+    badge: "Бесплатный гайд • Цена производителя от 9 550 ₴",
+    heading: "Ещё выбираете модель? Зафиксируйте цену и получите",
+    headingHighlight: "Гид «Цельный (9 550 ₴) vs Разборный» + План на 14 Дней",
+    subtitle:
+      "Оставьте email — за 30 секунд отправим таблицу выбора ширины (26 или 30 см), сравнение цельного и разборного Профилактора, схему монтажа на кирпич/бетон или напольную стойку 5 000 ₴.",
+    perks: [
+      "Понятное сравнение: когда выгоднее цельный из 1 части (9 550 ₴), а когда разборный (от 11 100 ₴)",
+      "Таблица безопасных углов 8°–35° для грыжи L4–L5, седалищного нерва и шейной Петли Глиссона",
+      "Инструкция монтажа на кирпич/бетон и условия Новой Почты (наложенный платёж или ФОП IBAN)",
+    ],
+    namePlaceholder: "Ваше имя",
+    emailPlaceholder: "Email для бесплатного гида подбора *",
+    phonePlaceholder: "Телефон / Telegram / Viber (для быстрой подсказки)",
+    optLmn: "Прислать таблицу подбора ширины (26 или 30 см) и углов наклона",
+    optNewYear: "Нужна подсказка: цельная доска (9 550 ₴) или разборная + Новая Почта",
+    ctaSubmit: "Получить гид и зафиксировать цену →",
+    ctaSending: "Отправляем гид…",
+    ctaWhatsApp: "Написать в WhatsApp",
+    successTitle: "Гид подбора и фиксация цены уже на почте!",
+    successBody:
+      "Проверьте почту — там уже есть таблица углов и подбор модели. Хотите уточнить детали прямо сейчас? Напишите в Telegram, Viber или WhatsApp (+380 98 900 92 93).",
+    privacyNote: "Без спама. Доставка по Украине Новой Почтой 3–5 рабочих дней или самовывоз в Киеве.",
+  },
+};
+
+const EU_LEAD_MAGNET_COPY: Record<Locale, LeadMagnetCopy> = {
+  en: {
+    badge: "Free European Kit • EUR Pricing (€195–€250) & 0% EU Duty",
+    heading: "Not Ready to Order Today? Lock Your EUR Price & Get the",
+    headingHighlight: "Free EU Sizing + Brick/Concrete Mounting Kit",
+    subtitle:
+      "Receive our 26 vs 30 cm sizing chart, brick/concrete wall & freestanding €100 stand checklist, itemized EUR commercial invoice guide (0% EU duty HS 9506.91), and 1–2 week delivery routing.",
+    perks: [
+      "Clear breakdown of EU courier models (€225–€250, 1–2 weeks, €0 extra) vs 1-piece solid (€195–€205 private carrier)",
+      "Masonry & concrete apartment mounting checklist + zero-drill €100 stand specs for renters",
+      "14-day head-up decompression starter routine & itemized EUR invoice template",
+    ],
+    namePlaceholder: "Your First Name",
+    emailPlaceholder: "Email for Free EU Sizing Kit *",
+    phonePlaceholder: "WhatsApp / Phone (optional — EU support)",
+    optLmn: "Include itemized EUR invoice & 0% EU duty (HS 9506.91) guide",
+    optNewYear: "Send EU delivery & private-carrier flat-pack details for my country",
+    ctaSubmit: "Send Me the Free EU Kit →",
+    ctaSending: "Sending Your Kit…",
+    ctaWhatsApp: "Ask on WhatsApp (+380 98 900 92 93)",
+    successTitle: "Your Evminov Europe Kit Is on the Way!",
+    successBody:
+      "Check your inbox for your sizing chart, mounting checklist, and EUR order details. Message us on WhatsApp or Telegram anytime for 1–2 week EU dispatch advice.",
+    privacyNote: "Zero spam. GDPR-compliant email delivery + direct EU support.",
+  },
+  es: {
+    badge: "Kit Europeo Gratis • Precios en EUR (€195–€250) & 0% Arancel UE",
+    heading: "¿Aún Decidiendo? Asegura Tu Precio en EUR y Recibe el",
+    headingHighlight: "Kit Europeo de Talla + Guía de Montaje y Factura EUR",
+    subtitle:
+      "Recibe gratis nuestra guía de ancho (26 vs 30 cm), montaje en pared de ladrillo/hormigón o soporte de €100 sin taladrar, y detalles de envío UE (1–2 semanas, 0% arancel HS 9506.91).",
+    perks: [
+      "Comparativa modelos plegables (€225–€250, envío 1–2 sem.) vs tablero 1 pieza (€195–€205 transportista privado)",
+      "Guía de fijación en ladrillo/hormigón y soporte autoportante de €100 para pisos de alquiler",
+      "Rutina inicial de 14 días cabeza arriba + plantilla de factura EUR detallada",
+    ],
+    namePlaceholder: "Tu Nombre",
+    emailPlaceholder: "Correo para recibir el Kit Europeo *",
+    phonePlaceholder: "WhatsApp / Teléfono (opcional)",
+    optLmn: "Incluir guía de factura EUR y 0% arancel UE (HS 9506.91)",
+    optNewYear: "Enviar detalles de entrega a España / UE (1–2 semanas)",
+    ctaSubmit: "Enviar Kit Europeo Gratis →",
+    ctaSending: "Enviando Kit…",
+    ctaWhatsApp: "Consultar en WhatsApp",
+    successTitle: "¡Tu Kit Europeo Evminov Fue Enviado!",
+    successBody:
+      "Revisa tu correo para ver tu guía de talla y factura EUR. Escríbenos por WhatsApp si necesitas ayuda inmediata.",
+    privacyNote: "Cero spam. Entrega conforme al RGPD.",
+  },
+  fr: {
+    badge: "Kit Européen Gratuit • Prix en EUR (195–250 €) & 0 % Douane UE",
+    heading: "Pas Encore Prêt ? Bloquez Votre Tarif EUR et Recevez le",
+    headingHighlight: "Guide de Taille UE + Fiche Montage Béton/Brique",
+    subtitle:
+      "Recevez gratuitement le tableau de largeur (26 vs 30 cm), la notice de fixation brique/béton ou support 100 € sans perçage, et les infos livraison UE (1–2 semaines, 0 % douane).",
+    perks: [
+      "Comparatif modèles pliables (225–250 €, livraison 1–2 sem.) vs monobloc 1 pièce (195–205 € transporteur privé)",
+      "Guide de fixation brique/béton et support sans perçage à 100 € pour locataires",
+      "Programme de démarrage 14 jours tête haute + modèle de facture EUR",
+    ],
+    namePlaceholder: "Votre Prénom",
+    emailPlaceholder: "E-mail pour recevoir le Kit UE Gratuit *",
+    phonePlaceholder: "WhatsApp / Téléphone (optionnel)",
+    optLmn: "Inclure le guide facture EUR & 0 % droits UE (SH 9506.91)",
+    optNewYear: "Recevoir les options de livraison UE (France / Belgique / Suisse)",
+    ctaSubmit: "Recevoir le Kit Européen →",
+    ctaSending: "Envoi en cours…",
+    ctaWhatsApp: "Écrire sur WhatsApp",
+    successTitle: "Votre Kit Evminov Europe Est Envoyé !",
+    successBody:
+      "Consultez votre messagerie pour la fiche taille et la facture EUR. Besoin d'un conseil ? Contactez-nous sur WhatsApp.",
+    privacyNote: "Zéro spam. Conforme RGPD.",
+  },
+  de: {
+    badge: "Gratis Europa-Kit • EUR-Preise (€195–€250) & 0 % EU-Zoll",
+    heading: "Noch am Vergleichen? EUR-Preis sichern &",
+    headingHighlight: "Gratis Größen- & Altbau-/Beton-Montagekit erhalten",
+    subtitle:
+      "Erhalten Sie sofort unsere Breitenempfehlung (26 vs. 30 cm), Ziegel-/Betonwand-Checkliste & Leiterständer-Infos (€100 ohne Bohren) sowie Hinweise zur EUR-Rechnung (0 % EU-Zoll HS 9506.91).",
+    perks: [
+      "Vergleich: EU-Kuriermodelle (€225–€250, 1–2 Wo.) vs. 1-teilig Massiv (€195–€205 per Privattransport)",
+      "Checkliste für Beton, Ziegel, Altbau und bohrungsfreien €100-Leiterständer für Mietwohnungen",
+      "14-Tage-Kopf-oben-Startplan + EUR-Handelsrechnungs-Leitfaden per E-Mail",
+    ],
+    namePlaceholder: "Ihr Vorname",
+    emailPlaceholder: "E-Mail für Gratis Europa-Kit *",
+    phonePlaceholder: "WhatsApp / Telefon (optional)",
+    optLmn: "Infos zu EUR-Rechnung & 0 % EU-Zoll (HS 9506.91) beifügen",
+    optNewYear: "Versanddetails für DE / AT / CH / EU (1–2 Wochen) zusenden",
+    ctaSubmit: "Gratis Europa-Kit senden →",
+    ctaSending: "Wird gesendet…",
+    ctaWhatsApp: "Per WhatsApp fragen",
+    successTitle: "Ihr Evminov Europa-Kit ist unterwegs!",
+    successBody:
+      "Prüfen Sie Ihr Postfach für Ihren Startplan und die Montage-Checkliste. Bei Fragen schreiben Sie uns einfach auf WhatsApp.",
+    privacyNote: "Kein Spam. DSGVO-konformer E-Mail-Versand.",
+  },
+  pl: {
+    badge: "Darmowy Zestaw UE • Ceny w EUR (€195–€250) & 0% Cła",
+    heading: "Jeszcze Wybierasz? Zablokuj Cenę w EUR i Odbierz",
+    headingHighlight: "Zestaw Doboru (26 vs 30 cm) + Instrukcję Montażu w Polsce",
+    subtitle:
+      "Wysyłka modeli składanych (€225–€250) do Polski i UE trwa 1–2 tygodnie (€0 dopłaty, 0% cła UE HS 9506.91). Odbierz bezpłatnie plan 14 dni, dobór szerokości oraz checklistę montażu w cegle/betonie.",
+    perks: [
+      "Porównanie: modele składane kurierem (€225–€250) vs deska 1-częściowa (€195–€205 prywatny przewoźnik)",
+      "Instrukcja kotwienia w cegle/betonie oraz bezwiertowy stojak €100 do mieszkań na wynajem",
+      "Spersonalizowany 14-dniowy plan startowy głową w górę + wzór faktury EUR",
+    ],
+    namePlaceholder: "Twoje Imię",
+    emailPlaceholder: "E-mail do odbioru darmowego zestawu UE *",
+    phonePlaceholder: "WhatsApp / Telefon (opcjonalnie)",
+    optLmn: "Dołącz informacje o fakturze EUR i 0% cła UE (HS 9506.91)",
+    optNewYear: "Wyślij szczegóły dostawy 1–2 tyg. do Polski / UE",
+    ctaSubmit: "Wyślij Zestaw UE Gratis →",
+    ctaSending: "Wysyłanie Zestawu…",
+    ctaWhatsApp: "Zapytaj na WhatsApp",
+    successTitle: "Twój Zestaw Evminov Europa jest w drodze!",
+    successBody:
+      "Sprawdź skrzynkę odbiorczą — wysłaliśmy plan 14 dni i wskazówki montażu. Chcesz zamówić od razu z dostawą w 1–2 tygodnie? Napisz na WhatsApp.",
+    privacyNote: "Zero spamu. Zgodnie z RODO.",
+  },
+  nl: {
+    badge: "Gratis Europa-Pakket • EUR-prijzen (€195–€250) & 0% EU-recht",
+    heading: "Nog aan het Vergelijken? Zet Uw EUR-prijs Vast & Ontvang het",
+    headingHighlight: "Gratis Maatadvies (26 vs 30 cm) + Montagechecklist",
+    subtitle:
+      "Levering van opvouwbare modellen (€225–€250) in NL & BE duurt 1–2 weken (€0 extra, 0% EU-invoerrechten HS 9506.91). Ontvang gratis het 14-daags startplan, breedte-advies en muur-/standaardchecklist.",
+    perks: [
+      "Vergelijking: opvouwbare EU-koeriersmodellen (€225–€250) vs 1-delig (€195–€205 privévervoer)",
+      "Montagehandleiding voor baksteen/beton + €100 vrijstaande standaard voor huurwoningen",
+      "14-daags hoofd-omhoog startprotocol + EUR-factuurvoorbeeld (HS 9506.91)",
+    ],
+    namePlaceholder: "Uw Voornaam",
+    emailPlaceholder: "E-mail voor Gratis Europa-Pakket *",
+    phonePlaceholder: "WhatsApp / Telefoon (optioneel)",
+    optLmn: "Inclusief info over EUR-factuur & 0% EU-invoerrecht",
+    optNewYear: "Stuur leveringsinformatie voor Nederland / België (1–2 weken)",
+    ctaSubmit: "Stuur Gratis EU-Pakket →",
+    ctaSending: "Pakket Verzenden…",
+    ctaWhatsApp: "Vraag live via WhatsApp",
+    successTitle: "Uw Evminov Europa-Pakket is Onderweg!",
+    successBody:
+      "Controleer uw inbox voor het maatadvies en startprotocol. Vragen over levering naar NL/BE? App ons op WhatsApp.",
+    privacyNote: "Geen spam. AVG/GDPR-conform.",
+  },
+  uk: {
+    badge: "Безкоштовний Гід для Європи • Ціни в EUR (€195–€250) • 0% Мита ЄС",
+    heading: "Ще обираєте модель для Європи? Отримайте безкоштовно",
+    headingHighlight: "Гід підбору (26 vs 30 см) + Чеклист доставки по ЄС за 1–2 тижні",
+    subtitle:
+      "Надішлемо порівняння розбірних моделей (€225–€250, кур'єр по ЄС) та цільної дошки (€195–€205, приватний перевізник), схему кріплення у цеглу/бетон або стійку €100 та 14-денний план старту.",
+    perks: [
+      "Чітке порівняння всіх 4 моделей у євро та умов 0% мита ЄС (код HS 9506.91)",
+      "Інструкція монтажу на цеглу/бетон і підлогової стійки €100 для орендованих квартир у ЄС",
+      "14-денний план вправ головою вгору + зразок іменного інвойсу в EUR",
+    ],
+    namePlaceholder: "Ваше ім’я",
+    emailPlaceholder: "Email для безкоштовного гіду по Європі *",
+    phonePlaceholder: "WhatsApp / Telegram / Телефон (необов’язково)",
+    optLmn: "Додати деталі іменного інвойсу EUR та 0% мита ЄС",
+    optNewYear: "Надіслати умови доставки у мою країну Європи (1–2 тижні)",
+    ctaSubmit: "Отримати гід по Європі →",
+    ctaSending: "Надсилаємо матеріали…",
+    ctaWhatsApp: "Запитати у WhatsApp",
+    successTitle: "Ваш європейський гід вже на пошті!",
+    successBody:
+      "Перевірте пошту — туди надіслано таблицю підбору й умови доставки по ЄС. За потреби напишіть у WhatsApp або Telegram (+380 98 900 92 93).",
+    privacyNote: "Жодного спаму. Захист даних за GDPR.",
+  },
+  ru: {
+    badge: "Бесплатный Гид для Европы • Цены в EUR (€195–€250) • 0% Пошлины ЕС",
+    heading: "Ещё выбираете модель для Европы? Получите бесплатно",
+    headingHighlight: "Гид подбора (26 vs 30 см) + Чеклист доставки по ЕС 1–2 недели",
+    subtitle:
+      "Отправим сравнение разборных моделей (€225–€250, курьер по ЕС) и цельной доски (€195–€205, частный перевозчик), схему монтажа в кирпич/бетон или стойку €100 и 14-дневный план старта.",
+    perks: [
+      "Понятное сравнение всех 4 моделей в евро и условий 0% пошлины ЕС (код HS 9506.91)",
+      "Инструкция монтажа на кирпич/бетон и напольной стойки €100 для съёмных квартир в ЕС",
+      "14-дневный план упражнений головой вверх + образец именного счёта в EUR",
+    ],
+    namePlaceholder: "Ваше имя",
+    emailPlaceholder: "Email для бесплатного гида по Европе *",
+    phonePlaceholder: "WhatsApp / Telegram / Телефон (необязательно)",
+    optLmn: "Добавить детали именного инвойса EUR и 0% пошлины ЕС",
+    optNewYear: "Отправить условия доставки в мою страну Европы (1–2 недели)",
+    ctaSubmit: "Получить гид по Европе →",
+    ctaSending: "Отправляем материалы…",
+    ctaWhatsApp: "Спросить в WhatsApp",
+    successTitle: "Ваш европейский гид уже на почте!",
+    successBody:
+      "Проверьте почту — мы отправили таблицу подбора и условия доставки по ЕС. Напишите в WhatsApp или Telegram (+380 98 900 92 93), если хотите уточнить детали.",
+    privacyNote: "Без спама. Защита данных по GDPR.",
+  },
+};
+
 export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
-  const c = LEAD_MAGNET_COPY[lang];
+  const c = IS_UKRAINE
+    ? UA_LEAD_MAGNET_COPY[lang === "ru" ? "ru" : "uk"]
+    : IS_EUROPE
+    ? EU_LEAD_MAGNET_COPY[lang]
+    : LEAD_MAGNET_COPY[lang];
   const minDirect = Math.min(...PRODUCTS.map((p) => p.directPriceUsd));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -275,13 +526,33 @@ export function YearEndLeadMagnetSection({ lang }: { lang: Locale }) {
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
-          product: "3-piece-travel-board",
-          productName: "VIP Price Lock + LMN & 14-Day Sizing Kit",
+          product: IS_UKRAINE ? "1-piece-solid-board" : "3-piece-travel-board",
+          productName: IS_UKRAINE
+            ? "UA Sizing Guide + Price Lock (1-Piece Solid & Folding)"
+            : IS_EUROPE
+            ? "EU Sizing Kit + Itemized EUR Invoice Guide"
+            : "VIP Price Lock + LMN & 14-Day Sizing Kit",
           totalUsd: minDirect,
           notes: [
-            "Lead Source: Homepage Pre-Stripe VIP Lead Magnet",
-            wantLmn ? "Requested: Doctor LMN / HSA-FSA Kit" : "",
-            wantNewYearVip ? "Requested: New Year Local Express & Card Checkout VIP Alert" : "",
+            IS_UKRAINE
+              ? "Lead Source: Homepage UA Sizing Guide & Price Lock"
+              : IS_EUROPE
+              ? "Lead Source: Homepage EU Sizing & Duty Kit"
+              : "Lead Source: Homepage Pre-Stripe VIP Lead Magnet",
+            wantLmn
+              ? IS_UKRAINE
+                ? "Requested: Width (26/30 cm) & Angle Chart"
+                : IS_EUROPE
+                ? "Requested: EUR Commercial Invoice & 0% Duty Guide"
+                : "Requested: Doctor LMN / HSA-FSA Kit"
+              : "",
+            wantNewYearVip
+              ? IS_UKRAINE
+                ? "Requested: 1-Piece vs Folding Consultation + Nova Poshta"
+                : IS_EUROPE
+                ? "Requested: Country EU Delivery & Flat-Pack Routing"
+                : "Requested: New Year Local Express & Card Checkout VIP Alert"
+              : "",
             phone.trim() ? `WhatsApp/Phone: ${phone.trim()}` : "",
             attr ? `Attribution: ${attr}` : "",
           ]

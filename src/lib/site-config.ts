@@ -33,14 +33,32 @@ export const SITE_CONFIG = {
     : (null as string | null),
   supportEmail: REGION_CONFIG.supportEmail,
   ordersEmail: REGION_CONFIG.ordersEmail,
-  address: {
-    street: "4525 San Fernando Rd, Unit H",
-    city: "Glendale",
-    state: "CA",
-    postalCode: "91204",
-    country: "US",
-    full: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
-  },
+  address: IS_UKRAINE
+    ? {
+        street: "вул. Костьольна, 9",
+        city: "Київ",
+        state: "Київська обл.",
+        postalCode: "01001",
+        country: "UA",
+        full: "вул. Костьольна, 9, Київ, 01001, Україна",
+      }
+    : IS_EUROPE
+    ? {
+        street: "9 Kostolna Street (EU Direct Dispatch)",
+        city: "Kyiv",
+        state: "Ukraine — EU Direct",
+        postalCode: "01001",
+        country: "UA",
+        full: "9 Kostolna Street, Kyiv, 01001, Ukraine (EU Direct • 0% EU Duty)",
+      }
+    : {
+        street: "4525 San Fernando Rd, Unit H",
+        city: "Glendale",
+        state: "CA",
+        postalCode: "91204",
+        country: "US",
+        full: "4525 San Fernando Rd, Unit H, Glendale, CA 91204, USA",
+      },
   hours: IS_UKRAINE
     ? "Пн–Сб 9:00–19:00 EET (Київ)"
     : IS_EUROPE

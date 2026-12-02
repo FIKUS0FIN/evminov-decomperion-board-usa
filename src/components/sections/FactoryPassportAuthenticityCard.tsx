@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2, ExternalLink, PackageCheck, ShieldCheck } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalizedHref } from "@/lib/url";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
@@ -190,8 +190,90 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
   },
 };
 
+const EU_PASSPORT_OVERRIDES: Partial<Record<Locale, { check4: string; deMinimisLine: string; footerLoc: string }>> = {
+  en: {
+    check4: "Direct workshop dispatch from Ukraine across 27 EU countries, UK & Switzerland (1–2 weeks)",
+    deMinimisLine: "0% EU customs duty on wooden spine conditioning equipment (HS 9506.91) under the EU–Ukraine Free Trade Agreement + itemized EUR invoice.",
+    footerLoc: "Europe Direct • +380 98 900 92 93",
+  },
+  de: {
+    check4: "Direktversand ab Werk aus der Ukraine nach Deutschland, Österreich, Schweiz & EU (1–2 Wochen)",
+    deMinimisLine: "0 % EU-Zoll auf Holz-Konditionierungsgeräte (HS 9506.91) gemäß EU–Ukraine-Abkommen + aufgeschlüsselte EUR-Rechnung.",
+    footerLoc: "Europa Direkt • +380 98 900 92 93",
+  },
+  pl: {
+    check4: "Bezpośrednia wysyłka z warsztatu na Ukrainie do Polski i 27 krajów UE w 1–2 tygodnie",
+    deMinimisLine: "0% cła UE dla sprzętu sportowo-kondycyjnego (HS 9506.91) w ramach umowy UE–Ukraina + imienna faktura EUR.",
+    footerLoc: "Europa Direct • +380 98 900 92 93",
+  },
+  nl: {
+    check4: "Rechtstreekse levering vanuit de fabriek in Oekraïne naar Nederland, België en EU (1–2 weken)",
+    deMinimisLine: "0% EU-invoerrecht op houten conditie-apparatuur (HS 9506.91) onder EU–Oekraïne-akkoord + EUR-factuur.",
+    footerLoc: "Europa Direct • +380 98 900 92 93",
+  },
+  fr: {
+    check4: "Expédition directe depuis l'atelier en Ukraine vers la France, Belgique, Suisse et UE (1–2 semaines)",
+    deMinimisLine: "0 % de droits de douane UE (SH 9506.91, accord UE–Ukraine) + facture commerciale EUR détaillée.",
+    footerLoc: "Europe Direct • +380 98 900 92 93",
+  },
+  es: {
+    check4: "Envío directo desde fábrica en Ucrania hacia España y toda la UE (1–2 semanas)",
+    deMinimisLine: "0% de arancel aduanero UE (HS 9506.91, acuerdo UE–Ucrania) + factura comercial detallada en EUR.",
+    footerLoc: "Europa Direct • +380 98 900 92 93",
+  },
+  uk: {
+    check4: "Пряма доставка з виробництва в Україні по всій Європі та Британії за 1–2 тижні",
+    deMinimisLine: "0% ввізного мита в ЄС (HS 9506.91 за угодою Україна–ЄС) + іменний інвойс у EUR.",
+    footerLoc: "Європа Direct • +380 98 900 92 93",
+  },
+  ru: {
+    check4: "Прямая доставка с производства из Украины по всей Европе и Британии за 1–2 недели",
+    deMinimisLine: "0% ввозной пошлины в ЕС (HS 9506.91 по соглашению ЕС–Украина) + именной инвойс в EUR.",
+    footerLoc: "Европа Direct • +380 98 900 92 93",
+  },
+};
+
+const UA_PASSPORT_OVERRIDES: Record<"uk" | "ru", { check4: string; shippingHeading: string; shippingBody: string; deMinimisLine: string; footerLoc: string }> = {
+  uk: {
+    check4: "Пряме відвантаження з виробництва в Києві безпосередньо по всій Україні (без посередників)",
+    shippingHeading: "Нова Пошта (3–5 роб. днів) або Самовивіз у Києві й Одесі",
+    shippingBody: "Цільний Профілактор з 1 частини (9 550 ₴) та розбірні моделі (2 або 3 секції) надійно пакуються та страхуються на повну вартість.",
+    deMinimisLine: "Офіційний Патент України 27976 • Гарантія виробника 1 рік • Накладений платіж або ФОП",
+    footerLoc: "Київ / Одеса, Україна",
+  },
+  ru: {
+    check4: "Прямая отгрузка с производства в Киеве напрямую по всей Украине (без посредников)",
+    shippingHeading: "Новая Почта (3–5 раб. дней) или Самовывоз в Киеве и Одессе",
+    shippingBody: "Цельный Профилактор из 1 части (9 550 ₴) и разборные модели (2 или 3 секции) надёжно упаковываются и страхуются на полную стоимость.",
+    deMinimisLine: "Официальный Патент Украины 27976 • Гарантия производителя 1 год • Наложенный платёж или ФОП",
+    footerLoc: "Киев / Одесса, Украина",
+  },
+};
+
 export function FactoryPassportAuthenticityCard({ lang }: { lang: Locale }) {
-  const c = PASSPORT_COPY[lang];
+  const base = PASSPORT_COPY[lang];
+  const euOv = IS_EUROPE ? EU_PASSPORT_OVERRIDES[lang] ?? EU_PASSPORT_OVERRIDES.en : undefined;
+  const uaOv = IS_UKRAINE ? UA_PASSPORT_OVERRIDES[lang === "ru" ? "ru" : "uk"] : undefined;
+  const c: PassportCopy = uaOv
+    ? {
+        ...base,
+        checks: [...base.checks.slice(0, 3), uaOv.check4],
+        shippingHeading: uaOv.shippingHeading,
+        shippingBody: uaOv.shippingBody,
+        deMinimisLine: uaOv.deMinimisLine,
+      }
+    : euOv
+    ? {
+        ...base,
+        checks: [...base.checks.slice(0, 3), euOv.check4],
+        deMinimisLine: euOv.deMinimisLine,
+      }
+    : base;
+  const footerLocation = uaOv
+    ? uaOv.footerLoc
+    : euOv
+    ? euOv.footerLoc
+    : `${SITE_CONFIG.address.city}, ${SITE_CONFIG.address.state}`;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
@@ -253,7 +335,7 @@ export function FactoryPassportAuthenticityCard({ lang }: { lang: Locale }) {
             <p className="mt-1 font-bold text-slate-950">{c.shippingHeading}</p>
             <p className="mt-1 leading-relaxed text-slate-700">{c.shippingBody}</p>
             <p className="mt-2 border-t border-emerald-200/80 pt-2 text-[11px] font-semibold text-teal-900">
-              {c.deMinimisLine} • {SITE_CONFIG.address.city}, {SITE_CONFIG.address.state}
+              {c.deMinimisLine} • {footerLocation}
             </p>
           </div>
         </div>

@@ -22,6 +22,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { ViberIcon } from "@/components/ui/ViberIcon";
 import { sendGTMEvent, setClarityTag } from "@/lib/gtm";
@@ -34,7 +35,11 @@ interface QuickLink {
 
 interface ConciergeRecommendation {
   badge: string;
-  modelSlug: "3-piece-travel-board" | "2-piece-folding-board";
+  modelSlug:
+    | "1-piece-solid-board"
+    | "2-piece-full-board"
+    | "3-piece-travel-board"
+    | "2-piece-folding-board";
   modelTitle: string;
   width: "standard" | "wide";
   widthLabel: string;
@@ -254,23 +259,85 @@ const CHAT_EXTRAS: Record<Locale, ChatExtras> = {
   },
 };
 
+function getRegionalDefaultStarters(
+  lang: Locale,
+  fallback: [string, string, string, string]
+): [string, string, string, string] {
+  if (IS_UKRAINE) {
+    return lang === "ru"
+      ? [
+          "Цельная доска (9 550 ₴) или разборная — что лучше?",
+          "Безопасно ли при грыже L4–L5 или давлении?",
+          "Крепление на кирпич/бетон или стойка (5 000 ₴)?",
+          "Доставка Новой Почтой 3–5 дней и наложенный платёж",
+        ]
+      : [
+          "Цільна дошка (9 550 ₴) чи розбірна — що вигідніше?",
+          "Чи безпечно при грижі L4–L5 або тиску?",
+          "Кріплення у цеглу/бетон чи стійка без свердління (5 000 ₴)?",
+          "Доставка Новою Поштою 3–5 днів та накладений платіж",
+        ];
+  }
+  if (IS_EUROPE) {
+    const euMap: Partial<Record<Locale, [string, string, string, string]>> = {
+      en: [
+        "Which model (€195–€250 EUR) & width (26 vs 30 cm) fits me?",
+        "Safe for L4–L5 disc bulge or high blood pressure?",
+        "Brick/concrete mounting vs €100 No-Drill Stand",
+        "EU 1–2 week courier delivery & 0% EU customs duty",
+      ],
+      es: [
+        "¿Qué modelo (€195–€250) y ancho (26 vs 30 cm) me conviene?",
+        "¿Es seguro con hernia L4–L5 o hipertensión?",
+        "Fijación en ladrillo/hormigón vs Soporte €100 sin taladrar",
+        "Entrega UE en 1–2 semanas y 0% arancel (HS 9506.91)",
+      ],
+      fr: [
+        "Quel modèle (195–250 €) et largeur (26 vs 30 cm) choisir ?",
+        "Sûr pour hernie L4–L5 ou hypertension ?",
+        "Fixation brique/béton vs Support 100 € sans perçage",
+        "Livraison UE 1–2 semaines & 0 % droits de douane",
+      ],
+      uk: [
+        "Яку модель (€195–€250) і ширину (26 чи 30 см) обрати в ЄС?",
+        "Чи безпечно при грижі L4–L5 або тиску?",
+        "Кріплення в цеглу/бетон чи підлогова стійка €100?",
+        "Доставка по Європі 1–2 тижні та 0% мита ЄС",
+      ],
+      ru: [
+        "Какую модель (€195–€250) и ширину (26 или 30 см) выбрать в ЕС?",
+        "Безопасно ли при грыже L4–L5 или давлении?",
+        "Крепление в кирпич/бетон или напольная стойка €100?",
+        "Доставка по Европе 1–2 недели и 0% пошлины ЕС",
+      ],
+    };
+    return euMap[lang] || fallback;
+  }
+  return fallback;
+}
+
 function getPageAwareStarters(
   lang: Locale,
   pathname: string,
   defaults: [string, string, string, string]
 ): [string, string, string, string] {
+  const regionalDefaults = getRegionalDefaultStarters(lang, defaults);
   const clean = pathname.toLowerCase();
   if (clean.includes("/clinics")) {
     const clinicStarters: Partial<Record<Locale, [string, string, string, string]>> = {
       en: [
         "Quote 5 Reinforced 30 cm boards with partner discount",
-        "Does each unit include W-9 & commercial invoice?",
-        "Space & wall stud clearance per clinic station",
+        IS_EUROPE
+          ? "Do you provide itemized EUR commercial invoices?"
+          : "Does each unit include W-9 & commercial invoice?",
+        "Space & wall clearance per clinic station",
         "Safety vs SpineMED / Reverse Hyper in rehab clinics",
       ],
       uk: [
         "Розрахуй квоту на 5 широких дошок 30 см для клініки",
-        "Які знижки для партнерів та комерційний інвойс?",
+        IS_UKRAINE
+          ? "Чи можна оплатити на рахунок ФОП (IBAN) з документами?"
+          : "Які знижки для партнерів та комерційний інвойс?",
         "Яка площа й кріплення потрібні для 4 станцій?",
         "Профілактор vs SpineMED / Reverse Hyper для реабілітації",
       ],
@@ -281,26 +348,32 @@ function getPageAwareStarters(
         "Deska Jewminowa vs stół trakcyjny w fizjoterapii",
       ],
     };
-    return clinicStarters[lang] || defaults;
+    return clinicStarters[lang] || regionalDefaults;
   }
   if (clean.includes("/calculator") || clean.includes("/products")) {
     const sizingStarters: Partial<Record<Locale, [string, string, string, string]>> = {
       en: [
-        "My weight is 95 kg / 210 lbs, 6'1\" — 26 or 30 cm?",
-        "3-Piece full length vs 2-Piece compact apartment board",
+        IS_EUROPE
+          ? "My weight is 95 kg, 185 cm — 26 or 30 cm wide?"
+          : "My weight is 95 kg / 210 lbs, 6'1\" — 26 or 30 cm?",
+        IS_EUROPE
+          ? "2-Piece Full (€225) vs 3-Piece Folding (€240) vs 1-Piece (€195)"
+          : "3-Piece full length vs 2-Piece compact apartment board",
         "Check wall mounting vs 4-Piece No-Drill Stand",
         "What angle is safest to start for L4–L5 disc bulge?",
       ],
       uk: [
         "Моя вага 95 кг, зріст 185 см — 26 см чи 30 см?",
-        "Різниця між 3-секційною 245 см та 2-секційною дошкою",
+        IS_UKRAINE
+          ? "Різниця між цільною (9 550 ₴) та розбірними 2/3 частинами"
+          : "Різниця між 3-секційною 245 см та 2-секційною дошкою",
         "Кріплення у цеглу/гіпсокартон чи стійка без свердління?",
         "З якого кута починати при протрузії L4–L5?",
       ],
     };
-    return sizingStarters[lang] || defaults;
+    return sizingStarters[lang] || regionalDefaults;
   }
-  return defaults;
+  return regionalDefaults;
 }
 
 function renderInlineMarkdown(line: string) {
@@ -319,10 +392,12 @@ function renderInlineMarkdown(line: string) {
       const isMessengerLink =
         cleanUrl.includes("wa.me") || cleanUrl.includes("t.me");
       const label = cleanUrl.includes("wa.me")
-        ? "WhatsApp (+1 747 306-0140)"
+        ? `WhatsApp (${SITE_CONFIG.phoneDisplay})`
         : cleanUrl.includes("t.me")
-          ? "Telegram (@evminovusa)"
-          : cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+          ? `Telegram (${IS_EUROPE || IS_UKRAINE ? SITE_CONFIG.phoneDisplay : "@evminovusa"})`
+          : cleanUrl.startsWith("viber://")
+            ? `Viber (${SITE_CONFIG.phoneDisplay})`
+            : cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
       return (
         <span key={idx}>
           <a

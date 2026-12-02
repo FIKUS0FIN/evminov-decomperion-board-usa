@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface HeroSlideText {
   badge: string;
@@ -22,7 +22,7 @@ export interface HeroGalleryCopy {
   ];
 }
 
-export const HERO_GALLERY_COPY: Record<Locale, HeroGalleryCopy> = {
+const BASE_HERO_GALLERY_COPY: Record<Locale, HeroGalleryCopy> = {
   en: {
     prevAria: "Previous product photo",
     nextAria: "Next product photo",
@@ -335,7 +335,7 @@ export interface PathwayCardCopy {
   tag: string;
 }
 
-export const PATHWAYS_ITEMS: Record<Locale, PathwayCardCopy[]> = {
+const BASE_PATHWAYS_ITEMS: Record<Locale, PathwayCardCopy[]> = {
   en: [
     { title: "Why Not Inversion?", subtitle: "Zero upside-down head rush", tag: "Safety Compare" },
     { title: "L4–S1 Disc Comfort", subtitle: "Low-angle 12°–20° unloading", tag: "Lumbar Focus" },
@@ -451,7 +451,7 @@ export interface InversionVisualCopy {
   ctaCompareLink: string;
 }
 
-export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
+const BASE_INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> = {
   en: {
     evminovBadge: "Evminov Method (8°–35° Upright)",
     evminovSub: "Active + Relaxed",
@@ -838,7 +838,7 @@ export interface HomeMatrixCopy {
   rows: Array<{ metric: string; evminov: string; inversion: string; clinic: string }>;
 }
 
-export const HOME_MATRIX_COPY: Record<Locale, HomeMatrixCopy> = {
+const BASE_HOME_MATRIX_COPY: Record<Locale, HomeMatrixCopy> = {
   en: {
     colFactor: "Factor",
     colEvminov: "Evminov Spine Board",
@@ -1023,7 +1023,7 @@ export interface GlobalRoiCopy {
   regions: Array<{ region: string; countries: string; transit: string }>;
 }
 
-export const GLOBAL_ROI_COPY: Record<Locale, GlobalRoiCopy> = {
+const BASE_GLOBAL_ROI_COPY: Record<Locale, GlobalRoiCopy> = {
   en: {
     badge: "Continuous Spine Methodology Since 1996 • 30 Years Worldwide",
     heading: "Trusted Across 40+ Countries — Built to Save Thousands vs. Endless Clinic Visits",
@@ -1916,3 +1916,110 @@ export const ATHLETE_DESK_COPY: Record<Locale, AthleteSectionCopy> = {
     ],
   },
 };
+
+function regionalizeHome1Text(str: string): string {
+  if (!IS_EUROPE && !IS_UKRAINE) return str;
+  const priceTag = IS_UKRAINE ? "У подарунок" : "€29";
+  let out = str
+    .replace(/\$49 Value/gi, `${priceTag} Included`)
+    .replace(/\$49 de Valor/gi, `Incluido (${priceTag})`)
+    .replace(/Valeur 49 \$/gi, `Inclus (${priceTag})`)
+    .replace(/\$49 Waarde/gi, `Gratis (${priceTag})`)
+    .replace(/49 \$ Wert|Wert 49 \$|\$49 Wert/gi, `Gratis (${priceTag})`)
+    .replace(/Wartość \$49|wartość 49 \$/gi, `Gratis (${priceTag})`)
+    .replace(/\(\$49\)|\(49\s*\$\)/g, IS_UKRAINE ? "(У подарунок)" : "(€29)")
+    .replace(/4'0" to 6'9"|4'0″ to 6'9″/g, "122 to 206 cm");
+  if (IS_UKRAINE) {
+    out = out
+      .replace(/Монтаж 16" або Стійка/g, "Цегла / Бетон чи Стійка")
+      .replace(/Монтаж 16" или Стойка/g, "Кирпич / Бетон или Стойка")
+      .replace(/1 стійка або без свердління/g, "На стіну або стійку 5 000 ₴")
+      .replace(/1 стойка или без сверления/g, "На стену или стойку 5 000 ₴")
+      .replace(/HSA\/FSA \([а-яА-Яa-zA-Zіїєґ\s]+\)/g, "Офіційна гарантія • ФОП")
+      .replace(/HSA\/FSA/g, "Гарантія виробника")
+      .replace(/\s*\(~\$?318\s*HSA\)/g, "")
+      .replace(/Від \$455 USD|От \$455 USD/g, "Від 9 550 ₴")
+      .replace(/\$455 USD|\$455/g, "9 550 ₴")
+      .replace(/\$350–\$600/g, "14 000–25 000 ₴")
+      .replace(/\$4,?000–\$12,?000\+/g, "45 000–120 000+ ₴")
+      .replace(/Glendale, California|Glendale, CA|Глендейл[а-яієї']*, Каліфорнія|Глендейл[а-я]*, Калифорния/gi, "Київ (Україна)")
+      .replace(/усіх 50 штатів США|всіх 50 штатів США|всех 50 штатов США/gi, "всієї України")
+      .replace(/\+\$65 USD|\+\$65/g, "")
+      .replace(/\$0/g, "0 ₴");
+  } else if (IS_EUROPE) {
+    out = out
+      .replace(/16" Wall & Renter Setup/g, "Brick / Concrete & Stand")
+      .replace(/Single stud or no-drill stand/g, "Masonry anchors or €100 stand")
+      .replace(/Montaje 16" o Sin Taladro/g, "Ladrillo/Hormigón o Soporte")
+      .replace(/1 viga o soporte independiente/g, "Anclaje o soporte €100")
+      .replace(/Fixation 16" ou Sans Perçage/g, "Brique/Béton ou Support")
+      .replace(/1 montant ou support libre/g, "Chevilles ou support 100 €")
+      .replace(/16"-Wand oder Ständer/g, "Beton/Ziegel oder Ständer")
+      .replace(/1 Holzständer oder bohrfrei/g, "Schwerlastdübel oder €100")
+      .replace(/Montaż 16" lub Stojak/g, "Cegła/Beton lub Stojak")
+      .replace(/1 belka lub bez wiercenia/g, "Kotwy lub stojak €100")
+      .replace(/16" stijl of boorvrije voet/g, "Betonanker of €100 standaard")
+      .replace(/Монтаж 16" або Стійка/g, "Цегла/Бетон або Стійка")
+      .replace(/1 стійка або без свердління/g, "Анкери або стійка €100")
+      .replace(/Монтаж 16" или Стойка/g, "Кирпич/Бетон или Стойка")
+      .replace(/1 стойка или без сверления/g, "Анкеры или стойка €100")
+      .replace(/Éligible HSA\/FSA \(LMN\)/g, "0% droits UE • HS 9506.91")
+      .replace(/HSA\/FSA \([^)]+\)|HSA\/FSA/g, "0% EU Duty • HS 9506.91")
+      .replace(/\s*\(~(?:318\s*\$|\$?318)\s*HSA\)/g, "")
+      .replace(/Ab \$455 USD/g, "Ab €195 EUR")
+      .replace(/From \$455 USD/g, "From €195 EUR")
+      .replace(/Desde \$455 USD/g, "Desde €195 EUR")
+      .replace(/Dès 455 \$ USD/g, "Dès 195 € EUR")
+      .replace(/Od \$455 USD/g, "Od €195 EUR")
+      .replace(/Vanaf \$455 USD/g, "Vanaf €195 EUR")
+      .replace(/Від \$455 USD/g, "Від €195 EUR")
+      .replace(/От \$455 USD/g, "От €195 EUR")
+      .replace(/\$455 USD|\$455|455 \$ US|455 \$/g, "€195")
+      .replace(/\$350–\$600|350–600 \$/g, "€320–€550")
+      .replace(/\$4,?000–\$12,?000\+|4 000–12 000 \$/g, "€3,200–€9,500+")
+      .replace(/Glendale, Kalifornien|Glendale, Californie|Glendale, California|Glendale, CA|Глендейл[а-яієї']*, Каліфорнія|Глендейл[а-я]*, Калифорния/gi, "EU Direct")
+      .replace(/in alle 50 US-Bundesstaaten|for all 50 US states|to all 50 US states|a los 50 estados de EE\. UU\.|\(50 États US\)|do 50 stanów USA|in de 50 Amerikaanse staten/gi, "across the EU (27) & UK")
+      .replace(/\(CA Express\)/g, "(EU Courier)")
+      .replace(/\$0/g, "€0")
+      .replace(/\+\$65/g, "+€60");
+  }
+  return out;
+}
+
+function mapHome1Deep<T>(val: T): T {
+  if (typeof val === "string") return regionalizeHome1Text(val) as unknown as T;
+  if (Array.isArray(val)) return val.map((item) => mapHome1Deep(item)) as unknown as T;
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = mapHome1Deep(v);
+    }
+    return out as T;
+  }
+  return val;
+}
+
+export const HERO_GALLERY_COPY: Record<Locale, HeroGalleryCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_HERO_GALLERY_COPY
+    : mapHome1Deep(BASE_HERO_GALLERY_COPY);
+
+export const PATHWAYS_ITEMS: Record<Locale, PathwayCardCopy[]> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_PATHWAYS_ITEMS
+    : mapHome1Deep(BASE_PATHWAYS_ITEMS);
+
+export const INVERSION_VISUAL_COPY: Record<Locale, InversionVisualCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_INVERSION_VISUAL_COPY
+    : mapHome1Deep(BASE_INVERSION_VISUAL_COPY);
+
+export const HOME_MATRIX_COPY: Record<Locale, HomeMatrixCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_HOME_MATRIX_COPY
+    : mapHome1Deep(BASE_HOME_MATRIX_COPY);
+
+export const GLOBAL_ROI_COPY: Record<Locale, GlobalRoiCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_GLOBAL_ROI_COPY
+    : mapHome1Deep(BASE_GLOBAL_ROI_COPY);

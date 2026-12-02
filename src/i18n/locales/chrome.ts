@@ -1,6 +1,6 @@
 import { Locale } from "@/i18n/types";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface HeaderExtraStrings {
   heritageBarAria: string;
@@ -783,8 +783,150 @@ const CA_FOOTER_OVERRIDES: Record<
   },
 };
 
+type RegionalFooterOverride = {
+  usHubLabel: string;
+  shipping50Link: string;
+  trustCardExtHealth: FooterTrustCardCopy;
+  weightCardTitle: string;
+  weightCardSub: string;
+  securityPrivacy: string;
+  securityShipping: string;
+};
+
+const EU_FOOTER_OVERRIDES: Record<Locale, RegionalFooterOverride> = {
+  en: {
+    usHubLabel: "Europe Operations Desk:",
+    shipping50Link: "EU (27), UK & Switzerland (EUR)",
+    trustCardExtHealth: { title: "0% EU Customs Duty", sub: "HS 9506.91 • Itemized EUR Invoice", tag: "EU Direct" },
+    weightCardTitle: "Up to 150 kg Rated",
+    weightCardSub: "Standard 26 cm or Wide 30 cm",
+    securityPrivacy: "GDPR-Compliant Order Processing",
+    securityShipping: "EU Courier Delivery in 1–2 Weeks",
+  },
+  es: {
+    usHubLabel: "Operaciones Europa:",
+    shipping50Link: "España y 27 Países UE (EUR)",
+    trustCardExtHealth: { title: "0% Arancel UE", sub: "HS 9506.91 • Factura EUR", tag: "Envío Directo" },
+    weightCardTitle: "Hasta 150 kg Carga",
+    weightCardSub: "Estándar 26 cm o Ancha 30 cm",
+    securityPrivacy: "Privacidad RGPD Protegida",
+    securityShipping: "Mensajería UE en 1–2 Semanas",
+  },
+  fr: {
+    usHubLabel: "Logistique Europe :",
+    shipping50Link: "France, Belgique, Suisse & UE (EUR)",
+    trustCardExtHealth: { title: "0 % Douane UE", sub: "SH 9506.91 • Facture EUR", tag: "Direct Europe" },
+    weightCardTitle: "Homologuée 150 kg",
+    weightCardSub: "Standard 26 cm ou Large 30 cm",
+    securityPrivacy: "Conformité RGPD Européenne",
+    securityShipping: "Livraison UE en 1–2 Semaines",
+  },
+  de: {
+    usHubLabel: "Europa-Bestellservice:",
+    shipping50Link: "DE, AT, CH & 27 EU-Länder (EUR)",
+    trustCardExtHealth: { title: "0 % EU-Zoll", sub: "HS 9506.91 • EUR-Rechnung", tag: "EU-Direkt" },
+    weightCardTitle: "Bis 150 kg Belastbar",
+    weightCardSub: "Standard 26 cm oder Wide 30 cm",
+    securityPrivacy: "DSGVO-konformer Datenschutz",
+    securityShipping: "EU-Kurierversand in 1–2 Wochen",
+  },
+  pl: {
+    usHubLabel: "Obsługa Zamówień Europa:",
+    shipping50Link: "Polska i 27 Krajów UE (EUR)",
+    trustCardExtHealth: { title: "0% Cła UE", sub: "HS 9506.91 • Faktura EUR", tag: "UE Direct" },
+    weightCardTitle: "Udźwig do 150 kg",
+    weightCardSub: "Standard 26 cm lub Szeroka 30 cm",
+    securityPrivacy: "Ochrona danych zgodnie z RODO",
+    securityShipping: "Kurier do Polski/UE 1–2 tyg.",
+  },
+  nl: {
+    usHubLabel: "Europa Klantenservice:",
+    shipping50Link: "NL, BE & 27 EU-landen (EUR)",
+    trustCardExtHealth: { title: "0% EU-Invoerrecht", sub: "HS 9506.91 • EUR Factuur", tag: "EU Direct" },
+    weightCardTitle: "Tot 150 kg Belastbaar",
+    weightCardSub: "Standaard 26 cm of Breed 30 cm",
+    securityPrivacy: "AVG / GDPR Privacybescherming",
+    securityShipping: "EU-bezorging binnen 1–2 weken",
+  },
+  uk: {
+    usHubLabel: "Служба Замовлень Європа:",
+    shipping50Link: "Країни ЄС (27) та Британія (EUR)",
+    trustCardExtHealth: { title: "0% Мита ЄС", sub: "HS 9506.91 • Іменний інвойс EUR", tag: "Європа Direct" },
+    weightCardTitle: "До 150 кг Навантаження",
+    weightCardSub: "Стандарт 26 см або Широка 30 см",
+    securityPrivacy: "Захист даних за GDPR",
+    securityShipping: "Доставка по Європі 1–2 тижні",
+  },
+  ru: {
+    usHubLabel: "Отдел Заказов Европа:",
+    shipping50Link: "Страны ЕС (27) и Британия (EUR)",
+    trustCardExtHealth: { title: "0% Пошлины ЕС", sub: "HS 9506.91 • Именной инвойс EUR", tag: "Европа Direct" },
+    weightCardTitle: "До 150 кг Нагрузки",
+    weightCardSub: "Стандарт 26 см или Широкая 30 см",
+    securityPrivacy: "Защита данных по GDPR",
+    securityShipping: "Доставка по Европе 1–2 недели",
+  },
+};
+
+const UA_FOOTER_OVERRIDES: Record<"uk" | "ru", RegionalFooterOverride> = {
+  uk: {
+    usHubLabel: "Виробництво та Самовивіз (Київ):",
+    shipping50Link: "Доставка по Всій Україні (₴ UAH)",
+    trustCardExtHealth: { title: "Офіційно в Україні", sub: "Накладений платіж • ФОП IBAN", tag: "Від 9 550 ₴" },
+    weightCardTitle: "Навантаження до 150 кг",
+    weightCardSub: "Цільна чи розбірна (26 / 30 см)",
+    securityPrivacy: "Прямий зв'язок: Telegram / Viber / WhatsApp",
+    securityShipping: "Нова Пошта по Україні за 3–5 роб. днів",
+  },
+  ru: {
+    usHubLabel: "Производство и Самовывоз (Киев):",
+    shipping50Link: "Доставка по Всей Украине (₴ UAH)",
+    trustCardExtHealth: { title: "Официально в Украине", sub: "Наложенный платёж • ФОП IBAN", tag: "От 9 550 ₴" },
+    weightCardTitle: "Нагрузка до 150 кг",
+    weightCardSub: "Цельная и разборная (26 / 30 см)",
+    securityPrivacy: "Связь: Telegram / Viber / WhatsApp",
+    securityShipping: "Новая Почта по Украине за 3–5 раб. дней",
+  },
+};
+
 export function getFooterContent(lang: Locale): FooterContent {
   const base = FOOTER_CONTENT[lang] ?? FOOTER_CONTENT.en;
+  if (IS_UKRAINE) {
+    const ov = UA_FOOTER_OVERRIDES[lang === "ru" ? "ru" : "uk"];
+    const trustCards = base.trustCards.map((card) => {
+      if (/HSA|FSA/i.test(card.title) || /HSA|FSA/i.test(card.sub)) return ov.trustCardExtHealth;
+      if (/330 lbs|lbs/i.test(card.title) || /330 lbs|26\/30 cm/i.test(card.sub)) {
+        return { ...card, title: ov.weightCardTitle, sub: ov.weightCardSub };
+      }
+      return card;
+    }) as FooterContent["trustCards"];
+    return {
+      ...base,
+      usHubLabel: ov.usHubLabel,
+      shipping50Link: ov.shipping50Link,
+      trustCards,
+      securityPrivacy: ov.securityPrivacy,
+      securityShipping: ov.securityShipping,
+    };
+  }
+  if (IS_EUROPE) {
+    const ov = EU_FOOTER_OVERRIDES[lang] ?? EU_FOOTER_OVERRIDES.en;
+    const trustCards = base.trustCards.map((card) => {
+      if (/HSA|FSA/i.test(card.title) || /HSA|FSA/i.test(card.sub)) return ov.trustCardExtHealth;
+      if (/330 lbs|lbs/i.test(card.title) || /330 lbs/i.test(card.sub)) {
+        return { ...card, title: ov.weightCardTitle, sub: ov.weightCardSub };
+      }
+      return card;
+    }) as FooterContent["trustCards"];
+    return {
+      ...base,
+      usHubLabel: ov.usHubLabel,
+      shipping50Link: ov.shipping50Link,
+      trustCards,
+      securityPrivacy: ov.securityPrivacy,
+      securityShipping: ov.securityShipping,
+    };
+  }
   if (!IS_CANADA) return base;
   const ov = CA_FOOTER_OVERRIDES[lang] ?? CA_FOOTER_OVERRIDES.en;
   const trustCards = base.trustCards.map((card) =>
@@ -815,37 +957,37 @@ export const MOBILE_DOCK_EXTRA: Record<Locale, MobileDockExtra> = {
     navAria: "Mobile quick actions",
     fromPrefix: "From",
     orPrefix: "or",
-    trialExpress: "1-Yr Warranty • ~2 Wks",
+    trialExpress: IS_EUROPE ? "1-Yr Warr. • 1–2 Wks EU" : "1-Yr Warranty • ~2 Wks",
   },
   es: {
     navAria: "Acciones rápidas móviles",
     fromPrefix: "Desde",
     orPrefix: "o",
-    trialExpress: "Garantía 1 Año • ~2 Sem.",
+    trialExpress: IS_EUROPE ? "Garantía 1 Año • 1–2 Sem." : "Garantía 1 Año • ~2 Sem.",
   },
   fr: {
     navAria: "Actions rapides mobiles",
     fromPrefix: "Dès",
     orPrefix: "ou",
-    trialExpress: "Garantie 1 An • ~2 Sem.",
+    trialExpress: IS_EUROPE ? "Garantie 1 An • 1–2 Sem." : "Garantie 1 An • ~2 Sem.",
   },
   uk: {
     navAria: "Швидкі дії на мобільному",
     fromPrefix: "Від",
     orPrefix: "або",
-    trialExpress: "Гарантія 1 Рік • ~2 Тижні",
+    trialExpress: IS_UKRAINE ? "Гарантія 1 Рік • 3–5 Днів" : "Гарантія 1 Рік • 1–2 Тижні",
   },
   ru: {
     navAria: "Быстрые действия на мобильном",
     fromPrefix: "От",
     orPrefix: "или",
-    trialExpress: "Гарантия 1 Год • ~2 Нед.",
+    trialExpress: IS_UKRAINE ? "Гарантия 1 Год • 3–5 Дн." : "Гарантия 1 Год • 1–2 Нед.",
   },
   de: {
     navAria: "Mobile Schnellaktionen",
     fromPrefix: "Ab",
     orPrefix: "oder",
-    trialExpress: "1 Jahr Garantie • ~2 Wo.",
+    trialExpress: IS_EUROPE ? "1 Jahr Gar. • 1–2 Wo. EU" : "1 Jahr Garantie • ~2 Wo.",
   },
   pl: {
     navAria: "Szybkie akcje mobilne",

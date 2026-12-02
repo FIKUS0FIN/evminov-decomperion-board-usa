@@ -1,7 +1,11 @@
 import type { EuWave1Locale } from "@/lib/region-config";
 
 export interface EuWave1BoardCard {
-  slug: "3-piece-travel-board" | "2-piece-folding-board";
+  slug:
+    | "1-piece-solid-board"
+    | "2-piece-full-board"
+    | "3-piece-travel-board"
+    | "2-piece-folding-board";
   badge: string;
   name: string;
   subtitle: string;
@@ -45,7 +49,7 @@ export interface EuWave1StorefrontCopy {
   trustPills: string[];
   boardsHeading: string;
   boardsSubheading: string;
-  boards: [EuWave1BoardCard, EuWave1BoardCard];
+  boards: EuWave1BoardCard[];
   accessoriesHeading: string;
   accessories: EuWave1AccessoryItem[];
   orderAccessoryLabel: string;
@@ -101,9 +105,9 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       "Cinghia cervicale Glisson & kit muro inclusi gratis",
       "Prova a casa 60 giorni + Garanzia 1 anno",
     ],
-    boardsHeading: "Modelli Pieghevoli Ufficiali Evminov (Prezzi Europei in EUR)",
+    boardsHeading: "Modelli Ufficiali Evminov (Prezzi Europei in EUR)",
     boardsSubheading:
-      "Tutte le tavole arrivano in sezioni smontabili sotto i 120 cm con imballo protettivo tramite Nova Post Europe / DHL / DPD e includono fattura dettagliata in EUR.",
+      "I modelli pieghevoli (2 e 3 sezioni) viaggiano in colli protetti sotto i 120 cm via corriere (1–2 settimane, €0 extra); il modello fisso 1 sezione (€195–€205) è disponibile in Europa solo tramite corriere privato dedicato.",
     boards: [
       {
         slug: "3-piece-travel-board",
@@ -112,10 +116,23 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Lunghezza clinica completa 230–245 cm smontabile in 3 parti (<120 cm imballate). Legno chiaro (ontano) o scuro (pino noce).",
         stdLabel: "Standard 26 cm (fino a 100 kg)",
-        stdPriceEur: 445,
+        stdPriceEur: 240,
         wideLabel: "Rinforzata 30 cm (fino a 150 kg)",
-        widePriceEur: 475,
+        widePriceEur: 250,
         ctaLabel: "Scegli Tavola 3 Sezioni →",
+        image: "/images/authentic/hero-full-device-traction.jpg",
+      },
+      {
+        slug: "2-piece-full-board",
+        badge: "Uso Casa • 2 Sezioni Lunghe (230–245 cm)",
+        name: "Tavola Evminov 2 Sezioni (230–245 cm)",
+        subtitle:
+          "Lunghezza clinica completa in 2 sezioni con un solo giunto centrale: ottima rigidità con imballo più compatto.",
+        stdLabel: "Standard 26 cm (fino a 100 kg)",
+        stdPriceEur: 225,
+        wideLabel: "Rinforzata 30 cm (fino a 150 kg)",
+        widePriceEur: 235,
+        ctaLabel: "Scegli Tavola 2 Sezioni 230–245 →",
         image: "/images/authentic/hero-full-device-traction.jpg",
       },
       {
@@ -125,21 +142,36 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Ideale per appartamenti e armadi: due sezioni rapide da montare per igiene vertebrale quotidiana lombare e cervicale.",
         stdLabel: "Standard 26 cm (fino a 100 kg)",
-        stdPriceEur: 420,
+        stdPriceEur: 240,
         wideLabel: "Rinforzata 30 cm (fino a 150 kg)",
-        widePriceEur: 460,
-        ctaLabel: "Scegli Tavola 2 Sezioni →",
+        widePriceEur: 250,
+        ctaLabel: "Scegli Tavola Compatta →",
+        image: "/images/authentic/evminov-board-profile.jpg",
+      },
+      {
+        slug: "1-piece-solid-board",
+        badge: "Monolitica 1 Sezione • Solo Corriere Privato UE",
+        name: "Tavola Evminov Monolitica 1 Sezione (230–245 cm)",
+        subtitle:
+          "Senza giunti: spedizione in Europa solo tramite corriere privato dedicato (possibile imballo piatto smontando carrello e piedi).",
+        stdLabel: "Standard 26 cm (fino a 100 kg)",
+        stdPriceEur: 195,
+        wideLabel: "Rinforzata 30 cm (fino a 150 kg)",
+        widePriceEur: 205,
+        ctaLabel: "Richiedi 1 Sezione (Corriere Privato) →",
         image: "/images/authentic/evminov-board-profile.jpg",
       },
     ],
     accessoriesHeading: "Accessori Originali di Fabbrica (EUR)",
     accessories: [
-      { id: "ladder-stand-4pc", name: "Supporto a Scala 4 Sezioni (max 123 cm)", priceEur: 255, note: "Senza forare il muro — ideale per affitti" },
-      { id: "mounting-hooks", name: "Ganci Acciaio per Scala o Spalliera", priceEur: 35, note: "Cambio rapido dell'angolo di inclinazione" },
-      { id: "carry-case-2bag-3pc", name: "Set 2 Borse Trasporto (Tavola 3 Sezioni)", priceEur: 95, note: "Protezione su misura per le 3 sezioni" },
-      { id: "carry-case-1bag-2pc", name: "Borsa Singola Trasporto (Tavola 2 Sezioni)", priceEur: 95, note: "Con maniglie rinforzate per modello compatto" },
-      { id: "wall-panel-standard-2pc", name: "Pannello Salva-Muro 2 Parti (26 cm)", priceEur: 145, note: "Protegge intonaco e pittura dietro la tavola" },
-      { id: "wall-panel-wide-2pc", name: "Pannello Salva-Muro 2 Parti (30 cm)", priceEur: 165, note: "Versione larga per tavola rinforzata 30 cm" },
+      { id: "ladder-stand-4pc", name: "Supporto a Scala 4 Sezioni (max 123 cm)", priceEur: 100, note: "Senza forare il muro — ideale per affitti" },
+      { id: "mounting-hooks", name: "Ganci Acciaio per Scala o Spalliera", priceEur: 17, note: "Cambio rapido dell'angolo di inclinazione" },
+      { id: "carry-case-2bag-3pc", name: "Set 2 Borse Trasporto (Tavola 3 Sezioni)", priceEur: 50, note: "Protezione su misura per le 3 sezioni" },
+      { id: "carry-case-1bag-2pc", name: "Borsa Singola Trasporto (Tavola 2 Sezioni)", priceEur: 50, note: "Con maniglie rinforzate per modello compatto" },
+      { id: "wall-panel-standard-2pc", name: "Pannello Salva-Muro 2 Parti (26 cm)", priceEur: 80, note: "Protegge intonaco e pittura dietro la tavola" },
+      { id: "wall-panel-wide-2pc", name: "Pannello Salva-Muro 2 Parti (30 cm)", priceEur: 87, note: "Versione larga per tavola rinforzata 30 cm" },
+      { id: "wall-panel-standard-1pc", name: "Pannello Salva-Muro Monolitico (26 cm)", priceEur: 75, note: "Versione pezzo unico per parete (26 cm)" },
+      { id: "wall-panel-wide-1pc", name: "Pannello Salva-Muro Monolitico (30 cm)", priceEur: 78, note: "Versione pezzo unico larga (30 cm)" },
     ],
     orderAccessoryLabel: "Aggiungi all'Ordine →",
     compareHeading: "Perché Evminov Supera la Panca ad Inversione a 90°",
@@ -247,9 +279,9 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       "Glissonova krční smyčka & nástěnná sada zdarma",
       "60 dní na vyzkoušení doma + záruka 1 rok",
     ],
-    boardsHeading: "Oficiální skládací modely Evminov (Ceny v EUR pro ČR a EU)",
+    boardsHeading: "Oficiální modely Evminov (Ceny v EUR pro ČR a EU)",
     boardsSubheading:
-      "Rozložitelné sekce do 120 cm pro pohodlné doručení kurýrem Nova Post / DPD / PPL až ke dveřím v Praze, Brně, Ostravě i celé ČR.",
+      "Skládací modely (2dílný a 3dílný) doručujeme kurýrem do 120 cm po celé ČR a EU (1–2 týdny, €0 příplatek); jednodílnou desku (€195–€205) dodáváme po Evropě pouze soukromým přepravcem.",
     boards: [
       {
         slug: "3-piece-travel-board",
@@ -258,10 +290,23 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Plná klinická délka 230–245 cm rozdělená do 3 sekcí (<120 cm v balení). Světlá olše nebo tmavý ořech.",
         stdLabel: "Standard 26 cm (do 100 kg)",
-        stdPriceEur: 445,
+        stdPriceEur: 240,
         wideLabel: "Zesílená 30 cm (do 150 kg)",
-        widePriceEur: 475,
+        widePriceEur: 250,
         ctaLabel: "Konfigurovat 3dílnou →",
+        image: "/images/authentic/hero-full-device-traction.jpg",
+      },
+      {
+        slug: "2-piece-full-board",
+        badge: "Domácí 230–245 cm • 2 sekce",
+        name: "2dílná Evminova deska (230–245 cm)",
+        subtitle:
+          "Plná délka rozložená na 2 části s jediným středovým spojem: vysoká tuhost i snadnější přeprava.",
+        stdLabel: "Standard 26 cm (do 100 kg)",
+        stdPriceEur: 225,
+        wideLabel: "Zesílená 30 cm (do 150 kg)",
+        widePriceEur: 235,
+        ctaLabel: "Konfigurovat 2dílnou 230–245 →",
         image: "/images/authentic/hero-full-device-traction.jpg",
       },
       {
@@ -271,21 +316,36 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Skladný bytový model do skříně či pod postel pro každodenní uvolnění bederní a krční páteře.",
         stdLabel: "Standard 26 cm (do 100 kg)",
-        stdPriceEur: 420,
+        stdPriceEur: 240,
         wideLabel: "Zesílená 30 cm (do 150 kg)",
-        widePriceEur: 460,
-        ctaLabel: "Konfigurovat 2dílnou →",
+        widePriceEur: 250,
+        ctaLabel: "Konfigurovat kompaktní →",
+        image: "/images/authentic/evminov-board-profile.jpg",
+      },
+      {
+        slug: "1-piece-solid-board",
+        badge: "Jednodílná • Pouze soukromý přepravce EU",
+        name: "Jednodílná Evminova deska (230–245 cm)",
+        subtitle:
+          "Bez spojů: v Evropě dostupná pouze soukromým přepravcem/dodávkou (na přání v plochém balení se sejmutým vozíkem a opěrkami).",
+        stdLabel: "Standard 26 cm (do 100 kg)",
+        stdPriceEur: 195,
+        wideLabel: "Zesílená 30 cm (do 150 kg)",
+        widePriceEur: 205,
+        ctaLabel: "Objednat 1dílnou (Soukr. dopravce) →",
         image: "/images/authentic/evminov-board-profile.jpg",
       },
     ],
     accessoriesHeading: "Originální příslušenství Evminov (EUR)",
     accessories: [
-      { id: "ladder-stand-4pc", name: "4dílný volně stojící stojan (max 123 cm)", priceEur: 255, note: "Bez vrtání do zdi — ideální do pronájmu" },
-      { id: "mounting-hooks", name: "Ocelové háky na stojan / žebřiny", priceEur: 35, note: "Rychlá změna úhlu náklonu" },
-      { id: "carry-case-2bag-3pc", name: "Sada 2 přepravních tašek (3dílná deska)", priceEur: 95, note: "Odolný obal na všechny 3 sekce" },
-      { id: "carry-case-1bag-2pc", name: "Jednotlivá taška (2dílná deska)", priceEur: 95, note: "Zesílená ucha pro kompaktní model" },
-      { id: "wall-panel-standard-2pc", name: "2dílný ochranný panel na zeď (26 cm)", priceEur: 145, note: "Chrání malbu i tapetu za deskou" },
-      { id: "wall-panel-wide-2pc", name: "2dílný ochranný panel na zeď (30 cm)", priceEur: 165, note: "Široká verze pro zesílenou desku" },
+      { id: "ladder-stand-4pc", name: "4dílný volně stojící stojan (max 123 cm)", priceEur: 100, note: "Bez vrtání do zdi — ideální do pronájmu" },
+      { id: "mounting-hooks", name: "Ocelové háky na stojan / žebřiny", priceEur: 17, note: "Rychlá změna úhlu náklonu" },
+      { id: "carry-case-2bag-3pc", name: "Sada 2 přepravních tašek (3dílná deska)", priceEur: 50, note: "Odolný obal na všechny 3 sekce" },
+      { id: "carry-case-1bag-2pc", name: "Jednotlivá taška (2dílná deska)", priceEur: 50, note: "Zesílená ucha pro kompaktní model" },
+      { id: "wall-panel-standard-2pc", name: "2dílný ochranný panel na zeď (26 cm)", priceEur: 80, note: "Chrání malbu i tapetu za deskou" },
+      { id: "wall-panel-wide-2pc", name: "2dílný ochranný panel na zeď (30 cm)", priceEur: 87, note: "Široká verze pro zesílenou desku" },
+      { id: "wall-panel-standard-1pc", name: "1dílný ochranný panel na zeď (26 cm)", priceEur: 75, note: "Jednodílná verze pro standardní desku" },
+      { id: "wall-panel-wide-1pc", name: "1dílný ochranný panel na zeď (30 cm)", priceEur: 78, note: "Jednodílná široká verze (30 cm)" },
     ],
     orderAccessoryLabel: "Přidat k objednávce →",
     compareHeading: "Proč Evminov předčí klasické autotrakční lehátko (90°)",
@@ -393,9 +453,9 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       "Glissonova slučka na krk & nástenná súprava zadarmo",
       "60-dňová domáca skúška + záruka 1 rok",
     ],
-    boardsHeading: "Oficiálne skladacie modely Evminov (Ceny v EUR)",
+    boardsHeading: "Oficiálne modely Evminov (Ceny v EUR)",
     boardsSubheading:
-      "Kompaktné rozoberateľné diely do 120 cm doručované kuriérom Nova Post SK / DPD priamo domov bez príplatkov za nadrozmer.",
+      "Skladacie modely (2-dielny a 3-dielny) doručujeme kuriérom v balíkoch do 120 cm (1–2 týždne, €0 navyše); jednodielnu dosku (€195–€205) dodávame v Európe iba súkromným prepravcom.",
     boards: [
       {
         slug: "3-piece-travel-board",
@@ -404,10 +464,23 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Plná klinická dĺžka 230–245 cm v 3 bezpečných sekciách (<120 cm v balíku). Svetlá jelša alebo tmavý orech.",
         stdLabel: "Štandard 26 cm (do 100 kg)",
-        stdPriceEur: 445,
+        stdPriceEur: 240,
         wideLabel: "Zosilnená 30 cm (do 150 kg)",
-        widePriceEur: 475,
+        widePriceEur: 250,
         ctaLabel: "Konfigurovať 3-dielnu →",
+        image: "/images/authentic/hero-full-device-traction.jpg",
+      },
+      {
+        slug: "2-piece-full-board",
+        badge: "Domáca 230–245 cm • 2 sekcie",
+        name: "2-dielna Evminovova doska (230–245 cm)",
+        subtitle:
+          "Plná dĺžka z dvoch dielov s jedným stredovým spojom: vysoká tuhosť a úspornejšia cena.",
+        stdLabel: "Štandard 26 cm (do 100 kg)",
+        stdPriceEur: 225,
+        wideLabel: "Zosilnená 30 cm (do 150 kg)",
+        widePriceEur: 235,
+        ctaLabel: "Konfigurovať 2-dielnu 230–245 →",
         image: "/images/authentic/hero-full-device-traction.jpg",
       },
       {
@@ -417,21 +490,36 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Skladný model do bytu alebo skrine pre každodennú jemnú dekompresiu bedier a krčnej chrbtice.",
         stdLabel: "Štandard 26 cm (do 100 kg)",
-        stdPriceEur: 420,
+        stdPriceEur: 240,
         wideLabel: "Zosilnená 30 cm (do 150 kg)",
-        widePriceEur: 460,
-        ctaLabel: "Konfigurovať 2-dielnu →",
+        widePriceEur: 250,
+        ctaLabel: "Konfigurovať kompaktnú →",
+        image: "/images/authentic/evminov-board-profile.jpg",
+      },
+      {
+        slug: "1-piece-solid-board",
+        badge: "Jednodielna • Iba súkromný prepravca EÚ",
+        name: "Jednodielna Evminovova doska (230–245 cm)",
+        subtitle:
+          "Bez spojov: v EÚ dostupná iba súkromným prepravcom (na želanie ploché balenie s oddeleným vozíkom a nožičkami).",
+        stdLabel: "Štandard 26 cm (do 100 kg)",
+        stdPriceEur: 195,
+        wideLabel: "Zosilnená 30 cm (do 150 kg)",
+        widePriceEur: 205,
+        ctaLabel: "Objednať 1-dielnu (Súkr. prepravca) →",
         image: "/images/authentic/evminov-board-profile.jpg",
       },
     ],
     accessoriesHeading: "Oficiálne príslušenstvo z výroby (EUR)",
     accessories: [
-      { id: "ladder-stand-4pc", name: "4-dielny voľne stojaci stojan (max 123 cm)", priceEur: 255, note: "Bez vŕtania do steny — pre byty v prenájme" },
-      { id: "mounting-hooks", name: "Oceľové háky na stojan / rebriny", priceEur: 35, note: "Okamžitá zmena uhla náklonu" },
-      { id: "carry-case-2bag-3pc", name: "Sada 2 tašiek na prenášanie (3-dielna)", priceEur: 95, note: "Ochranné puzdrá pre všetky 3 časti" },
-      { id: "carry-case-1bag-2pc", name: "Jednoduchá taška (2-dielna doska)", priceEur: 95, note: "Zosilnené rúčky pre kompaktný model" },
-      { id: "wall-panel-standard-2pc", name: "2-dielny ochranný panel na stenu (26 cm)", priceEur: 145, note: "Chráni omietku a farbu za doskou" },
-      { id: "wall-panel-wide-2pc", name: "2-dielny ochranný panel na stenu (30 cm)", priceEur: 165, note: "Široký variant pre zosilnenú dosku" },
+      { id: "ladder-stand-4pc", name: "4-dielny voľne stojaci stojan (max 123 cm)", priceEur: 100, note: "Bez vŕtania do steny — pre byty v prenájme" },
+      { id: "mounting-hooks", name: "Oceľové háky na stojan / rebriny", priceEur: 17, note: "Okamžitá zmena uhla náklonu" },
+      { id: "carry-case-2bag-3pc", name: "Sada 2 tašiek na prenášanie (3-dielna)", priceEur: 50, note: "Ochranné puzdrá pre všetky 3 časti" },
+      { id: "carry-case-1bag-2pc", name: "Jednoduchá taška (2-dielna doska)", priceEur: 50, note: "Zosilnené rúčky pre kompaktný model" },
+      { id: "wall-panel-standard-2pc", name: "2-dielny ochranný panel na stenu (26 cm)", priceEur: 80, note: "Chráni omietku a farbu za doskou" },
+      { id: "wall-panel-wide-2pc", name: "2-dielny ochranný panel na stenu (30 cm)", priceEur: 87, note: "Široký variant pre zosilnenú dosku" },
+      { id: "wall-panel-standard-1pc", name: "1-dielny ochranný panel na stenu (26 cm)", priceEur: 75, note: "Jednodielny variant (26 cm)" },
+      { id: "wall-panel-wide-1pc", name: "1-dielny ochranný panel na stenu (30 cm)", priceEur: 78, note: "Jednodielny široký variant (30 cm)" },
     ],
     orderAccessoryLabel: "Pridať k objednávke →",
     compareHeading: "Prečo je Evminov bezpečnejší než inverzná lavica (90°)",
@@ -539,9 +627,9 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
       "Chingă cervicală Glisson & kit perete incluse gratuit",
       "Probă acasă 60 zile + Garanție 1 an",
     ],
-    boardsHeading: "Modele Pliabile Oficiale Evminov (Prețuri Europene în EUR)",
+    boardsHeading: "Modele Oficiale Evminov (Prețuri Europene în EUR)",
     boardsSubheading:
-      "Livrare rapidă prin coridorul vecin UE (Nova Post RO / Fan Courier / DPD) în pachete compacte sub 120 cm cu factură EUR detaliată.",
+      "Modelele pliabile (2 și 3 secțiuni) se livrează prin curier în colete sub 120 cm (1–2 săptămâni, €0 extra); placa dintr-o bucată (€195–€205) se livrează în Europa doar cu transportator privat dedicat.",
     boards: [
       {
         slug: "3-piece-travel-board",
@@ -550,10 +638,23 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Lungime clinică completă 230–245 cm în 3 părți demontabile (<120 cm la transport). Lemn deschis (arin) sau închis (nuc).",
         stdLabel: "Standard 26 cm (până la 100 kg)",
-        stdPriceEur: 445,
+        stdPriceEur: 240,
         wideLabel: "Întărită 30 cm (până la 150 kg)",
-        widePriceEur: 475,
+        widePriceEur: 250,
         ctaLabel: "Alege Modelul 3 Secțiuni →",
+        image: "/images/authentic/hero-full-device-traction.jpg",
+      },
+      {
+        slug: "2-piece-full-board",
+        badge: "Uz Casnic 230–245 cm • 2 Secțiuni",
+        name: "Placă Evminov din 2 Secțiuni (230–245 cm)",
+        subtitle:
+          "Lungime completă din 2 segmente cu o singură îmbinare centrală: rigiditate excelentă la preț mai avantajos.",
+        stdLabel: "Standard 26 cm (până la 100 kg)",
+        stdPriceEur: 225,
+        wideLabel: "Întărită 30 cm (până la 150 kg)",
+        widePriceEur: 235,
+        ctaLabel: "Alege 2 Secțiuni 230–245 →",
         image: "/images/authentic/hero-full-device-traction.jpg",
       },
       {
@@ -563,21 +664,36 @@ export const EU_WAVE1_STOREFRONTS: Record<EuWave1Locale, EuWave1StorefrontCopy> 
         subtitle:
           "Model agil pentru apartament și depozitare în dulap — igienă vertebrală zilnică pentru zona lombară și cervicală.",
         stdLabel: "Standard 26 cm (până la 100 kg)",
-        stdPriceEur: 420,
+        stdPriceEur: 240,
         wideLabel: "Întărită 30 cm (până la 150 kg)",
-        widePriceEur: 460,
-        ctaLabel: "Alege Modelul 2 Secțiuni →",
+        widePriceEur: 250,
+        ctaLabel: "Alege Modelul Compact →",
+        image: "/images/authentic/evminov-board-profile.jpg",
+      },
+      {
+        slug: "1-piece-solid-board",
+        badge: "Monolit 1 Bucată • Doar Transportator Privat UE",
+        name: "Placă Evminov Monolit 1 Bucată (230–245 cm)",
+        subtitle:
+          "Fără îmbinări: disponibilă în Europa exclusiv prin transportator privat dedicat (opțiune flat-pack cu cărucior demontat).",
+        stdLabel: "Standard 26 cm (până la 100 kg)",
+        stdPriceEur: 195,
+        wideLabel: "Întărită 30 cm (până la 150 kg)",
+        widePriceEur: 205,
+        ctaLabel: "Cere 1 Bucată (Curier Privat) →",
         image: "/images/authentic/evminov-board-profile.jpg",
       },
     ],
     accessoriesHeading: "Accesorii Originale de Fabrică (EUR)",
     accessories: [
-      { id: "ladder-stand-4pc", name: "Suport Tip Scară din 4 Părți (max 123 cm)", priceEur: 255, note: "Fără găurirea peretelui — ideal pentru chirie" },
-      { id: "mounting-hooks", name: "Cârlige Oțel pentru Suport / Spalier", priceEur: 35, note: "Schimbare rapidă a unghiului" },
-      { id: "carry-case-2bag-3pc", name: "Set 2 Genți Transport (Placă 3 Secțiuni)", priceEur: 95, note: "Huse potrivite pentru toate cele 3 părți" },
-      { id: "carry-case-1bag-2pc", name: "Geantă Individuală (Placă 2 Secțiuni)", priceEur: 95, note: "Cu mânere întărite pentru model compact" },
-      { id: "wall-panel-standard-2pc", name: "Panou Protecție Perete 2 Părți (26 cm)", priceEur: 145, note: "Protejează vopseaua și tapetul" },
-      { id: "wall-panel-wide-2pc", name: "Panou Protecție Perete 2 Părți (30 cm)", priceEur: 165, note: "Versiune lată pentru modelul de 30 cm" },
+      { id: "ladder-stand-4pc", name: "Suport Tip Scară din 4 Părți (max 123 cm)", priceEur: 100, note: "Fără găurirea peretelui — ideal pentru chirie" },
+      { id: "mounting-hooks", name: "Cârlige Oțel pentru Suport / Spalier", priceEur: 17, note: "Schimbare rapidă a unghiului" },
+      { id: "carry-case-2bag-3pc", name: "Set 2 Genți Transport (Placă 3 Secțiuni)", priceEur: 50, note: "Huse potrivite pentru toate cele 3 părți" },
+      { id: "carry-case-1bag-2pc", name: "Geantă Individuală (Placă 2 Secțiuni)", priceEur: 50, note: "Cu mânere întărite pentru model compact" },
+      { id: "wall-panel-standard-2pc", name: "Panou Protecție Perete 2 Părți (26 cm)", priceEur: 80, note: "Protejează vopseaua și tapetul" },
+      { id: "wall-panel-wide-2pc", name: "Panou Protecție Perete 2 Părți (30 cm)", priceEur: 87, note: "Versiune lată pentru modelul de 30 cm" },
+      { id: "wall-panel-standard-1pc", name: "Panou Protecție Perete Monolit (26 cm)", priceEur: 75, note: "Variantă dintr-o bucată (26 cm)" },
+      { id: "wall-panel-wide-1pc", name: "Panou Protecție Perete Monolit (30 cm)", priceEur: 78, note: "Variantă lată dintr-o bucată (30 cm)" },
     ],
     orderAccessoryLabel: "Adaugă la Comandă →",
     compareHeading: "De Ce Placa Evminov Este Mai Sigură Decât Masa de Inversie (90°)",

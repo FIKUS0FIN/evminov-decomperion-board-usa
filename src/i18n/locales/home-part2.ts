@@ -1,5 +1,5 @@
 import { Locale } from "@/i18n/types";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 export interface PediatricFamilyCopy {
   badge: string;
@@ -28,7 +28,7 @@ export interface PediatricFamilyCopy {
   ctaEquip: string;
 }
 
-export const PEDIATRIC_FAMILY_COPY: Record<Locale, PediatricFamilyCopy> = {
+const BASE_PEDIATRIC_FAMILY_COPY: Record<Locale, PediatricFamilyCopy> = {
   en: {
     badge: "Multi-Generational Family Station • Ages 4 to 85+",
     heading: "The “Spine Toothbrush” Method: Kids Posture, Symmetry & Lifelong Family Care",
@@ -944,7 +944,7 @@ export interface MountingCraftCopy {
   gallery: Array<{ badge: string; title: string; desc: string }>;
 }
 
-export const MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
+const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
   en: {
     badge: "Engineered for US & Canadian Homes",
     heading: "15-Minute Mounting on 16\" US Wall Studs — Or Zero-Drill Apartment Stand",
@@ -2497,7 +2497,7 @@ export interface HomePageExtraCopy {
   wallMountingVideoTitle: string;
 }
 
-export const HOMEPAGE_EXTRA_COPY: Record<Locale, HomePageExtraCopy> = {
+const BASE_HOMEPAGE_EXTRA_COPY: Record<Locale, HomePageExtraCopy> = {
   en: {
     exploreRoutine: "Explore routine",
     allClinicalGuides: "All Clinical Guides",
@@ -2547,3 +2547,84 @@ export const HOMEPAGE_EXTRA_COPY: Record<Locale, HomePageExtraCopy> = {
     wallMountingVideoTitle: "Evminov-bord 16-inch & Muurmontage Gids",
   },
 };
+
+function regionalizeHome2Text(str: string, lang: Locale): string {
+  if (!IS_EUROPE && !IS_UKRAINE) return str;
+  if (IS_UKRAINE) {
+    return str
+      .replace(/\$120–\$180|\$120–180/g, "3 000–5 000 ₴")
+      .replace(/\(від \$455\)|\(\$455\)|\(от \$455\)/g, "(від 9 550 ₴)")
+      .replace(/\$455\b/g, "9 550 ₴")
+      .replace(/\$7\.50|\$7,50/g, "160 ₴")
+      .replace(/\$275\b|275 доларів|275 долларов/g, "5 000 ₴")
+      .replace(/на американські стійки 16"|у Стійку США 16 Дюймів|в Стойку США 16 Дюймов/g, "на Цеглу, Бетон чи Підлогову Стійку")
+      .replace(/16-Inch US Wood Stud|16-дюймові стійки США|16-дюймовые стойки США/gi, "цеглу або бетон")
+      .replace(/будинків у США і Канаді|домов США и Канады|домівок США та Канади|US & Canadian Homes/gi, "квартир і будинків в Україні")
+      .replace(/2×4 wood stud/gi, "цегли або бетону")
+      .replace(/330 lbs/gi, "150 кг")
+      .replace(/350 lbs/gi, "160 кг")
+      .replace(/2\.4"/g, "6 см");
+  }
+  const standPrice = lang === "fr" ? "100 €" : "€100";
+  const boardPrice = lang === "fr" ? "195 €" : "€195";
+  return str
+    .replace(/\$120–\$180|\$120–180/g, "€80–€140")
+    .replace(/\$455\b|455\s*\$/g, boardPrice)
+    .replace(/\$7\.50|\$7,50/g, "€3.25")
+    .replace(/\$275\b|275\s*\$/g, standPrice)
+    .replace(/US & Canadian Homes/gi, "European Brick, Concrete & Rental Homes")
+    .replace(/Hogares de EE\. UU\. y Canadá/gi, "Viviendas Europeas (Ladrillo, Hormigón y Alquiler)")
+    .replace(/Maisons Américaines et Canadiennes/gi, "Appartements & Maisons en Europe (Brique, Béton)")
+    .replace(/US- & Kanada-Häuser|US- und kanadische Haushalte/gi, "Europäische Wohnungen (Ziegel, Beton & Altbau)")
+    .replace(/Domów w USA i Kanadzie/gi, "Polskich i Europejskich Mieszkań (Cegła, Beton)")
+    .replace(/Amerikaanse & Canadese Woningen|Nederlandse en Belgische Woningen/gi, "Europese Woningen (Baksteen, Beton & Huur)")
+    .replace(/будинків у США і Канаді|домов США и Канады|домівок США та Канади/gi, "європейських квартир і будинків")
+    .replace(/16-Inch US Wood Stud|16-Zoll-US-Holzständer/gi, "Brick, Concrete & Masonry Wall")
+    .replace(/16" US Wall Studs|16" Wall Studs|16" Studs|16" Stijl|16" houten staanders|16-дюймовые стойки|16-дюймові стійки|Стійку США 16 Дюймів|в Стойку США 16 Дюймов/gi,
+      lang === "de" ? "Ziegel & Beton" : lang === "pl" ? "Cegła i Beton" : lang === "fr" ? "Brique & Béton" : lang === "es" ? "Ladrillo y Hormigón" : lang === "nl" ? "Baksteen & Beton" : "цегла та бетон")
+    .replace(/2×4 wood stud/gi, "solid brick or concrete")
+    .replace(/2\.4"/g, "6 cm");
+}
+
+function mapHome2Deep<T>(val: T, lang: Locale): T {
+  if (typeof val === "string") return regionalizeHome2Text(val, lang) as unknown as T;
+  if (Array.isArray(val)) return val.map((item) => mapHome2Deep(item, lang)) as unknown as T;
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = mapHome2Deep(v, lang);
+    }
+    return out as T;
+  }
+  return val;
+}
+
+export const PEDIATRIC_FAMILY_COPY: Record<Locale, PediatricFamilyCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_PEDIATRIC_FAMILY_COPY
+    : (Object.fromEntries(
+        (Object.keys(BASE_PEDIATRIC_FAMILY_COPY) as Locale[]).map((loc) => [
+          loc,
+          mapHome2Deep(BASE_PEDIATRIC_FAMILY_COPY[loc], loc),
+        ])
+      ) as Record<Locale, PediatricFamilyCopy>);
+
+export const MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_MOUNTING_CRAFTSMANSHIP_COPY
+    : (Object.fromEntries(
+        (Object.keys(BASE_MOUNTING_CRAFTSMANSHIP_COPY) as Locale[]).map((loc) => [
+          loc,
+          mapHome2Deep(BASE_MOUNTING_CRAFTSMANSHIP_COPY[loc], loc),
+        ])
+      ) as Record<Locale, MountingCraftCopy>);
+
+export const HOMEPAGE_EXTRA_COPY: Record<Locale, HomePageExtraCopy> =
+  !IS_EUROPE && !IS_UKRAINE
+    ? BASE_HOMEPAGE_EXTRA_COPY
+    : (Object.fromEntries(
+        (Object.keys(BASE_HOMEPAGE_EXTRA_COPY) as Locale[]).map((loc) => [
+          loc,
+          mapHome2Deep(BASE_HOMEPAGE_EXTRA_COPY[loc], loc),
+        ])
+      ) as Record<Locale, HomePageExtraCopy>);

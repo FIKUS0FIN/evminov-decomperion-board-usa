@@ -390,11 +390,11 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
             ))}
           </div>
 
-          {/* 6 Official Accessories */}
+          {/* 8 Official Accessories */}
           <h3 className="mt-12 text-xl font-black text-slate-950">
             {copy.accessoriesHeading}
           </h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {copy.accessories.map((acc) => (
               <div
                 key={acc.id}

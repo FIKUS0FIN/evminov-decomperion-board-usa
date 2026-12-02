@@ -66,10 +66,21 @@ const NETWORK_STRIP_COPY: Record<
   },
 };
 
+import { REGION_CONFIG } from "@/lib/region-config";
+
+const ROI_VISIT_PRESET =
+  REGION_CONFIG.region === "UA"
+    ? { def: 900, min: 400, max: 2500, step: 50 }
+    : REGION_CONFIG.region === "EU"
+    ? { def: 75, min: 35, max: 160, step: 5 }
+    : REGION_CONFIG.region === "CA"
+    ? { def: 110, min: 55, max: 220, step: 5 }
+    : { def: 95, min: 45, max: 180, step: 5 };
+
 export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
   const c = GLOBAL_ROI_COPY[lang];
   const [visitsPerWeek, setVisitsPerWeek] = useState(2);
-  const [costPerVisit, setCostPerVisit] = useState(95);
+  const [costPerVisit, setCostPerVisit] = useState(ROI_VISIT_PRESET.def);
 
   const annualClinicCost = visitsPerWeek * costPerVisit * 48;
   const threeYearClinicCost = annualClinicCost * 3;
@@ -174,9 +185,9 @@ export function GlobalHeritageRoiSection({ lang }: { lang: Locale }) {
                 <input
                   id="roi-copay"
                   type="range"
-                  min={45}
-                  max={180}
-                  step={5}
+                  min={ROI_VISIT_PRESET.min}
+                  max={ROI_VISIT_PRESET.max}
+                  step={ROI_VISIT_PRESET.step}
                   value={costPerVisit}
                   onChange={(e) => setCostPerVisit(Number(e.target.value))}
                   className="mt-2 w-full accent-amber-400"

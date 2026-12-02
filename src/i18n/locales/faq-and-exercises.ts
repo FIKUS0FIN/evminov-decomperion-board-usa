@@ -1,7 +1,7 @@
 import { Locale } from "@/i18n/types";
 import { FaqItem, GLOBAL_FAQS } from "@/data/faq";
 import { EXERCISE_PROTOCOLS, ExerciseProtocolItem } from "@/data/heritage";
-import { IS_CANADA } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 
 const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
   es: [
@@ -619,8 +619,492 @@ const CA_FAQ_OVERRIDES: Record<Locale, Record<number, FaqItem>> = {
   },
 };
 
+const UA_FAQ_OVERRIDES: Record<"uk" | "ru", Partial<Record<number, FaqItem>>> = {
+  uk: {
+    0: {
+      question: "Як кріпиться Профілактор Євмінова на стіну чи без свердління?",
+      answer:
+        "У комплекті з кожною дошкою йде сталеве настінне кріплення (до 180 кг) з дюбелями для бетону, цегли або дерева (~15 хвилин монтажу; дошка складається впритул до стіни). Для орендованих квартир чи стін із гіпсокартону можна додати розбірну підлогову Стійку-драбинку з 4 частин (+5 000 ₴) без жодного отвору в стіні.",
+    },
+    1: {
+      question: "Які документи, гарантія та способи оплати діють в Україні?",
+      answer:
+        "Ви отримуєте офіційний паспорт виробу, методичку з вправами та гарантію виробника 1 рік. Доступні оплата при отриманні (накладений платіж на Новій Пошті), безготівковий розрахунок на рахунок ФОП (IBAN), Приват24, Monobank або карткою.",
+    },
+    3: {
+      question: "Скільки часу й коштів економить домашня дошка порівняно з курсами у клініці?",
+      answer:
+        "2 візити на тиждень до реабілітолога чи масажиста коштують від 45 000–120 000+ ₴ за 3 роки плюс сотні годин на дорогу. Цільний Профілактор Євмінова від 9 550 ₴ із гарантією виробника окупається за 6–10 сеансів і служить всій родині десятиліттями.",
+    },
+    7: {
+      question: "Чому щоденну розминку називають «Зубною щіткою для хребта»?",
+      answer:
+        "Ми щодня чистимо 32 зуби, але забуваємо про 32–34 хребці. Якщо вартість цільної дошки 9 550 ₴ поділити на 20 років щоденного користування для сім'ї з 3 осіб — це приблизно 160 ₴ на людину на рік (~44 копійки на день) для дітей і дорослих.",
+    },
+    8: {
+      question: "Які умови тестування вдома та гарантії в Україні?",
+      answer:
+        "Кожне замовлення супроводжується перевіркою комплектації, паспортом та гарантією виробника 1 рік. З усіх питань щодо підбору чи сервісу звертайтеся на support@evminovsboard.kyiv.ua або +380 98 900 92 93 (Telegram / Viber / WhatsApp).",
+    },
+    9: {
+      question: "Як швидко доставляється Профілактор по Києву та всій Україні?",
+      answer:
+        "Відправка напряму з виробництва через Нову Пошту займає 3–5 робочих днів по всій Україні (Київ, Львів, Одеса, Дніпро, Харків, Івано-Франківськ та всі області). Також доступний самовивіз у Києві (вул. Костьольна, 9) та Одесі.",
+    },
+    10: {
+      question: "Яку модель обрати при зрості понад 193 см або вазі понад 100 кг?",
+      answer:
+        "Обирайте Посилену широку версію 30 см (10 000 ₴ цільна, 11 550 ₴ з 2 частин чи 12 200 ₴ з 3 частин) із підсиленою кареткою для ваги понад 100 кг (до 150 кг) та зросту до 206 см.",
+    },
+    11: {
+      question: "Яка різниця між цільним і розбірними Профілакторами та покриттями?",
+      answer:
+        "Хіт в Україні — монолітний Цільний Профілактор (9 550 ₴ стандарт 26 см / 10 000 ₴ посилений 30 см). Якщо важлива компактність у квартирі чи багажнику — доступні розбірні моделі на 2 (11 100 / 11 550 ₴) та 3 частини (11 750 / 12 200 ₴) у Світлій сосні або Темному горісі.",
+    },
+    13: {
+      question: "Чи можна оформити замовлення без передплати на сайті?",
+      answer:
+        "Так. Заявка на сайті не списує кошти автоматично — менеджер підтвердить наявність, комплектацію, відділення Нової Пошти та погодить зручний спосіб оплати (накладений платіж, рахунок ФОП IBAN, Приват24 або Monobank).",
+    },
+  },
+  ru: {
+    0: {
+      question: "Как крепится Профилактор Евминова на стену или без сверления?",
+      answer:
+        "В комплекте с каждой доской идёт стальное настенное крепление (до 180 кг) с дюбелями для бетона, кирпича или дерева (~15 минут монтажа). Для съёмных квартир или стен из гипсокартона можно добавить разборную напольную Стойку-лесенку из 4 частей (+5 000 ₴) без сверления.",
+    },
+    1: {
+      question: "Какие документы, гарантия и способы оплаты действуют в Украине?",
+      answer:
+        "В комплекте идут официальный паспорт изделия, методичка и гарантия производителя 1 год. Доступны наложенный платёж на Новой Почте, оплата на счёт ФЛП (IBAN), Приват24, Monobank или картой.",
+    },
+    3: {
+      question: "Сколько времени и денег экономит домашняя доска по сравнению с клиникой?",
+      answer:
+        "2 визита в неделю к реабилитологу или массажисту обходятся от 45 000–120 000+ ₴ за 3 года. Цельный Профилактор Евминова от 9 550 ₴ с гарантией производителя окупается за 6–10 сеансов и служит всей семье десятилетиями.",
+    },
+    7: {
+      question: "Почему ежедневную разминку называют «Зубной щёткой для позвоночника»?",
+      answer:
+        "Мы каждый день чистим 32 зуба, но забываем о 32–34 позвонках. Если разделить стоимость цельной доски 9 550 ₴ на 20 лет службы для семьи из 3 человек — это около 160 ₴ на человека в год (~44 копейки в день).",
+    },
+    8: {
+      question: "Какие условия проверки и гарантии в Украине?",
+      answer:
+        "Каждый заказ проходит проверку на производстве и комплектуется паспортом с гарантией 1 год. Поддержка: support@evminovsboard.kyiv.ua или +380 98 900 92 93 (Telegram / Viber / WhatsApp).",
+    },
+    9: {
+      question: "Как быстро доставляется Профилактор по Киеву и всей Украине?",
+      answer:
+        "Отправка Новой Почтой напрямую с производства занимает 3–5 рабочих дней по всей Украине (Киев, Одесса, Львов, Днепр, Харьков и все области). Также доступен самовывоз в Киеве (ул. Костёльная, 9) и Одессе.",
+    },
+    10: {
+      question: "Какую модель выбрать при росте выше 193 см или весе свыше 100 кг?",
+      answer:
+        "Выбирайте Усиленную широкую версию 30 см (10 000 ₴ цельная, 11 550 ₴ из 2 частей или 12 200 ₴ из 3 частей) с усиленной кареткой до 150 кг и роста до 206 см.",
+    },
+    11: {
+      question: "В чём разница между цельной и разборными моделями и цветами?",
+      answer:
+        "Флагман в Украине — монолитный Цельный Профилактор (9 550 ₴ стандарт 26 см / 10 000 ₴ усиленный 30 см). Для компактного хранения доступны разборные модели на 2 (11 100 / 11 550 ₴) и 3 части (11 750 / 12 200 ₴) в Светлой сосне или Тёмном орехе.",
+    },
+    13: {
+      question: "Можно ли оформить заказ без предоплаты на сайте?",
+      answer:
+        "Да. Отправка заявки резервирует Профилактор без списания средств — менеджер подтвердит наличие, отделение Новой Почты и удобный способ оплаты (наложенный платёж, счёт ФЛП IBAN, Приват24 / Monobank).",
+    },
+  },
+};
+
+const EU_FAQ_OVERRIDES: Record<Locale, Partial<Record<number, FaqItem>>> = {
+  en: {
+    0: {
+      question: "How is the Evminov board mounted on European brick, concrete, or wooden walls?",
+      answer:
+        "Every Evminov board includes a heavy-duty steel wall bracket (>180 kg rating) and masonry/wood anchors (~15 min install; folds flat to 6 cm against the wall). Apartment renters can add the 4-Piece Demountable Free-Standing Ladder Stand (€100) for zero drilling.",
+    },
+    1: {
+      question: "Do orders to EU countries incur customs duty, and do I receive an EUR invoice?",
+      answer:
+        "Under the EU–Ukraine Free Trade Agreement, 2-piece and 3-piece boards classified under HS 9506.91 qualify for 0% EU customs duty. Every order includes an itemized EUR commercial invoice on name for private supplemental insurance or employer wellness budgets.",
+    },
+    3: {
+      question: "How much time and money does home decompression save vs. recurring clinic visits?",
+      answer:
+        "Two therapy sessions per week at €60–€120 quickly exceed €3,200–€9,500+ over 3 years plus 200+ hours commuting. A one-time €195–€250 Evminov board (1-year warranty) pays for itself in ~3 to 5 typical sessions for the whole family.",
+    },
+    7: {
+      question: "Why is daily Evminov care called the 'Spine Toothbrush' method?",
+      answer:
+        "We brush 32 teeth daily but forget our 32–34 vertebrae. Shared across a family of three for 20 years, a €225 2-Piece Full Board costs roughly €3.75 per person per year (about 1 cent a day).",
+    },
+    8: {
+      question: "How do the 60-day home trial and 1-year warranty work in Europe?",
+      answer:
+        "Try your Evminov board at home for 60 days from delivery. If needed, contact our European desk at support@evminov.shop or +380 98 900 92 93 (WhatsApp / Telegram). Every frame carries a 1-Year Structural Craftsmanship Warranty.",
+    },
+    9: {
+      question: "How fast is courier delivery across the EU, UK, and Switzerland?",
+      answer:
+        "Folding 2-piece and 3-piece boards ship directly from our workshop in <=120 cm courier parcels and arrive across Germany, Poland, Netherlands, Czechia, France, Italy, Spain & UK in 1–2 weeks (€0 extra EU shipping cost). 1-piece solid boards ship via specialized private EU carrier.",
+    },
+    10: {
+      question: "Which board fits people over 193 cm or over 100 kg?",
+      answer:
+        "Choose the Reinforced Wide 30 cm version (€235 for 2-Piece Full, €250 for 3-Piece Folding / 2-Piece Folding, €205 for 1-Piece Solid), built with dual-pin reinforcement up to 150 kg and 206 cm.",
+    },
+    11: {
+      question: "What are the European prices and wood finishes?",
+      answer:
+        "Every model comes in Light Natural Pine or Dark Walnut Pine at identical pricing: €225/€235 (2-Piece Full), €240/€250 (3-Piece & 2-Piece Folding), and €195/€205 (1-Piece Solid via private carrier).",
+    },
+    13: {
+      question: "Can I reserve today without upfront card charges and pay by SEPA or card?",
+      answer:
+        "Yes. Submitting a reservation locks your configuration and EUR price with €0 upfront charge — our European coordinator confirms stock, delivery timing, and sends your SEPA / Visa / Mastercard / Apple Pay invoice within 1 business day.",
+    },
+  },
+  es: {
+    0: {
+      question: "¿Cómo se instala la tabla Evminov en paredes de ladrillo, hormigón o pladur en Europa?",
+      answer:
+        "Cada tabla incluye soporte de acero (>180 kg) con tacos y anclajes para ladrillo, hormigón o madera (~15 min; se pliega plana a 6 cm). En viviendas de alquiler puedes añadir el Soporte-Escalera de 4 piezas (€100) sin taladrar.",
+    },
+    1: {
+      question: "¿Tienen arancel los envíos a España y la UE? ¿Incluyen factura en EUR?",
+      answer:
+        "Los modelos plegables de 2 y 3 piezas bajo código HS 9506.91 tienen 0% de arancel en la UE (acuerdo UE–Ucrania). Enviamos factura comercial detallada en EUR a tu nombre.",
+    },
+    3: {
+      question: "¿Cuánto tiempo y dinero ahorra frente a sesiones recurrentes en clínica?",
+      answer:
+        "Dos sesiones semanales de €60–€120 suman €3,200–€9,500+ en 3 años. Una tabla Evminov desde €195–€250 (garantía 1 año) se amortiza en 3–5 sesiones para toda la familia.",
+    },
+    7: {
+      question: "¿Por qué se llama el método 'Cepillo de Dientes para la Columna'?",
+      answer:
+        "Cepillamos 32 dientes al día pero olvidamos 32–34 vértebras. Repartida 20 años entre 3 familiares, una tabla de €225 cuesta unos €3.75 por persona al año.",
+    },
+    8: {
+      question: "¿Cómo funcionan la prueba de 60 días y la garantía en Europa?",
+      answer:
+        "Prueba la tabla 60 días desde la entrega. Nuestro equipo europeo atiende en support@evminov.shop y +380 98 900 92 93 (WhatsApp / Telegram). Incluye 1 año de garantía estructural.",
+    },
+    9: {
+      question: "¿Cuánto tarda el envío a España, Europa y Reino Unido?",
+      answer:
+        "Las tablas plegables (<=120 cm) llegan a España y toda la UE en 1–2 semanas con €0 envío extra y 0% arancel UE. El modelo entero de 1 pieza viaja por transportista privado.",
+    },
+    10: {
+      question: "¿Qué versión conviene para personas de más de 100 kg o >193 cm?",
+      answer:
+        "Elige la versión Ancha Reforzada de 30 cm (€235 en 2 piezas completa, €250 en plegables, €205 entera 1 pieza), apta hasta 150 kg y 206 cm.",
+    },
+    11: {
+      question: "¿Qué acabados y precios EUR tienen los modelos?",
+      answer:
+        "Disponible en Pino Claro u Nogal Oscuro al mismo precio: €225/€235 (2 piezas completa), €240/€250 (3 piezas y plegable) y €195/€205 (1 pieza entera).",
+    },
+    13: {
+      question: "¿Puedo reservar hoy en EUR y pagar por SEPA o tarjeta?",
+      answer:
+        "Sí. La reserva bloquea tu precio en EUR con €0 cargo previo y recibes confirmación y enlace SEPA / tarjeta / Apple Pay desde orders@evminov.shop en 1 día hábil.",
+    },
+  },
+  fr: {
+    0: {
+      question: "Comment fixer la planche Evminov sur un mur en brique, béton ou placo ?",
+      answer:
+        "Chaque planche comprend une équerre acier (>180 kg) et chevilles pour béton, brique ou bois (~15 min ; pliée à 6 cm du mur). Pour les locations, ajoutez le Support Échelle 4 pièces (100 €) sans perçage.",
+    },
+    1: {
+      question: "Y a-t-il des droits de douane dans l'UE et une facture en EUR ?",
+      answer:
+        "Sous le code SH 9506.91 (accord UE–Ukraine), les modèles pliables 2 et 3 pièces bénéficient de 0 % de droits de douane dans l'UE. Facture nominative en EUR incluse.",
+    },
+    3: {
+      question: "Combien de temps et d'argent économise-t-on face aux séances en cabinet ?",
+      answer:
+        "Deux séances/semaine à 60–120 € représentent 3 200 à 9 500 € sur 3 ans. Une planche à 195–250 € est rentabilisée en 3 à 5 séances pour toute la famille.",
+    },
+    7: {
+      question: "Pourquoi appelle-t-on cette routine « Brosse à Dents de la Colonne » ?",
+      answer:
+        "Nous brossons 32 dents chaque jour mais négligeons 32–34 vertèbres. Sur 20 ans pour une famille de 3, une planche à 225 € revient à ~3,75 €/personne/an.",
+    },
+    8: {
+      question: "Comment fonctionnent l'essai 60 jours et la garantie en Europe ?",
+      answer:
+        "Testez 60 jours à domicile ; contactez notre bureau européen à support@evminov.shop ou +380 98 900 92 93 (WhatsApp / Telegram). Cadre garanti 1 an.",
+    },
+    9: {
+      question: "Quel est le délai de livraison vers la France, Belgique et l'UE ?",
+      answer:
+        "Livraison directe Europe en 1 à 2 semaines (0 € de supplément, colis <=120 cm). Le modèle monobloc 1 pièce voyage par transporteur privé dédié.",
+    },
+    10: {
+      question: "Quel modèle choisir au-dessus de 100 kg ou 193 cm ?",
+      answer:
+        "Optez pour la version Large Renforcée 30 cm (235 € en 2 pièces complète, 250 € en pliables, 205 € monobloc), homologuée jusqu'à 150 kg et 206 cm.",
+    },
+    11: {
+      question: "Quels sont les tarifs en EUR et finitions bois ?",
+      answer:
+        "Finitions Pin Clair ou Noyer Foncé au même tarif : 225 €/235 € (2 pièces complète), 240 €/250 € (3 pièces & pliable) et 195 €/205 € (monobloc).",
+    },
+    13: {
+      question: "Puis-je réserver sans débit immédiat et payer par SEPA ou carte ?",
+      answer:
+        "Oui, la réservation fixe votre prix en EUR à 0 € d'acompte et vous recevez la facture SEPA / carte / Apple Pay sous 1 jour ouvré.",
+    },
+  },
+  de: {
+    0: {
+      question: "Wie wird das Evminov-Board in Europa an Beton-, Ziegel- oder Holzwänden montiert?",
+      answer:
+        "Jedes Set enthält eine Schwerlast-Stahlhalterung (>180 kg) mit Dübeln für Beton, Mauerwerk oder Holz (~15 Min. Montage; flach auf 6 cm klappbar). Für Mietwohnungen gibt es den 4-teiligen Leiterständer (+€100) ohne Bohren.",
+    },
+    1: {
+      question: "Fallen in der EU Zollgebühren an und erhalte ich eine EUR-Rechnung?",
+      answer:
+        "Für 2- und 3-teilige Faltboards unter HS-Code 9506.91 gilt im EU–Ukraine-Abkommen 0 % EU-Zoll. Sie erhalten eine detaillierte EUR-Rechnung auf Ihren Namen (HS 9506.91) für Zusatzkassen oder Gesundheitsbudgets.",
+    },
+    3: {
+      question: "Wie viel Zeit und Geld spart das Training zu Hause vs. Praxisbesuche?",
+      answer:
+        "Zwei Termine pro Woche à €60–€120 kosten in 3 Jahren €3.200–€9.500+ sowie über 200 Stunden Fahrzeit. Ein einmaliges Evminov-Board (€195–€250, 1 Jahr Garantie) amortisiert sich in ~3–5 Sitzungen.",
+    },
+    7: {
+      question: "Warum heißt die Methode «Zahnbürste für die Wirbelsäule»?",
+      answer:
+        "Wir putzen täglich 32 Zähne, vergessen aber 32–34 Wirbel. Auf 20 Jahre für eine 3-köpfige Familie kostet ein €225-Board nur ca. €3,75 pro Person und Jahr.",
+    },
+    8: {
+      question: "Wie funktionieren 60-Tage-Heimtest und 1 Jahr Garantie in Europa?",
+      answer:
+        "Testen Sie Ihr Board 60 Tage zu Hause. Unser EU-Team erreichen Sie unter support@evminov.shop oder +380 98 900 92 93 (WhatsApp / Telegram). 1 Jahr Rahmengarantie inklusive.",
+    },
+    9: {
+      question: "Wie schnell erfolgt die Lieferung nach Deutschland, Österreich und in die EU?",
+      answer:
+        "Faltboards (<=120 cm Paketmaß) erreichen Deutschland, Österreich, Polen, Benelux und die ganze EU in 1–2 Wochen (€0 EU-Zuschlag, 0 % EU-Zoll). Einteilige Vollboards liefert ein EU-Privatkurier.",
+    },
+    10: {
+      question: "Welches Modell eignet sich ab 193 cm Größe oder über 100 kg Gewicht?",
+      answer:
+        "Wählen Sie die verstärkte 30-cm-Breitversion (€235 bei 2-teilig Vollformat, €250 bei Faltmodellen, €205 einteilig) — ausgelegt bis 150 kg und 206 cm.",
+    },
+    11: {
+      question: "Welche EUR-Preise und Holz-Finishes stehen zur Wahl?",
+      answer:
+        "Alle Modelle gibt es in Natur Hell oder Dunklem Nussbaum zum gleichen Preis: €225/€235 (2-teilig Vollformat), €240/€250 (3-teilig & Faltmodell) sowie €195/€205 (1-teilig per Privatkurier).",
+    },
+    13: {
+      question: "Kann ich heute ohne Vorauszahlung reservieren und per SEPA oder Karte zahlen?",
+      answer:
+        "Ja. Mit der Reservierung sichern Sie sofort Ihren EUR-Preis ohne Vorkasse — Sie erhalten innerhalb von 1 Werktag Bestätigung und Zahlungslink (SEPA / Karte / Apple Pay).",
+    },
+  },
+  pl: {
+    0: {
+      question: "Jak montuje się deskę Jewminowa do ściany z cegły, betonu lub w wynajmie?",
+      answer:
+        "W zestawie znajduje się stalowy uchwyt (>180 kg) z kołkami do betonu, cegły lub drewna (montaż ~15 min). W mieszkaniach na wynajem można dodać 4-częściowy Stojak Drabinkowy (+€100) bez wiercenia.",
+    },
+    1: {
+      question: "Czy obowiązują cła w UE i czy wystawiacie fakturę w EUR?",
+      answer:
+        "Składane modele 2- i 3-częściowe (HS 9506.91) objęte są 0% cłem w UE. Do każdego zamówienia dołączamy imienną fakturę handlową w EUR.",
+    },
+    3: {
+      question: "Ile oszczędza domowa dekompresja wobec wizyt w gabinetach?",
+      answer:
+        "Dwie wizyty tygodniowo po €60–€120 to €3,200–€9,500+ w 3 lata. Deska w cenie €195–€250 zwraca się po 3–5 sesjach i służy całej rodzinie.",
+    },
+    7: {
+      question: "Dlaczego codzienną profilaktykę nazywamy «Szczoteczką do kręgosłupa»?",
+      answer:
+        "Myjemy 32 zęby każdego dnia, ale zapominamy o 32–34 kręgach. Rozłożona na 20 lat w 3-osobowej rodzinie deska za €225 kosztuje ok. €3,75 rocznie na osobę.",
+    },
+    8: {
+      question: "Jak działa 60-dniowy test domowy i gwarancja w Europie?",
+      answer:
+        "Testujesz deskę w domu przez 60 dni. Kontakt z działem EU: support@evminov.shop lub +380 98 900 92 93 (WhatsApp / Telegram). 1 rok gwarancji na konstrukcję.",
+    },
+    9: {
+      question: "Jak szybka jest wysyłka do Polski i innych krajów UE?",
+      answer:
+        "Składane modele w paczkach <=120 cm docierają do Polski i całej UE w 1–2 tygodnie (€0 dopłaty, 0% cła UE). Jednoczęściowe deski dostarczamy prywatnym przewoźnikiem.",
+    },
+    10: {
+      question: "Który model wybrać powyżej 193 cm wzrostu lub 100 kg wagi?",
+      answer:
+        "Wybierz wersję Wzmocnioną Szeroką 30 cm (€235 model 2-cz. pełny, €250 składane, €205 jednoczęściowa) do 150 kg i 206 cm.",
+    },
+    11: {
+      question: "Jakie są ceny w EUR i kolory drewna?",
+      answer:
+        "Jasna Sosna i Ciemny Orzech w tej samej cenie: €225/€235 (2-częściowa pełna), €240/€250 (3-częściowa i składana) oraz €195/€205 (1-częściowa).",
+    },
+    13: {
+      question: "Czy mogę zarezerwować bez przedpłaty i zapłacić przelewem SEPA lub kartą?",
+      answer:
+        "Tak — rezerwacja blokuje cenę w EUR przy €0 przedpłaty, a fakturę i link do płatności (SEPA / karta / Apple Pay) otrzymasz w ciągu 1 dnia roboczego.",
+    },
+  },
+  nl: {
+    0: {
+      question: "Hoe wordt het Evminov-bord bevestigd op baksteen, beton of zonder boren?",
+      answer:
+        "Elke set bevat een stalen wandbeugel (>180 kg) met pluggen voor steen, beton en hout (~15 min montage). Voor huurwoningen is er de 4-delige Ladderstandaard (€100) zonder boren.",
+    },
+    1: {
+      question: "Gelden er EU-invoerrechten en ontvang ik een EUR-factuur?",
+      answer:
+        "Voor inklapbare 2- en 3-delige borden (HS 9506.91) geldt 0% EU-invoerrecht. U ontvangt een gespecificeerde EUR-factuur op naam.",
+    },
+    3: {
+      question: "Hoeveel bespaart thuisgebruik ten opzichte van fysiotherapiebezoeken?",
+      answer:
+        "Twee bezoeken per week à €60–€120 kosten €3.200–€9.500+ in 3 jaar. Een bord van €195–€250 verdient zich terug in 3–5 sessies.",
+    },
+    7: {
+      question: "Waarom heet de methode de «Tandenborstel voor de Wervelkolom»?",
+      answer:
+        "We poetsen dagelijks 32 tanden maar vergeten 32–34 wervels. Gedeeld door 3 gezinsleden over 20 jaar kost een €225-bord ca. €3,75 per persoon per jaar.",
+    },
+    8: {
+      question: "Hoe werken de 60 dagen thuisproef en 1 jaar garantie in Europa?",
+      answer:
+        "Probeer 60 dagen thuis. EU-support via support@evminov.shop of +380 98 900 92 93 (WhatsApp / Telegram). Inclusief 1 jaar constructiegarantie.",
+    },
+    9: {
+      question: "Hoe snel is de levering in Nederland, België en de EU?",
+      answer:
+        "Inklapbare modellen (<=120 cm) bezorgen we binnen 1–2 weken in NL/BE en de EU (€0 extra verzending, 0% EU-invoerrecht). 1-delige borden worden via privékoerier geleverd.",
+    },
+    10: {
+      question: "Welk model past bij >193 cm lengte of >100 kg gewicht?",
+      answer:
+        "Kies de Versterkte Brede uitvoering van 30 cm (€235 voor 2-delig volledig, €250 voor opvouwbaar, €205 voor 1-delig) tot 150 kg en 206 cm.",
+    },
+    11: {
+      question: "Wat zijn de Europese prijzen en houtafwerkingen?",
+      answer:
+        "Licht Natuurlijk Grenen en Donker Walnoot voor dezelfde prijs: €225/€235 (2-delig volledig), €240/€250 (3-delig & opvouwbaar) en €195/€205 (1-delig).",
+    },
+    13: {
+      question: "Kan ik vandaag reserveren zonder vooruitbetaling en betalen per SEPA of kaart?",
+      answer:
+        "Ja. U legt direct uw EUR-prijs vast met €0 vooruitbetaling en ontvangt binnen 1 werkdag uw factuur voor SEPA, kaart of Apple Pay.",
+    },
+  },
+  uk: {
+    0: {
+      question: "Як кріпиться Профілактор Євмінова на європейські цегляні чи бетонні стіни?",
+      answer:
+        "Кожна модель комплектується сталевим настінним кріпленням (до 180 кг) із дюбелями для бетону, цегли й дерева (~15 хв монтажу). Для орендованих квартир у Європі є підлогова Стійка-драбинка (€100) без свердління.",
+    },
+    1: {
+      question: "Чи є мито при доставці в ЄС і чи надається інвойс у євро?",
+      answer:
+        "Розбірні моделі (2 та 3 секції, код HS 9506.91) проходять за 0% митом ЄС (Угода ЄС–Україна). До кожного замовлення додається офіційний інвойс у EUR.",
+    },
+    3: {
+      question: "Скільки коштів економить дошка в Європі порівняно з візитами у клініку?",
+      answer:
+        "2 сеанси на тиждень по €60–€120 коштують €3 200–€9 500+ за 3 роки. Дошка від €195–€250 із гарантією 1 рік окупається за 3–5 занять для всієї родини.",
+    },
+    7: {
+      question: "Чому метод називають «Зубною щіткою для хребта»?",
+      answer:
+        "Ми щодня чистимо 32 зуби, але забуваємо про 32–34 хребці. Якщо поділити €225 на 20 років для сім'ї з 3 осіб — це лише ~€3.75 на рік на людину.",
+    },
+    8: {
+      question: "Як діють 60 днів тесту та гарантія в Європі?",
+      answer:
+        "Тестуйте 60 днів удома. Підтримка по Європі: support@evminov.shop або +380 98 900 92 93 (WhatsApp / Telegram / Viber). Гарантія на конструкцію — 1 рік.",
+    },
+    9: {
+      question: "Як швидко доставляється замовлення до Польщі, Німеччини та країн ЄС?",
+      answer:
+        "Розбірні моделі в коробках <=120 см доставляються по ЄС та у Британію за 1–2 тижні (€0 доплата, 0% мито ЄС). Цільна 1-секційна дошка відправляється приватним перевізником.",
+    },
+    10: {
+      question: "Яку модель обрати при зрості понад 193 см або вазі понад 100 кг?",
+      answer:
+        "Обирайте Посилену широку 30 см (€235 за 2-секц. повнорозмірну, €250 за розбірні моделі, €205 за цільну) — розрахована на вагу до 150 кг і зріст до 206 см.",
+    },
+    11: {
+      question: "Яка вартість моделей в ЄС (EUR) та різниця у покриттях?",
+      answer:
+        "Світла сосна та Темний горіх за однаковою ціною: €225/€235 (2-секц. повнорозмірна), €240/€250 (3-секц. та складна 2-секц.) і €195/€205 (цільна 1-секц.).",
+    },
+    13: {
+      question: "Чи можна забронювати дошку без передоплати та сплатити через SEPA або карткою?",
+      answer:
+        "Так. Заявка миттєво фіксує конфігурацію та ціну в EUR без списання коштів — підтвердження та інвойс SEPA / Visa / Mastercard надходять протягом 1 робочого дня.",
+    },
+  },
+  ru: {
+    0: {
+      question: "Как крепится Профилактор Евминова на кирпичные, бетонные или съёмные стены в Европе?",
+      answer:
+        "Каждая доска укомплектована стальным настенным креплением (>180 кг) и анкерами под бетон, кирпич и дерево (~15 минут). Для съёмных квартир в ЕС доступна Стойка-лесенка (€100) без сверления.",
+    },
+    1: {
+      question: "Есть ли таможенная пошлина в ЕС и выдаётся ли инвойс в EUR?",
+      answer:
+        "Разборные 2- и 3-секционные модели (код HS 9506.91) идут с 0% пошлиной ЕС (соглашение ЕС–Украина). Вы получаете официальный инвойс в евро.",
+    },
+    3: {
+      question: "Сколько средств экономит доска в Европе по сравнению с клиникой?",
+      answer:
+        "2 визита в неделю по €60–€120 за 3 года обходятся в €3 200–€9 500+. Доска за €195–€250 с гарантией 1 год окупается за 3–5 занятий для всей семьи.",
+    },
+    7: {
+      question: "Почему методику называют «Зубной щёткой для позвоночника»?",
+      answer:
+        "Мы чистим 32 зуба каждый день, но забываем про 32–34 позвонка. За 20 лет на семью из 3 человек доска за €225 стоит около €3.75 на человека в год.",
+    },
+    8: {
+      question: "Как работают 60 дней теста и гарантия 1 год в Европе?",
+      answer:
+        "Тестируйте 60 дней дома. Европейская поддержка: support@evminov.shop и +380 98 900 92 93 (WhatsApp / Telegram / Viber). Гарантия на конструкцию — 1 год.",
+    },
+    9: {
+      question: "Сколько длится доставка в Германию, Польшу, Чехию и по ЕС?",
+      answer:
+        "Разборные модели (упаковка <=120 см) доставляются в страны ЕС и Великобританию за 1–2 недели (€0 доплата, 0% пошлина). Цельная 1-секционная доска едет частным перевозчиком.",
+    },
+    10: {
+      question: "Какую модель выбрать при росте выше 193 см или весе свыше 100 кг?",
+      answer:
+        "Выбирайте Усиленную широкую 30 см (€235 за 2-секц. полноразмерную, €250 за разборные модели, €205 за цельную) — до 150 кг и 206 см.",
+    },
+    11: {
+      question: "Какая стоимость моделей в EUR и какие цвета доступны?",
+      answer:
+        "Светлая сосна и Тёмный орех по одинаковой цене: €225/€235 (2-секц. полноразмерная), €240/€250 (3-секц. и складная) и €195/€205 (цельная).",
+    },
+    13: {
+      question: "Можно ли забронировать без предоплаты и оплатить через SEPA или картой?",
+      answer:
+        "Да. Бронирование сразу фиксирует цену в EUR без списания средств — вы получаете подтверждение и счёт SEPA / Visa / Mastercard / Apple Pay в течение 1 рабочего дня.",
+    },
+  },
+};
+
 export function getLocalizedFaqs(lang: Locale): FaqItem[] {
   const base = lang === "en" ? GLOBAL_FAQS : LOCALIZED_FAQS[lang] || GLOBAL_FAQS;
+  if (IS_UKRAINE) {
+    const overrides = UA_FAQ_OVERRIDES[lang === "ru" ? "ru" : "uk"];
+    return base.map((item, idx) => overrides[idx] ?? item);
+  }
+  if (IS_EUROPE) {
+    const overrides = EU_FAQ_OVERRIDES[lang] ?? EU_FAQ_OVERRIDES.en;
+    return base.map((item, idx) => overrides[idx] ?? item);
+  }
   if (!IS_CANADA) return base;
   const overrides = CA_FAQ_OVERRIDES[lang] ?? CA_FAQ_OVERRIDES.en;
   return base.map((item, idx) => overrides[idx] ?? item);

@@ -139,7 +139,7 @@ export function StateShippingView({
           className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500"
         >
           <Link href="/" className="hover:text-teal-700">
-            Home
+            {IS_UKRAINE ? "Головна" : "Home"}
           </Link>
           <span aria-hidden="true">/</span>
           <Link href="/shipping/" className="hover:text-teal-700">
@@ -152,7 +152,10 @@ export function StateShippingView({
         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-bold text-teal-800">
           <MapPin className="h-3.5 w-3.5" />
           <span>
-            {state.name} ({state.code}) • {state.region} Delivery Corridor
+            {state.name} ({state.code}) •{" "}
+            {IS_UKRAINE
+              ? `Доставка по Україні (${state.region})`
+              : `${state.region} Delivery Corridor`}
           </span>
         </span>
 
@@ -322,7 +325,7 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800">
               <Truck className="h-4 w-4" />
-              <span>Parcel Logistics</span>
+              <span>{IS_UKRAINE ? "Логістика та доставка" : "Parcel Logistics"}</span>
             </p>
             <h2 className="mt-2 font-display text-lg font-black text-slate-950">
               {intel.corridorTitle}
@@ -335,7 +338,7 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
               <Receipt className="h-4 w-4" />
-              <span>Tax &amp; Benefits</span>
+              <span>{IS_UKRAINE ? "Оплата та гарантія" : "Tax & Benefits"}</span>
             </p>
             <h2 className="mt-2 font-display text-lg font-black text-slate-950">
               {intel.taxAndBenefitsTitle}
@@ -348,7 +351,7 @@ export function StateShippingView({
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-700">
               <Home className="h-4 w-4" />
-              <span>Framing &amp; Timber</span>
+              <span>{IS_UKRAINE ? "Монтаж і деревина" : "Framing & Timber"}</span>
             </p>
             <h2 className="mt-2 font-display text-lg font-black text-slate-950">
               {intel.architectureTitle}

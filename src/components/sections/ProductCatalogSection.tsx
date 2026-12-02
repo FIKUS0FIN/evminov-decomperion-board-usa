@@ -344,9 +344,11 @@ export function ProductCard({
                 )}
               </strong>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-500">
-              {ui.klarnaLabel} {formatKlarnaBiWeekly(product.directPriceUsd, lang)} {cc.klarnaAprSuffix}
-            </p>
+            {!IS_EUROPE && !IS_UKRAINE && (
+              <p className="mt-1.5 text-[11px] text-slate-500">
+                {ui.klarnaLabel} {formatKlarnaBiWeekly(product.directPriceUsd, lang)} {cc.klarnaAprSuffix}
+              </p>
+            )}
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-2">

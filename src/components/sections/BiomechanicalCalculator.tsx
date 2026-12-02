@@ -35,6 +35,7 @@ import {
 } from "@/lib/physics";
 import { buildPrefilledOrderUrl, getCanonicalUrl } from "@/lib/url";
 import { getProductPrice, PRODUCTS } from "@/data/products";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import {
   getAttributionSummary,
@@ -71,7 +72,7 @@ export interface SimpleCalcCopy {
   drawerToggle: string;
 }
 
-export const SIMPLE_CALC_COPY: Record<Locale, SimpleCalcCopy> = {
+const BASE_SIMPLE_CALC_COPY: Record<Locale, SimpleCalcCopy> = {
   en: {
     step1Goal: "1. Select your goal",
     step2Build: "2. Body build",
@@ -202,6 +203,67 @@ export const SIMPLE_CALC_COPY: Record<Locale, SimpleCalcCopy> = {
   },
 };
 
+const cleanMetricCalc = (s: string) =>
+  IS_EUROPE || IS_UKRAINE
+    ? s
+        .replace(/Up to 220 lbs \(100 kg\) • Up to 6'4" \(193 cm\)/g, "Up to 100 kg • Up to 193 cm")
+        .replace(/Over 220 lbs \(up to 330 lbs \/ 150 kg\) or 6'4"\+/g, "Over 100 kg (up to 150 kg) or > 193 cm")
+        .replace(/ \(220 lbs\)/g, "")
+        .replace(/\(hasta 150 kg \/ 330 lbs\)/g, "(hasta 150 kg)")
+        .replace(/\(jusqu'à 150 kg \/ 330 lbs\)/g, "(jusqu'à 150 kg)")
+        .replace(/\(bis 150 kg \/ 330 lbs\)/g, "(bis 150 kg)")
+        .replace(/\(do 150 kg \/ 330 lbs\)/g, "(do 150 kg)")
+        .replace(/\(tot 150 kg \/ 330 lbs\)/g, "(tot 150 kg)")
+        .replace(/\(до 150 кг \/ 330 lbs\)/g, "(до 150 кг)")
+        .replace(/\(\~31" each\)/g, "(~80 cm each)")
+        .trim()
+    : s;
+
+export const SIMPLE_CALC_COPY: Record<Locale, SimpleCalcCopy> = (
+  Object.keys(BASE_SIMPLE_CALC_COPY) as Locale[]
+).reduce((acc, loc) => {
+  const base = BASE_SIMPLE_CALC_COPY[loc];
+  let patched = base;
+  if (IS_EUROPE || IS_UKRAINE) {
+    patched = {
+      ...base,
+      buildStandardSub: cleanMetricCalc(base.buildStandardSub),
+      buildWideSub: cleanMetricCalc(base.buildWideSub),
+      storageTravelSub: cleanMetricCalc(base.storageTravelSub),
+    };
+  }
+  if (IS_UKRAINE && loc === "uk") {
+    patched = {
+      ...patched,
+      storageHomeTitle: "Для дому — Цільний (1-секц.)",
+      storageHomeSub: "Найвигідніший монолітний стандарт (від 9 550 ₴)",
+    };
+  } else if (IS_UKRAINE && loc === "ru") {
+    patched = {
+      ...patched,
+      storageHomeTitle: "Для дома — Цельный (1-секц.)",
+      storageHomeSub: "Самый выгодный монолитный стандарт (от 9 550 ₴)",
+    };
+  } else if (IS_EUROPE) {
+    const euHomeSub: Partial<Record<Locale, string>> = {
+      en: "2-Piece Full Board (€225 EUR) • Zero EU duty",
+      es: "Modelo completo 2 piezas (€225 EUR) • Sin arancel UE",
+      fr: "Modèle complet 2 pièces (225 € EUR) • 0 % droits UE",
+      de: "2-teiliges Vollboard (€225 EUR) • 0 % EU-Zoll",
+      pl: "Pełna deska 2-częściowa (€225 EUR) • 0% cła UE",
+      nl: "Volledig 2-delig board (€225 EUR) • 0% EU-invoerrecht",
+      uk: "Суцільнорозмірний 2-секц. (€225 EUR) • 0% мита ЄС",
+      ru: "Полноразмерный 2-секц. (€225 EUR) • 0% пошлины ЕС",
+    };
+    patched = {
+      ...patched,
+      storageHomeSub: euHomeSub[loc] || patched.storageHomeSub,
+    };
+  }
+  acc[loc] = patched;
+  return acc;
+}, {} as Record<Locale, SimpleCalcCopy>);
+
 export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const c = dict.calculatorUi;
@@ -275,12 +337,21 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
   const localizedInclineRec = cx.inclineRecs[goal];
   const physics = calculateTractionPhysics(weightLbs, angle);
   const boardRec = recommendBoardModel(weightLbs, heightIn, portable);
+  const regionalSlug =
+    IS_UKRAINE && !portable
+      ? "1-piece-solid-board"
+      : IS_EUROPE && !portable
+        ? "2-piece-full-board"
+        : boardRec.slug;
   const matchedProduct =
-    PRODUCTS.find((p) => p.slug === boardRec.slug) || PRODUCTS[0];
+    PRODUCTS.find((p) => p.slug === regionalSlug) || PRODUCTS[0];
   const localizedProduct = getLocalizedProduct(matchedProduct, lang);
 
   const baseDirect = getProductPrice(matchedProduct, boardRec.width, "direct");
-  const shownDirect = applyHsaSavings ? calculateHsaPrice(baseDirect) : baseDirect;
+  const shownDirect =
+    !IS_EUROPE && !IS_UKRAINE && applyHsaSavings
+      ? calculateHsaPrice(baseDirect)
+      : baseDirect;
 
   // Dynamic support stand geometry for the live 3D board stage
   const rad = (angle * Math.PI) / 180;
@@ -533,7 +604,7 @@ export function BiomechanicalCalculator({ lang }: { lang: Locale }) {
                     <span>{sc.storageHomeTitle}</span>
                   </span>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500">
-                    {cx.twoPiecePill}
+                    {IS_UKRAINE ? (lang === "ru" ? "1 секция" : "1 секція") : cx.twoPiecePill}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">

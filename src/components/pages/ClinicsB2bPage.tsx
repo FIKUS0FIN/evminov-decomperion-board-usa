@@ -24,6 +24,8 @@ import {
   STAND_PRICE,
   WALL_PANEL_WIDE_PRICE,
 } from "@/data/products";
+import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { formatUSD } from "@/lib/physics";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getCanonicalUrl, getLocalizedHref } from "@/lib/url";
 import {
@@ -70,13 +72,19 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const wideUnitPrice = flagshipBoard.wideDirectPriceUsd;
   const currency = SITE_CONFIG.currency;
 
+  const B2B_FEE_PRESET = IS_UKRAINE
+    ? { def: 700, min: 350, max: 1800, step: 50 }
+    : IS_EUROPE
+    ? { def: 45, min: 25, max: 120, step: 5 }
+    : { def: 45, min: 25, max: 75, step: 5 };
+
   const [stations, setStations] = useState<number>(3);
   const [finish, setFinish] = useState<"light" | "dark">("light");
   const [includeWallPanels, setIncludeWallPanels] = useState<boolean>(true);
   const [includeFreestandingStands, setIncludeFreestandingStands] =
     useState<boolean>(false);
   const [weeklySessions, setWeeklySessions] = useState<number>(18);
-  const [sessionFee, setSessionFee] = useState<number>(45);
+  const [sessionFee, setSessionFee] = useState<number>(B2B_FEE_PRESET.def);
 
   // Wholesale Quote Request Form state
   const [clinicName, setClinicName] = useState("");
@@ -141,7 +149,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
       includeWallPanels ? "Yes" : "No"
     }\n• Freestanding Stands + Hooks: ${
       includeFreestandingStands ? "Yes" : "No"
-    }\n• Est. Net Total: $${netBundleTotal} ${currency} (-${discountPercent}% B2B Tier)${
+    }\n• Est. Net Total: ${formatUSD(netBundleTotal, lang)} (-${discountPercent}% B2B Tier)${
       clinicName ? `\n• Clinic/Studio: ${clinicName}` : ""
     }`
   );
@@ -739,15 +747,15 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                     <div className="flex justify-between text-xs font-bold text-slate-700">
                       <label htmlFor="b2b-fee-range">{calc.sessionFeeLabel}</label>
                       <span className="text-slate-950">
-                        ${sessionFee} {currency}
+                        {formatUSD(sessionFee, lang)}
                       </span>
                     </div>
                     <input
                       id="b2b-fee-range"
                       type="range"
-                      min={25}
-                      max={75}
-                      step={5}
+                      min={B2B_FEE_PRESET.min}
+                      max={B2B_FEE_PRESET.max}
+                      step={B2B_FEE_PRESET.step}
                       value={sessionFee}
                       onChange={(e) => {
                         setSessionFee(Number(e.target.value));
@@ -769,7 +777,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                   <div className="flex justify-between gap-2 text-slate-300">
                     <dt>{calc.baseEquipmentLabel}</dt>
                     <dd className="font-bold text-white">
-                      ${formatAsciiInt(boardsSubtotal)} {currency}
+                      {formatUSD(boardsSubtotal, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-emerald-300">
@@ -777,13 +785,13 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       {calc.volumeDiscountLabel} (-{discountPercent}%)
                     </dt>
                     <dd className="font-extrabold">
-                      -${formatAsciiInt(discountAmount)} {currency}
+                      -{formatUSD(discountAmount, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-slate-300">
                     <dt>{calc.addonsTotalLabel}</dt>
                     <dd className="font-bold text-white">
-                      +${formatAsciiInt(addonsTotal)} {currency}
+                      +{formatUSD(addonsTotal, lang)}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 border-t border-white/15 pt-3">
@@ -791,19 +799,19 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
                       {calc.netBundleLabel}
                     </dt>
                     <dd className="font-display text-2xl font-black text-emerald-400">
-                      ${formatAsciiInt(netBundleTotal)} {currency}
+                      {formatUSD(netBundleTotal, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-xs text-slate-300">
                     <dt>{calc.perStationLabel}</dt>
                     <dd className="font-bold text-white">
-                      ~${formatAsciiInt(perStationNet)} {currency}
+                      ~{formatUSD(perStationNet, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 border-t border-white/10 pt-2.5 text-xs text-sky-300">
                     <dt>{calc.estWeeklyRevenueLabel}</dt>
                     <dd className="font-bold">
-                      ${formatAsciiInt(weeklyGross)} {currency}
+                      {formatUSD(weeklyGross, lang)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2 text-xs text-amber-300">
