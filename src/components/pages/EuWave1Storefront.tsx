@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { WebMcpInitializer } from "@/components/seo/WebMcpInitializer";
+import { InteractiveRoomVisualizerSection } from "@/components/sections/InteractiveRoomVisualizerSection";
+import { LocalTrustMirrorSection } from "@/components/sections/LocalTrustMirrorSection";
+import { WoodCraftsmanshipInspector } from "@/components/sections/WoodCraftsmanshipInspector";
+import { DailySpineRitualBuilder } from "@/components/sections/DailySpineRitualBuilder";
+import { RegionalHubStatusPill } from "@/components/ui/RegionalHubStatusPill";
 import { PRODUCTS } from "@/data/products";
 import { PRODUCT_RATING_SUMMARY, getReviewsForProduct } from "@/data/reviews";
 import { EU_WAVE1_STOREFRONTS } from "@/data/eu-wave1-storefronts";
@@ -181,7 +186,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
   };
 
   return (
-    <div dir={isIsrael ? "rtl" : "ltr"} className="min-h-screen bg-white text-slate-900">
+    <div dir={isIsrael ? "rtl" : "ltr"} className="min-h-screen bg-[var(--surface-page)] text-slate-900">
       <WebMcpInitializer />
       <script
         type="application/ld+json"
@@ -191,9 +196,13 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
       {/* Top Regional & Language Bar */}
       <div className="border-b border-slate-800 bg-slate-950 px-4 py-2 text-xs text-slate-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-semibold text-emerald-300">
+          <div className="flex flex-wrap items-center gap-2 font-semibold text-emerald-300">
             <Truck className="h-3.5 w-3.5 shrink-0" />
             <span>{copy.topBadge}</span>
+            <RegionalHubStatusPill
+              region={isIsrael ? "IL" : "EU"}
+              className="hidden lg:inline-flex"
+            />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-1">
@@ -309,8 +318,12 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 px-4 py-14 text-white sm:px-6 lg:py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+        <section className="regional-hero-bg relative overflow-hidden px-4 py-14 text-white sm:px-6 lg:py-20">
+          <div
+            aria-hidden="true"
+            className="regional-hero-motif pointer-events-none absolute inset-0"
+          />
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -465,8 +478,20 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
           </div>
         </section>
 
+        {/* Interactive Room & Wall Visualizer (tailored for IL / EU Wave 1) */}
+        <InteractiveRoomVisualizerSection lang="en" wave1Locale={lang} />
+
+        {/* Wood Craftsmanship Hotspot Studio */}
+        <WoodCraftsmanshipInspector lang="en" wave1Locale={lang} />
+
+        {/* Local Mirror of Trust */}
+        <LocalTrustMirrorSection lang="en" wave1Locale={lang} />
+
+        {/* 10-Minute Daily Spine Ritual Builder */}
+        <DailySpineRitualBuilder lang="en" wave1Locale={lang} />
+
         {/* Inversion Table Comparison */}
-        <section id="compare" className="border-y border-slate-200 bg-slate-50 px-4 py-14 sm:px-6">
+        <section id="compare" className="regional-tint-band border-y border-slate-200 px-4 py-14 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
               {copy.compareHeading}
@@ -519,7 +544,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-slate-200 bg-slate-50 px-4 py-14 sm:px-6">
+        <section id="faq" className="regional-tint-band border-t border-slate-200 px-4 py-14 sm:px-6">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
               {copy.faqHeading}

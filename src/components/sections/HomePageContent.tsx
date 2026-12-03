@@ -9,7 +9,7 @@ import { getLocalizedComparison } from "@/i18n/locales/comparisons-i18n";
 import { getLocalizedCondition } from "@/i18n/locales/conditions-i18n";
 import { getLocalizedGuide } from "@/i18n/locales/guides-i18n";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { getLocalizedHref } from "@/lib/url";
 import { calculateHsaPrice, formatKlarnaBiWeekly, formatUSD } from "@/lib/physics";
 import { COMPARISONS } from "@/data/comparisons";
@@ -37,6 +37,10 @@ import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 import { OwnerScenariosAndReviewsSection } from "@/components/sections/OwnerScenariosAndReviewsSection";
 import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
 import { YearEndLeadMagnetSection } from "@/components/sections/YearEndLeadMagnetSection";
+import { LocalTrustMirrorSection } from "@/components/sections/LocalTrustMirrorSection";
+import { InteractiveRoomVisualizerSection } from "@/components/sections/InteractiveRoomVisualizerSection";
+import { WoodCraftsmanshipInspector } from "@/components/sections/WoodCraftsmanshipInspector";
+import { DailySpineRitualBuilder } from "@/components/sections/DailySpineRitualBuilder";
 import {
   FaqJsonLd,
   HomepageRichSchemas,
@@ -100,6 +104,32 @@ const DIRECT_PAYMENT_HERO_NOTE: Record<Locale, string> = {
   ru: "Без предоплаты • Прямые реквизиты после подтверждения",
 };
 
+function getHeroRegionPill(lang: Locale): string {
+  if (IS_UKRAINE) {
+    return lang === "ru" ? "Киевская мастерская • 1996" : "Київська майстерня • 1996";
+  }
+  if (IS_CANADA) {
+    if (lang === "fr") return "Canada Direct • CAD";
+    if (lang === "uk") return "Канада Direct • CAD";
+    if (lang === "ru") return "Канада Direct • CAD";
+    return "Canada Direct • CAD";
+  }
+  if (IS_EUROPE) {
+    if (lang === "de") return "Europa Direkt • EUR";
+    if (lang === "pl") return "Europa Direct • EUR";
+    if (lang === "fr") return "Europe Direct • EUR";
+    if (lang === "es") return "Europa Directa • EUR";
+    if (lang === "uk") return "Європа Direct • EUR";
+    if (lang === "ru") return "Европа Direct • EUR";
+    return "Europe Direct • EUR";
+  }
+  if (lang === "es") return "Centro Glendale, CA • EE. UU.";
+  if (lang === "fr") return "Centre Glendale, CA • USA";
+  if (lang === "uk") return "Хаб Glendale, CA • США";
+  if (lang === "ru") return "Хаб Glendale, CA • США";
+  return "Glendale, CA Hub • USA";
+}
+
 export function HomePageContent({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const h = dict.hero;
@@ -134,13 +164,22 @@ export function HomePageContent({ lang }: { lang: Locale }) {
       />
 
       {/* 1. HERO (Pre-rendered Static HTML + Interactive 6-Photo Gallery) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1628] via-[#0B1F3A] to-[#0D3B46] text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:py-12 md:py-16 lg:grid-cols-12 lg:gap-10">
+      <section className="regional-hero-bg relative overflow-hidden text-white">
+        <div
+          aria-hidden="true"
+          className="regional-hero-motif pointer-events-none absolute inset-0"
+        />
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:py-12 md:py-16 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300 sm:px-3.5 sm:py-1.5 sm:text-xs">
-              <Award className="h-3.5 w-3.5 shrink-0" />
-              <span>{h.badge}</span>
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300 sm:px-3.5 sm:py-1.5 sm:text-xs">
+                <Award className="h-3.5 w-3.5 shrink-0" />
+                <span>{h.badge}</span>
+              </span>
+              <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-200 sm:text-[11px]">
+                {getHeroRegionPill(lang)}
+              </span>
+            </div>
 
             <h1 className="mt-3 break-words font-display text-[1.75rem] font-black leading-[1.13] tracking-tight sm:mt-5 sm:text-4xl lg:text-5xl">
               {h.title}{" "}
@@ -323,6 +362,9 @@ export function HomePageContent({ lang }: { lang: Locale }) {
       {/* 2. FEATURED VIDEO SPOTLIGHT (Official @evminoviusa Method Demo & Setup Guide) */}
       <VideoSpotlightSection lang={lang} />
 
+      {/* 2B. LOCAL MIRROR OF TRUST (Regional Home Setup, Hubs & Fulfillment) */}
+      <LocalTrustMirrorSection lang={lang} />
+
       {/* 3. 8-CARD CLINICAL PATHWAYS ROUTER */}
       <ClinicalPathwaysNav lang={lang} />
 
@@ -332,8 +374,14 @@ export function HomePageContent({ lang }: { lang: Locale }) {
       {/* 3. PRODUCT CATALOG */}
       <ProductCatalogSection lang={lang} />
 
+      {/* 3C. INTERACTIVE ROOM & WALL VISUALIZER */}
+      <InteractiveRoomVisualizerSection lang={lang} />
+
+      {/* 3D. WOOD CRAFTSMANSHIP STUDIO HOTSPOT INSPECTOR */}
+      <WoodCraftsmanshipInspector lang={lang} />
+
       {/* 4. BIOMECHANICAL CALCULATOR */}
-      <section id="calculator" className="bg-slate-50 py-16">
+      <section id="calculator" className="regional-tint-band py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="max-w-3xl">
             <h2 className="font-display text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
@@ -458,8 +506,11 @@ export function HomePageContent({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      {/* 11B. INTERACTIVE 10-MINUTE DAILY SPINE RITUAL BUILDER */}
+      <DailySpineRitualBuilder lang={lang} />
+
       {/* 12. 20 AUTHENTIC EXERCISE PROTOCOLS */}
-      <section id="gallery" className="bg-slate-50 py-16">
+      <section id="gallery" className="regional-tint-band py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="max-w-3xl">
             <h2 className="font-display text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
@@ -503,7 +554,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
       <VerifiedReviewsSection lang={lang} />
 
       {/* 17. KNOWLEDGE GUIDES */}
-      <section className="bg-slate-50 py-16">
+      <section className="regional-tint-band py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-3xl">

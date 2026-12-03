@@ -31,8 +31,14 @@ import {
   IS_CANADA,
   IS_EUROPE,
   IS_UKRAINE,
+  SITE_REGION,
   type SiteRegion,
 } from "@/lib/region-config";
+import {
+  getRegionalHubStatus,
+  resolveVisualRegion,
+  type RegionalHubStatus,
+} from "@/lib/regional-experience";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
@@ -359,7 +365,12 @@ export function Header({ lang }: { lang: Locale }) {
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hubStatus, setHubStatus] = useState<RegionalHubStatus | null>(null);
   const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setHubStatus(getRegionalHubStatus(resolveVisualRegion(SITE_REGION, lang)));
+  }, [lang]);
   const { applyHsaSavings, toggleHsaSavings } = useHsaSavings();
 
   const isStateDetailPage = /^\/shipping\/[^/]+\/?$/.test(safePathname);
@@ -477,6 +488,18 @@ export function Header({ lang }: { lang: Locale }) {
             <span className="truncate font-medium text-slate-200">
               {barTagline}
             </span>
+            {hubStatus && (
+              <span className="hidden xl:inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold text-slate-200">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    hubStatus.isOnline ? "bg-emerald-400 animate-pulse" : "bg-amber-400"
+                  }`}
+                />
+                <span>
+                  {hubStatus.hubCity} • {hubStatus.localTime24} {hubStatus.timezoneLabel}
+                </span>
+              </span>
+            )}
           </div>
 
           <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-2.5">

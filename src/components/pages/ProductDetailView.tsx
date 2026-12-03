@@ -41,6 +41,8 @@ import {
 } from "@/i18n/locales/catalog";
 import { getRegionalMarketBrief } from "@/lib/regional-content";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
+import { InteractiveRoomVisualizerSection } from "@/components/sections/InteractiveRoomVisualizerSection";
+import { WoodCraftsmanshipInspector } from "@/components/sections/WoodCraftsmanshipInspector";
 
 const DIRECT_PAYMENT_PDP_NOTE: Record<Locale, string> = {
   en: "$0 charged today • Direct payment details sent after order confirmation",
@@ -1107,6 +1109,14 @@ export function ProductDetailView({
             ))}
           </div>
         </section>
+
+        {/* Room & Wall Visualizer + Craftsmanship Hotspot Studio */}
+        <div className="mt-10 overflow-hidden rounded-3xl border border-stone-200/80">
+          <InteractiveRoomVisualizerSection lang={lang} />
+        </div>
+        <div className="mt-6">
+          <WoodCraftsmanshipInspector lang={lang} />
+        </div>
 
         {/* 30-Year Verified Owner Reviews */}
         <div className="mt-8 border-t border-slate-200 pt-2">

@@ -88,9 +88,14 @@ export default async function LocalizedLayout({
   const { lang: raw } = await params;
   if (IS_EUROPE && isEuWave1Locale(raw)) {
     return (
-      <html lang={raw} dir={raw === "he" ? "rtl" : "ltr"} className="scroll-smooth">
+      <html
+        lang={raw}
+        dir={raw === "he" ? "rtl" : "ltr"}
+        data-region={raw === "he" ? "IL" : "EU"}
+        className="scroll-smooth"
+      >
         <body
-          className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-white text-slate-900`}
+          className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-[var(--surface-page)] text-slate-900`}
         >
           <GoogleTagManager />
           {children}

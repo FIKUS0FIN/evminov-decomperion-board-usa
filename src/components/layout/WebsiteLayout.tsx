@@ -4,7 +4,7 @@ import { inter, jakarta, onest } from "@/lib/fonts";
 import { Locale, LOCALE_META } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_UKRAINE, SITE_REGION } from "@/lib/region-config";
 import { getCanonicalUrl, getHreflangAlternates } from "@/lib/url";
 import { CONSENT_KEY } from "@/lib/consent";
 import { HsaSavingsProvider } from "@/context/HsaSavingsContext";
@@ -474,7 +474,7 @@ gtag('set', 'url_passthrough', true);
 `;
 
   return (
-    <html lang={lang} className="scroll-smooth">
+    <html lang={lang} data-region={SITE_REGION} className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         {(lang === "uk" || lang === "ru"
@@ -536,7 +536,7 @@ gtag('set', 'url_passthrough', true);
         <OrganizationAndWebsiteSchema lang={lang} />
       </head>
       <body
-        className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-white text-slate-900`}
+        className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-[var(--surface-page)] text-slate-900`}
       >
         <a
           href="#main-content"

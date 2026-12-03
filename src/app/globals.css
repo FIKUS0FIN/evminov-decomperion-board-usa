@@ -17,6 +17,70 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
+  --surface-page: #faf8f4;
+  --surface-tint: #f3efe6;
+  --hero-from: #0c1a2a;
+  --hero-via: #13293d;
+  --hero-to: #1b434d;
+  --accent-wood: #c26a1b;
+  --accent-cta: #10b981;
+  --motif-color: rgba(255, 255, 255, 0.045);
+}
+
+/* Regional Design DNA Tokens — tailored visual identity per market */
+html[data-region="US"] {
+  --surface-page: #faf8f4;
+  --surface-tint: #f3efe6;
+  --hero-from: #0c1a2a;
+  --hero-via: #13293d;
+  --hero-to: #1b434d;
+  --accent-wood: #c26a1b;
+  --accent-cta: #10b981;
+  --motif-color: rgba(245, 158, 11, 0.07);
+}
+
+html[data-region="CA"] {
+  --surface-page: #f4f7f6;
+  --surface-tint: #eaf3ef;
+  --hero-from: #081c19;
+  --hero-via: #0e2e29;
+  --hero-to: #134e4a;
+  --accent-wood: #b45309;
+  --accent-cta: #10b981;
+  --motif-color: rgba(52, 211, 153, 0.08);
+}
+
+html[data-region="EU"] {
+  --surface-page: #f7f6f2;
+  --surface-tint: #eeece5;
+  --hero-from: #14181c;
+  --hero-via: #1e242b;
+  --hero-to: #273c35;
+  --accent-wood: #a16207;
+  --accent-cta: #10b981;
+  --motif-color: rgba(255, 255, 255, 0.055);
+}
+
+html[data-region="IL"] {
+  --surface-page: #fbf9f5;
+  --surface-tint: #f2ede3;
+  --hero-from: #0b1d3a;
+  --hero-via: #102a52;
+  --hero-to: #154360;
+  --accent-wood: #ca8a04;
+  --accent-cta: #10b981;
+  --motif-color: rgba(56, 189, 248, 0.08);
+}
+
+html[data-region="UA"] {
+  --surface-page: #faf8f3;
+  --surface-tint: #f3efe4;
+  --hero-from: #0c1833;
+  --hero-via: #13274f;
+  --hero-to: #183d4e;
+  --accent-wood: #d97706;
+  --accent-cta: #10b981;
+  --motif-color: rgba(251, 191, 36, 0.08);
 }
 
 html {
@@ -28,7 +92,7 @@ html {
 }
 
 body {
-  background: var(--background);
+  background: var(--surface-page, var(--background));
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
@@ -74,6 +138,93 @@ html[lang="ru"] :is(h1, h2, h3, h4, .font-display) {
   font-family: var(--font-onest), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.018em;
   line-height: 1.16;
+}
+
+/* Native Hebrew RTL typography stack (strictly local/system fonts to comply with CSP) */
+html[lang="he"] body {
+  font-family: "Heebo", "Rubik", "SF Pro Hebrew", "Arial Hebrew", "Segoe UI", var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+html[lang="he"] :is(h1, h2, h3, h4, .font-display) {
+  font-family: "Heebo", "Rubik", "SF Pro Hebrew", "Arial Hebrew", "Segoe UI", var(--font-jakarta), system-ui, sans-serif;
+  line-height: 1.24;
+}
+
+.regional-hero-bg {
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 52%, var(--hero-to) 100%);
+}
+
+.regional-hero-motif {
+  background-image:
+    radial-gradient(circle at 82% 18%, var(--motif-color) 0%, transparent 46%),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(255, 255, 255, 0.022) 34px,
+      rgba(255, 255, 255, 0.022) 35px
+    );
+}
+
+html[data-region="CA"] .regional-hero-motif {
+  background-image:
+    radial-gradient(circle at 80% 20%, var(--motif-color) 0%, transparent 48%),
+    repeating-radial-gradient(
+      circle at 92% 15%,
+      transparent 0px,
+      transparent 28px,
+      rgba(255, 255, 255, 0.022) 28px,
+      rgba(255, 255, 255, 0.022) 29px
+    );
+}
+
+html[data-region="UA"] .regional-hero-motif {
+  background-image:
+    radial-gradient(circle at 85% 22%, var(--motif-color) 0%, transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 24px,
+      rgba(251, 191, 36, 0.025) 24px,
+      rgba(251, 191, 36, 0.025) 25px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 24px,
+      rgba(255, 255, 255, 0.018) 24px,
+      rgba(255, 255, 255, 0.018) 25px
+    );
+}
+
+.regional-tint-band {
+  background-color: var(--surface-tint);
+}
+
+.regional-craft-divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-wood) 0%, var(--accent-cta) 55%, transparent 100%);
+}
+
+.regional-card {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+@keyframes wood-fade {
+  from {
+    opacity: 0.72;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-wood-fade {
+  animation: wood-fade 280ms ease-out both;
 }
 
 a,
@@ -180,7 +331,8 @@ footer {
   .animate-spine-pulse,
   .animate-cranial-pulse,
   .animate-float-gentle,
-  .animate-inversion-sway {
+  .animate-inversion-sway,
+  .animate-wood-fade {
     animation: none;
   }
 }
