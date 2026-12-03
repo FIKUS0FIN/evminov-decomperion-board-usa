@@ -1444,7 +1444,7 @@ export function InteractiveRoomVisualizerSection({
   return (
     <section
       id="room-fit"
-      className="regional-tint-band border-y border-stone-200/80 py-14 sm:py-16"
+      className="regional-tint-band border-y border-stone-200/80 py-10 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
@@ -1461,14 +1461,14 @@ export function InteractiveRoomVisualizerSection({
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          {/* Interactive Controls */}
-          <div className="regional-card space-y-5 rounded-3xl border border-stone-200 p-5 sm:p-6 lg:col-span-6">
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
+          {/* Interactive Controls (renders second on mobile so visual preview reacts right above/in view) */}
+          <div className="regional-card order-2 space-y-4 rounded-3xl border border-stone-200 p-4 sm:space-y-5 sm:p-6 lg:order-1 lg:col-span-6">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                 {copy.presetLabel}
               </p>
-              <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+              <div className="no-scrollbar mt-2.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-2 sm:overflow-visible sm:pb-0">
                 {presets.map((preset, idx) => {
                   const active = idx === presetIndex;
                   return (
@@ -1476,7 +1476,7 @@ export function InteractiveRoomVisualizerSection({
                       key={preset.id}
                       type="button"
                       onClick={() => handleSelectPreset(idx)}
-                      className={`rounded-2xl border px-3 py-2.5 text-start text-xs font-bold transition ${
+                      className={`min-h-[56px] min-w-[215px] shrink-0 snap-start rounded-2xl border px-3 py-2.5 text-start text-xs font-bold transition sm:min-w-0 ${
                         active
                           ? "border-teal-700 bg-teal-50 text-teal-950 shadow-xs"
                           : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-teal-400"
@@ -1501,7 +1501,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setFinish("pine")}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       finish === "pine"
                         ? "border-amber-600 bg-amber-50 text-amber-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1513,7 +1513,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setFinish("walnut")}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       finish === "walnut"
                         ? "border-amber-700 bg-amber-50 text-amber-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1533,7 +1533,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setMount("wall")}
-                    className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       mount === "wall"
                         ? "border-teal-700 bg-teal-50 text-teal-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1544,7 +1544,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setMount("stand")}
-                    className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       mount === "stand"
                         ? "border-teal-700 bg-teal-50 text-teal-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1575,18 +1575,18 @@ export function InteractiveRoomVisualizerSection({
                 max={35}
                 value={angle}
                 onChange={(e) => setAngle(Number(e.target.value))}
-                className="mt-2.5 h-2 w-full cursor-pointer accent-teal-700"
+                className="regional-range mt-3 w-full cursor-pointer accent-teal-700"
               />
-              <div className="mt-1 flex justify-between text-[11px] font-semibold text-slate-400">
+              <div className="mt-1.5 flex justify-between text-[11px] font-semibold text-slate-400">
                 <span>{copy.gentleTick}</span>
                 <span>{copy.standardTick}</span>
                 <span>{copy.athleticTick}</span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-4">
+            <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-3.5 sm:p-4">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
                 <span>
                   {copy.wallNoteLabel}: {activePreset.wallType}
                 </span>
@@ -1597,8 +1597,8 @@ export function InteractiveRoomVisualizerSection({
             </div>
           </div>
 
-          {/* Visual Stage: Photo + Live Architectural Clearance Blueprint */}
-          <div className="regional-card flex flex-col justify-between gap-4 rounded-3xl border border-stone-200 p-5 sm:p-6 lg:col-span-6">
+          {/* Visual Stage: Photo + Live Architectural Clearance Blueprint (renders first on mobile) */}
+          <div className="regional-card order-1 flex flex-col justify-between gap-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:order-2 lg:col-span-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div
                 key={previewImage}
@@ -1691,29 +1691,29 @@ export function InteractiveRoomVisualizerSection({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
+              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
                 <div className="text-[11px] font-semibold text-slate-500">
                   {copy.floorSpaceLabel}
                 </div>
-                <div className="mt-1 font-display text-sm font-black text-slate-950 sm:text-base">
+                <div className="mt-1 font-display text-xs font-black text-slate-950 sm:text-base">
                   {floorDisplay}
                 </div>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
+              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
                 <div className="text-[11px] font-semibold text-slate-500">
                   {copy.wallHeightLabel}
                 </div>
-                <div className="mt-1 font-display text-sm font-black text-slate-950 sm:text-base">
+                <div className="mt-1 font-display text-xs font-black text-slate-950 sm:text-base">
                   {wallDisplay}
                 </div>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-3">
+              <div className="col-span-2 rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:col-span-1 sm:p-3">
                 <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
-                  <Maximize2 className="h-3 w-3 text-amber-700" />
+                  <Maximize2 className="h-3 w-3 shrink-0 text-amber-700" />
                   <span>{copy.storedSpaceLabel}</span>
                 </div>
-                <div className="mt-1 font-display text-sm font-black text-slate-950 sm:text-base">
+                <div className="mt-1 font-display text-xs font-black text-slate-950 sm:text-base">
                   {storedDisplay}
                 </div>
               </div>

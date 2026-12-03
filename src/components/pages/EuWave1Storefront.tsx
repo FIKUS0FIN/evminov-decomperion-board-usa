@@ -199,19 +199,16 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
           <div className="flex flex-wrap items-center gap-2 font-semibold text-emerald-300">
             <Truck className="h-3.5 w-3.5 shrink-0" />
             <span>{copy.topBadge}</span>
-            <RegionalHubStatusPill
-              region={isIsrael ? "IL" : "EU"}
-              className="hidden lg:inline-flex"
-            />
+            <RegionalHubStatusPill region={isIsrael ? "IL" : "EU"} />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 rounded-lg bg-slate-900 px-2 py-1">
-              <Globe2 className="h-3.5 w-3.5 text-teal-400" />
+          <div className="flex max-w-full flex-wrap items-center gap-2">
+            <div className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-900 px-2 py-1">
+              <Globe2 className="h-3.5 w-3.5 shrink-0 text-teal-400" />
               {LANG_SWITCH_LINKS.map((item) => (
                 <Link
                   key={item.code}
                   href={item.href}
-                  className={`rounded px-1.5 py-0.5 text-[11px] font-bold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-bold transition-colors ${
                     item.code === lang
                       ? "bg-teal-600 text-white"
                       : "text-slate-300 hover:bg-slate-800 hover:text-white"
@@ -318,12 +315,12 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
 
       <main>
         {/* Hero */}
-        <section className="regional-hero-bg relative overflow-hidden px-4 py-14 text-white sm:px-6 lg:py-20">
+        <section className="regional-hero-bg relative overflow-hidden px-4 py-8 text-white sm:px-6 sm:py-14 lg:py-20">
           <div
             aria-hidden="true"
             className="regional-hero-motif pointer-events-none absolute inset-0"
           />
-          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-7 sm:gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />

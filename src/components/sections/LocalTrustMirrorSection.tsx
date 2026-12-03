@@ -9,6 +9,7 @@ import {
   resolveVisualRegion,
   type VisualRegion,
 } from "@/lib/regional-experience";
+import { RegionalHubStatusPill } from "@/components/ui/RegionalHubStatusPill";
 
 interface TrustPillar {
   title: string;
@@ -531,14 +532,17 @@ export function LocalTrustMirrorSection({
   const activeHub = cfg.hubs[selectedHubIdx] || cfg.hubs[0];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
-      <div className="regional-card rounded-3xl border border-stone-200 p-6 sm:p-8">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
+      <div className="regional-card rounded-3xl border border-stone-200 p-4 sm:p-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-600/30 bg-teal-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>{cfg.badge}</span>
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-600/30 bg-teal-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                <MapPin className="h-3.5 w-3.5" />
+                <span>{cfg.badge}</span>
+              </span>
+              <RegionalHubStatusPill region={visualRegion} variant="light" />
+            </div>
             <h2 className="mt-3 font-display text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
               {cfg.heading}
             </h2>
@@ -549,11 +553,11 @@ export function LocalTrustMirrorSection({
         </div>
 
         {/* 4 Regional Pillars */}
-        <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
           {cfg.pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-stone-200 bg-[var(--surface-page)] p-4"
+              className="rounded-2xl border border-stone-200 bg-[var(--surface-page)] p-3.5 sm:p-4"
             >
               <div className="flex items-center gap-2 text-xs font-black text-slate-950">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-teal-700" />
@@ -567,12 +571,12 @@ export function LocalTrustMirrorSection({
         </div>
 
         {/* Interactive Local Hub Corridor Switcher */}
-        <div className="mt-6 rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-4 sm:p-5">
+        <div className="mt-5 rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-3.5 sm:mt-6 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
               {cfg.selectorTitle}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="no-scrollbar flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
               {cfg.hubs.map((hub, idx) => {
                 const active = idx === selectedHubIdx;
                 return (
@@ -580,7 +584,7 @@ export function LocalTrustMirrorSection({
                     key={hub.id}
                     type="button"
                     onClick={() => setSelectedHubIdx(idx)}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                    className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
                       active
                         ? "border-slate-950 bg-slate-950 text-white"
                         : "border-stone-300 bg-white text-slate-700 hover:border-teal-600"

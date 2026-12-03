@@ -386,14 +386,14 @@ export function WoodCraftsmanshipInspector({
     IS_UKRAINE || IS_EUROPE || IS_CANADA || wave1Locale ? "150 kg / 330 lbs" : "330 lbs / 150 kg";
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:py-16">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-600/30 bg-amber-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
             <Layers className="h-3.5 w-3.5" />
             <span>{copy.eyebrow}</span>
           </span>
-          <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-black tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
             {copy.heading}
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -401,11 +401,11 @@ export function WoodCraftsmanshipInspector({
           </p>
         </div>
 
-        <div className="inline-flex shrink-0 rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs">
+        <div className="grid w-full shrink-0 grid-cols-2 rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs sm:inline-flex sm:w-auto">
           <button
             type="button"
             onClick={() => setFinish("pine")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
               finish === "pine"
                 ? "bg-amber-100 text-amber-950"
                 : "text-slate-600 hover:text-slate-950"
@@ -416,7 +416,7 @@ export function WoodCraftsmanshipInspector({
           <button
             type="button"
             onClick={() => setFinish("walnut")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
               finish === "walnut"
                 ? "bg-stone-800 text-white"
                 : "text-slate-600 hover:text-slate-950"
@@ -427,7 +427,7 @@ export function WoodCraftsmanshipInspector({
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-12">
+      <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
         {/* Board Canvas with Accessible Numbered Hotspots */}
         <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm lg:col-span-7">
           <div key={finish} className="animate-wood-fade relative aspect-[16/11] w-full">
@@ -452,7 +452,7 @@ export function WoodCraftsmanshipInspector({
                   aria-label={spot.title[displayLang]}
                   aria-pressed={isSelected}
                   style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border-2 text-xs font-black shadow-lg transition-transform ${
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-black shadow-lg transition-transform sm:h-9 sm:w-9 ${
                     isSelected
                       ? "scale-110 border-white bg-emerald-500 text-slate-950 ring-4 ring-emerald-400/40"
                       : "border-white bg-slate-950/85 text-white hover:scale-110 hover:bg-teal-700"
@@ -463,7 +463,7 @@ export function WoodCraftsmanshipInspector({
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-white px-5 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 bg-white px-4 py-3 text-xs sm:px-5">
             <span className="font-bold text-slate-600">{copy.hint}</span>
             <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-800">
               <Award className="h-4 w-4 text-amber-600" />
@@ -473,7 +473,7 @@ export function WoodCraftsmanshipInspector({
         </div>
 
         {/* Selected Detail Inspector Card */}
-        <div className="regional-card flex flex-col justify-between rounded-3xl border border-stone-200 p-5 sm:p-6 lg:col-span-5">
+        <div className="regional-card flex flex-col justify-between rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-5">
           <div>
             <div
               key={activeSpot.id}
@@ -501,13 +501,13 @@ export function WoodCraftsmanshipInspector({
             </p>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-1.5 border-t border-stone-100 pt-4">
+          <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto border-t border-stone-100 pt-4 pb-1 sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
             {HOTSPOTS.map((spot, idx) => (
               <button
                 key={spot.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
                   idx === activeIdx
                     ? "border-slate-950 bg-slate-950 text-white"
                     : "border-stone-200 bg-stone-50 text-slate-700 hover:border-teal-600"

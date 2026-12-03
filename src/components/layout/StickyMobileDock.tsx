@@ -20,9 +20,10 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
   return (
     <nav
       aria-label={mx.navAria}
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/96 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(11,31,58,0.10)] backdrop-blur-xl md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-[var(--surface-page)]/96 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(11,31,58,0.10)] backdrop-blur-xl md:hidden"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/95 px-3 py-1 text-[10.5px] sm:text-[11px]">
+      <div aria-hidden="true" className="regional-craft-divider w-full" />
+      <div className="flex items-center justify-between gap-2 border-b border-stone-200/80 bg-[var(--surface-tint)] px-3 py-1 text-[10.5px] sm:text-[11px]">
         <span className="truncate font-extrabold text-[#0B1F3A]">
           {mx.fromPrefix} {formatUSD(minDirect, lang)}{" "}
           {!IS_EUROPE && !IS_UKRAINE && IS_ONLINE_PAYMENT_LIVE && (

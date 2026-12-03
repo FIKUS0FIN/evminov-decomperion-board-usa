@@ -788,14 +788,14 @@ export function DailySpineRitualBuilder({
     : `${getLocalizedHref("/order/", lang)}?routine=${activeScenario.id}#order-form`;
 
   return (
-    <section id="ritual-builder" className="mx-auto max-w-7xl px-4 py-16">
+    <section id="ritual-builder" className="mx-auto max-w-7xl px-4 py-10 sm:py-16">
       <div className="max-w-3xl">
         <div className="regional-craft-divider mb-4 w-24 rounded-full" />
         <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-600/30 bg-teal-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
           <Clock className="h-3.5 w-3.5" />
           <span>{copy.eyebrow}</span>
         </span>
-        <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
+        <h2 className="mt-3 font-display text-2xl font-black tracking-tight text-slate-950 sm:text-3xl md:text-4xl">
           {copy.heading}
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -803,7 +803,7 @@ export function DailySpineRitualBuilder({
         </p>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="no-scrollbar mt-5 flex snap-x gap-2 overflow-x-auto pb-1 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {copy.scenarios.map((scenario, idx) => {
           const active = idx === scenarioIdx;
           const label = idx === 0 ? deskTag : scenario.tabLabel;
@@ -812,7 +812,7 @@ export function DailySpineRitualBuilder({
               key={scenario.id}
               type="button"
               onClick={() => setScenarioIdx(idx)}
-              className={`rounded-2xl border px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+              className={`min-h-[44px] shrink-0 snap-start whitespace-nowrap rounded-2xl border px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
                 active
                   ? "border-slate-950 bg-slate-950 text-white shadow-sm"
                   : "border-stone-200 bg-white text-slate-700 hover:border-teal-600 hover:text-teal-800"
@@ -824,9 +824,9 @@ export function DailySpineRitualBuilder({
         })}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
-        <div className="regional-card space-y-4 rounded-3xl border border-stone-200 p-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
+      <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-12">
+        <div className="regional-card space-y-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3.5 sm:pb-4">
             <div>
               <span className="text-xs font-bold text-slate-500">{activeScenario.focus}</span>
             </div>
@@ -839,12 +839,12 @@ export function DailySpineRitualBuilder({
             {activeScenario.phases.map((phase) => (
               <div
                 key={phase.minutes}
-                className="flex flex-col rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-4"
+                className="flex flex-col rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-3.5 sm:p-4"
               >
                 <span className="inline-block w-fit rounded-lg bg-white px-2.5 py-0.5 text-[11px] font-black text-amber-800 shadow-2xs">
                   {phase.minutes}
                 </span>
-                <h3 className="mt-2.5 font-display text-sm font-black text-slate-950">
+                <h3 className="mt-2 font-display text-sm font-black text-slate-950 sm:mt-2.5">
                   {phase.title}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
@@ -854,14 +854,14 @@ export function DailySpineRitualBuilder({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 sm:pt-2">
             <p className="max-w-lg text-[11px] leading-relaxed text-slate-500">
               {copy.disclaimer}
             </p>
             <Link
               href={ctaHref}
               data-track-location="ritual_builder_cta"
-              className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-teal-700 px-5 py-3 text-xs font-black text-white shadow-sm transition hover:bg-teal-800 sm:text-sm"
+              className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 py-3 text-xs font-black text-white shadow-sm transition hover:bg-teal-800 sm:w-auto sm:text-sm"
             >
               <Sparkles className="h-4 w-4" />
               <span>{copy.ctaLabel}</span>
@@ -870,7 +870,7 @@ export function DailySpineRitualBuilder({
           </div>
         </div>
 
-        <div className="regional-hero-bg relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 text-white shadow-md lg:col-span-5">
+        <div className="regional-hero-bg relative flex flex-col justify-between overflow-hidden rounded-3xl p-5 text-white shadow-md sm:p-6 lg:col-span-5">
           <div aria-hidden="true" className="regional-hero-motif pointer-events-none absolute inset-0" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
@@ -882,16 +882,16 @@ export function DailySpineRitualBuilder({
             </p>
           </div>
 
-          <div className="relative z-10 my-6 flex flex-col items-center justify-center text-center">
-            <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full border-4 border-emerald-400/40 bg-white/5 backdrop-blur">
-              <span className="font-mono text-3xl font-black text-white">
+          <div className="relative z-10 my-5 flex flex-col items-center justify-center text-center sm:my-6">
+            <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-4 border-emerald-400/40 bg-white/5 backdrop-blur sm:h-32 sm:w-32">
+              <span className="font-mono text-2xl font-black text-white sm:text-3xl">
                 {secondsLeft}s
               </span>
               <span className="mt-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 {copy.secondsLeft}
               </span>
             </div>
-            <div className="mt-4 text-sm font-black text-amber-300">
+            <div className="mt-3.5 text-sm font-black text-amber-300 sm:mt-4">
               {secondsLeft === 0 ? "✓ 100%" : phaseCue}
             </div>
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/15">
@@ -909,7 +909,7 @@ export function DailySpineRitualBuilder({
                 if (secondsLeft === 0) setSecondsLeft(60);
                 setRunning((prev) => !prev);
               }}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-4 py-3 text-xs font-black text-slate-950 transition hover:bg-emerald-300 sm:text-sm"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-4 py-3 text-xs font-black text-slate-950 transition hover:bg-emerald-300 sm:text-sm"
             >
               {running ? (
                 <>
@@ -929,7 +929,7 @@ export function DailySpineRitualBuilder({
                 setRunning(false);
                 setSecondsLeft(60);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/20"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/20"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{copy.resetBtn}</span>
