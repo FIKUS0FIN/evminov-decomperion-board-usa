@@ -22,7 +22,7 @@ import {
 } from "@/lib/physics";
 import { buildPrefilledOrderUrl, getLocalizedHref } from "@/lib/url";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { useHsaSavings } from "@/context/HsaSavingsContext";
 import { sendEcommerceEvent, sendGTMEvent } from "@/lib/gtm";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
@@ -41,6 +41,17 @@ import {
 } from "@/i18n/locales/catalog";
 import { getRegionalMarketBrief } from "@/lib/regional-content";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
+
+const DIRECT_PAYMENT_PDP_NOTE: Record<Locale, string> = {
+  en: "$0 charged today • Direct payment details sent after order confirmation",
+  es: "$0 hoy • Datos de pago directo enviados tras confirmar el pedido",
+  fr: "0 $ facturé aujourd'hui • Coordonnées de paiement envoyées après validation",
+  de: "0 $ heute • Direkte Zahlungsdaten nach Bestellbestätigung",
+  pl: "0 opłaty dziś • Dane do płatności wyślemy po potwierdzeniu zamówienia",
+  nl: "$0 vandaag • Directe betaalgegevens na bevestiging van bestelling",
+  uk: "0 ₴ передоплати • Прямі реквізити надсилаємо після підтвердження замовлення",
+  ru: "Без предоплаты • Прямые реквизиты отправляем после подтверждения заказа",
+};
 
 const BASE_PDP_CRO: Record<
   Locale,
@@ -604,7 +615,9 @@ export function ProductDetailView({
                   </p>
                   {!IS_EUROPE && !IS_UKRAINE && (
                     <p className="mt-1 text-xs text-slate-600">
-                      {ui.klarnaLabel} {formatKlarnaBiWeekly(activePrice, lang)} {pd.klarnaAprSuffix}
+                      {IS_ONLINE_PAYMENT_LIVE
+                        ? `${ui.klarnaLabel} ${formatKlarnaBiWeekly(activePrice, lang)} ${pd.klarnaAprSuffix}`
+                        : DIRECT_PAYMENT_PDP_NOTE[lang]}
                     </p>
                   )}
                 </div>

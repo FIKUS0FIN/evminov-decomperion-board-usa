@@ -88,7 +88,7 @@ export default async function LocalizedLayout({
   const { lang: raw } = await params;
   if (IS_EUROPE && isEuWave1Locale(raw)) {
     return (
-      <html lang={raw} className="scroll-smooth">
+      <html lang={raw} dir={raw === "he" ? "rtl" : "ltr"} className="scroll-smooth">
         <body
           className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-white text-slate-900`}
         >

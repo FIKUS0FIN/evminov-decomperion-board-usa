@@ -14,6 +14,7 @@ const BUILTIN_PARTNER_CODES: Record<string, { discountPct: number; label: string
   CLINIC5: { discountPct: 5, label: "Partner Clinic Code (5% Off)" },
   FRIEND5: { discountPct: 5, label: "Friend Referral (5% Off)" },
   BACKCARE5: { discountPct: 5, label: "Spine Wellness Community (5% Off)" },
+  CLINIC10: { discountPct: 10, label: "Partner Clinic Code (10% Off)" },
   PARTNER10: { discountPct: 10, label: "Verified Clinic Partner (10% Off)" },
 };
 
@@ -60,6 +61,26 @@ export async function evaluatePromoCode(
       code,
       discountPct: 5,
       label: "Friend Referral (5% Off)",
+    };
+  }
+
+  if (/^EV-PT-[A-Z0-9]{4,10}$/.test(code)) {
+    return {
+      ok: true,
+      valid: true,
+      code,
+      discountPct: 5,
+      label: "Verified Clinic / PT Partner (5% Off)",
+    };
+  }
+
+  if (/^EV-CR-[A-Z0-9]{4,10}$/.test(code)) {
+    return {
+      ok: true,
+      valid: true,
+      code,
+      discountPct: 5,
+      label: "Creator Partner Code (5% Off)",
     };
   }
 

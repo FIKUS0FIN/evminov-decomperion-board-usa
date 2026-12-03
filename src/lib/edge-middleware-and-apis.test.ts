@@ -38,7 +38,9 @@ import {
   type ChatResponsePayload,
 } from "../../functions/api/chat";
 import {
+  buildAbandonedCheckoutHtml,
   buildReviewRequestHtml,
+  getAbandonedCheckoutEmailCopy,
   getDeliveredOnboardingHtml,
   getLocalizedOrderSubject,
   getLocalizedStatusLabel,
@@ -1290,6 +1292,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(euLlms).toContain("https://evminov.shop/");
     expect(euLlms).toContain("€195");
     expect(euLlms).toContain("+380 98 900 92 93");
+    expect(euLlms).toContain("Hebrew / Israel (`/he/`)");
     expect(euLlms).not.toContain("Glendale");
 
     const euFull = localizeLlmsTxt(sampleRaw, "evminov.shop", true);
@@ -1311,6 +1314,9 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     );
     expect(resolveCrossDomainLocaleRedirect("evminovsboard.kyiv.ua", "/hu/")).toBe(
       "https://evminov.shop/hu/"
+    );
+    expect(resolveCrossDomainLocaleRedirect("evminovusa.com", "/he/")).toBe(
+      "https://evminov.shop/he/"
     );
   });
 
@@ -1431,6 +1437,19 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(partner10.valid).toBe(true);
     expect(partner10.discountPct).toBe(10);
 
+    const clinic10 = await evaluatePromoCode("CLINIC10");
+    expect(clinic10.valid).toBe(true);
+    expect(clinic10.discountPct).toBe(10);
+
+    const ptCode = await evaluatePromoCode("ev-pt-la01");
+    expect(ptCode.valid).toBe(true);
+    expect(ptCode.discountPct).toBe(5);
+    expect(ptCode.code).toBe("EV-PT-LA01");
+
+    const crCode = await evaluatePromoCode("EV-CR-GYM1");
+    expect(crCode.valid).toBe(true);
+    expect(crCode.discountPct).toBe(5);
+
     const ref = await evaluatePromoCode("ev-ref-ab12cd");
     expect(ref.valid).toBe(true);
     expect(ref.discountPct).toBe(5);
@@ -1468,6 +1487,20 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
       });
       expect(reviewHtml).toContain("EV-REF-USER01");
       expect(reviewHtml).toContain(`lang="${loc}"`);
+      expect(reviewHtml).toContain("maps.google.com");
+      const abCopy = getAbandonedCheckoutEmailCopy(loc, cfg);
+      expect(abCopy.subject("EV-12345678")).toContain("EV-12345678");
+      const abHtml = buildAbandonedCheckoutHtml({
+        lang: loc,
+        cfg,
+        customerName: "Olena",
+        orderRef: "EV-12345678",
+        productName: "3-Piece Folding Evminov Board",
+        resumeOrderUrl: `https://evminov.shop/${loc}/order/?product=3-piece-travel-board`,
+      });
+      expect(abHtml).toContain("EV-12345678");
+      expect(abHtml).toContain(`lang="${loc}"`);
+      expect(abHtml).not.toMatch(/Klarna|Affirm|Stripe/i);
     }
   });
 
@@ -1549,7 +1582,132 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(sentEmails[0]?.to).toEqual(["ivan@example.ua"]);
     expect(sentEmails[0]?.subject).toContain("EV-88881111");
     expect(sentEmails[0]?.html).toContain("EV-REF-USRABC");
-    expect(dbEvents.some((e) => e.sql.includes("review_request_sent"))).toBe(true);
+    expect(
+      dbEvents.some(
+        (e) =>
+          e.sql.includes("INSERT INTO order_events") &&
+          e.args.includes("review_request_sent")
+      )
+    ).toBe(true);
+
+    fetchSpy.mockRestore();
+  });
+
+  it("dispatches localized abandoned checkout recovery emails and deduplicates already_sent orders", async () => {
+    const dbEvents: Array<{ sql: string; args: unknown[] }> = [];
+    let alreadySent = false;
+    const mockDb = {
+      prepare(sql: string) {
+        return {
+          bind(...args: unknown[]) {
+            return {
+              async first() {
+                if (sql.includes("FROM orders")) {
+                  return {
+                    id: "ord_pending_1",
+                    order_ref: "EV-77771111",
+                    user_id: null,
+                    customer_name: "Sarah Cohen",
+                    customer_email: "sarah@example.com",
+                    product_slug: "3-piece-travel-board",
+                    product_name: "3-Piece Folding Evminov Board",
+                    status: "new",
+                    locale: "en",
+                    updated_at: "2026-12-01T10:00:00.000Z",
+                  };
+                }
+                if (sql.includes("FROM order_events")) {
+                  return alreadySent ? { id: "evt_existing" } : null;
+                }
+                return null;
+              },
+              async all() {
+                return {
+                  results: [
+                    {
+                      id: "ord_pending_1",
+                      order_ref: "EV-77771111",
+                      user_id: null,
+                      customer_name: "Sarah Cohen",
+                      customer_email: "sarah@example.com",
+                      product_slug: "3-piece-travel-board",
+                      product_name: "3-Piece Folding Evminov Board",
+                      status: "new",
+                      locale: "en",
+                      updated_at: "2026-12-01T10:00:00.000Z",
+                    },
+                  ],
+                };
+              },
+              async run() {
+                dbEvents.push({ sql, args });
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+
+    const sentEmails: Array<{ to: string[]; subject: string; html: string }> = [];
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input) === "https://api.resend.com/emails" && init?.body) {
+        sentEmails.push(JSON.parse(String(init.body)));
+      }
+      return new Response(JSON.stringify({ id: "re_recovery_1" }), { status: 200 });
+    });
+
+    const batchRes = await followupsPost({
+      request: new Request("https://evminovusa.com/api/admin/followups", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer secret-cron-token",
+        },
+        body: JSON.stringify({ batch: true, followupType: "abandoned_checkout" }),
+      }),
+      env: {
+        DB: mockDb,
+        CRON_SECRET: "secret-cron-token",
+        RESEND_API_KEY: "re_test_us",
+      },
+    } as unknown as Parameters<typeof followupsPost>[0]);
+
+    expect(batchRes.status).toBe(200);
+    const batchJson = (await batchRes.json()) as { ok: boolean; sentCount: number };
+    expect(batchJson.ok).toBe(true);
+    expect(batchJson.sentCount).toBe(1);
+    expect(sentEmails[0]?.to).toEqual(["sarah@example.com"]);
+    expect(sentEmails[0]?.subject).toContain("EV-77771111");
+    expect(sentEmails[0]?.html).toContain("4-Piece Ladder Stand");
+    expect(dbEvents.some((e) => e.args.includes("abandoned_recovery_sent"))).toBe(true);
+
+    // Second run on same orderId skips due to deduplication
+    alreadySent = true;
+    const dedupRes = await followupsPost({
+      request: new Request("https://evminovusa.com/api/admin/followups", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer secret-cron-token",
+        },
+        body: JSON.stringify({ orderId: "ord_pending_1", followupType: "abandoned_checkout" }),
+      }),
+      env: {
+        DB: mockDb,
+        CRON_SECRET: "secret-cron-token",
+        RESEND_API_KEY: "re_test_us",
+      },
+    } as unknown as Parameters<typeof followupsPost>[0]);
+    const dedupJson = (await dedupRes.json()) as {
+      ok: boolean;
+      sentCount: number;
+      skippedCount: number;
+      results: Array<{ status: string }>;
+    };
+    expect(dedupJson.sentCount).toBe(0);
+    expect(dedupJson.skippedCount).toBe(1);
+    expect(dedupJson.results[0]?.status).toBe("already_sent");
 
     fetchSpy.mockRestore();
   });

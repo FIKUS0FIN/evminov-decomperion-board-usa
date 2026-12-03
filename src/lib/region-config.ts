@@ -15,6 +15,7 @@ export const SITE_REGION: SiteRegion =
 export const IS_CANADA = SITE_REGION === "CA";
 export const IS_EUROPE = SITE_REGION === "EU";
 export const IS_UKRAINE = SITE_REGION === "UA";
+export const IS_ONLINE_PAYMENT_LIVE = process.env.NEXT_PUBLIC_STRIPE_LIVE === "true";
 
 export const DEFAULT_SITE_LOCALE: Locale = IS_UKRAINE ? "uk" : "en";
 
@@ -41,7 +42,7 @@ export const EU_LOCALES: readonly Locale[] = [
 
 export const UA_LOCALES: readonly Locale[] = ["uk", "ru"] as const;
 
-export const EU_WAVE1_LOCALES = ["it", "cs", "sk", "ro", "pt", "sv", "hu"] as const;
+export const EU_WAVE1_LOCALES = ["it", "cs", "sk", "ro", "pt", "sv", "hu", "he"] as const;
 export type EuWave1Locale = (typeof EU_WAVE1_LOCALES)[number];
 export function isEuWave1Locale(raw: string): raw is EuWave1Locale {
   return (EU_WAVE1_LOCALES as readonly string[]).includes(raw);

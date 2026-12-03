@@ -26,7 +26,7 @@ import {
   getLocalizedHref,
   getRegionalHreflang,
 } from "@/lib/url";
-import { IS_CANADA, IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_CANADA, IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { PRODUCTS } from "@/data/products";
 import { openCookieSettings } from "@/lib/consent";
@@ -618,21 +618,37 @@ export function Footer({ lang }: { lang: Locale }) {
                   "Visa / Mastercard",
                 ]
               : IS_EUROPE
+              ? IS_ONLINE_PAYMENT_LIVE
+                ? [
+                    "0% EU Duty (HS 9506.91) • 1–2 Weeks",
+                    "EUR Invoice",
+                    "SEPA / Wire",
+                    "Visa",
+                    "Mastercard",
+                    "Apple Pay",
+                  ]
+                : [
+                    "0% EU Duty (HS 9506.91) • 1–2 Weeks",
+                    "EUR Invoice",
+                    "SEPA / Direct Bank Details",
+                    "€0 Upfront Reservation",
+                    "60-Day Trial",
+                  ]
+              : IS_ONLINE_PAYMENT_LIVE
               ? [
-                  "0% EU Duty (HS 9506.91) • 1–2 Weeks",
-                  "EUR Invoice",
-                  "SEPA / Wire",
-                  "Visa",
-                  "Mastercard",
-                  "Apple Pay",
-                ]
-              : [
                   IS_CANADA ? "Extended Health / CRA" : "HSA / FSA",
                   "Visa",
                   "Mastercard",
                   "AMEX",
                   "Apple Pay",
                   "Klarna 4×",
+                ]
+              : [
+                  IS_CANADA ? "Extended Health / CRA" : "HSA / FSA",
+                  "Direct Bank / Wire",
+                  "Official Invoice",
+                  "$0 Upfront Reservation",
+                  "60-Day Trial",
                 ]
             ).map(
               (badge) => (

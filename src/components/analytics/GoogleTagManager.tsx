@@ -9,6 +9,7 @@ import {
   CLARITY_ID,
   CROSS_DOMAIN_HOSTS,
   getAttributionPayload,
+  getMetaSafePageContext,
   getTotalForegroundTime,
   GTM_ID,
   resolveCloudflareAnalyticsToken,
@@ -24,9 +25,11 @@ function classifyPageContext(pathname: string): {
   pageType: string;
   slug?: string;
 } {
-  const locMatch = pathname.match(/^\/(es|fr|de|pl|nl|uk|ru)(\/|$)/);
+  const locMatch = pathname.match(/^\/(es|fr|de|pl|nl|it|cs|sk|ro|pt|sv|hu|he|uk|ru)(\/|$)/);
   const locale = locMatch ? locMatch[1] : "en";
-  const clean = locMatch ? pathname.replace(/^\/(es|fr|de|pl|nl|uk|ru)/, "") || "/" : pathname;
+  const clean = locMatch
+    ? pathname.replace(/^\/(es|fr|de|pl|nl|it|cs|sk|ro|pt|sv|hu|he|uk|ru)/, "") || "/"
+    : pathname;
 
   if (clean === "/") return { locale, pageType: "home" };
   if (clean.startsWith("/products/")) {
@@ -135,6 +138,7 @@ export function GoogleTagManager() {
       page_locale: ctx.locale,
       page_type: ctx.pageType,
       site_region: REGION_CONFIG.region,
+      ...getMetaSafePageContext(pathname, window.location.origin),
       ...getAttributionPayload(),
     });
   }, [pathname]);

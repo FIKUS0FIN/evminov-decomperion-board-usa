@@ -5,6 +5,7 @@ import {
   ExternalLink,
   MessageCircle,
   PlayCircle,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { Locale } from "@/i18n/types";
@@ -390,6 +391,273 @@ const PLAY_VIDEO_PREFIX: Record<Locale, string> = {
   ru: "Воспроизвести видео",
 };
 
+const PROOF_STRIP_COPY: Record<
+  Locale,
+  {
+    heading: string;
+    compareLink: string;
+    calcLink: string;
+    items: Array<{ badge: string; title: string; detail: string }>;
+  }
+> = {
+  en: {
+    heading: "Why Buyers Choose Evminov Over Cheap Stretchers & Inversion Tables",
+    compareLink: "Full Comparison",
+    calcLink: "Angle Calculator",
+    items: [
+      {
+        badge: "01 • Zero-Drill / 16\" Stud",
+        title: "Apartment & Home Ready",
+        detail: "Mount to 16\" studs, concrete/brick, or use our drill-free 4-Piece Ladder Stand.",
+      },
+      {
+        badge: "02 • 100% Head-Up",
+        title: "No Upside-Down Rush",
+        detail: "Gentle 8°–35° incline keeps your head above your heart with zero ankle hanging.",
+      },
+      {
+        badge: "03 • 330 lbs / 150 kg",
+        title: "Reinforced Pine & Glide",
+        detail: "Carpathian laminated timber with low-friction carriage and active muscle engagement.",
+      },
+      {
+        badge: "04 • 6 cm Fold Depth",
+        title: "Folds Flat in Seconds",
+        detail: "2- and 3-piece travel sections store neatly in a closet or flat against any wall.",
+      },
+      {
+        badge: "05 • Verified Origin",
+        title: "60-Day Trial & 1-Yr Warranty",
+        detail: "Factory passport hologram, itemized wellness receipt, and 1-on-1 setup coaching.",
+      },
+    ],
+  },
+  es: {
+    heading: "Por Qué Eligen Evminov Frente a Tablas de Inversión",
+    compareLink: "Comparativa Completa",
+    calcLink: "Calculadora de Ángulo",
+    items: [
+      {
+        badge: "01 • Sin Taladrar / 16\"",
+        title: "Apto para Alquiler o Casa",
+        detail: "Fijación en vigas 16\", hormigón o soporte independiente de 4 piezas sin perforar.",
+      },
+      {
+        badge: "02 • 100% Cabeza Arriba",
+        title: "Sin Presión Cefálica",
+        detail: "Inclinación suave de 8°–35° con la cabeza por encima del corazón y sin colgar tobillos.",
+      },
+      {
+        badge: "03 • 150 kg / 330 lbs",
+        title: "Madera Reforzada",
+        detail: "Pino de los Cárpatos laminado con carro deslizante suave y trabajo muscular activo.",
+      },
+      {
+        badge: "04 • 6 cm Plegada",
+        title: "Almacenaje Compacto",
+        detail: "Secciones plegables de 2 y 3 piezas que caben en cualquier armario o pared.",
+      },
+      {
+        badge: "05 • Origen Oficial",
+        title: "Prueba 60 Días + Garantía",
+        detail: "Pasaporte de fábrica con holograma, factura detallada y soporte de montaje.",
+      },
+    ],
+  },
+  fr: {
+    heading: "Pourquoi Choisir Evminov Face aux Tables d'Inversion",
+    compareLink: "Comparatif Complet",
+    calcLink: "Calculateur d'Angle",
+    items: [
+      {
+        badge: "01 • Sans Perçage",
+        title: "Location & Maison",
+        detail: "Fixation murale béton/bois ou support-échelle 4 pièces autoportant sans percer.",
+      },
+      {
+        badge: "02 • Tête en Haut",
+        title: "Zéro Afflux Sanguin",
+        detail: "Inclinaison douce 8°–35° : la tête reste au-dessus du cœur, sans tension aux chevilles.",
+      },
+      {
+        badge: "03 • 150 kg Max",
+        title: "Pin des Carpates Laminé",
+        detail: "Chariot coulissant fluide et renforcement actif des muscles profonds du dos.",
+      },
+      {
+        badge: "04 • 6 cm d'Épaisseur",
+        title: "Rangement Discret",
+        detail: "Sections pliables (<=120 cm) faciles à ranger dans un placard ou contre un mur.",
+      },
+      {
+        badge: "05 • Passeport Usine",
+        title: "Essai 60 Jours & Garantie",
+        detail: "Hologramme d'authenticité, facture détaillée et accompagnement d'installation.",
+      },
+    ],
+  },
+  de: {
+    heading: "Warum Evminov Sicherer Ist als Klassische Inversionsbänke",
+    compareLink: "Vollständiger Vergleich",
+    calcLink: "Winkel-Rechner",
+    items: [
+      {
+        badge: "01 • Ohne Bohren",
+        title: "Mietwohnungs-tauglich",
+        detail: "Wandmontage in Stein/Holz oder freistehender 4-teiliger Leiterständer ohne Bohrlöcher.",
+      },
+      {
+        badge: "02 • Kopf Oben",
+        title: "Kein Kopfdruck",
+        detail: "Sanfte 8°–35°-Neigung: Kopf bleibt über dem Herzen, keine Belastung der Fußgelenke.",
+      },
+      {
+        badge: "03 • Bis 150 kg",
+        title: "Karpaten-Kiefer & Gleitschlitten",
+        detail: "Elastisches Schichtholz mit ruhigem Schlittenlauf und aktivem Core-Training.",
+      },
+      {
+        badge: "04 • 6 cm Bautiefe",
+        title: "Sekundenschnell Verstaut",
+        detail: "Kompakte 2- und 3-teilige Module verschwinden platzsparend an der Wand oder im Schrank.",
+      },
+      {
+        badge: "05 • Werks-Hologramm",
+        title: "60 Tage Test & 1 Jahr Garantie",
+        detail: "Original-Werkspass, detaillierte Rechnung und persönliche Einweisung.",
+      },
+    ],
+  },
+  pl: {
+    heading: "Dlaczego Klienci Wybierają Evminov Zamiast Ławki Inwersyjnej",
+    compareLink: "Pełne Porównanie",
+    calcLink: "Kalkulator Kąta",
+    items: [
+      {
+        badge: "01 • Bez Wiercenia",
+        title: "Do Mieszkania i Domu",
+        detail: "Montaż na ścianie lub wolnostojący 4-częściowy stojak bez wiercenia dziur.",
+      },
+      {
+        badge: "02 • Głowa w Górze",
+        title: "Zero Ucisku w Głowie",
+        detail: "Łagodny kąt 8°–35° — głowa zawsze nad sercem, bez zwisania na kostkach.",
+      },
+      {
+        badge: "03 • Do 150 kg",
+        title: "Drewno Karpackie i Wózek",
+        detail: "Sprężysta sosna klejona z płynnym wózkiem i aktywną stabilizacją mięśni.",
+      },
+      {
+        badge: "04 • 6 cm Głębokości",
+        title: "Składana w Kilka Sekund",
+        detail: "Moduły <=120 cm mieszczą się w szafie lub przylegają płasko do ściany.",
+      },
+      {
+        badge: "05 • Oryginał z Fabryki",
+        title: "60 Dni Testu + Gwarancja",
+        detail: "Paszport fabryczny z hologramem, faktura i wsparcie w doborze ćwiczeń.",
+      },
+    ],
+  },
+  nl: {
+    heading: "Waarom Kopers Kiezen Voor Evminov Boven Inversietafels",
+    compareLink: "Volledige Vergelijking",
+    calcLink: "Hoekcalculator",
+    items: [
+      {
+        badge: "01 • Zonder Boren",
+        title: "Huur- & Woningklaar",
+        detail: "Muurbevestiging of vrijstaande 4-delige ladderstandaard zonder boorgaten.",
+      },
+      {
+        badge: "02 • Hoofd Omhoog",
+        title: "Geen Hoofd- of Oogdruk",
+        detail: "Zachte helling van 8°–35°: hoofd blijft boven het hart zonder enkelbelasting.",
+      },
+      {
+        badge: "03 • Tot 150 kg",
+        title: "Karpatisch Hout & Slede",
+        detail: "Gelamineerd hout met soepele slede voor actieve kernspiertraining.",
+      },
+      {
+        badge: "04 • 6 cm Diep",
+        title: "Compact Opbergen",
+        detail: "2- en 3-delige modules (<=120 cm) passen moeiteloos in een kast of tegen de muur.",
+      },
+      {
+        badge: "05 • Fabriekspaspoort",
+        title: "60 Dagen Proef & Garantie",
+        detail: "Origineel hologram, gespecificeerde factuur en persoonlijke begeleiding.",
+      },
+    ],
+  },
+  uk: {
+    heading: "Чому обирають Профілактор Євмінова замість інверсійного столу",
+    compareLink: "Детальне порівняння",
+    calcLink: "Калькулятор кута",
+    items: [
+      {
+        badge: "01 • Без свердління",
+        title: "Для оренди й власного дому",
+        detail: "Кріплення на стіну (дерево/бетон) або розбірна стійка-драбинка без отворів.",
+      },
+      {
+        badge: "02 • Голова вгорі",
+        title: "Без приливу крові до голови",
+        detail: "М’який кут 8°–35°: голова завжди вище серця, без навантаження на щиколотки.",
+      },
+      {
+        badge: "03 • До 150 кг",
+        title: "Карпатська деревина",
+        detail: "Надійна амортизація полотна, плавна каретка й зміцнення глибоких м’язів.",
+      },
+      {
+        badge: "04 • Глибина 6 см",
+        title: "Компактне зберігання",
+        detail: "Секції до 120 см легко ховаються в шафу або складаються впритул до стіни.",
+      },
+      {
+        badge: "05 • Оригінал із паспортом",
+        title: "60 днів тесту та гарантія",
+        detail: "Заводська голограма, офіційний інвойс і персональна підтримка методистів.",
+      },
+    ],
+  },
+  ru: {
+    heading: "Почему выбирают Профилактор Евминова вместо инверсионного стола",
+    compareLink: "Подробное сравнение",
+    calcLink: "Калькулятор угла",
+    items: [
+      {
+        badge: "01 • Без сверления",
+        title: "Для съёмного и своего жилья",
+        detail: "Крепление на стену (дерево/бетон) или напольная стойка-лесенка без отверстий.",
+      },
+      {
+        badge: "02 • Голова сверху",
+        title: "Без давления в голове",
+        detail: "Мягкий угол 8°–35°: голова всегда выше сердца, без нагрузки на голеностоп.",
+      },
+      {
+        badge: "03 • До 150 кг",
+        title: "Карпатская древесина",
+        detail: "Упругое полотно, плавная каретка и активная работа глубоких мышц спины.",
+      },
+      {
+        badge: "04 • Глубина 6 см",
+        title: "Компактное хранение",
+        detail: "Секции до 120 см легко убираются в шкаф или складываются вплотную к стене.",
+      },
+      {
+        badge: "05 • Оригинал с паспортом",
+        title: "60 дней теста и гарантия",
+        detail: "Заводская голограмма, официальный инвойс и сопровождение по упражнениям.",
+      },
+    ],
+  },
+};
+
 export function VideoSpotlightSection({ lang }: { lang: Locale }) {
   const c = VIDEO_SPOTLIGHT_COPY[lang];
 
@@ -568,6 +836,53 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
               </div>
             </div>
           </div>
+
+          {/* 5-Point Objection-Crushing Visual Proof Strip */}
+          {(() => {
+            const proof = PROOF_STRIP_COPY[lang];
+            return (
+              <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="flex items-center gap-2 font-display text-sm font-black text-white sm:text-base">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span>{proof.heading}</span>
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
+                    <Link
+                      href={getLocalizedHref("/compare/evminov-vs-inversion-table/", lang)}
+                      className="text-emerald-300 hover:underline"
+                    >
+                      {proof.compareLink} →
+                    </Link>
+                    <Link
+                      href={getLocalizedHref("/calculator/", lang)}
+                      className="text-sky-300 hover:underline"
+                    >
+                      {proof.calcLink} →
+                    </Link>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {proof.items.map((item) => (
+                    <div
+                      key={item.badge}
+                      className="rounded-xl border border-white/10 bg-slate-950/55 p-3.5"
+                    >
+                      <span className="inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-extrabold text-emerald-300">
+                        {item.badge}
+                      </span>
+                      <p className="mt-1.5 font-display text-xs font-extrabold text-white">
+                        {item.title}
+                      </p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </section>

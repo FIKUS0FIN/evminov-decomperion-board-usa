@@ -22,6 +22,47 @@ export interface ServerConversionInput {
   stateOrCountry: string;
 }
 
+export const META_WELLNESS_CATEGORY = "Home Fitness & Stretching Equipment";
+
+const SENSITIVE_HEALTH_TERM_RE =
+  /(\/conditions\/|herniat|hernia|sciatica|ciatica|scoliosis|stenosis|bulging|spondylolisthesis|radiculopath|protrusion|\bpain\b|грыж|гриж|ішіас|ишиас|сколіоз|сколиоз)/i;
+
+export function isSensitiveHealthPathOrQuery(rawUrl: string): boolean {
+  if (!rawUrl) return false;
+  return SENSITIVE_HEALTH_TERM_RE.test(rawUrl);
+}
+
+export function sanitizeMetaEventSourceUrl(
+  rawReferer: string,
+  siteOrigin: string
+): string {
+  const cleanOrigin = siteOrigin.replace(/\/+$/, "");
+  const fallback = `${cleanOrigin}/order/`;
+  const trimmed = (rawReferer || "").trim();
+  if (!trimmed) return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    const fullCheck = `${parsed.pathname}${parsed.search}`;
+    if (isSensitiveHealthPathOrQuery(fullCheck)) {
+      return fallback;
+    }
+    const cleanPath = parsed.pathname.endsWith("/")
+      ? parsed.pathname
+      : `${parsed.pathname}/`;
+    return `${parsed.origin}${cleanPath}`;
+  } catch {
+    return fallback;
+  }
+}
+
+export function sanitizeMetaContentName(productName: string): string {
+  const clean = (productName || "").trim();
+  if (!clean || isSensitiveHealthPathOrQuery(clean)) {
+    return "Evminov Wooden Inclined Stretching Board";
+  }
+  return clean;
+}
+
 export interface ServerLeadClassification {
   leadChannel:
     | "order_wizard"
@@ -31,7 +72,7 @@ export interface ServerLeadClassification {
     | "quiz_plan"
     | "calc_protocol";
   ga4SpecificEvent: string;
-  metaEventName: "Lead" | "CompleteRegistration";
+  metaEventName: "Lead" | "CompleteRegistration" | "Purchase";
 }
 
 export function parseCookies(cookieHeader: string | null): Record<string, string> {
@@ -204,9 +245,10 @@ const DEFAULT_GA4_MEASUREMENT_ID_CA = "G-C5BKFLJSWK";
 const DEFAULT_GA4_MEASUREMENT_ID_EU = "G-YW103J2P86";
 const DEFAULT_GA4_MEASUREMENT_ID_UA = "G-83DKDDNTTK";
 
-export async function sendGa4MeasurementEvent(
-  input: ServerConversionInput
-): Promise<{ sent: boolean; skipped?: boolean; status?: number }> {
+function resolveGa4Credentials(input: ServerConversionInput): {
+  measurementId: string;
+  apiSecret: string;
+} {
   const measurementId = String(
     (input.isUkraine
       ? input.env.GA4_MEASUREMENT_ID_UA || DEFAULT_GA4_MEASUREMENT_ID_UA
@@ -225,6 +267,13 @@ export async function sendGa4MeasurementEvent(
       ? input.env.GA4_API_SECRET_CA || input.env.GA4_API_SECRET
       : input.env.GA4_API_SECRET) || ""
   ).trim();
+  return { measurementId, apiSecret };
+}
+
+export async function sendGa4MeasurementEvent(
+  input: ServerConversionInput
+): Promise<{ sent: boolean; skipped?: boolean; status?: number }> {
+  const { measurementId, apiSecret } = resolveGa4Credentials(input);
 
   if (!measurementId || !apiSecret) {
     return { sent: false, skipped: true };
@@ -298,6 +347,8 @@ export async function sendMetaCapiEvent(
   const cookieHeader = input.request.headers.get("cookie");
   const { fbp, fbc } = extractMetaCookies(cookieHeader);
   const classification = classifyServerLead(input.mode, input.notes);
+  const metaEventName =
+    input.mode === "stripe_paid" ? "Purchase" : classification.metaEventName;
 
   const normalizedPhone = normalizePhoneForHash(input.phone);
   const nameParts = input.name.trim().split(/\s+/).filter(Boolean);
@@ -328,11 +379,11 @@ export async function sendMetaCapiEvent(
   if (fbc) userData.fbc = fbc;
 
   const eventPayload: Record<string, unknown> = {
-    event_name: classification.metaEventName,
+    event_name: metaEventName,
     event_time: Math.floor(Date.now() / 1000),
     event_id: input.orderRef,
     action_source: "website",
-    event_source_url: referer || `${input.siteOrigin}/order/`,
+    event_source_url: sanitizeMetaEventSourceUrl(referer, input.siteOrigin),
     user_data: userData,
     custom_data: {
       currency: input.currency,
@@ -340,7 +391,8 @@ export async function sendMetaCapiEvent(
         Number.isFinite(input.totalUsd) && input.totalUsd > 0
           ? input.totalUsd
           : 0,
-      content_name: input.productName,
+      content_name: sanitizeMetaContentName(input.productName),
+      content_category: META_WELLNESS_CATEGORY,
       content_ids: [input.productSlug],
       content_type: "product",
       lead_channel: classification.leadChannel,
@@ -372,11 +424,82 @@ export async function sendMetaCapiEvent(
   }
 }
 
+export async function sendGa4PurchaseEvent(
+  input: ServerConversionInput
+): Promise<{ sent: boolean; skipped?: boolean; status?: number }> {
+  const { measurementId, apiSecret } = resolveGa4Credentials(input);
+  if (!measurementId || !apiSecret) {
+    return { sent: false, skipped: true };
+  }
+
+  const cookieHeader = input.request.headers.get("cookie");
+  const clientId = extractGaClientId(cookieHeader, input.orderRef);
+  const sessionId = extractGaSessionId(cookieHeader, measurementId);
+  const attr = extractAttributionFromNotes(input.notes);
+  const numericValue =
+    Number.isFinite(input.totalUsd) && input.totalUsd > 0 ? input.totalUsd : 0;
+
+  const purchaseParams: Record<string, unknown> = {
+    currency: input.currency,
+    value: numericValue,
+    transaction_id: input.orderRef,
+    shipping_tier: input.shipping,
+    site_region: input.isUkraine ? "UA" : input.isEurope ? "EU" : input.isCanada ? "CA" : "US",
+    locale: input.locale,
+    tracking_source: "server_mp",
+    engagement_time_msec: 1,
+    items: [
+      {
+        item_id: input.productSlug || "evminov-board",
+        item_name: input.productName || "Evminov Board",
+        price: numericValue,
+        quantity: 1,
+      },
+    ],
+    ...attr,
+  };
+  if (sessionId && /^\d+$/.test(sessionId)) {
+    purchaseParams.session_id = Number(sessionId);
+  }
+
+  const endpoint = `https://www.google-analytics.com/mp/collect?measurement_id=${encodeURIComponent(
+    measurementId
+  )}&api_secret=${encodeURIComponent(apiSecret)}`;
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_id: clientId,
+        events: [
+          {
+            name: "purchase",
+            params: purchaseParams,
+          },
+        ],
+      }),
+    });
+    return { sent: res.ok, status: res.status };
+  } catch {
+    return { sent: false };
+  }
+}
+
 export async function dispatchServerConversion(
   input: ServerConversionInput
 ): Promise<void> {
   await Promise.allSettled([
     sendGa4MeasurementEvent(input),
     sendMetaCapiEvent(input),
+  ]);
+}
+
+export async function dispatchServerPurchase(
+  input: ServerConversionInput
+): Promise<void> {
+  await Promise.allSettled([
+    sendGa4PurchaseEvent(input),
+    sendMetaCapiEvent({ ...input, mode: "stripe_paid" }),
   ]);
 }

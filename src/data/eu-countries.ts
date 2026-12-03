@@ -6,7 +6,8 @@ export type EuCountryShippingData = Omit<UsStateShippingData, "region"> & {
     | "Central Europe"
     | "Southern Europe"
     | "Northern Europe & UK"
-    | "Eastern Europe";
+    | "Eastern Europe"
+    | "Mediterranean & Israel";
 };
 
 const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
@@ -199,6 +200,16 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     majorCities: ["Copenhagen", "Aarhus", "Odense", "Aalborg"],
     housingNote:
       "0% EU customs duty (HS 9506.91) with zero extra shipping fee; low-profile 6 cm wall fold fits compact Copenhagen apartments or freestanding Ladder Stand setups.",
+  },
+  {
+    code: "IL",
+    name: "Israel",
+    region: "Mediterranean & Israel",
+    expressDays: "9–14 business days (Air Courier)",
+    carrier: "DHL Express / EMS Air Courier",
+    majorCities: ["Tel Aviv", "Jerusalem", "Haifa", "Herzliya", "Netanya"],
+    housingNote:
+      "Ships in compact <=120 cm parcel boxes via Ben Gurion Air Hub (TLV) with itemized commercial invoice under HS 9506.91.0030. Includes heavy-duty masonry anchors for reinforced concrete & mamad safe-room walls, or choose the zero-drill 4-Piece Ladder Stand (€100) for rental apartments.",
   },
 ];
 

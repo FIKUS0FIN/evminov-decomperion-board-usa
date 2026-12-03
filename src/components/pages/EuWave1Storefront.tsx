@@ -31,13 +31,30 @@ const LANG_SWITCH_LINKS: Array<{ code: string; label: string; href: string }> = 
   { code: "cs", label: "CS", href: "/cs/" },
   { code: "sk", label: "SK", href: "/sk/" },
   { code: "ro", label: "RO", href: "/ro/" },
+  { code: "pt", label: "PT", href: "/pt/" },
+  { code: "sv", label: "SV", href: "/sv/" },
+  { code: "hu", label: "HU", href: "/hu/" },
+  { code: "he", label: "HE 🇮🇱", href: "/he/" },
   { code: "uk", label: "UK", href: "/uk/" },
   { code: "ru", label: "RU", href: "/ru/" },
 ];
 
+const WAVE1_DESTINATION_COUNTRY: Record<EuWave1Locale, string> = {
+  it: "IT",
+  cs: "CZ",
+  sk: "SK",
+  ro: "RO",
+  pt: "PT",
+  sv: "SE",
+  hu: "HU",
+  he: "IL",
+};
+
 export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
   const copy = EU_WAVE1_STOREFRONTS[lang];
   const canonicalUrl = `${EU_ORIGIN}/${lang}/`;
+  const isIsrael = lang === "he";
+  const orderStateQuery = isIsrael ? "&state=Israel+%28Long-Haul+Air%29" : "";
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -113,7 +130,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
             },
             hasMerchantReturnPolicy: {
               "@type": "MerchantReturnPolicy",
-              applicableCountry: ["DE", "IT", "CZ", "SK", "RO", "PL", "NL", "FR", "ES"],
+              applicableCountry: ["DE", "IT", "CZ", "SK", "RO", "PT", "SE", "HU", "PL", "NL", "FR", "ES", "IL"],
               returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
               merchantReturnDays: 60,
               returnMethod: "https://schema.org/ReturnByMail",
@@ -128,7 +145,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
               },
               shippingDestination: {
                 "@type": "DefinedRegion",
-                addressCountry: lang === "it" ? "IT" : lang === "cs" ? "CZ" : lang === "sk" ? "SK" : "RO",
+                addressCountry: WAVE1_DESTINATION_COUNTRY[lang],
               },
               deliveryTime: {
                 "@type": "ShippingDeliveryTime",
@@ -164,7 +181,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div dir={isIsrael ? "rtl" : "ltr"} className="min-h-screen bg-white text-slate-900">
       <WebMcpInitializer />
       <script
         type="application/ld+json"
@@ -258,13 +275,37 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
           </nav>
 
           <Link
-            href="/order/?product=3-piece-travel-board&width=standard&shipping=direct&step=1#order-form"
+            href={`/order/?product=3-piece-travel-board&width=standard&shipping=direct${orderStateQuery}&step=1#order-form`}
             className="rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-teal-800 sm:text-sm"
           >
             {copy.nav.orderCta}
           </Link>
         </div>
       </header>
+
+      {isIsrael && (
+        <div className="border-b border-teal-200 bg-teal-50/90 px-4 py-2 text-xs text-teal-950">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <span className="font-bold">
+              🇮🇱 ישראל • תמיכה מלאה גם בשפות נוספות (TLV Air Courier):
+            </span>
+            <div className="flex flex-wrap items-center gap-2 font-bold">
+              <Link href="/ru/" className="rounded-md border border-teal-300 bg-white px-2.5 py-0.5 text-teal-900 hover:bg-teal-100">
+                Русский (RU)
+              </Link>
+              <Link href="/uk/" className="rounded-md border border-teal-300 bg-white px-2.5 py-0.5 text-teal-900 hover:bg-teal-100">
+                Українська (UK)
+              </Link>
+              <Link href="/" className="rounded-md border border-teal-300 bg-white px-2.5 py-0.5 text-teal-900 hover:bg-teal-100">
+                English (EN)
+              </Link>
+              <Link href="/shipping/israel/" className="text-teal-800 underline hover:text-teal-950">
+                מידע על משלוח לישראל →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main>
         {/* Hero */}
@@ -273,7 +314,11 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
             <div className="lg:col-span-7">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>EP 1 038 512 B1 • HS 9506.91 (0% EU Duty)</span>
+                <span>
+                  {isIsrael
+                    ? "EP 1 038 512 B1 • HS 9506.91 • משלוח לישראל (TLV)"
+                    : "EP 1 038 512 B1 • HS 9506.91 (0% EU Duty)"}
+                </span>
               </div>
               <h1 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {copy.heroTitle}
@@ -284,7 +329,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/order/?product=3-piece-travel-board&width=standard&shipping=direct&step=1#order-form"
+                  href={`/order/?product=3-piece-travel-board&width=standard&shipping=direct${orderStateQuery}&step=1#order-form`}
                   className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-black text-slate-950 shadow-lg transition-colors hover:bg-emerald-400 sm:text-base"
                 >
                   {copy.heroPrimaryCta}
@@ -358,7 +403,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
 
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
                     <Link
-                      href={`/order/?product=${board.slug}&width=standard&shipping=direct&step=1#order-form`}
+                      href={`/order/?product=${board.slug}&width=standard&shipping=direct${orderStateQuery}&step=1#order-form`}
                       className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 transition-colors hover:border-teal-600 hover:bg-teal-50/40"
                     >
                       <div className="text-xs font-bold text-slate-600">{board.stdLabel}</div>
@@ -367,7 +412,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
                       </div>
                     </Link>
                     <Link
-                      href={`/order/?product=${board.slug}&width=wide&shipping=direct&step=1#order-form`}
+                      href={`/order/?product=${board.slug}&width=wide&shipping=direct${orderStateQuery}&step=1#order-form`}
                       className="rounded-2xl border border-teal-200 bg-teal-50/50 p-3.5 transition-colors hover:border-teal-600 hover:bg-teal-50"
                     >
                       <div className="text-xs font-bold text-teal-800">{board.wideLabel}</div>
@@ -379,7 +424,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
 
                   <div className="mt-5 pt-2">
                     <Link
-                      href={`/order/?product=${board.slug}&width=standard&shipping=direct&step=1#order-form`}
+                      href={`/order/?product=${board.slug}&width=standard&shipping=direct${orderStateQuery}&step=1#order-form`}
                       className="block w-full rounded-xl bg-slate-950 py-3 text-center text-sm font-extrabold text-white transition-colors hover:bg-teal-800"
                     >
                       {board.ctaLabel}
@@ -410,7 +455,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
                   <p className="mt-1.5 text-xs text-slate-600">{acc.note}</p>
                 </div>
                 <Link
-                  href={`/order/?product=3-piece-travel-board&accessories=${acc.id}&step=1#order-form`}
+                  href={`/order/?product=3-piece-travel-board&accessories=${acc.id}${orderStateQuery}&step=1#order-form`}
                   className="mt-3 inline-block text-xs font-extrabold text-teal-700 hover:underline"
                 >
                   {copy.orderAccessoryLabel}
@@ -429,7 +474,7 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
             <p className="mt-2 max-w-3xl text-base text-slate-600">{copy.compareSubheading}</p>
 
             <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-start text-sm">
                 <thead className="bg-slate-900 text-xs font-extrabold uppercase tracking-wider text-white">
                   <tr>
                     <th className="px-4 py-3.5">—</th>

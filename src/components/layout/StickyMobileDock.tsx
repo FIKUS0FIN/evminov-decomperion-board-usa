@@ -5,7 +5,7 @@ import { MessageSquare, Calculator, ShoppingBag } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocalizedHref } from "@/lib/url";
-import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { PRODUCTS } from "@/data/products";
 import { formatKlarnaBiWeekly, formatUSD } from "@/lib/physics";
 import { sendGTMEvent } from "@/lib/gtm";
@@ -25,7 +25,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/95 px-3 py-1 text-[10.5px] sm:text-[11px]">
         <span className="truncate font-extrabold text-[#0B1F3A]">
           {mx.fromPrefix} {formatUSD(minDirect, lang)}{" "}
-          {!IS_EUROPE && !IS_UKRAINE && (
+          {!IS_EUROPE && !IS_UKRAINE && IS_ONLINE_PAYMENT_LIVE && (
             <span className="hidden min-[375px]:inline font-semibold text-emerald-700">
               ({mx.orPrefix} 4× {formatKlarnaBiWeekly(minDirect, lang)})
             </span>

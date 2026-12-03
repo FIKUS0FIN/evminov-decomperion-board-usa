@@ -62,6 +62,213 @@ function getDiscountRate(stations: number): number {
   return 0;
 }
 
+const PARTNER_AFFILIATE_COPY: Record<
+  Locale,
+  {
+    badge: string;
+    heading: string;
+    subtitle: string;
+    cards: Array<{ title: string; detail: string }>;
+    ctaBtn: string;
+    posterLink: string;
+    embedLink: string;
+    prefillNote: string;
+  }
+> = {
+  en: {
+    badge: "Zero-Inventory Partner Track • 15% Commission",
+    heading: "PT Clinic & Creator Partner Program (15% Referral Payout)",
+    subtitle:
+      "Recommend home Evminov boards to patients or followers without stocking inventory — we handle global shipping, 60-day home trial, and itemized wellness receipts.",
+    cards: [
+      {
+        title: "15% Per Referred Board",
+        detail: "Earn ~15% on every board order via your custom clinic/creator promo & referral code.",
+      },
+      {
+        title: "Printable A4 QR Poster",
+        detail: "Print a clinic-ready QR poster from our Calculator for your waiting room or rehab bay.",
+      },
+      {
+        title: "Embeddable Angle Widget",
+        detail: "Drop our live angle & decompression calculator directly onto your clinic website in 1 iframe.",
+      },
+    ],
+    ctaBtn: "Apply for 15% Partner Code →",
+    posterLink: "Open A4 QR Poster & Calculator",
+    embedLink: "Preview Embed Widget",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Interested in a clinic/creator referral code, A4 QR poster, and demo unit options.",
+  },
+  es: {
+    badge: "Programa Sin Inventario • 15% de Comisión",
+    heading: "Programa para Clínicas de Fisioterapia y Creadores (15%)",
+    subtitle:
+      "Recomienda la tabla Evminov para uso en casa sin acumular stock: gestionamos envío directo global, prueba de 60 días y factura detallada.",
+    cards: [
+      {
+        title: "15% por Cada Tabla Referida",
+        detail: "Gana un 15% con tu código exclusivo de clínica o creador en cada pedido completado.",
+      },
+      {
+        title: "Póster QR A4 Imprimible",
+        detail: "Descarga desde nuestra Calculadora un póster QR listo para tu sala de espera.",
+      },
+      {
+        title: "Widget Empotrable en Tu Web",
+        detail: "Integra la calculadora de ángulo directamente en tu sitio web mediante iframe.",
+      },
+    ],
+    ctaBtn: "Solicitar Código Socio 15% →",
+    posterLink: "Abrir Póster QR A4 y Calculadora",
+    embedLink: "Ver Widget Empotrable",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Interesado en código de referido al 15%, póster QR A4 y opción de unidad demo.",
+  },
+  fr: {
+    badge: "Partenariat Zéro Stock • 15 % de Commission",
+    heading: "Programme Partenaire Kinés, Cliniques & Créateurs (15 %)",
+    subtitle:
+      "Recommandez la planche Evminov à domicile sans gérer de stock : nous assurons l'expédition internationale, l'essai 60 jours et la facture détaillée.",
+    cards: [
+      {
+        title: "15 % par Planche Commandée",
+        detail: "Percevez 15 % sur chaque commande liée à votre code clinique ou créateur dédié.",
+      },
+      {
+        title: "Affiche QR A4 Prête à Imprimer",
+        detail: "Générez votre affiche QR depuis notre Calculateur pour votre salle d'attente.",
+      },
+      {
+        title: "Widget Calculateur Intégrable",
+        detail: "Intégrez notre calculateur d'angle directement sur le site web de votre cabinet.",
+      },
+    ],
+    ctaBtn: "Demander Mon Code Partenaire 15 % →",
+    posterLink: "Ouvrir l'Affiche QR A4",
+    embedLink: "Aperçu du Widget",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Demande de code partenaire 15 %, affiche QR A4 et informations d'unité démo.",
+  },
+  de: {
+    badge: "Ohne Lagerbestand • 15 % Provision",
+    heading: "Physio-Praxis & Creator Partnerprogramm (15 % Provision)",
+    subtitle:
+      "Empfehlen Sie Evminov Boards für zu Hause ohne eigenes Lager — wir übernehmen den weltweiten Versand, 60 Tage Testzeit und die Rechnungsstellung.",
+    cards: [
+      {
+        title: "15 % pro Vermitteltem Board",
+        detail: "Verdienen Sie 15 % Provision über Ihren individuellen Praxis- oder Creator-Code.",
+      },
+      {
+        title: "Druckfertiges A4 QR-Poster",
+        detail: "Laden Sie das QR-Poster direkt im Winkel-Rechner für Ihr Wartezimmer herunter.",
+      },
+      {
+        title: "Einbettbares Rechner-Widget",
+        detail: "Integrieren Sie den Neigungswinkel-Rechner per iframe auf Ihrer Praxis-Website.",
+      },
+    ],
+    ctaBtn: "15 % Partnercode Anfragen →",
+    posterLink: "A4 QR-Poster & Rechner öffnen",
+    embedLink: "Widget-Vorschau",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Interesse am 15%-Partnercode, A4-QR-Poster und Praxis-Demogerät.",
+  },
+  pl: {
+    badge: "Współpraca Bez Magazynu • 15% Prowizji",
+    heading: "Program Partnerski dla Gabinetów i Twórców (15%)",
+    subtitle:
+      "Polecaj ławki Evminova do domu bez zamrażania kapitału w towarze — my obsługujemy dostawę, 60-dniowy test oraz faktury dla klientów.",
+    cards: [
+      {
+        title: "15% od Każdej Poleconej Deski",
+        detail: "Otrzymuj 15% prowizji za każde zamówienie z Twoim kodem gabinetu lub twórcy.",
+      },
+      {
+        title: "Plakat QR A4 do Druku",
+        detail: "Wydrukuj gotowy plakat z kodem QR z naszego Kalkulatora do poczekalni.",
+      },
+      {
+        title: "Widżet Kalkulatora na Stronę",
+        detail: "Osadź interaktywny kalkulator kąta na stronie swojego gabinetu jednym kodem iframe.",
+      },
+    ],
+    ctaBtn: "Uzyskaj Kod Partnerski 15% →",
+    posterLink: "Otwórz Plakat QR A4",
+    embedLink: "Podgląd Widżetu",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Zgłoszenie do programu 15%, plakatu QR A4 i wersji pokazowej.",
+  },
+  nl: {
+    badge: "Zonder Voorraadrisico • 15% Commissie",
+    heading: "Fysio- & Creator Partnerprogramma (15% Vergoeding)",
+    subtitle:
+      "Adviseer Evminov Boards voor thuisgebruik zonder voorraad aan te houden — wij regelen verzending, 60 dagen proef en facturatie.",
+    cards: [
+      {
+        title: "15% per Verwezen Board",
+        detail: "Ontvang 15% commissie op elke bestelling via uw eigen praktijk- of creatorcode.",
+      },
+      {
+        title: "A4 QR-Poster voor Wachtkamer",
+        detail: "Print direct vanuit onze Calculator een kant-en-klare A4 QR-poster uit.",
+      },
+      {
+        title: "Insluitbare Hoek-Widget",
+        detail: "Plaats onze interactieve hoekcalculator rechtstreeks via iframe op uw eigen site.",
+      },
+    ],
+    ctaBtn: "15% Partnercode Aanvragen →",
+    posterLink: "Open A4 QR-Poster",
+    embedLink: "Bekijk Embed-Widget",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Aanvraag voor 15% partnercode, A4 QR-poster en demo-opties.",
+  },
+  uk: {
+    badge: "Без витрат на склад • 15% комісії",
+    heading: "Партнерська програма для клінік, реабілітологів і блогерів (15%)",
+    subtitle:
+      "Рекомендуйте Профілактор Євмінова пацієнтам чи підписникам без закупівлі партії на склад — ми самі доставляємо по світу, даємо 60 днів тесту та оформлюємо інвойси.",
+    cards: [
+      {
+        title: "15% з кожного замовлення",
+        detail: "Отримуйте 15% партнерської винагороди за персональним кодом клініки чи креатора.",
+      },
+      {
+        title: "Готовий A4 QR-постер",
+        detail: "Роздрукуйте постер із QR-кодом прямо з Калькулятора для кабінету чи приймальні.",
+      },
+      {
+        title: "Віджет калькулятора на ваш сайт",
+        detail: "Вбудуйте інтерактивний підбір кута нахилу на сайт клініки за 1 хвилину.",
+      },
+    ],
+    ctaBtn: "Подати заявку на 15% партнерство →",
+    posterLink: "Відкрити A4 QR-постер",
+    embedLink: "Прев’ю віджета",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Запит на партнерський код 15%, A4 QR-постер і умови для демо-стенду.",
+  },
+  ru: {
+    badge: "Без затрат на склад • 15% комиссии",
+    heading: "Партнёрская программа для клиник, специалистов и блогеров (15%)",
+    subtitle:
+      "Рекомендуйте Профилактор Евминова пациентам и подписчикам без закупки товара на склад — мы берём на себя доставку по миру, 60 дней теста и документы.",
+    cards: [
+      {
+        title: "15% с каждого заказа",
+        detail: "Получайте 15% партнёрского вознаграждения по персональному коду клиники или автора.",
+      },
+      {
+        title: "Готовый A4 QR-постер",
+        detail: "Распечатайте постер с QR-кодом прямо из Калькулятора для приёмной или зала.",
+      },
+      {
+        title: "Виджет калькулятора на сайт",
+        detail: "Встройте интерактивный подбор угла наклона на сайт клиники через один iframe.",
+      },
+    ],
+    ctaBtn: "Запросить партнёрский код 15% →",
+    posterLink: "Открыть A4 QR-постер",
+    embedLink: "Превью виджета",
+    prefillNote: "[PARTNER AFFILIATE / CREATOR 15% PROGRAM] Заявка на партнёрский код 15%, A4 QR-постер и условия по демо-доске.",
+  },
+};
+
 export function ClinicsB2bPage({ lang }: { lang: Locale }) {
   const copy = CLINICS_B2B_COPY[lang];
   const bc = BREADCRUMB_COPY[lang];
@@ -829,7 +1036,7 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
             </div>
 
             {/* RIGHT: Commercial Invoice & W-9 Quote Request Form */}
-            <div className="lg:col-span-6">
+            <div id="b2b-quote-form" className="lg:col-span-6 scroll-mt-24">
               <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-md sm:p-7">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
@@ -1060,6 +1267,80 @@ export function ClinicsB2bPage({ lang }: { lang: Locale }) {
           </div>
         </div>
       </section>
+
+      {/* 5b. ZERO-INVENTORY PT / CHIRO / CREATOR AFFILIATE PROGRAM (15%) */}
+      {(() => {
+        const aff = PARTNER_AFFILIATE_COPY[lang];
+        const handleApplyAffiliate = () => {
+          setNotes((prev) =>
+            prev.includes("[PARTNER AFFILIATE")
+              ? prev
+              : prev
+              ? `${aff.prefillNote}\n${prev}`
+              : aff.prefillNote
+          );
+          sendGTMEvent("b2b_affiliate_cta_click", { locale: lang });
+          const formEl = document.getElementById("b2b-quote-form");
+          if (formEl) {
+            formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+        return (
+          <section className="mx-auto max-w-5xl px-4 pb-10">
+            <div className="rounded-3xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-emerald-50/70 p-6 shadow-sm sm:p-8">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{aff.badge}</span>
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+                {aff.heading}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                {aff.subtitle}
+              </p>
+
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {aff.cards.map((card) => (
+                  <div
+                    key={card.title}
+                    className="rounded-2xl border border-teal-100 bg-white p-4 shadow-xs"
+                  >
+                    <h3 className="font-display text-sm font-black text-slate-950">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {card.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleApplyAffiliate}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-xs font-black text-white shadow-sm transition hover:bg-teal-800 sm:text-sm"
+                >
+                  <span>{aff.ctaBtn}</span>
+                </button>
+                <Link
+                  href={getLocalizedHref("/calculator/", lang)}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-900 transition hover:bg-slate-100 sm:text-sm"
+                >
+                  <span>{aff.posterLink}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/embed/calculator/"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-900 transition hover:bg-slate-100 sm:text-sm"
+                >
+                  <span>{aff.embedLink}</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 6. B2B FAQs & BOTTOM CTA */}
       <section className="mx-auto max-w-5xl px-4 pb-16 pt-6">

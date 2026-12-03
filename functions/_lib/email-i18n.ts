@@ -1020,6 +1020,19 @@ export function buildReviewRequestHtml(params: {
     params;
   const c = getReviewRequestEmailCopy(lang, cfg);
   const contacts = getRegionalSupportContacts(cfg);
+  const googleReviewUrl = cfg.isUkraine
+    ? "https://maps.google.com/?q=Evminov+Center+Kyiv+Odesa"
+    : "https://maps.google.com/?q=Evminov+Spine+Systems+Glendale+CA";
+  const googleReviewBtnLabel: Record<EmailLocale, string> = {
+    en: "★ Leave a Google Review / Video Feedback",
+    es: "★ Dejar Reseña en Google",
+    fr: "★ Laisser un Avis Google",
+    de: "★ Google-Bewertung Abgeben",
+    pl: "★ Dodaj Opinię w Google",
+    nl: "★ Google-Review Plaatsen",
+    uk: "★ Залишити відгук у Google",
+    ru: "★ Оставить отзыв в Google",
+  };
 
   return `
     <div lang="${lang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
@@ -1038,9 +1051,194 @@ export function buildReviewRequestHtml(params: {
           <div style="font-size:12px;color:#047857;font-weight:700;text-transform:uppercase;">${escapeMailHtml(c.referralLabel)}</div>
           <div style="font-family:monospace;font-size:20px;font-weight:900;color:#0b1f3a;letter-spacing:0.06em;margin:4px 0 8px;">${escapeMailHtml(referralCode)}</div>
           <div style="font-size:12px;word-break:break-all;margin-bottom:12px;"><a href="${escapeMailHtml(orderShareUrl)}" style="color:#0f766e;">${escapeMailHtml(orderShareUrl)}</a></div>
-          <a href="${escapeMailHtml(portalUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:8px;">${escapeMailHtml(c.portalCta)}</a>
+          <a href="${escapeMailHtml(portalUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:8px;margin-right:8px;margin-bottom:6px;">${escapeMailHtml(c.portalCta)}</a>
+          <a href="${escapeMailHtml(googleReviewUrl)}" style="display:inline-block;background:#0b1f3a;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:8px;margin-bottom:6px;">${escapeMailHtml(googleReviewBtnLabel[lang] || googleReviewBtnLabel.en)}</a>
         </div>
         <p style="font-size:13px;color:#475569;">${escapeMailHtml(c.replyHint)}</p>
+        <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: ${escapeMailHtml(contacts.phoneDisplay)} • Telegram: ${escapeMailHtml(contacts.tgLabel)} • ${escapeMailHtml(cfg.supportEmail)}</p>
+      </div>
+    </div>
+  `;
+}
+
+export interface AbandonedCheckoutCopy {
+  subject: (orderRef: string) => string;
+  tag: string;
+  hello: string;
+  intro: (orderRef: string, productName: string) => string;
+  reassuranceTitle: string;
+  bullets: [string, string, string];
+  ctaLabel: string;
+  helpLine: string;
+}
+
+const ABANDONED_CHECKOUT_COPY: Record<EmailLocale, AbandonedCheckoutCopy> = {
+  en: {
+    subject: (ref) => `Your Evminov Board reservation is saved (${ref})`,
+    tag: "Saved Reservation & Setup Concierge",
+    hello: "Hi",
+    intro: (ref, product) =>
+      `Your reservation <strong>${escapeMailHtml(ref)}</strong> for the <strong>${escapeMailHtml(product)}</strong> is saved — $0 is charged on the website, and official direct payment details are sent once we verify your sizing and shipping:`,
+    reassuranceTitle: "3 Things Buyers Usually Ask Before Confirming",
+    bullets: [
+      "Renting or drywall? Mounts into 16\" wood studs / masonry in 15 min, or pairs with our zero-drill 4-Piece Ladder Stand.",
+      "60-day home trial + 1-year warranty + free Glisson cervical traction loop included in every box.",
+      "$0 due online today — reply with your preferred delivery city or confirm online to receive official direct payment details & an itemized HSA/FSA LMN receipt.",
+    ],
+    ctaLabel: "Confirm Your Reservation →",
+    helpLine: "Need help choosing 26 cm vs 30 cm or ready for direct payment details? Reply directly to this email or message us on WhatsApp.",
+  },
+  es: {
+    subject: (ref) => `Tu reserva Evminov sigue guardada (${ref})`,
+    tag: "Reserva Guardada y Asesoría",
+    hello: "Hola",
+    intro: (ref, product) =>
+      `Tu reserva <strong>${escapeMailHtml(ref)}</strong> para <strong>${escapeMailHtml(product)}</strong> sigue guardada ($0 de cobro web; enviamos los datos oficiales de pago directo al confirmar tu pedido):`,
+    reassuranceTitle: "Lo Que Más Nos Preguntan Antes de Confirmar",
+    bullets: [
+      "¿Vives de alquiler? Se instala en vigas/hormigón en 15 min o sin taladrar con nuestro Soporte-Escalera de 4 Piezas.",
+      "60 días de prueba en casa + 1 año de garantía + lazo cervical Glisson gratis.",
+      "$0 hoy en la web — al confirmar talla y envío te enviamos los datos oficiales de pago directo y tu factura detallada.",
+    ],
+    ctaLabel: "Confirmar Mi Reserva →",
+    helpLine: "¿Dudas entre 26 cm o 30 cm? Responde a este correo o escríbenos por WhatsApp.",
+  },
+  fr: {
+    subject: (ref) => `Votre réservation Evminov est sauvegardée (${ref})`,
+    tag: "Réservation Sauvegardée & Conseil",
+    hello: "Bonjour",
+    intro: (ref, product) =>
+      `Votre réservation <strong>${escapeMailHtml(ref)}</strong> pour <strong>${escapeMailHtml(product)}</strong> est enregistrée (0 €/$ prélevé en ligne — nos coordonnées de paiement direct sont envoyées après confirmation) :`,
+    reassuranceTitle: "3 Points Clés Avant de Confirmer",
+    bullets: [
+      "Locataire ? Fixation murale simple ou support-échelle autoportant 4 pièces sans aucun perçage.",
+      "Essai à domicile 60 jours + garantie 1 an + sangle cervicale Glisson offerte.",
+      "Aucun débit en ligne : après vérification de votre configuration et livraison, vous recevez nos coordonnées bancaires officielles et votre facture détaillée.",
+    ],
+    ctaLabel: "Confirmer Ma Réservation →",
+    helpLine: "Une question sur la largeur (26 cm vs 30 cm) ? Répondez directement à cet e-mail.",
+  },
+  de: {
+    subject: (ref) => `Ihre Evminov-Reservierung ist gespeichert (${ref})`,
+    tag: "Gespeicherte Reservierung & Beratung",
+    hello: "Hallo",
+    intro: (ref, product) =>
+      `Ihre Reservierung <strong>${escapeMailHtml(ref)}</strong> für <strong>${escapeMailHtml(product)}</strong> ist gespeichert (0 €/$ Online-Belastung — offizielle Zahlungsdaten senden wir nach Bestätigung):`,
+    reassuranceTitle: "Die 3 Häufigsten Fragen Vor Der Bestätigung",
+    bullets: [
+      "Mietwohnung? Montage an Stein/Holz in 15 Min. oder völlig bohrfrei mit dem 4-teiligen Leiterständer.",
+      "60 Tage Heimtest + 1 Jahr Garantie + kostenlose Glisson-Nackenschlinge inklusive.",
+      "Keine Online-Vorauszahlung: Nach Prüfung von Breite und Versand erhalten Sie unsere offiziellen Überweisungsdaten inkl. Rechnung (0 % EU-Zoll unter HS 9506.91).",
+    ],
+    ctaLabel: "Reservierung Bestätigen →",
+    helpLine: "Unsicher zwischen 26 cm und 30 cm? Antworten Sie einfach auf diese E-Mail oder per WhatsApp.",
+  },
+  pl: {
+    subject: (ref) => `Twoja rezerwacja Evminov jest zapisana (${ref})`,
+    tag: "Zapisana Rezerwacja i Wsparcie",
+    hello: "Cześć",
+    intro: (ref, product) =>
+      `Twoja rezerwacja <strong>${escapeMailHtml(ref)}</strong> na <strong>${escapeMailHtml(product)}</strong> jest zapisana (0 opłaty na stronie — oficjalne dane do przelewu wysyłamy po potwierdzeniu):`,
+    reassuranceTitle: "3 Rzeczy, Które Warto Wiedzieć Przed Potwierdzeniem",
+    bullets: [
+      "Wynajmowane mieszkanie? Montaż na ścianie albo całkowicie bez wiercenia na 4-częściowym stojaku.",
+      "60 dni testu w domu + 1 rok gwarancji + pętla Glissona gratis w zestawie.",
+      "Brak opłaty z góry online — po potwierdzeniu konfiguracji wyślemy oficjalne dane do płatności bezpośredniej i fakturę (0% cła w UE).",
+    ],
+    ctaLabel: "Potwierdź Rezerwację →",
+    helpLine: "Pomóc w wyborze 26 cm czy 30 cm? Odpisz bezpośrednio na tego maila lub napisz na WhatsApp.",
+  },
+  nl: {
+    subject: (ref) => `Uw Evminov-reservering staat nog klaar (${ref})`,
+    tag: "Opgeslagen Reservering & Advies",
+    hello: "Hallo",
+    intro: (ref, product) =>
+      `Uw reservering <strong>${escapeMailHtml(ref)}</strong> voor <strong>${escapeMailHtml(product)}</strong> is bewaard (€0/$ online afgeschreven — officiële betaalgegevens volgen na bevestiging):`,
+    reassuranceTitle: "3 Punten Voor Uw Bevestiging",
+    bullets: [
+      "Huurwoning? Snelle muurmontage of 100% boorvrij met de 4-delige ladderstandaard.",
+      "60 dagen thuis uitproberen + 1 jaar garantie + gratis Glisson-neklus meegeleverd.",
+      "Geen online vooruitbetaling: na controle van maat en bezorging ontvangt u de officiële directe betaalgegevens en factuur (0% EU-invoerrechten HS 9506.91).",
+    ],
+    ctaLabel: "Reservering Bevestigen →",
+    helpLine: "Twijfelt u tussen 26 cm of 30 cm? Beantwoord deze e-mail of stuur een WhatsApp-bericht.",
+  },
+  uk: {
+    subject: (ref) => `Ваше бронювання Профілактора Євмінова збережено (${ref})`,
+    tag: "Збережене замовлення та консультація",
+    hello: "Вітаємо",
+    intro: (ref, product) =>
+      `Ваше бронювання <strong>${escapeMailHtml(ref)}</strong> на <strong>${escapeMailHtml(product)}</strong> збережене. Оплата зараз на сайті не списується — офіційні прямі реквізити ми надсилаємо після підтвердження замовлення та підбору:`,
+    reassuranceTitle: "3 речі, які найчастіше запитують перед підтвердженням",
+    bullets: [
+      "Орендоване житло? Монтаж займає 15 хв або взагалі без свердління зі стійкою-драбинкою з 4 частин.",
+      "60 днів домашнього тесту + 1 рік заводської гарантії + петля Гліссона у подарунок.",
+      "0 передоплати на сайті — після узгодження ширини й доставки менеджер надішле офіційні прямі реквізити на email або в WhatsApp / Telegram.",
+    ],
+    ctaLabel: "Підтвердити замовлення →",
+    helpLine: "Потрібна підказка між 26 см і 30 см чи прямі реквізити? Просто відповідайте на цей лист або пишіть у WhatsApp / Telegram.",
+  },
+  ru: {
+    subject: (ref) => `Ваша бронь Профилактора Евминова сохранена (${ref})`,
+    tag: "Сохранённый заказ и консультация",
+    hello: "Здравствуйте",
+    intro: (ref, product) =>
+      `Ваш заказ <strong>${escapeMailHtml(ref)}</strong> на <strong>${escapeMailHtml(product)}</strong> сохранён. Оплата на сайте сейчас не списывается — официальные прямые реквизиты мы отправляем после подтверждения заказа:`,
+    reassuranceTitle: "3 главных вопроса перед подтверждением",
+    bullets: [
+      "Съёмное жильё? Крепится на стену за 15 мин или ставится без единого отверстия на стойку-лесенку.",
+      "60 дней домашнего теста + 1 год гарантии + петля Глиссона в подарок.",
+      "Без предоплаты на сайте — после согласования ширины и доставки менеджер отправит официальные прямые реквизиты на email или в WhatsApp / Telegram.",
+    ],
+    ctaLabel: "Подтвердить заказ →",
+    helpLine: "Нужна помощь с выбором ширины (26 см или 30 см) или реквизитами для оплаты? Ответьте на это письмо или напишите в WhatsApp / Telegram.",
+  },
+};
+
+export function getAbandonedCheckoutEmailCopy(
+  lang: EmailLocale,
+  _cfg: { isCanada: boolean; isEurope: boolean; isUkraine: boolean }
+): AbandonedCheckoutCopy {
+  return ABANDONED_CHECKOUT_COPY[lang] || ABANDONED_CHECKOUT_COPY.en;
+}
+
+export function buildAbandonedCheckoutHtml(params: {
+  lang: EmailLocale;
+  cfg: {
+    isCanada: boolean;
+    isEurope: boolean;
+    isUkraine: boolean;
+    brandHeader: string;
+    supportEmail: string;
+  };
+  customerName: string;
+  orderRef: string;
+  productName: string;
+  resumeOrderUrl: string;
+}): string {
+  const { lang, cfg, customerName, orderRef, productName, resumeOrderUrl } = params;
+  const c = getAbandonedCheckoutEmailCopy(lang, cfg);
+  const contacts = getRegionalSupportContacts(cfg);
+
+  return `
+    <div lang="${lang}" style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+      <div style="background:#0b1f3a;color:#fff;padding:24px;">
+        <h1 style="margin:0;font-size:20px;">${escapeMailHtml(cfg.brandHeader)}</h1>
+        <p style="margin:6px 0 0;font-size:12px;color:#34d399;">${escapeMailHtml(c.tag)} • ${escapeMailHtml(orderRef)}</p>
+      </div>
+      <div style="padding:24px;color:#1e293b;font-size:14px;line-height:1.6;">
+        <p>${escapeMailHtml(c.hello)} ${escapeMailHtml(customerName)},</p>
+        <p>${c.intro(orderRef, productName)}</p>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:16px 18px;margin:16px 0;">
+          <div style="font-size:14px;font-weight:800;color:#0f172a;margin-bottom:8px;">${escapeMailHtml(c.reassuranceTitle)}</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;">
+            ${c.bullets.map((b) => `<li style="margin-bottom:6px;">${escapeMailHtml(b)}</li>`).join("")}
+          </ul>
+        </div>
+        <p style="margin:20px 0;">
+          <a href="${escapeMailHtml(resumeOrderUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 20px;border-radius:10px;">${escapeMailHtml(c.ctaLabel)}</a>
+        </p>
+        <p style="font-size:13px;color:#475569;">${escapeMailHtml(c.helpLine)}</p>
         <p style="font-size:12px;color:#64748b;">Evminov Spine Systems • WhatsApp: ${escapeMailHtml(contacts.phoneDisplay)} • Telegram: ${escapeMailHtml(contacts.tgLabel)} • ${escapeMailHtml(cfg.supportEmail)}</p>
       </div>
     </div>

@@ -17,6 +17,7 @@ import {
   normalizeEmailLocale,
   resolveUserPreferredEmailLocale,
 } from "../../_lib/email-i18n";
+import { dispatchServerPurchase } from "../../_lib/server-analytics";
 import { escapeHtml } from "../submit-order";
 
 const VALID_STATUSES = new Set([
@@ -454,6 +455,67 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
       fallbackLang: existing.locale,
       isUkraine: emailCfg.isUkraine,
     });
+
+    // Server-side purchase attribution when operator confirms direct payment (status -> 'paid')
+    if (
+      prevStatus !== "paid" &&
+      nextStatus === "paid" &&
+      String(existing.mode || "order_reservation") === "order_reservation"
+    ) {
+      const existingPurchaseEvent = await env.DB.prepare(
+        `SELECT id FROM order_events
+         WHERE order_id = ?
+           AND event_type IN ('stripe_payment_succeeded', 'manual_purchase_tracked')
+         LIMIT 1`
+      )
+        .bind(orderId)
+        .first<{ id: string }>();
+
+      if (!existingPurchaseEvent) {
+        const orderRefPaid = String(existing.order_ref || "");
+        const purchaseCurrency: "USD" | "CAD" | "EUR" | "UAH" = emailCfg.isUkraine
+          ? "UAH"
+          : emailCfg.isEurope
+          ? "EUR"
+          : emailCfg.isCanada
+          ? "CAD"
+          : "USD";
+
+        await env.DB.prepare(
+          `INSERT INTO order_events (id, order_id, event_type, status, message, author_role, author_name, created_at)
+           VALUES (?, ?, 'manual_purchase_tracked', 'paid', ?, 'system', 'Purchase Attribution', ?)`
+        )
+          .bind(
+            crypto.randomUUID(),
+            orderId,
+            `Server-side purchase tracked (${purchaseCurrency} ${nextTotal.toFixed(2)}).`,
+            nowIso
+          )
+          .run();
+
+        await dispatchServerPurchase({
+          request,
+          env,
+          isCanada: emailCfg.isCanada,
+          isEurope: emailCfg.isEurope,
+          isUkraine: emailCfg.isUkraine,
+          siteOrigin: emailCfg.siteOrigin,
+          orderRef: orderRefPaid,
+          mode: "stripe_paid",
+          productSlug: nextProductSlug || "evminov-board",
+          productName: nextProductName || "Evminov Board",
+          totalUsd: nextTotal,
+          currency: purchaseCurrency,
+          email: customerEmail,
+          phone: nextPhone,
+          name: nextName,
+          notes: nextCustomerNotes,
+          locale: effectiveLang,
+          shipping: nextShippingMethod || "direct",
+          stateOrCountry: nextState,
+        });
+      }
+    }
     if (notifyCustomer && emailCfg.apiKey && customerEmail) {
       const orderRef = String(existing.order_ref || "");
       const mode = String(existing.mode || "order_reservation");

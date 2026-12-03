@@ -9,7 +9,7 @@ import { getLocalizedComparison } from "@/i18n/locales/comparisons-i18n";
 import { getLocalizedCondition } from "@/i18n/locales/conditions-i18n";
 import { getLocalizedGuide } from "@/i18n/locales/guides-i18n";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { getLocalizedHref } from "@/lib/url";
 import { calculateHsaPrice, formatKlarnaBiWeekly, formatUSD } from "@/lib/physics";
 import { COMPARISONS } from "@/data/comparisons";
@@ -87,6 +87,17 @@ const HERO_VIDEO_TEASER: Record<
     subtitle: "Реальные упражнения головой вверх и установка дома",
     badge: "2 Видео • 4:15",
   },
+};
+
+const DIRECT_PAYMENT_HERO_NOTE: Record<Locale, string> = {
+  en: "$0 due today • Direct payment details after confirmation",
+  es: "$0 hoy • Datos de pago directo tras confirmar",
+  fr: "0 $ aujourd'hui • Coordonnées de paiement après confirmation",
+  de: "0 $ heute • Zahlungsdaten nach Bestätigung",
+  pl: "0 zł/USD dziś • Dane do płatności po potwierdzeniu",
+  nl: "$0 vandaag • Betaalgegevens na bevestiging",
+  uk: "0 ₴ передоплати • Прямі реквізити після підтвердження",
+  ru: "Без предоплаты • Прямые реквизиты после подтверждения",
 };
 
 export function HomePageContent({ lang }: { lang: Locale }) {
@@ -260,10 +271,14 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                       ~{formatUSD(minHsaNet, lang)}
                     </strong>
                   </Link>
-                  <span>
-                    {h.klarnaNote}{" "}
-                    <strong className="text-white">{minInstallment}</strong>
-                  </span>
+                  {IS_ONLINE_PAYMENT_LIVE ? (
+                    <span>
+                      {h.klarnaNote}{" "}
+                      <strong className="text-white">{minInstallment}</strong>
+                    </span>
+                  ) : (
+                    <span>{DIRECT_PAYMENT_HERO_NOTE[lang]}</span>
+                  )}
                 </>
               )}
             </div>

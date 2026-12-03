@@ -9,9 +9,16 @@ import {
   extractMetaCookies,
   normalizePhoneForHash,
   sendGa4MeasurementEvent,
+  sendGa4PurchaseEvent,
   sendMetaCapiEvent,
   sha256Normalized,
 } from "../../functions/_lib/server-analytics";
+import {
+  onRequestPost as stripeWebhookPost,
+  verifyStripeSignature,
+} from "../../functions/api/stripe-webhook";
+import { onRequestPatch as adminOrdersPatch } from "../../functions/api/admin/orders";
+import { sha256Hex } from "../../functions/_lib/auth";
 
 describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JSON", () => {
   afterEach(() => {
@@ -434,11 +441,96 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
     expect(payload.data[0].custom_data).toMatchObject({
       currency: "USD",
       value: 565,
+      content_category: "Home Fitness & Stretching Equipment",
       lead_channel: "order_wizard",
     });
+
+    // Scrubs sensitive /conditions/* referer & diagnostic product labels for Meta 2026 compliance
+    const sensitiveReq = new Request("https://evminovusa.com/api/submit-order", {
+      method: "POST",
+      headers: {
+        referer:
+          "https://evminovusa.com/conditions/herniated-disc-l4-l5-l5-s1/?goal=sciatica",
+      },
+    });
+    const scrubbedRes = await sendMetaCapiEvent({
+      request: sensitiveReq,
+      env: {
+        META_PIXEL_ID: "1234567890",
+        META_CAPI_ACCESS_TOKEN: "meta_token_abc",
+      },
+      isCanada: false,
+      siteOrigin: "https://evminovusa.com",
+      orderRef: "EV-US9998",
+      mode: "stripe_paid",
+      productSlug: "3-piece-travel-board",
+      productName: "Sciatica & Hernia Relief Board",
+      totalUsd: 595,
+      currency: "USD",
+      email: "buyer@example.com",
+      phone: "",
+      name: "John Smith",
+      notes: "",
+      locale: "en",
+      shipping: "express",
+      stateOrCountry: "California (CA)",
+    });
+    expect(scrubbedRes).toEqual({ sent: true, status: 200 });
+    const scrubbedPayload = JSON.parse(String(fetchMock.mock.calls[1][1]?.body || "{}")) as {
+      data: Array<{
+        event_name: string;
+        event_source_url: string;
+        custom_data: Record<string, unknown>;
+      }>;
+    };
+    expect(scrubbedPayload.data[0].event_name).toBe("Purchase");
+    expect(scrubbedPayload.data[0].event_source_url).toBe("https://evminovusa.com/order/");
+    expect(scrubbedPayload.data[0].custom_data.content_name).toBe(
+      "Evminov Wooden Inclined Stretching Board"
+    );
+    expect(scrubbedPayload.data[0].custom_data.content_category).toBe(
+      "Home Fitness & Stretching Equipment"
+    );
+
+    // Strips query strings from safe product referer URLs
+    const cleanProductReq = new Request("https://evminovusa.com/api/submit-order", {
+      method: "POST",
+      headers: {
+        referer: "https://evminovusa.com/products/3-piece-travel-board/?utm_source=meta",
+      },
+    });
+    await sendMetaCapiEvent({
+      request: cleanProductReq,
+      env: {
+        META_PIXEL_ID: "1234567890",
+        META_CAPI_ACCESS_TOKEN: "meta_token_abc",
+      },
+      isCanada: false,
+      siteOrigin: "https://evminovusa.com",
+      orderRef: "EV-US9997",
+      mode: "order_reservation",
+      productSlug: "3-piece-travel-board",
+      productName: "3-Piece Folding Board",
+      totalUsd: 480,
+      currency: "USD",
+      email: "buyer@example.com",
+      phone: "",
+      name: "John Smith",
+      notes: "",
+      locale: "en",
+      shipping: "direct",
+      stateOrCountry: "California (CA)",
+    });
+    const cleanPayload = JSON.parse(String(fetchMock.mock.calls[2][1]?.body || "{}")) as {
+      data: Array<{ event_source_url: string; custom_data: Record<string, unknown> }>;
+    };
+    expect(cleanPayload.data[0].event_source_url).toBe(
+      "https://evminovusa.com/products/3-piece-travel-board/"
+    );
+    expect(cleanPayload.data[0].custom_data.content_name).toBe("3-Piece Folding Board");
   });
 
-  it("validates US and CA 1-click GTM container JSON schemas (exportFormatVersion 2)", () => {
+  it("validates US, CA, EU, and UA 1-click GTM container JSON schemas (exportFormatVersion 2)", () => {
     const specs = [
       {
         file: "directives/gtm-container-evminov-leadgen.json",
@@ -449,6 +541,16 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
         file: "directives/gtm-container-evminov-leadgen-ca.json",
         publicId: "GTM-MLRGFNCV",
         ga4Id: "G-C5BKFLJSWK",
+      },
+      {
+        file: "directives/gtm-container-evminov-leadgen-eu.json",
+        publicId: "GTM-NKCTD2XB",
+        ga4Id: "G-YW103J2P86",
+      },
+      {
+        file: "directives/gtm-container-evminov-leadgen-ua.json",
+        publicId: "GTM-TQ3RZ5L8",
+        ga4Id: "G-83DKDDNTTK",
       },
     ];
 
@@ -485,5 +587,294 @@ describe("Server-Side Conversion Tracking (GA4 MP, Meta CAPI) & GTM Container JS
         expect(tag.firingTriggerId).toHaveLength(1);
       }
     }
+  });
+
+  it("verifies Stripe webhook HMAC signatures, updates D1 paid status idempotently, and fires GA4 purchase + Meta CAPI Purchase", async () => {
+    const secret = "whsec_test_secret_123";
+    const nowSec = Math.floor(Date.now() / 1000);
+    const payloadObj = {
+      id: "evt_test_1",
+      type: "checkout.session.completed",
+      data: {
+        object: {
+          id: "cs_test_1",
+          amount_total: 59500,
+          currency: "usd",
+          payment_intent: "pi_test_99",
+          customer_details: {
+            email: "paidbuyer@example.com",
+            name: "Alex Morgan",
+            phone: "+17473060140",
+          },
+          metadata: {
+            order_ref: "EV-STRIPE-01",
+          },
+        },
+      },
+    };
+    const rawBody = JSON.stringify(payloadObj);
+
+    const signStripe = async (ts: number, body: string): Promise<string> => {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const mac = await crypto.subtle.sign(
+        "HMAC",
+        key,
+        enc.encode(`${ts}.${body}`)
+      );
+      const hex = Array.from(new Uint8Array(mac))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+      return `t=${ts},v1=${hex}`;
+    };
+
+    const validSig = await signStripe(nowSec, rawBody);
+    expect(await verifyStripeSignature(rawBody, validSig, secret, nowSec)).toBe(true);
+    expect(await verifyStripeSignature(`${rawBody} `, validSig, secret, nowSec)).toBe(false);
+    const expiredSig = await signStripe(nowSec - 600, rawBody);
+    expect(await verifyStripeSignature(rawBody, expiredSig, secret, nowSec)).toBe(false);
+
+    // Direct GA4 MP purchase helper verification
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ events_received: 1 }), { status: 200 }));
+
+    const ga4PurchaseRes = await sendGa4PurchaseEvent({
+      request: new Request("https://evminovusa.com/api/stripe-webhook", { method: "POST" }),
+      env: { GA4_API_SECRET: "secret_us_purchase" },
+      isCanada: false,
+      siteOrigin: "https://evminovusa.com",
+      orderRef: "EV-STRIPE-01",
+      mode: "stripe_paid",
+      productSlug: "3-piece-travel-board",
+      productName: "3-Piece Folding Board",
+      totalUsd: 595,
+      currency: "USD",
+      email: "paidbuyer@example.com",
+      phone: "",
+      name: "Alex Morgan",
+      notes: "Attribution: channel=paid_search | source=google",
+      locale: "en",
+      shipping: "express",
+      stateOrCountry: "California (CA)",
+    });
+    expect(ga4PurchaseRes.sent).toBe(true);
+    const ga4Body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body || "{}")) as {
+      events: Array<{ name: string; params: Record<string, unknown> }>;
+    };
+    expect(ga4Body.events[0].name).toBe("purchase");
+    expect(ga4Body.events[0].params.value).toBe(595);
+    expect(ga4Body.events[0].params.transaction_id).toBe("EV-STRIPE-01");
+
+    fetchMock.mockClear();
+
+    // End-to-end stripe-webhook D1 update + idempotent deduplication
+    let alreadyPaid = false;
+    const dbCalls: Array<{ sql: string; args: unknown[] }> = [];
+    const mockDb = {
+      prepare(sql: string) {
+        return {
+          bind(...args: unknown[]) {
+            return {
+              async first() {
+                if (sql.includes("FROM orders")) {
+                  return {
+                    id: "ord_stripe_1",
+                    order_ref: "EV-STRIPE-01",
+                    customer_name: "Alex Morgan",
+                    customer_email: "paidbuyer@example.com",
+                    customer_phone: "+17473060140",
+                    product_slug: "3-piece-travel-board",
+                    product_name: "3-Piece Folding Board",
+                    shipping_method: "express",
+                    state_or_country: "California (CA)",
+                    customer_notes: "",
+                    locale: "en",
+                    total_usd: 595,
+                  };
+                }
+                if (sql.includes("FROM order_events")) {
+                  return alreadyPaid ? { id: "evt_paid_1" } : null;
+                }
+                return null;
+              },
+              async run() {
+                dbCalls.push({ sql, args });
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+
+    const webhookRes = await stripeWebhookPost({
+      request: new Request("https://evminovusa.com/api/stripe-webhook", {
+        method: "POST",
+        headers: { "stripe-signature": validSig },
+        body: rawBody,
+      }),
+      env: {
+        DB: mockDb,
+        STRIPE_WEBHOOK_SECRET: secret,
+        GA4_API_SECRET: "secret_us",
+        META_PIXEL_ID: "1234567890",
+        META_CAPI_ACCESS_TOKEN: "meta_token",
+      },
+    } as unknown as Parameters<typeof stripeWebhookPost>[0]);
+
+    expect(webhookRes.status).toBe(200);
+    const webhookJson = (await webhookRes.json()) as {
+      received: boolean;
+      paid?: boolean;
+      value?: number;
+    };
+    expect(webhookJson.received).toBe(true);
+    expect(webhookJson.paid).toBe(true);
+    expect(webhookJson.value).toBe(595);
+    expect(dbCalls.some((c) => c.sql.includes("UPDATE orders SET status = 'paid'"))).toBe(true);
+    expect(dbCalls.some((c) => c.sql.includes("stripe_payment_succeeded"))).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2); // GA4 MP purchase + Meta CAPI Purchase
+
+    // Duplicate webhook delivery skips DB writes & analytics cleanly
+    alreadyPaid = true;
+    fetchMock.mockClear();
+    const dupRes = await stripeWebhookPost({
+      request: new Request("https://evminovusa.com/api/stripe-webhook", {
+        method: "POST",
+        headers: { "stripe-signature": validSig },
+        body: rawBody,
+      }),
+      env: {
+        DB: mockDb,
+        STRIPE_WEBHOOK_SECRET: secret,
+      },
+    } as unknown as Parameters<typeof stripeWebhookPost>[0]);
+    const dupJson = (await dupRes.json()) as { deduplicated?: boolean };
+    expect(dupJson.deduplicated).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fires GA4 purchase and Meta CAPI Purchase once when admin confirms direct payment (new -> paid)", async () => {
+    const rawSession = "admin-manual-paid-token";
+    const sessionHash = await sha256Hex(rawSession);
+    let purchaseAlreadyTracked = false;
+    const dbWrites: Array<{ sql: string; args: unknown[] }> = [];
+
+    const mockDb = {
+      prepare(sql: string) {
+        return {
+          bind(...args: unknown[]) {
+            return {
+              async first() {
+                if (sql.includes("FROM sessions s")) {
+                  if (args[0] !== sessionHash) return null;
+                  return {
+                    id: "adm-1",
+                    email: "admin@evminovusa.com",
+                    name: "Admin",
+                    phone: "",
+                    password_hash: null,
+                    google_id: null,
+                    avatar_url: null,
+                    role: "admin",
+                    locale: "en",
+                    created_at: "2026-12-01T00:00:00Z",
+                    last_login_at: "2026-12-01T00:00:00Z",
+                  };
+                }
+                if (sql.includes("FROM orders WHERE id = ?")) {
+                  return {
+                    id: "ord_manual_1",
+                    order_ref: "EV-DIRECT-77",
+                    mode: "order_reservation",
+                    status: purchaseAlreadyTracked ? "confirmed" : "new",
+                    customer_name: "David",
+                    customer_email: "david@example.com",
+                    customer_phone: "+17473060140",
+                    product_slug: "3-piece-travel-board",
+                    product_name: "3-Piece Folding Board",
+                    finish: "Light Natural Pine",
+                    shipping_method: "direct",
+                    include_stand: 0,
+                    include_hsa_doc: 1,
+                    total_usd: 480,
+                    state_or_country: "California (CA)",
+                    address: "100 Main St",
+                    customer_notes: "",
+                    locale: "en",
+                  };
+                }
+                if (sql.includes("manual_purchase_tracked")) {
+                  return purchaseAlreadyTracked ? { id: "evt_manual_1" } : null;
+                }
+                return null;
+              },
+              async all() {
+                return { results: [] };
+              },
+              async run() {
+                dbWrites.push({ sql, args });
+                return { success: true };
+              },
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ events_received: 1 }), { status: 200 }));
+
+    const res1 = await adminOrdersPatch({
+      request: new Request("https://evminovusa.com/api/admin/orders", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `evminov_session=${rawSession}`,
+        },
+        body: JSON.stringify({ id: "ord_manual_1", status: "paid" }),
+      }),
+      env: {
+        DB: mockDb,
+        GA4_API_SECRET: "secret_us",
+        META_PIXEL_ID: "1234567890",
+        META_CAPI_ACCESS_TOKEN: "meta_token",
+      },
+    } as unknown as Parameters<typeof adminOrdersPatch>[0]);
+
+    expect(res1.status).toBe(200);
+    expect(dbWrites.some((w) => w.sql.includes("manual_purchase_tracked"))).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2); // GA4 MP purchase + Meta CAPI Purchase
+
+    // Repeat transition after prior tracking does not duplicate server purchase
+    purchaseAlreadyTracked = true;
+    fetchMock.mockClear();
+    const res2 = await adminOrdersPatch({
+      request: new Request("https://evminovusa.com/api/admin/orders", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: `evminov_session=${rawSession}`,
+        },
+        body: JSON.stringify({ id: "ord_manual_1", status: "paid" }),
+      }),
+      env: {
+        DB: mockDb,
+        GA4_API_SECRET: "secret_us",
+        META_PIXEL_ID: "1234567890",
+        META_CAPI_ACCESS_TOKEN: "meta_token",
+      },
+    } as unknown as Parameters<typeof adminOrdersPatch>[0]);
+
+    expect(res2.status).toBe(200);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

@@ -1,0 +1,79 @@
+name: Automated Abandoned Checkout Recovery & Post-Delivery Review Followups
+
+on:
+  schedule:
+    # Runs every 4 hours to recover pending checkouts (2h+) and trigger daily 14-day review requests
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      followup_type:
+        description: "Follow-up batch type to trigger across all 4 regions"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - abandoned_checkout
+          - review_request
+
+jobs:
+  dispatch-followups:
+    runs-on: ubuntu-24.04
+    env:
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      DISPATCH_TYPE: ${{ github.event.inputs.followup_type || 'both' }}
+    steps:
+      - name: Run 4-region recovery & review follow-up batches
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET is not configured in GitHub repository secrets yet; skipping API calls cleanly."
+            exit 0
+          fi
+
+          ORIGINS=(
+            "https://evminovusa.com"
+            "https://evminovcanada.com"
+            "https://evminov.shop"
+            "https://evminovsboard.kyiv.ua"
+          )
+
+          UTC_HOUR=$(date -u +"%H")
+          RUN_ABANDONED="false"
+          RUN_REVIEW="false"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$DISPATCH_TYPE" = "abandoned_checkout" ] || [ "$DISPATCH_TYPE" = "both" ]; then
+              RUN_ABANDONED="true"
+            fi
+            if [ "$DISPATCH_TYPE" = "review_request" ] || [ "$DISPATCH_TYPE" = "both" ]; then
+              RUN_REVIEW="true"
+            fi
+          else
+            RUN_ABANDONED="true"
+            # Run post-delivery review batch once daily during the 12:00–15:59 UTC window
+            if [ "$UTC_HOUR" -ge 12 ] && [ "$UTC_HOUR" -lt 16 ]; then
+              RUN_REVIEW="true"
+            fi
+          fi
+
+          for ORIGIN in "${ORIGINS[@]}"; do
+            if [ "$RUN_ABANDONED" = "true" ]; then
+              echo ">>> Abandoned checkout recovery: $ORIGIN"
+              curl -sS -f -X POST "$ORIGIN/api/admin/followups" \
+                -H "Authorization: Bearer $CRON_SECRET" \
+                -H "Content-Type: application/json" \
+                -d '{"batch":true,"followupType":"abandoned_checkout","minHoursPending":2}' \
+                || echo "Warning: abandoned_checkout batch failed for $ORIGIN"
+              echo ""
+            fi
+
+            if [ "$RUN_REVIEW" = "true" ]; then
+              echo ">>> Post-delivery review request: $ORIGIN"
+              curl -sS -f -X POST "$ORIGIN/api/admin/followups" \
+                -H "Authorization: Bearer $CRON_SECRET" \
+                -H "Content-Type: application/json" \
+                -d '{"batch":true,"followupType":"review_request","minDaysDelivered":14}' \
+                || echo "Warning: review_request batch failed for $ORIGIN"
+              echo ""
+            fi
+          done

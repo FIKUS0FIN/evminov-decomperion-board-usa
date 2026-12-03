@@ -32,6 +32,7 @@ const EU_MERCHANT_COUNTRIES = [
   "NO",
   "DK",
   "GB",
+  "IL",
 ] as const;
 
 const FEED_COPY: Record<

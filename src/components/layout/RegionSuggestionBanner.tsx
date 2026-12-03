@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Globe2, X } from "lucide-react";
 import { Locale } from "@/i18n/types";
-import { IS_CANADA, IS_EUROPE, IS_UKRAINE, type SiteRegion } from "@/lib/region-config";
+import { EU_ORIGIN, IS_CANADA, IS_EUROPE, IS_UKRAINE, type SiteRegion } from "@/lib/region-config";
 import { getCrossRegionStoreUrl, getRegionalHreflang } from "@/lib/url";
 import { sendGTMEvent } from "@/lib/gtm";
+
+type SuggestedDestination = SiteRegion | "IL";
 
 const GEO_BANNER_DISMISSED_KEY = "evminov_geo_banner_dismissed";
 const BOT_UA_RE = /bot|crawl|spider|googlebot|bingbot|slurp|duckduckbot/i;
@@ -27,6 +29,8 @@ interface BannerCopy {
   toEuropeCta: string;
   toUkraineText: string;
   toUkraineCta: string;
+  toIsraelText: string;
+  toIsraelCta: string;
   dismissAria: string;
 }
 
@@ -44,6 +48,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Shopping from Ukraine? Switch to our Ukrainian store for UAH pricing, 3–5 business day delivery & Kyiv/Odesa support.",
     toUkraineCta: "🇺🇦 Switch to evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "מזמינים מישראל? עברו לעמוד הישראלי בעברית (EUR) למשלוח אווירי של 9–14 ימי עסקים והוראות התקנה לקיר בטון/ממ״ד.",
+    toIsraelCta: "🇮🇱 מעבר לאתר ישראל בעברית (evminov.shop/he/)",
     dismissAria: "Dismiss store region suggestion",
   },
   es: {
@@ -59,6 +66,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "¿Compras desde Ucrania? Cambia a nuestra tienda ucraniana con precios en UAH (₴) y entrega en 3–5 días hábiles.",
     toUkraineCta: "🇺🇦 Ir a evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "¿Compras desde Israel? Visita nuestra página en hebreo (EUR) con envío aéreo de 9–14 días hábiles e información para paredes de hormigón.",
+    toIsraelCta: "🇮🇱 Ir a evminov.shop/he/ (Hebreo / EUR)",
     dismissAria: "Cerrar sugerencia de tienda regional",
   },
   fr: {
@@ -74,6 +84,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Vous commandez depuis l'Ukraine ? Passez à notre boutique ukrainienne en UAH (₴) avec livraison sous 3–5 jours ouvrés.",
     toUkraineCta: "🇺🇦 Aller sur evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Vous commandez depuis Israël ? Accédez à notre page en hébreu (EUR) avec livraison aérienne 9–14 jours ouvrés.",
+    toIsraelCta: "🇮🇱 Aller sur evminov.shop/he/ (Hébreu / EUR)",
     dismissAria: "Fermer la suggestion de boutique régionale",
   },
   de: {
@@ -89,6 +102,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Sie bestellen aus der Ukraine? Wechseln Sie in unseren Ukraine-Shop mit UAH-Preisen (₴) & 3–5 Werktagen Versand.",
     toUkraineCta: "🇺🇦 Zu evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Sie bestellen aus Israel? Wechseln Sie zu unserer hebräischen Seite (EUR) mit 9–14 Werktagen Luftkurier.",
+    toIsraelCta: "🇮🇱 Zu evminov.shop/he/ (Hebräisch / EUR)",
     dismissAria: "Regionale Shop-Empfehlung schließen",
   },
   pl: {
@@ -104,6 +120,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Zamawiasz z Ukrainy? Przejdź do sklepu ukraińskiego z cenami w UAH (₴) i dostawą w 3–5 dni roboczych.",
     toUkraineCta: "🇺🇦 Przejdź na evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Zamawiasz z Izraela? Przejdź do strony po hebrajsku (EUR) z wysyłką lotniczą w 9–14 dni roboczych.",
+    toIsraelCta: "🇮🇱 Przejdź na evminov.shop/he/ (Hebrajski / EUR)",
     dismissAria: "Zamknij sugestię sklepu regionalnego",
   },
   nl: {
@@ -119,6 +138,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Bestelt u vanuit Oekraïne? Schakel naar onze Oekraïense winkel voor UAH-prijzen (₴) en levering binnen 3–5 werkdagen.",
     toUkraineCta: "🇺🇦 Ga naar evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Bestelt u vanuit Israël? Ga naar onze Hebreeuwse pagina (EUR) voor luchtkoerier binnen 9–14 werkdagen.",
+    toIsraelCta: "🇮🇱 Ga naar evminov.shop/he/ (Hebreeuws / EUR)",
     dismissAria: "Suggestie voor regionale winkel sluiten",
   },
   uk: {
@@ -134,6 +156,9 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Замовляєте з України? Перейдіть на український сайт: прямі ціни в гривнях (від 9 550 ₴), доставка 3–5 робочих днів та самовивіз у Києві й Одесі.",
     toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Замовляєте з Ізраїлю? Перейдіть на ізраїльську версію івритом (EUR) з авіадоставкою 9–14 робочих днів і кріпленням під бетон/мамад.",
+    toIsraelCta: "🇮🇱 Перейти на evminov.shop/he/ (Ізраїль • EUR)",
     dismissAria: "Закрити підказку регіонального магазину",
   },
   ru: {
@@ -149,13 +174,16 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     toUkraineText:
       "Заказываете из Украины? Переключитесь на украинский сайт: прямые цены в гривнах (от 9 550 ₴), доставка 3–5 рабочих дней и самовывоз в Киеве и Одессе.",
     toUkraineCta: "🇺🇦 Перейти на evminovsboard.kyiv.ua (₴ UAH)",
+    toIsraelText:
+      "Заказываете из Израиля? Переключитесь на израильскую версию на иврите (EUR) с авиадоставкой 9–14 рабочих дней (TLV).",
+    toIsraelCta: "🇮🇱 Перейти на evminov.shop/he/ (Израиль • EUR)",
     dismissAria: "Закрыть подсказку регионального магазина",
   },
 };
 
 export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
   const pathname = usePathname() || "/";
-  const [suggestedRegion, setSuggestedRegion] = useState<SiteRegion | null>(null);
+  const [suggestedRegion, setSuggestedRegion] = useState<SuggestedDestination | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -185,6 +213,8 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
           setSuggestedRegion("CA");
         } else if (!IS_UKRAINE && country === "UA") {
           setSuggestedRegion("UA");
+        } else if (country === "IL" && (!IS_EUROPE || pathname === "/")) {
+          setSuggestedRegion("IL");
         } else if (!IS_EUROPE && EUROPEAN_COUNTRY_CODES.has(country)) {
           setSuggestedRegion("EU");
         } else if ((IS_CANADA || IS_EUROPE || IS_UKRAINE) && country === "US") {
@@ -198,12 +228,19 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [pathname]);
 
   if (!suggestedRegion) return null;
 
   const copy = BANNER_COPY[lang];
-  const targetHref = getCrossRegionStoreUrl(pathname, lang, suggestedRegion);
+  const targetHref =
+    suggestedRegion === "IL"
+      ? `${EU_ORIGIN}/he/`
+      : getCrossRegionStoreUrl(pathname, lang, suggestedRegion);
+  const targetHreflang =
+    suggestedRegion === "IL"
+      ? "he-IL"
+      : getRegionalHreflang(lang, suggestedRegion);
   const message =
     suggestedRegion === "CA"
       ? copy.toCanadaText
@@ -211,6 +248,8 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
       ? copy.toEuropeText
       : suggestedRegion === "UA"
       ? copy.toUkraineText
+      : suggestedRegion === "IL"
+      ? copy.toIsraelText
       : copy.toUsaText;
   const ctaLabel =
     suggestedRegion === "CA"
@@ -219,6 +258,8 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
       ? copy.toEuropeCta
       : suggestedRegion === "UA"
       ? copy.toUkraineCta
+      : suggestedRegion === "IL"
+      ? copy.toIsraelCta
       : copy.toUsaCta;
 
   const handleDismiss = () => {
@@ -263,7 +304,7 @@ export function RegionSuggestionBanner({ lang }: { lang: Locale }) {
 
         <a
           href={targetHref}
-          hrefLang={getRegionalHreflang(lang, suggestedRegion)}
+          hrefLang={targetHreflang}
           data-track-location="geo_suggestion_banner"
           onClick={() =>
             sendGTMEvent("geo_banner_switch", {

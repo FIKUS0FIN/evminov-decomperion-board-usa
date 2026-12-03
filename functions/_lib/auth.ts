@@ -10,6 +10,7 @@ export interface AuthEnv {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
   GA4_MEASUREMENT_ID?: string;
   GA4_MEASUREMENT_ID_CA?: string;
   GA4_MEASUREMENT_ID_EU?: string;

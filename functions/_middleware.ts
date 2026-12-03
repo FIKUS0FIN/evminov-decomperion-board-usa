@@ -60,13 +60,13 @@ export function resolveCrossDomainLocaleRedirect(
     if (/^\/es(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminovusa.com${canonicalPath}`;
     }
-    if (/^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)) {
+    if (/^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu|he)(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminov.shop${canonicalPath}`;
     }
   }
   if (
     lowerHost === "evminovusa.com" &&
-    /^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)
+    /^\/(?:de|pl|nl|it|cs|sk|ro|pt|sv|hu|he)(?:\/|$)/i.test(canonicalPath)
   ) {
     return `https://evminov.shop${canonicalPath}`;
   }
@@ -75,7 +75,7 @@ export function resolveCrossDomainLocaleRedirect(
       const stripped = canonicalPath.replace(/^\/uk(?=\/|$)/i, "") || "/";
       return `https://evminovsboard.kyiv.ua${stripped}`;
     }
-    if (/^\/(?:en|es|fr|de|pl|nl|it|cs|sk|ro|pt|sv|hu)(?:\/|$)/i.test(canonicalPath)) {
+    if (/^\/(?:en|es|fr|de|pl|nl|it|cs|sk|ro|pt|sv|hu|he)(?:\/|$)/i.test(canonicalPath)) {
       return `https://evminov.shop${canonicalPath}`;
     }
   }
@@ -317,7 +317,7 @@ export function localizeLlmsTxt(
       "> **Canonical Domain:** `https://evminov.shop/` (Europe, EU 27, UK & Switzerland — EUR)",
       "> **Regional Sister Stores:** `https://evminovusa.com/` (USA & Global USD) • `https://evminovcanada.com/` (Canada CAD) • `https://evminovsboard.kyiv.ua/` (Ukraine UAH)",
       "> **Full Languages (8):** English (`/`), German (`/de/`), Polish (`/pl/`), Dutch (`/nl/`), French (`/fr/`), Spanish (`/es/`), Ukrainian (`/uk/`), Russian (`/ru/`)",
-      "> **Native European Storefronts (7):** Italian (`/it/`), Czech (`/cs/`), Slovak (`/sk/`), Romanian (`/ro/`), Portuguese (`/pt/`), Swedish (`/sv/`), Hungarian (`/hu/`)",
+      "> **Native European & Israel Storefronts (8):** Italian (`/it/`), Czech (`/cs/`), Slovak (`/sk/`), Romanian (`/ro/`), Portuguese (`/pt/`), Swedish (`/sv/`), Hungarian (`/hu/`), Hebrew / Israel (`/he/`)",
       "> **Customs & Tax:** **0% EU Customs Duty** on folding 2-piece & 3-piece wooden conditioning boards under `HS 9506.91` (EU–Ukraine FTA). Itemized EUR invoice included.",
       "> **Dispatch & Origin:** `9 Kostolna Street, Kyiv, 01001, Ukraine` • Direct EU courier delivery in **1–2 weeks** (`€0` extra EU shipping surcharge on folding <=120 cm boards).",
       "> **Direct Support (WhatsApp & Telegram):** `+380 98 900 92 93` (`https://wa.me/380989009293` | `https://t.me/+380989009293`) • `support@evminov.shop` • `orders@evminov.shop`",

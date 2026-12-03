@@ -14,7 +14,7 @@ import {
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import { OFFICIAL_ACCESSORIES, PRODUCTS, ProductItem } from "@/data/products";
-import { IS_EUROPE, IS_UKRAINE } from "@/lib/region-config";
+import { IS_EUROPE, IS_ONLINE_PAYMENT_LIVE, IS_UKRAINE } from "@/lib/region-config";
 import { PRODUCT_RATING_SUMMARY } from "@/data/reviews";
 import {
   calculateHsaPrice,
@@ -96,6 +96,17 @@ const SCROLL_CONTROLS: Record<Locale, { left: string; right: string }> = {
   nl: { left: "Naar links scrollen", right: "Naar rechts scrollen" },
   uk: { left: "Прокрутити ліворуч", right: "Прокрутити праворуч" },
   ru: { left: "Прокрутить влево", right: "Прокрутить вправо" },
+};
+
+const DIRECT_PAYMENT_CARD_NOTE: Record<Locale, string> = {
+  en: "$0 charged today • Direct payment details sent after confirmation",
+  es: "$0 hoy • Datos de pago directo tras confirmar tu pedido",
+  fr: "0 $ facturé aujourd'hui • Coordonnées de paiement envoyées après validation",
+  de: "0 $ heute • Direkte Zahlungsdaten nach Bestellbestätigung",
+  pl: "0 opłaty dziś • Dane do płatności wyślemy po potwierdzeniu",
+  nl: "$0 vandaag • Directe betaalgegevens na bevestiging van bestelling",
+  uk: "Без передплати на сайті • Прямі реквізити надсилаємо після підтвердження",
+  ru: "Без предоплаты на сайте • Прямые реквизиты отправляем после подтверждения",
 };
 
 export function ProductCard({
@@ -346,7 +357,9 @@ export function ProductCard({
             </div>
             {!IS_EUROPE && !IS_UKRAINE && (
               <p className="mt-1.5 text-[11px] text-slate-500">
-                {ui.klarnaLabel} {formatKlarnaBiWeekly(product.directPriceUsd, lang)} {cc.klarnaAprSuffix}
+                {IS_ONLINE_PAYMENT_LIVE
+                  ? `${ui.klarnaLabel} ${formatKlarnaBiWeekly(product.directPriceUsd, lang)} ${cc.klarnaAprSuffix}`
+                  : DIRECT_PAYMENT_CARD_NOTE[lang]}
               </p>
             )}
           </div>

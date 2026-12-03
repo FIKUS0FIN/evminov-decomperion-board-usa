@@ -79,7 +79,7 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(alts["x-default"]).toBe("https://evminovusa.com/products/standard-pine-board/");
 
     const homeAlts = getHreflangAlternates("/");
-    expect(Object.keys(homeAlts)).toHaveLength(33);
+    expect(Object.keys(homeAlts)).toHaveLength(34);
     expect(homeAlts["it-IT"]).toBe("https://evminov.shop/it/");
     expect(homeAlts["it-CH"]).toBe("https://evminov.shop/it/");
     expect(homeAlts["cs-CZ"]).toBe("https://evminov.shop/cs/");
@@ -88,6 +88,7 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(homeAlts["pt-PT"]).toBe("https://evminov.shop/pt/");
     expect(homeAlts["sv-SE"]).toBe("https://evminov.shop/sv/");
     expect(homeAlts["hu-HU"]).toBe("https://evminov.shop/hu/");
+    expect(homeAlts["he-IL"]).toBe("https://evminov.shop/he/");
 
     expect(getRegionalHreflang("uk", "CA")).toBe("uk-CA");
     expect(getRegionalHreflang("uk", "UA")).toBe("uk-UA");
@@ -299,5 +300,26 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     } else {
       expect(regText).toContain("HSA/FSA");
     }
+  });
+
+  it("includes Israel (he RTL) storefront on EU platform and IL shipping destination", async () => {
+    const { EU_WAVE1_LOCALES, IS_ONLINE_PAYMENT_LIVE, isEuWave1Locale } = await import("@/lib/region-config");
+    const { EU_WAVE1_STOREFRONTS } = await import("@/data/eu-wave1-storefronts");
+    const { getEuCountryBySlug } = await import("@/data/eu-countries");
+    const { getHreflangAlternates } = await import("@/lib/url");
+
+    expect(IS_ONLINE_PAYMENT_LIVE).toBe(false);
+    expect(EU_WAVE1_LOCALES).toContain("he");
+    expect(isEuWave1Locale("he")).toBe(true);
+    expect(EU_WAVE1_STOREFRONTS.he.hreflangMain).toBe("he-IL");
+    expect(EU_WAVE1_STOREFRONTS.he.boards).toHaveLength(4);
+    expect(EU_WAVE1_STOREFRONTS.he.accessories).toHaveLength(8);
+
+    const ilCountry = getEuCountryBySlug("israel");
+    expect(ilCountry?.code).toBe("IL");
+    expect(ilCountry?.region).toBe("Mediterranean & Israel");
+
+    const homeAlternates = getHreflangAlternates("/");
+    expect(homeAlternates["he-IL"]).toBe("https://evminov.shop/he/");
   });
 });

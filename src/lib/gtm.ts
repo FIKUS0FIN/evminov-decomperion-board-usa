@@ -913,3 +913,25 @@ export function trackLeadEvent(options: {
   );
   setClarityTag("lead_channel", options.leadChannel);
 }
+
+const META_RESTRICTED_PATH_RE =
+  /(\/conditions\/|herniat|hernia|sciatica|ciatica|scoliosis|stenosis|bulging|spondylolisthesis|radiculopath|protrusion|\bpain\b)/i;
+
+export function getMetaSafePageContext(
+  pathname: string,
+  origin: string
+): {
+  meta_safe_url: string;
+  meta_health_restricted_path: boolean;
+  meta_content_category: string;
+} {
+  const cleanOrigin = (origin || "").replace(/\/+$/, "");
+  const cleanPath = (pathname || "/").split(/[?#]/)[0] || "/";
+  const isRestricted = META_RESTRICTED_PATH_RE.test(cleanPath);
+  const safePath = isRestricted ? "/products/" : cleanPath;
+  return {
+    meta_safe_url: cleanOrigin ? `${cleanOrigin}${safePath}` : safePath,
+    meta_health_restricted_path: isRestricted,
+    meta_content_category: "Home Fitness & Stretching Equipment",
+  };
+}

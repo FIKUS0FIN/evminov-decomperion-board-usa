@@ -79,6 +79,40 @@ const FINISH_PRESETS = [
   "Select Ukrainian Alder",
 ];
 
+function buildDirectPaymentDetailsTemplate(
+  ord: OrderRecord,
+  currency: string
+): string {
+  const ref = ord.order_ref || ord.id;
+  const prod = ord.product_name || "Evminov Board";
+  const total = Number(ord.total_usd || 0);
+  const amountLine = total > 0 ? `${total.toLocaleString("en-US")} ${currency}` : "—";
+  const loc = String(ord.locale || (IS_UKRAINE ? "uk" : "en")).toLowerCase();
+
+  if (loc === "uk") {
+    return `Вітаємо! Дякуємо за замовлення ${ref} (${prod}).\n\nСума до оплати: ${amountLine}.\nДоступні прямі реквізити для оплати (без комісії онлайн-еквайрингу):\n• [Вставте IBAN / карту / Zelle / SEPA реквізити]\n\nУ вартість включено 60 днів домашнього тесту, 1 рік гарантії виробника та офіційний інвойс. Після оплати надішліть, будь ласка, квитанцію у відповідь на цей лист або в WhatsApp/Telegram.`;
+  }
+  if (loc === "ru") {
+    return `Здравствуйте! Благодарим за заказ ${ref} (${prod}).\n\nСумма к оплате: ${amountLine}.\nПрямые реквизиты для оплаты:\n• [Вставьте IBAN / карту / Zelle / SEPA реквизиты]\n\nВ комплект входит 60 дней домашнего теста, гарантия 1 год и официальный инвойс. После перевода отправьте, пожалуйста, чек в ответ на это письмо или в WhatsApp/Telegram.`;
+  }
+  if (loc === "de") {
+    return `Hallo! Vielen Dank für Ihre Bestellung ${ref} (${prod}).\n\nGesamtbetrag: ${amountLine}.\nHier sind unsere offiziellen direkten Zahlungsdaten (inkl. Rechnung & 60 Tage Heimtest):\n• [IBAN / SEPA-Daten oder Zahlungslink einfügen]\n\nBitte senden Sie uns nach der Überweisung kurz den Beleg als Antwort auf diese E-Mail oder per WhatsApp.`;
+  }
+  if (loc === "es") {
+    return `¡Hola! Gracias por tu pedido ${ref} (${prod}).\n\nImporte total: ${amountLine}.\nAquí tienes nuestros datos oficiales de pago directo (incluye prueba de 60 días y factura):\n• [Insertar IBAN / Zelle / transferencia bancaria]\n\nPor favor responde a este correo o escríbenos por WhatsApp con el comprobante para confirmar el envío.`;
+  }
+  if (loc === "fr") {
+    return `Bonjour ! Merci pour votre commande ${ref} (${prod}).\n\nMontant total : ${amountLine}.\nVoici nos coordonnées officielles de paiement direct (essai 60 jours et facture détaillée inclus) :\n• [Insérer IBAN / SEPA / coordonnées bancaires]\n\nMerci de nous répondre avec la preuve de virement pour lancer l'expédition.`;
+  }
+  if (loc === "pl") {
+    return `Dzień dobry! Dziękujemy za zamówienie ${ref} (${prod}).\n\nKwota do zapłaty: ${amountLine}.\nOficjalne dane do płatności bezpośredniej (z fakturą i 60-dniowym testem):\n• [Wstaw numer konta / IBAN / SEPA]\n\nPo wykonaniu przelewu prosimy o przesłanie potwierdzenia w odpowiedzi na tego maila lub przez WhatsApp.`;
+  }
+  if (loc === "nl") {
+    return `Hallo! Bedankt voor uw bestelling ${ref} (${prod}).\n\nTotaalbedrag: ${amountLine}.\nHier zijn onze officiële directe betaalgegevens (inclusief factuur & 60 dagen thuisproef):\n• [IBAN / SEPA of bankgegevens invullen]\n\nStuur na betaling gerust een bevestiging als antwoord op deze e-mail of via WhatsApp.`;
+  }
+  return `Hello! Thank you for confirming your Evminov order ${ref} (${prod}).\n\nTotal amount: ${amountLine}.\nHere are our official direct payment details (includes 60-day home trial, 1-year warranty, and itemized invoice / HSA-FSA LMN receipt):\n• [Insert Zelle / ACH / Wire / SEPA direct payment details]\n\nOnce submitted, simply reply to this email or message us on WhatsApp with your confirmation screenshot so we can release dispatch immediately.`;
+}
+
 const QUICK_TEMPLATES = [
   {
     label: "США (лінійка + WhatsApp)",
@@ -455,6 +489,41 @@ export function AdminDashboard() {
     return { totalCount, newCount, shippedCount, activeRevenue };
   }, [realOrders]);
 
+  const growthKpis = useMemo(() => {
+    const paidConfirmedOrders = realOrders.filter((o) =>
+      ["paid", "in_production", "shipped", "delivered"].includes(o.status)
+    );
+    const paidRevenue = paidConfirmedOrders.reduce(
+      (acc, o) => acc + Number(o.total_usd || 0),
+      0
+    );
+    const aov =
+      paidConfirmedOrders.length > 0
+        ? Math.round(paidRevenue / paidConfirmedOrders.length)
+        : 0;
+    const leadToPaidCr =
+      realOrders.length > 0
+        ? Math.round((paidConfirmedOrders.length / realOrders.length) * 100)
+        : 0;
+    const nowMs = Date.now();
+    const abandonedPendingCount = realOrders.filter((o) => {
+      if (o.status !== "new" && o.status !== "operator_review") return false;
+      const ts = Date.parse(o.updated_at || o.created_at || "");
+      return Number.isFinite(ts) && nowMs - ts > 2 * 3_600_000;
+    }).length;
+    const b2bPartnerCount = planLeads.filter((o) =>
+      /\[B2B CLINIC|\[PARTNER AFFILIATE/i.test(String(o.customer_notes || ""))
+    ).length;
+    return {
+      paidCount: paidConfirmedOrders.length,
+      paidRevenue,
+      aov,
+      leadToPaidCr,
+      abandonedPendingCount,
+      b2bPartnerCount,
+    };
+  }, [realOrders, planLeads]);
+
   const openOrderEditor = (ord: OrderRecord) => {
     setSelectedOrder(ord);
     setEditStatus(ord.status || "new");
@@ -662,6 +731,81 @@ export function AdminDashboard() {
       void loadOrders();
     } catch (err) {
       setToast(err instanceof Error ? err.message : "Помилка надсилання запиту");
+    } finally {
+      setSendingFollowup(false);
+    }
+  };
+
+  const handleSendRecoveryEmail = async (orderId: string) => {
+    setSendingFollowup(true);
+    setToast(null);
+    try {
+      const res = await fetch("/api/admin/followups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ orderId, followupType: "abandoned_checkout" }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        sentCount?: number;
+        results?: Array<{ status?: string }>;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Не вдалося надіслати лист-повернення");
+      }
+      const firstStatus = data.results?.[0]?.status;
+      if (firstStatus === "already_sent") {
+        setToast("Лист-повернення для цього замовлення вже надсилався раніше.");
+      } else if (data.sentCount && data.sentCount > 0) {
+        setToast("📩 Лист-повернення з відповідями на часті запитання та підтвердженням бронювання надіслано!");
+      } else {
+        setToast("Лист не надіслано (перевірте налаштування Resend або email клієнта).");
+      }
+      void loadOrders();
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Помилка надсилання листа-повернення");
+    } finally {
+      setSendingFollowup(false);
+    }
+  };
+
+  const handleRunBatchFollowup = async (
+    followupType: "abandoned_checkout" | "review_request"
+  ) => {
+    setSendingFollowup(true);
+    setToast(null);
+    try {
+      const res = await fetch("/api/admin/followups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(
+          followupType === "abandoned_checkout"
+            ? { batch: true, followupType: "abandoned_checkout", minHoursPending: 2 }
+            : { batch: true, followupType: "review_request", minDaysDelivered: 14 }
+        ),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        sentCount?: number;
+        skippedCount?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Помилка масової відправки");
+      }
+      const label =
+        followupType === "abandoned_checkout"
+          ? "листів повернення (2+ год)"
+          : "запитів відгуку (14+ дн.)";
+      setToast(
+        `✅ Надіслано ${data.sentCount || 0} ${label} (пропущено: ${data.skippedCount || 0}).`
+      );
+      void loadOrders();
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Помилка масової відправки");
     } finally {
       setSendingFollowup(false);
     }
@@ -1013,6 +1157,71 @@ export function AdminDashboard() {
             <p className="mt-1 text-3xl font-black text-emerald-950">
               ${kpis.activeRevenue.toLocaleString("en-US")}
             </p>
+          </div>
+        </div>
+
+        {/* Growth KPI Scorecard Strip + Batch Follow-ups */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs shadow-xs">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div>
+              <span className="block text-[10px] font-bold uppercase text-slate-500">
+                Підтв. / Оплачено ({growthKpis.paidCount})
+              </span>
+              <span className="text-sm font-black text-emerald-800">
+                {growthKpis.paidRevenue.toLocaleString("en-US")} {SITE_CONFIG.currency}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-bold uppercase text-slate-500">
+                AOV (Сер. чек)
+              </span>
+              <span className="text-sm font-black text-slate-900">
+                {growthKpis.aov.toLocaleString("en-US")} {SITE_CONFIG.currency}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-bold uppercase text-slate-500">
+                Lead → Paid CR
+              </span>
+              <span className="text-sm font-black text-teal-800">
+                {growthKpis.leadToPaidCr}%
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-bold uppercase text-slate-500">
+                Зависли &gt; 2 год
+              </span>
+              <span className="text-sm font-black text-amber-800">
+                {growthKpis.abandonedPendingCount}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-bold uppercase text-slate-500">
+                B2B / Партнери
+              </span>
+              <span className="text-sm font-black text-indigo-800">
+                {growthKpis.b2bPartnerCount}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={sendingFollowup}
+              onClick={() => void handleRunBatchFollowup("abandoned_checkout")}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-teal-300 bg-teal-50 px-3 py-1.5 text-[11px] font-extrabold text-teal-950 transition hover:bg-teal-100 disabled:opacity-50"
+            >
+              <span>📩 Запустити масове повернення (Batch Recovery)</span>
+            </button>
+            <button
+              type="button"
+              disabled={sendingFollowup}
+              onClick={() => void handleRunBatchFollowup("review_request")}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] font-extrabold text-amber-950 transition hover:bg-amber-100 disabled:opacity-50"
+            >
+              <span>⭐ Масовий запит відгуків (14+ дн.)</span>
+            </button>
           </div>
         </div>
 
@@ -1849,6 +2058,20 @@ export function AdminDashboard() {
                     )}
 
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditCustomerMessage(
+                            buildDirectPaymentDetailsTemplate(
+                              selectedOrder,
+                              SITE_CONFIG.currency
+                            )
+                          )
+                        }
+                        className="rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1 text-[10px] font-extrabold text-emerald-950 hover:bg-emerald-100"
+                      >
+                        💳 Вставити шаблон прямих реквізитів
+                      </button>
                       {QUICK_TEMPLATES.map((tpl) => (
                         <button
                           key={tpl.label}
@@ -1905,6 +2128,22 @@ export function AdminDashboard() {
                       <span>{toast}</span>
                     </div>
                   )}
+
+                  {(selectedOrder.status === "new" ||
+                    selectedOrder.status === "pending" ||
+                    selectedOrder.status === "awaiting_payment") &&
+                    selectedOrder.mode === "order_reservation" && (
+                      <button
+                        type="button"
+                        disabled={sendingFollowup}
+                        onClick={() => void handleSendRecoveryEmail(selectedOrder.id)}
+                        className="w-full rounded-2xl border border-teal-300 bg-teal-50 py-2.5 text-xs font-black text-teal-950 transition hover:bg-teal-100 disabled:opacity-50"
+                      >
+                        {sendingFollowup
+                          ? "Надсилаємо лист-повернення..."
+                          : "📩 Надіслати лист-повернення (незавершене замовлення)"}
+                      </button>
+                    )}
 
                   {selectedOrder.status === "delivered" && (
                     <button

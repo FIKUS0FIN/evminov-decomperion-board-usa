@@ -45,6 +45,7 @@ import { UA_CITIES } from "@/data/ua-cities";
 import {
   IS_CANADA,
   IS_EUROPE,
+  IS_ONLINE_PAYMENT_LIVE,
   IS_UKRAINE,
   REGION_CONFIG,
   SITE_REGION,
@@ -85,6 +86,101 @@ const PROMO_UI_COPY: Record<
   nl: { toggle: "Heeft u een kortings- of vriendencode?", placeholder: "bijv. EVMINOV5 of EV-REF-...", apply: "Toepassen", applied: "Actief", invalid: "Ongeldige code", remove: "Verwijderen", discountLine: "Korting" },
   uk: { toggle: "Маєте промокод або реферальний код?", placeholder: "напр. EVMINOV5 або EV-REF-...", apply: "Застосувати", applied: "Застосовано", invalid: "Код не знайдено", remove: "Прибрати", discountLine: "Знижка за промокодом" },
   ru: { toggle: "Есть промокод или реферальный код?", placeholder: "напр. EVMINOV5 или EV-REF-...", apply: "Применить", applied: "Применён", invalid: "Код не найден", remove: "Убрать", discountLine: "Скидка по промокоду" },
+};
+
+const BUNDLE_PRESETS_COPY: Record<
+  Locale,
+  {
+    heading: string;
+    activeLabel: string;
+    zeroDrillTitle: string;
+    zeroDrillSub: string;
+    wallSafeTitle: string;
+    wallSafeSub: string;
+    travelTitle: string;
+    travelSub: string;
+  }
+> = {
+  en: {
+    heading: "1-Click Recommended Setup Kits",
+    activeLabel: "Active Kit",
+    zeroDrillTitle: "Zero-Drill Apartment Kit",
+    zeroDrillSub: "4-Piece Ladder Stand (no wall holes)",
+    wallSafeTitle: "Wall-Safe Home Studio Kit",
+    wallSafeSub: "Protective Wall Panel + Mounting Hooks",
+    travelTitle: "Travel & Closet Storage Kit",
+    travelSub: "Fitted Protective Carry Case Set",
+  },
+  es: {
+    heading: "Kits de Instalación en 1 Clic",
+    activeLabel: "Kit Activo",
+    zeroDrillTitle: "Kit Sin Taladrar (Alquiler)",
+    zeroDrillSub: "Soporte-Escalera de 4 Piezas",
+    wallSafeTitle: "Kit Estudio Pared Protegida",
+    wallSafeSub: "Panel Protector de Pared + Ganchos",
+    travelTitle: "Kit de Viaje y Almacenamiento",
+    travelSub: "Funda Protectora a Medida",
+  },
+  fr: {
+    heading: "Kits d'Installation en 1 Clic",
+    activeLabel: "Kit Actif",
+    zeroDrillTitle: "Kit Sans Perçage (Location)",
+    zeroDrillSub: "Support-Échelle 4 Pièces",
+    wallSafeTitle: "Kit Studio Mur Protégé",
+    wallSafeSub: "Panneau Mural + Crochets de Fixation",
+    travelTitle: "Kit Voyage & Rangement",
+    travelSub: "Housse de Transport Ajustée",
+  },
+  de: {
+    heading: "1-Klick Setup-Pakete",
+    activeLabel: "Aktiv",
+    zeroDrillTitle: "Ohne-Bohren Mietwohnungs-Kit",
+    zeroDrillSub: "4-teiliger Leiterständer",
+    wallSafeTitle: "Wandschutz Heimstudio-Kit",
+    wallSafeSub: "Wandschutzplatte + Stahlhaken",
+    travelTitle: "Reise- & Aufbewahrungs-Kit",
+    travelSub: "Passgenaues Tragetaschen-Set",
+  },
+  pl: {
+    heading: "Zestawy Startowe 1-Kliknięciem",
+    activeLabel: "Aktywny",
+    zeroDrillTitle: "Zestaw Bez Wiercenia",
+    zeroDrillSub: "4-częściowy stojak drabinkowy",
+    wallSafeTitle: "Zestaw Ochrony Ściany",
+    wallSafeSub: "Panel ścienny + Haki montażowe",
+    travelTitle: "Zestaw Podróżny i Pokrowiec",
+    travelSub: "Dopasowany pokrowiec ochronny",
+  },
+  nl: {
+    heading: "1-Klik Aanbevolen Sets",
+    activeLabel: "Actief",
+    zeroDrillTitle: "Zonder-Boren Huurwoning Set",
+    zeroDrillSub: "4-delige ladderstandaard",
+    wallSafeTitle: "Muurveilige Thuisstudio Set",
+    wallSafeSub: "Wandbeschermingspaneel + Haken",
+    travelTitle: "Reis- & Opbergset",
+    travelSub: "Op maat gemaakte draagtas",
+  },
+  uk: {
+    heading: "Готові комплекти в 1 клік",
+    activeLabel: "Обрано",
+    zeroDrillTitle: "Комплект «Без свердління стін»",
+    zeroDrillSub: "Підлогова стійка-драбинка (4 частини)",
+    wallSafeTitle: "Комплект «Захист стіни + студія»",
+    wallSafeSub: "Захисна панель на стіну + гачки",
+    travelTitle: "Комплект «Подорожі та зберігання»",
+    travelSub: "Фірмові захисні чохли",
+  },
+  ru: {
+    heading: "Готовые комплекты в 1 клик",
+    activeLabel: "Выбрано",
+    zeroDrillTitle: "Комплект «Без сверления стен»",
+    zeroDrillSub: "Напольная стойка-лесенка (4 части)",
+    wallSafeTitle: "Комплект «Защита стены + студия»",
+    wallSafeSub: "Защитная панель на стену + крючки",
+    travelTitle: "Комплект «Поездки и хранение»",
+    travelSub: "Фирменные защитные чехлы",
+  },
 };
 
 interface FastOrderCopy {
@@ -415,6 +511,130 @@ const EU_STRIPE_TRUST_COPY: Record<Locale, { title: string; subtitle: string }> 
   },
 };
 
+const DIRECT_PAYMENT_TRUST_COPY: Record<
+  Locale,
+  { usCa: { title: string; subtitle: string }; eu: { title: string; subtitle: string } }
+> = {
+  en: {
+    usCa: {
+      title: "$0 Charged Today — Direct Payment Details After Confirmation",
+      subtitle:
+        "Until the New Year, online card/Klarna checkout is paused. After you confirm your order, our coordinator verifies sizing & shipping and emails/WhatsApps official direct payment details plus your itemized HSA/FSA LMN receipt.",
+    },
+    eu: {
+      title: "€0 Charged Today — Direct Payment Details & 0% EU Duty (HS 9506.91)",
+      subtitle:
+        "Until the New Year, online card checkout is paused. After you confirm your order, our EU desk verifies delivery and sends official direct payment details (SEPA / bank transfer) + itemized EUR invoice.",
+    },
+  },
+  es: {
+    usCa: {
+      title: "$0 Cobrado Hoy — Datos de Pago Directo Tras Confirmar",
+      subtitle:
+        "Hasta Año Nuevo, el pago online con tarjeta/Klarna está en pausa. Al enviar el pedido verificamos tu talla y envío y te enviamos los datos oficiales de pago directo por correo y WhatsApp + recibo HSA/FSA.",
+    },
+    eu: {
+      title: "0 € Cobrados Hoy — Datos de Pago Directo y 0 % Arancel UE",
+      subtitle:
+        "Hasta Año Nuevo, el pago online con tarjeta está en pausa. Tras confirmar tu pedido te enviamos los datos oficiales para transferencia SEPA / pago directo y tu factura en EUR.",
+    },
+  },
+  fr: {
+    usCa: {
+      title: "0 $ Prélevé Aujourd'hui — Coordonnées de Paiement Après Confirmation",
+      subtitle:
+        "Jusqu'au Nouvel An, le paiement par carte/Klarna est en pause. Après validation, notre équipe confirme votre configuration et vous envoie les coordonnées bancaires officielles par e-mail/WhatsApp + facture détaillée.",
+    },
+    eu: {
+      title: "0 € Prélevé Aujourd'hui — Virement SEPA / Coordonnées Directes",
+      subtitle:
+        "Jusqu'au Nouvel An, le paiement en ligne par carte est en pause. Après confirmation, notre équipe UE vous envoie les coordonnées bancaires officielles et votre facture EUR (0 % droits UE).",
+    },
+  },
+  de: {
+    usCa: {
+      title: "0 $ Heute Fällig — Direkte Zahlungsdaten Nach Bestätigung",
+      subtitle:
+        "Bis Neujahr ist der Online-Karten-/Klarna-Checkout pausiert. Nach Ihrer Bestellung prüft unser Team Maße & Versand und sendet offizielle Überweisungsdaten per E-Mail/WhatsApp inkl. LMN-Rechnung.",
+    },
+    eu: {
+      title: "0 € Heute Fällig — Direkte Zahlungsdaten & 0 % EU-Zoll",
+      subtitle:
+        "Bis Neujahr ist der Online-Kartencheckout pausiert. Nach Ihrer Bestätigung sendet Ihnen unser EU-Team die offiziellen SEPA-/Zahlungsdaten und die EUR-Rechnung (HS 9506.91).",
+    },
+  },
+  pl: {
+    usCa: {
+      title: "0 Opłaty Dziś — Dane do Płatności po Potwierdzeniu",
+      subtitle:
+        "Do Nowego Roku płatność kartą/Klarna online jest wstrzymana. Po złożeniu zamówienia potwierdzamy dopasowanie i wysyłamy oficjalne dane do przelewu na e-mail i WhatsApp.",
+    },
+    eu: {
+      title: "0 € Opłaty Dziś — Przelew Bezpośredni i 0% Cła UE (HS 9506.91)",
+      subtitle:
+        "Do Nowego Roku płatność kartą online jest wstrzymana. Po potwierdzeniu zamówienia nasz zespół UE wyśle oficjalne dane do przelewu SEPA / płatności oraz fakturę w EUR.",
+    },
+  },
+  nl: {
+    usCa: {
+      title: "$0 Vandaag Afgeschreven — Directe Betaalgegevens Na Bevestiging",
+      subtitle:
+        "Tot Nieuwjaar is online betalen met kaart/Klarna gepauzeerd. Na uw reservering bevestigen wij maat en verzending en mailen/WhatsAppen wij de officiële directe betaalgegevens.",
+    },
+    eu: {
+      title: "€0 Vandaag Afgeschreven — Directe Betaalgegevens & 0% EU-Invoerrechten",
+      subtitle:
+        "Tot Nieuwjaar is online kaartbetaling gepauzeerd. Na bevestiging ontvangt u van ons EU-team de officiële SEPA-/bankgegevens en een gedetailleerde EUR-factuur.",
+    },
+  },
+  uk: {
+    usCa: {
+      title: "Без оплати на сайті — прямі реквізити після підтвердження замовлення",
+      subtitle:
+        "До Нового року онлайн-оплата Stripe та Klarna тимчасово вимкнена. Після оформлення та підтвердження замовлення менеджер надішле вам офіційні прямі реквізити для оплати (Email / WhatsApp) та інвойс.",
+    },
+    eu: {
+      title: "0 € передоплати на сайті — прямі реквізити після підтвердження",
+      subtitle:
+        "До Нового року онлайн-оплата карткою вимкнена. Після оформлення та підтвердження замовлення наш менеджер надішле офіційні прямі реквізити (SEPA / рахунок у EUR) та інвойс (0% мита ЄС HS 9506.91).",
+    },
+  },
+  ru: {
+    usCa: {
+      title: "Без оплаты на сайте — прямые реквизиты после подтверждения заказа",
+      subtitle:
+        "До Нового года онлайн-оплата Stripe и Klarna временно отключена. После оформления и подтверждения заказа менеджер отправит вам официальные прямые реквизиты (Email / WhatsApp) и инвойс.",
+    },
+    eu: {
+      title: "0 € предоплаты на сайте — прямые реквизиты после подтверждения",
+      subtitle:
+        "До Нового года онлайн-оплата картой отключена. После оформления и подтверждения заказа наш менеджер отправит официальные прямые реквизиты (SEPA / счёт в EUR) и инвойс (0% пошлины ЕС).",
+    },
+  },
+};
+
+const DIRECT_CONFIRM_CTA: Record<Locale, string> = {
+  en: "Confirm Order — Get Payment Details",
+  es: "Confirmar Pedido — Recibir Datos de Pago",
+  fr: "Confirmer — Recevoir les Coordonnées",
+  de: "Bestellen — Zahlungsdaten Erhalten",
+  pl: "Potwierdź — Otrzymaj Dane do Płatności",
+  nl: "Bevestig — Ontvang Betaalgegevens",
+  uk: "Підтвердити замовлення — отримати реквізити",
+  ru: "Подтвердить заказ — получить реквизиты",
+};
+
+const DIRECT_SIDEBAR_NOTE: Record<Locale, string> = {
+  en: "$0 due today — direct payment details sent after order confirmation",
+  es: "$0 hoy — datos de pago directo enviados tras confirmar el pedido",
+  fr: "0 $ aujourd'hui — coordonnées de paiement envoyées après confirmation",
+  de: "0 $ heute — direkte Zahlungsdaten nach Bestellbestätigung",
+  pl: "0 opłaty dziś — dane do płatności wyślemy po potwierdzeniu",
+  nl: "$0 vandaag — directe betaalgegevens na orderbevestiging",
+  uk: "0 передоплати сьогодні — прямі реквізити надішлемо після підтвердження",
+  ru: "Без предоплаты сегодня — прямые реквизиты отправим после подтверждения",
+};
+
 function getOrderTrustCopy(lang: Locale): { title: string; subtitle: string } {
   if (IS_UKRAINE) {
     return lang === "ru"
@@ -428,6 +648,11 @@ function getOrderTrustCopy(lang: Locale): { title: string; subtitle: string } {
           subtitle:
             "Накладений платіж на Новій Пошті, рахунок ФОП (IBAN), Приват24 / Monobank • Відправка по Україні за 3–5 робочих днів",
         };
+  }
+  if (!IS_ONLINE_PAYMENT_LIVE) {
+    return IS_EUROPE
+      ? DIRECT_PAYMENT_TRUST_COPY[lang].eu
+      : DIRECT_PAYMENT_TRUST_COPY[lang].usCa;
   }
   if (IS_EUROPE) {
     return EU_STRIPE_TRUST_COPY[lang];
@@ -1729,7 +1954,131 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                 )}
               </div>
 
-              {/* 4. Collapsible Official Accessories Drawer */}
+              {/* 4. 1-Click Recommended Setup Kits & Collapsible Official Accessories Drawer */}
+              {(() => {
+                const bp = BUNDLE_PRESETS_COPY[lang];
+                const wallPanelId: OfficialAccessoryId =
+                  selectedProduct.slug === "1-piece-solid-board"
+                    ? boardWidth === "wide"
+                      ? "wall-panel-solid-wide"
+                      : "wall-panel-solid-standard"
+                    : boardWidth === "wide"
+                    ? "wall-panel-wide-2pc"
+                    : "wall-panel-standard-2pc";
+                const carryCaseId: OfficialAccessoryId | null =
+                  selectedProduct.slug === "3-piece-travel-board"
+                    ? "carry-case-2bag-3pc"
+                    : selectedProduct.slug === "2-piece-folding-board"
+                    ? "carry-case-1bag-2pc"
+                    : null;
+
+                const kitDefs: Array<{
+                  id: "zero_drill" | "wall_safe" | "travel";
+                  title: string;
+                  sub: string;
+                  addonIds: OfficialAccessoryId[];
+                }> = [
+                  {
+                    id: "zero_drill",
+                    title: bp.zeroDrillTitle,
+                    sub: bp.zeroDrillSub,
+                    addonIds: ["ladder-stand-4pc"],
+                  },
+                  ...(compatibleAccessories.some((a) => a.id === wallPanelId)
+                    ? [
+                        {
+                          id: "wall_safe" as const,
+                          title: bp.wallSafeTitle,
+                          sub: bp.wallSafeSub,
+                          addonIds: [wallPanelId, "mounting-hooks"] as OfficialAccessoryId[],
+                        },
+                      ]
+                    : []),
+                  ...(carryCaseId && compatibleAccessories.some((a) => a.id === carryCaseId)
+                    ? [
+                        {
+                          id: "travel" as const,
+                          title: bp.travelTitle,
+                          sub: bp.travelSub,
+                          addonIds: [carryCaseId],
+                        },
+                      ]
+                    : []),
+                ];
+
+                const applyKit = (
+                  kitId: "zero_drill" | "wall_safe" | "travel",
+                  addonIds: OfficialAccessoryId[]
+                ) => {
+                  const alreadyActive = addonIds.every((id) =>
+                    selectedAddons.includes(id)
+                  );
+                  if (alreadyActive) {
+                    setSelectedAddons((prev) =>
+                      prev.filter((id) => !addonIds.includes(id))
+                    );
+                    return;
+                  }
+                  setSelectedAddons((prev) =>
+                    Array.from(new Set([...prev, ...addonIds]))
+                  );
+                  setShowAccessories(true);
+                  sendGTMEvent("bundle_preset_selected", {
+                    bundle_id: kitId,
+                    product_slug: selectedProduct.slug,
+                    site_region: SITE_REGION,
+                  });
+                };
+
+                return (
+                  <div className="space-y-2 rounded-2xl border border-teal-200/80 bg-teal-50/40 p-3.5">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-900">
+                      {bp.heading}
+                    </p>
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      {kitDefs.map((kit) => {
+                        const kitPrice = kit.addonIds.reduce((sum, id) => {
+                          const found = compatibleAccessories.find((a) => a.id === id);
+                          return sum + (found?.priceUsd ?? 0);
+                        }, 0);
+                        const isActive = kit.addonIds.every((id) =>
+                          selectedAddons.includes(id)
+                        );
+                        return (
+                          <button
+                            key={kit.id}
+                            type="button"
+                            onClick={() => applyKit(kit.id, kit.addonIds)}
+                            className={`flex cursor-pointer flex-col justify-between rounded-xl border p-2.5 text-left transition ${
+                              isActive
+                                ? "border-teal-700 bg-white ring-2 ring-teal-700/20 shadow-sm"
+                                : "border-slate-200 bg-white/90 hover:border-teal-400"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-1.5">
+                              <span className="text-xs font-extrabold text-slate-950">
+                                {kit.title}
+                              </span>
+                              <span className="shrink-0 text-xs font-black text-teal-800">
+                                +{formatUSD(kitPrice, lang)}
+                              </span>
+                            </div>
+                            <span className="mt-1 text-[11px] text-slate-600">
+                              {kit.sub}
+                            </span>
+                            {isActive && (
+                              <span className="mt-1.5 inline-block w-fit rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                                ✓ {bp.activeLabel}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70">
                 <button
                   type="button"
@@ -2244,7 +2593,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   >
                     {submitting
                       ? t.submitting
-                      : `${f.payNowBtn} • ${formatUSD(totalUsd, lang)}`}
+                      : `${IS_ONLINE_PAYMENT_LIVE || IS_UKRAINE ? f.payNowBtn : DIRECT_CONFIRM_CTA[lang]} • ${formatUSD(totalUsd, lang)}`}
                   </button>
                 </div>
               </form>
@@ -2306,8 +2655,9 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                   <span className="font-bold">~{formatUSD(estimatedHsaNet, lang)}</span>
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  {ow.klarnaInstallments.replace(/:+$/, "")}:{" "}
-                  {formatKlarnaBiWeekly(totalUsd, lang)}
+                  {IS_ONLINE_PAYMENT_LIVE
+                    ? `${ow.klarnaInstallments.replace(/:+$/, "")}: ${formatKlarnaBiWeekly(totalUsd, lang)}`
+                    : DIRECT_SIDEBAR_NOTE[lang]}
                 </p>
               </>
             )}
