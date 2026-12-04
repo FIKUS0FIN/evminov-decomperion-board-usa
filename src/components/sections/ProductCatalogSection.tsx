@@ -314,47 +314,68 @@ export function ProductCard({
 
         <div className="mt-auto pt-5">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-            <div className="flex items-baseline justify-between gap-2">
+            <Link
+              href={`${getLocalizedHref("/order/", lang)}?product=${product.slug}&shipping=direct&width=standard&step=1#order-form`}
+              data-track-location="catalog_price_direct"
+              className="-mx-2 flex items-baseline justify-between gap-2 rounded-lg px-2 py-1 transition hover:bg-white"
+            >
               <span className="text-xs font-medium text-slate-600">
                 {applyHsaSavings ? ui.hsaEstimatedLabel : ui.directPriceLabel}
               </span>
-              <span className="text-2xl font-black text-slate-950">
-                {formatUSD(directShown, lang)}
-                {applyHsaSavings && (
-                  <span className="ml-1.5 text-xs font-normal text-slate-400 line-through">
-                    {formatUSD(product.directPriceUsd, lang)}
-                  </span>
-                )}
+              <span className="inline-flex items-center gap-1 text-2xl font-black text-slate-950">
+                <span>
+                  {formatUSD(directShown, lang)}
+                  {applyHsaSavings && (
+                    <span className="ml-1.5 text-xs font-normal text-slate-400 line-through">
+                      {formatUSD(product.directPriceUsd, lang)}
+                    </span>
+                  )}
+                </span>
+                <ChevronRight className="h-4 w-4 text-teal-700" aria-hidden="true" />
               </span>
-            </div>
+            </Link>
             {!IS_EUROPE && !IS_UKRAINE && (
-              <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
+              <Link
+                href={`${getLocalizedHref("/order/", lang)}?product=${product.slug}&shipping=express&width=standard&step=1#order-form`}
+                data-track-location="catalog_price_express"
+                className="-mx-2 mt-0.5 flex items-center justify-between rounded-lg px-2 py-1 text-xs text-slate-600 transition hover:bg-white"
+              >
                 <span>{ui.usExpressLabel}</span>
-                <strong className="text-teal-800">{formatUSD(expressShown, lang)}</strong>
-              </div>
+                <strong className="inline-flex items-center gap-1 text-teal-800">
+                  <span>{formatUSD(expressShown, lang)}</span>
+                  <ChevronRight className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                </strong>
+              </Link>
             )}
-            <div className="mt-1.5 flex items-center justify-between border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-600">
+            <Link
+              href={`${getLocalizedHref("/order/", lang)}?product=${product.slug}&shipping=direct&width=wide&step=1#order-form`}
+              data-track-location="catalog_price_wide"
+              className="-mx-2 mt-1 flex items-center justify-between rounded-lg border-t border-slate-200/70 px-2 pt-1.5 pb-1 text-[11px] text-slate-600 transition hover:bg-white"
+            >
               <span>{WIDE_30_LABEL[lang]}</span>
-              <strong className="text-slate-900">
-                {formatUSD(
-                  applyHsaSavings
-                    ? calculateHsaPrice(product.wideDirectPriceUsd)
-                    : product.wideDirectPriceUsd,
-                  lang
-                )}
-                {!IS_EUROPE && !IS_UKRAINE && (
-                  <>
-                    {" / "}
-                    {formatUSD(
-                      applyHsaSavings
-                        ? calculateHsaPrice(product.wideExpressPriceUsd)
-                        : product.wideExpressPriceUsd,
-                      lang
-                    )}
-                  </>
-                )}
+              <strong className="inline-flex items-center gap-1 text-slate-900">
+                <span>
+                  {formatUSD(
+                    applyHsaSavings
+                      ? calculateHsaPrice(product.wideDirectPriceUsd)
+                      : product.wideDirectPriceUsd,
+                    lang
+                  )}
+                  {!IS_EUROPE && !IS_UKRAINE && (
+                    <>
+                      {" / "}
+                      {formatUSD(
+                        applyHsaSavings
+                          ? calculateHsaPrice(product.wideExpressPriceUsd)
+                          : product.wideExpressPriceUsd,
+                        lang
+                      )}
+                    </>
+                  )}
+                </span>
+                <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               </strong>
-            </div>
+            </Link>
             {!IS_EUROPE && !IS_UKRAINE && (
               <p className="mt-1.5 text-[11px] text-slate-500">
                 {IS_ONLINE_PAYMENT_LIVE
@@ -589,7 +610,11 @@ export function ProductCatalogSection({
                 id={item.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-teal-500/60 hover:shadow-md"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#F4F7F9]">
+                <Link
+                  href={orderHref}
+                  data-track-location="catalog_accessory_card"
+                  className="block relative aspect-[4/3] w-full bg-[#F4F7F9]"
+                >
                   <OptimizedImage
                     src={item.image}
                     alt={item.name[lang]}
@@ -600,11 +625,17 @@ export function ProductCatalogSection({
                   <span className="absolute left-2.5 top-2.5 rounded-full bg-slate-950/90 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
                     {item.tag[lang]}
                   </span>
-                </div>
+                </Link>
                 <div className="flex flex-1 flex-col p-4">
-                  <ItemHeadingTag className="font-display text-sm font-extrabold text-slate-950">
-                    {item.name[lang]}
-                  </ItemHeadingTag>
+                  <Link
+                    href={orderHref}
+                    data-track-location="catalog_accessory_card"
+                    className="block hover:text-teal-700"
+                  >
+                    <ItemHeadingTag className="font-display text-sm font-extrabold text-slate-950 transition hover:text-teal-700">
+                      {item.name[lang]}
+                    </ItemHeadingTag>
+                  </Link>
                   <p className="mt-1 text-[11px] font-semibold text-teal-800">
                     {item.spec[lang]}
                   </p>

@@ -121,6 +121,17 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(canonicalizePathname("/b2b")).toBe("/clinics/");
     expect(canonicalizePathname("/portal")).toBe("/portal/");
     expect(canonicalizePathname("/shipping/california")).toBe("/shipping/california/");
+    expect(canonicalizePathname("/tproduct/")).toBe("/products/");
+    expect(canonicalizePathname("/learning/")).toBe("/guides/");
+    expect(canonicalizePathname("/uk/learning/")).toBe("/uk/guides/");
+    expect(canonicalizePathname("/partnership/")).toBe("/clinics/");
+    expect(canonicalizePathname("/gallery/")).toBe("/#gallery");
+    expect(canonicalizePathname("/null/")).toBe("/");
+    expect(canonicalizePathname("/uk/products/null/")).toBe("/uk/products/");
+    expect(canonicalizePathname("/order/null/")).toBe("/order/");
+    expect(canonicalizePathname("/products/2-piece-folding-board/null/")).toBe(
+      "/products/2-piece-folding-board/"
+    );
     expect(resolveRedirectHost("evminov.shop")).toEqual({
       host: "evminov.shop",
       forceHttpsRedirect: false,

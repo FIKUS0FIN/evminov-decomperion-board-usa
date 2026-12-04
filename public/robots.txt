@@ -19,8 +19,6 @@ Allow: /merchant-feed.xml
 Allow: /datasets/
 Disallow: /admin/
 Disallow: /api/auth/
-Disallow: /nextImageExportOptimizer/
-Disallow: /images/*/nextImageExportOptimizer/
 Disallow: /next-image-export-optimizer-hashes.json
 
 Content-Signal: ai-train=yes, search=yes, ai-input=yes

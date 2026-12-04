@@ -16,15 +16,58 @@ export const GTM_ID =
     : REGION_CONFIG.region === "UA"
     ? "GTM-TQ3RZ5L8"
     : "");
+export const CLARITY_ID_US = "zk40l7z943";
+export const CLARITY_ID_CA = "zkpynx0qn8";
+export const CLARITY_ID_EU = "zmrdbm8et5";
+export const CLARITY_ID_UA = "zmrq94uxv3";
+
 export const CLARITY_ID =
   process.env.NEXT_PUBLIC_CLARITY_ID ||
   (REGION_CONFIG.region === "CA"
-    ? "zkpynx0qn8"
+    ? CLARITY_ID_CA
     : REGION_CONFIG.region === "EU"
-    ? "zmrdbm8et5"
+    ? CLARITY_ID_EU
     : REGION_CONFIG.region === "UA"
-    ? "zmrq94uxv3"
-    : "zk40l7z943");
+    ? CLARITY_ID_UA
+    : CLARITY_ID_US);
+
+export function resolveClarityId(hostname?: string, pathname?: string): string {
+  const rawHost =
+    hostname ?? (typeof window !== "undefined" ? window.location.hostname : "");
+  const rawPath =
+    pathname ?? (typeof window !== "undefined" ? window.location.pathname : "");
+  const lowerHost = rawHost.trim().toLowerCase();
+  const lowerPath = rawPath.trim().toLowerCase();
+
+  if (
+    !lowerHost ||
+    lowerHost.endsWith(".pages.dev") ||
+    lowerHost === "localhost" ||
+    lowerHost === "127.0.0.1" ||
+    lowerPath === "/admin" ||
+    lowerPath.startsWith("/admin/")
+  ) {
+    return "";
+  }
+
+  if (lowerHost === "evminovusa.com" || lowerHost === "www.evminovusa.com") {
+    return CLARITY_ID_US;
+  }
+  if (lowerHost === "evminovcanada.com" || lowerHost === "www.evminovcanada.com") {
+    return CLARITY_ID_CA;
+  }
+  if (lowerHost === "evminov.shop" || lowerHost === "www.evminov.shop") {
+    return CLARITY_ID_EU;
+  }
+  if (
+    lowerHost === "evminovsboard.kyiv.ua" ||
+    lowerHost === "www.evminovsboard.kyiv.ua"
+  ) {
+    return CLARITY_ID_UA;
+  }
+
+  return "";
+}
 export const CF_ANALYTICS_TOKEN_US = "98efbc9e09aa4777b3b2406b1bf00c77";
 export const CF_ANALYTICS_TOKEN_CA = "6159e1358fd9402e8d5bc996210b22e3";
 export const CF_ANALYTICS_TOKEN_EU = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN_EU || "";

@@ -477,7 +477,7 @@ export function Header({ lang }: { lang: Locale }) {
         aria-label={hx.heritageBarAria}
         className="border-b border-white/10 bg-[#0B1628] text-white"
       >
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-4 sm:py-2 sm:text-xs">
+        <div className="mx-auto flex min-h-[36px] max-w-[1400px] items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-4 sm:py-2 sm:text-xs md:h-10">
           <div className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
             <span className="shrink-0 font-extrabold tracking-[0.05em] text-[#34D399]">
               {hl.estBadge}
@@ -893,15 +893,17 @@ export function Header({ lang }: { lang: Locale }) {
       </header>
 
       {/* Current US & Canada 2-Week Shipping Schedule Notice Banner */}
-      <div
-        role="status"
-        className="border-b border-amber-200/80 bg-gradient-to-r from-amber-50 via-emerald-50/60 to-amber-50 text-slate-900"
+      <Link
+        href={getLocalizedHref("/shipping/", lang)}
+        data-track-location="header_shipping_banner"
+        className="block border-b border-amber-200/80 bg-gradient-to-r from-amber-50 via-emerald-50/60 to-amber-50 text-slate-900 transition hover:from-amber-100/80 hover:via-emerald-100/70 hover:to-amber-100/80"
       >
         <div className="mx-auto flex min-h-[38px] max-w-[1400px] items-start justify-center gap-2 px-3 py-1.5 text-left text-[11px] font-semibold leading-snug sm:min-h-[36px] sm:items-center sm:px-4 sm:py-2 sm:text-center sm:text-xs">
           <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700 sm:mt-0" aria-hidden="true" />
           <span>{shippingBannerText}</span>
+          <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700 sm:mt-0" aria-hidden="true" />
         </div>
-      </div>
+      </Link>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight, Award, CheckCircle2, MessageCircle, Play, ShieldCheck } from "lucide-react";
 import { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -21,31 +22,76 @@ import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { HeroShowcaseGallery } from "@/components/sections/HeroShowcaseGallery";
 import { VideoSpotlightSection } from "@/components/sections/VideoSpotlightSection";
 import { ClinicalPathwaysNav } from "@/components/sections/ClinicalPathwaysNav";
-import { InteractiveSpineQuizSection } from "@/components/sections/InteractiveSpineQuizSection";
-import { BiomechanicalCalculator } from "@/components/sections/BiomechanicalCalculator";
-import { InversionVisualComparison } from "@/components/sections/InversionVisualComparison";
 import { ProductCatalogSection } from "@/components/sections/ProductCatalogSection";
-import { GlobalHeritageRoiSection } from "@/components/sections/GlobalHeritageRoiSection";
 import { AthleteAndDeskSection } from "@/components/sections/AthleteAndDeskSection";
 import { PediatricFamilySection } from "@/components/sections/PediatricFamilySection";
 import { FounderAndOnboardingSection } from "@/components/sections/FounderAndOnboardingSection";
 import { MountingAndCraftsmanshipSection } from "@/components/sections/MountingAndCraftsmanshipSection";
-import { PatentsLightboxSection } from "@/components/sections/PatentsLightboxSection";
 import { ExerciseGallerySection } from "@/components/sections/ExerciseGallerySection";
-import { InteractiveUsDeliverySection } from "@/components/sections/InteractiveUsDeliverySection";
 import { RegionalMarketBrief } from "@/components/sections/RegionalMarketBrief";
 import { OwnerScenariosAndReviewsSection } from "@/components/sections/OwnerScenariosAndReviewsSection";
-import { VerifiedReviewsSection } from "@/components/sections/VerifiedReviewsSection";
-import { YearEndLeadMagnetSection } from "@/components/sections/YearEndLeadMagnetSection";
 import { LocalTrustMirrorSection } from "@/components/sections/LocalTrustMirrorSection";
-import { InteractiveRoomVisualizerSection } from "@/components/sections/InteractiveRoomVisualizerSection";
-import { WoodCraftsmanshipInspector } from "@/components/sections/WoodCraftsmanshipInspector";
-import { DailySpineRitualBuilder } from "@/components/sections/DailySpineRitualBuilder";
 import {
   FaqJsonLd,
   HomepageRichSchemas,
   ImageLicenseJsonLd,
 } from "@/components/seo/JsonLd";
+
+const InteractiveSpineQuizSection = dynamic(() =>
+  import("@/components/sections/InteractiveSpineQuizSection").then(
+    (m) => m.InteractiveSpineQuizSection
+  )
+);
+const InteractiveRoomVisualizerSection = dynamic(() =>
+  import("@/components/sections/InteractiveRoomVisualizerSection").then(
+    (m) => m.InteractiveRoomVisualizerSection
+  )
+);
+const WoodCraftsmanshipInspector = dynamic(() =>
+  import("@/components/sections/WoodCraftsmanshipInspector").then(
+    (m) => m.WoodCraftsmanshipInspector
+  )
+);
+const BiomechanicalCalculator = dynamic(() =>
+  import("@/components/sections/BiomechanicalCalculator").then(
+    (m) => m.BiomechanicalCalculator
+  )
+);
+const InversionVisualComparison = dynamic(() =>
+  import("@/components/sections/InversionVisualComparison").then(
+    (m) => m.InversionVisualComparison
+  )
+);
+const GlobalHeritageRoiSection = dynamic(() =>
+  import("@/components/sections/GlobalHeritageRoiSection").then(
+    (m) => m.GlobalHeritageRoiSection
+  )
+);
+const DailySpineRitualBuilder = dynamic(() =>
+  import("@/components/sections/DailySpineRitualBuilder").then(
+    (m) => m.DailySpineRitualBuilder
+  )
+);
+const PatentsLightboxSection = dynamic(() =>
+  import("@/components/sections/PatentsLightboxSection").then(
+    (m) => m.PatentsLightboxSection
+  )
+);
+const InteractiveUsDeliverySection = dynamic(() =>
+  import("@/components/sections/InteractiveUsDeliverySection").then(
+    (m) => m.InteractiveUsDeliverySection
+  )
+);
+const VerifiedReviewsSection = dynamic(() =>
+  import("@/components/sections/VerifiedReviewsSection").then(
+    (m) => m.VerifiedReviewsSection
+  )
+);
+const YearEndLeadMagnetSection = dynamic(() =>
+  import("@/components/sections/YearEndLeadMagnetSection").then(
+    (m) => m.YearEndLeadMagnetSection
+  )
+);
 
 const HERO_VIDEO_TEASER: Record<
   Locale,

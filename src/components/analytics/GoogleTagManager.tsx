@@ -6,12 +6,12 @@ import { useReportWebVitals } from "next/web-vitals";
 import {
   captureAttributionFromUrl,
   captureReferralCodeFromUrl,
-  CLARITY_ID,
   CROSS_DOMAIN_HOSTS,
   getAttributionPayload,
   getMetaSafePageContext,
   getTotalForegroundTime,
   GTM_ID,
+  resolveClarityId,
   resolveCloudflareAnalyticsToken,
   sendGTMEvent,
   setClarityTag,
@@ -97,7 +97,9 @@ export function GoogleTagManager() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const storedChoice = getStoredConsent();
-    forceClarityFullConsent(storedChoice || "unanswered");
+    if (resolveClarityId(window.location.hostname, window.location.pathname)) {
+      forceClarityFullConsent(storedChoice || "unanswered");
+    }
 
     const attr = captureAttributionFromUrl();
     const refCode = captureReferralCodeFromUrl();
@@ -125,7 +127,9 @@ export function GoogleTagManager() {
     lastTrackedPathRef.current = pathname;
     maxScrollPctRef.current = 0;
 
-    forceClarityFullConsent();
+    if (resolveClarityId(window.location.hostname, pathname)) {
+      forceClarityFullConsent();
+    }
     const ctx = classifyPageContext(pathname);
     setClarityTag("page_locale", ctx.locale);
     setClarityTag("page_type", ctx.pageType);
@@ -147,7 +151,11 @@ export function GoogleTagManager() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const cfToken = resolveCloudflareAnalyticsToken(window.location.hostname);
-    if (!GTM_ID && !CLARITY_ID && !cfToken) return;
+    const clarityId = resolveClarityId(
+      window.location.hostname,
+      window.location.pathname
+    );
+    if (!GTM_ID && !clarityId && !cfToken) return;
 
     const ua = navigator.userAgent || "";
     const isAutomatedAudit =
@@ -168,11 +176,11 @@ export function GoogleTagManager() {
         document.head.appendChild(s);
       }
 
-      if (CLARITY_ID && !document.getElementById("evminov-clarity-script")) {
+      if (clarityId && !document.getElementById("evminov-clarity-script")) {
         const c = document.createElement("script");
         c.id = "evminov-clarity-script";
         c.async = true;
-        c.src = `https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_ID)}`;
+        c.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`;
         document.head.appendChild(c);
       }
 

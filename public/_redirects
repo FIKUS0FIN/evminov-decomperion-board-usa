@@ -80,3 +80,14 @@
 /shop /products/ 301
 /checkout /order/ 301
 /contact /order/ 301
+/learning /guides/ 301
+/learning/ /guides/ 301
+/uk/learning /uk/guides/ 301
+/uk/learning/ /uk/guides/ 301
+/tproduct /products/ 301
+/tproduct/ /products/ 301
+/tproduct/* /products/ 301
+/partnership /clinics/ 301
+/partnership/ /clinics/ 301
+/gallery /#gallery 301
+/gallery/ /#gallery 301

@@ -141,6 +141,10 @@ const EXACT_REDIRECTS: Record<string, string> = {
   "/warranty": "/shipping-returns/",
   "/catalog": "/products/",
   "/faq": "/#faq",
+  "/learning": "/guides/",
+  "/partnership": "/clinics/",
+  "/gallery": "/#gallery",
+  "/tproduct": "/products/",
   "/guides/remote-worker-spine-hygiene-posture-stick":
     "/guides/remote-worker-spine-hygiene-posture-reset/",
 };
@@ -198,10 +202,19 @@ export function canonicalizePathname(rawPathname: string): string {
     restPath = localeMatch[2] || "/";
   }
 
-  const restWithoutSlash =
+  let restWithoutSlash =
     restPath.length > 1 && restPath.endsWith("/")
       ? restPath.slice(0, -1)
       : restPath;
+
+  if (restWithoutSlash === "/null") {
+    return applyLocalePrefix(localePrefix, "/");
+  }
+  if (restWithoutSlash.endsWith("/null")) {
+    const stripped = restWithoutSlash.slice(0, -"/null".length) || "/";
+    restWithoutSlash = stripped === "/" ? "/" : stripped;
+    restPath = stripped === "/" ? "/" : `${stripped}/`;
+  }
 
   if (EXACT_REDIRECTS[restWithoutSlash]) {
     return applyLocalePrefix(localePrefix, EXACT_REDIRECTS[restWithoutSlash]);

@@ -5,9 +5,14 @@ import {
   CF_ANALYTICS_TOKEN_CA,
   CF_ANALYTICS_TOKEN_EU,
   CF_ANALYTICS_TOKEN_US,
+  CLARITY_ID_CA,
+  CLARITY_ID_EU,
+  CLARITY_ID_UA,
+  CLARITY_ID_US,
   classifyTrafficChannel,
   getAttributionPayload,
   resetAnalyticsStateForTests,
+  resolveClarityId,
   resolveCloudflareAnalyticsToken,
   sendEcommerceEvent,
   sendGTMEvent,
@@ -290,5 +295,25 @@ describe("Lead-Generation & Funnel Analytics Engine", () => {
     expect(resolveCloudflareAnalyticsToken("www.evminov.shop")).toBe(CF_ANALYTICS_TOKEN_EU);
     expect(resolveCloudflareAnalyticsToken("localhost")).toBe("");
     expect(resolveCloudflareAnalyticsToken("127.0.0.1")).toBe("");
+  });
+
+  it("resolves runtime-strict Microsoft Clarity IDs and excludes staging previews, localhost, and /admin/", () => {
+    expect(resolveClarityId("evminovusa.com", "/")).toBe(CLARITY_ID_US);
+    expect(resolveClarityId("www.evminovusa.com", "/products/")).toBe(CLARITY_ID_US);
+    expect(resolveClarityId("evminovcanada.com", "/")).toBe(CLARITY_ID_CA);
+    expect(resolveClarityId("www.evminovcanada.com", "/order/")).toBe(CLARITY_ID_CA);
+    expect(resolveClarityId("evminov.shop", "/")).toBe(CLARITY_ID_EU);
+    expect(resolveClarityId("www.evminov.shop", "/de/")).toBe(CLARITY_ID_EU);
+    expect(resolveClarityId("evminovsboard.kyiv.ua", "/")).toBe(CLARITY_ID_UA);
+    expect(resolveClarityId("www.evminovsboard.kyiv.ua", "/ru/")).toBe(CLARITY_ID_UA);
+
+    expect(resolveClarityId("evminov-decompression-board-ua.pages.dev", "/")).toBe("");
+    expect(resolveClarityId("evminov-decompression-board-eu.pages.dev", "/")).toBe("");
+    expect(resolveClarityId("evminov-decompression-board-ca.pages.dev", "/")).toBe("");
+    expect(resolveClarityId("evminov-decompression-board-usa.pages.dev", "/")).toBe("");
+    expect(resolveClarityId("localhost", "/")).toBe("");
+    expect(resolveClarityId("127.0.0.1", "/")).toBe("");
+    expect(resolveClarityId("evminovusa.com", "/admin/")).toBe("");
+    expect(resolveClarityId("evminovusa.com", "/admin")).toBe("");
   });
 });

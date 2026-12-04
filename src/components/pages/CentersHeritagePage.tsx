@@ -345,7 +345,7 @@ export function CentersHeritagePage({ lang }: { lang: Locale }) {
             {c.milestones.map((m) => (
               <article
                 key={m.year}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-600"
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-base font-black text-teal-700">

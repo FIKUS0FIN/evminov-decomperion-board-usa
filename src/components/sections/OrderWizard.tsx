@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  Check,
   CheckCircle2,
   ChevronDown,
+  Copy,
   Lock,
   LogOut,
   MessageCircle,
@@ -810,6 +812,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [orderRef, setOrderRef] = useState<string | null>(null);
+  const [copiedOrderRef, setCopiedOrderRef] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
@@ -1623,10 +1626,25 @@ export function OrderWizard({ lang }: { lang: Locale }) {
         <p className="mt-2 text-sm leading-relaxed text-slate-700">
           {ow.successBody}
         </p>
-        <div className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-sm">
+        <button
+          type="button"
+          onClick={() => {
+            if (!orderRef) return;
+            navigator.clipboard?.writeText(orderRef).catch(() => {});
+            setCopiedOrderRef(true);
+            window.setTimeout(() => setCopiedOrderRef(false), 2000);
+          }}
+          aria-label={`${ow.orderRef}: ${orderRef}`}
+          className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-900 shadow-sm transition hover:border-teal-400 hover:bg-teal-50/40"
+        >
           <span>{ow.orderRef}:</span>
           <span className="font-mono text-teal-700">{orderRef}</span>
-        </div>
+          {copiedOrderRef ? (
+            <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+          ) : (
+            <Copy className="h-4 w-4 text-slate-400" aria-hidden="true" />
+          )}
+        </button>
         <p className="mt-4 text-xs text-slate-600">
           {ow.needFasterHelp}{" "}
           <a
