@@ -87,9 +87,33 @@ export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {
         </div>
       </div>
 
-      {/* 6 Interactive Thumbnail Switchers (touch-scrollable 68px targets on mobile, 6-col grid on sm+) */}
+      {/* Mobile Dot Indicators (replaces 6-thumb strip on mobile to save height) */}
       <div
-        className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-6 sm:overflow-visible"
+        className="flex items-center justify-center gap-2 pt-0.5 sm:hidden"
+        role="tablist"
+        aria-label={copy.tablistAria}
+      >
+        {slides.map((slide, idx) => {
+          const active = idx === activeIndex;
+          return (
+            <button
+              key={`dot-${slide.src}`}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={`${copy.viewPrefix} ${slide.badge}`}
+              onClick={() => setActiveIndex(idx)}
+              className={`h-2.5 rounded-full transition-all ${
+                active ? "w-7 bg-emerald-400" : "w-2.5 bg-white/30 hover:bg-white/60"
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* Desktop 6 Interactive Thumbnail Switchers */}
+      <div
+        className="hidden gap-2 sm:grid sm:grid-cols-6"
         role="tablist"
         aria-label={copy.tablistAria}
       >
@@ -103,7 +127,7 @@ export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {
               aria-selected={active}
               aria-label={`${copy.viewPrefix} ${slide.badge}`}
               onClick={() => setActiveIndex(idx)}
-              className={`relative aspect-[4/3] w-[68px] shrink-0 overflow-hidden rounded-xl border-2 transition sm:w-auto ${
+              className={`relative aspect-[4/3] overflow-hidden rounded-xl border-2 transition ${
                 active
                   ? "border-emerald-400 ring-2 ring-emerald-400/30"
                   : "border-white/15 opacity-70 hover:opacity-100"

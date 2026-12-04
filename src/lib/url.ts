@@ -256,8 +256,10 @@ export function buildPrefilledOrderUrl(params: {
   lang?: Locale;
   product?: string;
   finish?: string;
+  width?: "standard" | "wide";
   shipping?: "direct" | "express";
   stand?: boolean;
+  addon?: string;
   angle?: number;
   state?: string;
   goal?: string;
@@ -267,8 +269,10 @@ export function buildPrefilledOrderUrl(params: {
   const search = new URLSearchParams();
   if (params.product) search.set("product", params.product);
   if (params.finish) search.set("finish", params.finish);
+  if (params.width) search.set("width", params.width);
   if (params.shipping) search.set("shipping", params.shipping);
   if (params.stand) search.set("stand", "1");
+  if (params.addon) search.set("addon", params.addon);
   if (params.angle) search.set("angle", String(params.angle));
   if (params.state) search.set("state", params.state);
   if (params.goal) search.set("goal", params.goal);

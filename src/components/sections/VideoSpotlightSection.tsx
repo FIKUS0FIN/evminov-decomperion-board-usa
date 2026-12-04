@@ -658,14 +658,22 @@ const PROOF_STRIP_COPY: Record<
   },
 };
 
-export function VideoSpotlightSection({ lang }: { lang: Locale }) {
+export function VideoSpotlightSection({
+  lang,
+  compact = false,
+}: {
+  lang: Locale;
+  compact?: boolean;
+}) {
   const c = VIDEO_SPOTLIGHT_COPY[lang];
 
   return (
     <section
       id="videos"
       aria-labelledby="video-spotlight-heading"
-      className="border-b border-slate-200 bg-gradient-to-b from-slate-100/80 via-white to-slate-50 py-10 md:py-14"
+      className={`border-b border-slate-200 bg-gradient-to-b from-slate-100/80 via-white to-slate-50 ${
+        compact ? "py-10 sm:py-14" : "py-10 md:py-14"
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4">
         <div className="relative overflow-hidden rounded-[28px] border border-slate-800/80 bg-gradient-to-br from-[#0B1628] via-[#0F213B] to-[#0B323C] p-5 text-white shadow-[0_24px_64px_rgba(11,22,40,0.22)] sm:p-8 lg:p-10">
@@ -734,7 +742,11 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 watchHref={getLocalizedHref("/watch/evminov-method-demo/", lang)}
               />
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
+              <div
+                className={`rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm ${
+                  compact ? "hidden sm:block" : ""
+                }`}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                     <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -789,56 +801,58 @@ export function VideoSpotlightSection({ lang }: { lang: Locale }) {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
 
-              <div className="flex flex-1 flex-col justify-between rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-slate-900/70 to-slate-950/90 p-5 backdrop-blur-sm">
-                <div>
-                  <h3 className="font-display text-base font-black text-white sm:text-lg">
-                    {c.cardTitle}
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-xs text-slate-200 sm:text-sm">
-                    {c.cardPoints.map((point) => (
-                      <li key={point} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {!compact && (
+                <div className="flex flex-1 flex-col justify-between rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-slate-900/70 to-slate-950/90 p-5 backdrop-blur-sm">
+                  <div>
+                    <h3 className="font-display text-base font-black text-white sm:text-lg">
+                      {c.cardTitle}
+                    </h3>
+                    <ul className="mt-3 space-y-2 text-xs text-slate-200 sm:text-sm">
+                      {c.cardPoints.map((point) => (
+                        <li key={point} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                <div className="mt-5 flex flex-wrap gap-2.5">
-                  <a
-                    href="#catalog"
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg transition hover:bg-emerald-400 sm:text-sm"
-                  >
-                    <span>{c.ctaConfigure}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </a>
-                  <a
-                    href={SITE_CONFIG.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-location="video_spotlight_whatsapp"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-emerald-500 sm:text-sm"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>{c.ctaWhatsApp}</span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.telegramHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-location="video_spotlight_telegram"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-[#1b8cc2] sm:text-sm"
-                  >
-                    <TelegramIcon className="h-4 w-4 shrink-0" />
-                    <span>Telegram</span>
-                  </a>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    <a
+                      href="#catalog"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg transition hover:bg-emerald-400 sm:text-sm"
+                    >
+                      <span>{c.ctaConfigure}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </a>
+                    <a
+                      href={SITE_CONFIG.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="video_spotlight_whatsapp"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-emerald-500 sm:text-sm"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" />
+                      <span>{c.ctaWhatsApp}</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.telegramHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-location="video_spotlight_telegram"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-[#1b8cc2] sm:text-sm"
+                    >
+                      <TelegramIcon className="h-4 w-4 shrink-0" />
+                      <span>Telegram</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 
           {/* 5-Point Objection-Crushing Visual Proof Strip */}
-          {(() => {
+          {!compact && (() => {
             const proof = PROOF_STRIP_COPY[lang];
             return (
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">

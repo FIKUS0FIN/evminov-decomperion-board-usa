@@ -254,15 +254,30 @@ const REVIEWS_UI: Record<
   },
 };
 
+const REVIEWS_TOGGLE_COPY: Record<Locale, { showAll: string; showFewer: string }> = {
+  en: { showAll: "Show all reviews", showFewer: "Show fewer reviews" },
+  es: { showAll: "Ver todas las reseñas", showFewer: "Ver menos reseñas" },
+  fr: { showAll: "Voir tous les avis", showFewer: "Afficher moins d'avis" },
+  de: { showAll: "Alle Bewertungen anzeigen", showFewer: "Weniger anzeigen" },
+  pl: { showAll: "Pokaż wszystkie opinie", showFewer: "Pokaż mniej" },
+  nl: { showAll: "Alle beoordelingen tonen", showFewer: "Minder tonen" },
+  uk: { showAll: "Показати всі відгуки", showFewer: "Згорнути відгуки" },
+  ru: { showAll: "Показать все отзывы", showFewer: "Свернуть отзывы" },
+};
+
 export function VerifiedReviewsSection({
   lang,
   productSlug,
+  compactHome = false,
 }: {
   lang: Locale;
   productSlug?: "3-piece-travel-board" | "2-piece-folding-board" | string;
+  compactHome?: boolean;
 }) {
   const ui = REVIEWS_UI[lang];
+  const toggleUi = REVIEWS_TOGGLE_COPY[lang];
   const [filter, setFilter] = useState<ReviewFilter>("all");
+  const [showAll, setShowAll] = useState(false);
 
   const stats =
     productSlug && productSlug in PRODUCT_RATING_SUMMARY
@@ -271,11 +286,15 @@ export function VerifiedReviewsSection({
         ]
       : GLOBAL_BRAND_RATING;
 
-  const visibleReviews = VERIFIED_REVIEWS.filter((r) => {
+  const filteredReviews = VERIFIED_REVIEWS.filter((r) => {
     if (filter === "all") return true;
     if (filter.startsWith("odesa-")) return r.branchId === filter;
     return r.segment === filter;
   });
+
+  const visibleReviews =
+    compactHome && !showAll ? filteredReviews.slice(0, 4) : filteredReviews;
+  const hasMore = compactHome && filteredReviews.length > 4;
 
   const filterKeys: ReviewFilter[] = [
     "all",
@@ -291,7 +310,7 @@ export function VerifiedReviewsSection({
   return (
     <section
       id="verified-reviews"
-      className="mx-auto max-w-7xl px-4 py-14 sm:py-16"
+      className={`mx-auto max-w-7xl px-4 ${compactHome ? "py-12" : "py-14 sm:py-16"}`}
     >
       {/* Top Google Maps Rating Summary Card */}
       <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-slate-950 via-[#0B1F3A] to-[#0D3B46] p-6 text-white shadow-xl sm:p-8">
@@ -389,14 +408,24 @@ export function VerifiedReviewsSection({
         })}
       </div>
 
-      {/* Review Cards Grid */}
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      {/* Review Cards (Horizontal snap carousel on mobile when compactHome & !showAll) */}
+      <div
+        className={`mt-6 ${
+          compactHome && !showAll
+            ? "no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0"
+            : "grid gap-5 md:grid-cols-2"
+        }`}
+      >
         {visibleReviews.map((review) => {
           const item = review.copy[lang];
           return (
             <article
               key={review.id}
-              className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-amber-300 hover:shadow-md"
+              className={`flex flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-amber-300 hover:shadow-md sm:p-6 ${
+                compactHome && !showAll
+                  ? "w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
+                  : ""
+              }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
@@ -468,7 +497,20 @@ export function VerifiedReviewsSection({
 
       <p className="mt-5 text-center text-xs text-slate-500">{ui.sourceAttribution}</p>
 
-      <div className="mt-5 flex justify-center">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        {hasMore && (
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-2xl bg-slate-950 px-5 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-teal-800"
+          >
+            <span>
+              {showAll
+                ? toggleUi.showFewer
+                : `${toggleUi.showAll} (${filteredReviews.length})`}
+            </span>
+          </button>
+        )}
         <Link
           href={getLocalizedHref("/portal/", lang)}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-extrabold text-slate-900 shadow-xs transition hover:border-teal-700 hover:text-teal-800"
