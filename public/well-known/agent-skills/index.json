@@ -4,16 +4,16 @@
     {
       "name": "evminov-product-discovery",
       "type": "skill-md",
-      "description": "Size, price, and compare North American Evminov folding boards (26 cm Standard vs 30 cm Wide) and 6 accessories in USD/CAD.",
+      "description": "Size, price, and compare North American Evminov folding boards (26 cm Standard vs 30 cm Wide) and 8 accessories in USD/CAD.",
       "url": "/.well-known/agent-skills/product-discovery.md",
-      "digest": "sha256:68c2845ab96db3d2a50a19355a675e4544fb63c112ec1f0d1ae76e1928213853"
+      "digest": "sha256:9c4971dead4f4dbd63d4183a55671c4bbbaa122fb948e3775e6d5f8e81ac4121"
     },
     {
       "name": "evminov-acp-checkout",
       "type": "skill-md",
       "description": "Create pre-filled ACP/MCP checkout and reservation sessions for Evminov Spine Decompression Boards and official accessories.",
       "url": "/.well-known/agent-skills/acp-checkout.md",
-      "digest": "sha256:a1f87f98a74706e08259669cbf08d05fada618516e7617ce41db179ad63f97e1"
+      "digest": "sha256:3c752ca48e6a3e7d342b31f5f6f7fbf7c286e20302a2b791471bf4d4ae1c99df"
     }
   ]
 }

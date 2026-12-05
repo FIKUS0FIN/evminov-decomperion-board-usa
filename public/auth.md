@@ -9,7 +9,7 @@ This document describes authentication, registration, and public commerce API ac
   - `GET /api/ask?q={query}&lang={en|es|fr|de|pl|nl|uk|ru}` — NLWeb structured board/width/clinical guide recommendation
   - `POST /api/chat` — Multilingual AI Spine Concierge (text + wall-photo mounting analysis)
   - `POST /api/mcp` — JSON-RPC 2.0 Model Context Protocol (`initialize`, `tools/list`, `tools/call` including `create_evminov_checkout_session`)
-  - `GET /api/acp/checkout_sessions` & `POST /api/acp/checkout_sessions` — ACP catalog (2 folding boards + 6 official accessories) & pre-filled order session URLs
+  - `GET /api/acp/checkout_sessions` & `POST /api/acp/checkout_sessions` — ACP catalog (2 folding boards + 8 official accessories) & pre-filled order session URLs
   - `POST /api/submit-order` — Submit a buyer-confirmed board reservation, VIP price-lock, or itemized HSA/FSA receipt request
   - `GET /api/health` — API, courier notification, and Workers AI availability status
 

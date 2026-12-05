@@ -567,9 +567,9 @@ export function ProductCard({
           )}
         </div>
 
-        {/* Desktop-only Thumbnail Strip (saves mobile vertical height) */}
+        {/* Horizontal Thumbnail Strip (single compact row with scroll) */}
         {gallery.length > 1 && (
-          <div className="hidden gap-1.5 border-t border-slate-200/70 bg-white/80 px-3 py-2 sm:grid sm:grid-cols-6">
+          <div className="no-scrollbar hidden gap-1.5 overflow-x-auto border-t border-slate-200/70 bg-white/80 px-3 py-2 sm:flex">
             {gallery.map((item, idx) => {
               const isSelected = idx === imgIdx;
               return (
@@ -579,7 +579,7 @@ export function ProductCard({
                   onClick={() => setImgIdx(idx)}
                   aria-label={item.label}
                   aria-pressed={isSelected}
-                  className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg border bg-[#F4F7F9] transition ${
+                  className={`relative aspect-[4/3] w-[calc((100%-30px)/6)] min-w-[54px] shrink-0 cursor-pointer overflow-hidden rounded-lg border bg-[#F4F7F9] transition ${
                     isSelected
                       ? "border-teal-600 ring-2 ring-teal-500/30"
                       : "border-slate-200 opacity-75 hover:opacity-100"
@@ -869,7 +869,9 @@ export function ProductCatalogSection({
     findAcc(selectedWidth === "wide" ? "wall-panel-wide-2pc" : "wall-panel-standard-2pc") ||
     findAcc("wall-panel-standard-2pc");
   const caseAcc = findAcc("carry-case-2bag-3pc") || findAcc("carry-case-1bag-2pc");
+  const ladderCaseAcc = findAcc("carry-case-ladder-stand");
   const hooksAcc = findAcc("mounting-hooks");
+  const rubberTipsAcc = findAcc("rubber-tips-legs");
 
   const groupedAccessories = [
     standAcc
@@ -877,6 +879,13 @@ export function ProductCatalogSection({
           item: standAcc,
           title: standAcc.name[lang],
           benefit: cfg.standGroupBenefit,
+        }
+      : null,
+    ladderCaseAcc
+      ? {
+          item: ladderCaseAcc,
+          title: ladderCaseAcc.name[lang],
+          benefit: ladderCaseAcc.spec[lang],
         }
       : null,
     wallAcc
@@ -898,6 +907,13 @@ export function ProductCatalogSection({
           item: hooksAcc,
           title: hooksAcc.name[lang],
           benefit: cfg.hooksGroupBenefit,
+        }
+      : null,
+    rubberTipsAcc
+      ? {
+          item: rubberTipsAcc,
+          title: rubberTipsAcc.name[lang],
+          benefit: rubberTipsAcc.spec[lang],
         }
       : null,
   ].filter((x): x is { item: OfficialAccessory; title: string; benefit: string } => x !== null);
@@ -1151,7 +1167,7 @@ export function ProductCatalogSection({
           </p>
         </div>
 
-        <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:pb-0">
+        <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0">
           {groupedAccessories.map(({ item, title, benefit }) => {
             const targetProduct =
               item.compatibleWith !== "all"
@@ -1175,6 +1191,7 @@ export function ProductCatalogSection({
               >
                 <Link
                   href={orderHref}
+                  rel="nofollow"
                   data-track-location="catalog_accessory_card"
                   className="relative block aspect-[16/10] w-full bg-[#F4F7F9]"
                 >
@@ -1189,6 +1206,7 @@ export function ProductCatalogSection({
                 <div className="flex flex-1 flex-col p-3.5">
                   <Link
                     href={orderHref}
+                    rel="nofollow"
                     data-track-location="catalog_accessory_card"
                     className="block hover:text-teal-700"
                   >
@@ -1205,6 +1223,7 @@ export function ProductCatalogSection({
                     </span>
                     <Link
                       href={orderHref}
+                      rel="nofollow"
                       data-track-handled="true"
                       onClick={() =>
                         sendEcommerceEvent("add_to_cart", {

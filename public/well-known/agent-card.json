@@ -62,7 +62,7 @@
     {
       "id": "evminov-acp-checkout",
       "name": "ACP / AP2 Board & Accessory Checkout Session",
-      "description": "Quotes exact 2026 USD/CAD Direct & Express totals for boards and 6 official accessories and generates a 1-click pre-filled checkout session.",
+      "description": "Quotes exact 2026 USD/CAD Direct & Express totals for boards and 8 official accessories and generates a 1-click pre-filled checkout session.",
       "tags": ["commerce", "checkout", "acp", "ap2"],
       "examples": [
         "Create a checkout session for the 3-piece folding board in Standard 26 cm Light finish with the 4-piece ladder stand."

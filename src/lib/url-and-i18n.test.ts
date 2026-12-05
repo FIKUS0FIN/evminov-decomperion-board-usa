@@ -313,7 +313,7 @@ describe("5-Language URL Routing & Single-Source-of-Truth Integrity", () => {
     expect(isEuWave1Locale("he")).toBe(true);
     expect(EU_WAVE1_STOREFRONTS.he.hreflangMain).toBe("he-IL");
     expect(EU_WAVE1_STOREFRONTS.he.boards).toHaveLength(4);
-    expect(EU_WAVE1_STOREFRONTS.he.accessories).toHaveLength(8);
+    expect(EU_WAVE1_STOREFRONTS.he.accessories).toHaveLength(10);
 
     const ilCountry = getEuCountryBySlug("israel");
     expect(ilCountry?.code).toBe("IL");
