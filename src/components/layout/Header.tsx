@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   ChevronLeft,
   ChevronRight,
-  Globe,
   Menu,
   MessageCircle,
   ShieldCheck,
@@ -20,7 +19,7 @@ import { ViberIcon } from "@/components/ui/ViberIcon";
 import { MessengerContactMenu } from "@/components/ui/MessengerContactMenu";
 import { LanguageSwitcherDropdown } from "@/components/ui/LanguageSwitcherDropdown";
 import { HeaderScrollProgressBar } from "@/components/ui/HeaderScrollProgressBar";
-import { LOCALE_META, Locale } from "@/i18n/types";
+import type { Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
   getCrossRegionStoreUrl,
@@ -28,7 +27,6 @@ import {
   getRegionalHreflang,
 } from "@/lib/url";
 import {
-  ACTIVE_LOCALES,
   IS_CANADA,
   IS_EUROPE,
   IS_UKRAINE,
@@ -549,61 +547,15 @@ export function Header({ lang }: { lang: Locale }) {
               </button>
             )}
 
-            {/* Language Switcher: EU renders compact 16-language dropdown at all widths; US/CA/UA render dropdown on < md and compact inline codes on md+ */}
-            {IS_EUROPE ? (
-              <LanguageSwitcherDropdown
-                lang={lang}
-                switchBasePath={switchBasePath}
-                variant="topbar"
-                ariaLabel={hx.langSwitcherAria}
-                languageLabel={hx.languageLabel}
-                moreLanguagesLabel={hx.moreLanguagesLabel}
-              />
-            ) : (
-              <>
-                <div className="md:hidden">
-                  <LanguageSwitcherDropdown
-                    lang={lang}
-                    switchBasePath={switchBasePath}
-                    variant="topbar"
-                    ariaLabel={hx.langSwitcherAria}
-                    languageLabel={hx.languageLabel}
-                    moreLanguagesLabel={hx.moreLanguagesLabel}
-                  />
-                </div>
-
-                {/* Desktop Active Language Switcher (md+) */}
-                <nav
-                  aria-label={hx.langSwitcherAria}
-                  className="no-scrollbar hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex"
-                >
-                  <Globe
-                    className="mr-1 hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block"
-                    aria-hidden="true"
-                  />
-                  {ACTIVE_LOCALES.map((loc) => {
-                    const active = loc === lang;
-                    return (
-                      <a
-                        key={loc}
-                        href={getLocalizedHref(switchBasePath, loc)}
-                        hrefLang={getRegionalHreflang(loc)}
-                        data-track-event="language_switch"
-                        data-track-locale={loc}
-                        data-track-location="header_lang"
-                        className={`shrink-0 rounded px-1.5 py-1 text-[11px] font-bold transition ${
-                          active
-                            ? "bg-emerald-500 text-slate-950"
-                            : "text-slate-300 hover:bg-white/10 hover:text-white"
-                        }`}
-                      >
-                        {LOCALE_META[loc].shortLabel}
-                      </a>
-                    );
-                  })}
-                </nav>
-              </>
-            )}
+            {/* Unified Language Selector with active-language preview & dropdown across all regional sites */}
+            <LanguageSwitcherDropdown
+              lang={lang}
+              switchBasePath={switchBasePath}
+              variant="topbar"
+              ariaLabel={hx.langSwitcherAria}
+              languageLabel={hx.languageLabel}
+              moreLanguagesLabel={hx.moreLanguagesLabel}
+            />
           </div>
         </div>
       </aside>

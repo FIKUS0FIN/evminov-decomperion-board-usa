@@ -179,6 +179,10 @@ describe("Regional Experience & Design DNA", () => {
     );
     expect(heTopbarHtml).toContain("HE");
     expect(heTopbarHtml).toContain("עברית");
+    expect(heTopbarHtml).toContain("🇮🇱");
+    expect(heTopbarHtml).toContain("🇺🇦");
+    expect(heTopbarHtml).toContain("sm:grid-cols-2");
+    expect(heTopbarHtml).not.toContain("🇷🇺");
     // Closed topbar & drawer panels must still render crawlable locale <a> links inside a hidden container
     expect(heTopbarHtml).toContain('aria-expanded="false"');
     expect(heTopbarHtml).toContain("hidden");
@@ -198,8 +202,16 @@ describe("Regional Experience & Design DNA", () => {
     expect(headerSrc).toContain(
       "relative z-10 flex w-full shrink-0 items-center justify-between gap-2 lg:w-auto lg:justify-end"
     );
-    expect(headerSrc).toMatch(/IS_EUROPE \?\s*\(\s*<LanguageSwitcherDropdown/);
+    expect(headerSrc).toContain("<LanguageSwitcherDropdown");
+    expect(headerSrc).not.toContain("ACTIVE_LOCALES.map");
     expect(headerSrc).not.toContain("EU_WAVE1_LOCALES.map");
+
+    const wave1Src = readFileSync(
+      resolve(process.cwd(), "src/components/pages/EuWave1Storefront.tsx"),
+      "utf-8"
+    );
+    expect(wave1Src).toContain("<LanguageSwitcherDropdown");
+    expect(wave1Src).not.toContain("LANG_SWITCH_LINKS.map");
 
     const layoutSrc = readFileSync(
       resolve(process.cwd(), "src/components/layout/WebsiteLayout.tsx"),

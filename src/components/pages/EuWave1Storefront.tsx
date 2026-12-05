@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   CheckCircle2,
-  Globe2,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -27,25 +26,6 @@ import {
   US_ORIGIN,
 } from "@/lib/region-config";
 import { SITE_CONFIG } from "@/lib/site-config";
-
-const LANG_SWITCH_LINKS: Array<{ code: string; label: string; href: string }> = [
-  { code: "en", label: "EN", href: "/" },
-  { code: "de", label: "DE", href: "/de/" },
-  { code: "pl", label: "PL", href: "/pl/" },
-  { code: "nl", label: "NL", href: "/nl/" },
-  { code: "fr", label: "FR", href: "/fr/" },
-  { code: "es", label: "ES", href: "/es/" },
-  { code: "it", label: "IT", href: "/it/" },
-  { code: "cs", label: "CS", href: "/cs/" },
-  { code: "sk", label: "SK", href: "/sk/" },
-  { code: "ro", label: "RO", href: "/ro/" },
-  { code: "pt", label: "PT", href: "/pt/" },
-  { code: "sv", label: "SV", href: "/sv/" },
-  { code: "hu", label: "HU", href: "/hu/" },
-  { code: "he", label: "HE 🇮🇱", href: "/he/" },
-  { code: "uk", label: "UK", href: "/uk/" },
-  { code: "ru", label: "RU", href: "/ru/" },
-];
 
 const WAVE1_DESTINATION_COUNTRY: Record<EuWave1Locale, string> = {
   it: "IT",
@@ -205,33 +185,15 @@ export function EuWave1Storefront({ lang }: { lang: EuWave1Locale }) {
             <RegionalHubStatusPill region={isIsrael ? "IL" : "EU"} />
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-2">
-            <div className="md:hidden">
-              <LanguageSwitcherDropdown
-                lang="en"
-                activeWave1Locale={lang}
-                switchBasePath="/"
-                variant="topbar"
-                ariaLabel="Language"
-                languageLabel="Language"
-                moreLanguagesLabel="More EU"
-              />
-            </div>
-            <div className="no-scrollbar hidden max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-900 px-2 py-1 md:flex">
-              <Globe2 className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-              {LANG_SWITCH_LINKS.map((item) => (
-                <Link
-                  key={item.code}
-                  href={item.href}
-                  className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-bold transition-colors ${
-                    item.code === lang
-                      ? "bg-teal-600 text-white"
-                      : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+            <LanguageSwitcherDropdown
+              lang="en"
+              activeWave1Locale={lang}
+              switchBasePath="/"
+              variant="topbar"
+              ariaLabel="Language"
+              languageLabel="Language"
+              moreLanguagesLabel="More EU"
+            />
             <div className="flex items-center gap-1 text-[11px]">
               <a
                 href={`${US_ORIGIN}/`}

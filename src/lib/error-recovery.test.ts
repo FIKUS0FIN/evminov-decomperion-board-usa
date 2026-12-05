@@ -136,15 +136,17 @@ describe("Error recovery & auto-translate guards", () => {
       process.cwd(),
       "src/components/layout/Header.tsx"
     );
-    const source = fs.readFileSync(headerPath, "utf-8");
-    const langBlockMatch = source.match(
-      /\{(?:ACTIVE_)?LOCALES\.map\(\(loc\)\s*=>\s*\{[\s\S]*?\}\)\}/
+    const headerSource = fs.readFileSync(headerPath, "utf-8");
+    expect(headerSource).toContain("<LanguageSwitcherDropdown");
+
+    const dropdownPath = path.resolve(
+      process.cwd(),
+      "src/components/ui/LanguageSwitcherDropdown.tsx"
     );
-    expect(langBlockMatch).not.toBeNull();
-    const langBlock = langBlockMatch![0];
-    expect(langBlock).toContain('data-track-event="language_switch"');
-    expect(langBlock).toContain("<a");
-    expect(langBlock).not.toContain("<Link");
+    const dropdownSource = fs.readFileSync(dropdownPath, "utf-8");
+    expect(dropdownSource).toContain('data-track-event="language_switch"');
+    expect(dropdownSource).toContain("<a");
+    expect(dropdownSource).not.toContain("<Link");
   });
 
   it("provides complete localized error copy across all 8 locales without forbidden claims", () => {
