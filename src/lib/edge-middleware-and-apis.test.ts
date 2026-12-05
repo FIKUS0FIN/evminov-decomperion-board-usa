@@ -1726,4 +1726,42 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
 
     fetchSpy.mockRestore();
   });
+
+  it("quotes exact regional prices for the 2 new accessories across all 4 origins via ACP POST /api/acp/checkout_sessions", async () => {
+    const { onRequestPost: acpPost } = await import("../../functions/api/acp/checkout_sessions");
+
+    const cases = [
+      { origin: "https://evminovusa.com", currency: "usd", expectedTotalCents: 11500 },
+      { origin: "https://evminovcanada.com", currency: "cad", expectedTotalCents: 16500 },
+      { origin: "https://evminov.shop", currency: "eur", expectedTotalCents: 5700 },
+      { origin: "https://evminovsboard.kyiv.ua", currency: "uah", expectedTotalCents: 300000 },
+    ] as const;
+
+    for (const c of cases) {
+      const res = await acpPost({
+        request: new Request(`${c.origin}/api/acp/checkout_sessions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: [
+              { id: "rubber-tips-legs", quantity: 1 },
+              { id: "carry-case-ladder-stand", quantity: 1 },
+            ],
+          }),
+        }),
+      } as Parameters<typeof acpPost>[0]);
+      expect(res.status).toBe(201);
+      const data = (await res.json()) as {
+        currency: string;
+        totals: { subtotal_cents: number };
+        line_items: Array<{ id: string; unit_amount_cents: number }>;
+      };
+      expect(data.currency).toBe(c.currency);
+      expect(data.totals.subtotal_cents).toBe(c.expectedTotalCents);
+      expect(data.line_items.map((l) => l.id)).toEqual([
+        "rubber-tips-legs",
+        "carry-case-ladder-stand",
+      ]);
+    }
+  });
 });

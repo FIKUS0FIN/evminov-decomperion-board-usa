@@ -1,8 +1,12 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { EvminovBrandLockup } from "@/components/brand/EvminovLogo";
+import { ProductCatalogSection } from "@/components/sections/ProductCatalogSection";
+import { Footer } from "@/components/layout/Footer";
 import { DailySpineRitualBuilder } from "@/components/sections/DailySpineRitualBuilder";
 import { InteractiveRoomVisualizerSection } from "@/components/sections/InteractiveRoomVisualizerSection";
 import { LocalTrustMirrorSection } from "@/components/sections/LocalTrustMirrorSection";
@@ -237,5 +241,75 @@ describe("Regional Experience & Design DNA", () => {
       "utf-8"
     );
     expect(robotsTxt).toContain("Disallow: /*__next.*.txt");
+  });
+
+  it("renders regional brand lockup, both new accessories in ProductCatalogSection, Instagram link in Footer, and practitioner training across all 8 locales", async () => {
+    const brandHtml = renderToStaticMarkup(createElement(EvminovBrandLockup, { size: 38 }));
+    expect(brandHtml).toContain("USA");
+    expect(brandHtml).toContain("UNITED STATES");
+
+    for (const lang of ["en", "uk", "ru"] as const) {
+      const catHtml = renderToStaticMarkup(createElement(ProductCatalogSection, { lang }));
+      expect(catHtml, `ProductCatalogSection (${lang}) must show carry-case-ladder-stand`).toContain("carry-case-ladder-stand");
+      expect(catHtml, `ProductCatalogSection (${lang}) must show rubber-tips-legs`).toContain("rubber-tips-legs");
+    }
+
+    const { SITE_CONFIG } = await import("@/lib/site-config");
+    expect(SITE_CONFIG.instagramUrl).toBe("https://www.instagram.com/evminovusa");
+    expect(SITE_CONFIG.socialProfiles).toContain("https://www.instagram.com/evminovusa");
+
+    const footerHtml = renderToStaticMarkup(createElement(Footer, { lang: "en" }));
+    expect(footerHtml).toContain("https://www.instagram.com/evminovusa");
+
+    const { PRACTITIONER_TRAINING_COPY } = await import("@/i18n/locales/clinics");
+    const locales8 = ["en", "es", "fr", "de", "pl", "nl", "uk", "ru"] as const;
+    for (const loc of locales8) {
+      const t = PRACTITIONER_TRAINING_COPY[loc];
+      expect(t.modules).toHaveLength(2);
+      expect(t.deliverables).toHaveLength(3);
+      const joined = JSON.stringify(t);
+      expect(joined).not.toMatch(/\b(BackBrush|Alder)\b|FDA\s*(approved|listed)|HIPAA|ISO\s*13485|@gmail\.com/i);
+    }
+
+    const { EU_WAVE1_STOREFRONTS } = await import("@/data/eu-wave1-storefronts");
+    for (const loc of ["it", "cs", "sk", "ro", "pt", "sv", "hu", "he"] as const) {
+      const acc = EU_WAVE1_STOREFRONTS[loc].accessories;
+      expect(acc, `EU Wave-1 ${loc} must have 10 accessories`).toHaveLength(10);
+      expect(acc.find((a) => a.id === "carry-case-ladder-stand")?.priceEur).toBe(45);
+      expect(acc.find((a) => a.id === "rubber-tips-legs")?.priceEur).toBe(12);
+      expect(acc.some((a) => /wall-panel-(standard|wide)-1pc/.test(a.id))).toBe(false);
+    }
+  });
+
+  it("keeps all static AI discovery files synced (Pine only, 8 accessories) with valid agent-skills SHA-256 checksums", () => {
+    const discoveryPaths = [
+      "public/llms.txt",
+      "public/llms-full.txt",
+      "public/auth.md",
+      "public/well-known/agent-card.json",
+      "public/well-known/agent.json",
+      "public/well-known/mcp.json",
+      "public/well-known/mcp/server-card.json",
+      "public/well-known/agent-skills/index.json",
+      "public/well-known/agent-skills/product-discovery.md",
+      "public/well-known/agent-skills/acp-checkout.md",
+    ];
+    for (const rel of discoveryPaths) {
+      const text = readFileSync(resolve(process.cwd(), rel), "utf-8");
+      expect(text, `${rel} must not contain stale Alder, 6 accessories, BackBrush, or @gmail.com`).not.toMatch(
+        /\b(alder|backbrush)\b|6 official|6 accessories|@gmail\.com/i
+      );
+    }
+
+    const idx = JSON.parse(
+      readFileSync(resolve(process.cwd(), "public/well-known/agent-skills/index.json"), "utf-8")
+    ) as { skills: Array<{ url: string; digest: string }> };
+    expect(idx.skills.length).toBeGreaterThanOrEqual(2);
+    for (const s of idx.skills) {
+      const fileRel = `public/${s.url.replace(/^\/\.well-known\//, "well-known/")}`;
+      const actualDigest =
+        "sha256:" + createHash("sha256").update(readFileSync(resolve(process.cwd(), fileRel))).digest("hex");
+      expect(actualDigest).toBe(s.digest);
+    }
   });
 });

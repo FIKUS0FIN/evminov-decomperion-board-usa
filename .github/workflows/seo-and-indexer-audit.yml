@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       live_url:
-        description: "Live URL to audit externally"
+        description: "Live URL to audit externally (or 'all' for all 4 regions)"
         required: false
-        default: "https://evminovusa.com"
+        default: "all"
 
 jobs:
   static-seo-gate:
@@ -39,12 +39,22 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - "https://evminovusa.com"
+          - "https://evminovcanada.com"
+          - "https://evminov.shop"
+          - "https://evminovsboard.kyiv.ua"
     env:
-      LIVE_SITE_URL: ${{ github.event.inputs.live_url || 'https://evminovusa.com' }}
+      TARGET_INPUT: ${{ github.event.inputs.live_url || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: "npm"
-      - run: node scripts/verify-seo-indexers.mjs --live "$LIVE_SITE_URL"
+      - name: Run live SEO, Markdown, API, Redirect & Digest audit
+        if: env.TARGET_INPUT == 'all' || env.TARGET_INPUT == matrix.site
+        run: node scripts/verify-seo-indexers.mjs --live "${{ matrix.site }}"

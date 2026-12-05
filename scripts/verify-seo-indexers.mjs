@@ -964,9 +964,29 @@ async function runStaticAudit() {
 
 async function runLiveAudit(baseUrl) {
   console.log(`\n🌐 [Live Crawler, MCP & Redirect Gate] Auditing ${baseUrl}...`);
+  const parsedBase = new URL(baseUrl);
+  const hostLower = parsedBase.hostname.toLowerCase();
+  const liveIsCa = hostLower.includes("evminovcanada.com");
+  const liveIsEu = hostLower.includes("evminov.shop");
+  const liveIsUa = hostLower.includes("evminovsboard.kyiv.ua");
+  const expectedBadge = liveIsCa ? ">CA<" : liveIsEu ? ">EU<" : liveIsUa ? ">UA<" : ">USA<";
+  const expectedPhone = liveIsEu || liveIsUa ? "98 900 92 93" : "747) 306-0140";
+  const expectedCurrency = liveIsCa ? "cad" : liveIsEu ? "eur" : liveIsUa ? "uah" : "usd";
+  const expectedAcpCount = liveIsEu || liveIsUa ? 18 : 12;
+  const expectedRubberCents = liveIsCa ? 3500 : liveIsEu ? 1200 : liveIsUa ? 55000 : 2500;
+  const expectedCaseCents = liveIsCa ? 13000 : liveIsEu ? 4500 : liveIsUa ? 245000 : 9000;
+
   const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+  const robotsTxt = await robotsRes.text();
   if (robotsRes.status !== 200) {
     recordError("LiveRobots", `GET /robots.txt returned ${robotsRes.status}`);
+  } else {
+    if (!robotsTxt.includes("Disallow: /*__next.*.txt")) {
+      recordError("LiveRobots", "robots.txt is missing Disallow: /*__next.*.txt");
+    }
+    if (!robotsTxt.includes(`Sitemap: ${baseUrl}/sitemap.xml`)) {
+      recordError("LiveRobots", `robots.txt is missing Sitemap: ${baseUrl}/sitemap.xml`);
+    }
   }
 
   const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
@@ -991,12 +1011,106 @@ async function runLiveAudit(baseUrl) {
     );
   }
 
-  // Test Markdown-for-Agents
-  const mdRes = await fetch(`${baseUrl}/`, {
-    headers: { Accept: "text/markdown, text/html;q=0.8" },
+  // 2-cycle sequential HTML -> Markdown -> HTML negotiation check (ensures zero CDN cache poisoning)
+  for (let cycle = 1; cycle <= 2; cycle += 1) {
+    const htmlRes = await fetch(`${baseUrl}/`, {
+      headers: { Accept: "text/html,application/xhtml+xml" },
+    });
+    const htmlCt = htmlRes.headers.get("content-type") || "";
+    const htmlBody = await htmlRes.text();
+    if (htmlRes.status !== 200 || !htmlCt.includes("text/html")) {
+      recordError(`LiveHtmlNegotiation:Cycle${cycle}`, `Expected text/html, got ${htmlRes.status} (${htmlCt || "none"})`);
+    } else if (cycle === 1) {
+      if (!htmlBody.includes(expectedBadge)) {
+        recordError("LiveContent:LogoBadge", `Homepage missing regional logo badge ${expectedBadge}`);
+      }
+      if (!htmlBody.includes(expectedPhone)) {
+        recordError("LiveContent:Phone", `Homepage missing regional phone ${expectedPhone}`);
+      }
+      if (!htmlBody.includes("instagram.com/evminovusa")) {
+        recordError("LiveContent:Instagram", "Homepage missing Instagram @evminovusa link");
+      }
+      if (!htmlBody.includes("rubber-tips-legs") || !htmlBody.includes("carry-case-ladder-stand")) {
+        recordError("LiveContent:NewAccessories", "Homepage catalog strip missing rubber-tips-legs or carry-case-ladder-stand");
+      }
+      if (/\b(BackBrush|BACKBRUSH)\b|@gmail\.com|FDA\s*(approved|listed)|180\s*€|Тренажер для стоп/i.test(htmlBody)) {
+        recordError("LiveCompliance:Homepage", "Homepage matched forbidden guardrail string");
+      }
+    }
+
+    const mdRes = await fetch(`${baseUrl}/`, {
+      headers: { Accept: "text/markdown, text/html;q=0.8" },
+    });
+    const mdCt = mdRes.headers.get("content-type") || "";
+    const mdBody = await mdRes.text();
+    if (mdRes.status !== 200 || !mdCt.includes("text/markdown")) {
+      recordError(`LiveMarkdownForAgents:Cycle${cycle}`, `Expected text/markdown, got ${mdRes.status} (${mdCt || "none"})`);
+    } else if (!mdBody.includes("Evminov")) {
+      recordError(`LiveMarkdownForAgents:Cycle${cycle}`, "Markdown body unexpectedly missing Evminov brand content");
+    }
+  }
+  const finalHtmlRes = await fetch(`${baseUrl}/`, {
+    headers: { Accept: "text/html,application/xhtml+xml" },
   });
-  if (mdRes.status !== 200 || !(mdRes.headers.get("content-type") || "").includes("text/markdown")) {
-    recordError("LiveMarkdownForAgents", `Expected text/markdown, got ${mdRes.status} (${mdRes.headers.get("content-type") || "none"})`);
+  const finalHtmlCt = finalHtmlRes.headers.get("content-type") || "";
+  if (finalHtmlRes.status !== 200 || !finalHtmlCt.includes("text/html")) {
+    recordError("LiveHtmlAfterMarkdown", `Expected text/html after Markdown cycle, got ${finalHtmlRes.status} (${finalHtmlCt || "none"})`);
+  }
+
+  // Verify /clinics/ practitioner training section
+  const clinicsRes = await fetch(`${baseUrl}/clinics/`);
+  const clinicsHtml = await clinicsRes.text();
+  if (clinicsRes.status !== 200 || !clinicsHtml.includes('id="practitioner-training"')) {
+    recordError("LiveClinicsTraining", `GET /clinics/ missing #practitioner-training (status ${clinicsRes.status})`);
+  }
+
+  // Verify /llms.txt content and compliance
+  const llmsRes = await fetch(`${baseUrl}/llms.txt`);
+  const llmsText = await llmsRes.text();
+  if (llmsRes.status !== 200 || !(llmsRes.headers.get("content-type") || "").includes("text/markdown")) {
+    recordError("LiveLlmsTxt", `GET /llms.txt returned ${llmsRes.status} (${llmsRes.headers.get("content-type") || "none"})`);
+  } else {
+    if (/\bAlder\b|\bBackBrush\b|@gmail\.com/i.test(llmsText)) {
+      recordError("LiveLlmsTxt", "/llms.txt contains forbidden Alder, BackBrush, or @gmail.com string");
+    }
+    if (!llmsText.includes("Anti-Slip Rubber Leg Tips") && !llmsText.includes("10 Офіційних") && !llmsText.includes("10 Official")) {
+      recordError("LiveLlmsTxt", "/llms.txt does not reflect updated 8/10 accessories catalog");
+    }
+  }
+
+  // Verify live agent-skills index & SHA-256 checksums match actual skill markdown bytes
+  const skillsIdxRes = await fetch(`${baseUrl}/.well-known/agent-skills/index.json`);
+  if (skillsIdxRes.status !== 200) {
+    recordError("LiveAgentSkills", `GET /.well-known/agent-skills/index.json returned ${skillsIdxRes.status}`);
+  } else {
+    const skillsIdx = await skillsIdxRes.json();
+    const skills = Array.isArray(skillsIdx?.skills) ? skillsIdx.skills : [];
+    if (skills.length === 0) {
+      recordError("LiveAgentSkills", "agent-skills/index.json returned empty skills list");
+    }
+    for (const sk of skills) {
+      const skRes = await fetch(`${baseUrl}${sk.url}`);
+      const skBuf = Buffer.from(await skRes.arrayBuffer());
+      const actualDigest = "sha256:" + crypto.createHash("sha256").update(skBuf).digest("hex");
+      if (skRes.status !== 200 || actualDigest !== sk.digest) {
+        recordError("LiveAgentSkills", `Skill ${sk.url} digest mismatch: expected ${sk.digest}, got ${actualDigest} (status ${skRes.status})`);
+      }
+    }
+  }
+
+  // Verify /merchant-feed.xml includes new accessory SKUs and has zero forbidden leaks
+  const feedRes = await fetch(`${baseUrl}/merchant-feed.xml`);
+  const feedXml = await feedRes.text();
+  if (feedRes.status !== 200 || !feedXml.includes("EV-TIPS-RUBBER-2PC") || !feedXml.includes("EV-CASE-LADDER-STAND")) {
+    recordError("LiveMerchantFeed", `GET /merchant-feed.xml missing new accessory SKUs (status ${feedRes.status})`);
+  } else if (/\bAlder\b|\bBackBrush\b/i.test(feedXml)) {
+    recordError("LiveMerchantFeed", "/merchant-feed.xml contains forbidden Alder or BackBrush string");
+  }
+
+  // Verify live /api/health
+  const healthRes = await fetch(`${baseUrl}/api/health`);
+  if (healthRes.status !== 200) {
+    recordError("LiveHealth", `GET /api/health returned ${healthRes.status}`);
   }
 
   // Test MCP initialize
@@ -1015,21 +1129,71 @@ async function runLiveAudit(baseUrl) {
     recordError("LiveNLWeb", `GET /api/ask returned ${askRes.status}`);
   }
 
-  // Test ACP
+  // Verify ACP GET catalog (regional prices & item count)
+  const acpGetRes = await fetch(`${baseUrl}/api/acp/checkout_sessions`);
+  if (acpGetRes.status !== 200) {
+    recordError("LiveACPGet", `GET /api/acp/checkout_sessions returned ${acpGetRes.status}`);
+  } else {
+    const acpGetJson = await acpGetRes.json();
+    const items = Array.isArray(acpGetJson?.items) ? acpGetJson.items : [];
+    const rubberItem = items.find((it) => it.id === "rubber-tips-legs");
+    const caseItem = items.find((it) => it.id === "carry-case-ladder-stand");
+    if (acpGetJson.currency !== expectedCurrency || items.length !== expectedAcpCount) {
+      recordError("LiveACPGet", `Expected currency=${expectedCurrency} & ${expectedAcpCount} items, got currency=${acpGetJson.currency} & ${items.length} items`);
+    }
+    if (!rubberItem || rubberItem.direct_amount_cents !== expectedRubberCents) {
+      recordError("LiveACPGet", `Expected rubber-tips-legs=${expectedRubberCents} cents, got ${rubberItem?.direct_amount_cents}`);
+    }
+    if (!caseItem || caseItem.direct_amount_cents !== expectedCaseCents) {
+      recordError("LiveACPGet", `Expected carry-case-ladder-stand=${expectedCaseCents} cents, got ${caseItem?.direct_amount_cents}`);
+    }
+  }
+
+  // Test ACP POST checkout session with new accessories & exact regional subtotal
   const acpRes = await fetch(`${baseUrl}/api/acp/checkout_sessions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ items: [{ id: "standard-pine-board", quantity: 1 }] }),
+    body: JSON.stringify({
+      items: [
+        { id: "rubber-tips-legs", quantity: 1 },
+        { id: "carry-case-ladder-stand", quantity: 1 },
+      ],
+    }),
   });
   if (acpRes.status !== 201) {
     recordError("LiveACP", `POST /api/acp/checkout_sessions returned ${acpRes.status}`);
+  } else {
+    const acpPostJson = await acpRes.json();
+    const expectedSum = expectedRubberCents + expectedCaseCents;
+    if (acpPostJson?.currency !== expectedCurrency || acpPostJson?.totals?.subtotal_cents !== expectedSum) {
+      recordError("LiveACP", `Expected POST subtotal=${expectedSum} ${expectedCurrency}, got ${acpPostJson?.totals?.subtotal_cents} ${acpPostJson?.currency}`);
+    }
   }
 
-  // Test single-hop 301 redirects for retired English & localized product URLs
-  for (const [legacyPath, expectedTarget] of [
-    ["/products/wide-heavy-duty-board/", `${baseUrl}/products/2-piece-folding-board/`],
-    ["/fr/products/wide-heavy-duty-board/", `${baseUrl}/fr/products/2-piece-folding-board/`],
+  // Verify new Tilda product/accessory media return HTTP 200
+  for (const mediaPath of [
+    "/images/accessories/rubber-tips-legs-cutout.png",
+    "/images/accessories/ladder-stand-carry-case.png",
+    "/images/accessories/hooks-on-wall-bars.png",
+    "/images/products/3piece-board-front-cutout.png",
+    "/images/products/toothbrush-2piece-dark.png",
   ]) {
+    const imgRes = await fetch(`${baseUrl}${mediaPath}`, { method: "HEAD" });
+    if (imgRes.status !== 200) {
+      recordError(`LiveMedia:${mediaPath}`, `HEAD ${mediaPath} returned ${imgRes.status}`);
+    }
+  }
+
+  // Test single-hop 301 redirects for retired product, sitemap, and learning URLs
+  const redirectCases = [
+    ["/products/wide-heavy-duty-board/", `${baseUrl}/products/2-piece-folding-board/`],
+    ["/ru/products/wide-heavy-duty-board/", `${baseUrl}/ru/products/2-piece-folding-board/`],
+    ...(!liveIsUa ? [["/fr/products/wide-heavy-duty-board/", `${baseUrl}/fr/products/2-piece-folding-board/`]] : []),
+    ["/sitemap-store.xml", `${baseUrl}/sitemap.xml`],
+    ["/sitemap-index.xml", `${baseUrl}/sitemap.xml`],
+    ["/learning/", `${baseUrl}/clinics/#practitioner-training`],
+  ];
+  for (const [legacyPath, expectedTarget] of redirectCases) {
     const redirRes = await fetch(`${baseUrl}${legacyPath}`, { redirect: "manual" });
     const loc = redirRes.headers.get("location");
     if (redirRes.status !== 301 || loc !== expectedTarget) {
@@ -1039,6 +1203,8 @@ async function runLiveAudit(baseUrl) {
       );
     }
   }
+
+  console.log(`✅ Live 4-domain/SEO/Markdown/API/Media audit passed for ${baseUrl} (${urls.length} URLs + all edge checks).`);
 }
 
 async function main() {
