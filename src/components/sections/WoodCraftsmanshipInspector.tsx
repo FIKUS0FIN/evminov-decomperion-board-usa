@@ -388,7 +388,7 @@ export function WoodCraftsmanshipInspector({
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:py-16">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div className="max-w-3xl">
+        <div className="min-w-0 max-w-3xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-600/30 bg-amber-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
             <Layers className="h-3.5 w-3.5" />
             <span>{copy.eyebrow}</span>
@@ -401,11 +401,11 @@ export function WoodCraftsmanshipInspector({
           </p>
         </div>
 
-        <div className="grid w-full shrink-0 grid-cols-2 rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs sm:inline-flex sm:w-auto">
+        <div className="grid w-full min-w-0 shrink-0 grid-cols-2 rounded-2xl border border-stone-200 bg-white p-1 shadow-2xs sm:inline-flex sm:w-auto">
           <button
             type="button"
             onClick={() => setFinish("pine")}
-            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold leading-tight transition ${
               finish === "pine"
                 ? "bg-amber-100 text-amber-950"
                 : "text-slate-600 hover:text-slate-950"
@@ -416,7 +416,7 @@ export function WoodCraftsmanshipInspector({
           <button
             type="button"
             onClick={() => setFinish("walnut")}
-            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+            className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-extrabold leading-tight transition ${
               finish === "walnut"
                 ? "bg-stone-800 text-white"
                 : "text-slate-600 hover:text-slate-950"
@@ -427,20 +427,20 @@ export function WoodCraftsmanshipInspector({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
         {/* Board Canvas with Accessible Numbered Hotspots */}
-        <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm lg:col-span-7">
-          <div key={finish} className="animate-wood-fade relative aspect-[16/11] w-full">
+        <div className="relative min-w-0 overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm lg:col-span-7">
+          <div key={finish} className="animate-wood-fade relative aspect-[16/11] w-full bg-[#F4F7F9]">
             <OptimizedImage
               src={
                 finish === "walnut"
-                  ? "/images/products/board-dark-walnut-finish.jpg"
-                  : "/images/products/board-natural-pine-finish.jpg"
+                  ? "/images/products/board-studio-incline.jpg"
+                  : "/images/authentic/home-3piece-ladder-stand.jpg"
               }
               alt={`${copy.heading} (${finish === "walnut" ? copy.walnut : copy.pine})`}
               fill
               sizes="(max-width: 1024px) 100vw, 680px"
-              className="object-cover"
+              className="object-contain p-2"
             />
             {HOTSPOTS.map((spot, idx) => {
               const isSelected = idx === activeIdx;
@@ -473,8 +473,8 @@ export function WoodCraftsmanshipInspector({
         </div>
 
         {/* Selected Detail Inspector Card */}
-        <div className="regional-card flex flex-col justify-between rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-5">
-          <div>
+        <div className="regional-card flex min-w-0 flex-col justify-between rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-5">
+          <div className="min-w-0">
             <div
               key={activeSpot.id}
               className="animate-wood-fade relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100"
@@ -488,8 +488,8 @@ export function WoodCraftsmanshipInspector({
               />
             </div>
 
-            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-800">
-              <CheckCircle2 className="h-3.5 w-3.5" />
+            <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-800">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
               <span>{activeSpot.specBadge}</span>
             </div>
 
@@ -501,7 +501,7 @@ export function WoodCraftsmanshipInspector({
             </p>
           </div>
 
-          <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto border-t border-stone-100 pt-4 pb-1 sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
+          <div className="no-scrollbar mt-5 flex max-w-full gap-2 overflow-x-auto border-t border-stone-100 pt-4 pb-1 sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
             {HOTSPOTS.map((spot, idx) => (
               <button
                 key={spot.id}

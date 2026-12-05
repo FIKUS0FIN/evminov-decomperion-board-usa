@@ -1111,10 +1111,10 @@ export function ProductDetailView({
         </section>
 
         {/* Room & Wall Visualizer + Craftsmanship Hotspot Studio */}
-        <div className="-mx-4 mt-8 overflow-hidden sm:mx-0 sm:mt-10 sm:rounded-3xl sm:border sm:border-stone-200/80">
+        <div className="-mx-4 mt-8 overflow-x-clip sm:mx-0 sm:mt-10 sm:overflow-hidden sm:rounded-3xl sm:border sm:border-stone-200/80">
           <InteractiveRoomVisualizerSection lang={lang} />
         </div>
-        <div className="-mx-4 mt-4 sm:mx-0 sm:mt-6">
+        <div className="-mx-4 mt-4 overflow-x-clip sm:mx-0 sm:mt-6">
           <WoodCraftsmanshipInspector lang={lang} />
         </div>
 

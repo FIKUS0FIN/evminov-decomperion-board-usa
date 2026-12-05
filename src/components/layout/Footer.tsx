@@ -7,6 +7,7 @@ import {
   Award,
   CheckCircle2,
   CreditCard,
+  Instagram,
   Lock,
   Mail,
   MapPin,
@@ -346,6 +347,17 @@ export function Footer({ lang }: { lang: Locale }) {
                 >
                   <Youtube className="h-4 w-4 shrink-0" />
                   <span>YouTube {SITE_CONFIG.youtubeHandle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-bold text-pink-400 hover:text-pink-300"
+                >
+                  <Instagram className="h-4 w-4 shrink-0" />
+                  <span>Instagram {SITE_CONFIG.instagramHandle}</span>
                 </a>
               </li>
               <li>

@@ -75,8 +75,7 @@ const ORDER_STATUSES = [
 
 const FINISH_PRESETS = [
   "Light Natural Pine",
-  "Dark Walnut Stain",
-  "Select Ukrainian Alder",
+  "Dark Walnut Pine",
 ];
 
 function buildDirectPaymentDetailsTemplate(
@@ -1319,8 +1318,8 @@ export function AdminDashboard() {
 
         {/* ORDERS, LEADS & WARRANTIES TABS */}
         {tab !== "users" && (
-          <div className="mt-5 grid gap-6 lg:grid-cols-12">
-            <div className={selectedOrder ? "lg:col-span-7" : "lg:col-span-12"}>
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className={selectedOrder ? "min-w-0 lg:col-span-7" : "min-w-0 lg:col-span-12"}>
               {/* Quick Sub-filters */}
               {tab === "orders" && (
                 <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
@@ -2173,8 +2172,8 @@ export function AdminDashboard() {
 
         {/* USERS TAB */}
         {tab === "users" && (
-          <div className="mt-5 grid gap-6 lg:grid-cols-12">
-            <div className={selectedUser ? "lg:col-span-8" : "lg:col-span-12"}>
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className={selectedUser ? "min-w-0 lg:col-span-8" : "min-w-0 lg:col-span-12"}>
               <div className="mb-4 max-w-md">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />

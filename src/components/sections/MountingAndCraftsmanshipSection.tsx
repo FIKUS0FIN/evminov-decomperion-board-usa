@@ -9,7 +9,7 @@ const CRAFT_ITEMS = [
   { idx: 0, src: "/images/products/board-perspective-view.jpg" },
   { idx: 1, src: "/images/authentic/evminov-steel-carriage-pin.jpg" },
   { idx: 2, src: "/images/products/board-studio-incline.jpg" },
-  { idx: 3, src: "/images/authentic/hero-carriage-traction-detail.jpg" },
+  { idx: 3, src: "/images/authentic/ladder-hooks-carriage-closeup.jpg" },
 ] as const;
 
 export function MountingAndCraftsmanshipSection({ lang }: { lang: Locale }) {

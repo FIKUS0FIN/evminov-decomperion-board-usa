@@ -398,7 +398,7 @@ const UA_CITY_LOGISTICS: Record<string, { badge: string; detail: string; hub: st
     hub: "Миколаїв • Нова Пошта",
   },
   KRYVYI_RIH: {
-    badge: "Усі 8 аксесуарів в наявності • Захисна панель на стіну",
+    badge: "Усі 10 аксесуарів в наявності • Захисна панель на стіну",
     detail:
       "До Кривого Рогу часто замовляють Профілактор разом із захисною панеллю на стіну (3 600–4 250 ₴), щоб зберегти шпалери та фарбу.",
     hub: "Кривий Ріг • Нова Пошта",
@@ -430,7 +430,7 @@ function getUsCorridorText(state: UsStateShippingData): string {
     case "Midwest":
       return `Serves the Great Lakes & Central Freight Network (${state.majorCities.slice(0, 3).join(", ")}) via ${state.carrier}. Currently dispatches direct in ~2 weeks with full tracking and insurance, with 2–3 day Glendale regional ground service expanding in the New Year.`;
     case "South":
-      return `Travels the I-10 / I-20 / I-40 Southern Corridor into ${state.majorCities.slice(0, 3).join(", ")} via ${state.carrier}. Compact multi-piece crating protects the Carpathian pine or alder core against hub transfers while qualifying for standard residential parcel drop-off.`;
+      return `Travels the I-10 / I-20 / I-40 Southern Corridor into ${state.majorCities.slice(0, 3).join(", ")} via ${state.carrier}. Compact multi-piece crating protects the Carpathian pine core against hub transfers while qualifying for standard residential parcel drop-off.`;
     case "Northeast":
       return `Air-ground East Coast linehaul into ${state.majorCities.slice(0, 3).join(", ")} via ${state.carrier}. The sub-120 cm box fits walk-up lobbies, elevators, and brownstone hallways cleanly—no freight truck appointment required.`;
     case "Non-Contiguous":
@@ -473,14 +473,14 @@ function getArchitectureAndClimate(
     return {
       arch: `${state.housingNote} У квартирах міст ${state.majorCities.slice(0, 2).join(" та ")} настінний кронштейн із комплекту надійно кріпиться на цеглу або бетон, а для стін із газоблоку чи орендованого житла рекомендуємо 4-секційну підлогову стійку-драбинку (5 000 ₴).`,
       climate:
-        "Догляд за деревом в Україні: багатошаровий клеєний брус з карпатської сосни або вільхи покритий сертифікованим водним лаком, що зберігає гладкий хід каретки (mu = 0.08) у зимовий опалювальний сезон.",
+        "Догляд за деревом в Україні: багатошаровий клеєний брус з карпатської сосни покритий сертифікованим водним лаком, що зберігає гладкий хід каретки (mu = 0.08) у зимовий опалювальний сезон.",
     };
   }
   if (region === "EU") {
     return {
       arch: `${state.housingNote} European residences in ${state.majorCities.slice(0, 2).join(" & ")} commonly feature solid brick, concrete, or reinforced block walls—the included heavy-duty steel bracket mounts securely with masonry anchors, or renters can choose the zero-drill 4-Piece Demountable Ladder Stand (€100).`,
       climate:
-        "European indoor climate care: kiln-stabilized Carpathian pine and select Ukrainian alder are sealed with multi-coat water-based lacquer to preserve smooth mu = 0.08 carriage glide across winter radiator heating and coastal humidity.",
+        "European indoor climate care: kiln-stabilized Carpathian pine is sealed with multi-coat water-based lacquer to preserve smooth mu = 0.08 carriage glide across winter radiator heating and coastal humidity.",
     };
   }
   if (region === "CA") {
@@ -489,7 +489,7 @@ function getArchitectureAndClimate(
         arch: `${state.housingNote} High-rise condos in ${state.majorCities[0]} often use metal steel-stud partitions rather than 16" wood studs—if your interior wall uses steel framing, pair your board with the freestanding 4-Piece Demountable Ladder Stand (max 123 cm, 350 lb rating) for zero drywall stress.`,
         climate:
           state.code === "BC"
-            ? "Pacific coastal moisture note: our sealed multi-layer water-based lacquer guards Carpathian pine and amber alder against damp coastal winters—wipe dry if stored near an uninsulated exterior wall."
+            ? "Pacific coastal moisture note: our sealed multi-layer water-based lacquer guards Carpathian pine against damp coastal winters—wipe dry if stored near an uninsulated exterior wall."
             : "Four-season humidity guidance: in winter forced-air heated homes or summer humidity, store sections indoors away from direct baseboard heaters to keep the laminated rail core dead straight.",
       };
     }
@@ -507,7 +507,7 @@ function getArchitectureAndClimate(
     return {
       arch: `${usState.housingNote} In coastal CBS concrete-block or poured-masonry homes common across ${usState.majorCities[0]}, use concrete sleeve anchors into solid block or select the drill-free 4-Piece Demountable Ladder Stand for HOA-restricted condos.`,
       climate:
-        "Subtropical & coastal humidity care: finished with sealed multi-coat timber lacquer (Dark Walnut Pine or Natural Warm Amber Alder) to resist humid coastal air while preserving the smooth sliding carriage glide.",
+        "Subtropical & coastal humidity care: finished with sealed multi-coat timber lacquer (Light Natural Pine or Dark Walnut Pine) to resist humid coastal air while preserving the smooth sliding carriage glide.",
     };
   }
   if (usState.region === "Northeast" || usState.code === "IL") {
@@ -521,7 +521,7 @@ function getArchitectureAndClimate(
     return {
       arch: `${usState.housingNote} Stucco-over-wood 16-inch framing across ${usState.majorCities.slice(0, 2).join(" & ")} accepts the included steel wall bracket cleanly once interior drywall studs are verified with an electronic stud finder.`,
       climate:
-        "Arid & high-altitude wood care: kiln-stabilized Carpathian pine and select Ukrainian alder retain structural bounce and smooth mu = 0.08 slide properties even in low indoor humidity.",
+        "Arid & high-altitude wood care: kiln-stabilized Carpathian pine retains structural bounce and smooth mu = 0.08 slide properties even in low indoor humidity.",
     };
   }
   return {

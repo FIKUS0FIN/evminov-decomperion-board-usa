@@ -50,8 +50,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Elija la Tabla Ancha Reforzada 30 cm (${IS_CANADA ? "$705–$735 CAD directo / $830–$835 CAD Express" : "$495–$510 directo / $595–$630 Express"}), más ancha y reforzada para usuarios de más de 100 kg (hasta 150 kg / 330 lb) y 2,06 m (6'9").`,
     },
     {
-      question: "¿Cuál es la diferencia entre Pino de los Cárpatos y Aliso Ucraniano Selecto?",
-      answer: `Cada modelo plegable está disponible en acabado Claro (ámbar cálido) u Oscuro (nogal oscuro) al mismo precio por tamaño y ancho (${IS_CANADA ? "$620–$735 CAD Directo / $770–$835 CAD Express" : "$455–$510 Directo / $565–$630 Express"}). Ambos usan madera resonante laminada multicapa con idéntica flexibilidad biomecánica.`,
+      question: "¿Cuál es la diferencia entre los acabados Pino Claro y Pino Nogal Oscuro?",
+      answer: `Todas las tablas están fabricadas en pino resonante de los Cárpatos y se ofrecen en acabado Claro (Pino Natural) u Oscuro (Pino Nogal) al mismo precio por tamaño y ancho (${IS_CANADA ? "$620–$735 CAD Directo / $770–$835 CAD Express" : "$455–$510 Directo / $565–$630 Express"}). Ambos acabados ofrecen idéntica flexibilidad biomecánica.`,
     },
     {
       question: "¿Viene incluido el Lazo de Glisson patentado para el cuello?",
@@ -112,8 +112,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Optez pour la Planche Large Renforcée 30 cm (${IS_CANADA ? "705 $–735 $ CAD direct / 830 $–835 $ CAD Express" : "495 $–510 $ direct / 595 $–630 $ Express"}), plus large et certifiée pour les gabarits de plus de 100 kg (jusqu'à 150 kg et 2,06 m).`,
     },
     {
-      question: "Quelle différence entre Pin des Carpates et Aulne Sélectionné ?",
-      answer: `Chaque modèle pliable est proposé en finition Claire (ambre chaud) ou Foncée (noyer foncé) au même tarif par format et largeur (${IS_CANADA ? "620 $–735 $ CAD Direct / 770 $–835 $ CAD Express" : "455 $–510 $ Direct / 565 $–630 $ Express"}). Les deux finitions offrent exactement la même flexibilité biomécanique multicouche.`,
+      question: "Quelle différence entre les finitions Pin Clair et Pin Noyer Foncé ?",
+      answer: `Toutes nos planches sont fabriquées en pin résonant des Carpates et proposées en finition Claire (Pin Naturel) ou Foncée (Pin Noyer Foncé) au même tarif (${IS_CANADA ? "620 $–735 $ CAD Direct / 770 $–835 $ CAD Express" : "455 $–510 $ Direct / 565 $–630 $ Express"}). Les deux teintes offrent exactement la même flexibilité biomécanique multicouche.`,
     },
     {
       question: "La boucle de Glisson cervicale est-elle incluse ?",
@@ -174,8 +174,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Обирайте Широку Посилену Дошку 30 см (${IS_CANADA ? "$705–$735 CAD напряму / $830–$835 CAD Express" : "$495–$510 напряму / $595–$630 Express"}) — розрахована на вагу понад 100 кг (до 150 кг / 330 lb) та зріст до 206 см (6'9").`,
     },
     {
-      question: "У чому різниця між Карпатською Сосною та Добірною Вільхою?",
-      answer: `Кожна розбірна модель доступна у Світлому (теплий бурштин) або Темному (темний горіх) кольорі за однаковою ціною для обраного розміру й ширини (${IS_CANADA ? "$620–$735 CAD напряму / $770–$835 CAD Express" : "$455–$510 напряму / $565–$630 Express"}). Обидва варіанти мають однакову багатошарову біомеханічну амортизацію.`,
+      question: "У чому різниця між Світлим і Темним покриттям (Карпатська Сосна)?",
+      answer: `Усі Профілактори Євмінова виготовляються з резонансної карпатської сосни та доступні у Світлому (натуральна сосна) або Темному (темний горіх) кольорі за однаковою ціною для обраної моделі й ширини (${IS_CANADA ? "$620–$735 CAD напряму / $770–$835 CAD Express" : "$455–$510 напряму / $565–$630 Express"}). Обидва варіанти мають однакову багатошарову біомеханічну амортизацію.`,
     },
     {
       question: "Чи входить Петля Гліссона для шиї в комплект?",
@@ -236,8 +236,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Выбирайте Широкую Усиленную Доску 30 см (${IS_CANADA ? "$705–$735 CAD напрямую / $830–$835 CAD Express" : "$495–$510 напрямую / $595–$630 Express"}) — рассчитана на вес более 100 кг (до 150 кг / 330 lb) и рост до 206 см (6'9").`,
     },
     {
-      question: "В чём разница между Карпатской Сосной и Отборной Ольхой?",
-      answer: `Каждая разборная модель доступна в Светлом (тёплый янтарь) или Тёмном (тёмный орех) цвете по единой цене для выбранного размера и ширины (${IS_CANADA ? "$620–$735 CAD напрямую / $770–$835 CAD Express" : "$455–$510 напрямую / $565–$630 Express"}). Оба варианта имеют одинаковую многослойную биомеханическую амортизацию.`,
+      question: "В чём разница между Светлым и Тёмным цветом (Карпатская Сосна)?",
+      answer: `Все Профилакторы Евминова изготавливаются из резонансной карпатской сосны и доступны в Светлом (натуральная сосна) или Тёмном (тёмный орех) цвете по единой цене для выбранного размера и ширины (${IS_CANADA ? "$620–$735 CAD напрямую / $770–$835 CAD Express" : "$455–$510 напрямую / $565–$630 Express"}). Оба варианта имеют одинаковую многослойную биомеханическую амортизацию.`,
     },
     {
       question: "Входит ли Петля Глиссона для шеи в комплект?",
@@ -298,8 +298,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Wählen Sie das Breite Verstärkte 30-cm-Board (${IS_CANADA ? "$705–$735 CAD Direkt / $830–$835 CAD Express" : "$495–$510 Direkt / $595–$630 Express"}) – verstärkt für über 100 kg (bis 150 kg / 330 lbs) und 206 cm (6'9").`,
     },
     {
-      question: "Was ist der Unterschied zwischen Karpatenkiefer und Erlesener Ukrainischer Erle?",
-      answer: `Jedes klappbare Modell gibt es in Hell (warmer Bernsteinton) oder Dunkel (dunkler Nussbaum) zum gleichen Preis pro Größe und Breite (${IS_CANADA ? "$620–$735 CAD Direkt / $770–$835 CAD Express" : "$455–$510 Direkt / $565–$630 Express"}). Beide Ausführungen bieten identische mehrschichtige Resonanz-Federung.`,
+      question: "Worin unterscheiden sich Helle Naturkiefer und Dunkler Nussbaum?",
+      answer: `Alle Evminov Boards bestehen aus resonanter Karpatenkiefer und sind wahlweise in Hell (Naturkiefer) oder Dunkel (Nussbaum-Ton) zum gleichen Preis je Größe und Breite erhältlich (${IS_CANADA ? "$620–$735 CAD Direkt / $770–$835 CAD Express" : "$455–$510 Direkt / $565–$630 Express"}). Beide Ausführungen bieten identische mehrschichtige Resonanz-Federung.`,
     },
     {
       question: "Ist die patentierte Glisson-Schlaufe für den Nacken enthalten?",
@@ -360,8 +360,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Wybierz Wzmocnioną Szeroką Deskę 30 cm (${IS_CANADA ? "$705–$735 CAD bezpośrednio / $830–$835 CAD Ekspres" : "$495–$510 bezpośrednio / $595–$630 Ekspres"}), przystosowaną dla osób powyżej 100 kg (do 150 kg / 330 lb) i 206 cm wzrostu.`,
     },
     {
-      question: "Jaka jest różnica między sosną karpacką a selekcjonowaną olchą?",
-      answer: `Każdy składany model dostępny jest w wykończeniu Jasnym (ciepły bursztyn) lub Ciemnym (ciemny orzech) w tej samej cenie dla danego rozmiaru i szerokości (${IS_CANADA ? "$620–$735 CAD bezpośrednio / $770–$835 CAD Ekspres" : "$455–$510 bezpośrednio / $565–$630 Ekspres"}). Oba warianty zapewniają identyczną wielowarstwową sprężystość.`,
+      question: "Czym różnią się warianty Jasna Sosna i Ciemny Orzech?",
+      answer: `Wszystkie Deski Jewminowa powstają z rezonującej sosny karpackiej w wykończeniu Jasnym (naturalna sosna) lub Ciemnym (ciemny orzech) w tej samej cenie dla danego rozmiaru i szerokości (${IS_CANADA ? "$620–$735 CAD bezpośrednio / $770–$835 CAD Ekspres" : "$455–$510 bezpośrednio / $565–$630 Ekspres"}). Oba warianty zapewniają identyczną wielowarstwową sprężystość.`,
     },
     {
       question: "Czy opatentowana pętla Glissona do szyi jest w zestawie?",
@@ -422,8 +422,8 @@ const LOCALIZED_FAQS: Record<Exclude<Locale, "en">, FaqItem[]> = {
       answer: `Kies het Versterkte Brede Bord van 30 cm (${IS_CANADA ? "$705–$735 CAD direct / $830–$835 CAD Express" : "$495–$510 direct / $595–$630 Express"}), extra breed en geschikt boven 100 kg (tot 150 kg / 330 lb) en tot 2,06 m.`,
     },
     {
-      question: "Wat is het verschil tussen Karpatisch grenen en geselecteerd elzenhout?",
-      answer: `Elk inklapbaar model is verkrijgbaar in Licht (warm amber) of Donker (donker noten) tegen dezelfde prijs per formaat en breedte (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Beide bieden identieke meerlaagse biomechanische veerkracht.`,
+      question: "Wat is het verschil tussen Licht Natuurlijk Grenen en Donker Walnoot?",
+      answer: `Alle Evminov-borden worden vervaardigd uit veerkrachtig Karpatisch grenen in Licht (natuurlijk grenen) of Donker (donker noten) tegen dezelfde prijs per formaat en breedte (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Beide uitvoeringen bieden identieke meerlaagse biomechanische veerkracht.`,
     },
     {
       question: "Wordt de gepatenteerde Glisson-neklus meegeleverd?",
@@ -629,7 +629,7 @@ const UA_FAQ_OVERRIDES: Record<"uk" | "ru", Partial<Record<number, FaqItem>>> = 
     1: {
       question: "Які документи, гарантія та способи оплати діють в Україні?",
       answer:
-        "Ви отримуєте офіційний паспорт виробу, методичку з вправами та гарантію виробника 1 рік. Доступні оплата при отриманні (накладений платіж на Новій Пошті), безготівковий розрахунок на рахунок ФОП (IBAN), Приват24, Monobank або карткою.",
+        "Ви отримуєте індивідуальний серійний номер у нижній частині дошки (головна ознака оригіналу від підробок), офіційний паспорт виробу, методичку з вправами та гарантію виробника 1 рік. Доступні оплата при отриманні (накладений платіж на Новій Пошті), безготівковий розрахунок на рахунок ФОП (IBAN), Приват24, Monobank або карткою.",
     },
     3: {
       question: "Скільки часу й коштів економить домашня дошка порівняно з курсами у клініці?",
@@ -676,7 +676,7 @@ const UA_FAQ_OVERRIDES: Record<"uk" | "ru", Partial<Record<number, FaqItem>>> = 
     1: {
       question: "Какие документы, гарантия и способы оплаты действуют в Украине?",
       answer:
-        "В комплекте идут официальный паспорт изделия, методичка и гарантия производителя 1 год. Доступны наложенный платёж на Новой Почте, оплата на счёт ФЛП (IBAN), Приват24, Monobank или картой.",
+        "В комплекте идут индивидуальный серийный номер в нижней части доски (главное отличие оригинала от подделок), официальный паспорт изделия, методичка и гарантия производителя 1 год. Доступны наложенный платёж на Новой Почте, оплата на счёт ФЛП (IBAN), Приват24, Monobank или картой.",
     },
     3: {
       question: "Сколько времени и денег экономит домашняя доска по сравнению с клиникой?",

@@ -47,7 +47,7 @@ export const GUIDES: GuideItem[] = [
       role: "Vertebral Wellness & Equipment Research",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    heroImage: "/images/products/board-studio-incline.jpg",
     excerpt:
       "Hanging upside down at 60°–90° spikes intraocular eye pressure and cranial blood flow while clamping ankles. Here is the physics of controlled 8°–35° inclined unloading on resonant pine.",
     recommendedProductSlug: "2-piece-folding-board",
@@ -126,7 +126,7 @@ export const GUIDES: GuideItem[] = [
       role: "Vertebral Wellness & Equipment Research",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/hero-carriage-traction-detail.jpg",
+    heroImage: "/images/authentic/ladder-hooks-carriage-closeup.jpg",
     excerpt:
       "Learn why adult intervertebral discs have no direct blood supply, how gentle unloaded motion drives fluid diffusion, and how to progress safely from 8° to 25°.",
     recommendedProductSlug: "2-piece-folding-board",
@@ -390,7 +390,7 @@ export const GUIDES: GuideItem[] = [
     title: "Home Spine Decompression Complete Buyer's & Setup Guide (US 16\" Studs, HSA/FSA & Models)",
     metaTitle: "Home Spine Decompression Guide: Setup, Models & HSA/FSA | Evminov USA",
     metaDescription:
-      "Everything US buyers need to know before ordering an Evminov spine board: choosing Pine vs. Alder vs. Wide, 16-inch stud wall mounting, renter stands, and HSA/FSA receipts.",
+      "Everything US buyers need to know before ordering an Evminov spine board: choosing Standard 26 cm vs. Wide 30 cm & Light vs. Dark Carpathian Pine, 16-inch stud wall mounting, renter stands, and HSA/FSA receipts.",
     category: "Buyer's Guide",
     datePublished: "2026-09-19",
     dateModified: "2026-11-20",
@@ -402,7 +402,7 @@ export const GUIDES: GuideItem[] = [
     },
     heroImage: "/images/products/board-mounting-bracket.jpg",
     excerpt:
-      "A practical buyer's guide covering US 16\" wood-stud mounting, Pine vs. Alder vs. Wide sizing, delivery timelines to all 50 states, and HSA/FSA itemized invoices.",
+      "A practical buyer's guide covering US 16\" wood-stud mounting, Standard 26 cm vs. Wide 30 cm sizing, Light vs. Dark Carpathian Pine finishes, delivery timelines to all 50 states, and HSA/FSA itemized invoices.",
     recommendedProductSlug: "2-piece-folding-board",
     sections: [
       {
@@ -511,7 +511,7 @@ export const GUIDES: GuideItem[] = [
       role: "US & Canada Reimbursement Documentation",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    heroImage: "/images/authentic/factory-passport-glisson-kit.jpg",
     excerpt:
       "Don't forfeit expiring FSA dollars on December 31. Here is the exact step-by-step process to claim an Evminov Spine Decompression Board using US HSA/FSA funds or Canadian Extended Health Benefits with a provider Letter of Medical Necessity (LMN).",
     recommendedProductSlug: "3-piece-travel-board",
@@ -609,7 +609,7 @@ export const GUIDES: GuideItem[] = [
           "Every Evminov board includes the patented Glisson Cervical Loop, wall mounting kit, illustrated exercise manual, official product passport, and a 1-Year Warranty. Choose from two folding boards and six matching factory accessories:",
         ],
         bullets: [
-          "1. 3-Piece Folding Evminov Board (230–245 cm full length): Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).",
+          "1. 3-Piece Folding Evminov Board (230–245 cm full length): Standard 26 cm (≤100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Light Natural Pine) or Dark (Dark Walnut Pine).",
           "2. 2-Piece Folding Evminov Board ('Spine Toothbrush' — 2 sections only): Compact home model in Standard 26 cm or Reinforced Wide 30 cm, Light or Dark finish.",
           `3. 4-Piece Demountable Ladder Stand (max height 123 cm, ${IS_EUROPE ? "€100" : IS_CANADA ? "$395 CAD" : "$275"}): Freestanding no-drill stand compatible with both 26 cm Standard and 30 cm Reinforced Wide Evminov Boards.`,
           `4. Evminov Board Mounting Hooks (${IS_EUROPE ? "€17" : IS_CANADA ? "$50 CAD" : "$35"}): Heavy-duty steel hooks for attaching your board to the 4-Piece Ladder Stand or any Swedish Wall.`,
@@ -623,7 +623,7 @@ export const GUIDES: GuideItem[] = [
         heading: "3. How to Choose: 26 cm Standard vs. 30 cm Reinforced Wide & Light vs. Dark",
         paragraphs: [
           `Picking the right width takes 10 seconds: if you weigh up to 100 kg (220 lbs) and are up to 6'4" (193 cm), the Standard 26 cm deck matches the original Kyiv Center ergonomics. If you weigh over 100 kg (rated up to 150 kg / 330 lbs), have broad athletic shoulders, or are taller than 6'4" (up to 6'9"), choose the Reinforced Wide 30 cm panel (${IS_EUROPE ? "+€30–€40" : IS_CANADA ? "+$85–$100 CAD" : "+$30–$40 USD"}).`,
-          "Both widths come in Light (Natural Warm Amber Alder) and Dark (Dark Walnut Pine) finishes — identical biomechanical flex, chosen simply to match your home decor.",
+          "Both widths come in Light (Light Natural Pine) and Dark (Dark Walnut Pine) finishes — identical biomechanical flex, chosen simply to match your home decor.",
         ],
       },
       {
@@ -735,7 +735,7 @@ export const GUIDES: GuideItem[] = [
       role: "Home Spine Equipment Research",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    heroImage: "/images/authentic/home-3piece-ladder-stand.jpg",
     excerpt:
       "Clinical motorized DRX9000 decompression tables cost $15,000+ and stay in clinics. For home use in 2026, five distinct device categories compete for your back — here is an honest biomechanical comparison so you pick the safest, most sustainable option.",
     recommendedProductSlug: "3-piece-travel-board",
@@ -807,7 +807,7 @@ export const GUIDES: GuideItem[] = [
       role: "Senior Mobility & Cardiovascular Safety",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    heroImage: "/images/products/board-perspective-view.jpg",
     excerpt:
       "Hanging upside down on an inversion table spikes blood pressure in the head and intraocular eye pressure within 60 seconds. Here is how adults over 55 and anyone managing hypertension, glaucoma, or reflux can unload their spine calmly head-up.",
     recommendedProductSlug: "2-piece-folding-board",
@@ -1193,7 +1193,7 @@ export const GUIDES: GuideItem[] = [
       role: "Vertebral Wellness & Equipment Research",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/hero-carriage-traction-detail.jpg",
+    heroImage: "/images/products/board-studio-front.jpg",
     excerpt:
       "When an MRI mentions 'L4–L5' or 'L5–S1', patients immediately search which nerve path matches their leg sensation and which gym moves worsen it. Here is a clear educational breakdown and how gentle head-up traction supports recovery.",
     recommendedProductSlug: "3-piece-travel-board",
@@ -1517,7 +1517,7 @@ export const GUIDES: GuideItem[] = [
       role: "Thoracic Mobility & Posture Research",
       credentials: "30 Years of Evminov Method Documentation (Since 1996)",
     },
-    heroImage: "/images/authentic/hero-carriage-traction-detail.jpg",
+    heroImage: "/images/products/board-studio-carriage.jpg",
     excerpt:
       "Stubborn 'knots' between your shoulder blades usually come from tight pectorals pulling thoracic vertebrae forward while overworked rhomboids cling on for dear life. Learn why axial elongation works better than digging a ball into sore muscles.",
     recommendedProductSlug: "2-piece-folding-board",
@@ -1883,7 +1883,7 @@ export const GUIDES: GuideItem[] = [
       role: "Canadian Extended Health & Tax Guidance",
       credentials: "Official Evminov Methodology Since 1996",
     },
-    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    heroImage: "/images/authentic/home-3piece-ladder-stand.jpg",
     excerpt:
       "Navigating Sun Life, Manulife, Canada Life, Desjardins, Health Spending Accounts (HSA), and CRA Line 33099 Medical Expense Tax Credit claims for an Evminov Spine Decompression Board in Canada.",
     recommendedProductSlug: "3-piece-travel-board",
@@ -1978,7 +1978,7 @@ export const GUIDES: GuideItem[] = [
         id: "back-stretcher-comparison",
         heading: "2. Back Stretcher for Lower Back Pain vs. Active Spine Conditioning",
         paragraphs: [
-          "Unlike cheap foam or plastic back stretcher arches sold at big-box stores, the calibrated Carpathian pine and natural alder Evminov panel pairs fractional axial unloading with micro-amplitude core drills that stabilize lumbar segments for upright winter shoveling and desk work.",
+          "Unlike cheap foam or plastic back stretcher arches sold at big-box stores, the calibrated resonant Carpathian pine Evminov panel pairs fractional axial unloading with micro-amplitude core drills that stabilize lumbar segments for upright winter shoveling and desk work.",
         ],
       },
       {

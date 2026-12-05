@@ -1955,7 +1955,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Especialistas en Instalación EE. UU. y HSA/FSA",
       },
       excerpt:
-        "Todo lo que necesita saber antes de pedir: elección entre Pino, Aliso o Ancha, montaje en viga de 16\", soporte para inquilinos y facturas HSA/FSA.",
+        "Todo lo que necesita saber antes de pedir: elección entre 26 cm y 30 cm en Pino Claro u Oscuro, montaje en viga de 16\", soporte para inquilinos y facturas HSA/FSA.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2005,7 +2005,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Spécialistes Installation & HSA/FSA",
       },
       excerpt:
-        "Choisir entre Pin, Aulne ou Large, fixer sur montant bois 16\", opter pour le support sans perçage et utiliser vos factures HSA/FSA.",
+        "Choisir entre 26 cm, 30 cm et finitions Pin Clair ou Foncé, fixer sur montant bois 16\", opter pour le support sans perçage et utiliser vos factures HSA/FSA.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2055,7 +2055,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Спеціалісти з Монтажу в США та HSA/FSA",
       },
       excerpt:
-        "Усе перед замовленням: вибір між Сосною, Вільхою та Широкою моделлю, монтаж у дерев'яну стійку 16\", стійка для орендарів та чеки HSA/FSA.",
+        "Усе перед замовленням: вибір між моделлю 26 см і Широкою 30 см (Карпатська Сосна), монтаж у дерев'яну стійку 16\", стійка для орендарів та чеки HSA/FSA.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2105,7 +2105,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Специалисты по Монтажу в США и HSA/FSA",
       },
       excerpt:
-        "Всё перед заказом: выбор между Сосной, Ольхой и Широкой моделью, монтаж в деревянную стойку 16\", стойка для арендаторов и чеки HSA/FSA.",
+        "Всё перед заказом: выбор между моделью 26 см и Широкой 30 см (Карпатская Сосна), монтаж в деревянную стойку 16\", стойка для арендаторов и чеки HSA/FSA.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2155,7 +2155,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Spezialisten für US-Montage & HSA/FSA",
       },
       excerpt:
-        "Alles vor Ihrer Bestellung: Wahl zwischen Kiefer, Erle oder Wide-Modell, Montage an 16\"-Holzständern, Mieter-Ständer ohne Bohren und HSA/FSA-Belege.",
+        "Alles vor Ihrer Bestellung: Wahl zwischen 26 cm Standard und 30 cm Wide (Karpatenkiefer), Montage an 16\"-Holzständern, Mieter-Ständer ohne Bohren und HSA/FSA-Belege.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2205,7 +2205,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Specjaliści Montażu USA i HSA/FSA",
       },
       excerpt:
-        "Wszystko przed zamówieniem: wybór między sosną, olchą lub modelem Wide, montaż do słupków 16\", stojak dla najemców bez wiercenia oraz rachunki HSA/FSA.",
+        "Wszystko przed zamówieniem: wybór między sosną 26 cm a modelem Wide 30 cm, montaż do słupków 16\", stojak dla najemców bez wiercenia oraz rachunki HSA/FSA.",
       sections: [
         {
           id: "choosing-your-model",
@@ -2255,7 +2255,7 @@ const GUIDE_TRANSLATIONS: Record<
         credentials: "Specialisten in Amerikaanse Montage & HSA/FSA",
       },
       excerpt:
-        "Alles vóór uw bestelling: keuze tussen grenen, elzenhout of Wide-model, montage op 16\"-wandstijlen, boorvrije standaard voor huurders en HSA/FSA-bonnen.",
+        "Alles vóór uw bestelling: keuze tussen grenen 26 cm en 30 cm Wide, montage op 16\"-wandstijlen, boorvrije standaard voor huurders en HSA/FSA-bonnen.",
       sections: [
         {
           id: "choosing-your-model",

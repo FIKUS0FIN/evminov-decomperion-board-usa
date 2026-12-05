@@ -262,6 +262,13 @@ function auditJsonLdTree(node, relContext) {
   }
 
   if (hasSchemaType(node, "ProductGroup")) {
+    const pgName = typeof node.name === "string" ? node.name.trim() : "";
+    if (pgName.length === 0 || pgName.length > 150) {
+      recordError(
+        relContext,
+        `ProductGroup "name" must be 1-150 chars for Google Merchant listings (got ${pgName.length}: "${pgName}")`
+      );
+    }
     const pgAgg = node.aggregateRating;
     if (
       !pgAgg ||
@@ -280,6 +287,13 @@ function auditJsonLdTree(node, relContext) {
   }
 
   if (hasSchemaType(node, "Product")) {
+    const productName = typeof node.name === "string" ? node.name.trim() : "";
+    if (productName.length === 0 || productName.length > 150) {
+      recordError(
+        relContext,
+        `Product "name" must be 1-150 chars for Google Merchant listings (got ${productName.length}: "${productName}")`
+      );
+    }
     const offersList = Array.isArray(node.offers)
       ? node.offers
       : node.offers && typeof node.offers === "object"

@@ -487,6 +487,19 @@ export function PatientPortalDashboard({ lang }: { lang: Locale }) {
 
   const [activeTab, setActiveTab] = useState<PortalTab>("orders");
 
+  useEffect(() => {
+    const tabParam = new URLSearchParams(window.location.search).get("tab");
+    if (
+      tabParam === "orders" ||
+      tabParam === "routine" ||
+      tabParam === "documents" ||
+      tabParam === "warranty" ||
+      tabParam === "profile"
+    ) {
+      setActiveTab(tabParam);
+    }
+  }, []);
+
   // Training & Timer state
   const [presetMinutes, setPresetMinutes] = useState(10);
   const [secondsLeft, setSecondsLeft] = useState(600);

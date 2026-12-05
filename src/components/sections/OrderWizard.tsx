@@ -108,8 +108,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Active Kit",
     zeroDrillTitle: "Zero-Drill Apartment Kit",
     zeroDrillSub: "4-Piece Ladder Stand (no wall holes)",
-    wallSafeTitle: "Wall-Safe Home Studio Kit",
-    wallSafeSub: "Protective Wall Panel + Mounting Hooks",
+    wallSafeTitle: "Wall Protection Kit",
+    wallSafeSub: "2-Piece Protective Wall Panel",
     travelTitle: "Travel & Closet Storage Kit",
     travelSub: "Fitted Protective Carry Case Set",
   },
@@ -118,8 +118,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Kit Activo",
     zeroDrillTitle: "Kit Sin Taladrar (Alquiler)",
     zeroDrillSub: "Soporte-Escalera de 4 Piezas",
-    wallSafeTitle: "Kit Estudio Pared Protegida",
-    wallSafeSub: "Panel Protector de Pared + Ganchos",
+    wallSafeTitle: "Kit Protección de Pared",
+    wallSafeSub: "Panel Protector de Pared (2 piezas)",
     travelTitle: "Kit de Viaje y Almacenamiento",
     travelSub: "Funda Protectora a Medida",
   },
@@ -128,8 +128,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Kit Actif",
     zeroDrillTitle: "Kit Sans Perçage (Location)",
     zeroDrillSub: "Support-Échelle 4 Pièces",
-    wallSafeTitle: "Kit Studio Mur Protégé",
-    wallSafeSub: "Panneau Mural + Crochets de Fixation",
+    wallSafeTitle: "Kit Protection Murale",
+    wallSafeSub: "Panneau Mural Protecteur (2 pièces)",
     travelTitle: "Kit Voyage & Rangement",
     travelSub: "Housse de Transport Ajustée",
   },
@@ -138,8 +138,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Aktiv",
     zeroDrillTitle: "Ohne-Bohren Mietwohnungs-Kit",
     zeroDrillSub: "4-teiliger Leiterständer",
-    wallSafeTitle: "Wandschutz Heimstudio-Kit",
-    wallSafeSub: "Wandschutzplatte + Stahlhaken",
+    wallSafeTitle: "Wandschutz-Set",
+    wallSafeSub: "2-teilige Wandschutzplatte",
     travelTitle: "Reise- & Aufbewahrungs-Kit",
     travelSub: "Passgenaues Tragetaschen-Set",
   },
@@ -149,7 +149,7 @@ const BUNDLE_PRESETS_COPY: Record<
     zeroDrillTitle: "Zestaw Bez Wiercenia",
     zeroDrillSub: "4-częściowy stojak drabinkowy",
     wallSafeTitle: "Zestaw Ochrony Ściany",
-    wallSafeSub: "Panel ścienny + Haki montażowe",
+    wallSafeSub: "2-częściowy panel ochronny na ścianę",
     travelTitle: "Zestaw Podróżny i Pokrowiec",
     travelSub: "Dopasowany pokrowiec ochronny",
   },
@@ -158,8 +158,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Actief",
     zeroDrillTitle: "Zonder-Boren Huurwoning Set",
     zeroDrillSub: "4-delige ladderstandaard",
-    wallSafeTitle: "Muurveilige Thuisstudio Set",
-    wallSafeSub: "Wandbeschermingspaneel + Haken",
+    wallSafeTitle: "Wandbeschermingsset",
+    wallSafeSub: "2-delig wandbeschermingspaneel",
     travelTitle: "Reis- & Opbergset",
     travelSub: "Op maat gemaakte draagtas",
   },
@@ -168,8 +168,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Обрано",
     zeroDrillTitle: "Комплект «Без свердління стін»",
     zeroDrillSub: "Підлогова стійка-драбинка (4 частини)",
-    wallSafeTitle: "Комплект «Захист стіни + студія»",
-    wallSafeSub: "Захисна панель на стіну + гачки",
+    wallSafeTitle: "Комплект «Захист стіни»",
+    wallSafeSub: "Захисна панель на стіну (2 частини)",
     travelTitle: "Комплект «Подорожі та зберігання»",
     travelSub: "Фірмові захисні чохли",
   },
@@ -178,8 +178,8 @@ const BUNDLE_PRESETS_COPY: Record<
     activeLabel: "Выбрано",
     zeroDrillTitle: "Комплект «Без сверления стен»",
     zeroDrillSub: "Напольная стойка-лесенка (4 части)",
-    wallSafeTitle: "Комплект «Защита стены + студия»",
-    wallSafeSub: "Защитная панель на стену + крючки",
+    wallSafeTitle: "Комплект «Защита стены»",
+    wallSafeSub: "Защитная панель на стену (2 части)",
     travelTitle: "Комплект «Поездки и хранение»",
     travelSub: "Фирменные защитные чехлы",
   },
@@ -857,8 +857,14 @@ export function OrderWizard({ lang }: { lang: Locale }) {
 
     const qsFinish = qs.get("finish");
     const activeProd = matchedProduct || defaultProduct;
-    if (qsFinish && activeProd.finishes.includes(qsFinish)) {
-      setFinish(qsFinish);
+    const normalizedQsFinish =
+      qsFinish === "Natural Warm Amber Alder" || qsFinish === "Royal Cognac Alder"
+        ? "Light Natural Pine"
+        : qsFinish === "Dark Walnut Stain"
+          ? "Dark Walnut Pine"
+          : qsFinish;
+    if (normalizedQsFinish && activeProd.finishes.includes(normalizedQsFinish)) {
+      setFinish(normalizedQsFinish);
     }
 
     const qsState = qs.get("state");
@@ -981,7 +987,17 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           setBoardWidth(draft.boardWidth);
         }
         if (!qsFinish && draft.finish) {
-          setFinish(draft.finish);
+          const mappedDraftFinish =
+            draft.finish === "Natural Warm Amber Alder" || draft.finish === "Royal Cognac Alder"
+              ? "Light Natural Pine"
+              : draft.finish === "Dark Walnut Stain"
+                ? "Dark Walnut Pine"
+                : draft.finish;
+          setFinish(
+            activeProd.finishes.includes(mappedDraftFinish)
+              ? mappedDraftFinish
+              : activeProd.finishes[0]
+          );
         }
         if (qsAddons.length === 0 && Array.isArray(draft.selectedAddons) && draft.selectedAddons.length > 0) {
           setSelectedAddons(draft.selectedAddons);
@@ -1009,8 +1025,8 @@ export function OrderWizard({ lang }: { lang: Locale }) {
           : "express";
       const initPrice = getProductPrice(initProd, initWidth, initShipping);
       const initFinish =
-        qsFinish && initProd.finishes.includes(qsFinish)
-          ? qsFinish
+        normalizedQsFinish && initProd.finishes.includes(normalizedQsFinish)
+          ? normalizedQsFinish
           : initProd.finishes[0];
       const prefilledFromQuery = Boolean(
         qsProduct || qsWidth || qsFinish || qsState || qsShipping || qsAddons.length > 0 || qsStep
@@ -2008,7 +2024,7 @@ export function OrderWizard({ lang }: { lang: Locale }) {
                           id: "wall_safe" as const,
                           title: bp.wallSafeTitle,
                           sub: bp.wallSafeSub,
-                          addonIds: [wallPanelId, "mounting-hooks"] as OfficialAccessoryId[],
+                          addonIds: [wallPanelId] as OfficialAccessoryId[],
                         },
                       ]
                     : []),

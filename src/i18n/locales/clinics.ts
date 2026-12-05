@@ -192,7 +192,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Pilates, Yoga Therapy & Mobility Studios",
         title: "Warm Natural Wood Aesthetic Matching Your Reformers",
-        desc: "Handcrafted Natural Warm Amber Alder and Dark Walnut Pine blend seamlessly into boutique studio interiors. Teach small-group 20-minute spine elongation & posture reset classes.",
+        desc: "Handcrafted Light Natural Pine and Dark Walnut Pine blend seamlessly into boutique studio interiors. Teach small-group 20-minute spine elongation & posture reset classes.",
         spec: "Ideal Setup: 4–8 Stations or 4-Piece Freestanding Ladder Stands (No Drilling)",
         linkLabel: "Compare Studio Table Costs",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -302,7 +302,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "station",
       stationsUnitPlural: "stations",
       finishLabel: "Timber Finish Selection",
-      finishLight: "Light — Natural Warm Amber Alder",
+      finishLight: "Light — Light Natural Pine",
       finishDark: "Dark — Dark Walnut Pine",
       addonsLabel: "Optional Commercial Studio Add-Ons (Per Station)",
       addonWallPanelLabel: `2-Piece Wide 30 cm Wall Protection Panel (+${IS_CANADA ? "$250 CAD" : "$175"} / station)`,
@@ -361,7 +361,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "How do clinics sanitize boards and Glisson loops between clients?",
-        a: "Both Light Alder and Dark Walnut Pine frames feature a smooth sealed finish that wipes clean quickly with non-bleach fitness equipment wipes. Because the included cotton-padded Glisson Cervical Loops touch the chin/occiput, studios either place disposable non-woven headrest covers or assign dedicated per-client loops.",
+        a: "Both Light Natural Pine and Dark Walnut Pine frames feature a smooth sealed finish that wipes clean quickly with non-bleach fitness equipment wipes. Because the included cotton-padded Glisson Cervical Loops touch the chin/occiput, studios either place disposable non-woven headrest covers or assign dedicated per-client loops.",
       },
       {
         q: "Do you provide W-9 forms, formal commercial invoices, and non-card payment methods?",
@@ -440,7 +440,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Estudios de Pilates, Yoga y Movilidad",
         title: "Estética de Madera Natural a Juego con tus Reformers",
-        desc: "Aliso Ámbar Natural y Pino Nogal Oscuro armonizan con estudios boutique para impartir sesiones grupales de higiene espinal de 20 minutos.",
+        desc: "Pino Claro Natural y Pino Nogal Oscuro armonizan con estudios boutique para impartir sesiones grupales de higiene espinal de 20 minutos.",
         spec: "Configuración ideal: 4–8 Estaciones o Soportes-Escalera Sin Perforar",
         linkLabel: "Comparar Costos vs. Camillas",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -549,7 +549,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "estación",
       stationsUnitPlural: "estaciones",
       finishLabel: "Acabado de Madera",
-      finishLight: "Claro — Aliso Ámbar Natural",
+      finishLight: "Claro — Pino Claro Natural",
       finishDark: "Oscuro — Pino Nogal Oscuro",
       addonsLabel: "Accesorios Comerciales Opcionales (Por Estación)",
       addonWallPanelLabel: `Panel Protector de Pared 30 cm en 2 Piezas (+${IS_CANADA ? "$250 CAD" : "$175"} / estación)`,
@@ -608,7 +608,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "¿Cómo se desinfectan las tablas y los lazos cervicales entre clientes?",
-        a: "Las superficies selladas de aliso y pino se limpian fácilmente con toallitas desinfectantes sin cloro. Para los Lazos de Glisson de algodón, recomendamos fundas desechables o lazos individuales por cliente.",
+        a: "Las superficies selladas de pino claro y pino oscuro se limpian fácilmente con toallitas desinfectantes sin cloro. Para los Lazos de Glisson de algodón, recomendamos fundas desechables o lazos individuales por cliente.",
       },
       {
         q: "¿Emiten W-9, facturas comerciales formales y permiten transferencia?",
@@ -687,7 +687,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Studios Pilates, Yoga & Mobilité",
         title: "Esthétique Bois Naturel Assortie aux Reformers",
-        desc: "L'aulne ambré naturel et le pin noyer foncé s'intègrent aux studios haut de gamme pour proposer des ateliers d'hygiène vertébrale en petit groupe.",
+        desc: "Le pin clair naturel et le pin noyer foncé s'intègrent aux studios haut de gamme pour proposer des ateliers d'hygiène vertébrale en petit groupe.",
         spec: "Configuration type : 4–8 Stations ou Supports-Échelle Autoportants",
         linkLabel: "Comparer les Coûts Studio",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -796,7 +796,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "station",
       stationsUnitPlural: "stations",
       finishLabel: "Finition du Bois",
-      finishLight: "Clair — Aulne Ambré Naturel",
+      finishLight: "Clair — Pin Clair Naturel",
       finishDark: "Foncé — Pin Noyer Foncé",
       addonsLabel: "Options Professionnelles (Par Station)",
       addonWallPanelLabel: `Panneau Mural Protecteur 30 cm 2 Pièces (+${IS_CANADA ? "250 $ CAD" : "175 $"} / station)`,
@@ -934,7 +934,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Pilates-, Yoga- & Mobilitätsstudios",
         title: "Edle Naturholz-Optik Passend zu Reformern",
-        desc: "Helle Erle oder dunkle Nussbaum-Kiefer fügen sich harmonisch in Boutique-Studios ein — ideal für geführte 20-Minuten-Kleingruppenkurse.",
+        desc: "Helle Natur-Kiefer oder dunkle Nussbaum-Kiefer fügen sich harmonisch in Boutique-Studios ein — ideal für geführte 20-Minuten-Kleingruppenkurse.",
         spec: "Empfohlen: 4–8 Stationen oder Freistehende Leiterständer (Ohne Bohren)",
         linkLabel: "Studiokosten Vergleichen",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -1043,7 +1043,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "Station",
       stationsUnitPlural: "Stationen",
       finishLabel: "Holzausführung",
-      finishLight: "Hell — Natürliche Erle",
+      finishLight: "Hell — Helle Natur-Kiefer",
       finishDark: "Dunkel — Dunkle Nussbaum-Kiefer",
       addonsLabel: "Optionale Studio-Erweiterungen (Pro Station)",
       addonWallPanelLabel: `2-teilige Wandschutzplatte 30 cm (+${IS_CANADA ? "$250 CAD" : "$175"} / Station)`,
@@ -1181,7 +1181,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Studia pilates, joga terapeutyczna i mobilność",
         title: "Ciepła estetyka naturalnego drewna dopasowana do reformerów",
-        desc: "Ręcznie wykończona jasna olcha i ciemna sosna orzechowa harmonijnie wpisują się w butikowe wnętrza. Prowadź 20-minutowe zajęcia w małych grupach dla poprawy postawy.",
+        desc: "Ręcznie wykończona jasna sosna naturalna i ciemna sosna orzechowa harmonijnie wpisują się w butikowe wnętrza. Prowadź 20-minutowe zajęcia w małych grupach dla poprawy postawy.",
         spec: "Optymalnie: 4–8 stanowisk lub 4-częściowe stojaki drabinkowe (bez wiercenia)",
         linkLabel: "Porównaj koszty wyposażenia studia",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -1290,7 +1290,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "stanowisko",
       stationsUnitPlural: "stanowisk",
       finishLabel: "Wykończenie naturalnego drewna",
-      finishLight: "Jasna — Ciepła bursztynowa olcha",
+      finishLight: "Jasna — Jasna Naturalna Sosna",
       finishDark: "Ciemna — Ciemna sosna orzechowa",
       addonsLabel: "Opcjonalne akcesoria do studia (na stanowisko)",
       addonWallPanelLabel: `2-częściowy panel ochronny na ścianę 30 cm (+${IS_CANADA ? "$250 CAD" : "$175"} / stan.)`,
@@ -1428,7 +1428,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Pilates-, yogatherapie- & mobiliteitsstudio's",
         title: "Warme natuurlijke houtuitstraling passend bij reformers",
-        desc: "Handgemaakt natuurlijk warm amberkleurig elzenhout en donker walnootgrenen passen naadloos in boetiekstudio's voor kleinschalige 20-minuten rug- en houdingslessen.",
+        desc: "Handgemaakt licht natuurlijk grenen en donker walnootgrenen passen naadloos in boetiekstudio's voor kleinschalige 20-minuten rug- en houdingslessen.",
         spec: "Ideale opstelling: 4–8 stations of 4-delige vrijstaande ladderstandaards (zonder boren)",
         linkLabel: "Vergelijk studiokosten",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -1537,7 +1537,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "station",
       stationsUnitPlural: "stations",
       finishLabel: "Natuurlijke houtafwerking",
-      finishLight: "Licht — Natuurlijk warm amberkleurig elzen",
+      finishLight: "Licht — Licht Natuurlijk Grenen",
       finishDark: "Donker — Donker walnootgrenen",
       addonsLabel: "Optionele studio-uitbreidingen (per station)",
       addonWallPanelLabel: `2-delig wandbeschermingspaneel 30 cm (+${IS_CANADA ? "$250 CAD" : "$175"} / station)`,
@@ -1675,7 +1675,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Студії Пілатесу, Йога-Терапії та Мобільності",
         title: "Натуральне Дерево в Естетиці Преміального Обладнання",
-        desc: "Світла карпатська вільха або темна сосна під горіх гармонійно поєднуються з реформерами для проведення міні-групових занять зі здорової постави.",
+        desc: "Світла карпатська сосна або темна сосна під горіх гармонійно поєднуються з реформерами для проведення міні-групових занять зі здорової постави.",
         spec: "Оптимально: 4–8 станцій або підлогові стійки без свердління",
         linkLabel: "Порівняти з Клінічними Столами",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -1782,7 +1782,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "станція",
       stationsUnitPlural: "станцій",
       finishLabel: "Колір Натуральної Деревини",
-      finishLight: "Світла — Тепла Бурштинова Вільха",
+      finishLight: "Світла — Світла Натуральна Сосна",
       finishDark: "Темна — Сосна Темний Горіх",
       addonsLabel: "Комерційні Аксесуари (на Кожну Станцію)",
       addonWallPanelLabel: IS_CANADA
@@ -1845,7 +1845,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Як дезінфікувати поверхню та Петлю Гліссона між клієнтами?",
-        a: "Захисне покриття вільхи та сосни легко протирається безхлорними дезінфікуючими серветками після кожного сеансу. Для бавовняних петель Гліссона клініки використовують одноразові підкладні серветки або закріплюють індивідуальну петлю за постійним клієнтом.",
+        a: "Захисне покриття світлої та темної сосни легко протирається безхлорними дезінфікуючими серветками після кожного сеансу. Для бавовняних петель Гліссона клініки використовують одноразові підкладні серветки або закріплюють індивідуальну петлю за постійним клієнтом.",
       },
       {
         q: "Чи надаєте ви комерційний рахунок, форму для податкової в США та безготівкову оплату?",
@@ -1924,7 +1924,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       {
         badge: "Студии Пилатеса, Йога-Терапии и Мобильности",
         title: "Натуральное Дерево в Эстетике Премиального Зала",
-        desc: "Светлая карпатская ольха и тёмная сосна гармонично сочетаются с реформерами для проведения мини-групповых занятий по осанке.",
+        desc: "Светлая карпатская сосна и тёмная сосна под орех гармонично сочетаются с реформерами для проведения мини-групповых занятий по осанке.",
         spec: "Оптимально: 4–8 станций или напольные стойки без сверления",
         linkLabel: "Сравнить со Столами",
         linkPath: "/guides/drx9000-spinal-decompression-therapy-cost-vs-home-board-guide/",
@@ -2031,7 +2031,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       stationsUnitSingular: "станция",
       stationsUnitPlural: "станций",
       finishLabel: "Оттенок Натурального Дерева",
-      finishLight: "Светлая — Тёплая Янтарная Ольха",
+      finishLight: "Светлая — Светлая Натуральная Сосна",
       finishDark: "Тёмная — Сосна Тёмный Орех",
       addonsLabel: "Дополнительные Опции (На Каждую Станцию)",
       addonWallPanelLabel: IS_CANADA
@@ -2094,7 +2094,7 @@ const BASE_CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> = {
       },
       {
         q: "Как обрабатывать доску и Петлю Глиссона между клиентами?",
-        a: "Защитное покрытие ольхи и сосны быстро очищается бесспиртовыми или бесхлорными салфетками для фитнес-оборудования. Для хлопковых петель Глиссона удобно использовать одноразовые салфетки или личную петлю на клиента.",
+        a: "Защитное покрытие светлой и тёмной сосны быстро очищается бесспиртовыми или бесхлорными салфетками для фитнес-оборудования. Для хлопковых петель Глиссона удобно использовать одноразовые салфетки или личную петлю на клиента.",
       },
       {
         q: "Предоставляете ли вы официальный инвойс, налоговые формы и безналичную оплату?",
@@ -2185,3 +2185,324 @@ export const CLINICS_B2B_COPY: Record<Locale, ClinicsB2bLocaleCopy> =
           mapStringsDeep(BASE_CLINICS_B2B_COPY[loc], (s) => regionalizeClinicsString(s, loc)),
         ])
       ) as Record<Locale, ClinicsB2bLocaleCopy>);
+
+export interface PractitionerTrainingCopy {
+  badge: string;
+  heading: string;
+  subtitle: string;
+  modules: [
+    {
+      tag: string;
+      title: string;
+      points: string[];
+    },
+    {
+      tag: string;
+      title: string;
+      points: string[];
+    },
+  ];
+  deliverablesHeading: string;
+  deliverables: string[];
+  ctaBtn: string;
+  prefillNote: string;
+}
+
+export const PRACTITIONER_TRAINING_COPY: Record<Locale, PractitionerTrainingCopy> = {
+  en: {
+    badge: "Evminov Method Practitioner Education",
+    heading: "Official Evminov Method Training & Certification Courses",
+    subtitle:
+      "Structured continuing education for physical therapists, chiropractors, kinesiotherapists, and studio instructors implementing the Evminov Board in clinic or studio practice.",
+    modules: [
+      {
+        tag: "Module 1 • Theoretical Foundations",
+        title: "Biomechanics, Posture Screening & Program Design",
+        points: [
+          "Musculoskeletal & postural evaluation across sagittal, frontal, and transverse planes",
+          "Identifying scoliotic curves, hyperlordosis, thoracic kyphosis, and functional asymmetries",
+          "Interpreting client imaging context and orthopedic screening findings (KKS)",
+          "Designing phased, individualized spinal decompression & paraspinal conditioning plans",
+        ],
+      },
+      {
+        tag: "Module 2 • Practical Methodology",
+        title: "Hands-On Protocols on the Evminov Board",
+        points: [
+          "Progressive incline angle calibration, gliding traction & deep stabilizing micro-movements",
+          "Asymmetrical scoliosis conditioning and targeted respiratory mechanics on the board",
+          "Whole-chain biomechanical integration, including foot posture & arch alignment impact on the spine",
+          "Tracking objective client progress, safe load progression, and long-term home maintenance",
+        ],
+      },
+    ],
+    deliverablesHeading: "Every Enrolled Specialist Receives",
+    deliverables: [
+      "Official Methodological Manual",
+      "Certificate of Course Completion",
+      "Lifetime Access to Seminar Recordings",
+    ],
+    ctaBtn: "Request Training Syllabus & Dates →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Requesting upcoming training dates, full syllabus, and team enrollment options.",
+  },
+  es: {
+    badge: "Formación del Método Evminov para Especialistas",
+    heading: "Cursos Oficiales de Formación y Certificación del Método Evminov",
+    subtitle:
+      "Capacitación teórico-práctica para fisioterapeutas, quiroprácticos e instructores que integran la Tabla Evminov en su práctica clínica o estudio.",
+    modules: [
+      {
+        tag: "Módulo 1 • Base Teórica",
+        title: "Biomecánica, Evaluación Postural y Diseño de Planes",
+        points: [
+          "Evaluación musculoesquelética y postural en planos sagital, frontal y transversal",
+          "Lectura de desviaciones posturales, patrones de escoliosis y desalineación vertebral",
+          "Interpretación del contexto de estudios de imagen y pruebas funcionales",
+          "Estructuración de programas progresivos personalizados de descompresión y fortalecimiento",
+        ],
+      },
+      {
+        tag: "Módulo 2 • Metodología Práctica",
+        title: "Protocolos Prácticos sobre la Tabla Evminov",
+        points: [
+          "Calibración de ángulo de inclinación, tracción deslizante y micromovimientos estabilizadores",
+          "Corrección postural asimétrica y mecánica respiratoria dirigida sobre el tablero",
+          "Integración biomecánica global, incluyendo postura del pie y su relación con la columna",
+          "Seguimiento objetivo de resultados y transición segura al mantenimiento en casa",
+        ],
+      },
+    ],
+    deliverablesHeading: "Cada Especialista Recibe",
+    deliverables: [
+      "Manual Metodológico Oficial",
+      "Certificado de Finalización",
+      "Acceso Vitalicio a las Grabaciones",
+    ],
+    ctaBtn: "Solicitar Programa y Fechas de Formación →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Solicitud de programa completo, próximas fechas e inscripción para equipo clínico.",
+  },
+  fr: {
+    badge: "Formation Praticiens Méthode Evminov",
+    heading: "Cours Officiels & Certification à la Méthode Evminov",
+    subtitle:
+      "Formation théorique et pratique destinée aux kinésithérapeutes, chiropraticiens, ostéopathes et coachs intégrant la Planche Evminov en cabinet.",
+    modules: [
+      {
+        tag: "Module 1 • Fondamentaux Théoriques",
+        title: "Biomécanique, Bilan Postural & Programmation",
+        points: [
+          "Évaluation musculo-squelettique dans les trois plans anatomiques",
+          "Analyse des attitudes scoliotiques, déséquilibres sagittaux et asymétries",
+          "Prise en compte des comptes rendus d'imagerie et bilans fonctionnels",
+          "Construction de protocoles progressifs personnalisés de décompression et gainage profond",
+        ],
+      },
+      {
+        tag: "Module 2 • Méthodologie Pratique",
+        title: "Protocoles Pratiques sur Planche Evminov",
+        points: [
+          "Réglage d'inclinaison, traction glissée et micro-mouvements stabilisateurs profonds",
+          "Exercices asymétriques ciblés et mécanique respiratoire corrective sur la planche",
+          "Biomécanique de la chaîne posturale globale, y compris l'impact des appuis plantaires",
+          "Suivi de progression objectif et accompagnement du programme à domicile",
+        ],
+      },
+    ],
+    deliverablesHeading: "Inclus Dans Chaque Parcours",
+    deliverables: [
+      "Manuel Méthodologique Officiel",
+      "Certificat de Formation",
+      "Accès À Vie aux Enregistrements",
+    ],
+    ctaBtn: "Demander le Programme & les Dates →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Demande du programme détaillé, des prochaines sessions et des conditions d'inscription équipe.",
+  },
+  de: {
+    badge: "Evminov-Methode Fachfortbildung",
+    heading: "Offizielle Evminov-Methoden-Schulung & Zertifizierungskurse",
+    subtitle:
+      "Strukturierte Weiterbildung in Theorie und Praxis für Physiotherapeuten, Chiropraktiker, Sporttherapeuten und Studioteams.",
+    modules: [
+      {
+        tag: "Modul 1 • Theoretische Grundlagen",
+        title: "Biomechanik, Haltungsanalyse & Trainingsplanung",
+        points: [
+          "Muskuloskelettale Beurteilung und Haltungsanalyse in allen Bewegungsebenen",
+          "Erkennung von Skoliosemustern, Rundrücken und funktionellen Asymmetrien",
+          "Einordnung bildgebender Befunde und funktioneller Screenings im Trainingskontext",
+          "Aufbau individueller, stufenweiser Entlastungs- und Kräftigungsprogramme",
+        ],
+      },
+      {
+        tag: "Modul 2 • Praktische Methodik",
+        title: "Praxisprotokolle am Evminov Board",
+        points: [
+          "Winkelwahl, geführte Traktion und aktivierende Mikrobewegungen für die Tiefenmuskulatur",
+          "Asymmetrische Haltungskorrektur und gezielte Atemmechanik auf dem Board",
+          "Ganzheitliche Bewegungsketten inkl. Einfluss der Fußstatik auf die Wirbelsäulenachse",
+          "Fortschrittskontrolle, Belastungssteuerung und sichere Anleitung für zu Hause",
+        ],
+      },
+    ],
+    deliverablesHeading: "Jeder Teilnehmende Erhält",
+    deliverables: [
+      "Offizielles Methoden-Handbuch",
+      "Teilnahme- & Abschlusszertifikat",
+      "Lebenslangen Zugriff auf Seminar-Aufzeichnungen",
+    ],
+    ctaBtn: "Lehrplan & Kurstermine Anfragen →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Anfrage zu Kursinhalten, nächsten Terminen und Team-Konditionen.",
+  },
+  pl: {
+    badge: "Szkolenia Metody Evminova dla Specjalistów",
+    heading: "Oficjalne Kursy i Certyfikacja z Metody Evminova",
+    subtitle:
+      "Szkolenie teoretyczno-praktyczne dla fizjoterapeutów, chiropraktyków, terapeutów ruchowych i trenerów pracujących z deską Evminova.",
+    modules: [
+      {
+        tag: "Moduł 1 • Podstawy Teoretyczne",
+        title: "Biomechanika, Ocena Postawy i Planowanie",
+        points: [
+          "Ocena układu mięśniowo-szkieletowego i postawy w trzech płaszczyznach ciała",
+          "Rozpoznawanie wzorców skoliotycznych, asymetrii i zaburzeń krzywizn kręgosłupa",
+          "Analiza kontekstu badań obrazowych oraz testów funkcjonalnych",
+          "Tworzenie spersonalizowanych planów progresywnej dekompresji i stabilizacji",
+        ],
+      },
+      {
+        tag: "Moduł 2 • Metodyka Praktyczna",
+        title: "Praktyczne Protokoły na Desce Evminova",
+        points: [
+          "Dobór kąta nachylenia, trakcja ślizgowa oraz mikroruchy aktywujące mięśnie głębokie",
+          "Ćwiczenia asymetryczne w korekcji postawy i praca oddechowa na desce",
+          "Integracja całego łańcucha biokinematycznego — w tym wpływ ustawienia stóp na kręgosłup",
+          "Monitorowanie postępów klienta i bezpieczne wdrażanie ćwiczeń domowych",
+        ],
+      },
+    ],
+    deliverablesHeading: "W Ramach Kursu Otrzymujesz",
+    deliverables: [
+      "Oficjalny Podręcznik Metodyczny",
+      "Certyfikat Ukończenia Kursu",
+      "Dożywotni Dostęp do Nagrań",
+    ],
+    ctaBtn: "Zapytaj o Program i Terminy Kursu →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Prośba o przesłanie szczegółowego programu szkolenia, najbliższych terminów i oferty dla zespołu.",
+  },
+  nl: {
+    badge: "Opleiding voor Evminov-Methodiek",
+    heading: "Officiële Evminov-Methode Training & Certificeringscursussen",
+    subtitle:
+      "Theoretische en praktische scholing voor fysiotherapeuten, chiropractoren, oefentherapeuten en studio-instructeurs.",
+    modules: [
+      {
+        tag: "Module 1 • Theoretische Basis",
+        title: "Biomechanica, Houdingsanalyse & Programmaopbouw",
+        points: [
+          "Musculoskeletale en houdingsevaluatie in sagittale, frontale en transversale vlakken",
+          "Herkennen van scoliotische patronen, asymmetrieën en wervelkolombelasting",
+          "Beeldvormingsverslagen en functionele testen vertalen naar veilige trainingskaders",
+          "Stapsgewijze opbouw van gepersonaliseerde decompressie- en stabilisatieprogramma's",
+        ],
+      },
+      {
+        tag: "Module 2 • Praktische Methodiek",
+        title: "Praktijkprotocollen op het Evminov Board",
+        points: [
+          "Instellen van hellingshoeken, glijdende tractie en diepe stabiliserende microbewegingen",
+          "Asymmetrische houdingscorrectie en gerichte ademhalingstechnieken op het bord",
+          "Ketenbenadering inclusief invloed van voetstand op de gehele wervelkolom",
+          "Voortgangsevaluatie en begeleide overdracht naar thuisonderhoud",
+        ],
+      },
+    ],
+    deliverablesHeading: "Elke Deelnemer Ontvangt",
+    deliverables: [
+      "Officieel Methodisch Handboek",
+      "Certificaat van Deelname",
+      "Levenslange Toegang tot Opnames",
+    ],
+    ctaBtn: "Programma & Cursusdata Aanvragen →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Aanvraag voor cursusprogramma, aankomende data en teaminschrijving.",
+  },
+  uk: {
+    badge: "Навчання фахівців за Методикою Євмінова",
+    heading: "Офіційні курси навчання та сертифікації за Методикою Євмінова",
+    subtitle:
+      "Системна теоретична і практична підготовка для фізичних терапевтів, реабілітологів, вертебрологів, масажистів і тренерів ЛФК.",
+    modules: [
+      {
+        tag: "Модуль 1 • Теоретичний блок",
+        title: "Біомеханіка хребта, оцінка постави та побудова програм",
+        points: [
+          "Оцінка опорно-рухового апарату та постави у трьох анатомічних площинах",
+          "Розбір типових деформацій постави, сколіотичних змін та порушень статики",
+          "Аналіз клінічного контексту МРТ/рентген-знімків і функціонального тестування",
+          "Складання індивідуальних поетапних програм розвантаження й зміцнення спини на Профілакторі",
+        ],
+      },
+      {
+        tag: "Модуль 2 • Практичний блок",
+        title: "Відпрацювання вправ і протоколів на Профілакторі Євмінова",
+        points: [
+          "Точний підбір кута нахилу, ковзного розвантаження та мікродій для глибоких м'язів",
+          "Асиметричні коригуючі протоколи при порушеннях постави та правильна техніка дихання",
+          "Цілісний біомеханічний зв'язок: вплив положення стопи на біомеханіку всього хребта",
+          "Контроль динаміки результатів і коректне переведення клієнта на домашній супровід",
+        ],
+      },
+    ],
+    deliverablesHeading: "Кожен учасник курсу отримує",
+    deliverables: [
+      "Офіційну методичку з методики Євмінова",
+      "Сертифікат про проходження навчання",
+      "Безстроковий доступ до відеозаписів семінару",
+    ],
+    ctaBtn: "Запросити програму та дати навчання →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Запит на програму навчання за Методикою Євмінова, найближчі дати та умови для спеціалістів клініки.",
+  },
+  ru: {
+    badge: "Обучение специалистов по Методике Евминова",
+    heading: "Официальные курсы обучения и сертификации по Методике Евминова",
+    subtitle:
+      "Системная теоретическая и практическая подготовка для физических терапевтов, реабилитологов, вертебрологов, массажистов и тренеров ЛФК.",
+    modules: [
+      {
+        tag: "Модуль 1 • Теоретический блок",
+        title: "Биомеханика позвоночника, оценка осанки и составление программ",
+        points: [
+          "Оценка опорно-двигательного аппарата и осанки в трёх анатомических плоскостях",
+          "Разбор нарушений осанки, сколиотических изменений и дисбалансов",
+          "Анализ клинического контекста снимков МРТ/рентгена и функциональных тестов",
+          "Построение индивидуальных поэтапных программ разгрузки и укрепления спины на Профилакторе",
+        ],
+      },
+      {
+        tag: "Модуль 2 • Практический блок",
+        title: "Отработка протоколов и упражнений на Профилакторе Евминова",
+        points: [
+          "Подбор рабочего угла наклона, скользящей разгрузки и микродвижений для глубоких мышц",
+          "Асимметричные корректирующие упражнения и правильная техника дыхания на доске",
+          "Целостная биомеханика: влияние положения стопы и свода на баланс всего позвоночника",
+          "Контроль динамики результатов и грамотный перевод клиента на домашнее сопровождение",
+        ],
+      },
+    ],
+    deliverablesHeading: "Каждый участник курса получает",
+    deliverables: [
+      "Официальное методическое пособие",
+      "Сертификат о прохождении курса",
+      "Бессрочный доступ к видеозаписям семинара",
+    ],
+    ctaBtn: "Запросить программу и даты обучения →",
+    prefillNote:
+      "[PRACTITIONER TRAINING & CERTIFICATION COURSE] Запрос программы обучения по Методике Евминова, ближайших дат и условий для специалистов клиники.",
+  },
+};

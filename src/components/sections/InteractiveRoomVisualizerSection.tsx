@@ -1399,8 +1399,8 @@ export function InteractiveRoomVisualizerSection({
     mount === "stand"
       ? "/images/authentic/home-3piece-ladder-stand.jpg"
       : finish === "walnut"
-      ? "/images/products/board-dark-walnut-finish.jpg"
-      : "/images/products/board-natural-pine-finish.jpg";
+      ? "/images/authentic/evminov-carriage-accessory.jpg"
+      : "/images/products/board-perspective-view.jpg";
 
   const floorDisplay = isImperialPrimary
     ? `${metrics.floorFeetInches} (${metrics.floorCm} cm)`
@@ -1461,14 +1461,14 @@ export function InteractiveRoomVisualizerSection({
           </p>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-12">
           {/* Interactive Controls (renders second on mobile so visual preview reacts right above/in view) */}
-          <div className="regional-card order-2 space-y-4 rounded-3xl border border-stone-200 p-4 sm:space-y-5 sm:p-6 lg:order-1 lg:col-span-6">
+          <div className="regional-card order-2 min-w-0 space-y-4 rounded-3xl border border-stone-200 p-4 sm:space-y-5 sm:p-6 lg:order-1 lg:col-span-6">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                 {copy.presetLabel}
               </p>
-              <div className="no-scrollbar mt-2.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-2 sm:overflow-visible sm:pb-0">
+              <div className="no-scrollbar mt-2.5 flex max-w-full snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-2 sm:overflow-visible sm:pb-0">
                 {presets.map((preset, idx) => {
                   const active = idx === presetIndex;
                   return (
@@ -1492,8 +1492,8 @@ export function InteractiveRoomVisualizerSection({
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="min-w-0">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   {copy.finishLabel}
                 </p>
@@ -1501,7 +1501,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setFinish("pine")}
-                    className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       finish === "pine"
                         ? "border-amber-600 bg-amber-50 text-amber-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1513,7 +1513,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setFinish("walnut")}
-                    className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition ${
                       finish === "walnut"
                         ? "border-amber-700 bg-amber-50 text-amber-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1525,7 +1525,7 @@ export function InteractiveRoomVisualizerSection({
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   {copy.mountLabel}
                 </p>
@@ -1533,7 +1533,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setMount("wall")}
-                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`min-h-[44px] min-w-0 break-words rounded-xl border px-3 py-2 text-xs font-bold leading-tight transition ${
                       mount === "wall"
                         ? "border-teal-700 bg-teal-50 text-teal-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1544,7 +1544,7 @@ export function InteractiveRoomVisualizerSection({
                   <button
                     type="button"
                     onClick={() => setMount("stand")}
-                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    className={`min-h-[44px] min-w-0 break-words rounded-xl border px-3 py-2 text-xs font-bold leading-tight transition ${
                       mount === "stand"
                         ? "border-teal-700 bg-teal-50 text-teal-950"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1598,11 +1598,11 @@ export function InteractiveRoomVisualizerSection({
           </div>
 
           {/* Visual Stage: Photo + Live Architectural Clearance Blueprint (renders first on mobile) */}
-          <div className="regional-card order-1 flex flex-col justify-between gap-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:order-2 lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <div className="regional-card order-1 flex min-w-0 flex-col justify-between gap-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:order-2 lg:col-span-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div
                 key={previewImage}
-                className="animate-wood-fade relative aspect-[4/3] overflow-hidden rounded-2xl border border-stone-200 bg-stone-100"
+                className="animate-wood-fade relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100"
               >
                 <OptimizedImage
                   src={previewImage}
@@ -1617,7 +1617,7 @@ export function InteractiveRoomVisualizerSection({
               </div>
 
               {/* Architectural SVG Cross-Section */}
-              <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#0b1f3a] p-3 text-white">
+              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-[#0b1f3a] p-3 text-white">
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   <span className="flex items-center gap-1">
                     <Ruler className="h-3 w-3" /> {metrics.angleDeg}° {copy.fitSuffix}
@@ -1692,7 +1692,7 @@ export function InteractiveRoomVisualizerSection({
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
+              <div className="min-w-0 rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
                 <div className="text-[11px] font-semibold text-slate-500">
                   {copy.floorSpaceLabel}
                 </div>
@@ -1700,7 +1700,7 @@ export function InteractiveRoomVisualizerSection({
                   {floorDisplay}
                 </div>
               </div>
-              <div className="rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
+              <div className="min-w-0 rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:p-3">
                 <div className="text-[11px] font-semibold text-slate-500">
                   {copy.wallHeightLabel}
                 </div>
@@ -1708,7 +1708,7 @@ export function InteractiveRoomVisualizerSection({
                   {wallDisplay}
                 </div>
               </div>
-              <div className="col-span-2 rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:col-span-1 sm:p-3">
+              <div className="col-span-2 min-w-0 rounded-2xl border border-stone-200 bg-stone-50 p-2.5 sm:col-span-1 sm:p-3">
                 <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500">
                   <Maximize2 className="h-3 w-3 shrink-0 text-amber-700" />
                   <span>{copy.storedSpaceLabel}</span>
@@ -1722,11 +1722,11 @@ export function InteractiveRoomVisualizerSection({
             <Link
               href={orderHref}
               data-track-location="room_visualizer_cta"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-teal-900"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-center text-sm font-black text-white shadow-sm transition hover:bg-teal-900 sm:px-5"
             >
-              <Sparkles className="h-4 w-4 text-emerald-400" />
+              <Sparkles className="h-4 w-4 shrink-0 text-emerald-400" />
               <span>{copy.ctaLabel}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
           </div>
         </div>

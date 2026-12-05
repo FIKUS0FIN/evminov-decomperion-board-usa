@@ -78,7 +78,7 @@ const RAW_PROVINCES: Array<Omit<CaProvinceShippingData, "slug">> = [
     carrier: "UPS Canada / Canada Post",
     majorCities: ["Halifax", "Dartmouth", "Sydney"],
     housingNote:
-      "Sealed water-based finish resists coastal humidity; available in Natural Warm Amber Alder or Dark Walnut Pine.",
+      "Sealed water-based finish resists coastal humidity; available in Light Natural Pine or Dark Walnut Pine.",
   },
   {
     code: "NB",

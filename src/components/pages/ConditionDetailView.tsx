@@ -158,14 +158,14 @@ export function ConditionDetailView({
 
         <ClinicalMethodologyReviewBar lang={lang} />
 
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-slate-200">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-slate-200 bg-[#F4F7F9]">
           <OptimizedImage
             src={condition.heroImage}
             alt={condition.title}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 960px"
-            className="object-cover"
+            className="object-contain p-3"
           />
         </div>
 

@@ -398,7 +398,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     eyebrow: "2026 Trending Comparison • Non-Inverted Alternatives",
     summary:
       "More US and Canadian buyers are skipping 90° inversion tables in favor of head-up options like the Chirp Contour, Posture Pump, lumbar air belts, or the Evminov inclined board. Here is how they truly differ in traction physics, deep muscle activation, and long-term durability.",
-    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    heroImage: "/images/authentic/home-3piece-ladder-stand.jpg",
     keyTakeaways: [
       "True continuous axial decompression + active deep core strengthening — not just passive rolling massage or temporary air inflation.",
       "Covers lumbar, thoracic, AND cervical spine (free Glisson Loop included) on one single heirloom wood station.",
@@ -476,7 +476,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     eyebrow: "2026 Non-Inversion Comparison • Mechanical Traction",
     summary:
       "If you want spinal decompression without hanging upside down, three devices dominate 2026 buyer research: the kneeling Nubax Trio, floor-based pneumatic traction units (Saunders Lumbar / ComforTrac), and the patented Evminov Inclined Board. Here is how they compare on knee comfort, full-spine coverage, and active core strengthening.",
-    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    heroImage: "/images/products/board-perspective-view.jpg",
     keyTakeaways: [
       "Zero kneeling pressure on arthritic knees or hips (unlike Nubax Trio's kneeling frame).",
       "Full lumbar, thoracic AND cervical decompression (free Glisson Loop) — unlike lumbar-only Saunders or ComforTrac floor harnesses.",
@@ -658,7 +658,7 @@ export const COMPARISONS: ComparisonPageData[] = [
       },
       {
         metric: "Setup Speed & Aesthetics",
-        evminov: "Clips onto carriage in 5 seconds; natural Alder or Dark Walnut wood",
+        evminov: "Clips onto carriage in 5 seconds; Light Natural Pine or Dark Walnut",
         alternative: "Hanging water bags over bedroom doors or bulky accordion collars",
         winner: "evminov",
       },
@@ -1110,7 +1110,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     eyebrow: "High-Intent Comparison • FitSpine X1–LX9 & Mini Inversion Alternative",
     summary:
       "Shoppers comparing Teeter FitSpine X1, X2, X3, LX9, EP-560, mini inversion tables, or risky used Craigslist/Marketplace frames want lasting spinal comfort without ceiling-high ankle clamping or bulky steel frames. The patented Evminov Board folds flat to 6 cm against the wall and offers a 30 cm Heavy-Duty build rated up to 150 kg (330 lbs) with a fresh 1-year warranty.",
-    heroImage: "/images/authentic/hero-full-device-traction.jpg",
+    heroImage: "/images/authentic/home-3piece-ladder-stand.jpg",
     keyTakeaways: [
       "Replaces both mini inversion tables and full Teeter FitSpine X1/X2/X3/LX9 / EP-560 A-frames with one 6 cm wall-folding timber plane.",
       "Available in a Reinforced Wide 30 cm (330 lb / 150 kg) heavy-duty specification for lifters and broad builds without worn ankle foam.",
@@ -1190,7 +1190,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     eyebrow: "Europe & DACH Guide • Inversionsbank Test & Übungen Alternative",
     summary:
       "In Germany, Austria, and Switzerland, buyers researching SportPlus Inversionsbank, klappbare Schwerkrafttrainer, and Liebscher & Bracht Bandscheibenvorfall Übungen often discover that hanging upside down triggers head pressure while rigid floor rolls lack axial unloading. The Evminov Board combines gentle 8°–35° Carpathian pine decompression with active deep-core conditioning — delivered in EUR with 0% EU customs duty.",
-    heroImage: "/images/authentic/evminov-board-profile.jpg",
+    heroImage: "/images/products/board-studio-incline.jpg",
     keyTakeaways: [
       "Head stays upright above the heart (8°–35°) — safe for DACH adults over 50 who cannot tolerate kopfüber Inversionsbänke.",
       "Resonant multi-layer Carpathian pine flexes subtly under bodyweight instead of clamping ankles on a cold steel SportPlus Streckbank.",
@@ -1350,7 +1350,7 @@ export const COMPARISONS: ComparisonPageData[] = [
     eyebrow: "Mega-Category Guide • Back Stretcher Board Alternative",
     summary:
       "Adjustable plastic lumbar arches and elastic shoulder posture straps are popular entry-level gadgets, yet passive lumbar hyper-extension can irritate facet joints while braces let postural muscles weaken. The Evminov Spine Board provides gentle axial traction at 8°–35° along flexing Carpathian pine while training deep multifidus stabilizers to hold healthy posture naturally.",
-    heroImage: "/images/products/board-studio-woodgrain.jpg",
+    heroImage: "/images/products/board-perspective-view.jpg",
     keyTakeaways: [
       "Delivers true axial lengthening along the spine instead of pinching lumbar facet joints backward over a rigid plastic bridge.",
       "Strengthens the deep postural muscles so you hold taller alignment naturally — without dependency on shoulder straps.",

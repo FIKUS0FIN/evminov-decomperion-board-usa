@@ -814,7 +814,7 @@ export function BiomechanicalCalculator({
 
   return (
     <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-4 shadow-[0_24px_60px_-24px_rgba(11,31,58,0.18)] sm:p-7 md:p-8">
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
         {/* LEFT COLUMN: 3 TAP-ONLY STEPS (ZERO SLIDERS) */}
         <div className="min-w-0 space-y-5 lg:col-span-7">
           {/* 1. Primary Goal */}
@@ -969,7 +969,7 @@ export function BiomechanicalCalculator({
 
           <div className="relative z-10">
             {/* Hero Recommended Angle Header */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
                   {sc.recAngleLabel}

@@ -141,7 +141,7 @@ const EXACT_REDIRECTS: Record<string, string> = {
   "/warranty": "/shipping-returns/",
   "/catalog": "/products/",
   "/faq": "/#faq",
-  "/learning": "/guides/",
+  "/learning": "/clinics/#practitioner-training",
   "/partnership": "/clinics/",
   "/gallery": "/#gallery",
   "/tproduct": "/products/",
@@ -164,6 +164,14 @@ export function canonicalizePathname(rawPathname: string): string {
   }
 
   const lowerCheck = path.toLowerCase();
+  if (
+    lowerCheck === "/sitemap-store.xml" ||
+    lowerCheck === "/sitemap-index.xml" ||
+    lowerCheck === "/sitemap_index.xml" ||
+    lowerCheck === "/sitemap-feeds.xml"
+  ) {
+    return "/sitemap.xml";
+  }
   const isExempt =
     path.startsWith("/_next/static/") ||
     lowerCheck.startsWith("/api/") ||
@@ -340,7 +348,7 @@ export function localizeLlmsTxt(
       "2. **[3-Piece Folding Travel Board (<=120 cm packs)](https://evminov.shop/products/3-piece-travel-board/)**: `€240` Standard 26 cm / `€250` Reinforced Wide 30 cm",
       "3. **[2-Piece Folding Board ('Spine Toothbrush')](https://evminov.shop/products/2-piece-folding-board/)**: `€240` Standard 26 cm / `€250` Reinforced Wide 30 cm",
       "4. **[1-Piece Solid Prophylactor (Private Carrier Only)](https://evminov.shop/products/1-piece-solid-board/)**: `€195` Standard 26 cm / `€205` Reinforced Wide 30 cm",
-      "- **8 Official Accessories (EUR):** 4-Piece Ladder Stand `€100` • Mounting Hooks `€17` • 2-Bag Case Set `€50` • Single Case Bag `€50` • 2-Piece Wall Panel `€80` (26 cm) / `€87` (30 cm) • 1-Piece Wall Panel `€75` (26 cm) / `€78` (30 cm)",
+      "- **10 Official Accessories (EUR):** 4-Piece Ladder Stand `€100` • Stand Case Bag `€45` • Mounting Hooks `€17` • Rubber Leg Tips (Set of 2) `€12` • 2-Bag Case Set `€50` • Single Case Bag `€50` • 2-Piece Wall Panel `€80` (26 cm) / `€87` (30 cm) • 1-Piece Wall Panel `€75` (26 cm) / `€78` (30 cm)",
       "",
       "## High-Intent European Comparisons, Tools & Agent Endpoints",
       "- [Evminov Board vs. SportPlus Inversionsbank & Liebscher & Bracht](https://evminov.shop/de/compare/evminov-vs-sportplus-inversionsbank-and-liebscher-bracht/)",
@@ -381,7 +389,7 @@ export function localizeLlmsTxt(
       "2. **[Розбірний з 2-х частин повнорозмірний (230–245 см)](https://evminovsboard.kyiv.ua/products/2-piece-full-board/)**: `11 100 ₴` Стандарт 26 см / `11 550 ₴` Посилений 30 см",
       "3. **[Розбірний з 3-х частин для транспортування та авто](https://evminovsboard.kyiv.ua/products/3-piece-travel-board/)**: `11 750 ₴` Стандарт 26 см / `12 200 ₴` Посилений 30 см",
       "4. **[Розбірний з 2-х частин компакт («Зубна щітка»)](https://evminovsboard.kyiv.ua/products/2-piece-folding-board/)**: `11 750 ₴` Стандарт 26 см / `12 200 ₴` Посилений 30 см",
-      "- **8 Офіційних аксесуарів (UAH):** Розбірна стійка-драбинка `5 000 ₴` • Навісні крюки `755 ₴` • Комплект із 2 сумок `2 450 ₴` • Чохол `2 450 ₴` • Захисна накладка на стіну (2 част.) `3 900 ₴` (26 см) / `4 250 ₴` (30 см) • Захисна накладка цільна `3 600 ₴` (26 см) / `3 750 ₴` (30 см)",
+      "- **10 Офіційних аксесуарів (UAH):** Розбірна стійка-драбинка `5 000 ₴` • Чохол для стійки `2 450 ₴` • Навісні крюки `755 ₴` • Гумові наконечники (2 шт.) `550 ₴` • Комплект із 2 сумок `2 450 ₴` • Чохол `2 450 ₴` • Захисна накладка на стіну (2 част.) `3 900 ₴` (26 см) / `4 250 ₴` (30 см) • Захисна накладка цільна `3 600 ₴` (26 см) / `3 750 ₴` (30 см)",
       "",
       "## Ключові інструменти та API",
       "- [Швидке оформлення з доставкою Новою Поштою або самовивозом](https://evminovsboard.kyiv.ua/order/)",
@@ -471,12 +479,12 @@ export function convertHtmlToMarkdown(
     .trim();
 
   const pricingLine = isCanada
-    ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($395), Hooks ($50), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
+    ? "- **2026 Folding Models (CAD)**: 3-Piece Folding 230–245 cm ($635 Direct from Ukraine / $777 Express Std 26 cm; $735 / $835 Wide 30 cm) | 2-Piece Spine Toothbrush ($620 / $770 Std; $705 / $830 Wide) | 8 Official Accessories: 4-Pc Ladder Stand ($395), Stand Bag ($130), Hooks ($50), Rubber Leg Tips ($35), Carry Bags ($150), Wall Panels ($220/$250 CAD)."
     : isEurope
-    ? "- **2026 Europe Models (EUR)**: 3-Piece Folding 230–245 cm (€240 Std 26 cm; €250 Wide 30 cm — 1–2 weeks EU Direct) | 2-Piece Folding Full 230–245 cm (€225 Std; €235 Wide) | 2-Piece Spine Toothbrush (€240 Std; €250 Wide) | 1-Piece Solid 230–245 cm (€195 Std; €205 Wide — private carrier minibus/van/car only; flat-pack bare plank + separate carriage/legs box on request) | 8 Accessories: 4-Pc Ladder Stand (€100), Hooks (€17), Carry Bags (€50), 2-Piece Wall Panels (€80/€87), Solid Wall Panels (€75/€78 EUR)."
+    ? "- **2026 Europe Models (EUR)**: 3-Piece Folding 230–245 cm (€240 Std 26 cm; €250 Wide 30 cm — 1–2 weeks EU Direct) | 2-Piece Folding Full 230–245 cm (€225 Std; €235 Wide) | 2-Piece Spine Toothbrush (€240 Std; €250 Wide) | 1-Piece Solid 230–245 cm (€195 Std; €205 Wide — private carrier minibus/van/car only; flat-pack bare plank + separate carriage/legs box on request) | 10 Accessories: 4-Pc Ladder Stand (€100), Stand Bag (€45), Hooks (€17), Rubber Leg Tips (€12), Carry Bags (€50), 2-Piece Wall Panels (€80/€87), Solid Wall Panels (€75/€78 EUR)."
     : isUkraine
-    ? "- **Моделі 2026 (UAH, доставка 3–5 робочих днів)**: Цільний Профілактор з 1 частини 230–245 см — 9 550 ₴ Стандарт 26 см / 10 000 ₴ Посилений 30 см (Вибір №1 в Україні) | З 2-х частин (230–245 см) — 11 100 / 11 550 ₴ | З 3-х частин або «Зубна щітка» (тільки 2 ч.) — 11 750 / 12 200 ₴ | 8 аксесуарів: стійка-драбинка (5 000 ₴), гачки (755 ₴), чохли 2 сумки або 1 сумка ЗЩ (2 450 ₴), 2-секційна стінова панель (3 900 / 4 250 ₴), цільна стінова панель (3 600 / 3 750 ₴)."
-    : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 6 Official Accessories: 4-Pc Ladder Stand ($275), Hooks ($35), Carry Bags ($105), Wall Panels ($155/$175 USD).";
+    ? "- **Моделі 2026 (UAH, доставка 3–5 робочих днів)**: Цільний Профілактор з 1 частини 230–245 см — 9 550 ₴ Стандарт 26 см / 10 000 ₴ Посилений 30 см (Вибір №1 в Україні) | З 2-х частин (230–245 см) — 11 100 / 11 550 ₴ | З 3-х частин або «Зубна щітка» (тільки 2 ч.) — 11 750 / 12 200 ₴ | 10 аксесуарів: стійка-драбинка (5 000 ₴), чохол для стійки (2 450 ₴), гачки (755 ₴), гумові наконечники (550 ₴), чохли 2 сумки або 1 сумка ЗЩ (2 450 ₴), 2-секційна стінова панель (3 900 / 4 250 ₴), цільна стінова панель (3 600 / 3 750 ₴)."
+    : "- **2026 Folding Models (USD)**: 3-Piece Folding 230–245 cm ($480 Direct from Ukraine / $595 Express Std 26 cm; $510 / $630 Wide 30 cm) | 2-Piece Spine Toothbrush ($455 / $565 Std; $495 / $595 Wide) | 8 Official Accessories: 4-Pc Ladder Stand ($275), Stand Bag ($90), Hooks ($35), Rubber Leg Tips ($25), Carry Bags ($105), Wall Panels ($155/$175 USD).";
 
   const agentFrontMatter = [
     "---",

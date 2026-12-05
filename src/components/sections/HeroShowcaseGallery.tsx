@@ -7,12 +7,12 @@ import { HERO_GALLERY_COPY } from "@/i18n/locales/home-part1";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 const HERO_IMAGE_SRCS = [
+  "/images/authentic/home-3piece-ladder-stand.jpg",
+  "/images/accessories/standard-pine-board-assembly.png",
+  "/images/products/board-studio-incline.jpg",
+  "/images/products/board-perspective-view.jpg",
   "/images/authentic/hero-full-device-traction.jpg",
-  "/images/authentic/evminov-board-profile.jpg",
-  "/images/authentic/hero-carriage-traction-detail.jpg",
-  "/images/authentic/hero-reverse-decompression.jpg",
   "/images/products/glisson-loop-studio.jpg",
-  "/images/products/board-natural-pine-finish.jpg",
 ] as const;
 
 export function HeroShowcaseGallery({ lang = "en" }: { lang?: Locale }) {

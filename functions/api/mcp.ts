@@ -101,7 +101,7 @@ const TOOLS = [
         finish: {
           type: "string",
           enum: ["light", "dark"],
-          description: "Wood finish: light (Natural Warm Amber Alder) or dark (Dark Walnut Pine)",
+          description: "Wood finish: light (Light Natural Pine) or dark (Dark Walnut Pine)",
         },
         shipping: {
           type: "string",
@@ -111,7 +111,7 @@ const TOOLS = [
         accessoryIds: {
           type: "array",
           items: { type: "string" },
-          description: "Optional official accessory slugs: ladder-stand-4pc, mounting-hooks, carry-case-2bag-3pc, carry-case-1bag-2pc, wall-panel-standard-2pc, wall-panel-wide-2pc, wall-panel-solid-standard, wall-panel-solid-wide",
+          description: "Optional official accessory slugs: ladder-stand-4pc, mounting-hooks, carry-case-2bag-3pc, carry-case-1bag-2pc, carry-case-ladder-stand, wall-panel-standard-2pc, wall-panel-wide-2pc, rubber-tips-legs, wall-panel-solid-standard, wall-panel-solid-wide",
         },
         lang: {
           type: "string",
@@ -169,7 +169,7 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
         currency: cfg.currency,
         items: products,
         accessoriesCount: accessories.length,
-        note: "All models come in Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine), with free Glisson Cervical Loop & 1-Year Warranty. On Europe (evminov.shop), 1-piece solid boards (€195/€205) ship strictly via private carrier (flat-pack disassembly available on request).",
+        note: "All models come in Standard 26 cm (up to 100 kg / 220 lbs) or Reinforced Wide 30 cm (>100 kg / up to 330 lbs), in Light (Light Natural Pine) or Dark (Dark Walnut Pine), with free Glisson Cervical Loop & 1-Year Warranty. On Europe (evminov.shop), 1-piece solid boards (€195/€205) ship strictly via private carrier (flat-pack disassembly available on request).",
       };
 
     case "list_official_accessories":
@@ -305,7 +305,7 @@ function executeTool(name: string, args: Record<string, unknown> = {}, requestOr
         {
           id: board.slug,
           sku: width === "wide" ? `${board.sku}-30CM` : board.sku,
-          name: `${board.name} (${width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm"} • ${finish === "dark" ? "Dark Walnut" : "Light Alder"} • ${shipping === "express" ? "Express" : "Direct from Ukraine"})`,
+          name: `${board.name} (${width === "wide" ? "Reinforced Wide 30 cm" : "Standard 26 cm"} • ${finish === "dark" ? "Dark Walnut" : "Light Natural Pine"} • ${shipping === "express" ? "Express" : "Direct from Ukraine"})`,
           quantity: 1,
           unitPrice: boardPrice,
           currency: cfg.currency,

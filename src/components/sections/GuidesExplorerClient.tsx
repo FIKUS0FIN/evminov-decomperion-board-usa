@@ -255,13 +255,13 @@ export function GuidesExplorerClient({
               key={g.slug}
               className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg"
             >
-              <div className="relative aspect-[16/10] w-full bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-[#F4F7F9]">
                 <OptimizedImage
                   src={g.heroImage}
                   alt={g.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">

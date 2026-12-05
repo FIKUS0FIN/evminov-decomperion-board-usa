@@ -125,7 +125,7 @@ export const CONDITIONS: ConditionPageData[] = [
     title: "Daily Degenerative Disc Mobility & Hydration Routine at Home",
     metaTitle: "Degenerative Disc Stiffness & Daily Spine Hydration | Evminov",
     metaDescription:
-      "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine or Alder unloading.",
+      "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine unloading.",
     eyebrow: "Active Longevity • Morning Stiffness Relief",
     summary:
       "Adult intervertebral discs lack direct blood vessels and depend on regular cycles of unloading and gentle motion to stay supple. Five to ten minutes of low-angle decompression restores effortless daily movement.",
@@ -137,7 +137,7 @@ export const CONDITIONS: ConditionPageData[] = [
     mechanisms: [
       {
         title: "Ultra-Gentle Low-Angle Option",
-        detail: "Safe 8°–12° inclines offer soothing axial unloading without cardiovascular strain, making the lightweight Select Alder board popular with adults 55+.",
+        detail: "Safe 8°–12° inclines offer soothing axial unloading without cardiovascular strain, making the compact Carpathian pine models popular with adults 55+.",
       },
       {
         title: "Rhythmic Pumping Micro-Movements",
@@ -153,7 +153,7 @@ export const CONDITIONS: ConditionPageData[] = [
     faqs: [
       {
         q: "Which Evminov model is lightest and easiest for seniors to adjust?",
-        a: "The Select Alder Wood board weighs just 19–21 lbs (~15% lighter than pine), making angle adjustments effortless.",
+        a: "Every model uses multi-layer resonant Carpathian pine and allows effortless 5-second incline adjustments; the compact 2-Piece Folding model is especially light to store and handle.",
       },
     ],
   },
@@ -270,7 +270,7 @@ export const CONDITIONS: ConditionPageData[] = [
     faqs: [
       {
         q: "Is the Glisson Loop included with every Evminov board or sold separately?",
-        a: "It is included FREE with every Evminov board model (Standard, 2-Piece Folding, 3-Piece Travel, Wide Heavy-Duty, and Select Alder).",
+        a: "It is included FREE with every Evminov board model (2-Piece Folding, 3-Piece Travel, 26 cm Standard, and 30 cm Wide Heavy-Duty).",
       },
     ],
   },

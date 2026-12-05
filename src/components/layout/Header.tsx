@@ -18,6 +18,8 @@ import {
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { ViberIcon } from "@/components/ui/ViberIcon";
 import { MessengerContactMenu } from "@/components/ui/MessengerContactMenu";
+import { LanguageSwitcherDropdown } from "@/components/ui/LanguageSwitcherDropdown";
+import { HeaderScrollProgressBar } from "@/components/ui/HeaderScrollProgressBar";
 import { LOCALE_META, Locale } from "@/i18n/types";
 import { getDictionary } from "@/i18n/dictionaries";
 import {
@@ -363,7 +365,6 @@ export function Header({ lang }: { lang: Locale }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hubStatus, setHubStatus] = useState<RegionalHubStatus | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -444,7 +445,7 @@ export function Header({ lang }: { lang: Locale }) {
     };
   }, [lang]);
 
-  // Subtle reading progress bar along bottom edge of sticky header
+  // Subtle shadow elevation on sticky header when scrolled
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
@@ -452,13 +453,9 @@ export function Header({ lang }: { lang: Locale }) {
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         setIsScrolled(window.scrollY > 24);
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        if (docHeight > 0) {
-          setScrollProgress(Math.min(100, Math.round((window.scrollY / docHeight) * 100)));
-        }
       });
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -475,7 +472,7 @@ export function Header({ lang }: { lang: Locale }) {
       {/* Top Announcement & Heritage Trust Bar (single compact row on mobile, full bar on desktop) */}
       <aside
         aria-label={hx.heritageBarAria}
-        className="border-b border-white/10 bg-[#0B1628] text-white"
+        className="relative z-[60] border-b border-white/10 bg-[#0B1628] text-white"
       >
         <div className="mx-auto flex min-h-[36px] max-w-[1400px] items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-4 sm:py-2 sm:text-xs md:h-10">
           <div className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
@@ -553,10 +550,22 @@ export function Header({ lang }: { lang: Locale }) {
               </button>
             )}
 
-            {/* Active Language Switcher (horizontally scrollable safety on tiny screens) */}
+            {/* Mobile Language Dropdown (< md) */}
+            <div className="md:hidden">
+              <LanguageSwitcherDropdown
+                lang={lang}
+                switchBasePath={switchBasePath}
+                variant="topbar"
+                ariaLabel={hx.langSwitcherAria}
+                languageLabel={hx.languageLabel}
+                moreLanguagesLabel={hx.moreLanguagesLabel}
+              />
+            </div>
+
+            {/* Desktop Active Language Switcher (md+) */}
             <nav
               aria-label={hx.langSwitcherAria}
-              className="no-scrollbar flex min-w-0 items-center gap-0.5 overflow-x-auto"
+              className="no-scrollbar hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex"
             >
               <Globe
                 className="mr-1 hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block"
@@ -715,6 +724,7 @@ export function Header({ lang }: { lang: Locale }) {
             {/* Cart / Order Soft Pill */}
             <Link
               href={getLocalizedHref("/order/", lang)}
+              rel="nofollow"
               aria-label={hl.cartOrder}
               data-track-location="header_cart"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#EFF3F8] px-3 py-2 text-xs font-extrabold text-[#0B1F3A] transition hover:bg-[#0B1F3A] hover:text-white sm:px-4 sm:text-[13px]"
@@ -736,16 +746,8 @@ export function Header({ lang }: { lang: Locale }) {
           </div>
         </div>
 
-        {/* Thin Clinical Scroll Progress Bar */}
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full bg-transparent"
-        >
-          <div
-            className="h-full bg-gradient-to-r from-[#023373] via-[#4EABBF] to-emerald-500 transition-[width] duration-150"
-            style={{ width: `${scrollProgress}%` }}
-          />
-        </div>
+        {/* High-Visibility Clinical Scroll Progress Bar */}
+        <HeaderScrollProgressBar />
 
         {/* Mobile Clinical Directory Drawer (scrollable within dvh, clears bottom mobile dock) */}
         {mobileOpen && (
@@ -794,8 +796,22 @@ export function Header({ lang }: { lang: Locale }) {
               </Link>
             </nav>
 
-            <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+            <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4">
+              <LanguageSwitcherDropdown
+                lang={lang}
+                switchBasePath={switchBasePath}
+                variant="drawer"
+                ariaLabel={hx.langSwitcherAria}
+                languageLabel={hx.languageLabel}
+                moreLanguagesLabel={hx.moreLanguagesLabel}
+                onSelect={() => setMobileOpen(false)}
+              />
+
+              <div className="space-y-1.5">
+                <p className="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  {hx.storeRegionLabel}
+                </p>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 <a
                   href={usStoreHref}
                   hrefLang={getRegionalHreflang(lang, "US")}
@@ -848,6 +864,7 @@ export function Header({ lang }: { lang: Locale }) {
                 >
                   🇺🇦 Україна
                 </a>
+                </div>
               </div>
               <div
                 className={`grid gap-2 ${

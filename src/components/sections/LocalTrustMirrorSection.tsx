@@ -533,7 +533,7 @@ export function LocalTrustMirrorSection({
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
-      <div className="regional-card rounded-3xl border border-stone-200 p-4 sm:p-8">
+      <div className="regional-card min-w-0 rounded-3xl border border-stone-200 p-4 sm:p-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -553,11 +553,11 @@ export function LocalTrustMirrorSection({
         </div>
 
         {/* 4 Regional Pillars */}
-        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
           {cfg.pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-stone-200 bg-[var(--surface-page)] p-3.5 sm:p-4"
+              className="min-w-0 rounded-2xl border border-stone-200 bg-[var(--surface-page)] p-3.5 sm:p-4"
             >
               <div className="flex items-center gap-2 text-xs font-black text-slate-950">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-teal-700" />
@@ -572,11 +572,11 @@ export function LocalTrustMirrorSection({
 
         {/* Interactive Local Hub Corridor Switcher */}
         <div className="mt-5 rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-3.5 sm:mt-6 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
               {cfg.selectorTitle}
             </span>
-            <div className="no-scrollbar flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
+            <div className="no-scrollbar flex w-full min-w-0 max-w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:pb-0">
               {cfg.hubs.map((hub, idx) => {
                 const active = idx === selectedHubIdx;
                 return (
@@ -597,10 +597,10 @@ export function LocalTrustMirrorSection({
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="flex items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="flex min-w-0 items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
               <Truck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] font-bold text-slate-500">
                   {cfg.deliveryLabel}
                 </div>
@@ -609,9 +609,9 @@ export function LocalTrustMirrorSection({
                 </div>
               </div>
             </div>
-            <div className="flex items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
+            <div className="flex min-w-0 items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
               <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] font-bold text-slate-500">
                   {cfg.homeLabel}
                 </div>
@@ -620,9 +620,9 @@ export function LocalTrustMirrorSection({
                 </div>
               </div>
             </div>
-            <div className="flex items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
+            <div className="flex min-w-0 items-start gap-2.5 rounded-xl bg-white p-3 shadow-2xs">
               <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] font-bold text-slate-500">
                   {cfg.popularLabel}
                 </div>

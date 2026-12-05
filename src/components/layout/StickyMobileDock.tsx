@@ -54,6 +54,7 @@ export function StickyMobileDock({ lang }: { lang: Locale }) {
 
         <Link
           href={getLocalizedHref("/order/", lang)}
+          rel="nofollow"
           data-track-location="mobile_dock"
           className="flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-extrabold text-white shadow transition hover:bg-teal-800 active:scale-[0.98]"
         >

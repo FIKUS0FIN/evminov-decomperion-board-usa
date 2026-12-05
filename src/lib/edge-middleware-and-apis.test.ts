@@ -122,8 +122,12 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(canonicalizePathname("/portal")).toBe("/portal/");
     expect(canonicalizePathname("/shipping/california")).toBe("/shipping/california/");
     expect(canonicalizePathname("/tproduct/")).toBe("/products/");
-    expect(canonicalizePathname("/learning/")).toBe("/guides/");
-    expect(canonicalizePathname("/uk/learning/")).toBe("/uk/guides/");
+    expect(canonicalizePathname("/learning/")).toBe("/clinics/#practitioner-training");
+    expect(canonicalizePathname("/uk/learning/")).toBe("/uk/clinics/#practitioner-training");
+    expect(canonicalizePathname("/sitemap-store.xml")).toBe("/sitemap.xml");
+    expect(canonicalizePathname("/sitemap-index.xml")).toBe("/sitemap.xml");
+    expect(canonicalizePathname("/sitemap_index.xml")).toBe("/sitemap.xml");
+    expect(canonicalizePathname("/sitemap-feeds.xml")).toBe("/sitemap.xml");
     expect(canonicalizePathname("/partnership/")).toBe("/clinics/");
     expect(canonicalizePathname("/gallery/")).toBe("/#gallery");
     expect(canonicalizePathname("/null/")).toBe("/");
@@ -295,7 +299,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(caProducts[1].wideExpressPrice).toBe(830);
 
     const caAccessories = getRegionalEdgeAccessories("https://evminovcanada.com");
-    expect(caAccessories.map((a) => a.price)).toEqual([395, 50, 150, 150, 220, 250]);
+    expect(caAccessories.map((a) => a.price)).toEqual([395, 50, 150, 150, 220, 250, 130, 35]);
 
     const euProducts = getRegionalEdgeProducts("https://evminov.shop");
     expect(euProducts).toHaveLength(4);
@@ -313,7 +317,7 @@ describe("Cloudflare Edge Middleware, NLWeb & Security Helpers", () => {
     expect(euProducts[3].wideDirectPrice).toBe(205);
 
     const euAccessories = getRegionalEdgeAccessories("https://evminov.shop");
-    expect(euAccessories.map((a) => a.price)).toEqual([100, 17, 50, 50, 80, 87, 75, 78]);
+    expect(euAccessories.map((a) => a.price)).toEqual([100, 17, 50, 50, 80, 87, 45, 12, 75, 78]);
 
     const renter = queryEvminovKnowledge("small apartment renter no drill stand", "es");
     expect(renter.recommendedSlug).toBe("2-piece-folding-board");

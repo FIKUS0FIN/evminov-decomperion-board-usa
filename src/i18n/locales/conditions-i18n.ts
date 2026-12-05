@@ -802,7 +802,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Opción Ultra Suave de Bajo Ángulo",
           detail:
-            "Los ángulos de 8°–12° ofrecen descarga axial reconfortante sin esfuerzo cardiovascular, muy popular entre mayores de 55 años con el modelo Aliso ligero.",
+            "Los ángulos de 8°–12° ofrecen descarga axial reconfortante sin esfuerzo cardiovascular, muy popular entre mayores de 55 años con la tabla de Pino Estándar.",
         },
         {
           title: "Micromovimientos de Bombeo Rítmico",
@@ -829,7 +829,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "¿Qué modelo Evminov es más ligero y fácil de ajustar para mayores?",
-          a: "La tabla de Aliso Selecto pesa solo 19–21 lb (~15% menos que el pino), facilitando el cambio de ángulo sin esfuerzo.",
+          a: "La tabla estándar de Pino de los Cárpatos (26 cm) es fácil de inclinar y ajustar en segundos sin esfuerzo.",
         },
       ],
     },
@@ -846,7 +846,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Angle Ultra-Doux Sans Effort Cardiaque",
           detail:
-            "Une inclinaison de 8° à 12° soulage la colonne en douceur — très appréciée des 55+ avec la planche légère en Aulne.",
+            "Une inclinaison de 8° à 12° soulage la colonne en douceur — très appréciée des 55+ avec la planche Standard en Pin.",
         },
         {
           title: "Micro-Mouvements Rythmés",
@@ -873,7 +873,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Quel modèle Evminov est le plus léger à manipuler pour les seniors ?",
-          a: "La planche en Aulne Sélectionné ne pèse que 8,6 à 9,5 kg (~15 % plus légère que le pin).",
+          a: "La planche Standard en Pin des Carpates (26 cm) reste légère et facile à incliner sans effort.",
         },
       ],
     },
@@ -890,7 +890,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Ультрам'який Кут без Навантаження на Серце",
           detail:
-            "Нахил 8°–12° забезпечує делікатне розвантаження без стрибків тиску — особливо популярний серед людей 55+ із легкою дошкою з вільхи.",
+            "Нахил 8°–12° забезпечує делікатне розвантаження без стрибків тиску — особливо популярний серед людей 55+ зі стандартною дошкою із сосни.",
         },
         {
           title: "Ритмічні Насосні Мікрорухи",
@@ -917,7 +917,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Яка модель Євмінова найлегша для старших користувачів?",
-          a: "Дошка з Добірної Вільхи важить лише 8,6–9,5 кг (~15% легша за сосну), тому її дуже легко переставляти.",
+          a: "Стандартна дошка з Карпатської Сосни (26 см) має оптимальну вагу та дозволяє легко змінювати кут нахилу.",
         },
       ],
     },
@@ -934,7 +934,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Ультрамягкий Угол без Нагрузки на Сердце",
           detail:
-            "Наклон 8°–12° даёт деликатную разгрузку без скачков давления — популярен среди пользователей 55+ с лёгкой доской из ольхи.",
+            "Наклон 8°–12° даёт деликатную разгрузку без скачков давления — популярен среди пользователей 55+ со стандартной доской из сосны.",
         },
         {
           title: "Ритмичные Насосные Микродвижения",
@@ -961,7 +961,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Какая модель Евминова самая лёгкая для пожилых пользователей?",
-          a: "Доска из Отборной Ольхи весит всего 8,6–9,5 кг (~15% легче сосны), поэтому угол наклона меняется без усилий.",
+          a: "Стандартная доска из Карпатской Сосны (26 см) имеет удобный вес, поэтому угол наклона меняется без усилий.",
         },
       ],
     },
@@ -978,7 +978,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Besonders sanfter Winkel ohne Kreislaufbelastung",
           detail:
-            "Winkel von 8°–12° entlasten wohltuend ohne Blutdruckspitzen — besonders beliebt ab 55+ mit dem leichten Erlenholz-Modell.",
+            "Winkel von 8°–12° entlasten wohltuend ohne Blutdruckspitzen — besonders beliebt ab 55+ mit dem Standard-Modell aus Karpatenkiefer.",
         },
         {
           title: "Rhythmische Pump-Mikrobewegungen",
@@ -1005,7 +1005,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Welches Evminov-Modell ist für Senioren am leichtesten zu handhaben?",
-          a: "Das Select Erlenholz-Board wiegt nur 8,6–9,5 kg (19–21 lbs, rund 15 % leichter als Kiefer) und lässt sich mühelos verstellen.",
+          a: "Das Standard-Board aus Karpatenkiefer (26 cm) lässt sich im Alltag mühelos neigen und verstellen.",
         },
       ],
     },
@@ -1066,7 +1066,7 @@ const CONDITION_TRANSLATIONS: Record<
         {
           title: "Extra Milde Hoek Zonder Circulatiebelasting",
           detail:
-            "Hoeken van 8°–12° ontlasten weldadig zonder bloeddrukpieken — bijzonder geliefd bij 55+ gebruikers met het lichte elzenhouten model.",
+            "Hoeken van 8°–12° ontlasten weldadig zonder bloeddrukpieken — bijzonder geliefd bij 55+ gebruikers met het standaard grenenhouten model.",
         },
         {
           title: "Ritmische Pomp-Microbewegingen",
@@ -1093,7 +1093,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Welk Evminov-model is voor senioren het lichtst te hanteren?",
-          a: "Het Select Elzenhouten bord weegt slechts 8,6–9,5 kg (19–21 lbs, ca. 15% lichter dan grenen) en laat zich moeiteloos verstellen.",
+          a: "Het Standaard bord van Karpatengrenen (26 cm) is licht te hanteren en laat zich moeiteloos verstellen.",
         },
       ],
     },
@@ -1557,7 +1557,7 @@ const CONDITION_TRANSLATIONS: Record<
         "Дитячі заняття завжди проводяться під наглядом батьків, а структурний сколіоз має контролювати дитячий ортопед.",
       faqs: [
         {
-          q: "З якого віку діти можуть займатися на профілакторі під наглядом?",
+          q: "З якого віку діти можуть займатися на Профілакторі під наглядом?",
           a: "Ігрова адаптація під прямим наглядом дорослих починається з 5–6 років під ультрам'яким кутом 6°–10°.",
         },
       ],
@@ -1601,7 +1601,7 @@ const CONDITION_TRANSLATIONS: Record<
         "Детские занятия всегда проходят под присмотром родителей, а структурный сколиоз должен наблюдать детский ортопед.",
       faqs: [
         {
-          q: "С какого возраста дети могут заниматься на профилакторе под присмотром?",
+          q: "С какого возраста дети могут заниматься на Профилакторе под присмотром?",
           a: "Игровая адаптация под прямым присмотром взрослых начинается с 5–6 лет под ультрамягким углом 6°–10°.",
         },
       ],
@@ -1780,7 +1780,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "¿El Lazo de Glisson viene incluido con cada tabla Evminov?",
-          a: "Sí, se incluye GRATIS con todos los modelos de tabla Evminov (Estándar, Plegable, Viaje, Ancha y Aliso).",
+          a: "Sí, se incluye GRATIS con todos los modelos de tabla Evminov (3 piezas, 2 piezas, Standard 26 cm y Ancha 30 cm).",
         },
       ],
     },
@@ -1956,7 +1956,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Ist die Glisson-Schlinge bei jedem Evminov Board dabei oder separat erhältlich?",
-          a: "Sie ist bei allen 5 Evminov Board-Modellen (Standard, 2-teilig Klappbar, 3-teilig Reise, Wide und Erle) GRATIS enthalten.",
+          a: "Sie ist bei allen Evminov Board-Modellen (3-teilig, 2-teilig, Standard 26 cm und Verstärkt 30 cm) GRATIS enthalten.",
         },
       ],
     },
@@ -2000,7 +2000,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Czy Pętla Glissona jest w zestawie z każdą Deską Evminova, czy kupuje się ją osobno?",
-          a: "Jest dodawana GRATIS do wszystkich 5 modeli Deski Evminova (Standard, Składana 2-częściowa, Podróżna 3-częściowa, Wide i Olcha).",
+          a: "Jest dodawana GRATIS do wszystkich modeli Deski Evminova (3-częściowej, 2-częściowej, Standard 26 cm i Wzmocnionej 30 cm).",
         },
       ],
     },
@@ -2044,7 +2044,7 @@ const CONDITION_TRANSLATIONS: Record<
       faqs: [
         {
           q: "Zit de Glisson-lus bij elk Evminov Board of is hij apart verkrijgbaar?",
-          a: "Hij wordt GRATIS meegeleverd bij alle 5 Evminov Board-modellen (Standaard, 2-delig Inklapbaar, 3-delig Reismodel, Wide en Elzenhout).",
+          a: "Hij wordt GRATIS meegeleverd bij alle Evminov Board-modellen (3-delig, 2-delig, Standaard 26 cm en Versterkt Breed 30 cm).",
         },
       ],
     },

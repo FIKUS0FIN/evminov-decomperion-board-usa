@@ -20,6 +20,7 @@ Allow: /datasets/
 Disallow: /admin/
 Disallow: /api/auth/
 Disallow: /next-image-export-optimizer-hashes.json
+Disallow: /*__next.*.txt
 
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Agentmap: https://evminovusa.com/.well-known/ai-catalog.json

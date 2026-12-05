@@ -33,6 +33,10 @@ function resolveItemSlug(rawId: string): LegacyResolution {
       "ev-wall-panel-26",
       "wall-panel-wide-2pc",
       "ev-wall-panel-30",
+      "carry-case-ladder-stand",
+      "ev-case-ladder-stand",
+      "rubber-tips-legs",
+      "ev-tips-rubber-2pc",
     ].includes(id)
   ) {
     return { kind: "accessory", id };

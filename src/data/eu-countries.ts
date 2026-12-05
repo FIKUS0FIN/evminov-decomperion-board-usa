@@ -69,7 +69,7 @@ const RAW_EU_COUNTRIES: Array<Omit<EuCountryShippingData, "slug">> = [
     carrier: "DHL / BRT (DPD Group)",
     majorCities: ["Milan", "Rome", "Turin", "Bologna", "Florence"],
     housingNote:
-      "Kiln-dried Carpathian pine & alder resists Mediterranean humidity; includes masonry wall bracket or pairs with the freestanding 4-Piece Ladder Stand for zero drilling.",
+      "Kiln-dried Carpathian pine resists Mediterranean humidity; includes masonry wall bracket or pairs with the freestanding 4-Piece Ladder Stand for zero drilling.",
   },
   {
     code: "GB",

@@ -26,7 +26,7 @@ const CRAFT_ITEMS = [
   { idx: 0, src: "/images/products/board-perspective-view.jpg" },
   { idx: 1, src: "/images/authentic/evminov-steel-carriage-pin.jpg" },
   { idx: 2, src: "/images/products/board-studio-incline.jpg" },
-  { idx: 3, src: "/images/authentic/hero-carriage-traction-detail.jpg" },
+  { idx: 3, src: "/images/authentic/ladder-hooks-carriage-closeup.jpg" },
 ] as const;
 
 interface TrustTabsCopy {
@@ -46,7 +46,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Patents & Heritage (1996)",
     patentPill: "US Patent 6,869,387 B2 • EU Patent EP 1 038 512 B1 • Hologram Passport",
     craftChecklist: [
-      "Elastic multi-layer Carpathian pine & alder deck flexes under spine load",
+      "Elastic multi-layer Carpathian resonant pine deck flexes under spine load",
       "Precision steel couplers & sliding carriage with 5-second angle pin",
       "Every unit ships with a serialized factory passport & 1-year warranty",
     ],
@@ -58,7 +58,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Patentes e Historia (1996)",
     patentPill: "Patente EE. UU. 6,869,387 B2 • Patente UE EP 1 038 512 B1 • Pasaporte",
     craftChecklist: [
-      "Tablero elástico multicapa de pino y aliso de los Cárpatos",
+      "Tablero elástico multicapa de pino resonante de los Cárpatos",
       "Acopladores de acero de precisión y carro deslizante con ajuste en 5 s",
       "Cada unidad incluye pasaporte oficial numerado y garantía de 1 año",
     ],
@@ -70,7 +70,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Brevets & Histoire (1996)",
     patentPill: "Brevet US 6,869,387 B2 • Brevet UE EP 1 038 512 B1 • Passeport",
     craftChecklist: [
-      "Plateau élastique multicouche en pin et aulne des Carpates",
+      "Plateau élastique multicouche en pin résonant des Carpates",
       "Raccords acier de précision et chariot coulissant réglable en 5 s",
       "Chaque planche est livrée avec passeport numéroté et garantie 1 an",
     ],
@@ -82,7 +82,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Patente & Historie (1996)",
     patentPill: "US-Patent 6,869,387 B2 • EU-Patent EP 1 038 512 B1 • Werkspass",
     craftChecklist: [
-      "Elastisches Mehrschicht-Deck aus Karpaten-Kiefer & Erle",
+      "Elastisches Mehrschicht-Deck aus resonanter Karpaten-Kiefer",
       "Präzisions-Stahlkupplungen & Gleitschlitten mit 5-Sekunden-Verstellung",
       "Jedes Board mit nummeriertem Werkspass & 1 Jahr Garantie",
     ],
@@ -94,7 +94,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Patenty i Historia (1996)",
     patentPill: "Patent USA 6,869,387 B2 • Patent UE EP 1 038 512 B1 • Paszport",
     craftChecklist: [
-      "Sprężysty wielowarstwowy pokład z karpackiej sosny i olchy",
+      "Sprężysty wielowarstwowy pokład z rezonującej sosny karpackiej",
       "Precyzyjne stalowe złącza i wózek z regulacją kąta w 5 sekund",
       "Każda deska z numerowanym paszportem fabrycznym i 1 rokiem gwarancji",
     ],
@@ -106,7 +106,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Patenten & Historie (1996)",
     patentPill: "VS-patent 6,869,387 B2 • EU-patent EP 1 038 512 B1 • Fabriekspas",
     craftChecklist: [
-      "Veerkrachtig meerlaags dek van Karpatisch grenen & elzenhout",
+      "Veerkrachtig meerlaags dek van resonerend Karpatisch grenen",
       "Precisie stalen koppelingen en slede met 5-seconden hoekpen",
       "Elk board wordt geleverd met serienummerpaspoort & 1 jaar garantie",
     ],
@@ -118,7 +118,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Патенти та історія (1996)",
     patentPill: "Патент США 6,869,387 B2 • Патент ЄС EP 1 038 512 B1 • Техпаспорт із голограмою",
     craftChecklist: [
-      "Пружна багатошарова панель із карпатської сосни або вільхи",
+      "Пружна багатошарова панель із резонансної карпатської сосни (Світла / Темний Горіх)",
       "Точні сталеві муфти та рухома каретка зі зміною кута за 5 секунд",
       "Офіційний техпаспорт із серійним номером і гарантія 1 рік від виробника",
     ],
@@ -130,7 +130,7 @@ const TRUST_TABS_COPY: Record<Locale, TrustTabsCopy> = {
     tabHeritage: "Патенты и история (1996)",
     patentPill: "Патент США 6,869,387 B2 • Патент ЕС EP 1 038 512 B1 • Техпаспорт с голограммой",
     craftChecklist: [
-      "Упругая многослойная панель из карпатской сосны или ольхи",
+      "Упругая многослойная панель из резонансной карпатской сосны (Светлая / Тёмный Орех)",
       "Точные стальные муфты и скользящая каретка со сменой угла за 5 секунд",
       "Официальный техпаспорт с серийным номером и гарантия 1 год",
     ],
@@ -167,7 +167,7 @@ export function HomeTrustTabsSection({ lang }: { lang: Locale }) {
           <div
             role="tablist"
             aria-label={tc.tablistAria}
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:shrink-0"
+            className="no-scrollbar flex min-w-0 max-w-full gap-2 overflow-x-auto pb-1 lg:shrink-0"
           >
             {tabs.map((tab) => {
               const selected = activeTab === tab.id;
@@ -193,9 +193,9 @@ export function HomeTrustTabsSection({ lang }: { lang: Locale }) {
 
         {/* Tab 1: Home Mounting */}
         {activeTab === "mounting" && (
-          <div className="mt-7 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl border-2 border-teal-600/30 bg-teal-50/30 p-5 sm:p-7">
-              <div className="flex items-center justify-between gap-2">
+          <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="min-w-0 rounded-3xl border-2 border-teal-600/30 bg-teal-50/30 p-5 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-3 py-1 text-xs font-extrabold text-white">
                   <Hammer className="h-3.5 w-3.5" />
                   {mc.opt1Badge}
@@ -218,8 +218,8 @@ export function HomeTrustTabsSection({ lang }: { lang: Locale }) {
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
-              <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3 py-1 text-xs font-extrabold text-emerald-300">
                   <Home className="h-3.5 w-3.5" />
                   {mc.opt2Badge}
@@ -301,15 +301,15 @@ export function HomeTrustTabsSection({ lang }: { lang: Locale }) {
 
         {/* Tab 3: Heritage & Patents Since 1996 */}
         {activeTab === "heritage" && (
-          <div className="mt-7 grid items-center gap-6 rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:p-8 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
+          <div className="mt-7 grid grid-cols-1 items-center gap-6 rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:p-8 lg:grid-cols-12">
+            <div className="min-w-0 space-y-4 lg:col-span-5">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
                 <OptimizedImage
                   src="/images/authentic/vyacheslav-evminov-founder.jpg"
                   alt={fc.founderName}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
                 <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-slate-950/85 p-3 text-white backdrop-blur">
                   <p className="text-xs font-extrabold">{fc.founderName}</p>
@@ -322,7 +322,7 @@ export function HomeTrustTabsSection({ lang }: { lang: Locale }) {
               </blockquote>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                 <Award className="h-3.5 w-3.5" />
                 <span>{fc.heritageBadge}</span>

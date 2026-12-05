@@ -7,6 +7,9 @@ export interface HeaderExtraStrings {
   hsaOnShort: string;
   hsaMobileShort: string;
   langSwitcherAria: string;
+  languageLabel: string;
+  moreLanguagesLabel: string;
+  storeRegionLabel: string;
   homeAria: string;
   scrollLeftAria: string;
   scrollRightAria: string;
@@ -24,6 +27,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% ON",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Language switcher",
+    languageLabel: "Language",
+    moreLanguagesLabel: "More European Languages",
+    storeRegionLabel: "Store & Currency",
     homeAria: "Evminov Spine Systems Home",
     scrollLeftAria: "Scroll navigation left",
     scrollRightAria: "Scroll navigation right",
@@ -39,6 +45,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% ACTIVO",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Selector de idioma",
+    languageLabel: "Idioma",
+    moreLanguagesLabel: "Más idiomas europeos",
+    storeRegionLabel: "Tienda y moneda",
     homeAria: "Inicio de Evminov Spine Systems",
     scrollLeftAria: "Desplazar navegación a la izquierda",
     scrollRightAria: "Desplazar navegación a la derecha",
@@ -54,6 +63,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% ACTIF",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Sélecteur de langue",
+    languageLabel: "Langue",
+    moreLanguagesLabel: "Autres langues européennes",
+    storeRegionLabel: "Boutique et devise",
     homeAria: "Accueil Evminov Spine Systems",
     scrollLeftAria: "Faire défiler le menu à gauche",
     scrollRightAria: "Faire défiler le menu à droite",
@@ -69,6 +81,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% УВІМК.",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Перемикач мови",
+    languageLabel: "Мова",
+    moreLanguagesLabel: "Інші мови Європи",
+    storeRegionLabel: "Магазин і валюта",
     homeAria: "Головна Evminov Spine Systems",
     scrollLeftAria: "Прокрутити меню ліворуч",
     scrollRightAria: "Прокрутити меню праворуч",
@@ -84,6 +99,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% ВКЛ",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Переключатель языка",
+    languageLabel: "Язык",
+    moreLanguagesLabel: "Другие языки Европы",
+    storeRegionLabel: "Магазин и валюта",
     homeAria: "Главная Evminov Spine Systems",
     scrollLeftAria: "Прокрутить меню влево",
     scrollRightAria: "Прокрутить меню вправо",
@@ -99,6 +117,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% AN",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Sprachauswahl",
+    languageLabel: "Sprache",
+    moreLanguagesLabel: "Weitere EU-Sprachen",
+    storeRegionLabel: "Shop & Währung",
     homeAria: "Evminov Spine Systems Startseite",
     scrollLeftAria: "Navigation nach links scrollen",
     scrollRightAria: "Navigation nach rechts scrollen",
@@ -114,6 +135,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% WŁ.",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Wybór języka",
+    languageLabel: "Język",
+    moreLanguagesLabel: "Więcej języków UE",
+    storeRegionLabel: "Sklep i waluta",
     homeAria: "Strona główna Evminov Spine Systems",
     scrollLeftAria: "Przewiń menu w lewo",
     scrollRightAria: "Przewiń menu w prawo",
@@ -129,6 +153,9 @@ export const HEADER_EXTRA: Record<Locale, HeaderExtraStrings> = {
     hsaOnShort: "HSA/FSA -30% AAN",
     hsaMobileShort: "HSA -30%",
     langSwitcherAria: "Taalkeuze",
+    languageLabel: "Taal",
+    moreLanguagesLabel: "Meer EU-talen",
+    storeRegionLabel: "Winkel & valuta",
     homeAria: "Evminov Spine Systems Startpagina",
     scrollLeftAria: "Navigatie naar links scrollen",
     scrollRightAria: "Navigatie naar rechts scrollen",
@@ -226,7 +253,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "1-Year Warranty",
-        sub: "Carpathian Pine & Alder",
+        sub: "Carpathian Resonant Pine",
         tag: "Structural Frame Guarantee",
       },
       {
@@ -237,7 +264,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Years of Continuous Spine Methodology (Since 1996):",
     heritageBannerBody:
-      "Internationally patented inclined plane design across the US, European Union, and WIPO — handcrafted from resonant Carpathian pine and select Ukrainian alder.",
+      "Internationally patented inclined plane design across the US, European Union, and WIPO — handcrafted from resonant Carpathian pine in Light Natural and Dark Walnut finishes.",
     securitySsl: "256-Bit SSL Encrypted",
     securityPrivacy: "CCPA & GDPR Privacy Protected",
     securityShipping: "Insured UPS / FedEx from California",
@@ -288,7 +315,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "Garantía 1 Año",
-        sub: "Pino de los Cárpatos y Aliso",
+        sub: "Pino de los Cárpatos",
         tag: "Garantía Estructural",
       },
       {
@@ -299,7 +326,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Años de Metodología Espinal Continua (Desde 1996):",
     heritageBannerBody:
-      "Diseño de plano inclinado con patentes internacionales en Estados Unidos, Unión Europea y WIPO — fabricado a mano en pino resonante de los Cárpatos y aliso ucraniano selecto.",
+      "Diseño de plano inclinado con patentes internacionales en Estados Unidos, Unión Europea y WIPO — fabricado a mano en pino resonante de los Cárpatos en acabado Claro y Nogal Oscuro.",
     securitySsl: "Cifrado SSL de 256 Bits",
     securityPrivacy: "Privacidad Protegida CCPA y GDPR",
     securityShipping: "UPS / FedEx Asegurado desde California",
@@ -350,7 +377,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "Garantie 1 An",
-        sub: "Pin des Carpates & Aulne",
+        sub: "Pin des Carpates",
         tag: "Garantie Structurelle",
       },
       {
@@ -361,7 +388,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Ans de Méthodologie Vertébrale Continue (Depuis 1996) :",
     heritageBannerBody:
-      "Plan incliné breveté à l'international aux États-Unis, dans l'Union européenne et auprès de l'OMPI (WIPO) — fabriqué artisanalement en pin résonant des Carpates et aulne ukrainien sélectionné.",
+      "Plan incliné breveté à l'international aux États-Unis, dans l'Union européenne et auprès de l'OMPI (WIPO) — fabriqué artisanalement en pin résonant des Carpates (finition Claire ou Noyer).",
     securitySsl: "Chiffrement SSL 256 Bits",
     securityPrivacy: "Confidentialité CCPA & RGPD",
     securityShipping: "UPS / FedEx Assuré depuis la Californie",
@@ -412,7 +439,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "Гарантія 1 Рік",
-        sub: "Карпатська Сосна та Вільха",
+        sub: "Карпатська Сосна",
         tag: "Гарантія на Раму",
       },
       {
@@ -423,7 +450,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Років Безперервної Методики Здоров'я Хребта (з 1996 Року):",
     heritageBannerBody:
-      "Міжнародно запатентована похила площина у США, Європейському Союзі та WIPO — ручна робота з резонансної карпатської сосни та відбірної української вільхи.",
+      "Міжнародно запатентована похила площина у США, Європейському Союзі та WIPO — ручна робота з резонансної карпатської сосни у світлому та темному кольорі.",
     securitySsl: "256-Бітне SSL Шифрування",
     securityPrivacy: "Захист Приватності CCPA та GDPR",
     securityShipping: "Застрахована Доставка UPS / FedEx із Каліфорнії",
@@ -474,7 +501,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "Гарантия 1 Год",
-        sub: "Карпатская Сосна и Ольха",
+        sub: "Карпатская Сосна",
         tag: "Гарантия на Конструкцию",
       },
       {
@@ -485,7 +512,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Лет Непрерывной Методики Здоровья Позвоночника (с 1996 Года):",
     heritageBannerBody:
-      "Международно запатентованная наклонная плоскость в США, Европейском Союзе и WIPO — ручная работа из резонансной карпатской сосны и отборной украинской ольхи.",
+      "Международно запатентованная наклонная плоскость в США, Европейском Союзе и WIPO — ручная работа из резонансной карпатской сосны в светлом и тёмном оттенке.",
     securitySsl: "256-Битное SSL Шифрование",
     securityPrivacy: "Защита Приватности CCPA и GDPR",
     securityShipping: "Застрахованная Доставка UPS / FedEx из Калифорнии",
@@ -536,7 +563,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "1 Jahr Garantie",
-        sub: "Karpaten-Kiefer & Erle",
+        sub: "Karpaten-Kiefer",
         tag: "Strukturelle Rahmengarantie",
       },
       {
@@ -547,7 +574,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Jahre kontinuierliche Wirbelsäulen-Methodik (seit 1996):",
     heritageBannerBody:
-      "International patentierte schiefe Ebene in den USA, der Europäischen Union und bei der WIPO — handgefertigt aus resonanter Karpaten-Kiefer und ausgewählter ukrainischer Erle.",
+      "International patentierte schiefe Ebene in den USA, der Europäischen Union und bei der WIPO — handgefertigt aus resonanter Karpaten-Kiefer (Hell oder Dunkelwalnuss).",
     securitySsl: "256-Bit-SSL-verschlüsselt",
     securityPrivacy: "Datenschutz nach CCPA & DSGVO",
     securityShipping: "Versicherter UPS-/FedEx-Versand aus Kalifornien",
@@ -598,7 +625,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "1 Rok Gwarancji",
-        sub: "Sosna Karpacka i Olcha",
+        sub: "Sosna Karpacka",
         tag: "Gwarancja na Konstrukcję",
       },
       {
@@ -609,7 +636,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Lat Nieprzerwanej Metodyki Zdrowia Kręgosłupa (Od 1996 Roku):",
     heritageBannerBody:
-      "Międzynarodowo opatentowana deska pochylna w USA, Unii Europejskiej i WIPO — ręcznie wytwarzana z rezonującej sosny karpackiej i selekcjonowanej olchy.",
+      "Międzynarodowo opatentowana deska pochylna w USA, Unii Europejskiej i WIPO — ręcznie wytwarzana z rezonującej sosny karpackiej w wykończeniu Jasnym i Ciemnym.",
     securitySsl: "Szyfrowanie SSL 256-Bit",
     securityPrivacy: "Ochrona Prywatności CCPA i RODO",
     securityShipping: "EU Direct (1–2 tyg.) i UPS/FedEx z Kalifornii",
@@ -660,7 +687,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
       },
       {
         title: "1 Jaar Garantie",
-        sub: "Karpatisch Grenen & Elzenhout",
+        sub: "Karpatisch Grenen",
         tag: "Constructiegarantie",
       },
       {
@@ -671,7 +698,7 @@ export const FOOTER_CONTENT: Record<Locale, FooterContent> = {
     ],
     heritageBannerLead: "30 Jaar Doorlopende Ruggezondheidsmethode (Sinds 1996):",
     heritageBannerBody:
-      "Internationaal gepatenteerd hellend vlak in de VS, de Europese Unie en WIPO — handgemaakt van veerkrachtig Karpatisch grenen en geselecteerd Oekraïens elzenhout.",
+      "Internationaal gepatenteerd hellend vlak in de VS, de Europese Unie en WIPO — handgemaakt van veerkrachtig Karpatisch grenen in Licht Natuurlijk en Donker Walnoot.",
     securitySsl: "256-Bit SSL-Versleuteld",
     securityPrivacy: "CCPA & AVG (GDPR) Privacybescherming",
     securityShipping: "EU Direct (1–2 wkn) & Verzekerde UPS/FedEx",
@@ -1845,7 +1872,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. 1-Year Structural Frame Warranty",
-          p: "Every authentic Evminov Carpathian pine or Ukrainian alder board carries a 1-year warranty against structural manufacturing defects under normal home or studio use within the specified user weight limit (210–220 lbs Standard/Folding/Alder; 330 lbs Wide Heavy-Duty).",
+          p: "Every authentic Evminov Carpathian pine board carries a 1-year warranty against structural manufacturing defects under normal home or studio use within the specified user weight limit (220 lbs Standard/Folding 26 cm; 330 lbs Wide Heavy-Duty 30 cm).",
         },
         {
           h: "3. Intellectual Property",
@@ -1927,7 +1954,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. Garantía Estructural de 1 Año",
-          p: "Cada tabla Evminov auténtica de pino de los Cárpatos o aliso ucraniano cuenta con una garantía de 1 año contra defectos estructurales de fabricación bajo uso doméstico o de estudio normal dentro del límite de peso especificado (210–220 lbs Estándar/Plegable/Aliso; 330 lbs Ancha Reforzada).",
+          p: "Cada tabla Evminov auténtica de pino de los Cárpatos cuenta con una garantía de 1 año contra defectos estructurales de fabricación bajo uso doméstico o de estudio normal dentro del límite de peso especificado (220 lbs / 100 kg Estándar/Plegable 26 cm; 330 lbs / 150 kg Ancha Reforzada 30 cm).",
         },
         {
           h: "3. Propiedad Intelectual",
@@ -2009,7 +2036,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. Garantie Structurelle de 1 An",
-          p: "Chaque planche Evminov authentique en pin des Carpates ou en aulne ukrainien bénéficie d'une garantie de 1 an contre les défauts structurels de fabrication dans le cadre d'une utilisation normale à domicile ou en studio, dans la limite de poids prévue (95–100 kg Standard/Pliable/Aulne ; 150 kg Modèle Large Renforcé).",
+          p: "Chaque planche Evminov authentique en pin des Carpates bénéficie d'une garantie de 1 an contre les défauts structurels de fabrication dans le cadre d'une utilisation normale à domicile ou en studio, dans la limite de poids prévue (100 kg Standard/Pliable 26 cm ; 150 kg Modèle Large Renforcé 30 cm).",
         },
         {
           h: "3. Propriété Intellectuelle",
@@ -2091,7 +2118,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. 1-Річна Гарантія на Конструкцію",
-          p: "Кожен оригінальний Профілактор Євмінова з карпатської сосни або української вільхи має 1-річну гарантію від конструктивних виробничих дефектів за умов звичайного домашнього чи студійного використання в межах зазначеної ваги користувача (95–100 кг / 210–220 lbs для Стандартної, Складаної та Вільхової моделей; 150 кг / 330 lbs для Широкої Посиленої).",
+          p: "Кожен оригінальний Профілактор Євмінова з карпатської сосни має 1-річну гарантію від конструктивних виробничих дефектів за умов звичайного домашнього чи студійного використання в межах зазначеної ваги користувача (100 кг / 220 lbs для Стандартної 26 см; 150 кг / 330 lbs для Широкої Посиленої 30 см).",
         },
         {
           h: "3. Інтелектуальна Власність",
@@ -2173,7 +2200,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. 1-Летняя Гарантия на Конструкцию",
-          p: "Каждая оригинальная Доска Евминова из карпатской сосны или украинской ольхи имеет 1-летнюю гарантию от конструктивных производственных дефектов при обычном домашнем или студийном использовании в пределах указанного лимита веса (95–100 кг / 210–220 lbs для Стандартной, Складной и Ольховой моделей; 150 кг / 330 lbs для Широкой Усиленной).",
+          p: "Каждая оригинальная Доска Евминова из карпатской сосны имеет 1-летнюю гарантию от конструктивных производственных дефектов при обычном домашнем или студийном использовании в пределах указанного лимита веса (100 кг / 220 lbs для Стандартной 26 см; 150 кг / 330 lbs для Широкой Усиленной 30 см).",
         },
         {
           h: "3. Интеллектуальная Собственность",
@@ -2255,7 +2282,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. 1 Jahr strukturelle Rahmengarantie",
-          p: "Jedes authentische Evminov Board aus Karpaten-Kiefer oder ukrainischer Erle verfügt über eine 1-jährige Garantie auf strukturelle Herstellungsfehler bei normaler privater oder Studio-Nutzung innerhalb der angegebenen Belastungsgrenze (210–220 lbs / 95–100 kg bei Standard/Klapp/Erle; 330 lbs / 150 kg bei Wide Heavy-Duty).",
+          p: "Jedes authentische Evminov Board aus Karpaten-Kiefer verfügt über eine 1-jährige Garantie auf strukturelle Herstellungsfehler bei normaler privater oder Studio-Nutzung innerhalb der angegebenen Belastungsgrenze (100 kg / 220 lbs bei Standard 26 cm; 150 kg / 330 lbs bei Wide Heavy-Duty 30 cm).",
         },
         {
           h: "3. Geistiges Eigentum",
@@ -2337,7 +2364,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. Roczna Gwarancja na Konstrukcję",
-          p: "Każda oryginalna Deska Jewminowa z sosny karpackiej lub selekcjonowanej olchy objęta jest roczną gwarancją na wady konstrukcyjne przy normalnym użytkowaniu domowym lub w studiu w ramach dopuszczalnego obciążenia (95–100 kg / 210–220 lbs dla modeli Standard/Składanych/Olcha; 150 kg / 330 lbs dla wersji Wide Heavy-Duty).",
+          p: "Każda oryginalna Deska Jewminowa z sosny karpackiej objęta jest roczną gwarancją na wady konstrukcyjne przy normalnym użytkowaniu domowym lub w studiu w ramach dopuszczalnego obciążenia (100 kg / 220 lbs dla Standard 26 cm; 150 kg / 330 lbs dla wersji Wide Heavy-Duty 30 cm).",
         },
         {
           h: "3. Własność Intelektualna",
@@ -2419,7 +2446,7 @@ export const LEGAL_PAGES_CONTENT: Record<
         },
         {
           h: "2. 1 Jaar Constructiegarantie",
-          p: "Elk origineel Evminov-bord van Karpatisch grenen of geselecteerd elzenhout heeft 1 jaar garantie op constructie- en fabricagefouten bij normaal thuis- of studiogebruik binnen de opgegeven belastingslimiet (95–100 kg / 210–220 lbs voor Standaard/Inklapbaar/Elzenhout; 150 kg / 330 lbs voor Breed Heavy-Duty).",
+          p: "Elk origineel Evminov-bord van Karpatisch grenen heeft 1 jaar garantie op constructie- en fabricagefouten bij normaal thuis- of studiogebruik binnen de opgegeven belastingslimiet (100 kg / 220 lbs voor Standaard 26 cm; 150 kg / 330 lbs voor Breed Heavy-Duty 30 cm).",
         },
         {
           h: "3. Intellectueel Eigendom",

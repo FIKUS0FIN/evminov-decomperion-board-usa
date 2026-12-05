@@ -113,8 +113,8 @@ const B2B_BANNER_CTA: Record<Locale, string> = {
 };
 
 const WOOD_IMAGES = [
-  "/images/products/board-natural-pine-finish.jpg",
-  "/images/products/board-studio-woodgrain.jpg",
+  "/images/products/board-perspective-view.jpg",
+  "/images/authentic/evminov-carriage-accessory.jpg",
 ] as const;
 
 const MAPS_UI: Record<

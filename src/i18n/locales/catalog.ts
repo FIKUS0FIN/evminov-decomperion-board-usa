@@ -36,24 +36,24 @@ export const FINISH_LABELS: Record<string, Record<Locale, string>> = {
     nl: "Sport Matzwart",
   },
   "Natural Warm Amber Alder": {
-    en: "Natural Warm Amber Alder",
-    es: "Aliso Ámbar Cálido Natural",
-    fr: "Aulne Ambre Chaud Naturel",
-    uk: "Тепла Бурштинова Вільха",
-    ru: "Тёплая Янтарная Ольха",
-    de: "Warmer Bernstein (Erle)",
-    pl: "Ciepły Bursztyn (Olcha)",
-    nl: "Warm Amber (Elzenhout)",
+    en: "Light Natural Pine",
+    es: "Pino Claro Natural",
+    fr: "Pin Clair Naturel",
+    uk: "Світла Натуральна Сосна",
+    ru: "Светлая Натуральная Сосна",
+    de: "Helle Natur-Kiefer",
+    pl: "Jasna Naturalna Sosna",
+    nl: "Licht Natuurlijk Grenen",
   },
   "Royal Cognac Alder": {
-    en: "Royal Cognac Alder",
-    es: "Aliso Coñac Real",
-    fr: "Aulne Cognac Royal",
-    uk: "Королівський Коньяк (Вільха)",
-    ru: "Королевский Коньяк (Ольха)",
-    de: "Royal Cognac (Erle)",
-    pl: "Królewski Koniak (Olcha)",
-    nl: "Royal Cognac (Elzenhout)",
+    en: "Light Natural Pine",
+    es: "Pino Claro Natural",
+    fr: "Pin Clair Naturel",
+    uk: "Світла Натуральна Сосна",
+    ru: "Светлая Натуральная Сосна",
+    de: "Helle Natur-Kiefer",
+    pl: "Jasna Naturalna Sosna",
+    nl: "Licht Natuurlijk Grenen",
   },
   "Natural Beech": {
     en: "Natural Beech",
@@ -412,7 +412,7 @@ const PRODUCT_PATCHES: Record<
         "Construida exclusivamente en 2 secciones desmontables: 26 cm estándar o 30 cm reforzada (>100 kg), tono Claro u Oscuro. Envío internacional ~2 semanas y garantía de 1 año.",
       heightLimitLabel: "Compacta 2 Piezas (Hasta 193 cm / Ancha 206 cm)",
       boardWeightLabel: "Ancho: 26 cm Estándar / 30 cm Reforzada",
-      material: "Madera resonante Clara (Aliso) u Oscura (Pino Nogal) con acople de acero",
+      material: "Pino resonante de los Cárpatos: Claro u Oscuro con acople de acero",
       construction: "Panel Desmontable de 2 Piezas (26 cm o 30 cm)",
       mobility: "Guardado compacto en casa • Envío internacional ~2 semanas",
       inclineRange: "8° a 90°",
@@ -421,7 +421,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ancho a elegir: Estándar 26 cm ($620 Directo / $770 Express CAD) o Reforzado 30 cm (+$85 CAD, >100 kg)"
           : "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$40, >100 kg)",
-        "Acabado a elegir: Claro (Aliso Ámbar) u Oscuro (Pino Nogal)",
+        "Acabado a elegir: Pino Claro Natural u Oscuro (Pino Nogal)",
         "Lazo de Glisson gratis, herrajes de pared, manual ilustrado y pasaporte oficial",
         "Compatible con Funda Individual (1 bolsa), Soporte-Escalera 4 piezas (máx. 123 cm) y Ganchos",
         "Envío internacional ~2 semanas • Prueba de 60 Días y Garantía de 1 Año",
@@ -449,7 +449,7 @@ const PRODUCT_PATCHES: Record<
         "Uniquement en 2 pièces démontables : 26 cm standard ou 30 cm renforcée (>100 kg), finition Claire ou Foncée. Livraison internationale ~2 semaines et garantie 1 an.",
       heightLimitLabel: "Compacte 2 Pièces (Jusqu'à 193 cm / Large 206 cm)",
       boardWeightLabel: "Largeur : 26 cm Standard / 30 cm Renforcée",
-      material: "Bois résonant Clair (Aulne) ou Foncé (Pin Noyer) avec raccord acier",
+      material: "Pin résonant des Carpates : Clair ou Foncé avec raccord acier",
       construction: "Panneau Démontable 2 Pièces (26 cm ou 30 cm)",
       mobility: "Rangement compact • Transporteurs internationaux (~2 semaines)",
       inclineRange: "8° à 90°",
@@ -458,7 +458,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Largeur au choix : Standard 26 cm (620 $ / 770 $ CAD) ou Renforcée 30 cm (+85 $ CAD, >100 kg)"
           : "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+40 $, >100 kg)",
-        "Finition au choix : Claire (Aulne Ambre) ou Foncée (Pin Noyer)",
+        "Finition au choix : Pin Clair Naturel ou Pin Noyer Foncé",
         "Boucle de Glisson offerte, kit mural, manuel illustré et passeport officiel",
         "Compatible Housse 1 sac, Support-Échelle 4 pièces (max 123 cm) et Crochets",
         "Livraison internationale ~2 semaines • Essai 60 Jours & Garantie 1 An",
@@ -486,7 +486,7 @@ const PRODUCT_PATCHES: Record<
         "Тільки з 2-х розбірних частин: стандарт 26 см або посилена 30 см (для ваги >100 кг), світла або темна. Доставка міжнародними перевізниками ~2 тижні, гарантія 1 рік.",
       heightLimitLabel: "Компактна 2 секції (до 193 см / Широка 206 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилена",
-      material: "Резонансне дерево: Світла (Вільха) або Темна (Горіх) зі сталевим замком",
+      material: "Резонансна карпатська сосна: Світла або Темна (Горіх) зі сталевим замком",
       construction: "Розбірна панель з 2-х частин (26 см або 30 см)",
       mobility: "Компактне зберігання • Міжнародна доставка ~2 тижні (США / Канада)",
       inclineRange: "Від 8° до 90°",
@@ -495,7 +495,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ширина на вибір: Стандарт 26 см ($620 / $770 CAD) або Посилена 30 см (+$85 CAD, понад 100 кг)"
           : "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилена 30 см (+$40, понад 100 кг)",
-        "Колір на вибір: Світла (Бурштинова Вільха) або Темна (Темний Горіх)",
+        "Колір на вибір: Світла Натуральна Сосна або Темний Горіх",
         "Петля Гліссона у комплекті, кріплення у стіну, методичка та паспорт виробу",
         "Опціонально: чохол (1 сумка), стійка-драбинка з 4 частин (макс. 123 см), гачки",
         "Доставка міжнародними перевізниками ~2 тижні • 60 днів тест та гарантія 1 рік",
@@ -523,7 +523,7 @@ const PRODUCT_PATCHES: Record<
         "Только из 2-х разборных частей: стандарт 26 см или усиленная 30 см (для веса >100 кг), светлая или тёмная. Доставка международными перевозчиками ~2 недели, гарантия 1 год.",
       heightLimitLabel: "Компактная 2 секции (до 193 см / Усиленная 206 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленная",
-      material: "Резонансное дерево: Светлая (Ольха) или Тёмная (Орех) со стальным стыком",
+      material: "Резонансная карпатская сосна: Светлая или Тёмная (Орех) со стальным стыком",
       construction: "Разборная панель из 2-х частей (26 см или 30 см)",
       mobility: "Компактное хранение • Международная доставка ~2 недели (США / Канада)",
       inclineRange: "От 8° до 90°",
@@ -532,7 +532,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ширина на выбор: Стандарт 26 см ($620 / $770 CAD) или Усиленная 30 см (+$85 CAD, более 100 кг)"
           : "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленная 30 см (+$40, более 100 кг)",
-        "Цвет на выбор: Светлая (Янтарная Ольха) или Тёмная (Тёмный Орех)",
+        "Цвет на выбор: Светлая Натуральная Сосна или Тёмный (Тёмный Орех)",
         "Петля Глиссона в комплекте, крепление в стену, методичка и паспорт изделия",
         "Дополнительно: чехол (1 сумка), стойка-лесенка из 4 частей (макс. 123 см), крючки",
         "Доставка международными перевозчиками ~2 недели • 60 дней тест и гарантия 1 год",
@@ -560,7 +560,7 @@ const PRODUCT_PATCHES: Record<
         "Ausschließlich 2-teilig zerlegbar: 26 cm Standard oder 30 cm Verstärkt (>100 kg), Hell oder Dunkel. Internationaler Kurierversand ca. 2 Wochen, 1 Jahr Garantie.",
       heightLimitLabel: "Kompakt 2-teilig (Bis 193 cm / Breit 206 cm)",
       boardWeightLabel: "Breite: 26 cm Standard / 30 cm Verstärkt",
-      material: "Resonanzholz Hell (Erle) oder Dunkel (Walnuss-Kiefer) mit Stahlverbinder",
+      material: "Resonante Karpatenkiefer Hell oder Dunkel (Walnuss-Kiefer) mit Stahlverbinder",
       construction: "2-teiliges zerlegbares Paneel (26 cm oder 30 cm)",
       mobility: "Kompakte Heimaufbewahrung • Internationaler Versand ~2 Wochen",
       inclineRange: "8° bis 90°",
@@ -569,7 +569,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Breite nach Wahl: Standard 26 cm ($620 / $770 CAD) oder Verstärkt 30 cm (+$85 CAD, >100 kg)"
           : "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$40, >100 kg)",
-        "Ausführung nach Wahl: Hell (Bernstein-Erle) oder Dunkel (Walnuss-Kiefer)",
+        "Ausführung nach Wahl: Helle Natur-Kiefer oder Dunkle Walnuss-Kiefer",
         "Glisson-Schlaufe gratis, Wandhalterung, Handbuch & offizieller Produktpass",
         "Kompatibel mit Einzel-Tragetasche, 4-teiligem Leiterständer (max. 123 cm) & Haken",
         "Internationaler Kurierversand ~2 Wochen • 60-Tage-Test & 1 Jahr Garantie",
@@ -592,12 +592,12 @@ const PRODUCT_PATCHES: Record<
     pl: {
       badge: "Kompaktowa 2-częściowa • 26 cm Standard / 30 cm Wzmocniona",
       subtitle:
-        "Kompaktowy model 2-częściowy („Szczoteczka do kręgosłupa”, wyłącznie w 2 rozkładanych sekcjach) do codziennej profilaktyki w domu. Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Olcha lub Ciemny Orzech.",
+        "Kompaktowy model 2-częściowy („Szczoteczka do kręgosłupa”, wyłącznie w 2 rozkładanych sekcjach) do codziennej profilaktyki w domu. Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Sosna lub Ciemny Orzech.",
       keyFeature:
-        "Wyłącznie 2 rozkładane sekcje: Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg), Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy (1–2 tygodnie w Europie za $0 dopłaty, ~2 tyg. USA/Kanada, 10–18 dni świat +$65 USD / +$90 CAD), 1 rok gwarancji.",
+        "Wyłącznie 2 rozkładane sekcje: Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg), Jasna Sosna lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy (1–2 tygodnie w Europie za $0 dopłaty, ~2 tyg. USA/Kanada, 10–18 dni świat +$65 USD / +$90 CAD), 1 rok gwarancji.",
       heightLimitLabel: "Kompaktowa 2-częściowa (do 193 cm / Szeroka 206 cm)",
       boardWeightLabel: "Szerokość: 26 cm Standard / 30 cm Wzmocniona",
-      material: "Drewno rezonujące Jasna Olcha lub Ciemny Orzech (Sosna) ze stalowym łącznikiem",
+      material: "Rezonująca sosna karpacka (Jasna Naturalna lub Ciemny Orzech) ze stalowym łącznikiem",
       construction: "2-częściowy panel rozkładany (26 cm lub 30 cm)",
       mobility: "Kompaktowe przechowywanie • Wysyłka z Ukrainy (1–2 tyg. w Europie / ~2 tyg. USA i Kanada)",
       inclineRange: "Od 8° do 90°",
@@ -606,7 +606,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Szerokość do wyboru: Standard 26 cm ($620 Bezpośrednio / $770 Express CAD) lub Wzmocniona 30 cm ($705 / $830 CAD, >100 kg)"
           : "Szerokość do wyboru: Standard 26 cm ($455 Bezpośrednio z Ukrainy / $565 Express USD) lub Wzmocniona 30 cm ($495 / $595 USD, >100 kg / do 150 kg)",
-        "Wykończenie do wyboru: Jasna (Ciepły Bursztyn Olcha) lub Ciemna (Ciemny Orzech Sosna)",
+        "Wykończenie do wyboru: Jasna Naturalna Sosna lub Ciemny Orzech (Sosna)",
         "Pętla Glissona gratis, zestaw montażowy, instrukcja i oficjalny paszport produktu",
         "Kompatybilna z pojedynczym pokrowcem, 4-częściowym stojakiem (maks. 123 cm) i hakami",
         "Wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD) • 60 dni testu i 1 rok gwarancji",
@@ -623,20 +623,20 @@ const PRODUCT_PATCHES: Record<
         {
           q: "Jakie szerokości, kolory i opcje wysyłki ma model 2-częściowy?",
           a: IS_CANADA
-            ? "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($620 / $770 CAD) lub Wzmocnionej Szerokiej 30 cm ($705 / $830 CAD, >100 kg / do 150 kg), w kolorze Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. Kanada/USA, 10–18 dni świat (+$90 CAD)."
-            : "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($455 z Ukrainy / $565 Express USD) lub Wzmocnionej Szerokiej 30 cm ($495 / $595 USD, >100 kg / do 150 kg), w kolorze Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD).",
+            ? "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($620 / $770 CAD) lub Wzmocnionej Szerokiej 30 cm ($705 / $830 CAD, >100 kg / do 150 kg), w kolorze Jasna Sosna lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. Kanada/USA, 10–18 dni świat (+$90 CAD)."
+            : "Dostępna wyłącznie jako deska 2-częściowa w szerokości Standard 26 cm ($455 z Ukrainy / $565 Express USD) lub Wzmocnionej Szerokiej 30 cm ($495 / $595 USD, >100 kg / do 150 kg), w kolorze Jasna Sosna lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD).",
         },
       ],
     },
     nl: {
       badge: "Compact 2-delig • 26 cm Standaard / 30 cm Versterkt",
       subtitle:
-        "Compact 2-delig Evminov-model (uitsluitend in 2 demontabele delen) voor dagelijkse thuisverzorging van de rug. Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Elzenhout of Donker Walnootgrenen.",
+        "Compact 2-delig Evminov-model (uitsluitend in 2 demontabele delen) voor dagelijkse thuisverzorging van de rug. Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Natuurlijk Grenen of Donker Walnootgrenen.",
       keyFeature:
-        "Uitsluitend 2 demontabele secties: Standaard 26 cm of Versterkt Breed 30 cm (>100 kg), Licht Elzenhout of Donker Walnootgrenen. Directe verzending vanuit Oekraïne (1–2 weken in Europa voor $0 extra, ~2 wkn VS/Canada, 10–18 dagen wereldwijd +$65 USD / +$90 CAD), 1 jaar garantie.",
+        "Uitsluitend 2 demontabele secties: Standaard 26 cm of Versterkt Breed 30 cm (>100 kg), Licht Natuurlijk of Donker Walnootgrenen. Directe verzending vanuit Oekraïne (1–2 weken in Europa voor $0 extra, ~2 wkn VS/Canada, 10–18 dagen wereldwijd +$65 USD / +$90 CAD), 1 jaar garantie.",
       heightLimitLabel: "Compact 2-delig (Tot 193 cm / Breed 206 cm)",
       boardWeightLabel: "Breedte: 26 cm Standaard / 30 cm Versterkt",
-      material: "Resonerend hout Licht Elzenhout of Donker Walnootgrenen met stalen koppeling",
+      material: "Resonerend Karpatengrenen (Licht Natuurlijk of Donker Walnoot) met stalen koppeling",
       construction: "2-delig demontabel paneel (26 cm of 30 cm)",
       mobility: "Compact opbergen • Directe verzending uit Oekraïne (1–2 weken EU / ~2 wkn VS & CA)",
       inclineRange: "8° tot 90°",
@@ -645,7 +645,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Breedtekeuze: Standaard 26 cm ($620 Direct / $770 Express CAD) of Versterkt Breed 30 cm ($705 / $830 CAD, >100 kg)"
           : "Breedtekeuze: Standaard 26 cm ($455 Direct uit Oekraïne / $565 Express USD) of Versterkt Breed 30 cm ($495 / $595 USD, >100 kg / tot 150 kg)",
-        "Afwerkingskeuze: Licht (Warm Amber Elzenhout) of Donker (Donker Walnootgrenen)",
+        "Afwerkingskeuze: Licht Natuurlijk Grenen of Donker Walnootgrenen",
         "Gratis Glisson-lus, wandbevestiging, handleiding & officieel productpaspoort",
         "Geschikt voor enkele draagtas, 4-delige ladderstandaard (max. 123 cm) & montagehaken",
         "Verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD) • 60 dagen proef & 1 jaar garantie",
@@ -662,8 +662,8 @@ const PRODUCT_PATCHES: Record<
         {
           q: "Welke breedtes, houtkleuren en levertijden heeft het 2-delige model?",
           a: IS_CANADA
-            ? "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($620 / $770 CAD) of Versterkt Breed 30 cm ($705 / $830 CAD, >100 kg / tot 150 kg), in Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn Canada/VS, 10–18 dagen wereldwijd (+$90 CAD)."
-            : "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($455 uit Oekraïne / $565 Express USD) of Versterkt Breed 30 cm ($495 / $595 USD, >100 kg / tot 150 kg), in Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD).",
+            ? "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($620 / $770 CAD) of Versterkt Breed 30 cm ($705 / $830 CAD, >100 kg / tot 150 kg), in Licht Natuurlijk of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn Canada/VS, 10–18 dagen wereldwijd (+$90 CAD)."
+            : "Uitsluitend verkrijgbaar als 2-delig demontabel board in Standaard 26 cm ($455 uit Oekraïne / $565 Express USD) of Versterkt Breed 30 cm ($495 / $595 USD, >100 kg / tot 150 kg), in Licht Natuurlijk of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD).",
         },
       ],
     },
@@ -677,7 +677,7 @@ const PRODUCT_PATCHES: Record<
         "Panel desmontable de 3 secciones (230–245 cm) en 26 cm estándar o 30 cm reforzada (>100 kg), tono Claro u Oscuro. Envío internacional ~2 semanas y garantía de 1 año.",
       heightLimitLabel: "Panel 230–245 cm (Hasta 193 cm / Ancha 206 cm)",
       boardWeightLabel: "Ancho: 26 cm Estándar / 30 cm Reforzada",
-      material: "Madera resonante Clara (Aliso) u Oscura (Pino Nogal) con dobles acoples de acero",
+      material: "Pino resonante de los Cárpatos (Claro u Oscuro) con dobles acoples de acero",
       construction: "Panel Desmontable de 3 Piezas (230–245 cm • 26 o 30 cm)",
       mobility: "Envío por mensajería internacional (~2 semanas EE. UU. / Canadá)",
       inclineRange: "8° a 90°",
@@ -686,7 +686,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ancho a elegir: Estándar 26 cm ($635 Directo / $777 Express CAD) o Reforzado 30 cm (+$100 CAD, >100 kg)"
           : "Ancho a elegir: Estándar 26 cm (hasta 100 kg) o Reforzado 30 cm (+$30, >100 kg)",
-        "Acabado a elegir: Claro (Aliso Ámbar) u Oscuro (Pino Nogal)",
+        "Acabado a elegir: Pino Claro Natural u Oscuro (Pino Nogal)",
         "Lazo de Glisson gratis, herrajes de pared, manual ilustrado y pasaporte oficial",
         "Compatible con Soporte-Escalera 4 piezas (máx. 123 cm), Ganchos y Set de 2 Fundas",
         "Envío internacional ~2 semanas • Prueba de 60 Días y Garantía de 1 Año",
@@ -714,7 +714,7 @@ const PRODUCT_PATCHES: Record<
         "3 sections démontables (230–245 cm) en 26 cm standard ou 30 cm renforcée (>100 kg), Claire ou Foncée. Livraison internationale ~2 semaines et garantie 1 an.",
       heightLimitLabel: "Panneau 230–245 cm (Jusqu'à 193 cm / Large 206 cm)",
       boardWeightLabel: "Largeur : 26 cm Standard / 30 cm Renforcée",
-      material: "Bois résonant Clair (Aulne) ou Foncé (Pin Noyer) avec doubles raccords acier",
+      material: "Pin résonant des Carpates (Clair ou Foncé) avec doubles raccords acier",
       construction: "Panneau Démontable 3 Pièces (230–245 cm • 26 ou 30 cm)",
       mobility: "Transporteurs internationaux (~2 semaines USA & Canada)",
       inclineRange: "8° à 90°",
@@ -723,7 +723,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Largeur au choix : Standard 26 cm (635 $ / 777 $ CAD) ou Renforcée 30 cm (+100 $ CAD, >100 kg)"
           : "Largeur au choix : Standard 26 cm (≤100 kg) ou Renforcée 30 cm (+30 $, >100 kg)",
-        "Finition au choix : Claire (Aulne Ambre) ou Foncée (Pin Noyer)",
+        "Finition au choix : Pin Clair Naturel ou Pin Noyer Foncé",
         "Boucle de Glisson offerte, kit mural, manuel illustré et passeport officiel",
         "Compatible Support-Échelle 4 pièces (max 123 cm), Crochets et Lot 2 Housses",
         "Livraison internationale ~2 semaines • Essai 60 Jours & Garantie 1 An",
@@ -751,7 +751,7 @@ const PRODUCT_PATCHES: Record<
         "Розбірна панель із 3-х частин (230–245 см): стандарт 26 см або посилений 30 см (>100 кг), світлий або темний. Доставка міжнародними перевізниками ~2 тижні, гарантія 1 рік.",
       heightLimitLabel: "Панель 230–245 см (до 193 см / Широка 206 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
-      material: "Резонансне дерево: Світлий (Вільха) або Темний (Горіх) із подвійними муфтами",
+      material: "Резонансна карпатська сосна: Світлий або Темний (Горіх) із подвійними муфтами",
       construction: "Розбірна панель з 3-х частин (230–245 см • 26 або 30 см)",
       mobility: "Доставка міжнародними перевізниками ~2 тижні (США та Канада)",
       inclineRange: "Від 8° до 90°",
@@ -760,7 +760,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ширина на вибір: Стандарт 26 см ($635 / $777 CAD) або Посилений 30 см (+$100 CAD, для ваги >100 кг)"
           : "Ширина на вибір: Стандарт 26 см (до 100 кг) або Посилений 30 см (+$30, для ваги >100 кг)",
-        "Колір на вибір: Світлий (Бурштинова Вільха) або Темний (Темний Горіх)",
+        "Колір на вибір: Світла Натуральна Сосна або Темний Горіх",
         "Петля Гліссона у комплекті, кріплення у стіну, методичка та паспорт виробу",
         "Опціонально: стійка-драбинка з 4 частин (макс. 123 см), гачки, комплект чохлів (2 сумки)",
         "Доставка міжнародними перевізниками ~2 тижні • 60 днів тест та гарантія 1 рік",
@@ -788,7 +788,7 @@ const PRODUCT_PATCHES: Record<
         "Разборная панель из 3-х частей (230–245 см): стандарт 26 см или усиленный 30 см (для веса более 100 кг), светлый или тёмный. Доставка ~2 недели, гарантия 1 год.",
       heightLimitLabel: "Панель 230–245 см (до 193 см / Усиленный 206 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
-      material: "Резонансное дерево: Светлый (Ольха) или Тёмный (Орех) с двойными муфтами",
+      material: "Резонансная карпатская сосна: Светлый или Тёмный (Орех) с двойными муфтами",
       construction: "Разборная панель из 3-х частей (230–245 см • 26 или 30 см)",
       mobility: "Доставка международными перевозчиками ~2 недели (США и Канада)",
       inclineRange: "От 8° до 90°",
@@ -797,7 +797,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Ширина на выбор: Стандарт 26 см ($635 / $777 CAD) или Усиленный 30 см (+$100 CAD, для веса >100 кг)"
           : "Ширина на выбор: Стандарт 26 см (до 100 кг) или Усиленный 30 см (+$30, для веса >100 кг)",
-        "Цвет на выбор: Светлый (Янтарная Ольха) или Тёмный (Тёмный Орех)",
+        "Цвет на выбор: Светлая Натуральная Сосна или Тёмный Орех",
         "Петля Глиссона в комплекте, крепление в стену, методичка и паспорт изделия",
         "Дополнительно: стойка-лесенка из 4 частей (макс. 123 см), крючки, комплект чехлов (2 сумки)",
         "Доставка международными перевозчиками ~2 недели • 60 дней тест и гарантия 1 год",
@@ -825,7 +825,7 @@ const PRODUCT_PATCHES: Record<
         "3-teiliges zerlegbares Paneel (230–245 cm): 26 cm Standard oder 30 cm Verstärkt (>100 kg), Hell oder Dunkel. Internationaler Versand ~2 Wochen, 1 Jahr Garantie.",
       heightLimitLabel: "Paneel 230–245 cm (Bis 193 cm / Breit 206 cm)",
       boardWeightLabel: "Breite: 26 cm Standard / 30 cm Verstärkt",
-      material: "Resonanzholz Hell (Erle) oder Dunkel (Walnuss-Kiefer) mit doppelten Stahlverbindern",
+      material: "Resonante Karpatenkiefer Hell oder Dunkel (Walnuss-Kiefer) mit doppelten Stahlverbindern",
       construction: "3-teiliges zerlegbares Paneel (230–245 cm • 26 oder 30 cm)",
       mobility: "Internationaler Kurierversand ~2 Wochen (USA & Kanada)",
       inclineRange: "8° bis 90°",
@@ -834,7 +834,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Breite nach Wahl: Standard 26 cm ($635 / $777 CAD) oder Verstärkt 30 cm (+$100 CAD, >100 kg)"
           : "Breite nach Wahl: Standard 26 cm (bis 100 kg) oder Verstärkt 30 cm (+$30, >100 kg)",
-        "Ausführung nach Wahl: Hell (Bernstein-Erle) oder Dunkel (Walnuss-Kiefer)",
+        "Ausführung nach Wahl: Helle Natur-Kiefer oder Dunkle Walnuss-Kiefer",
         "Glisson-Schlaufe gratis, Wandhalterung, Handbuch & offizieller Produktpass",
         "Kompatibel mit 4-teiligem Leiterständer (max. 123 cm), Haken & 2-Taschen-Set",
         "Internationaler Kurierversand ~2 Wochen • 60-Tage-Test & 1 Jahr Garantie",
@@ -857,12 +857,12 @@ const PRODUCT_PATCHES: Record<
     pl: {
       badge: "Flagowy model 3-częściowy (230–245 cm) • 26 / 30 cm",
       subtitle:
-        "Pełnowymiarowa deska Evminova (230–245 cm) wykonana wyłącznie w 3 rozkładanych sekcjach (<120 cm w paczce). Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Olcha lub Ciemny Orzech.",
+        "Pełnowymiarowa deska Evminova (230–245 cm) wykonana wyłącznie w 3 rozkładanych sekcjach (<120 cm w paczce). Wybierz Standard 26 cm (do 100 kg) lub Wzmocnioną Szeroką 30 cm (>100 kg / do 150 kg) w wykończeniu Jasna Sosna lub Ciemny Orzech.",
       keyFeature:
-        "3-częściowy panel (230–245 cm): Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg / 150 kg), Jasna Olcha lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
+        "3-częściowy panel (230–245 cm): Standard 26 cm lub Wzmocniona Szeroka 30 cm (>100 kg / 150 kg), Jasna Sosna lub Ciemny Orzech. Bezpośrednia wysyłka z Ukrainy: 1–2 tygodnie w Europie ($0 dopłaty), ~2 tyg. USA/Kanada, 10–18 dni świat (+$65 USD / +$90 CAD).",
       heightLimitLabel: "Panel 230–245 cm (do 193 cm / Szeroka 206 cm)",
       boardWeightLabel: "Szerokość: 26 cm Standard / 30 cm Wzmocniona",
-      material: "Drewno rezonujące Jasna Olcha lub Ciemny Orzech (Sosna) z podwójnymi łącznikami",
+      material: "Rezonująca sosna karpacka (Jasna Naturalna lub Ciemny Orzech) z podwójnymi łącznikami",
       construction: "3-częściowy panel rozkładany (230–245 cm • 26 lub 30 cm)",
       mobility: "Wysyłka z Ukrainy: 1–2 tyg. Europa ($0) • ~2 tyg. USA/Kanada • 10–18 dni świat",
       inclineRange: "Od 8° do 90°",
@@ -871,7 +871,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Szerokość do wyboru: Standard 26 cm ($635 Bezpośrednio / $777 Express CAD) lub Wzmocniona 30 cm ($735 / $835 CAD, >100 kg)"
           : "Szerokość do wyboru: Standard 26 cm ($480 Bezpośrednio z Ukrainy / $595 Express USD) lub Wzmocniona 30 cm ($510 / $630 USD, >100 kg / do 150 kg)",
-        "Wykończenie do wyboru: Jasna (Ciepły Bursztyn Olcha) lub Ciemna (Ciemny Orzech Sosna)",
+        "Wykończenie do wyboru: Jasna Naturalna Sosna lub Ciemny Orzech (Sosna)",
         "Pętla Glissona gratis, zestaw montażowy, instrukcja i oficjalny paszport produktu",
         "Kompatybilna z 4-częściowym stojakiem (maks. 123 cm), hakami, zestawem 2 toreb i panelami ściennymi",
         "1–2 tygodnie w Europie ($0 dopłaty) • ~2 tyg. USA/Kanada • 10–18 dni świat (+$65 USD / +$90 CAD) • 60 dni testu i 1 rok gwarancji",
@@ -896,12 +896,12 @@ const PRODUCT_PATCHES: Record<
     nl: {
       badge: "VS & Canada Vlaggenschip • 3-delig (230–245 cm) • 26 / 30 cm",
       subtitle:
-        "Volledige 230–245 cm Evminov-plank uitsluitend uitgevoerd in 3 demontabele secties (<120 cm pakketlengte). Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Elzenhout of Donker Walnootgrenen.",
+        "Volledige 230–245 cm Evminov-plank uitsluitend uitgevoerd in 3 demontabele secties (<120 cm pakketlengte). Kies Standaard 26 cm (tot 100 kg) of Versterkt Breed 30 cm (>100 kg / tot 150 kg) in Licht Natuurlijk Grenen of Donker Walnootgrenen.",
       keyFeature:
-        "3-delig demontabel paneel (230–245 cm): Standaard 26 cm of Versterkt Breed 30 cm (>100 kg / 150 kg), Licht Elzenhout of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
+        "3-delig demontabel paneel (230–245 cm): Standaard 26 cm of Versterkt Breed 30 cm (>100 kg / 150 kg), Licht Natuurlijk of Donker Walnootgrenen. Directe verzending uit Oekraïne: 1–2 weken in Europa ($0 extra), ~2 wkn VS/Canada, 10–18 dagen wereldwijd (+$65 USD / +$90 CAD).",
       heightLimitLabel: "Paneel 230–245 cm (Tot 193 cm / Breed 206 cm)",
       boardWeightLabel: "Breedte: 26 cm Standaard / 30 cm Versterkt",
-      material: "Resonerend hout Licht Elzenhout of Donker Walnootgrenen met dubbele stalen koppelingen",
+      material: "Resonerend Karpatengrenen (Licht Natuurlijk of Donker Walnoot) met dubbele stalen koppelingen",
       construction: "3-delig demontabel paneel (230–245 cm • 26 of 30 cm)",
       mobility: "Verzending uit Oekraïne: 1–2 weken Europa ($0) • ~2 wkn VS/Canada • 10–18 dagen wereldwijd",
       inclineRange: "8° tot 90°",
@@ -910,7 +910,7 @@ const PRODUCT_PATCHES: Record<
         IS_CANADA
           ? "Breedtekeuze: Standaard 26 cm ($635 Direct / $777 Express CAD) of Versterkt Breed 30 cm ($735 / $835 CAD, >100 kg)"
           : "Breedtekeuze: Standaard 26 cm ($480 Direct uit Oekraïne / $595 Express USD) of Versterkt Breed 30 cm ($510 / $630 USD, >100 kg / tot 150 kg)",
-        "Afwerkingskeuze: Licht (Warm Amber Elzenhout) of Donker (Donker Walnootgrenen)",
+        "Afwerkingskeuze: Licht Natuurlijk Grenen of Donker Walnootgrenen",
         "Gratis Glisson-lus, wandbevestiging, handleiding & officieel productpaspoort",
         "Geschikt voor 4-delige ladderstandaard (max. 123 cm), montagehaken, 2-delige tassenset & wandpanelen",
         "1–2 weken in Europa ($0 extra) • ~2 wkn VS/Canada • 10–18 dagen wereldwijd (+$65 USD / +$90 CAD) • 60 dagen proef & 1 jaar garantie",
@@ -1175,240 +1175,240 @@ const PRODUCT_PATCHES: Record<
   },
   "select-alder-board": {
     es: {
-      badge: "Edición Limitada • Aliso ~15% Más Ligero",
+      badge: "Pino de los Cárpatos • Clásica 26 cm",
       subtitle:
-        "Elaborada artesanalmente en aliso ucraniano curado — aproximadamente un 15% más ligera que el pino para cambiar el ángulo sin esfuerzo, con una veta cálida color ámbar sedoso.",
+        "Elaborada artesanalmente en pino resonante de los Cárpatos multicapa (Claro Natural o Nogal Oscuro), hasta 100 kg — las ediciones en aliso fueron una serie limitada anterior.",
       keyFeature:
-        "Flexión suave y manejo ultraligero de 19–21 lbs (8.6–9.5 kg) — preferida por adultos mayores, rutinas cervicales delicadas e interiores refinados.",
+        "Pino de los Cárpatos en acabado Claro Natural o Nogal Oscuro (26 cm estándar, hasta 100 kg) — equilibrio óptimo entre elasticidad anatómica y resistencia.",
       heightLimitLabel: "Hasta 6'4\" (193 cm)",
-      boardWeightLabel: "19–21 lbs (~15% más ligera que el pino)",
-      material: "Aliso Ucraniano Selecto Curado (Ámbar Cálido / Coñac)",
-      construction: "Viga Artesanal Sólida de Aliso Curado",
+      boardWeightLabel: "21–24 lbs (9,5–11 kg)",
+      material: "Pino Resonante de los Cárpatos Multicapa (Claro Natural / Nogal Oscuro)",
+      construction: "Panel Laminado Artesanal de Pino de los Cárpatos",
       mobility: "Ajuste Ligero del Ángulo Sin Esfuerzo",
       inclineRange: "8° a 90° (más tracción inversa suave de -25°)",
       foldedDepth: "Perfil delgado de 2.4\" (6 cm) contra la pared",
       includes: [
-        "Lazo de Glisson patentado con acabado ámbar cálido (Incluido Gratis)",
+        "Lazo de Glisson patentado en algodón (Incluido Gratis)",
         "Mecanismo de carro pulido de deslizamiento ultrasuave",
         "Kit de montaje en vigas 16\" con embellecedores decorativos",
         "Programa Digital en Video de 30 Días y guía de inicio rápido",
         "Prueba en Casa de 60 Días y Garantía Artesanal de 1 Año",
       ],
       galleryLabels: [
-        "Veta Sedosa de Aliso",
-        "Acabado Coñac Cálido",
+        "Veta Natural de Pino de los Cárpatos",
+        "Acabado Claro Natural o Nogal Oscuro",
         "Perfil Artesanal",
         "Manejo Ligero y Suave",
         "Artesanía en Madera Natural",
       ],
       faqs: [
         {
-          q: "¿En qué se diferencia la madera de aliso del pino de los Cárpatos?",
-          a: "El aliso es aproximadamente un 15% más ligero (19–21 lbs frente a 23–25 lbs), presenta una veta fina uniforme en tono ámbar cálido y ofrece una flexión ligeramente más suave — ideal para personas de hasta 220 lbs que ajustan la tabla con frecuencia.",
+          q: "¿Qué madera y acabados están disponibles actualmente?",
+          a: "Todas las tablas Evminov actuales se fabrican exclusivamente en pino resonante de los Cárpatos multicapa en dos acabados: Pino Claro Natural y Pino Nogal Oscuro (los lotes anteriores fueron ediciones limitadas).",
         },
       ],
     },
     fr: {
-      badge: "Édition Limitée • Aulne ~15 % Plus Léger",
+      badge: "Pin des Carpates • Classique 26 cm",
       subtitle:
-        "Façonnée à la main en aulne ukrainien séché — environ 15 % plus légère que le pin pour régler l'inclinaison sans effort, avec un grain soyeux ambre chaud.",
+        "Façonnée à la main en pin résonant des Carpates multicouche (Clair Naturel ou Noyer Foncé), jusqu'à 100 kg.",
       keyFeature:
-        "Souplesse douce et maniabilité remarquable (8,6–9,5 kg) — prisée des seniors, des routines cervicales délicates et des intérieurs soignés.",
+        "Pin des Carpates en finition Claire Naturelle ou Noyer Foncé (26 cm standard, jusqu'à 100 kg) — équilibre optimal entre souplesse et solidité.",
       heightLimitLabel: "Jusqu'à 193 cm (6'4\")",
-      boardWeightLabel: "8,6–9,5 kg (~15 % plus léger que le pin)",
-      material: "Aulne Ukrainien Sélectionné Séché (Ambre Chaud / Cognac)",
-      construction: "Poutre Artisanale Massive en Aulne Séché",
+      boardWeightLabel: "9,5–11 kg (21–24 lbs)",
+      material: "Pin Résonant des Carpates Multicouche (Clair Naturel / Noyer Foncé)",
+      construction: "Panneau Lamellé Artisanal en Pin des Carpates",
       mobility: "Réglage d'Angle Léger et Sans Effort",
       inclineRange: "8° à 90° (plus traction inversée douce à -25°)",
       foldedDepth: "Profil mural fin de 6 cm (2,4\")",
       includes: [
-        "Boucle de Glisson brevetée finition ambre chaud (Incluse Gratuitement)",
+        "Boucle de Glisson brevetée en coton (Incluse Gratuitement)",
         "Chariot poli en alliage à glissement fluide",
         "Kit mural montants 16\" avec caches de finition décoratifs",
         "Programme Vidéo Numérique 30 Jours et fiche de démarrage",
         "Essai à Domicile 60 Jours et Garantie Artisanale 1 An",
       ],
       galleryLabels: [
-        "Grain Soyeux de l'Aulne",
-        "Finition Cognac Chaleureuse",
+        "Grain Naturel du Pin des Carpates",
+        "Finition Clair Naturel ou Noyer Foncé",
         "Profil Artisanal",
         "Manipulation Légère et Fluide",
         "Savoir-Faire du Bois",
       ],
       faqs: [
         {
-          q: "Quelle est la différence entre le bois d'aulne et le pin des Carpates ?",
-          a: "L'aulne est environ 15 % plus léger (8,6–9,5 kg contre 10,5–11,3 kg), possède un grain fin uniforme ambre chaud et offre une souplesse légèrement plus douce — idéal jusqu'à 100 kg pour celles et ceux qui déplacent souvent la planche.",
+          q: "Quelle essence de bois et quelles finitions sont proposées ?",
+          a: "Toutes les planches Evminov actuelles sont fabriquées exclusivement en pin résonant des Carpates multicouche en deux teintes : Pin Clair Naturel et Pin Noyer Foncé.",
         },
       ],
     },
     uk: {
-      badge: "Лімітована Серія • На ~15% Легша Вільха",
+      badge: "Карпатська Сосна • Класика 26 см",
       subtitle:
-        "Ручна робота з витриманої української вільхи — приблизно на 15% легша за сосну для легкої зміни кута, із шовковистою тепло-бурштиновою текстурою.",
+        "Ручна робота з багатошарової резонансної карпатської сосни у Світлому Натуральному або Темному Горіховому кольорі (Стандарт 26 см до 100 кг).",
       keyFeature:
-        "Делікатна пружність і легка вага 8,6–9,5 кг (19–21 lbs) — улюблений вибір людей старшого віку, для м'якої шийної тракції та вишуканих інтер'єрів.",
+        "Карпатська сосна у світлому або темному покритті (стандарт 26 см до 100 кг) — оптимальний баланс амортизаційної пружності та міцності.",
       heightLimitLabel: "До 193 см (6'4\")",
-      boardWeightLabel: "8,6–9,5 кг (~15% легша за сосну)",
-      material: "Витримана відбірна українська вільха (Бурштин / Коньяк)",
-      construction: "Авторська цільна панель із витриманої вільхи",
+      boardWeightLabel: "9,5–11 кг (21–24 lbs)",
+      material: "Резонансна Карпатська Сосна (Світла Натуральна / Темний Горіх)",
+      construction: "Авторська багатошарова панель з карпатської сосни",
       mobility: "Легке регулювання кута без зайвих зусиль",
       inclineRange: "Від 8° до 90° (плюс м'яка зворотна тракція до -25°)",
       foldedDepth: "Тонкий настінний профіль 6 см (2.4\")",
       includes: [
-        "Запатентована петля Гліссона з теплою обробкою (У подарунок)",
+        "Запатентована бавовняна петля Гліссона (У подарунок)",
         "Відполірована каретка зі сплаву з плавним ходом",
         "Монтажний комплект 16\" із декоративними накладками",
         "Цифрова 30-денна відеопрограма та стартовий чеклист",
         "60 днів домашнього тест-драйву та 1 рік гарантії майстерності",
       ],
       galleryLabels: [
-        "Шовковиста Текстура Вільхи",
-        "Тепле Коньячне Покриття",
+        "Текстура Карпатської Сосни",
+        "Світлий Натуральний або Темний Горіх",
         "Авторський Профіль",
         "Легке Зручне Регулювання",
         "Майстерність Обробки Деревини",
       ],
       faqs: [
         {
-          q: "Чим вільха відрізняється від карпатської сосни?",
-          a: "Вільха приблизно на 15% легша (8,6–9,5 кг проти 10,5–11,3 кг), має рівномірний шовковистий бурштиновий малюнок і трохи м'якшу еластичність — ідеально для користувачів до 100 кг, які часто змінюють кут дошки.",
+          q: "З якої деревини та в яких кольорах виготовляються дошки зараз?",
+          a: "Усі актуальні моделі Профілактора Євмінова виготовляються виключно з багатошарової карпатської сосни у двох кольорах: Світла Натуральна Сосна та Темний Горіх.",
         },
       ],
     },
     ru: {
-      badge: "Лимитированная Серия • На ~15% Легче (Ольха)",
+      badge: "Карпатская Сосна • Классика 26 см",
       subtitle:
-        "Ручная работа из выдержанной украинской ольхи — примерно на 15% легче сосны для лёгкой смены угла наклона, с шелковистой тепло-янтарной текстурой.",
+        "Ручная работа из многослойной резонансной карпатской сосны в Светлом Натуральном или Тёмном Ореховом оттенке (Стандарт 26 см до 100 кг).",
       keyFeature:
-        "Деликатная упругость и малый вес 8,6–9,5 кг (19–21 lbs) — выбор людей старшего возраста, для мягкой шейной тракции и изысканных интерьеров.",
+        "Карпатская сосна в светлом или тёмном покрытии (стандарт 26 см до 100 кг) — оптимальный баланс амортизирующей упругости и прочности.",
       heightLimitLabel: "До 193 см (6'4\")",
-      boardWeightLabel: "8,6–9,5 кг (~15% легче сосны)",
-      material: "Выдержанная отборная украинская ольха (Янтарь / Коньяк)",
-      construction: "Авторская цельная панель из выдержанной ольхи",
+      boardWeightLabel: "9,5–11 кг (21–24 lbs)",
+      material: "Резонансная Карпатская Сосна (Светлая Натуральная / Тёмный Орех)",
+      construction: "Авторская многослойная панель из карпатской сосны",
       mobility: "Лёгкая регулировка угла наклона без усилий",
       inclineRange: "От 8° до 90° (плюс мягкая обратная тракция до -25°)",
       foldedDepth: "Тонкий настенный профиль 6 см (2.4\")",
       includes: [
-        "Запатентованная петля Глиссона с тёплой отделкой (Бесплатно)",
+        "Запатентованная хлопковая петля Глиссона (Бесплатно)",
         "Отполированная каретка из сплава с плавным ходом",
         "Монтажный комплект 16\" с декоративными накладками",
         "Цифровая 30-дневная видеопрограмма и стартовый чеклист",
         "60 дней домашнего теста и 1 год гарантии качества",
       ],
       galleryLabels: [
-        "Шелковистая Текстура Ольхи",
-        "Тёплое Коньячное Покрытие",
+        "Текстура Карпатской Сосны",
+        "Светлая Натуральная или Тёмный Орех",
         "Авторский Профиль",
         "Лёгкая Удобная Регулировка",
         "Мастерство Обработки Древесины",
       ],
       faqs: [
         {
-          q: "Чем древесина ольхи отличается от карпатской сосны?",
-          a: "Ольха примерно на 15% легче (8,6–9,5 кг против 10,5–11,3 кг), имеет тонкий однородный янтарный рисунок и чуть более мягкую упругость — идеально для пользователей до 100 кг, которые часто меняют угол доски.",
+          q: "Из какой древесины и в каких цветах сейчас производятся доски?",
+          a: "Все актуальные Профилакторы Евминова изготавливаются исключительно из многослойной карпатской сосны в двух цветах: Светлая Натуральная Сосна и Тёмный Орех.",
         },
       ],
     },
     de: {
-      badge: "Limitierte Edition • ~15 % Leichteres Erlenholz",
+      badge: "Karpatenkiefer • Klassik 26 cm",
       subtitle:
-        "Handgefertigt aus abgelagerter ukrainischer Erle – rund 15 % leichter als Kiefer für mühelose Winkelwechsel, mit seidiger, warm-bernsteinfarbener Maserung.",
+        "Handgefertigt aus mehrschichtiger resonanter Karpatenkiefer in Heller Natur-Ausführung oder Dunkelwalnuss (Standard 26 cm bis 100 kg).",
       keyFeature:
-        "Besonders sanfte Federung und leichtes Handling von 8,6–9,5 kg (19–21 lbs) – geschätzt von Senioren, für feine Nackenroutinen und edle Wohnräume.",
+        "Karpatenkiefer in Hell oder Dunkelwalnuss (26 cm Standard bis 100 kg) – ausgewogene anatomische Federung und hohe Langlebigkeit.",
       heightLimitLabel: "Bis 193 cm (6'4\")",
-      boardWeightLabel: "8,6–9,5 kg (~15 % leichter als Kiefer)",
-      material: "Abgelagerte erlesene ukrainische Erle (Warmer Bernstein / Cognac)",
-      construction: "Handgefertigte massive Erlenholz-Planke",
+      boardWeightLabel: "9,5–11 kg (21–24 lbs)",
+      material: "Mehrschichtige Resonante Karpatenkiefer (Hell / Dunkelwalnuss)",
+      construction: "Handgefertigte laminierte Karpatenkiefer-Planke",
       mobility: "Mühelose, leichte Winkelverstellung",
       inclineRange: "8° bis 90° (plus sanfte -25° Umkehrtraktion)",
       foldedDepth: "Schlankes 6-cm-Wandprofil (2,4\")",
       includes: [
-        "Patentierte Glisson-Schlaufe mit warmem Bernstein-Detail (Kostenlos enthalten)",
+        "Patentierte Glisson-Schlaufe aus Baumwolle (Kostenlos enthalten)",
         "Polierter Leichtmetall-Schlitten mit besonders ruhigem Lauf",
         "16\"-Ständer-Montageset mit dekorativen Abdeckkappen",
         "Digitales 30-Tage-Videoprogramm & Start-Checkliste",
         "60-Tage-Heimtest & 1 Jahr Handwerksgarantie",
       ],
       galleryLabels: [
-        "Seidige Erlenholz-Maserung",
-        "Warme Cognac-Ausführung",
+        "Maserung der Karpatenkiefer",
+        "Helle Natur- oder Dunkelwalnuss-Optik",
         "Handwerks-Profil",
         "Leichtes, geschmeidiges Handling",
         "Holzhandwerkskunst",
       ],
       faqs: [
         {
-          q: "Worin unterscheidet sich Erlenholz von Karpatenkiefer?",
-          a: "Erle ist etwa 15 % leichter (8,6–9,5 kg gegenüber 10,5–11,3 kg), hat eine feine, gleichmäßige bernsteinfarbene Maserung und eine etwas weichere Federung – ideal bis 100 kg (220 lbs) bei häufigem Umstellen.",
+          q: "Welches Holz und welche Farbtöne sind aktuell erhältlich?",
+          a: "Alle aktuellen Evminov Boards werden ausschließlich aus mehrschichtiger Karpatenkiefer in den zwei Tönen Helle Natur-Kiefer und Dunkle Walnuss-Kiefer gefertigt.",
         },
       ],
     },
     pl: {
-      badge: "Edycja limitowana • Olcha o ok. 15% lżejsza",
+      badge: "Sosna karpacka • Klasyk 26 cm",
       subtitle:
-        "Ręcznie wykonana z sezonowanej olchy ukraińskiej — około 15% lżejsza od sosny dla lekkiej zmiany kąta, z jedwabistym usłojeniem w kolorze ciepłego bursztynu.",
+        "Ręcznie wykonana z wielowarstwowej rezonującej sosny karpackiej w wykończeniu Jasna Naturalna lub Ciemny Orzech (Standard 26 cm do 100 kg).",
       keyFeature:
-        "Delikatniejsza sprężystość i niska waga 8,6–9,5 kg (19–21 lbs) — chętnie wybierana przez seniorów, do łagodnych sesji szyjnych i stylowych wnętrz.",
+        "Sosna karpacka w wariancie Jasnym lub Ciemnym Orzechu (26 cm do 100 kg) — optymalna sprężystość i trwałość.",
       heightLimitLabel: "Do 193 cm (6'4\")",
-      boardWeightLabel: "8,6–9,5 kg (~15% lżejsza od sosny)",
-      material: "Wyselekcjonowana sezonowana olcha ukraińska (Ciepły Bursztyn / Koniak)",
-      construction: "Rzemieślnicza lita deska z sezonowanej olchy",
+      boardWeightLabel: "9,5–11 kg (21–24 lbs)",
+      material: "Wielowarstwowa rezonująca sosna karpacka (Jasna / Ciemny Orzech)",
+      construction: "Rzemieślnicza warstwowa deska z sosny karpackiej",
       mobility: "Lekka regulacja kąta bez wysiłku",
       inclineRange: "Od 8° do 90° (plus łagodna trakcja odwrotna -25°)",
       foldedDepth: "Smukły profil przyścienny 6 cm (2,4\")",
       includes: [
-        "Opatentowana pętla Glissona z ciepłym wykończeniem (W zestawie gratis)",
+        "Opatentowana bawełniana pętla Glissona (W zestawie gratis)",
         "Polerowany wózek ze stopu lekkiego o niezwykle płynnym przesuwie",
         "Zestaw montażowy na słupki 16\" z ozdobnymi zaślepkami",
         "Cyfrowy 30-dniowy program wideo i instrukcja startowa",
         "60-dniowy test domowy i 1 rok gwarancji rzemieślniczej",
       ],
       galleryLabels: [
-        "Jedwabiste usłojenie olchy",
-        "Ciepłe wykończenie koniakowe",
+        "Naturalne usłojenie sosny karpackiej",
+        "Jasna Naturalna Sosna lub Ciemny Orzech",
         "Rzemieślniczy profil",
         "Lekka i płynna regulacja",
         "Kunszt obróbki drewna",
       ],
       faqs: [
         {
-          q: "Czym drewno olchowe różni się od sosny karpackiej?",
-          a: "Olcha jest o około 15% lżejsza (8,6–9,5 kg wobec 10,5–11,3 kg), ma jednolity ciepły bursztynowy rysunek i nieco łagodniejsze ugięcie — idealna dla osób do 100 kg (220 lbs) często zmieniających ustawienie deski.",
+          q: "Z jakiego drewna i w jakich kolorach dostępne są obecne deski?",
+          a: "Wszystkie aktualne modele Deski Evminova powstają wyłącznie z wielowarstwowej sosny karpackiej w dwóch kolorach: Jasna Naturalna Sosna i Ciemny Orzech.",
         },
       ],
     },
     nl: {
-      badge: "Gelimiteerde editie • ~15% lichter elzenhout",
+      badge: "Karpatengrenen • Klassiek 26 cm",
       subtitle:
-        "Handgemaakt van gedroogd Oekraïens elzenhout — circa 15% lichter dan grenen voor moeiteloos verstellen, met een zijdezachte warm-amberkleurige nerf.",
+        "Handgemaakt van meerlaags resonerend Karpatengrenen in Licht Natuurlijk of Donker Walnoot (Standaard 26 cm tot 100 kg).",
       keyFeature:
-        "Zachtere vering en lichtgewicht bediening van 8,6–9,5 kg (19–21 lbs) — geliefd bij senioren, voor milde nekroutines en stijlvolle interieurs.",
+        "Karpatengrenen in Licht Natuurlijk of Donker Walnoot (26 cm tot 100 kg) — optimale vering en duurzaamheid.",
       heightLimitLabel: "Tot 193 cm (6'4\")",
-      boardWeightLabel: "8,6–9,5 kg (~15% lichter dan grenen)",
-      material: "Geselecteerd gedroogd Oekraïens elzenhout (Warm Amber / Cognac)",
-      construction: "Handgemaakte massieve elzenhouten plank",
+      boardWeightLabel: "9,5–11 kg (21–24 lbs)",
+      material: "Meerlaags resonerend Karpatengrenen (Licht / Donker Walnoot)",
+      construction: "Handgemaakte gelamineerde Karpatengrenen plank",
       mobility: "Moeiteloze, lichte hoekverstelling",
       inclineRange: "8° tot 90° (plus milde omgekeerde tractie -25°)",
       foldedDepth: "Slank wandprofiel van 6 cm (2,4\")",
       includes: [
-        "Gepatenteerde Glisson-lus met warme amberafwerking (Gratis meegeleverd)",
+        "Gepatenteerde katoenen Glisson-lus (Gratis meegeleverd)",
         "Gepolijste lichtmetalen slede met uiterst soepele loop",
         "16\" staander-montageset met decoratieve afdekkapjes",
         "Digitaal 30-dagen videoprogramma & snelstartchecklist",
         "60 dagen thuisproef & 1 jaar ambachtelijke garantie",
       ],
       galleryLabels: [
-        "Zijdezachte elzenhoutnerf",
-        "Warme cognacafwerking",
+        "Natuurlijke nerf van Karpatengrenen",
+        "Licht Natuurlijk of Donker Walnoot",
         "Ambachtelijk profiel",
         "Lichte, soepele hantering",
         "Houtbewerking op topniveau",
       ],
       faqs: [
         {
-          q: "Waarin verschilt elzenhout van Karpatengrenen?",
-          a: "Elzenhout is ongeveer 15% lichter (8,6–9,5 kg versus 10,5–11,3 kg), heeft een fijne gelijkmatige warm-amberkleurige nerf en geeft iets zachtere vering — ideaal tot 100 kg (220 lbs) bij frequent verplaatsen.",
+          q: "Welk hout en welke kleuren worden momenteel geleverd?",
+          a: "Alle actuele Evminov Boards worden uitsluitend gemaakt van meerlaags Karpatengrenen in twee tinten: Licht Natuurlijk Grenen en Donker Walnootgrenen.",
         },
       ],
     },
@@ -1652,14 +1652,14 @@ const UA_RU_PRODUCT_PATCHES: Record<string, ProductLocalePatch> = {
       "Цельная неразборная панель 230–245 см напрямую с производства в Украине: Стандарт 26 см (9 550 ₴) или Усиленный 30 см (10 000 ₴). Лучшее соотношение цены и жёсткости для дома.",
     heightLimitLabel: "Длина 230–245 см (Рост до 193 см / Широкий до 205 см)",
     boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
-    material: "Цельное резонансное дерево: Светлый (Ольха) или Тёмный (Тёмный Орех)",
+    material: "Цельная карпатская сосна: Светлый (Натуральная Сосна) или Тёмный (Тёмный Орех)",
     construction: "Цельная монолитная панель из 1 части (230–245 см) • 26 см или 30 см",
-    mobility: "Доставка по Украине 3–5 рабочих дней • Минимальная стоимость пересылки • 8 аксессуаров",
+    mobility: "Доставка по Украине 3–5 рабочих дней • Минимальная стоимость пересылки • 10 аксессуаров",
     inclineRange: "От 8° до 90°",
     foldedDepth: "Цельная панель 230–245 см (крепление на стену, шведскую стенку или стойку-лесенку)",
     includes: [
       "Ширина на выбор: Стандарт 26 см (9 550 ₴, до 100 кг) или Усиленный широкий 30 см (10 000 ₴, более 100 кг)",
-      "Цвет на выбор: Светлый (Ольха) или Тёмный (Тёмный Орех)",
+      "Цвет на выбор: Светлый (Натуральная Сосна) или Тёмный (Тёмный Орех)",
       "Петля Глиссона в подарок, крепление на стену, методичка упражнений и техпаспорт с голограммой",
       "Совместим со стойкой-лесенкой (5 000 ₴), крючками (755 ₴) и цельной защитной панелью на стену (3 600 / 3 750 ₴)",
       "Доставка по Украине 3–5 рабочих дней • 60 дней теста и гарантия 1 год от производителя",
@@ -1691,14 +1691,14 @@ const UA_RU_PRODUCT_PATCHES: Record<string, ProductLocalePatch> = {
       "Полная длина 230–245 см из 2 секций со стальным замком: Стандарт 26 см (11 100 ₴) или Усиленный 30 см (11 550 ₴). Светлый или тёмный цвет.",
     heightLimitLabel: "Длина 230–245 см (Рост до 193 см / Широкий до 205 см)",
     boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
-    material: "Резонансное дерево: Светлый (Ольха) или Тёмный (Орех) со стальной муфтой",
+    material: "Карпатская сосна: Светлый (Сосна) или Тёмный (Орех) со стальной муфтой",
     construction: "Разборная панель из 2-х частей (230–245 см) • 26 см или 30 см",
     mobility: "Доставка по Украине 3–5 рабочих дней • Удобная перевозка в авто",
     inclineRange: "От 8° до 90°",
     foldedDepth: "2 секции со стальным стыковочным замком",
     includes: [
       "Ширина на выбор: Стандарт 26 см (11 100 ₴, до 100 кг) или Усиленный широкий 30 см (11 550 ₴, более 100 кг)",
-      "Цвет на выбор: Светлый (Ольха) или Тёмный (Тёмный Орех)",
+      "Цвет на выбор: Светлый (Натуральная Сосна) или Тёмный (Тёмный Орех)",
       "Петля Глиссона в подарок, крепление на стену, методичка и техпаспорт с голограммой",
       "Совместим со стойкой-лесенкой (5 000 ₴), крючками (755 ₴) и защитными панелями на стену",
       "Доставка по Украине 3–5 рабочих дней • 60 дней теста и гарантия 1 год",
@@ -1724,14 +1724,14 @@ const UA_RU_PRODUCT_PATCHES: Record<string, ProductLocalePatch> = {
       "Разборная панель из 3-х частей 230–245 см: Стандарт 26 см (11 750 ₴) или Усиленный 30 см (12 200 ₴). Опционально: комплект чехлов из 2 сумок (2 450 ₴).",
     heightLimitLabel: "Длина 230–245 см (Рост до 193 см / Широкий до 205 см)",
     boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
-    material: "Резонансное дерево: Светлый (Ольха) или Тёмный (Орех) с двойными муфтами",
+    material: "Карпатская сосна: Светлый (Сосна) или Тёмный (Орех) с двойными муфтами",
     construction: "Разборная панель из 3-х частей (230–245 см) • 26 см или 30 см",
     mobility: "Доставка по Украине 3–5 рабочих дней • Удобно брать в поездки",
     inclineRange: "От 8° до 90°",
     foldedDepth: "3 разборные секции (помещаются в комплект чехлов из 2 сумок за 2 450 ₴)",
     includes: [
       "Ширина на выбор: Стандарт 26 см (11 750 ₴, до 100 кг) или Усиленный широкий 30 см (12 200 ₴, более 100 кг)",
-      "Цвет на выбор: Светлый (Ольха) или Тёмный (Тёмный Орех)",
+      "Цвет на выбор: Светлый (Натуральная Сосна) или Тёмный (Тёмный Орех)",
       "Петля Глиссона в подарок, крепление на стену, методичка и техпаспорт с голограммой",
       "Совместим с комплектом чехлов из 2 сумок (2 450 ₴), стойкой-лесенкой (5 000 ₴) и крючками (755 ₴)",
       "Доставка по Украине 3–5 рабочих дней • 60 дней теста и гарантия 1 год",
@@ -1758,14 +1758,14 @@ const UA_RU_PRODUCT_PATCHES: Record<string, ProductLocalePatch> = {
       "Только из 2-х частей: Стандарт 26 см (11 750 ₴) или Усиленная 30 см (12 200 ₴), светлая или тёмная. Отдельный чехол — 1 сумка (2 450 ₴).",
     heightLimitLabel: "Компактная 2-секционная (Рост до 193 см / Широкая до 205 см)",
     boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленная",
-    material: "Резонансное дерево: Светлый (Ольха) или Тёмный (Орех) со стальным замком",
+    material: "Карпатская сосна: Светлый (Сосна) или Тёмный (Орех) со стальным замком",
     construction: "Только из 2-х разборных частей • 26 см или 30 см",
     mobility: "Доставка по Украине 3–5 рабочих дней • Компактное хранение дома",
     inclineRange: "От 8° до 90°",
     foldedDepth: "2 компактные секции (чехол для ЗЩ — 1 сумка за 2 450 ₴)",
     includes: [
       "Ширина на выбор: Стандарт 26 см (11 750 ₴, до 100 кг) или Усиленная 30 см (12 200 ₴, более 100 кг)",
-      "Цвет на выбор: Светлый (Ольха) или Тёмный (Тёмный Орех)",
+      "Цвет на выбор: Светлый (Натуральная Сосна) или Тёмный (Тёмный Орех)",
       "Петля Глиссона в подарок, крепление на стену, методичка и техпаспорт с голограммой",
       "Совместима с чехлом для ЗЩ (1 сумка — 2 450 ₴), стойкой-лесенкой (5 000 ₴) и крючками (755 ₴)",
       "Доставка по Украине 3–5 рабочих дней • 60 дней теста и гарантия 1 год",
@@ -1815,14 +1815,14 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Panel macizo de 1 pieza (€195 / €205) • Entrega en Europa solo mediante transportista privado (furgoneta/coche). Desmontaje compacto bajo pedido.",
       heightLimitLabel: "Tabla 230–245 cm (Hasta 193 cm / Ancha hasta 205 cm)",
       boardWeightLabel: "Ancho: 26 cm Estándar / 30 cm Reforzada",
-      material: "Madera maciza resonante: Claro (Aliso) u Oscuro (Pino Nogal)",
+      material: "Pino macizo resonante: Claro u Oscuro (Pino Nogal)",
       construction: "Panel sólido de 1 pieza (230–245 cm) • 26 cm o 30 cm • Transportista privado",
       mobility: "Transportista privado (microbús/furgoneta/coche) • Tablero plano + caja aparte para carro y patas",
       inclineRange: "8° a 90°",
       foldedDepth: "Panel plano 230–245 cm (carro y patas embalados en caja pequeña aparte)",
       includes: [
         "Ancho a elegir: Estándar 26 cm (€195 EUR, ≤100 kg) o Reforzada 30 cm (€205 EUR, >100 kg)",
-        "Acabado a elegir: Claro (Aliso) u Oscuro (Nogal Oscuro)",
+        "Acabado a elegir: Claro (Pino Natural) u Oscuro (Nogal Oscuro)",
         "Opción transportista privado: desmontamos carro y patas en una caja aparte para colocar solo el tablero plano en el suelo o baca del vehículo",
         "Fronda cervical de Glisson gratis, kit mural, manual y pasaporte oficial",
         "Compatible con soporte 4 piezas (€100), ganchos (€17) y panel mural sólido (€75 / €78)",
@@ -1854,14 +1854,14 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Planche monobloc 1 pièce (€195 / €205) • Transporteur privé uniquement en Europe. Démontage plat ultra-compact sur demande.",
       heightLimitLabel: "Longueur 230–245 cm (Jusqu'à 193 cm / Large 205 cm)",
       boardWeightLabel: "Largeur : 26 cm Standard / 30 cm Renforcée",
-      material: "Bois massif résonant : Clair (Aulne) ou Foncé (Noyer Foncé)",
+      material: "Pin massif résonant : Clair ou Foncé (Noyer Foncé)",
       construction: "Panneau monobloc 1 pièce (230–245 cm) • Transporteur privé UE",
       mobility: "Transporteur privé (minibus/utilitaire/voiture) • Panneau plat + petite boîte chariot/pieds",
       inclineRange: "8° à 90°",
       foldedDepth: "Panneau plat 230–245 cm (chariot & pieds emballés séparément)",
       includes: [
         "Largeur : Standard 26 cm (€195 EUR, ≤100 kg) ou Renforcée 30 cm (€205 EUR, >100 kg)",
-        "Finition : Clair (Aulne) ou Foncé (Noyer)",
+        "Finition : Clair (Pin Naturel) ou Foncé (Noyer)",
         "Option transporteur privé : démontage du chariot et des pieds en boîte séparée pour glisser le panneau plat au sol ou en galerie",
         "Sangle de Glisson offerte, kit mural, manuel & passeport officiel",
         "Compatible support 4 pièces (€100), crochets (€17) & panneau mural monobloc (€75 / €78)",
@@ -1893,14 +1893,14 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Einteiliges Massiv-Board (€195 / €205) • Europaweit nur per Privattransport (Kleinbus/PKW). Platzsparende Zerlegung auf Wunsch.",
       heightLimitLabel: "Länge 230–245 cm (Bis 193 cm / Breit 205 cm)",
       boardWeightLabel: "Breite: 26 cm Standard / 30 cm Verstärkt",
-      material: "Massives Klangholz: Hell (Erle) oder Dunkel (Walnuss-Kiefer)",
+      material: "Massive Karpatenkiefer: Hell oder Dunkel (Walnuss-Kiefer)",
       construction: "Einteiliges Massiv-Board (230–245 cm) • Nur Privattransport",
       mobility: "Privattransport (Kleinbus/Transporter/PKW) • Flaches Brett + Box für Schlitten & Füße",
       inclineRange: "8° bis 90°",
       foldedDepth: "Flaches Brett 230–245 cm (Schlitten & Füße separat verpackt)",
       includes: [
         "Breite: Standard 26 cm (€195 EUR, ≤100 kg) oder Verstärkt 30 cm (€205 EUR, >100 kg)",
-        "Oberfläche: Hell (Erle) oder Dunkel (Dunkelwalnuss)",
+        "Oberfläche: Hell (Natur-Kiefer) oder Dunkel (Dunkelwalnuss)",
         "Platzspar-Pack für Privattransport: Schlitten & Füße im kleinen Karton separat, sodass das flache Brett auf Boden oder Ablage passt",
         "Glisson-Schlinge gratis, Wandhalterung, Handbuch & Produktpass",
         "Kompatibel mit Leiterständer (€100), Haken (€17) & einteiligem Wandschutz (€75 / €78)",
@@ -1932,7 +1932,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Jednoczęściowa deska lita (€195 / €205) • Dostawa do UE wyłącznie prywatnym przewoźnikiem (bus/auto). Opcja płaskiego spakowania.",
       heightLimitLabel: "Długość 230–245 cm (Do 193 cm / Szeroka 205 cm)",
       boardWeightLabel: "Szerokość: 26 cm Standard / 30 cm Wzmocniona",
-      material: "Lite drewno rezonansowe: Jasna Olcha lub Ciemny Orzech",
+      material: "Lita sosna karpacka: Jasna Naturalna lub Ciemny Orzech",
       construction: "Jednoczęściowy panel (230–245 cm) • Przewoźnik prywatny UE",
       mobility: "Prywatny bus/autokar/auto • Płaska deska + osobny kartonik z wózkiem i nóżkami",
       inclineRange: "8° do 90°",
@@ -2010,7 +2010,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Цільна дошка з 1 частини (€195 / €205) • Доставка в ЄС лише приватним перевізником. Розбираємо максимально компактно на запит.",
       heightLimitLabel: "Довжина 230–245 см (До 193 см / Широкий до 205 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
-      material: "Цільне резонансне дерево: Світлий (Вільха) або Темний (Горіх)",
+      material: "Цільна карпатська сосна: Світлий (Сосна) або Темний (Горіх)",
       construction: "Цільна монолітна панель (230–245 см) • Приватний перевізник ЄС",
       mobility: "Приватний бус/авто • Плоска дошка окремо + каретка та ніжки в малій коробці",
       inclineRange: "8° до 90°",
@@ -2049,7 +2049,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Цельная доска из 1 части (€195 / €205) • Доставка в ЕС только частным перевозчиком. Разбираем максимально компактно под бус/авто.",
       heightLimitLabel: "Длина 230–245 см (До 193 см / Широкий до 205 см)",
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
-      material: "Цельное резонансное дерево: Светлый (Ольха) или Тёмный (Орех)",
+      material: "Цельная карпатская сосна: Светлый (Сосна) или Тёмный (Орех)",
       construction: "Цельная монолитная панель (230–245 см) • Частный перевозчик ЕС",
       mobility: "Частный бус/авто • Плоская доска отдельно + каретка и ножки в маленькой коробке",
       inclineRange: "8° до 90°",
@@ -2090,7 +2090,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Longitud completa 230–245 cm en 2 secciones: Estándar 26 cm (€225) o Reforzada 30 cm (€235, >100 kg).",
       heightLimitLabel: "Tabla 230–245 cm (Hasta 193 cm / Ancha 205 cm)",
       boardWeightLabel: "Ancho: 26 cm Estándar / 30 cm Reforzada",
-      material: "Pino/Aliso Claro u Oscuro con acople de acero",
+      material: "Pino de los Cárpatos Claro u Oscuro con acople de acero",
       construction: "Panel desmontable en 2 piezas (230–245 cm) • 26 cm o 30 cm",
       mobility: "Envío desmontado a Europa en 1–2 semanas",
       inclineRange: "8° a 90°",
@@ -2156,7 +2156,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Volle 230–245 cm aus 2 Teilen: Standard 26 cm (€225) oder Verstärkt 30 cm (€235, >100 kg).",
       heightLimitLabel: "Länge 230–245 cm (Bis 193 cm / Breit 205 cm)",
       boardWeightLabel: "Breite: 26 cm Standard / 30 cm Verstärkt",
-      material: "Klangholz Hell (Erle) oder Dunkel (Walnuss) mit Stahlkupplung",
+      material: "Karpatenkiefer Hell oder Dunkel (Walnuss) mit Stahlkupplung",
       construction: "2-teilig zerlegbar (230–245 cm) • 26 cm oder 30 cm",
       mobility: "Zerlegter EU-Versand in 1–2 Wochen",
       inclineRange: "8° bis 90°",
@@ -2323,7 +2323,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
         "Modelo europeo más popular en 3 piezas (230–245 cm): €240 (26 cm) / €250 (30 cm >100 kg).",
       heightLimitLabel: "Tabla 230–245 cm (Hasta 193 cm / Ancha 205 cm)",
       boardWeightLabel: "Ancho: 26 cm Estándar / 30 cm Reforzada",
-      material: "Pino/Aliso Claro u Oscuro con doble acople de acero",
+      material: "Pino de los Cárpatos Claro u Oscuro con doble acople de acero",
       construction: "Panel desmontable en 3 piezas (230–245 cm) • 26 cm o 30 cm",
       mobility: "Envío UE Direct 1–2 semanas (≤120 cm) • 8 accesorios oficiales",
       inclineRange: "8° a 90°",
@@ -2500,7 +2500,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Посилений",
       material: "Резонансне дерево: Світлий або Темний з подвійними муфтами",
       construction: "Розбірна панель із 3-х частин (230–245 см) • 26 см або 30 см",
-      mobility: "Пряма доставка по Європі 1–2 тижні • 8 офіційних аксесуарів",
+      mobility: "Пряма доставка по Європі 1–2 тижні • 10 офіційних аксесуарів",
       inclineRange: "8° до 90°",
       foldedDepth: "3 секції (<120 см для стандартних європейських посилок)",
       includes: [
@@ -2535,7 +2535,7 @@ const EU_PRODUCT_PATCHES: Record<string, Partial<Record<Locale, ProductLocalePat
       boardWeightLabel: "Ширина: 26 см Стандарт / 30 см Усиленный",
       material: "Резонансное дерево: Светлый или Тёмный с двойными муфтами",
       construction: "Разборная панель из 3-х частей (230–245 см) • 26 см или 30 см",
-      mobility: "Прямая доставка по Европе 1–2 недели • 8 аксессуаров",
+      mobility: "Прямая доставка по Европе 1–2 недели • 10 аксессуаров",
       inclineRange: "8° до 90°",
       foldedDepth: "3 секции (<120 см для стандартных европейских посылок)",
       includes: [
@@ -2870,7 +2870,7 @@ export function getLocalizedProduct(
     finishOptions,
     galleryImages: product.galleryImages.map((img, i) => ({
       url: img.url,
-      label: patch.galleryLabels[i] || img.label,
+      label: img.localizedLabels?.[lang] || patch.galleryLabels[i] || img.label,
     })),
     faqs: patch.faqs,
   };
@@ -2913,7 +2913,7 @@ const BOX_ITEM_SRCS = [
 
 export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
   en: {
-    eyebrow: "Handcrafted in Carpathian Pine & Select Ukrainian Alder",
+    eyebrow: "Handcrafted in Multi-Layer Resonant Carpathian Pine",
     mostPopular: "Most Popular",
     klarnaAprSuffix: "(0% APR est.)",
     matrixEyebrow: "Side-by-Side Spec Comparison",
@@ -2962,7 +2962,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   es: {
-    eyebrow: "Hechas a Mano en Pino de los Cárpatos y Aliso Ucraniano Selecto",
+    eyebrow: "Hechas a Mano en Pino Resonante de los Cárpatos",
     mostPopular: "Más Popular",
     klarnaAprSuffix: "(0% TAE est.)",
     matrixEyebrow: "Comparativa de Especificaciones",
@@ -3012,7 +3012,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   fr: {
-    eyebrow: "Façonné en Pin des Carpates et Aulne Ukrainien Sélectionné",
+    eyebrow: "Façonné en Pin Résonant des Carpates Multicouche",
     mostPopular: "Le Plus Choisi",
     klarnaAprSuffix: "(0 % TAEG est.)",
     matrixEyebrow: "Comparatif Technique Côte à Côte",
@@ -3062,7 +3062,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   uk: {
-    eyebrow: "Ручна Робота з Карпатської Сосни та Відбірної Української Вільхи",
+    eyebrow: "Ручна Робота з Багатошарової Карпатської Сосни",
     mostPopular: "Найпопулярніший",
     klarnaAprSuffix: "(орієнт. 0%)",
     matrixEyebrow: "Порівняння Характеристик",
@@ -3112,7 +3112,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   ru: {
-    eyebrow: "Ручная Работа из Карпатской Сосны и Отборной Украинской Ольхи",
+    eyebrow: "Ручная Работа из Многослойной Карпатской Сосны",
     mostPopular: "Выбор Покупателей",
     klarnaAprSuffix: "(ориент. 0%)",
     matrixEyebrow: "Сравнение Характеристик",
@@ -3162,7 +3162,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   de: {
-    eyebrow: "Handgefertigt aus Karpatenkiefer & Erlesener Ukrainischer Erle",
+    eyebrow: "Handgefertigt aus Resonanter Karpatenkiefer",
     mostPopular: "Am beliebtesten",
     klarnaAprSuffix: "(0 % eff. Jahreszins gesch.)",
     matrixEyebrow: "Direkter Spezifikationsvergleich",
@@ -3212,7 +3212,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   pl: {
-    eyebrow: "Ręcznie wykonane z sosny karpackiej i wyselekcjonowanej olchy ukraińskiej",
+    eyebrow: "Ręcznie wykonane z rezonującej sosny karpackiej",
     mostPopular: "Najpopularniejsza",
     klarnaAprSuffix: "(szac. 0% RRSO)",
     matrixEyebrow: "Porównanie specyfikacji obok siebie",
@@ -3262,7 +3262,7 @@ export const CATALOG_SECTION_COPY: Record<Locale, CatalogSectionCopy> = {
     ],
   },
   nl: {
-    eyebrow: "Handgemaakt van Karpatengrenen & geselecteerd Oekraïens elzenhout",
+    eyebrow: "Handgemaakt van Meerlaags Resonerend Karpatengrenen",
     mostPopular: "Meest gekozen",
     klarnaAprSuffix: "(geschat 0% JKP)",
     matrixEyebrow: "Specificaties naast elkaar vergeleken",
@@ -4751,6 +4751,129 @@ const UA_ORDER_WIZARD_OVERRIDES: Partial<Record<Locale, Partial<OrderWizardCopy>
   },
 };
 
+const CA_ORDER_WIZARD_OVERRIDES: Partial<Record<Locale, Partial<OrderWizardCopy>>> = {
+  en: {
+    pageSubtitle:
+      "Zero upfront risk. Reserve your board directly in CAD with our North American fulfillment team — we confirm stock, insured UPS/FedEx courier to all 10 provinces & 3 territories, and send your CAD invoice with Extended Health / CRA Line 33099 receipt.",
+    shippingExpress: "Canada Express Dispatch (3–6 business days)",
+    shippingExpressDesc:
+      "Fast insured UPS/FedEx courier delivery across all 10 Canadian provinces & 3 territories.",
+    addFreeStand: "Add Demountable Free-Standing Ladder Stand (+$395 CAD)",
+    hsaCheckbox:
+      "Include itemized CAD wellness equipment receipt for Extended Health / CRA Line 33099",
+    stripeNotice: `Direct CAD checkout launches soon. Submitting this form locks your configuration & CAD price immediately with zero upfront charge — our Canadian fulfillment team emails confirmation & payment instructions from ${SITE_CONFIG.ordersEmail} (or message us on WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "We sent a confirmation summary to your email and alerted our North American fulfillment desk. Expect shipping verification across Canada and your CAD payment link within 1 business day.",
+    estimatedHsaLabel: "Est. Net After ~30% Extended Health / CRA",
+    caExpressShort: "Canada Express",
+  },
+  es: {
+    pageSubtitle:
+      "Sin riesgo inicial. Reserva tu tabla directamente en CAD para Canadá — confirmamos disponibilidad, envío asegurado UPS/FedEx a las 13 provincias y territorios y recibo en CAD para Extended Health / CRA Línea 33099.",
+    shippingExpress: "Envío Express Canadá (3–6 días hábiles)",
+    shippingExpressDesc:
+      "Entrega asegurada UPS/FedEx en las 10 provincias y 3 territorios de Canadá.",
+    addFreeStand: "Añadir Soporte Escalera Independiente (+$395 CAD)",
+    hsaCheckbox:
+      "Incluir recibo detallado en CAD para Extended Health / CRA Línea 33099",
+    stripeNotice: `El pago directo en CAD estará disponible pronto. Enviar este formulario reserva tu configuración al instante sin cargo previo — nuestro equipo en Canadá envía confirmación y enlace desde ${SITE_CONFIG.ordersEmail} (o WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Enviamos el resumen a tu correo y notificamos a nuestro equipo en Norteamérica. Recibirás confirmación de envío en Canadá y enlace de pago en CAD en 1 día hábil.",
+    estimatedHsaLabel: "Est. neto tras ~30% Extended Health / CRA",
+    caExpressShort: "Express Canadá",
+  },
+  fr: {
+    pageSubtitle:
+      "Aucun risque au départ. Réservez votre planche en CAD auprès de notre équipe canadienne — nous confirmons le stock, la livraison assurée UPS/FedEx dans les 13 provinces et territoires, et envoyons votre reçu en CAD pour Assurance Collective / ARC Ligne 33099.",
+    shippingExpress: "Expédition Express Canada (3–6 jours ouvrables)",
+    shippingExpressDesc:
+      "Livraison rapide et assurée UPS/FedEx dans les 10 provinces et 3 territoires du Canada.",
+    addFreeStand: "Ajouter le Support-Échelle Autoportant (+395 $ CAD)",
+    hsaCheckbox:
+      "Inclure un reçu détaillé en CAD pour Assurance Collective / ARC Ligne 33099",
+    stripeNotice: `Le paiement direct en CAD arrive bientôt. Ce formulaire bloque immédiatement votre configuration sans prélèvement — notre équipe canadienne envoie la confirmation depuis ${SITE_CONFIG.ordersEmail} (ou WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Nous avons envoyé le récapitulatif par courriel à notre équipe nord-américaine. Vous recevrez la vérification d'expédition au Canada et le lien de paiement en CAD sous 1 jour ouvrable.",
+    estimatedHsaLabel: "Est. net après ~30 % Assurance / ARC",
+    caExpressShort: "Express Canada",
+  },
+  de: {
+    pageSubtitle:
+      "Kein Risiko im Voraus. Reservieren Sie Ihr Board direkt in CAD für Kanada — wir bestätigen Bestand, versicherten UPS/FedEx-Kurier in alle 13 Provinzen und senden Ihre CAD-Quittung für Extended Health / CRA Zeile 33099.",
+    shippingExpress: "Kanada Express-Versand (3–6 Werktage)",
+    shippingExpressDesc:
+      "Schneller versicherter UPS/FedEx-Versand in alle 10 kanadischen Provinzen & 3 Territorien.",
+    addFreeStand: "Zerlegbaren Freistehenden Leiterständer hinzufügen (+$395 CAD)",
+    hsaCheckbox:
+      "Detaillierte CAD-Quittung für Extended Health / CRA Zeile 33099 beifügen",
+    stripeNotice: `Direkte CAD-Kartenzahlung folgt in Kürze. Mit dem Absenden reservieren Sie Ihre Konfiguration sofort ohne Vorabzahlung — Bestätigung & Zahlungslink folgen von ${SITE_CONFIG.ordersEmail} (oder WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Wir haben Ihre Zusammenfassung per E-Mail gesendet und unser Nordamerika-Team benachrichtigt. Sie erhalten Versandbestätigung für Kanada und CAD-Zahlungslink innerhalb von 1 Werktag.",
+    estimatedHsaLabel: "Gesch. netto nach ~30 % Extended Health / CRA",
+    caExpressShort: "Kanada Express",
+  },
+  pl: {
+    pageSubtitle:
+      "Zero ryzyka z góry. Zarezerwuj deskę w CAD z dostawą do Kanady — potwierdzimy dostępność, ubezpieczoną wysyłkę UPS/FedEx do wszystkich 13 prowincji i wyślemy rachunek w CAD dla Extended Health / CRA Line 33099.",
+    shippingExpress: "Kanada Express (3–6 dni roboczych)",
+    shippingExpressDesc:
+      "Szybka ubezpieczona dostawa UPS/FedEx do wszystkich 10 prowincji i 3 terytoriów Kanady.",
+    addFreeStand: "Dodaj 4-częściowy wolnostojący stojak drabinkowy (+$395 CAD)",
+    hsaCheckbox:
+      "Dołącz szczegółowy rachunek w CAD dla Extended Health / CRA Line 33099",
+    stripeNotice: `Bezpośrednia płatność w CAD wkrótce rusza. Wysłanie formularza od razu rezerwuje Twoją konfigurację bez przedpłaty — potwierdzenie i instrukcje wyślemy z ${SITE_CONFIG.ordersEmail} (lub WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Wysłaliśmy podsumowanie na Twój e-mail i powiadomiliśmy zespół wysyłek w Ameryce Płn. Potwierdzenie wysyłki do Kanady i link w CAD otrzymasz w 1 dzień roboczy.",
+    estimatedHsaLabel: "Szac. po ~30% Extended Health / CRA",
+    caExpressShort: "Kanada Express",
+  },
+  nl: {
+    pageSubtitle:
+      "Geen risico vooraf. Reserveer uw board direct in CAD voor Canada — we bevestigen voorraad, verzekerde UPS/FedEx-levering in alle 13 provincies en sturen uw CAD-factuur voor Extended Health / CRA Line 33099.",
+    shippingExpress: "Canada Express (3–6 werkdagen)",
+    shippingExpressDesc:
+      "Snelle verzekerde UPS/FedEx-koerier naar alle 10 Canadese provincies & 3 territoria.",
+    addFreeStand: "Voeg vrijstaande 4-delige ladderstandaard toe (+$395 CAD)",
+    hsaCheckbox:
+      "Voeg gespecificeerd CAD-bewijs toe voor Extended Health / CRA Line 33099",
+    stripeNotice: `Directe CAD-betaling volgt binnenkort. Uw aanvraag legt direct uw configuratie vast zonder vooruitbetaling — bevestiging en betaallink volgen vanaf ${SITE_CONFIG.ordersEmail} (of WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "We hebben een samenvatting gemaild en ons Noord-Amerika team geïnformeerd. U ontvangt binnen 1 werkdag verzendbevestiging voor Canada en uw CAD-betaallink.",
+    estimatedHsaLabel: "Gesch. netto na ~30% Extended Health / CRA",
+    caExpressShort: "Canada Express",
+  },
+  uk: {
+    pageSubtitle:
+      "Без ризику та передоплати на сайті. Забронюйте модель у CAD для Канади — ми підтвердимо наявність, застраховану доставку UPS/FedEx по всіх 10 провінціях та 3 територіях і надішлемо інвойс у CAD для Extended Health / CRA Line 33099.",
+    shippingExpress: "Канада Експрес (3–6 робочих днів)",
+    shippingExpressDesc:
+      "Швидка застрахована доставка UPS/FedEx по всіх 10 провінціях і 3 територіях Канади.",
+    addFreeStand: "Додати розбірну підлогову стійку (+$395 CAD)",
+    hsaCheckbox:
+      "Додати деталізований інвойс у CAD для Extended Health / CRA Line 33099",
+    stripeNotice: `Пряма онлайн-оплата в CAD невдовзі запрацює. Надсилання форми миттєво бронює вашу конфігурацію без передоплати — менеджер надішле підтвердження та реквізити з ${SITE_CONFIG.ordersEmail} (або напишіть у WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Ми надіслали деталі на ваш email і сповістили північноамериканський відділ відправки. Очікуйте підтвердження доставки по Канаді та посилання на оплату в CAD протягом 1 робочого дня.",
+    estimatedHsaLabel: "Орієнт. після ~30% Extended Health / CRA",
+    caExpressShort: "Експрес Канада",
+  },
+  ru: {
+    pageSubtitle:
+      "Без риска и предоплаты на сайте. Забронируйте модель в CAD для Канады — мы подтвердим наличие, застрахованную доставку UPS/FedEx по всем 10 провинциям и 3 территориям и вышлем инвойс в CAD для Extended Health / CRA Line 33099.",
+    shippingExpress: "Канада Экспресс (3–6 рабочих дней)",
+    shippingExpressDesc:
+      "Быстрая застрахованная доставка UPS/FedEx по всем 10 провинциям и 3 территориям Канады.",
+    addFreeStand: "Добавить разборную напольную стойку (+$395 CAD)",
+    hsaCheckbox:
+      "Включить детализированный инвойс в CAD для Extended Health / CRA Line 33099",
+    stripeNotice: `Прямая онлайн-оплата в CAD скоро запустится. Отправка этой формы мгновенно бронирует вашу конфигурацию без предоплаты — менеджер отправит подтверждение и ссылку на оплату с ${SITE_CONFIG.ordersEmail} (или напишите в WhatsApp ${SITE_CONFIG.phoneDisplay}).`,
+    successBody:
+      "Мы отправили детали на ваш email и уведомили североамериканский отдел отправки. Ожидайте подтверждение доставки по Канаде и ссылку на оплату в CAD в течение 1 рабочего дня.",
+    estimatedHsaLabel: "Ориент. после ~30% Extended Health / CRA",
+    caExpressShort: "Экспресс Канада",
+  },
+};
+
 export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = (
   Object.keys(BASE_ORDER_WIZARD_COPY) as Locale[]
 ).reduce((acc, loc) => {
@@ -4759,7 +4882,9 @@ export const ORDER_WIZARD_COPY: Record<Locale, OrderWizardCopy> = (
     ? UA_ORDER_WIZARD_OVERRIDES[loc]
     : IS_EUROPE
       ? EU_ORDER_WIZARD_OVERRIDES[loc]
-      : undefined;
+      : IS_CANADA
+        ? CA_ORDER_WIZARD_OVERRIDES[loc]
+        : undefined;
   acc[loc] = regionalPatch ? { ...base, ...regionalPatch } : base;
   return acc;
 }, {} as Record<Locale, OrderWizardCopy>);

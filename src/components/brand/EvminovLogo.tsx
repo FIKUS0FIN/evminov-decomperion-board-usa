@@ -1,4 +1,39 @@
 import React from "react";
+import { SITE_REGION, SiteRegion } from "@/lib/region-config";
+
+const REGION_BADGE_META: Record<
+  SiteRegion,
+  { flag: string; short: string; full: string; lightPill: string; darkPill: string }
+> = {
+  US: {
+    flag: "🇺🇸",
+    short: "USA",
+    full: "UNITED STATES",
+    lightPill: "bg-sky-50 text-[#023373] ring-sky-200/90",
+    darkPill: "bg-sky-400/15 text-sky-200 ring-sky-400/30",
+  },
+  CA: {
+    flag: "🇨🇦",
+    short: "CA",
+    full: "CANADA",
+    lightPill: "bg-rose-50 text-rose-800 ring-rose-200/90",
+    darkPill: "bg-rose-400/15 text-rose-200 ring-rose-400/30",
+  },
+  EU: {
+    flag: "🇪🇺",
+    short: "EU",
+    full: "EUROPE",
+    lightPill: "bg-indigo-50 text-indigo-900 ring-indigo-200/90",
+    darkPill: "bg-indigo-400/15 text-indigo-200 ring-indigo-400/30",
+  },
+  UA: {
+    flag: "🇺🇦",
+    short: "UA",
+    full: "UKRAINE",
+    lightPill: "bg-amber-50 text-[#023373] ring-amber-300/90",
+    darkPill: "bg-amber-400/15 text-amber-200 ring-amber-400/30",
+  },
+};
 
 interface EvminovLogoProps {
   size?: number;
@@ -96,30 +131,43 @@ export function EvminovBrandLockup({
   size?: number;
   dark?: boolean;
 }) {
+  const meta = REGION_BADGE_META[SITE_REGION];
+
   return (
-    <span className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0">
+    <span className="inline-flex shrink-0 items-center gap-2 sm:gap-2.5">
       <EvminovLogo
         size={size}
         variant={dark ? "light" : "color"}
-        className="h-8 w-8 sm:h-[38px] sm:w-[38px] shrink-0"
+        className="h-8 w-8 shrink-0 sm:h-[38px] sm:w-[38px]"
       />
       <span className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[1rem] sm:text-[1.15rem] font-extrabold tracking-tight ${
-            dark ? "text-white" : "text-[#0B1F3A]"
-          }`}
-        >
-          Evminov
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            className={`font-display text-[0.98rem] font-extrabold tracking-tight sm:text-[1.15rem] ${
+              dark ? "text-white" : "text-[#0B1F3A]"
+            }`}
+          >
+            Evminov
+          </span>
+          <span
+            className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-[2px] text-[9px] font-black uppercase tracking-wider leading-none ring-1 sm:text-[10px] ${
+              dark ? meta.darkPill : meta.lightPill
+            }`}
+          >
+            <span aria-hidden="true">{meta.flag}</span>
+            <span>{meta.short}</span>
+          </span>
         </span>
         <span
-          className={`mt-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] ${
+          className={`mt-0.5 whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.11em] sm:text-[10px] sm:tracking-[0.13em] ${
             dark ? "text-slate-400" : "text-slate-500"
           }`}
         >
           Spine{" "}
-          <span className={dark ? "text-emerald-400 font-extrabold" : "text-emerald-600 font-extrabold"}>
+          <span className={dark ? "font-extrabold text-emerald-400" : "font-extrabold text-emerald-600"}>
             Med
           </span>
+          <span className="hidden sm:inline"> • {meta.full}</span>
         </span>
       </span>
     </span>

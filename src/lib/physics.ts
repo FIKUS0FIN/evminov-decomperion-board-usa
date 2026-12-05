@@ -219,7 +219,7 @@ export function recommendBoardModel(
         ? "3-Piece Folding Evminov Board — Wide Heavy-Duty (330 lbs)"
         : "2-Piece Folding Evminov Board — Wide Heavy-Duty (With Stand • 330 lbs)",
       reason:
-        "Rated up to 330 lbs and 6'9\" with a wider reinforced deck and carriage. Available in Natural Warm Amber Alder or Dark Walnut Pine.",
+        "Rated up to 330 lbs and 6'9\" with a wider reinforced deck and carriage. Available in Light Natural Pine or Dark Walnut Pine.",
     };
   }
   if (needsPortability) {
@@ -228,7 +228,7 @@ export function recommendBoardModel(
       width: "standard",
       modelName: "3-Piece Folding Evminov Board (Travel & Trunk)",
       reason:
-        "Breaks down into ~31\" segments for closets or car trunks (up to 220 lbs, 6'4\"). Available with or without support stand in Alder or Dark Walnut Pine.",
+        "Breaks down into ~31\" segments for closets or car trunks (up to 220 lbs, 6'4\"). Available with or without support stand in Light Natural Pine or Dark Walnut Pine.",
     };
   }
   return {
@@ -236,6 +236,6 @@ export function recommendBoardModel(
     width: "standard",
     modelName: "2-Piece Folding Evminov Board (Home Storage • With Stand)",
     reason:
-      "Ships complete with support stand and free Glisson Cervical Loop (up to 220 lbs, 6'4\"). Available in Natural Warm Amber Alder or Dark Walnut Pine.",
+      "Ships complete with support stand and free Glisson Cervical Loop (up to 220 lbs, 6'4\"). Available in Light Natural Pine or Dark Walnut Pine.",
   };
 }

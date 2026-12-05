@@ -67,6 +67,9 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
         );
 
         expect(schema["@type"]).toBe("ProductGroup");
+        expect(typeof schema.name).toBe("string");
+        expect((schema.name as string).trim().length).toBeGreaterThan(0);
+        expect((schema.name as string).length).toBeLessThanOrEqual(150);
         expect(schema.productGroupID).toBe(product.sku);
         expect(schema.variesBy).toEqual([
           "https://schema.org/size",
@@ -87,6 +90,9 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
 
         for (const variant of variants) {
           expect(variant["@type"]).toBe("Product");
+          expect(typeof variant.name).toBe("string");
+          expect((variant.name as string).trim().length).toBeGreaterThan(0);
+          expect((variant.name as string).length).toBeLessThanOrEqual(150);
           expect(variant.inProductGroupWithID).toBe(product.sku);
           expect(typeof variant.size).toBe("string");
           expect(typeof variant.color).toBe("string");
@@ -208,6 +214,9 @@ describe("JSON-LD Google Search Console Rich Result Compliance", () => {
       expect(products).toHaveLength(OFFICIAL_ACCESSORIES.length);
 
       for (const accProd of products) {
+        expect(typeof accProd.name).toBe("string");
+        expect((accProd.name as string).trim().length).toBeGreaterThan(0);
+        expect((accProd.name as string).length).toBeLessThanOrEqual(150);
         expect(accProd.brand).toBeDefined();
         expect(accProd.mpn).toBeTruthy();
         expect(accProd.sku).toBeTruthy();

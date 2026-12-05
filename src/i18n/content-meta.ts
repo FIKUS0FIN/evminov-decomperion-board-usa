@@ -863,7 +863,7 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
     en: {
       title: "Degenerative Disc Stiffness & Daily Spine Hydration at Home",
       description:
-        "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine or Alder unloading.",
+        "Support daily degenerative disc hydration comfort and gentle spinal mobility with 10-minute low-angle Carpathian pine unloading.",
     },
     es: {
       title: "Desgaste de Discos Lumbares y Discopatía: Movilidad en Casa",
@@ -878,27 +878,27 @@ const CONDITION_META: Record<string, Record<Locale, LocalizedMeta>> = {
     uk: {
       title: "Остеохондроз та Вікова Скутість Дисків: Розвантаження Вдома",
       description:
-        "Щоденна профілактика остеохондрозу та протрузій: 10 хвилин м'якого похилого розвантаження хребта на карпатській сосні чи вільсі без тиску.",
+        "Щоденна профілактика остеохондрозу та протрузій: 10 хвилин м'якого похилого розвантаження хребта на карпатській сосні без тиску.",
     },
     ru: {
       title: "Остеохондроз и Возрастная Скованность Дисков: Разгрузка Дома",
       description:
-        "Ежедневная поддержка при остеохондрозе и протрузиях: 10 минут мягкой наклонной разгрузки позвоночника на карпатской сосне или ольхе дома.",
+        "Ежедневная поддержка при остеохондрозе и протрузиях: 10 минут мягкой наклонной разгрузки позвоночника на карпатской сосне дома.",
     },
     de: {
       title: "Bandscheibenverschleiß & Osteochondrose: Sanfte Mobilität",
       description:
-        "Unterstützen Sie Bandscheibendurchsaftung und Beweglichkeit bei Osteochondrose mit 10 Minuten flacher 8°–15°-Entlastung auf Karpaten-Kiefer oder Erle.",
+        "Unterstützen Sie Bandscheibendurchsaftung und Beweglichkeit bei Osteochondrose mit 10 Minuten flacher 8°–15°-Entlastung auf Karpaten-Kiefer.",
     },
     pl: {
       title: "Dyskopatia Zwyrodnieniowa i Nawodnienie Krążków w Domu",
       description:
-        "Wspieraj codzienny komfort odżywiania krążków międzykręgowych i łagodną ruchomość kręgosłupa podczas 10-minutowego odciążenia na sośnie karpackiej lub olchy.",
+        "Wspieraj codzienny komfort odżywiania krążków międzykręgowych i łagodną ruchomość kręgosłupa podczas 10-minutowego odciążenia na sośnie karpackiej.",
     },
     nl: {
       title: "Degeneratieve Discopathie & Dagelijkse Tussenwervel-Hydratatie",
       description:
-        "Ondersteun dagelijks comfort voor slijtage van tussenwervelschijven en soepele mobiliteit met 10 minuten lage-hoek ontlasting op Karpaten-grenen of elzenhout.",
+        "Ondersteun dagelijks comfort voor slijtage van tussenwervelschijven en soepele mobiliteit met 10 minuten lage-hoek ontlasting op Karpaten-grenen.",
     },
   },
   "lower-back-pain": {
@@ -1538,42 +1538,42 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
     en: {
       title: "Complete Guide to Safe At-Home Spine Decompression",
       description:
-        "Everything to know before buying home traction gear: angle physics, Carpathian pine vs. alder wood, 16\" US stud mounting, and HSA/FSA.",
+        "Everything to know before buying home traction gear: angle physics, Standard 26 cm vs. Wide 30 cm Carpathian pine, 16\" US stud mounting, and HSA/FSA.",
     },
     es: {
       title: "Guía Completa de Descompresión Espinal Segura en Casa",
       description:
-        "Todo lo que debes saber antes de comprar equipo de tracción: física de ángulos, pino vs. aliso, montaje en vigas 16\" y recibo HSA/FSA.",
+        "Todo lo que debes saber antes de comprar equipo de tracción: física de ángulos, modelos de pino de los Cárpatos, montaje en vigas 16\" y recibo HSA/FSA.",
     },
     fr: {
       title: "Guide Complet de la Décompression Vertébrale à Domicile",
       description:
-        "Tout savoir avant d'acheter une planche de traction : angles, pin vs. aulne, fixation murale 16 pouces et garantie 1 an.",
+        "Tout savoir avant d'acheter une planche de traction : angles, finitions pin clair et foncé, fixation murale 16 pouces et garantie 1 an.",
     },
     uk: {
       title: "Повний Гайд з Домашньої Декомпресії Хребта",
       description:
-        "Усе перед покупкою дошки для спини: фізика кутів, карпатська сосна проти вільхи, монтаж на американські стійки 16\" і HSA/FSA.",
+        "Усе перед покупкою дошки для спини: фізика кутів, карпатська сосна 26 і 30 см, монтаж на американські стійки 16\" і HSA/FSA.",
     },
     ru: {
       title: "Полный Гайд по Безопасной Домашней Декомпрессии Спины",
       description:
-        "Всё перед покупкой тренажёра: физика углов, карпатская сосна против ольхи, монтаж на стойки 16 дюймов в США и чек HSA/FSA.",
+        "Всё перед покупкой тренажёра: физика углов, карпатская сосна 26 и 30 см, монтаж на стойки 16 дюймов в США и чек HSA/FSA.",
     },
     de: {
       title: "Komplett-Ratgeber für sichere Heim-Wirbelsäulendekompression",
       description:
-        "Alles vor dem Kauf eines Traktionsgeräts: Winkelphysik, Karpaten-Kiefer vs. Erlenholz, 16\"-US-Ständermontage und HSA/FSA-Erstattung.",
+        "Alles vor dem Kauf eines Traktionsgeräts: Winkelphysik, Karpaten-Kiefer in Hell & Dunkel, 16\"-US-Ständermontage und HSA/FSA-Erstattung.",
     },
     pl: {
       title: "Kompletny Przewodnik Bezpiecznej Dekompresji Kręgosłupa w Domu",
       description:
-        "Wszystko, co warto wiedzieć przed zakupem sprzętu trakcyjnego: fizyka kątów, sosna karpacka kontra olcha, montaż na ścianie (rozstaw 16\") i rachunek HSA/FSA.",
+        "Wszystko, co warto wiedzieć przed zakupem sprzętu trakcyjnego: fizyka kątów, sosna karpacka 26 i 30 cm, montaż na ścianie (rozstaw 16\") i rachunek HSA/FSA.",
     },
     nl: {
       title: "Complete Gids voor Veilige Thuis-Wervelkolomdecompressie",
       description:
-        "Alles wat u moet weten vóór aankoop: hoekfysica, Karpaten-grenen vs. elzenhout, 16\"-wandmontage en HSA/FSA-vergoeding.",
+        "Alles wat u moet weten vóór aankoop: hoekfysica, Karpaten-grenen 26 & 30 cm, 16\"-wandmontage en HSA/FSA-vergoeding.",
     },
   },
   "pediatric-scoliosis-prevention-kids-posture-spine": {
@@ -1667,24 +1667,24 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
     en: {
       title: "Buy Original Evminov Board in USA & Canada (3-Piece & 2-Piece)",
       description:
-        "Official US & Canada buyer's guide: 3-piece (230–245 cm) & 2-piece folding panels, 26 cm vs 30 cm width, 6 accessories, ~2-week courier shipping, and 1-year warranty.",
+        "Official US & Canada buyer's guide: 3-piece (230–245 cm) & 2-piece folding panels, 26 cm vs 30 cm width, 8 accessories, ~2-week courier shipping, and 1-year warranty.",
     },
     es: {
       title: "Comprar Tabla Evminov Original en EE. UU. y Canadá (3 y 2 Piezas)",
       description:
-        "Guía oficial EE. UU. y Canadá: modelos plegables de 3 piezas (230–245 cm) y 2 piezas, ancho 26 cm vs 30 cm, 6 accesorios, envío ~2 semanas y garantía 1 año.",
+        "Guía oficial EE. UU. y Canadá: modelos plegables de 3 piezas (230–245 cm) y 2 piezas, ancho 26 cm vs 30 cm, 8 accesorios, envío ~2 semanas y garantía 1 año.",
     },
     fr: {
       title: "Acheter une Planche Evminov Originale aux USA & Canada (3 et 2 Pièces)",
       description:
-        "Guide officiel USA & Canada : modèles démontables 3 pièces (230–245 cm) et 2 pièces, largeur 26 ou 30 cm, 6 accessoires, livraison ~2 semaines et garantie 1 an.",
+        "Guide officiel USA & Canada : modèles démontables 3 pièces (230–245 cm) et 2 pièces, largeur 26 ou 30 cm, 8 accessoires, livraison ~2 semaines et garantie 1 an.",
     },
     uk: {
       title: IS_CANADA
         ? "Дошка Євмінова Купити в Канаді — Офіційний Сайт (Ціни в CAD)"
         : "Дошка Євмінова Купити в США — Офіційний Сайт (Glendale, CA)",
       description: IS_CANADA
-        ? "Оригінальний Профілактор Євмінова з доставкою по Канаді ($620–$835 CAD): 2- та 3-секційні моделі, 26 і 30 см, 6 аксесуарів, гарантія 1 рік."
+        ? "Оригінальний Профілактор Євмінова з доставкою по Канаді ($620–$835 CAD): 2- та 3-секційні моделі, 26 і 30 см, 8 аксесуарів, гарантія 1 рік."
         : "Оригінальний Профілактор Євмінова у США ($455–$630 USD): Express із Каліфорнії або напряму з України, 2 і 3 секції, 26/30 см, гарантія 1 рік.",
     },
     ru: {
@@ -1692,23 +1692,23 @@ const GUIDE_META: Record<string, Record<Locale, LocalizedMeta>> = {
         ? "Доска Евминова Купить в Канаде — Официальный Сайт (Цены в CAD)"
         : "Доска Евминова Купить в США — Официальный Сайт (Glendale, CA)",
       description: IS_CANADA
-        ? "Оригинальный Профилактор Евминова с доставкой по Канаде ($620–$835 CAD): 2- и 3-секционные модели, 26 и 30 см, 6 аксессуаров, гарантия 1 год."
+        ? "Оригинальный Профилактор Евминова с доставкой по Канаде ($620–$835 CAD): 2- и 3-секционные модели, 26 и 30 см, 8 аксессуаров, гарантия 1 год."
         : "Оригинальная Доска Евминова в США ($455–$630 USD): Express из Калифорнии или напрямую из Украины, 2 и 3 секции, оплата HSA/FSA (с LMN).",
     },
     de: {
       title: "Original Evminov Board in den USA & Kanada kaufen (3- & 2-teilig)",
       description:
-        "Offizieller Ratgeber USA & Kanada: 3-teiliges (230–245 cm) & 2-teiliges Klappboard, 26 cm vs. 30 cm Breite, 6 Zubehörteile, ~2 Wochen Versand, 1 Jahr Garantie.",
+        "Offizieller Ratgeber USA & Kanada: 3-teiliges (230–245 cm) & 2-teiliges Klappboard, 26 cm vs. 30 cm Breite, 8 Zubehörteile, ~2 Wochen Versand, 1 Jahr Garantie.",
     },
     pl: {
       title: "Kup Oryginalną Deskę Evminova w USA i Kanadzie (3- i 2-Częściowa)",
       description:
-        "Oficjalny poradnik USA i Kanada: modele składane 3-częściowe (230–245 cm) i 2-częściowe, szerokość 26 vs 30 cm, 6 akcesoriów, dostawa kurierem ~2 tygodnie, 1 rok gwarancji.",
+        "Oficjalny poradnik USA i Kanada: modele składane 3-częściowe (230–245 cm) i 2-częściowe, szerokość 26 vs 30 cm, 8 akcesoriów, dostawa kurierem ~2 tygodnie, 1 rok gwarancji.",
     },
     nl: {
       title: "Origineel Evminov Board Kopen in VS & Canada (3- & 2-Delig)",
       description:
-        "Officiële kopersgids VS & Canada: 3-delige (230–245 cm) & 2-delige inklapbare panelen, 26 cm vs. 30 cm breedte, 6 accessoires, ~2 weken verzending en 1 jaar garantie.",
+        "Officiële kopersgids VS & Canada: 3-delige (230–245 cm) & 2-delige inklapbare panelen, 26 cm vs. 30 cm breedte, 8 accessoires, ~2 weken verzending en 1 jaar garantie.",
     },
   },
   "glisson-loop-cervical-traction-neck-relief-guide": {

@@ -12,13 +12,13 @@ const PHASE_STYLES = [
 ] as const;
 
 const MOSAIC_SRCS = [
-  "/images/authentic/evminov-board-profile.jpg",
+  "/images/authentic/home-3piece-ladder-stand.jpg",
   "/images/products/board-studio-incline.jpg",
-  "/images/authentic/exercise-incline-stretch.jpg",
+  "/images/authentic/evminov-board-profile.jpg",
   "/images/authentic/evminov-disc-injury-mri.jpg",
-  "/images/authentic/hero-evminov-decompression.jpg",
+  "/images/accessories/standard-pine-board-assembly.png",
   "/images/authentic/exercise-seated-decompression.jpg",
-  "/images/authentic/exercise-prone-extension.jpg",
+  "/images/authentic/ladder-hooks-carriage-closeup.jpg",
   "/images/authentic/clinic-rehab-center-1.jpg",
 ] as const;
 

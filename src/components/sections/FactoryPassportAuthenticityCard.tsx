@@ -26,7 +26,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "Patented elastic multi-layer Carpathian pine flex cannot be replicated by rigid hardware-store plywood. Every genuine shipment is documented end-to-end.",
     checks: [
-      "Numbered Factory Passport inside the box matching Kyiv manufacturer archive + Warranty registration",
+      "Individual serial number on the bottom of every genuine board (matching the numbered Factory Passport inside the box) — the primary way to verify authenticity vs. knockoffs and activate the 1-year warranty",
       "Engraved/stamped Evminov emblem on laminated resonant Carpathian pine beam",
       "Patented cotton-padded Glisson Cervical Loop & heavy-duty sliding aluminum carriage included",
       "Direct supply chain between Kyiv workshop (evminov.com) and Glendale, CA hub (4525 San Fernando Rd, Unit H)",
@@ -47,7 +47,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "La elasticidad calibrada de la madera multicapa de los Cárpatos es imposible en tableros genéricos de ferretería.",
     checks: [
-      "Pasaporte de Fábrica numerado incluido para registrar tu garantía de 1 año",
+      "Número de serie individual en la parte inferior de cada tabla original (coincide con el Pasaporte de Fábrica numerado en la caja) para distinguirla de imitaciones y activar la garantía de 1 año",
       "Emblema oficial Evminov y veta calibrada de pino de los Cárpatos",
       "Incluye el bucle cervical de Glisson acolchado y carro deslizante metálico",
       "Cadena directa desde el taller de Kiev (evminov.com) hasta nuestro centro en Glendale, CA",
@@ -68,7 +68,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "La souplesse contrôlée du pin multicouche des Carpates est protégée par brevet et vérifiable grâce au passeport usine.",
     checks: [
-      "Passeport constructeur numéroté inclus pour activer la garantie 1 an",
+      "Numéro de série individuel sous le bas de chaque planche d'origine (correspondant au Passeport constructeur numéroté) — preuve directe d'authenticité contre les copies et activation de la garantie 1 an",
       "Emblème officiel Evminov et structure souple en pin des Carpates",
       "Boucle cervicale Glisson rembourrée et chariot aluminium fournis d'origine",
       "Chaîne officielle reliant l'atelier de Kiev (evminov.com) et notre hub de Glendale, CA",
@@ -89,7 +89,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "Die definierte Elastizität der mehrschichtigen Karpaten-Kiefer lässt sich durch gewöhnliches Sperrholz nicht ersetzen.",
     checks: [
-      "Nummerierter Werkspass im Karton zur Online-Registrierung der 1-Jahres-Garantie",
+      "Individuelle Seriennummer an der Unterseite jedes originalen Boards (passend zum nummerierten Werkspass im Karton) — das wichtigste Echtheitsmerkmal gegen Fälschungen und für die 1-Jahres-Garantie",
       "Originales Ewminow-Emblem und mehrschichtige Karpaten-Kiefer mit Stahlverbindern",
       "Patentierte gepolsterte Glisson-Schlaufe & Metall-Schlitten serienmäßig enthalten",
       "Direkte Lieferkette zwischen Kiewer Manufaktur (evminov.com) und Glendale, CA (USA)",
@@ -110,7 +110,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "Opatentowana sprężystość wielowarstwowej sosny karpackiej jest niemożliwa do podrobienia zwykłą sklejką. Każda przesyłka jest dokumentowana od zakładu po dostawę.",
     checks: [
-      "Numerowany Paszport Fabryczny w pudełku zgodny z archiwum producenta + rejestracja 1-rocznej gwarancji",
+      "Indywidualny numer seryjny na spodzie w dolnej części każdej oryginalnej deski (zgodny z numerowanym Paszportem Fabrycznym w pudełku) — główna cecha odróżniająca oryginał od podróbek i podstawa 1-rocznej gwarancji",
       "Tłoczone okrągłe godło Jewminowa na klejonej belce z karpackiej sosny i stalowe łączniki",
       "Opatentowana bawełniana Pętla Glissona oraz aluminiowy wózek przesuwny w zestawie",
       "Bezpośrednia dostawa z warsztatu na Ukrainie (1–2 tygodnie do Polski i UE, 0% cła UE dla HS 9506.91) oraz przez hub w Glendale, CA",
@@ -131,7 +131,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "De gepatenteerde elasticiteit van meerlaags Karpatisch grenenhout is niet na te bootsen met gewoon multiplex. Elke zending is volledig traceerbaar.",
     checks: [
-      "Genummerd Fabriekspaspoort in de doos voor online registratie van de 1-jaar garantie",
+      "Individueel serienummer aan de onderkant onderaan elk origineel board (komt overeen met het genummerde Fabriekspaspoort in de doos) — het belangrijkste echtheidskenmerk tegen imitaties en voor 1 jaar garantie",
       "Gegraveerd Evminov-embleem op gelamineerd Karpatisch grenen met stalen koppelingen",
       "Gepatenteerde gewatteerde Glisson-neklus & aluminium schuifslede standaard inbegrepen",
       "Rechtstreekse levering vanuit Oekraïne naar NL/BE/EU (1–2 weken, 0% EU-invoerrecht HS 9506.91) en via onze Amerikaanse hub in Glendale, CA",
@@ -152,7 +152,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "Запатентована пружність багатошарової карпатської сосни не відтворюється у жорсткій будівельній фанері чи кустарних копіях.",
     checks: [
-      "Номерний заводський Паспорт виробу в коробці з реєстрацією гарантії на 1 рік",
+      "Індивідуальний серійний номер у нижній частині кожної дошки (збігається з номерним заводським Паспортом у коробці) — головна ознака оригіналу, що відрізняє Профілактор від підробок, для гарантії 1 рік",
       "Фірмова кругла емблема Профілактора Євмінова та сталеві зʼєднувальні пластини без люфту",
       "Оригінальна мʼяка бавовняна петля Гліссона й алюмінієва каретка в комплекті",
       "Пряме постачання від київського виробництва (evminov.com) і хабу в Глендейлі, Каліфорнія",
@@ -173,7 +173,7 @@ const PASSPORT_COPY: Record<Locale, PassportCopy> = {
     subtitle:
       "Запатентованная упругость многослойной карпатской сосны не воспроизводится в жёстких фанерных копиях без расчёта прогиба.",
     checks: [
-      "Номерной заводской Паспорт изделия внутри коробки для регистрации годовой гарантии",
+      "Индивидуальный серийный номер в нижней части каждой доски (совпадает с номерным заводским Паспортом в коробке) — главный признак оригинала для защиты от подделок и регистрации гарантии 1 год",
       "Фирменная эмблема Профилактора Евминова и прецизионные стальные соединители",
       "Патентованная хлопковая петля Глиссона и алюминиевая каретка в базовом комплекте",
       "Прямая поставка от киевского производителя (evminov.com) и хаба в Глендейле, США",
@@ -277,8 +277,8 @@ export function FactoryPassportAuthenticityCard({ lang }: { lang: Locale }) {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
-      <div className="grid gap-6 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-teal-50/40 p-6 shadow-sm lg:grid-cols-12 lg:p-8">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-teal-50/40 p-6 shadow-sm lg:grid-cols-12 lg:p-8">
+        <div className="min-w-0 lg:col-span-7">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-900">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>{c.badge}</span>
@@ -299,7 +299,7 @@ export function FactoryPassportAuthenticityCard({ lang }: { lang: Locale }) {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
-              href={getLocalizedHref("/portal/", lang)}
+              href={`${getLocalizedHref("/portal/", lang)}?tab=warranty`}
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-teal-800"
             >
               <span>{c.portalCta}</span>
@@ -316,14 +316,14 @@ export function FactoryPassportAuthenticityCard({ lang }: { lang: Locale }) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-5">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#F4F7F9]">
             <OptimizedImage
               src="/images/authentic/factory-passport-glisson-kit.jpg"
               alt={c.heading}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
+              className="object-contain p-2"
             />
           </div>
 

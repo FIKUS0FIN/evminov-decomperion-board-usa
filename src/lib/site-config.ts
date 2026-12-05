@@ -66,6 +66,8 @@ export const SITE_CONFIG = {
     : "Monday – Friday, 9:00 AM – 6:00 PM PST",
   youtubeChannelUrl: "https://www.youtube.com/channel/UCwsC2K28uWYijzAKnZljzsw",
   youtubeHandle: "@evminoviusa",
+  instagramUrl: "https://www.instagram.com/evminovusa",
+  instagramHandle: "@evminovusa",
   videos: {
     methodDemo: {
       id: "GDLVNWynWF0",
@@ -73,7 +75,7 @@ export const SITE_CONFIG = {
       duration: "PT4M15S",
       durationSeconds: 255,
       uploadDate: "2025-09-01T12:00:00+00:00",
-      thumbnail: "/images/authentic/hero-full-device-traction.jpg",
+      thumbnail: "/images/products/board-studio-incline.jpg",
     },
     wallMounting: {
       id: "fP-biAHusGs",
@@ -83,7 +85,7 @@ export const SITE_CONFIG = {
       duration: "PT3M40S",
       durationSeconds: 220,
       uploadDate: "2025-09-01T12:00:00+00:00",
-      thumbnail: "/images/products/board-door-mount-setup.jpg",
+      thumbnail: "/images/authentic/home-3piece-ladder-stand.jpg",
     },
   },
   compliance: {
@@ -96,6 +98,7 @@ export const SITE_CONFIG = {
   },
   socialProfiles: [
     "https://www.youtube.com/channel/UCwsC2K28uWYijzAKnZljzsw",
+    "https://www.instagram.com/evminovusa",
     "https://t.me/evminovusa",
     "https://evminov.com/",
     "https://evminov.od.ua/",

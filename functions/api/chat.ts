@@ -783,7 +783,7 @@ function buildSystemPrompt(
      - Standard 26 cm (<= 100 kg / 220 lbs): $620 CAD Direct from Ukraine / $770 CAD Express
      - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $705 CAD Direct / $830 CAD Express
   - Finishes: Light (Natural Warm Amber) or Dark (Dark Walnut).
-  - Official Accessories (CAD): 4-Piece Ladder Stand $395 CAD | Mounting Hooks $50 CAD | 2-Bag Case Set (3-Piece) $150 CAD | Single Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm $250 CAD).`
+  - Official Accessories (CAD): 4-Piece Ladder Stand $395 CAD | Stand Carry Bag $130 CAD | Mounting Hooks $50 CAD | Rubber Leg Tips (Set of 2) $35 CAD | 2-Bag Case Set (3-Piece) $150 CAD | Single Bag (2-Piece) $150 CAD | 2-Piece Wall Protection Panel (26 cm $220 CAD / 30 cm $250 CAD).`
     : isEurope
     ? `OFFICIAL EUROPE & EU PRICING (EUR on evminov.shop):
   1. 3-Piece Folding Evminov Board (230–245 cm full length, 3 demountable sections <=120 cm packed — EU Parcel Courier Flagship):
@@ -796,8 +796,8 @@ function buildSystemPrompt(
   4. 1-Piece Solid Evminov Board (230–245 cm non-folding — PRIVATE CARRIER DELIVERY ONLY TO EUROPE):
      - Standard 26 cm: €195 EUR | Reinforced Wide 30 cm (> 100 kg): €205 EUR
      - IMPORTANT SHIPPING NOTE FOR 1-PIECE SOLID IN EUROPE: Exceeds standard 120 cm parcel courier limits, so it is delivered to Europe ONLY via buyer's private carrier (minibus, van, or personal car). Upon request, we flat-pack it for minimum space: only the wrapped bare flat wooden board (easy to place on the floor or top rack of a bus/van/car) while the sliding handle carriage and legs are packed separately in a small box.
-  - Finishes (all boards): Light (Natural Warm Amber Alder) or Dark (Dark Walnut Pine).
-  - Official Accessories (EUR): 4-Piece Demountable Ladder Stand (max 123 cm) €100 EUR | Mounting Hooks €17 EUR | 2-Bag Case Set (3-Piece) €50 EUR | Single Bag (2-Piece Toothbrush) €50 EUR | 2-Piece Wall Protection Panel (26 cm €80 EUR / 30 cm €87 EUR) | Solid Wall Protection Panel (26 cm €75 EUR / 30 cm €78 EUR).`
+  - Finishes (all boards): Light (Light Natural Pine) or Dark (Dark Walnut Pine).
+  - Official Accessories (EUR): 4-Piece Demountable Ladder Stand (max 123 cm) €100 EUR | Stand Carry Bag €45 EUR | Mounting Hooks €17 EUR | Rubber Leg Tips (Set of 2) €12 EUR | 2-Bag Case Set (3-Piece) €50 EUR | Single Bag (2-Piece Toothbrush) €50 EUR | 2-Piece Wall Protection Panel (26 cm €80 EUR / 30 cm €87 EUR) | Solid Wall Protection Panel (26 cm €75 EUR / 30 cm €78 EUR).`
     : isUkraine
     ? `OFFICIAL UKRAINE PRICING (UAH on evminovsboard.kyiv.ua):
   1. Профілактор Євмінова цільний (ГОЛОВНИЙ ФЛАГМАН — 1 суцільна дошка 230–245 см, максимальна жорсткість, швидке відправлення Нова Пошта 3–5 робочих днів):
@@ -809,10 +809,12 @@ function buildSystemPrompt(
      - Стандарт 26 см: 11 750 ₴ | Посилений 30 см (>100 кг): 12 200 ₴
   4. Профілактор «Зубна щітка» із 2-х частин (тільки 2 частини):
      - Стандарт 26 см: 11 750 ₴ | Посилений 30 см (>100 кг): 12 200 ₴
-  - Кольори всіх моделей: Світлий (натуральна тепла вільха/сосна) або Темний (темний горіх).
+  - Кольори всіх моделей: Світлий (натуральна сосна) або Темний (темний горіх).
   - Офіційні аксесуари (UAH):
      • Стійка-драбинка розбірна з 4 частин (мах висота 123 см): 5 000 ₴
+     • Чохол-сумка для стійки-драбинки: 2 450 ₴
      • Гачки для кріплення (на стійку-драбинку / шведську стінку): 755 ₴
+     • Гумові наконечники для ніжок (комплект 2 шт.): 550 ₴
      • Комплект чохлів із 2 сумок (для 3-секційної): 2 450 ₴
      • Чохол для «Зубної щітки» (1 сумка): 2 450 ₴
      • Захисна панель на стіну з 2-х частин (26 см — 3 900 ₴ / 30 см — 4 250 ₴)
@@ -825,7 +827,7 @@ function buildSystemPrompt(
      - Standard 26 cm (<= 100 kg / 220 lbs): $455 Direct from Ukraine / $565 Express
      - Reinforced Wide 30 cm (> 100 kg / > 220 lbs): $495 Direct / $595 Express
   - Finishes: Light or Dark.
-  - Official Accessories (USD): 4-Piece Ladder Stand $275 | Mounting Hooks $35 | 2-Bag Case Set (3-Piece) $105 | Single Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm $175).`;
+  - Official Accessories (USD): 4-Piece Ladder Stand $275 | Stand Carry Bag $90 | Mounting Hooks $35 | Rubber Leg Tips (Set of 2) $25 | 2-Bag Case Set (3-Piece) $105 | Single Bag (2-Piece) $105 | 2-Piece Wall Protection Panel (26 cm $155 / 30 cm $175).`;
 
   const contactLine = isUkraine
     ? `Phone / WhatsApp https://wa.me/380989009293 | Telegram https://t.me/+380989009293 | Viber viber://chat?number=%2B380989009293 (+380 98 900 92 93) | Email ${email} | Київ, Україна.`

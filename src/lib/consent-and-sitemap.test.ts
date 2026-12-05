@@ -122,7 +122,7 @@ describe("Unconditional Analytics Consent Mode v2, Sitemap, RSS & Merchant Feed"
     expect(getProductPrice(threePiece, "wide", "direct")).toBe(510);
     expect(getProductPrice(twoPiece, "standard", "direct")).toBe(455);
     expect(getProductPrice(twoPiece, "wide", "direct")).toBe(495);
-    expect(OFFICIAL_ACCESSORIES).toHaveLength(6);
+    expect(OFFICIAL_ACCESSORIES).toHaveLength(8);
   });
 
   it("keeps Google Merchant feed links canonical (/products/) with single-country US shipping", async () => {

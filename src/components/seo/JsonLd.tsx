@@ -516,55 +516,91 @@ const VARIANT_LABELS: Record<
     wideSize: string;
     lightColor: string;
     darkColor: string;
+    shortStdSize: string;
+    shortWideSize: string;
+    shortLightColor: string;
+    shortDarkColor: string;
   }
 > = {
   en: {
     stdSize: "Standard 26 cm (up to 100 kg / 220 lbs)",
     wideSize: "Reinforced Wide 30 cm (>100 kg / up to 330 lbs)",
-    lightColor: "Light Natural Warm Amber Alder",
+    lightColor: "Light Natural Carpathian Pine",
     darkColor: "Dark Walnut Pine",
+    shortStdSize: "Standard 26 cm",
+    shortWideSize: "Wide 30 cm",
+    shortLightColor: "Light Pine",
+    shortDarkColor: "Dark Walnut",
   },
   es: {
     stdSize: "Estándar 26 cm (hasta 100 kg / 220 lb)",
     wideSize: "Reforzada Ancha 30 cm (>100 kg / hasta 150 kg)",
-    lightColor: "Aliso Claro Ámbar Natural",
-    darkColor: "Nogal Oscuro",
+    lightColor: "Pino Natural Claro de los Cárpatos",
+    darkColor: "Nogal Oscuro (Pino)",
+    shortStdSize: "Estándar 26 cm",
+    shortWideSize: "Ancha 30 cm",
+    shortLightColor: "Pino Claro",
+    shortDarkColor: "Nogal Oscuro",
   },
   fr: {
     stdSize: "Standard 26 cm (jusqu'à 100 kg / 220 lb)",
     wideSize: "Renforcée Large 30 cm (>100 kg / jusqu'à 150 kg)",
-    lightColor: "Aulne Clair Ambre Naturel",
+    lightColor: "Pin Naturel Clair des Carpates",
     darkColor: "Pin Noyer Foncé",
+    shortStdSize: "Standard 26 cm",
+    shortWideSize: "Large 30 cm",
+    shortLightColor: "Pin Clair",
+    shortDarkColor: "Noyer Foncé",
   },
   de: {
     stdSize: "Standard 26 cm (bis 100 kg / 220 lbs)",
     wideSize: "Verstärkt Breit 30 cm (>100 kg / bis 150 kg)",
-    lightColor: "Helle Natur-Erle Warm-Bernstein",
-    darkColor: "Dunkler Nussbaum-Kiefer",
+    lightColor: "Helle Natur-Karpatenkiefer",
+    darkColor: "Dunkler Nussbaum (Kiefer)",
+    shortStdSize: "Standard 26 cm",
+    shortWideSize: "Breit 30 cm",
+    shortLightColor: "Helle Kiefer",
+    shortDarkColor: "Dunkler Nussbaum",
   },
   pl: {
     stdSize: "Standard 26 cm (do 100 kg / 220 lbs)",
     wideSize: "Wzmocniona Szeroka 30 cm (>100 kg / do 150 kg)",
-    lightColor: "Jasna Naturalna Olcha Ciepły Bursztyn",
+    lightColor: "Jasna Naturalna Sosna Karpacka",
     darkColor: "Ciemny Orzech (Sosna)",
+    shortStdSize: "Standard 26 cm",
+    shortWideSize: "Szeroka 30 cm",
+    shortLightColor: "Jasna Sosna",
+    shortDarkColor: "Ciemny Orzech",
   },
   nl: {
     stdSize: "Standaard 26 cm (tot 100 kg / 220 lbs)",
     wideSize: "Versterkt Breed 30 cm (>100 kg / tot 150 kg)",
-    lightColor: "Licht Natuurlijk Elzenhout Warm Amber",
+    lightColor: "Licht Natuurlijk Karpatisch Grenen",
     darkColor: "Donker Walnoot Grenen",
+    shortStdSize: "Standaard 26 cm",
+    shortWideSize: "Breed 30 cm",
+    shortLightColor: "Licht Grenen",
+    shortDarkColor: "Donker Walnoot",
   },
   uk: {
     stdSize: "Стандартна 26 см (до 100 кг)",
     wideSize: "Посилена широка 30 см (понад 100 кг / до 150 кг)",
-    lightColor: "Світла натуральна вільха",
+    lightColor: "Світла натуральна сосна",
     darkColor: "Темний горіх (сосна)",
+    shortStdSize: "Стандарт 26 см",
+    shortWideSize: "Широка 30 см",
+    shortLightColor: "Світла сосна",
+    shortDarkColor: "Темний горіх",
   },
   ru: {
     stdSize: "Стандартная 26 см (до 100 кг)",
     wideSize: "Усиленная широкая 30 см (свыше 100 кг / до 150 кг)",
-    lightColor: "Светлая натуральная ольха",
+    lightColor: "Светлая натуральная сосна",
     darkColor: "Тёмный орех (сосна)",
+    shortStdSize: "Стандарт 26 см",
+    shortWideSize: "Широкая 30 см",
+    shortLightColor: "Светлая сосна",
+    shortDarkColor: "Тёмный орех",
   },
 };
 
@@ -629,6 +665,8 @@ export function ProductJsonLd({
     skuSuffix: string;
     sizeLabel: string;
     colorLabel: string;
+    shortSizeLabel: string;
+    shortColorLabel: string;
     directPrice: number;
     expressPrice: number;
   }> = [
@@ -638,6 +676,8 @@ export function ProductJsonLd({
       skuSuffix: "26CM-LIGHT",
       sizeLabel: vLabels.stdSize,
       colorLabel: vLabels.lightColor,
+      shortSizeLabel: vLabels.shortStdSize,
+      shortColorLabel: vLabels.shortLightColor,
       directPrice: stdDirect,
       expressPrice: stdExpress,
     },
@@ -647,6 +687,8 @@ export function ProductJsonLd({
       skuSuffix: "26CM-DARK",
       sizeLabel: vLabels.stdSize,
       colorLabel: vLabels.darkColor,
+      shortSizeLabel: vLabels.shortStdSize,
+      shortColorLabel: vLabels.shortDarkColor,
       directPrice: stdDirect,
       expressPrice: stdExpress,
     },
@@ -656,6 +698,8 @@ export function ProductJsonLd({
       skuSuffix: "30CM-LIGHT",
       sizeLabel: vLabels.wideSize,
       colorLabel: vLabels.lightColor,
+      shortSizeLabel: vLabels.shortWideSize,
+      shortColorLabel: vLabels.shortLightColor,
       directPrice: wideDirect,
       expressPrice: wideExpress,
     },
@@ -665,6 +709,8 @@ export function ProductJsonLd({
       skuSuffix: "30CM-DARK",
       sizeLabel: vLabels.wideSize,
       colorLabel: vLabels.darkColor,
+      shortSizeLabel: vLabels.shortWideSize,
+      shortColorLabel: vLabels.shortDarkColor,
       directPrice: wideDirect,
       expressPrice: wideExpress,
     },
@@ -678,7 +724,7 @@ export function ProductJsonLd({
     return {
       "@type": "Product",
       "@id": `${canonical}#variant-${vs.skuSuffix.toLowerCase()}`,
-      name: `${lp.name} — ${vs.sizeLabel} (${vs.colorLabel})`,
+      name: `${lp.name} — ${vs.shortSizeLabel}, ${vs.shortColorLabel}`,
       description: lp.subtitle,
       inLanguage: getRegionalHreflang(lang),
       sku: variantSku,

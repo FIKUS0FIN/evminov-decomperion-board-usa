@@ -219,7 +219,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
             caption: p.localizedNames[lang] || p.name,
           })),
           {
-            url: "/images/authentic/hero-full-device-traction.jpg",
+            url: "/images/authentic/home-3piece-ladder-stand.jpg",
             caption: h.title,
           },
           {
@@ -277,6 +277,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
               <div className="flex items-center gap-2">
                 <Link
                   href={getLocalizedHref("/order/", lang)}
+                  rel="nofollow"
                   data-track-location="hero_order_cta"
                   className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur transition hover:bg-white/20 sm:flex-none sm:px-5 sm:text-sm"
                 >
@@ -553,13 +554,13 @@ export function HomePageContent({ lang }: { lang: Locale }) {
                     key={g.slug}
                     className="flex w-[78vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg md:w-auto md:max-w-none"
                   >
-                    <div className="relative aspect-[16/10] w-full bg-slate-100">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-[#F4F7F9]">
                       <OptimizedImage
                         src={g.heroImage}
                         alt={g.title}
                         fill
                         sizes="(max-width: 768px) 300px, 33vw"
-                        className="object-cover"
+                        className="object-contain p-2"
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -606,6 +607,7 @@ export function HomePageContent({ lang }: { lang: Locale }) {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href={getLocalizedHref("/order/", lang)}
+              rel="nofollow"
               data-track-location="home_bottom_order_cta"
               className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-2xl bg-emerald-400 px-6 py-3.5 text-sm font-black text-slate-950 shadow-xl transition hover:bg-emerald-300"
             >

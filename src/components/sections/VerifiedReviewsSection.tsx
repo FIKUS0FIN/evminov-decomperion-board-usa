@@ -314,8 +314,8 @@ export function VerifiedReviewsSection({
     >
       {/* Top Google Maps Rating Summary Card */}
       <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-slate-950 via-[#0B1F3A] to-[#0D3B46] p-6 text-white shadow-xl sm:p-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
               <Award className="h-3.5 w-3.5 shrink-0" />
               <span>{ui.badge}</span>
@@ -328,8 +328,8 @@ export function VerifiedReviewsSection({
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm lg:col-span-5">
-            <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm lg:col-span-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-display text-4xl font-black text-white">
@@ -352,7 +352,7 @@ export function VerifiedReviewsSection({
                 </p>
               </div>
 
-              <div className="flex-1 space-y-2 text-xs">
+              <div className="min-w-[140px] flex-1 space-y-2 text-xs">
                 <div>
                   <div className="flex justify-between font-bold text-slate-200">
                     <span>{ui.star5Label}</span>
@@ -387,7 +387,7 @@ export function VerifiedReviewsSection({
       </div>
 
       {/* Interactive Filter Pills */}
-      <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar mt-6 flex max-w-full gap-2 overflow-x-auto pb-1">
         {filterKeys.map((fk) => {
           const active = filter === fk;
           return (

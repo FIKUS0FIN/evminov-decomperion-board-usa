@@ -803,7 +803,7 @@ export function DailySpineRitualBuilder({
         </p>
       </div>
 
-      <div className="no-scrollbar mt-5 flex snap-x gap-2 overflow-x-auto pb-1 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:pb-0">
+      <div className="no-scrollbar mt-5 flex max-w-full snap-x gap-2 overflow-x-auto pb-1 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {copy.scenarios.map((scenario, idx) => {
           const active = idx === scenarioIdx;
           const label = idx === 0 ? deskTag : scenario.tabLabel;
@@ -824,8 +824,8 @@ export function DailySpineRitualBuilder({
         })}
       </div>
 
-      <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-12">
-        <div className="regional-card space-y-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-7">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-12">
+        <div className="regional-card min-w-0 space-y-4 rounded-3xl border border-stone-200 p-4 sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3.5 sm:pb-4">
             <div>
               <span className="text-xs font-bold text-slate-500">{activeScenario.focus}</span>
@@ -835,11 +835,11 @@ export function DailySpineRitualBuilder({
             </span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {activeScenario.phases.map((phase) => (
               <div
                 key={phase.minutes}
-                className="flex flex-col rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-3.5 sm:p-4"
+                className="flex min-w-0 flex-col rounded-2xl border border-stone-200 bg-[var(--surface-tint)] p-3.5 sm:p-4"
               >
                 <span className="inline-block w-fit rounded-lg bg-white px-2.5 py-0.5 text-[11px] font-black text-amber-800 shadow-2xs">
                   {phase.minutes}
@@ -861,16 +861,16 @@ export function DailySpineRitualBuilder({
             <Link
               href={ctaHref}
               data-track-location="ritual_builder_cta"
-              className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 py-3 text-xs font-black text-white shadow-sm transition hover:bg-teal-800 sm:w-auto sm:text-sm"
+              className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 py-3 text-center text-xs font-black text-white shadow-sm transition hover:bg-teal-800 sm:w-auto sm:text-sm"
             >
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-4 w-4 shrink-0" />
               <span>{copy.ctaLabel}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
           </div>
         </div>
 
-        <div className="regional-hero-bg relative flex flex-col justify-between overflow-hidden rounded-3xl p-5 text-white shadow-md sm:p-6 lg:col-span-5">
+        <div className="regional-hero-bg relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-5 text-white shadow-md sm:p-6 lg:col-span-5">
           <div aria-hidden="true" className="regional-hero-motif pointer-events-none absolute inset-0" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-300">

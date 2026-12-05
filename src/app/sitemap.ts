@@ -62,17 +62,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const homeImages = [
+    "/images/authentic/home-3piece-ladder-stand.jpg",
+    "/images/accessories/standard-pine-board-assembly.png",
+    "/images/products/board-studio-incline.jpg",
+    "/images/products/board-perspective-view.jpg",
     "/images/authentic/hero-full-device-traction.jpg",
     "/images/authentic/evminov-board-profile.jpg",
-    "/images/authentic/hero-carriage-traction-detail.jpg",
-    "/images/authentic/hero-reverse-decompression.jpg",
     "/images/authentic/vyacheslav-evminov-founder.jpg",
     "/images/products/glisson-loop-studio.jpg",
-    "/images/products/board-mounting-bracket.jpg",
-    "/images/products/board-studio-woodgrain.jpg",
+    "/images/authentic/protective-2bag-travel-set.jpg",
+    "/images/authentic/evminov-carriage-accessory.jpg",
     "/images/gallery/youth-paired-traction.jpg",
     "/images/gallery/family-home-lifestyle.jpg",
-    "/images/authentic/exercise-reverse-traction.jpg",
     "/images/centers/kyiv-center-room.png",
   ].map((p) => `${origin}${p}`);
 

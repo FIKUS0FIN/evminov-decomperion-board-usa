@@ -634,7 +634,7 @@ export function getProtocolLeadPlNlCopy(
       profileLabel: "Twój profil",
       headUpNote: "Głową do góry (bez napływu krwi)",
       recTitle: "DOPASOWANA DESKA EVMINOV DLA TWOJEGO PROFILU",
-      recSpecs: "Jasna (Olcha) lub Ciemna (Orzech) • Pętla Glissona gratis • 1 Rok Gwarancji",
+      recSpecs: "Jasna (Sosna) lub Ciemna (Orzech) • Pętla Glissona gratis • 1 Rok Gwarancji",
       fromLabel: "Od",
       ctaOrder: "Zamów Tę Konfigurację →",
       ctaWhatsApp: `Napisz na WhatsApp (${ctx.contactPhoneDisplay})`,

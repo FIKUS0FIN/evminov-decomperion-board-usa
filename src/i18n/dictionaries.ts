@@ -654,8 +654,8 @@ const fr: SiteDictionary = {
       ? "Planches Evminov pliantes & accessoires officiels — Canada (CAD)"
       : "Planches Evminov pliantes & accessoires officiels (USD)",
     catalogSubtitle: IS_CANADA
-      ? "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 6 accessoires d'origine avec sangle de Glisson et reçu d'assurance santé au Canada."
-      : "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 6 accessoires officiels avec sangle de Glisson, kit mural (béton/bois) et reçu santé.",
+      ? "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 8 accessoires d'origine avec sangle de Glisson et reçu d'assurance santé au Canada."
+      : "Comparez les modèles démontables 3 sections (230–245 cm) et 2 sections en largeurs 26 cm ou 30 cm renforcée, plus 8 accessoires officiels avec sangle de Glisson, kit mural (béton/bois) et reçu santé.",
     compareTitle: "Planche Evminov vs. tables d'inversion, étireurs et cliniques",
     compareSubtitle:
       "Pourquoi les spécialistes et athlètes choisissent la traction inclinée soutenue (8°–35°) plutôt que l'inversion à 90°.",
@@ -817,7 +817,7 @@ const uk: SiteDictionary = {
   meta: {
     siteTitle: "Профілактор Євмінова Купити у США, Канаді та ЄС — Офіційний Сайт",
     siteDescription:
-      "Оригінальна дошка (Профілактор) Євмінова з карпатської сосни + Петля Гліссона у комплекті. Безпечна декомпресія хребта 8°–35° замість інверсійних столів. Доставка США, Канада, ЄС.",
+      "Оригінальний Профілактор Євмінова (дошка Євмінова) з карпатської сосни + Петля Гліссона у комплекті. Безпечна декомпресія хребта 8°–35° замість інверсійних столів. Доставка США, Канада, ЄС.",
     keywords: [
       "дошка євмінова купити",
       "профілактор євмінова купити сша канада",
@@ -847,7 +847,7 @@ const uk: SiteDictionary = {
     title: "Керована похила декомпресія хребта",
     titleHighlight: "Без висіння догори ногами",
     subtitle:
-      "Оригінальні дошки з резонансної карпатської сосни для м’якого розвантаження хребта під кутом 8°–35° та зміцнення глибоких м’язів спини за 10 хвилин на день. Без стрибків тиску та болю в щиколотках.",
+      "Оригінальний Профілактор Євмінова (дошка Євмінова) з резонансної карпатської сосни для м’якого розвантаження хребта під кутом 8°–35° та зміцнення глибоких м’язів спини за 10 хвилин на день. Без стрибків тиску та болю в щиколотках.",
     ctaPrimary: "Підібрати й замовити",
     ctaSecondary: "Розрахувати кут нахилу",
     trustItems: [
@@ -868,9 +868,9 @@ const uk: SiteDictionary = {
       ? "Купити Профілактор Євмінова в Канаді — оригінальні складні моделі (CAD)"
       : "Купити Профілактор Євмінова в США, ЄС і світі — оригінальні складні моделі (USD)",
     catalogSubtitle: IS_CANADA
-      ? "Оригінальні розбірні дошки з карпатської сосни з петлею Гліссона в подарунок, митним пакетом HS 9506.91.0030 та квитанціями для Extended Health / CRA."
-      : "Оригінальні розбірні дошки з карпатської сосни з петлею Гліссона в подарунок, кріпленням на цеглу/бетон або балки 16\", гарантією 1 рік та документами під HSA/FSA.",
-    compareTitle: "Дошка Євмінова vs інверсійні столи, тренажери та клініки",
+      ? "Оригінальний Профілактор Євмінова (дошка Євмінова) з карпатської сосни з петлею Гліссона в подарунок, митним пакетом HS 9506.91.0030 та квитанціями для Extended Health / CRA."
+      : "Оригінальний Профілактор Євмінова (дошка Євмінова) з карпатської сосни з петлею Гліссона в подарунок, кріпленням на цеглу/бетон або балки 16\", гарантією 1 рік та документами під HSA/FSA.",
+    compareTitle: "Профілактор Євмінова (дошка Євмінова) vs інверсійні столи, тренажери та клініки",
     compareSubtitle:
       "Чому фахівці та спортсмени обирають кероване похиле розвантаження з опорою спини (8°–35°) замість висіння догори ногами під 90°.",
     conditionsTitle: "Оздоровчі програми за вашими задачами",
@@ -897,7 +897,7 @@ const uk: SiteDictionary = {
     finalCtaTitle: "Готові приділяти спині 10 хвилин на день вдома?",
     finalCtaSubtitle:
       "Підберіть свою модель Профілактора Євмінова, перевірте кут нахилу та отримайте підтвердження з нашого хабу в Каліфорнії.",
-    finalCtaButton: "Забронювати дошку Євмінова",
+    finalCtaButton: "Забронювати Профілактор Євмінова",
   },
   productUi: {
     ...en.productUi,
@@ -1003,7 +1003,7 @@ const uk: SiteDictionary = {
   footer: {
     ...en.footer,
     tagline:
-      "Оригінальні запатентовані Профілактори Євмінова з 1996 року для щоденного здоров'я спини у США, Канаді, Європі та Україні.",
+      "Оригінальні запатентовані тренажери «Профілактори Євмінова» (дошка Євмінова) з 1996 року для щоденного здоров'я спини у США, Канаді, Європі та Україні.",
     shopHeading: "Дошки та Інструменти",
     resourcesHeading: "Гайди та Порівняння",
     legalHeading: "Політики та Безпека",
@@ -1029,9 +1029,9 @@ const uk: SiteDictionary = {
 const ru: SiteDictionary = {
   ...en,
   meta: {
-    siteTitle: "Доска (Профилактор) Евминова Купить в США и Канаде — Официальный Сайт",
+    siteTitle: "Профилактор Евминова (доска Евминова) Купить в США и Канаде — Официальный Сайт",
     siteDescription:
-      "Оригинальная Доска Евминова из карпатской сосны + Петля Глиссона в комплекте. Безопасная разгрузка позвоночника 8°–35° вместо инверсионного стола. Доставка по США, Канаде и ЕС.",
+      "Оригинальные запатентованные тренажёры «Профилакторы Евминова» (доска Евминова) из карпатской сосны + Петля Глиссона в комплекте. Безопасная разгрузка позвоночника 8°–35° вместо инверсионного стола. Доставка по США, Канаде и ЕС.",
     keywords: [
       "доска евминова купить в сша",
       "профилактор евминова купить канада",
@@ -1061,7 +1061,7 @@ const ru: SiteDictionary = {
     title: "Управляемая наклонная декомпрессия позвоночника",
     titleHighlight: "Без виса вниз головой",
     subtitle:
-      "Оригинальные доски из резонансной карпатской сосны для мягкой разгрузки позвоночника под углом 8°–35° и укрепления глубоких мышц-стабилизаторов за 10 минут в день. Без прилива крови к голове и нагрузки на голеностоп.",
+      "Оригинальный запатентованный тренажёр «Профилактор Евминова» (доска Евминова) из резонансной карпатской сосны для мягкой разгрузки позвоночника под углом 8°–35° и укрепления глубоких мышц-стабилизаторов за 10 минут в день. Без прилива крови к голове и нагрузки на голеностоп.",
     ctaPrimary: "Подобрать и заказать",
     ctaSecondary: "Рассчитать угол наклона",
     trustItems: [
@@ -1079,12 +1079,12 @@ const ru: SiteDictionary = {
     calculatorSubtitle:
       "Укажите ваш вес, рост и цель занятий, чтобы рассчитать силу осевого вытяжения, безопасный стартовый угол и нужную модель Профилактора Евминова.",
     catalogTitle: IS_CANADA
-      ? "Купить доску (профилактор) Евминова в Канаде — модели и цены (CAD)"
-      : "Купить доску (профилактор) Евминова — модели и цены (USD / ЕС / мир)",
+      ? "Купить Профилактор Евминова (доску Евминова) в Канаде — модели и цены (CAD)"
+      : "Купить Профилактор Евминова (доску Евминова) — модели и цены (USD / ЕС / мир)",
     catalogSubtitle: IS_CANADA
-      ? "Оригинальные разборные доски из карпатской сосны с петлёй Глиссона в комплекте, кодом HS 9506.91.0030 и квитанциями для Extended Health / CRA."
-      : "Оригинальные разборные доски из карпатской сосны с петлёй Глиссона в комплекте: прямая доставка в ЕС (1–2 недели, $0 доплаты, HS 9506.91), экспресс по США, монтаж на кирпич/бетон или стойки 16\" и гарантия 1 год.",
-    compareTitle: "Доска Евминова vs инверсионные столы, тренажёры и клиники",
+      ? "Оригинальные разборные тренажёры «Профилакторы Евминова» (доска Евминова) из карпатской сосны с петлёй Глиссона в комплекте, кодом HS 9506.91.0030 и квитанциями для Extended Health / CRA."
+      : "Оригинальные разборные тренажёры «Профилакторы Евминова» (доска Евминова) из карпатской сосны с петлёй Глиссона в комплекте: прямая доставка в ЕС (1–2 недели, $0 доплаты, HS 9506.91), экспресс по США, монтаж на кирпич/бетон или стойки 16\" и гарантия 1 год.",
+    compareTitle: "Профилактор Евминова (доска Евминова) vs инверсионные столы, тренажёры и клиники",
     compareSubtitle:
       "Почему специалисты и спортсмены выбирают управляемую наклонную тракцию с полной опорой спины (8°–35°) вместо виса под 90°.",
     conditionsTitle: "Оздоровительные программы под ваши задачи",
@@ -1099,7 +1099,7 @@ const ru: SiteDictionary = {
     patentsTitle: "30 лет опыта и международные патенты (с 1996 года)",
     patentsSubtitle:
       "Запатентовано в США, Европе, WIPO и Украине — изобретение Вячеслава Евминова для ежедневной гигиены позвоночника.",
-    shippingTitle: "Доставка доски Евминова в США, ЕС, Великобританию и по всему миру",
+    shippingTitle: "Доставка Профилактора Евминова (доски Евминова) в США, ЕС, Великобританию и по всему миру",
     shippingSubtitle:
       "Застрахованная доставка компактными разборными секциями с трекингом: ЕС Direct (1–2 недели, $0 доплаты, беспошлинно по HS 9506.91), США и мир.",
     guidesTitle: "Экспертные статьи и руководства о здоровье спины",
@@ -1110,8 +1110,8 @@ const ru: SiteDictionary = {
       "Монтаж на кирпич/бетон или стойки гипсокартона 16\", стойка без сверления для арендаторов, инвойсы HSA/FSA и страховки, правила безопасности.",
     finalCtaTitle: "Готовы уделять спине 10 минут в день дома?",
     finalCtaSubtitle:
-      "Выберите модель доски Евминова, рассчитайте безопасный угол и получите подтверждение и трек-номер заказа.",
-    finalCtaButton: "Забронировать доску Евминова",
+      "Выберите модель Профилактора Евминова (доски Евминова), рассчитайте безопасный угол и получите подтверждение и трек-номер заказа.",
+    finalCtaButton: "Забронировать Профилактор Евминова",
   },
   productUi: {
     ...en.productUi,
@@ -1152,7 +1152,7 @@ const ru: SiteDictionary = {
   },
   orderUi: {
     ...en.orderUi,
-    pageTitle: "Оформление и бронирование доски Евминова",
+    pageTitle: "Оформление и бронирование Профилактора Евминова (доски Евминова)",
     pageSubtitle:
       "Без риска и предоплаты на сайте. Забронируйте модель напрямую — мы подтвердим наличие, доставку (ЕС, США, Канада или мир) и вышлем официальный счёт.",
     step1: "1. Выбор доски",
@@ -1217,7 +1217,7 @@ const ru: SiteDictionary = {
   footer: {
     ...en.footer,
     tagline:
-      "Оригинальные запатентованные доски Евминова с 1996 года для ежедневного здоровья позвоночника в США, Канаде, Европе и Украине.",
+      "Оригинальные запатентованные тренажёры «Профилакторы Евминова» (доска Евминова) с 1996 года для ежедневного здоровья позвоночника в США, Канаде, Европе и Украине.",
     shopHeading: "Доски и Инструменты",
     resourcesHeading: "Статьи и Сравнения",
     legalHeading: "Политики и Безопасность",
@@ -1504,8 +1504,8 @@ const pl: SiteDictionary = {
       ? "Składane Deski Jewminowa i akcesoria — Kanada (CAD)"
       : "Składane Deski Jewminowa i oficjalne akcesoria (USD)",
     catalogSubtitle: IS_CANADA
-      ? "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa o szerokości 26 cm Standard lub 30 cm Szeroka oraz 6 oryginalnych akcesoriów."
-      : "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa w szerokości 26 cm Standard lub 30 cm Szeroka oraz 6 akcesoriów z pętlą Glissona i zestawem montażowym.",
+      ? "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa o szerokości 26 cm Standard lub 30 cm Szeroka oraz 8 oryginalnych akcesoriów."
+      : "Porównaj rozkładane 3-częściowe (230–245 cm) i 2-częściowe („Szczoteczka dla Kręgosłupa”) Deski Jewminowa w szerokości 26 cm Standard lub 30 cm Szeroka oraz 8 akcesoriów z pętlą Glissona i zestawem montażowym.",
     compareTitle: "Deska Jewminowa vs. ławki inwersyjne, rozciągacze i gabinety",
     compareSubtitle:
       "Zobacz, dlaczego specjaliści i sportowcy wybierają podparte odciążenie pod kątem 8°–35° z głową w górze zamiast wiszenia pod kątem 90°.",
@@ -1713,8 +1713,8 @@ const nl: SiteDictionary = {
       ? "Inklapbare Evminov-borden & accessoires — Canada (CAD)"
       : "Inklapbare Evminov-borden & officiële accessoires (USD)",
     catalogSubtitle: IS_CANADA
-      ? "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 6 officiële accessoires."
-      : "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 6 accessoires inclusief gratis Glisson-neklus.",
+      ? "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 8 officiële accessoires."
+      : "Vergelijk demonteerbare 3-delige (230–245 cm) en 2-delige (\"Tandenborstel voor de Wervelkolom\") Evminov-borden in 26 cm Standaard of 30 cm Breed plus 8 accessoires inclusief gratis Glisson-neklus.",
     compareTitle: "Evminov-bord vs. inversietafels, back stretchers & klinieken",
     compareSubtitle:
       "Ontdek waarom rugspecialisten en krachtsporters kiezen voor ondersteunde hellende decompressie (8°–35°) in plaats van 90° ondersteboven hangen.",
@@ -1889,6 +1889,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: string;
     shippingSubtitle: string;
     contactHeading: string;
+    orderShippingExpress: string;
+    orderShippingExpressDesc: string;
+    orderHsaCheckbox: string;
   }
 > = {
   en: {
@@ -1900,6 +1903,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Express & Workshop Direct Delivery Across All 13 Canadian Provinces",
     shippingSubtitle: "In-stock CAD express courier or workshop direct dispatch with HS 9506.91.0030 customs paperwork and Extended Health / CRA Line 33099 receipts.",
     contactHeading: "Canada Orders, Bilingual Support & North America Hub",
+    orderShippingExpress: "Canada Express Dispatch (3–6 business days)",
+    orderShippingExpressDesc: "Insured UPS/FedEx courier across all 10 Canadian provinces & 3 territories.",
+    orderHsaCheckbox: "Include itemized CAD receipt for Extended Health Benefits / CRA Line 33099",
   },
   es: {
     shippingNav: "Envío a Canadá (CAD)",
@@ -1910,6 +1916,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Envíos Express y Directos a las 13 Provincias de Canadá (CAD)",
     shippingSubtitle: "Envío en CAD con despacho aduanero HS 9506.91.0030 y recibo detallado para Extended Health o CRA Línea 33099.",
     contactHeading: "Pedidos en Canadá y Soporte en Norteamérica",
+    orderShippingExpress: "Envío Express Canadá (3–6 días hábiles)",
+    orderShippingExpressDesc: "Mensajería asegurada UPS/FedEx a las 10 provincias y 3 territorios de Canadá.",
+    orderHsaCheckbox: "Incluir recibo detallado en CAD para Extended Health / CRA Línea 33099",
   },
   fr: {
     shippingNav: "Livraison Canada (CAD)",
@@ -1920,6 +1929,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Livraison Express et Directe dans les 13 Provinces du Canada",
     shippingSubtitle: "Facturation en CAD avec documentation douanière SH 9506.91.0030 et reçus détaillés pour Assurance Collective ou ARC Ligne 33099.",
     contactHeading: "Commandes Canada, Support Bilingue & Logistique",
+    orderShippingExpress: "Expédition Express Canada (3–6 jours ouvrables)",
+    orderShippingExpressDesc: "Livraison assurée UPS/FedEx dans les 10 provinces et 3 territoires du Canada.",
+    orderHsaCheckbox: "Inclure un reçu détaillé en CAD pour Assurance Collective / ARC Ligne 33099",
   },
   uk: {
     shippingNav: "Доставка по Канаді (CAD)",
@@ -1930,6 +1942,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Експрес та Пряма Доставка по Всіх 13 Провінціях Канади",
     shippingSubtitle: "Прозора оплата в CAD з митним кодом HS 9506.91.0030 та квитанціями для Extended Health чи CRA Line 33099.",
     contactHeading: "Замовлення в Канаді та Служба Підтримки",
+    orderShippingExpress: "Канада Експрес (3–6 робочих днів)",
+    orderShippingExpressDesc: "Швидка застрахована доставка UPS/FedEx по всіх 10 провінціях і 3 територіях Канади.",
+    orderHsaCheckbox: "Додати деталізовану квитанцію в CAD для Extended Health / CRA Line 33099",
   },
   ru: {
     shippingNav: "Доставка по Канаде (CAD)",
@@ -1940,6 +1955,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Экспресс и Прямая Доставка во Все 13 Провинций Канады",
     shippingSubtitle: "Заказы в CAD с таможенной классификацией HS 9506.91.0030 и документами для Extended Health и CRA Line 33099.",
     contactHeading: "Заказы в Канаде и Служба Поддержки",
+    orderShippingExpress: "Канада Экспресс (3–6 рабочих дней)",
+    orderShippingExpressDesc: "Быстрая застрахованная доставка UPS/FedEx по всем 10 провинциям и 3 территориям Канады.",
+    orderHsaCheckbox: "Включить детализированную квитанцию в CAD для Extended Health / CRA Line 33099",
   },
   de: {
     shippingNav: "Kanada-Versand (CAD)",
@@ -1950,6 +1968,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Express- & Direktversand in alle 13 kanadischen Provinzen",
     shippingSubtitle: "Abrechnung in CAD mit Zolldokumentation HS 9506.91.0030 sowie Belegen für Extended Health und CRA Zeile 33099.",
     contactHeading: "Kanada-Bestellungen & Nordamerika-Support",
+    orderShippingExpress: "Kanada Express (3–6 Werktage)",
+    orderShippingExpressDesc: "Versicherter UPS/FedEx-Versand in alle 10 kanadischen Provinzen & 3 Territorien.",
+    orderHsaCheckbox: "Detaillierte CAD-Quittung für Extended Health / CRA Zeile 33099 beifügen",
   },
   pl: {
     shippingNav: "Wysyłka Kanada (CAD)",
@@ -1960,6 +1981,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Ekspresowa i Bezpośrednia Dostawa do Wszystkich 13 Prowincji Kanady",
     shippingSubtitle: "Rozliczenie w CAD z odprawą HS 9506.91.0030 oraz rachunkami dla Extended Health i CRA Line 33099.",
     contactHeading: "Zamówienia Kanada i Wsparcie w Ameryce Płn.",
+    orderShippingExpress: "Kanada Express (3–6 dni roboczych)",
+    orderShippingExpressDesc: "Ubezpieczona dostawa UPS/FedEx do wszystkich 10 prowincji i 3 terytoriów Kanady.",
+    orderHsaCheckbox: "Dołącz szczegółowy rachunek w CAD dla Extended Health / CRA Line 33099",
   },
   nl: {
     shippingNav: "Canada Verzending (CAD)",
@@ -1970,6 +1994,9 @@ const CA_DICTIONARY_OVERRIDES: Record<
     shippingTitle: "Express- & Directe Levering naar Alle 13 Canadese Provincies",
     shippingSubtitle: "Afrekening in CAD met douanecode HS 9506.91.0030 en facturen voor Extended Health of CRA Line 33099.",
     contactHeading: "Canada Bestellingen & Noord-Amerika Support",
+    orderShippingExpress: "Canada Express (3–6 werkdagen)",
+    orderShippingExpressDesc: "Verzekerde UPS/FedEx-koerier naar alle 10 Canadese provincies & 3 territoria.",
+    orderHsaCheckbox: "Voeg gespecificeerd CAD-bewijs toe voor Extended Health / CRA Line 33099",
   },
 };
 
@@ -2443,6 +2470,12 @@ export function getDictionary(lang: Locale): SiteDictionary {
       ...base.sections,
       shippingTitle: ov.shippingTitle,
       shippingSubtitle: ov.shippingSubtitle,
+    },
+    orderUi: {
+      ...base.orderUi,
+      shippingExpress: ov.orderShippingExpress,
+      shippingExpressDesc: ov.orderShippingExpressDesc,
+      hsaCheckbox: ov.orderHsaCheckbox,
     },
     footer: {
       ...base.footer,

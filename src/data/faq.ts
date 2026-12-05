@@ -62,9 +62,9 @@ export const GLOBAL_FAQS: FaqItem[] = [
       `Choose the Reinforced Wide 30 cm Heavy-Duty Board (${IS_CANADA ? "$705–$735 CAD direct / $830–$835 CAD Express" : "$495–$510 direct / $595–$630 Express"}). It features a wider 30 cm multi-layer Carpathian timber deck and reinforced dual-pin alloy carriage rated for users over 100 kg (up to 330 lbs) and up to 6'9" — ideal for strength athletes, lifters, and broad shoulders.`,
   },
   {
-    question: "What is the difference between Carpathian Pine and Select Ukrainian Alder Wood?",
+    question: "What wood and finish options are available (Light vs. Dark Carpathian Pine)?",
     answer:
-      `Every folding board is offered in Light (Warm Amber finish) or Dark (Dark Walnut finish) at the same price per size and width (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Both finishes use multi-layer laminated resonant timber engineered for smooth micro-amortization and identical structural rating.`,
+      `Every board is handcrafted from multi-layer kiln-dried resonant Carpathian pine and offered in Light (Natural Pine) or Dark (Dark Walnut Pine) finish at the same price per model and width (${IS_CANADA ? "$620–$735 CAD Direct / $770–$835 CAD Express" : "$455–$510 Direct / $565–$630 Express"}). Both finishes have identical biomechanical flex and structural rating.`,
   },
   {
     question: "Is the patented Glisson Loop for neck traction included?",

@@ -169,7 +169,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Панель 230–245 см (до 193 см Стандарт / 205 см Широкий)",
         widths: ["Стандарт 26 см (до 100 кг) — 9 550 ₴", "Посилений 30 см (>100 кг) — 10 000 ₴"],
-        finishes: ["Світлий (Вільха)", "Темний (Темний Горіх)"],
+        finishes: ["Світлий (Натуральна Сосна)", "Темний (Темний Горіх)"],
         url: `${o}/products/1-piece-solid-board/`,
         orderUrl: `${o}/order/?product=1-piece-solid-board&width=standard&step=1#order-form`,
         summary:
@@ -190,7 +190,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Панель 230–245 см (до 193 см Стандарт / 205 см Широкий)",
         widths: ["Стандарт 26 см (до 100 кг) — 11 100 ₴", "Посилений 30 см (>100 кг) — 11 550 ₴"],
-        finishes: ["Світлий (Вільха)", "Темний (Темний Горіх)"],
+        finishes: ["Світлий (Натуральна Сосна)", "Темний (Темний Горіх)"],
         url: `${o}/products/2-piece-full-board/`,
         orderUrl: `${o}/order/?product=2-piece-full-board&width=standard&step=1#order-form`,
         summary:
@@ -211,7 +211,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Панель 230–245 см (до 193 см Стандарт / 205 см Широкий)",
         widths: ["Стандарт 26 см (до 100 кг) — 11 750 ₴", "Посилений 30 см (>100 кг) — 12 200 ₴"],
-        finishes: ["Світлий (Вільха)", "Темний (Темний Горіх)"],
+        finishes: ["Світлий (Натуральна Сосна)", "Темний (Темний Горіх)"],
         url: `${o}/products/3-piece-travel-board/`,
         orderUrl: `${o}/order/?product=3-piece-travel-board&width=standard&step=1#order-form`,
         summary:
@@ -232,7 +232,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Компактна 2-секційна (до 193 см Стандарт / 205 см Широка)",
         widths: ["Стандарт 26 см (до 100 кг) — 11 750 ₴", "Посилена 30 см (>100 кг) — 12 200 ₴"],
-        finishes: ["Світлий (Вільха)", "Темний (Темний Горіх)"],
+        finishes: ["Світлий (Натуральна Сосна)", "Темний (Темний Горіх)"],
         url: `${o}/products/2-piece-folding-board/`,
         orderUrl: `${o}/order/?product=2-piece-folding-board&width=standard&step=1#order-form`,
         summary:
@@ -258,7 +258,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Board 230–245 cm (up to 193 cm Standard / 205 cm Wide)",
         widths: ["Standard 26 cm (up to 100 kg) — €240 EUR", "Reinforced Wide 30 cm (>100 kg) — €250 EUR"],
-        finishes: ["Light (Natural Warm Amber Alder)", "Dark (Dark Walnut Pine)"],
+        finishes: ["Light (Light Natural Pine)", "Dark (Dark Walnut Pine)"],
         url: `${o}/products/3-piece-travel-board/`,
         orderUrl: `${o}/order/?product=3-piece-travel-board&width=standard&step=1#order-form`,
         summary:
@@ -279,7 +279,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Board 230–245 cm (up to 193 cm Standard / 205 cm Wide)",
         widths: ["Standard 26 cm (up to 100 kg) — €225 EUR", "Reinforced Wide 30 cm (>100 kg) — €235 EUR"],
-        finishes: ["Light (Natural Warm Amber Alder)", "Dark (Dark Walnut Pine)"],
+        finishes: ["Light (Light Natural Pine)", "Dark (Dark Walnut Pine)"],
         url: `${o}/products/2-piece-full-board/`,
         orderUrl: `${o}/order/?product=2-piece-full-board&width=standard&step=1#order-form`,
         summary:
@@ -300,7 +300,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Compact 2-Piece (up to 193 cm Standard / 205 cm Wide)",
         widths: ["Standard 26 cm (up to 100 kg) — €240 EUR", "Reinforced Wide 30 cm (>100 kg) — €250 EUR"],
-        finishes: ["Light (Natural Warm Amber Alder)", "Dark (Dark Walnut Pine)"],
+        finishes: ["Light (Light Natural Pine)", "Dark (Dark Walnut Pine)"],
         url: `${o}/products/2-piece-folding-board/`,
         orderUrl: `${o}/order/?product=2-piece-folding-board&width=standard&step=1#order-form`,
         summary:
@@ -321,7 +321,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
         wideWeightLimitLbs: 330,
         heightLimit: "Solid 230–245 cm (up to 193 cm Standard / 205 cm Wide)",
         widths: ["Standard 26 cm (up to 100 kg) — €195 EUR", "Reinforced Wide 30 cm (>100 kg) — €205 EUR"],
-        finishes: ["Light (Natural Warm Amber Alder)", "Dark (Dark Walnut Pine)"],
+        finishes: ["Light (Light Natural Pine)", "Dark (Dark Walnut Pine)"],
         url: `${o}/products/1-piece-solid-board/`,
         orderUrl: `${o}/order/?product=1-piece-solid-board&width=standard&step=1#order-form`,
         summary:
@@ -356,7 +356,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
       wideWeightLimitLbs: 330,
       heightLimit: "Board 230–245 cm (Users up to 6'4\" Standard / 6'9\" Wide)",
       widths: ["Standard 26 cm (up to 100 kg / 220 lbs)", "Reinforced Wide 30 cm (>100 kg / up to 330 lbs)"],
-      finishes: ["Natural Warm Amber Alder (Light)", "Dark Walnut Pine (Dark)"],
+      finishes: ["Light Natural Pine (Light)", "Dark Walnut Pine (Dark)"],
       url: `${o}/products/3-piece-travel-board/`,
       orderUrl: `${o}/order/?product=3-piece-travel-board&width=standard&step=1#order-form`,
       summary:
@@ -377,7 +377,7 @@ export function getRegionalEdgeProducts(originOrUrl?: string): EdgeProductSummar
       wideWeightLimitLbs: 330,
       heightLimit: "Compact 2-Piece (Users up to 6'4\" Standard / 6'9\" Wide)",
       widths: ["Standard 26 cm (up to 100 kg / 220 lbs)", "Reinforced Wide 30 cm (>100 kg / up to 330 lbs)"],
-      finishes: ["Natural Warm Amber Alder (Light)", "Dark Walnut Pine (Dark)"],
+      finishes: ["Light Natural Pine (Light)", "Dark Walnut Pine (Dark)"],
       url: `${o}/products/2-piece-folding-board/`,
       orderUrl: `${o}/order/?product=2-piece-folding-board&width=standard&step=1#order-form`,
       summary:
@@ -444,6 +444,24 @@ export function getRegionalEdgeAccessories(originOrUrl?: string): EdgeAccessoryS
       currency: c,
       compatibleWith: cfg.isUkraine || cfg.isEurope ? "all" : "3-piece-travel-board",
       summary: "Extra-wide two-part wooden protective wall shield tailored for Reinforced Wide 30 cm boards.",
+    },
+    {
+      id: "carry-case-ladder-stand",
+      sku: "EV-CASE-LADDER-STAND",
+      name: "Carrying Case for 4-Piece Ladder Stand",
+      price: cfg.isCanada ? 130 : cfg.isEurope ? 45 : cfg.isUkraine ? 2450 : 90,
+      currency: c,
+      compatibleWith: "all",
+      summary: "Dedicated fitted storage and transport bag tailored for all 4 sections of the demountable wooden ladder stand.",
+    },
+    {
+      id: "rubber-tips-legs",
+      sku: "EV-TIPS-RUBBER-2PC",
+      name: "Anti-Slip Rubber Leg Tips (Set of 2)",
+      price: cfg.isCanada ? 35 : cfg.isEurope ? 12 : cfg.isUkraine ? 550 : 25,
+      currency: c,
+      compatibleWith: "all",
+      summary: "Replacement non-marking anti-slip rubber caps for the bottom support legs of any Evminov Board — protects hardwood, tile, and laminate.",
     },
   ];
 

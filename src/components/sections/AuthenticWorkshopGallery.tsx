@@ -342,13 +342,13 @@ export function AuthenticWorkshopGallery({
             onClick={() => setSelected(item)}
             className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-left shadow-xs transition hover:border-teal-600 hover:shadow-md"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F7F9]">
               <OptimizedImage
                 src={item.src}
                 alt={item.title[lang]}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition duration-300 group-hover:scale-105"
+                className="object-contain p-2 transition duration-300 group-hover:scale-[1.03]"
               />
               <span className="absolute left-3 top-3 rounded-full bg-slate-950/85 px-2.5 py-1 text-[10px] font-extrabold text-emerald-300 shadow">
                 {item.tag[lang]}

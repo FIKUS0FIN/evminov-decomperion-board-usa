@@ -974,7 +974,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Patented Multi-Layer Carpathian Pine & Aircraft-Alloy Construction",
     hwPortalLink: "Open Interactive 16\" Mounting Checklist in Patient Portal",
     gallery: [
-      { badge: "Timber Selection", title: "Kiln-Dried Carpathian Pine & Alder", desc: "Sustainably harvested, multi-layer laminated timber engineered to flex smoothly without warping." },
+      { badge: "Timber Selection", title: "Kiln-Dried Carpathian Pine", desc: "Sustainably harvested, multi-layer laminated Carpathian pine in Light Natural Pine or Dark Walnut finish engineered to flex smoothly without warping." },
       { badge: "Dual Safety Lock", title: "Aircraft-Alloy Carriage & Steel Pin", desc: "Zero-slip steel pin lock adjusts height in 5 seconds and holds firmly up to 330 lbs on Wide models." },
       { badge: "2.4\" Slim Fold", title: "Water-Based Satin Interior Finish", desc: "Odor-free hypoallergenic wood finish blends cleanly into bedrooms, offices, and rehab studios." },
       { badge: "Ergonomic Grip", title: "Cushioned Multi-Position Grips", desc: "Two grip height levels let users relax shoulders completely during gentle supine elongation." },
@@ -1013,7 +1013,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Pino de los Cárpatos Multicapa Patentado y Aleación Aeronáutica",
     hwPortalLink: "Abrir Lista de Montaje 16\" en el Portal",
     gallery: [
-      { badge: "Madera Selecta", title: "Pino de los Cárpatos y Aliso Secado", desc: "Madera laminada multicapa diseñada para flexionar suavemente sin deformarse." },
+      { badge: "Madera Selecta", title: "Pino de los Cárpatos Secado al Horno", desc: "Madera laminada multicapa en Pino Claro u Oscuro diseñada para flexionar suavemente sin deformarse." },
       { badge: "Bloqueo Doble", title: "Carro de Aleación y Pasador de Acero", desc: "Ajuste en 5 segundos con soporte firme hasta 150 kg en modelos Wide." },
       { badge: "Perfil 6 cm", title: "Acabado Satinado al Agua", desc: "Acabado hipoalergénico sin olor que combina con cualquier dormitorio u oficina." },
       { badge: "Agarre Suave", title: "Empuñaduras Acolchadas Multinivel", desc: "Dos niveles de agarre relajan completamente los hombros." },
@@ -1052,7 +1052,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Pin des Carpates Multicouche Breveté & Alliage Aéronautique",
     hwPortalLink: "Ouvrir la Check-list de Montage dans le Portail",
     gallery: [
-      { badge: "Bois Sélectionné", title: "Pin des Carpates & Aulne Séché", desc: "Bois lamellé multicouche offrant une flexion souple et durable." },
+      { badge: "Bois Sélectionné", title: "Pin des Carpates Séché au Four", desc: "Pin lamellé multicouche en finition Claire ou Foncée offrant une flexion souple et durable." },
       { badge: "Double Sécurité", title: "Chariot Alliage & Goupille Acier", desc: "Réglage en 5 secondes, résistant jusqu'à 150 kg en version Wide." },
       { badge: "Profil 6 cm", title: "Finition Satinée à l'Eau", desc: "Finition hypoallergénique sans odeur adaptée aux intérieurs." },
       { badge: "Prise Ergonomique", title: "Poignées Matelassées Multi-Positions", desc: "Deux hauteurs de prise pour relâcher totalement les épaules." },
@@ -1091,7 +1091,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Запатентована Багатошарова Карпатська Сосна та Авіасплав",
     hwPortalLink: "Відкрити Чек-лист Монтажу 16\" у Кабінеті",
     gallery: [
-      { badge: "Відбір Деревини", title: "Карпатська Сосна та Добірна Вільха", desc: "Багатошарова клеєна деревина камерної сушки для плавної амортизації без деформації." },
+      { badge: "Відбір Деревини", title: "Карпатська Сосна Камерної Сушки", desc: "Багатошарова клеєна сосна у світлому та темному лаку для плавної амортизації без деформації." },
       { badge: "Подвійний Замок", title: "Каретка з Авіасплаву та Сталевий Штифт", desc: "Фіксація висоти за 5 секунд, витримує до 150 кг на Широкій моделі." },
       { badge: "Профіль 6 см", title: "Сатинове Покриття на Водній Основі", desc: "Гіпоалергенний лак без запаху гармонійно пасує до спальні чи кабінету." },
       { badge: "Ергономіка", title: "М'які Дворівневі Ручки Каретки", desc: "Два рівні хвату дозволяють повністю розслабити плечі під час витяжки." },
@@ -1130,7 +1130,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Запатентованная Многослойная Карпатская Сосна и Авиасплав",
     hwPortalLink: "Открыть Чек-лист Монтажа 16\" в Кабинете",
     gallery: [
-      { badge: "Отбор Древесины", title: "Карпатская Сосна и Отборная Ольха", desc: "Многослойная клеёная древесина камерной сушки для плавной амортизации без деформации." },
+      { badge: "Отбор Древесины", title: "Карпатская Сосна Камерной Сушки", desc: "Многослойная клеёная сосна в светлом и тёмном лаке для плавной амортизации без деформации." },
       { badge: "Двойной Замок", title: "Каретка из Авиасплава и Стальной Штифт", desc: "Фиксация высоты за 5 секунд, выдерживает до 150 кг на Широкой модели." },
       { badge: "Профиль 6 см", title: "Сатиновое Покрытие на Водной Основе", desc: "Гипоаллергенный лак без запаха гармонично вписывается в спальню или кабинет." },
       { badge: "Эргономика", title: "Мягкие Двухуровневые Рукояти", desc: "Два уровня хвата позволяют полностью расслабить плечи при вытяжке." },
@@ -1169,7 +1169,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Patentierte Mehrschicht-Karpaten-Kiefer & Luftfahrt-Aluminium",
     hwPortalLink: "Interaktive 16\"-Montage-Checkliste im Patientenportal öffnen",
     gallery: [
-      { badge: "Holzauswahl", title: "Kammergetrocknete Karpaten-Kiefer & Erle", desc: "Nachhaltig geerntetes Schichtholz, konstruiert für sanfte Federung ohne Verziehen." },
+      { badge: "Holzauswahl", title: "Kammergetrocknete Karpaten-Kiefer", desc: "Nachhaltig geerntetes Schichtholz in Naturkiefer Hell oder Nussbaum Dunkel, konstruiert für sanfte Federung ohne Verziehen." },
       { badge: "Doppelsicherung", title: "Aluminium-Schlitten & Stahlbolzen", desc: "Rutschfester Stahlstift verstellt die Höhe in 5 Sekunden und trägt bis 330 lbs bei Wide-Modellen." },
       { badge: "6 cm flach", title: "Seidenmatte Wasserlack-Oberfläche", desc: "Geruchsfreie, hypoallergene Holzveredelung passt dezent in Schlafzimmer, Büro und Studio." },
       { badge: "Ergonomie", title: "Gepolsterte Mehrpositions-Griffe", desc: "Zwei Griffhöhen lassen die Schultern bei sanfter Rückenlage-Streckung vollständig entspannen." },
@@ -1208,7 +1208,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Opatentowana Wielowarstwowa Sosna Karpacka i Stop Lotniczy",
     hwPortalLink: "Otwórz Interaktywną Listę Montażową w Portalu Pacjenta",
     gallery: [
-      { badge: "Dobór Drewna", title: "Sezonowana Sosna Karpacka i Olcha", desc: "Pozyskiwane w zrównoważony sposób klejone drewno wielowarstwowe o płynnej sprężystości bez paczenia." },
+      { badge: "Dobór Drewna", title: "Sezonowana Sosna Karpacka", desc: "Pozyskiwane w zrównoważony sposób klejone drewno sosnowe w kolorze Jasnej Sosny i Ciemnego Orzecha bez paczenia." },
       { badge: "Podwójna Blokada", title: "Karetka Lotnicza i Stalowy Trzpień", desc: "Bezpoślizgowy trzpień zmienia wysokość w 5 sekund i pewnie utrzymuje do 150 kg w wersji Wide." },
       { badge: "6 cm na Płasko", title: "Matowy Wodorozcieńczalny Lakier", desc: "Bezzapachowe, hipoalergiczne wykończenie pasuje dyskretnie do sypialni, biura i gabinetu." },
       { badge: "Ergonomiczny Chwyt", title: "Miękkie Uchwyty Dwupoziomowe", desc: "Dwa poziomy chwytu pozwalają całkowicie rozluźnić barki podczas wydłużania na plecach." },
@@ -1247,7 +1247,7 @@ const BASE_MOUNTING_CRAFTSMANSHIP_COPY: Record<Locale, MountingCraftCopy> = {
     hwHeading: "Gepatenteerd Meerlaags Karpatisch Grenen & Luchtvaart-Aluminium",
     hwPortalLink: "Open Interactieve Montagechecklist in Patiëntenportaal",
     gallery: [
-      { badge: "Houtselectie", title: "Ovengedroogd Karpatisch Grenen & Elzenhout", desc: "Duurzaam geoogst meerlaags laminaathout dat soepel meevert zonder kromtrekken." },
+      { badge: "Houtselectie", title: "Ovengedroogd Karpatisch Grenen", desc: "Duurzaam geoogst meerlaags laminaathout in Licht Grenen of Donker Walnoot dat soepel meevert zonder kromtrekken." },
       { badge: "Dubbele Vergrendeling", title: "Lichtmetalen Slede & Stalen Pin", desc: "Slipvrije stalen pin verstelt de hoogte in 5 seconden en houdt tot 150 kg bij Breed-modellen." },
       { badge: "6 cm Slank", title: "Zijdematte Lak op Waterbasis", desc: "Geurvrije, hypoallergene houtafwerking past stijlvol in slaapkamer, kantoor en praktijk." },
       { badge: "Ergonomische Greep", title: "Gevoerde Meerpositie-Handgrepen", desc: "Twee greephoogtes laten schouders volledig ontspannen tijdens verlenging op de rug." },
@@ -2209,7 +2209,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Nurses, Teachers & Standing Shifts",
         angle: "10°–15° Supine Unload",
-        model: "Select Ukrainian Alder (~19–21 lbs)",
+        model: "Compact 2-Piece Spine Toothbrush (26 cm)",
         summary: "Professionals standing 10–12 hours on hard floors use calm low-angle supine lying and gentle ankle glides to offload vertical compression and restore evening comfort without flipping upside down.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2247,7 +2247,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Enfermería, Docentes y Turnos de Pie",
         angle: "10°–15° Descarga Supina",
-        model: "Aliso Ucraniano Selecto (~9 kg)",
+        model: "Compacta 2 Piezas (26 cm)",
         summary: "Quienes pasan 10–12 horas de pie descargan la compresión vertical en minutos sin ponerse cabeza abajo.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2285,7 +2285,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Soignants, Enseignants & Postes Debout",
         angle: "10°–15° Décharge Dorsale",
-        model: "Aulne Sélectionné (~9 kg)",
+        model: "Compacte 2 Pièces (26 cm)",
         summary: "Après 10–12 heures debout, la décharge douce supprime la compression verticale sans jamais se mettre tête en bas.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2323,7 +2323,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Медики, Вчителі та Робота на Ногах",
         angle: "10°–15° Розвантаження на Спині",
-        model: "Добірна Українська Вільха (~9 кг)",
+        model: "Компактна «Зубна щітка» (2 частини)",
         summary: "Після 10–12 годин на ногах м'яке лежання під малим кутом знімає вертикальну компресію без перевертання догори ногами.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2361,7 +2361,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Медики, Учителя и Работа на Ногах",
         angle: "10°–15° Разгрузка на Спине",
-        model: "Отборная Украинская Ольха (~9 кг)",
+        model: "Компактная «Зубная щётка» (2 части)",
         summary: "После 10–12 часов на ногах мягкое лежание под малым углом снимает вертикальную компрессию без переворачивания вниз головой.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2399,7 +2399,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Pflegekräfte, Lehrkräfte & Stehberufe",
         angle: "10°–15° Rückenlage-Entlastung",
-        model: "Select Ukrainian Alder (~9 kg)",
+        model: "Kompakt-Modell 2-teilig (26 cm)",
         summary: "Nach 10–12 Stunden auf harten Böden lösen ruhiges Liegen im flachen Winkel und sanfte Fußgelenksbewegungen vertikale Kompression — ganz ohne Kopfüberhängen.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2437,7 +2437,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Pielęgniarki, Nauczyciele i Praca Stojąca",
         angle: "10°–15° Odciążenie na Plecach",
-        model: "Selekcjonowana Olcha Ukraińska (~9 kg)",
+        model: "Kompaktowy Model 2-częściowy (26 cm)",
         summary: "Po 10–12 godzinach na twardych posadzkach spokojne leżenie pod małym kątem z delikatnym ruchem stóp zdejmuje osiowy ucisk bez odwracania się głową w dół.",
         linkPath: "/conditions/sciatica-relief/",
       },
@@ -2475,7 +2475,7 @@ export const OWNER_SCENARIOS_COPY: Record<Locale, OwnerScenariosCopy> = {
       {
         profile: "Verpleegkundigen, Docenten & Staande Beroepen",
         angle: "10°–15° Ruglig-Ontlasting",
-        model: "Geselecteerd Oekraïens Elzenhout (~9 kg)",
+        model: "Compact 2-delig Model (26 cm)",
         summary: "Na 10–12 uur staan op harde vloeren nemen rustig liggen onder een lage hoek en zachte enkelbewegingen de verticale druk weg zonder ondersteboven te hangen.",
         linkPath: "/conditions/sciatica-relief/",
       },
