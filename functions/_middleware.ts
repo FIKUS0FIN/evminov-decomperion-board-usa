@@ -849,6 +849,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       headers.set("Content-Type", getWellKnownContentType(subpath));
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("Cache-Control", "public, max-age=3600");
+      headers.set("Cloudflare-CDN-Cache-Control", "public, max-age=3600");
       headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
       headers.set("Link", LINK_HEADERS);
       if (previewNoindex) {
@@ -904,6 +905,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       );
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("Cache-Control", "public, max-age=3600");
+      headers.set("Cloudflare-CDN-Cache-Control", "public, max-age=3600");
       headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
       headers.set("Link", LINK_HEADERS);
       if (previewNoindex) {
@@ -928,6 +930,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       headers.set("Content-Type", "text/markdown; charset=utf-8");
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("Cache-Control", "public, max-age=3600");
+      headers.set("Cloudflare-CDN-Cache-Control", "public, max-age=3600");
       headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
       headers.set("Link", LINK_HEADERS);
       if (previewNoindex) {
@@ -947,6 +950,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
           "Cache-Control": "no-store",
+          "Cloudflare-CDN-Cache-Control": "private, no-store",
           "X-Robots-Tag": "noindex, nofollow, noarchive",
         },
       });
@@ -968,6 +972,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "public, max-age=3600",
+        "Cloudflare-CDN-Cache-Control": "public, max-age=3600",
         "Content-Signal": "ai-train=yes, search=yes, ai-input=yes",
         Link: LINK_HEADERS,
       },
@@ -1017,7 +1022,9 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     headers.set("Vary", "Accept");
     headers.set("Link", LINK_HEADERS);
     headers.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
-    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    headers.set("Cache-Control", "private, no-store");
+    headers.set("Cloudflare-CDN-Cache-Control", "private, no-store");
+    headers.set("CDN-Cache-Control", "private, no-store");
     if (effectiveRobotsTag) headers.set("X-Robots-Tag", effectiveRobotsTag);
 
     return new Response(method === "HEAD" ? null : markdown, {
@@ -1032,10 +1039,16 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   if (contentType.toLowerCase().includes("text/html")) {
     newHeaders.set("Content-Signal", "ai-train=yes, search=yes, ai-input=yes");
     newHeaders.set("Cache-Control", getHtmlCacheControl(url.pathname, response.status));
+    newHeaders.set("Cloudflare-CDN-Cache-Control", "private, no-store");
+    newHeaders.set("CDN-Cache-Control", "private, no-store");
   } else if (isNextRscPayloadPath(url.pathname) && response.ok) {
     newHeaders.set(
       "Cache-Control",
       "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"
+    );
+    newHeaders.set(
+      "Cloudflare-CDN-Cache-Control",
+      "public, max-age=3600, stale-while-revalidate=86400"
     );
   }
   newHeaders.set("X-Content-Type-Options", "nosniff");
@@ -1053,8 +1066,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   ) {
     if (response.ok) {
       newHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+      newHeaders.set("Cloudflare-CDN-Cache-Control", "public, max-age=31536000, immutable");
     } else if (url.pathname.startsWith("/_next/static/")) {
       newHeaders.set("Cache-Control", "no-store");
+      newHeaders.set("Cloudflare-CDN-Cache-Control", "private, no-store");
     }
   }
   if (effectiveRobotsTag) newHeaders.set("X-Robots-Tag", effectiveRobotsTag);

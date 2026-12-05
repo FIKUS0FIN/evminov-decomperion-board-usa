@@ -996,7 +996,7 @@ async function runLiveAudit(baseUrl) {
     headers: { Accept: "text/markdown, text/html;q=0.8" },
   });
   if (mdRes.status !== 200 || !(mdRes.headers.get("content-type") || "").includes("text/markdown")) {
-    recordError("LiveMarkdownForAgents", `Expected text/markdown, got ${mdRes.status}`);
+    recordError("LiveMarkdownForAgents", `Expected text/markdown, got ${mdRes.status} (${mdRes.headers.get("content-type") || "none"})`);
   }
 
   // Test MCP initialize

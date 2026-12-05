@@ -314,9 +314,18 @@ describe("Simplified calculator & 2-step guest checkout", () => {
       "utf-8"
     );
     expect(mwSrc).toContain('newHeaders.set("Cache-Control", getHtmlCacheControl(url.pathname, response.status))');
+    expect(mwSrc).toContain('newHeaders.set("Cloudflare-CDN-Cache-Control", "private, no-store")');
+    expect(mwSrc).toContain('headers.set("Cloudflare-CDN-Cache-Control", "private, no-store")');
     expect(mwSrc).toContain('"public, max-age=0, must-revalidate"');
     expect(mwSrc).toContain("if (response.ok)");
     expect(mwSrc).toContain('newHeaders.set("Cache-Control", "no-store")');
+
+    const headersFile = fs.readFileSync(
+      path.resolve(process.cwd(), "public/_headers"),
+      "utf-8"
+    );
+    expect(headersFile).not.toContain("Cloudflare-CDN-Cache-Control: public, max-age=300");
+    expect(headersFile).toContain("Cloudflare-CDN-Cache-Control: private, no-store");
 
     const layoutSrc = fs.readFileSync(
       path.resolve(process.cwd(), "src/components/layout/WebsiteLayout.tsx"),
