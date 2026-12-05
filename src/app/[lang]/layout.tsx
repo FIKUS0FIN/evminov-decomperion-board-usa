@@ -93,8 +93,10 @@ export default async function LocalizedLayout({
         dir={raw === "he" ? "rtl" : "ltr"}
         data-region={raw === "he" ? "IL" : "EU"}
         className="scroll-smooth"
+        suppressHydrationWarning
       >
         <body
+          suppressHydrationWarning
           className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-[var(--surface-page)] text-slate-900`}
         >
           <GoogleTagManager />

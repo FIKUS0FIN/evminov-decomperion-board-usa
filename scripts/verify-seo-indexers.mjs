@@ -581,6 +581,51 @@ function auditHtml(html, expectedCanonical, relContext) {
   }
 }
 
+function getExpectedSisterStoreHrefs(baseOrigin) {
+  const lower = baseOrigin.toLowerCase();
+  if (lower.includes("evminovcanada.com")) {
+    return [
+      "https://evminovusa.com/",
+      "https://evminov.shop/",
+      "https://evminovsboard.kyiv.ua/",
+    ];
+  }
+  if (lower.includes("evminov.shop")) {
+    return [
+      "https://evminovsboard.kyiv.ua/",
+      "https://evminovusa.com/",
+      "https://evminovcanada.com/",
+    ];
+  }
+  if (lower.includes("evminovsboard.kyiv.ua")) {
+    return [
+      "https://evminov.shop/uk/",
+      "https://evminovusa.com/uk/",
+      "https://evminovcanada.com/uk/",
+    ];
+  }
+  return [
+    "https://evminovcanada.com/",
+    "https://evminov.shop/",
+    "https://evminovsboard.kyiv.ua/",
+  ];
+}
+
+function auditHeaderStoreSwitchLinks(html, baseOrigin, relContext) {
+  const headerLinks = html.match(/<a\b[^>]*data-track-location=["']header_store_switch["'][^>]*>/gi) || [];
+  const hrefs = headerLinks
+    .map((tag) => tag.match(/\bhref=["']([^"']+)["']/i)?.[1])
+    .filter(Boolean);
+  for (const expectedHref of getExpectedSisterStoreHrefs(baseOrigin)) {
+    if (!hrefs.includes(expectedHref)) {
+      recordError(
+        relContext,
+        `Missing header_store_switch link to "${expectedHref}" (found: ${hrefs.join(", ") || "none"})`
+      );
+    }
+  }
+}
+
 async function runStaticAudit() {
   console.log(`\n🔍 [Static SEO & Compliance Gate] Auditing ${OUT_DIR}...`);
   if (!fs.existsSync(OUT_DIR)) {
@@ -783,6 +828,15 @@ async function runStaticAudit() {
         recordError(parsed.pathname, `Broken internal link href="${targetPath}"`);
       }
     }
+  }
+
+  const rootHtmlPath = pathnameToOutHtmlPath("/");
+  if (fs.existsSync(rootHtmlPath)) {
+    auditHeaderStoreSwitchLinks(
+      fs.readFileSync(rootHtmlPath, "utf8"),
+      CANONICAL_ORIGIN,
+      "StaticContent:HeaderStoreSwitch"
+    );
   }
 
   for (const dsFile of [
@@ -1036,6 +1090,7 @@ async function runLiveAudit(baseUrl) {
       if (/\b(BackBrush|BACKBRUSH)\b|@gmail\.com|FDA\s*(approved|listed)|180\s*€|Тренажер для стоп/i.test(htmlBody)) {
         recordError("LiveCompliance:Homepage", "Homepage matched forbidden guardrail string");
       }
+      auditHeaderStoreSwitchLinks(htmlBody, baseUrl, "LiveContent:HeaderStoreSwitch");
     }
 
     const mdRes = await fetch(`${baseUrl}/`, {

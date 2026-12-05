@@ -247,25 +247,26 @@ export function LanguageSwitcherDropdown({
           />
         </button>
 
-        {open && (
-          <div
-            id={panelId}
-            aria-label={ariaLabel}
-            className="mt-1.5 space-y-1 rounded-xl border border-slate-200/80 bg-white p-1.5"
-          >
-            {primaryOptions.map(renderOption)}
-            {secondaryOptions.length > 0 && (
-              <div className="mt-1.5 border-t border-slate-100 pt-1.5">
-                <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {moreLanguagesLabel}
-                </p>
-                <div className="space-y-1">
-                  {secondaryOptions.map(renderOption)}
-                </div>
+        <div
+          id={panelId}
+          aria-label={ariaLabel}
+          hidden={!open}
+          className={`mt-1.5 space-y-1 rounded-xl border border-slate-200/80 bg-white p-1.5${
+            open ? "" : " hidden"
+          }`}
+        >
+          {primaryOptions.map(renderOption)}
+          {secondaryOptions.length > 0 && (
+            <div className="mt-1.5 border-t border-slate-100 pt-1.5">
+              <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                {moreLanguagesLabel}
+              </p>
+              <div className="space-y-1">
+                {secondaryOptions.map(renderOption)}
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
@@ -292,28 +293,29 @@ export function LanguageSwitcherDropdown({
         />
       </button>
 
-      {open && (
-        <div
-          id={panelId}
-          aria-label={ariaLabel}
-          className="absolute end-0 top-full z-[70] mt-1.5 max-h-[min(70dvh,420px)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-1.5 text-slate-900 shadow-2xl ring-1 ring-slate-950/10"
-        >
-          <p className="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-            {languageLabel}
-          </p>
-          <div className="space-y-1">{primaryOptions.map(renderOption)}</div>
-          {secondaryOptions.length > 0 && (
-            <div className="mt-1.5 border-t border-slate-100 pt-1.5">
-              <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                {moreLanguagesLabel}
-              </p>
-              <div className="space-y-1">
-                {secondaryOptions.map(renderOption)}
-              </div>
+      <div
+        id={panelId}
+        aria-label={ariaLabel}
+        hidden={!open}
+        className={`absolute end-0 top-full z-[70] mt-1.5 max-h-[min(70dvh,420px)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-1.5 text-slate-900 shadow-2xl ring-1 ring-slate-950/10${
+          open ? "" : " hidden"
+        }`}
+      >
+        <p className="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+          {languageLabel}
+        </p>
+        <div className="space-y-1">{primaryOptions.map(renderOption)}</div>
+        {secondaryOptions.length > 0 && (
+          <div className="mt-1.5 border-t border-slate-100 pt-1.5">
+            <p className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              {moreLanguagesLabel}
+            </p>
+            <div className="space-y-1">
+              {secondaryOptions.map(renderOption)}
             </div>
-          )}
-        </div>
-      )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

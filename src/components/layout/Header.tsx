@@ -29,7 +29,6 @@ import {
 } from "@/lib/url";
 import {
   ACTIVE_LOCALES,
-  EU_WAVE1_LOCALES,
   IS_CANADA,
   IS_EUROPE,
   IS_UKRAINE,
@@ -475,7 +474,7 @@ export function Header({ lang }: { lang: Locale }) {
         className="relative z-[60] border-b border-white/10 bg-[#0B1628] text-white"
       >
         <div className="mx-auto flex min-h-[36px] max-w-[1400px] items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-4 sm:py-2 sm:text-xs md:h-10">
-          <div className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
+          <div className="hidden min-w-0 flex-1 items-center gap-2 overflow-hidden lg:flex">
             <span className="shrink-0 font-extrabold tracking-[0.05em] text-[#34D399]">
               {hl.estBadge}
             </span>
@@ -499,7 +498,7 @@ export function Header({ lang }: { lang: Locale }) {
             )}
           </div>
 
-          <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-2.5">
+          <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2 lg:w-auto lg:justify-end md:gap-2.5">
             {/* Compact Sister Regional Store Pills */}
             <div className="hidden sm:flex shrink-0 items-center gap-1.5">
               {sisterLinks.map((s) => (
@@ -550,8 +549,8 @@ export function Header({ lang }: { lang: Locale }) {
               </button>
             )}
 
-            {/* Mobile Language Dropdown (< md) */}
-            <div className="md:hidden">
+            {/* Language Switcher: EU renders compact 16-language dropdown at all widths; US/CA/UA render dropdown on < md and compact inline codes on md+ */}
+            {IS_EUROPE ? (
               <LanguageSwitcherDropdown
                 lang={lang}
                 switchBasePath={switchBasePath}
@@ -560,65 +559,51 @@ export function Header({ lang }: { lang: Locale }) {
                 languageLabel={hx.languageLabel}
                 moreLanguagesLabel={hx.moreLanguagesLabel}
               />
-            </div>
+            ) : (
+              <>
+                <div className="md:hidden">
+                  <LanguageSwitcherDropdown
+                    lang={lang}
+                    switchBasePath={switchBasePath}
+                    variant="topbar"
+                    ariaLabel={hx.langSwitcherAria}
+                    languageLabel={hx.languageLabel}
+                    moreLanguagesLabel={hx.moreLanguagesLabel}
+                  />
+                </div>
 
-            {/* Desktop Active Language Switcher (md+) */}
-            <nav
-              aria-label={hx.langSwitcherAria}
-              className="no-scrollbar hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex"
-            >
-              <Globe
-                className="mr-1 hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block"
-                aria-hidden="true"
-              />
-              {ACTIVE_LOCALES.map((loc) => {
-                const active = loc === lang;
-                return (
-                  <a
-                    key={loc}
-                    href={getLocalizedHref(switchBasePath, loc)}
-                    hrefLang={getRegionalHreflang(loc)}
-                    data-track-event="language_switch"
-                    data-track-locale={loc}
-                    data-track-location="header_lang"
-                    className={`shrink-0 rounded px-1.5 py-1 text-[11px] font-bold transition ${
-                      active
-                        ? "bg-emerald-500 text-slate-950"
-                        : "text-slate-300 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    {LOCALE_META[loc].shortLabel}
-                  </a>
-                );
-              })}
-              {IS_EUROPE &&
-                EU_WAVE1_LOCALES.map((wLoc) => {
-                  const waveLabel = { it: "IT", cs: "CS", sk: "SK", ro: "RO", pt: "PT", sv: "SV", hu: "HU", he: "HE" } as const;
-                  const waveHreflang = {
-                    it: "it-IT",
-                    cs: "cs-CZ",
-                    sk: "sk-SK",
-                    ro: "ro-RO",
-                    pt: "pt-PT",
-                    sv: "sv-SE",
-                    hu: "hu-HU",
-                    he: "he-IL",
-                  } as const;
-                  return (
-                    <a
-                      key={wLoc}
-                      href={`/${wLoc}/`}
-                      hrefLang={waveHreflang[wLoc]}
-                      data-track-event="language_switch"
-                      data-track-locale={wLoc}
-                      data-track-location="header_lang"
-                      className="shrink-0 rounded px-1.5 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-white/10 hover:text-white"
-                    >
-                      {waveLabel[wLoc]}
-                    </a>
-                  );
-                })}
-            </nav>
+                {/* Desktop Active Language Switcher (md+) */}
+                <nav
+                  aria-label={hx.langSwitcherAria}
+                  className="no-scrollbar hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex"
+                >
+                  <Globe
+                    className="mr-1 hidden h-3.5 w-3.5 shrink-0 text-slate-400 sm:block"
+                    aria-hidden="true"
+                  />
+                  {ACTIVE_LOCALES.map((loc) => {
+                    const active = loc === lang;
+                    return (
+                      <a
+                        key={loc}
+                        href={getLocalizedHref(switchBasePath, loc)}
+                        hrefLang={getRegionalHreflang(loc)}
+                        data-track-event="language_switch"
+                        data-track-locale={loc}
+                        data-track-location="header_lang"
+                        className={`shrink-0 rounded px-1.5 py-1 text-[11px] font-bold transition ${
+                          active
+                            ? "bg-emerald-500 text-slate-950"
+                            : "text-slate-300 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        {LOCALE_META[loc].shortLabel}
+                      </a>
+                    );
+                  })}
+                </nav>
+              </>
+            )}
           </div>
         </div>
       </aside>

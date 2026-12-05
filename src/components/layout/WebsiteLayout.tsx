@@ -474,8 +474,13 @@ gtag('set', 'url_passthrough', true);
 `;
 
   return (
-    <html lang={lang} data-region={SITE_REGION} className="scroll-smooth">
-      <head>
+    <html
+      lang={lang}
+      data-region={SITE_REGION}
+      className="scroll-smooth"
+      suppressHydrationWarning
+    >
+      <head suppressHydrationWarning>
         <meta charSet="utf-8" />
         {(lang === "uk" || lang === "ru"
           ? ["/fonts/21350d82a1f187e9-s.p.woff2", "/fonts/6961d055d00ff7ec-s.p.woff2"]
@@ -536,6 +541,7 @@ gtag('set', 'url_passthrough', true);
         <OrganizationAndWebsiteSchema lang={lang} />
       </head>
       <body
+        suppressHydrationWarning
         className={`${inter.variable} ${jakarta.variable} ${onest.variable} font-sans antialiased bg-[var(--surface-page)] text-slate-900`}
       >
         <a

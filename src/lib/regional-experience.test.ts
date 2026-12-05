@@ -179,6 +179,42 @@ describe("Regional Experience & Design DNA", () => {
     );
     expect(heTopbarHtml).toContain("HE");
     expect(heTopbarHtml).toContain("עברית");
+    // Closed topbar & drawer panels must still render crawlable locale <a> links inside a hidden container
+    expect(heTopbarHtml).toContain('aria-expanded="false"');
+    expect(heTopbarHtml).toContain("hidden");
+    expect(heTopbarHtml).toContain('href="/he/"');
+    expect(heTopbarHtml).toContain('href="/uk/"');
+    expect(heTopbarHtml).toContain('href="/it/"');
+  });
+
+  it("prevents topbar heritage overflow collision and suppresses edge script hydration mismatch", () => {
+    const headerSrc = readFileSync(
+      resolve(process.cwd(), "src/components/layout/Header.tsx"),
+      "utf-8"
+    );
+    expect(headerSrc).toContain(
+      "hidden min-w-0 flex-1 items-center gap-2 overflow-hidden lg:flex"
+    );
+    expect(headerSrc).toContain(
+      "relative z-10 flex w-full shrink-0 items-center justify-between gap-2 lg:w-auto lg:justify-end"
+    );
+    expect(headerSrc).toMatch(/IS_EUROPE \?\s*\(\s*<LanguageSwitcherDropdown/);
+    expect(headerSrc).not.toContain("EU_WAVE1_LOCALES.map");
+
+    const layoutSrc = readFileSync(
+      resolve(process.cwd(), "src/components/layout/WebsiteLayout.tsx"),
+      "utf-8"
+    );
+    expect(layoutSrc).toMatch(/<html[\s\S]*?suppressHydrationWarning/);
+    expect(layoutSrc).toContain("<head suppressHydrationWarning>");
+    expect(layoutSrc).toMatch(/<body[\s\S]*?suppressHydrationWarning/);
+
+    const langLayoutSrc = readFileSync(
+      resolve(process.cwd(), "src/app/[lang]/layout.tsx"),
+      "utf-8"
+    );
+    expect(langLayoutSrc).toMatch(/<html[\s\S]*?suppressHydrationWarning/);
+    expect(langLayoutSrc).toMatch(/<body[\s\S]*?suppressHydrationWarning/);
   });
 
   it("includes bottom-of-board serial number anti-counterfeit proof and capitalizes Prophylactor in visible copy", () => {
